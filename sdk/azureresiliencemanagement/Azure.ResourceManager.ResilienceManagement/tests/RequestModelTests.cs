@@ -309,5 +309,134 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             using JsonDocument feasibilityJson = JsonDocument.Parse(ModelReaderWriter.Write(feasibility, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
             Assert.That(feasibilityJson.RootElement.GetProperty("resourceType").GetString(), Is.EqualTo(expectedType.ToString()));
         }
+
+        [Test]
+        public void SqlDatabaseRecoveryConfigRoundTripsWithOverwriteOptionAndIsNonRecoverable()
+        {
+            var vmId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/sqlvm1");
+            var vaultId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.RecoveryServices/vaults/vault1");
+            var config = new SqlDatabaseInAzureVmRecoveryConfig
+            {
+                RecoveryType = RecoveryType.AlternateLocation,
+                TargetNamePrefix = "dr-",
+                TargetDirectoryForFileRestore = @"C:\restore",
+                TargetVirtualMachineId = vmId,
+                TargetVaultId = vaultId,
+                OverwriteOption = OverwriteOptions.Overwrite,
+                InstanceName = "MSSQLSERVER",
+                IsNonRecoverable = true
+            };
+
+            Assert.That(config.WorkloadType, Is.EqualTo(WorkloadType.SqlDatabaseInAzureVm));
+
+            BinaryData serialized = ModelReaderWriter.Write<WorkloadConfig>(config, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument json = JsonDocument.Parse(serialized);
+            Assert.That(json.RootElement.GetProperty("workloadType").GetString(), Is.EqualTo("SqlDatabaseInAzureVm"));
+            Assert.That(json.RootElement.GetProperty("recoveryType").GetString(), Is.EqualTo("AlternateLocation"));
+            Assert.That(json.RootElement.GetProperty("targetNamePrefix").GetString(), Is.EqualTo("dr-"));
+            Assert.That(json.RootElement.GetProperty("targetDirectoryForFileRestore").GetString(), Is.EqualTo(@"C:\restore"));
+            Assert.That(json.RootElement.GetProperty("targetVirtualMachineId").GetString(), Is.EqualTo(vmId.ToString()));
+            Assert.That(json.RootElement.GetProperty("targetVaultId").GetString(), Is.EqualTo(vaultId.ToString()));
+            Assert.That(json.RootElement.GetProperty("overwriteOption").GetInt32(), Is.EqualTo(2));
+            Assert.That(json.RootElement.GetProperty("instanceName").GetString(), Is.EqualTo("MSSQLSERVER"));
+            Assert.That(json.RootElement.GetProperty("isNonRecoverable").GetBoolean(), Is.True);
+
+            WorkloadConfig fromBase = ModelReaderWriter.Read<WorkloadConfig>(serialized, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(fromBase, Is.InstanceOf<SqlDatabaseInAzureVmRecoveryConfig>());
+            var typed = (SqlDatabaseInAzureVmRecoveryConfig)fromBase;
+            Assert.That(typed.WorkloadType, Is.EqualTo(WorkloadType.SqlDatabaseInAzureVm));
+            Assert.That(typed.RecoveryType, Is.EqualTo(RecoveryType.AlternateLocation));
+            Assert.That(typed.TargetNamePrefix, Is.EqualTo("dr-"));
+            Assert.That(typed.TargetDirectoryForFileRestore, Is.EqualTo(@"C:\restore"));
+            Assert.That(typed.TargetVirtualMachineId, Is.EqualTo(vmId));
+            Assert.That(typed.TargetVaultId, Is.EqualTo(vaultId));
+            Assert.That(typed.OverwriteOption, Is.EqualTo(OverwriteOptions.Overwrite));
+            Assert.That(typed.InstanceName, Is.EqualTo("MSSQLSERVER"));
+            Assert.That(typed.IsNonRecoverable, Is.True);
+
+            DatabaseRecoveryConfig fromDbBase = ModelReaderWriter.Read<DatabaseRecoveryConfig>(serialized, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(fromDbBase, Is.InstanceOf<SqlDatabaseInAzureVmRecoveryConfig>());
+        }
+
+        [TestCase("SqlDatabaseInAzureVm", typeof(SqlDatabaseInAzureVmRecoveryConfig))]
+        [TestCase("SapHanaInAzureVm", typeof(SapHanaInAzureVmRecoveryConfig))]
+        [TestCase("SapAseInAzureVm", typeof(SapAseInAzureVmRecoveryConfig))]
+        [TestCase("OracleInAzureVm", typeof(OracleInAzureVmRecoveryConfig))]
+        public void DatabaseRecoveryConfigSubtypesDispatchAndRoundTrip(string discriminator, Type expectedType)
+        {
+            string payload = $"{{\"workloadType\":\"{discriminator}\",\"targetNamePrefix\":\"dr-\",\"overwriteOption\":1,\"instanceName\":\"inst1\"}}";
+            BinaryData data = BinaryData.FromString(payload);
+
+            WorkloadConfig fromWorkload = ModelReaderWriter.Read<WorkloadConfig>(data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(fromWorkload, Is.TypeOf(expectedType));
+            var dbConfig = (DatabaseRecoveryConfig)fromWorkload;
+            Assert.That(dbConfig.WorkloadType.ToString(), Is.EqualTo(discriminator));
+            Assert.That(dbConfig.TargetNamePrefix, Is.EqualTo("dr-"));
+            Assert.That(dbConfig.OverwriteOption, Is.EqualTo(OverwriteOptions.FailOnConflict));
+            Assert.That(dbConfig.InstanceName, Is.EqualTo("inst1"));
+
+            DatabaseRecoveryConfig fromDb = ModelReaderWriter.Read<DatabaseRecoveryConfig>(data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(fromDb, Is.TypeOf(expectedType));
+
+            var profile = new RecoveryConfigProfileProperties(new TargetScope(Guid.Empty, AzureLocation.EastUS), dbConfig);
+            BinaryData profileBytes = ModelReaderWriter.Write(profile, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            var profileRoundTrip = ModelReaderWriter.Read<RecoveryConfigProfileProperties>(profileBytes, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(profileRoundTrip.WorkloadConfig, Is.TypeOf(expectedType));
+        }
+
+        [Test]
+        public void DatabaseRecoveryConfigFactoryAndConstructorsSetFixedDiscriminators()
+        {
+            Assert.That(new SqlDatabaseInAzureVmRecoveryConfig().WorkloadType, Is.EqualTo(WorkloadType.SqlDatabaseInAzureVm));
+            Assert.That(new SapHanaInAzureVmRecoveryConfig().WorkloadType, Is.EqualTo(WorkloadType.SapHanaInAzureVm));
+            Assert.That(new SapAseInAzureVmRecoveryConfig().WorkloadType, Is.EqualTo(WorkloadType.SapAseInAzureVm));
+            Assert.That(new OracleInAzureVmRecoveryConfig().WorkloadType, Is.EqualTo(WorkloadType.OracleInAzureVm));
+
+            SqlDatabaseInAzureVmRecoveryConfig sql = ArmResilienceManagementModelFactory.SqlDatabaseInAzureVmRecoveryConfig(
+                overwriteOption: OverwriteOptions.FailOnConflict,
+                instanceName: "SQL1",
+                isNonRecoverable: false);
+            Assert.That(sql.WorkloadType, Is.EqualTo(WorkloadType.SqlDatabaseInAzureVm));
+            Assert.That(sql.OverwriteOption, Is.EqualTo(OverwriteOptions.FailOnConflict));
+            Assert.That(sql.InstanceName, Is.EqualTo("SQL1"));
+            Assert.That(sql.IsNonRecoverable, Is.False);
+
+            SapHanaInAzureVmRecoveryConfig hana = ArmResilienceManagementModelFactory.SapHanaInAzureVmRecoveryConfig(instanceName: "HDB");
+            Assert.That(hana.WorkloadType, Is.EqualTo(WorkloadType.SapHanaInAzureVm));
+            Assert.That(hana.InstanceName, Is.EqualTo("HDB"));
+
+            SapAseInAzureVmRecoveryConfig ase = ArmResilienceManagementModelFactory.SapAseInAzureVmRecoveryConfig(instanceName: "ASE");
+            Assert.That(ase.WorkloadType, Is.EqualTo(WorkloadType.SapAseInAzureVm));
+            Assert.That(ase.InstanceName, Is.EqualTo("ASE"));
+
+            OracleInAzureVmRecoveryConfig oracle = ArmResilienceManagementModelFactory.OracleInAzureVmRecoveryConfig(instanceName: "ORCL");
+            Assert.That(oracle.WorkloadType, Is.EqualTo(WorkloadType.OracleInAzureVm));
+            Assert.That(oracle.InstanceName, Is.EqualTo("ORCL"));
+        }
+
+        [Test]
+        public void WorkloadAndDatabaseUnknownDiscriminatorsPreservePayload()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData dbPayload = BinaryData.FromString("{\"workloadType\":\"FutureDbInAzureVM\",\"overwriteOption\":2,\"instanceName\":\"inst\",\"futureField\":\"kept\"}");
+            DatabaseRecoveryConfig unknownDb = ModelReaderWriter.Read<DatabaseRecoveryConfig>(dbPayload, options, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(unknownDb, Is.Not.Null);
+            Assert.That(unknownDb.WorkloadType, Is.EqualTo(new WorkloadType("FutureDbInAzureVM")));
+            Assert.That(unknownDb.OverwriteOption, Is.EqualTo(OverwriteOptions.Overwrite));
+            Assert.That(unknownDb.InstanceName, Is.EqualTo("inst"));
+
+            using JsonDocument dbJson = JsonDocument.Parse(ModelReaderWriter.Write(unknownDb, options, AzureResourceManagerResilienceManagementContext.Default));
+            Assert.That(dbJson.RootElement.GetProperty("workloadType").GetString(), Is.EqualTo("FutureDbInAzureVM"));
+            Assert.That(dbJson.RootElement.GetProperty("overwriteOption").GetInt32(), Is.EqualTo(2));
+            Assert.That(dbJson.RootElement.GetProperty("futureField").GetString(), Is.EqualTo("kept"));
+
+            WorkloadConfig vm = ModelReaderWriter.Read<WorkloadConfig>(BinaryData.FromString("{\"workloadType\":\"AzureVm\"}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(vm, Is.TypeOf<VmRecoveryConfig>());
+            WorkloadConfig fileShare = ModelReaderWriter.Read<WorkloadConfig>(BinaryData.FromString("{\"workloadType\":\"AzureFileShare\"}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(fileShare, Is.TypeOf<FileShareRecoveryConfig>());
+            WorkloadConfig unknownWorkload = ModelReaderWriter.Read<WorkloadConfig>(BinaryData.FromString("{\"workloadType\":\"FutureWorkload\"}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(unknownWorkload, Is.Not.Null);
+            Assert.That(unknownWorkload.WorkloadType, Is.EqualTo(new WorkloadType("FutureWorkload")));
+        }
     }
 }

@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="TargetProvisioningMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TargetProvisioningMode?(string value) => value == null ? null : new TargetProvisioningMode(value);
+        public static implicit operator TargetProvisioningMode?(string value) => value == null ? (TargetProvisioningMode?)null : new TargetProvisioningMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

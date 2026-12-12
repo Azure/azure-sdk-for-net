@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="ReplicationMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ReplicationMode?(string value) => value == null ? null : new ReplicationMode(value);
+        public static implicit operator ReplicationMode?(string value) => value == null ? (ReplicationMode?)null : new ReplicationMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

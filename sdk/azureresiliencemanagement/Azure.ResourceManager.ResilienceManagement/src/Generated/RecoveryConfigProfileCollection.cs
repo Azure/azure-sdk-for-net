@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecoveryConfigProfileData, RecoveryConfigProfileResource>(new RecoveryConfigProfileDataAsyncCollectionResultOfT(_recoveryConfigProfilesRestClient, Id.Parent.Name, Id.Name, context, "RecoveryConfigProfileCollection.GetAll"), data => new RecoveryConfigProfileResource(Client, data));
+            return new AsyncPageableWrapper<RecoveryConfigProfileData, RecoveryConfigProfileResource>(new RecoveryConfigProfiles.GetAllAsyncCollectionResultOfT(_recoveryConfigProfilesRestClient, Id.Parent.Name, Id.Name, context, "RecoveryConfigProfileCollection.GetAll"), data => new RecoveryConfigProfileResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecoveryConfigProfileData, RecoveryConfigProfileResource>(new RecoveryConfigProfileDataCollectionResultOfT(_recoveryConfigProfilesRestClient, Id.Parent.Name, Id.Name, context, "RecoveryConfigProfileCollection.GetAll"), data => new RecoveryConfigProfileResource(Client, data));
+            return new PageableWrapper<RecoveryConfigProfileData, RecoveryConfigProfileResource>(new RecoveryConfigProfiles.GetAllCollectionResultOfT(_recoveryConfigProfilesRestClient, Id.Parent.Name, Id.Name, context, "RecoveryConfigProfileCollection.GetAll"), data => new RecoveryConfigProfileResource(Client, data));
         }
 
         /// <summary>

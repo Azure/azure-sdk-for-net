@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary>
     /// Workload-specific recovery configuration.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FileShareRecoveryConfig"/> and <see cref="VmRecoveryConfig"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatabaseRecoveryConfig"/>, <see cref="FileShareRecoveryConfig"/>, and <see cref="VmRecoveryConfig"/>.
     /// </summary>
     public abstract partial class WorkloadConfig
     {

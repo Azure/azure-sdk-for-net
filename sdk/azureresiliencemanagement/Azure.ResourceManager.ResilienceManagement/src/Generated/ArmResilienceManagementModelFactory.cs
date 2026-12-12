@@ -453,7 +453,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary>
         /// Workload-specific recovery configuration.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.FileShareRecoveryConfig"/> and <see cref="Models.VmRecoveryConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatabaseRecoveryConfig"/>, <see cref="Models.FileShareRecoveryConfig"/>, and <see cref="Models.VmRecoveryConfig"/>.
         /// </summary>
         /// <param name="workloadType"> The workload type represented by this configuration. </param>
         /// <returns> A new <see cref="Models.WorkloadConfig"/> instance for mocking. </returns>
@@ -528,7 +528,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="startsOn"> The inclusive lower time bound. Required with endTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="endsOn"> The inclusive upper time bound. Required with startTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="lookbackDuration"> A positive, fixed ISO 8601 duration for relative Random selection, such as P10D or PT12H. Only days, hours, minutes, and seconds are supported; calendar-dependent months and years are not supported. Mutually exclusive with startTime and endTime. The service resolves the duration to absolute bounds at execution time without modifying the saved profile. </param>
-        /// <param name="backupType"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include Log, even when other mechanisms are also selected. </param>
+        /// <param name="backupType"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
         /// <param name="recoveryPointHealthStatus"> The health filter for discrete recovery points. Omission means All. Log and point-in-time recovery candidates are not health-filtered. </param>
         /// <returns> A new <see cref="Models.RecoveryPointPolicy"/> instance for mocking. </returns>
         public static RecoveryPointPolicy RecoveryPointPolicy(RecoveryPointPolicyType @type = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? lookbackDuration = default, IEnumerable<RecoveryPointBackupType> backupType = default, RecoveryPointHealthStatus? recoveryPointHealthStatus = default)

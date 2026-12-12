@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="RegionalResiliencyStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RegionalResiliencyStatus?(string value) => value == null ? null : new RegionalResiliencyStatus(value);
+        public static implicit operator RegionalResiliencyStatus?(string value) => value == null ? (RegionalResiliencyStatus?)null : new RegionalResiliencyStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

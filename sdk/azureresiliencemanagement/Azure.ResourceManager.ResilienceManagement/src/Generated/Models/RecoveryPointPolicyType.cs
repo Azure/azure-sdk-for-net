@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="RecoveryPointPolicyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RecoveryPointPolicyType?(string value) => value == null ? null : new RecoveryPointPolicyType(value);
+        public static implicit operator RecoveryPointPolicyType?(string value) => value == null ? (RecoveryPointPolicyType?)null : new RecoveryPointPolicyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -167,7 +167,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryConfigProfileResource"/> object. </returns>
         public virtual RecoveryConfigProfileResource GetRecoveryConfigProfileResource(ResourceIdentifier id)
         {
-            RecoveryConfigProfileResource.ValidateResourceId(id);
             return new RecoveryConfigProfileResource(Client, id);
         }
 

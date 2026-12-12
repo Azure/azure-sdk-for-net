@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="ResourceProtectionState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ResourceProtectionState?(string value) => value == null ? null : new ResourceProtectionState(value);
+        public static implicit operator ResourceProtectionState?(string value) => value == null ? (ResourceProtectionState?)null : new ResourceProtectionState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

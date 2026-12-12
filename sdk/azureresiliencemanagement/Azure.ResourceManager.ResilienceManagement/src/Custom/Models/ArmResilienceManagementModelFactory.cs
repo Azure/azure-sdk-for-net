@@ -4,9 +4,18 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using Azure.Core;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
+    // Workaround for https://github.com/Azure/azure-sdk-for-net/issues/65628 (multi-level discriminated models):
+    // suppress the generated factory overloads that expose a redundant string workloadType parameter and
+    // provide clean overloads that bind each subtype's fixed WorkloadType discriminator, matching VmRecoveryConfig
+    // and FileShareRecoveryConfig.
+    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string), typeof(bool?))]
+    [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string))]
+    [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string))]
+    [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string))]
     public static partial class ArmResilienceManagementModelFactory
     {
         // Preserve the flattened factory API without coupling the two shared wire-model instances.
@@ -80,6 +89,129 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 drillType,
                 faultEligibility: default,
                 faultIneligibleReason: default);
+        }
+
+        /// <summary> Recovery configuration for a SQL database in an Azure virtual machine. </summary>
+        /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
+        /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
+        /// <param name="targetDirectoryForFileRestore"> The target directory location for restoring a database as files. </param>
+        /// <param name="targetVirtualMachineId"> The Azure resource identifier of the target virtual machine. </param>
+        /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
+        /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
+        /// <param name="instanceName"> The target database instance name. </param>
+        /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
+        /// <returns> A new <see cref="Models.SqlDatabaseInAzureVmRecoveryConfig"/> instance for mocking. </returns>
+        public static SqlDatabaseInAzureVmRecoveryConfig SqlDatabaseInAzureVmRecoveryConfig(
+            RecoveryType? recoveryType = default,
+            string targetNamePrefix = default,
+            string targetDirectoryForFileRestore = default,
+            ResourceIdentifier targetVirtualMachineId = default,
+            ResourceIdentifier targetVaultId = default,
+            OverwriteOptions? overwriteOption = default,
+            string instanceName = default,
+            bool? isNonRecoverable = default)
+        {
+            return new SqlDatabaseInAzureVmRecoveryConfig(
+                WorkloadType.SqlDatabaseInAzureVm,
+                default,
+                recoveryType,
+                targetNamePrefix,
+                targetDirectoryForFileRestore,
+                targetVirtualMachineId,
+                targetVaultId,
+                overwriteOption,
+                instanceName,
+                isNonRecoverable);
+        }
+
+        /// <summary> Recovery configuration for an SAP HANA workload. </summary>
+        /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
+        /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
+        /// <param name="targetDirectoryForFileRestore"> The target directory location for restoring a database as files. </param>
+        /// <param name="targetVirtualMachineId"> The Azure resource identifier of the target virtual machine. </param>
+        /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
+        /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
+        /// <param name="instanceName"> The target database instance name. </param>
+        /// <returns> A new <see cref="Models.SapHanaInAzureVmRecoveryConfig"/> instance for mocking. </returns>
+        public static SapHanaInAzureVmRecoveryConfig SapHanaInAzureVmRecoveryConfig(
+            RecoveryType? recoveryType = default,
+            string targetNamePrefix = default,
+            string targetDirectoryForFileRestore = default,
+            ResourceIdentifier targetVirtualMachineId = default,
+            ResourceIdentifier targetVaultId = default,
+            OverwriteOptions? overwriteOption = default,
+            string instanceName = default)
+        {
+            return new SapHanaInAzureVmRecoveryConfig(
+                WorkloadType.SapHanaInAzureVm,
+                default,
+                recoveryType,
+                targetNamePrefix,
+                targetDirectoryForFileRestore,
+                targetVirtualMachineId,
+                targetVaultId,
+                overwriteOption,
+                instanceName);
+        }
+
+        /// <summary> Recovery configuration for an SAP ASE workload. </summary>
+        /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
+        /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
+        /// <param name="targetDirectoryForFileRestore"> The target directory location for restoring a database as files. </param>
+        /// <param name="targetVirtualMachineId"> The Azure resource identifier of the target virtual machine. </param>
+        /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
+        /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
+        /// <param name="instanceName"> The target database instance name. </param>
+        /// <returns> A new <see cref="Models.SapAseInAzureVmRecoveryConfig"/> instance for mocking. </returns>
+        public static SapAseInAzureVmRecoveryConfig SapAseInAzureVmRecoveryConfig(
+            RecoveryType? recoveryType = default,
+            string targetNamePrefix = default,
+            string targetDirectoryForFileRestore = default,
+            ResourceIdentifier targetVirtualMachineId = default,
+            ResourceIdentifier targetVaultId = default,
+            OverwriteOptions? overwriteOption = default,
+            string instanceName = default)
+        {
+            return new SapAseInAzureVmRecoveryConfig(
+                WorkloadType.SapAseInAzureVm,
+                default,
+                recoveryType,
+                targetNamePrefix,
+                targetDirectoryForFileRestore,
+                targetVirtualMachineId,
+                targetVaultId,
+                overwriteOption,
+                instanceName);
+        }
+
+        /// <summary> Recovery configuration for an Oracle workload. </summary>
+        /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
+        /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
+        /// <param name="targetDirectoryForFileRestore"> The target directory location for restoring a database as files. </param>
+        /// <param name="targetVirtualMachineId"> The Azure resource identifier of the target virtual machine. </param>
+        /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
+        /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
+        /// <param name="instanceName"> The target database instance name. </param>
+        /// <returns> A new <see cref="Models.OracleInAzureVmRecoveryConfig"/> instance for mocking. </returns>
+        public static OracleInAzureVmRecoveryConfig OracleInAzureVmRecoveryConfig(
+            RecoveryType? recoveryType = default,
+            string targetNamePrefix = default,
+            string targetDirectoryForFileRestore = default,
+            ResourceIdentifier targetVirtualMachineId = default,
+            ResourceIdentifier targetVaultId = default,
+            OverwriteOptions? overwriteOption = default,
+            string instanceName = default)
+        {
+            return new OracleInAzureVmRecoveryConfig(
+                WorkloadType.OracleInAzureVm,
+                default,
+                recoveryType,
+                targetNamePrefix,
+                targetDirectoryForFileRestore,
+                targetVirtualMachineId,
+                targetVaultId,
+                overwriteOption,
+                instanceName);
         }
     }
 }

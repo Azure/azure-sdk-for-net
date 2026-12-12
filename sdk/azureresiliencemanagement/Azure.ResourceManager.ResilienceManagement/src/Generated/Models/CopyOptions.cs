@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="CopyOptions"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CopyOptions?(string value) => value == null ? null : new CopyOptions(value);
+        public static implicit operator CopyOptions?(string value) => value == null ? (CopyOptions?)null : new CopyOptions(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

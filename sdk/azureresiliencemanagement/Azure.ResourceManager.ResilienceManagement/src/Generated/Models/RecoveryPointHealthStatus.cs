@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="RecoveryPointHealthStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RecoveryPointHealthStatus?(string value) => value == null ? null : new RecoveryPointHealthStatus(value);
+        public static implicit operator RecoveryPointHealthStatus?(string value) => value == null ? (RecoveryPointHealthStatus?)null : new RecoveryPointHealthStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

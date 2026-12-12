@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="IsoDuration"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IsoDuration?(string value) => value == null ? null : new IsoDuration(value);
+        public static implicit operator IsoDuration?(string value) => value == null ? (IsoDuration?)null : new IsoDuration(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

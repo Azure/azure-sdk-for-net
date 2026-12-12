@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="WorkloadType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WorkloadType?(string value) => value == null ? null : new WorkloadType(value);
+        public static implicit operator WorkloadType?(string value) => value == null ? (WorkloadType?)null : new WorkloadType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

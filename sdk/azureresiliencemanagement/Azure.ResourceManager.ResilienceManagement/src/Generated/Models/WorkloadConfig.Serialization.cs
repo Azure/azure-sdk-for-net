@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary>
     /// Workload-specific recovery configuration.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FileShareRecoveryConfig"/> and <see cref="VmRecoveryConfig"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatabaseRecoveryConfig"/>, <see cref="FileShareRecoveryConfig"/>, and <see cref="VmRecoveryConfig"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownWorkloadConfig))]
     public abstract partial class WorkloadConfig : IJsonModel<WorkloadConfig>
@@ -116,27 +116,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeWorkloadConfig(document.RootElement, options);
-        }
-
-        /// <param name="element"> The JSON element to deserialize. </param>
-        /// <param name="options"> The client options for reading and writing models. </param>
-        internal static WorkloadConfig DeserializeWorkloadConfig(JsonElement element, ModelReaderWriterOptions options)
-        {
-            if (element.ValueKind == JsonValueKind.Null)
-            {
-                return null;
-            }
-            if (element.TryGetProperty("workloadType"u8, out JsonElement discriminator))
-            {
-                switch (discriminator.GetString())
-                {
-                    case "AzureFileShare":
-                        return FileShareRecoveryConfig.DeserializeFileShareRecoveryConfig(element, options);
-                    case "AzureVm":
-                        return VmRecoveryConfig.DeserializeVmRecoveryConfig(element, options);
-                }
-            }
-            return UnknownWorkloadConfig.DeserializeUnknownWorkloadConfig(element, options);
         }
     }
 }

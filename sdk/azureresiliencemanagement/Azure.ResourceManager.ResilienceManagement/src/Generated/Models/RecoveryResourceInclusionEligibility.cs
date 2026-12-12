@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="RecoveryResourceInclusionEligibility"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RecoveryResourceInclusionEligibility?(string value) => value == null ? null : new RecoveryResourceInclusionEligibility(value);
+        public static implicit operator RecoveryResourceInclusionEligibility?(string value) => value == null ? (RecoveryResourceInclusionEligibility?)null : new RecoveryResourceInclusionEligibility(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="ResourceInclusionDisabledReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ResourceInclusionDisabledReason?(string value) => value == null ? null : new ResourceInclusionDisabledReason(value);
+        public static implicit operator ResourceInclusionDisabledReason?(string value) => value == null ? (ResourceInclusionDisabledReason?)null : new ResourceInclusionDisabledReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

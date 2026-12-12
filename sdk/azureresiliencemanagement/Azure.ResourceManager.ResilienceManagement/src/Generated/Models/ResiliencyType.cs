@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="ResiliencyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ResiliencyType?(string value) => value == null ? null : new ResiliencyType(value);
+        public static implicit operator ResiliencyType?(string value) => value == null ? (ResiliencyType?)null : new ResiliencyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

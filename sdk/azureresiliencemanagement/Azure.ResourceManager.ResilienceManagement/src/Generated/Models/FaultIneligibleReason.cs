@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Converts a string to a <see cref="FaultIneligibleReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FaultIneligibleReason?(string value) => value == null ? null : new FaultIneligibleReason(value);
+        public static implicit operator FaultIneligibleReason?(string value) => value == null ? (FaultIneligibleReason?)null : new FaultIneligibleReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
