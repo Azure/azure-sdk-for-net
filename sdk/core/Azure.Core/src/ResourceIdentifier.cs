@@ -5,12 +5,15 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Azure.Core
 {
     /// <summary>
     /// An Azure Resource Manager resource identifier.
     /// </summary>
+    [JsonConverter(typeof(ResourceIdentifierJsonConverter))]
+    [TypeConverter(typeof(ResourceIdentifierTypeConverter))]     
     public sealed class ResourceIdentifier : IEquatable<ResourceIdentifier>, IComparable<ResourceIdentifier>
     {
         private enum SpecialType
