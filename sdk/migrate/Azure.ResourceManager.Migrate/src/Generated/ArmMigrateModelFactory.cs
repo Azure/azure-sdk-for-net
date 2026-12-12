@@ -825,11 +825,11 @@ namespace Azure.ResourceManager.Migrate.Models
             return new MigrateRunbookWorkstreamSplitContent(sourceWorkstreamId, (stepIds ?? new ChangeTrackingList<string>()).ToList(), displayName, default);
         }
 
-        /// <param name="migrateRunbookExecutionPatchStatus"> Updated status for runbook execution. </param>
+        /// <param name="status"> Updated status for runbook execution. </param>
         /// <returns> A new <see cref="Models.MigrateRunbookExecutionPatch"/> instance for mocking. </returns>
-        public static MigrateRunbookExecutionPatch MigrateRunbookExecutionPatch(string migrateRunbookExecutionPatchStatus = default)
+        public static MigrateRunbookExecutionPatch MigrateRunbookExecutionPatch(string status = default)
         {
-            return new MigrateRunbookExecutionPatch(migrateRunbookExecutionPatchStatus is null ? default : new MigrateRunbookExecutionPatchProperties(migrateRunbookExecutionPatchStatus, default), default);
+            return new MigrateRunbookExecutionPatch(status is null ? default : new MigrateRunbookExecutionPatchProperties(status, default), default);
         }
 
         /// <summary> Request payload for runbook execution actions. </summary>

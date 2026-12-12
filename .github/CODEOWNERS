@@ -771,6 +771,12 @@
 # ServiceLabel: %Large Instance %Mgmt
 # ServiceOwners:                                                   @8Gitbrix
 
+# PRLabel: %Migrate %Mgmt
+/sdk/migrate/                                                      @ArcturusZhang @ArthurMa1978
+
+# ServiceLabel: %Migrate %Mgmt
+# ServiceOwners:                                                   @ArcturusZhang @ArthurMa1978
+
 # PRLabel: %Migration Assessment
 /sdk/migrationassessment/Azure.ResourceManager.*/                  @srilipta-swain
 

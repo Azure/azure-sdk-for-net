@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.Migrate.Models
             {
                 throw new FormatException($"The model {nameof(MigrateRunbookExecutionPatch)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Properties))
+            if (Optional.IsDefined(StatusProperties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue(StatusProperties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Migrate.Models
             {
                 return null;
             }
-            MigrateRunbookExecutionPatchProperties properties = default;
+            MigrateRunbookExecutionPatchProperties statusProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    properties = MigrateRunbookExecutionPatchProperties.DeserializeMigrateRunbookExecutionPatchProperties(prop.Value, options);
+                    statusProperties = MigrateRunbookExecutionPatchProperties.DeserializeMigrateRunbookExecutionPatchProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MigrateRunbookExecutionPatch(properties, additionalBinaryDataProperties);
+            return new MigrateRunbookExecutionPatch(statusProperties, additionalBinaryDataProperties);
         }
     }
 }

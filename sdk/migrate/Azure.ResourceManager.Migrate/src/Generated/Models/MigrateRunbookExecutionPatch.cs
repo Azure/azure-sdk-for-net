@@ -22,31 +22,31 @@ namespace Azure.ResourceManager.Migrate.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="MigrateRunbookExecutionPatch"/>. </summary>
-        /// <param name="properties"> Properties to update on the runbook execution. </param>
+        /// <param name="statusProperties"> Properties to update on the runbook execution. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrateRunbookExecutionPatch(MigrateRunbookExecutionPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrateRunbookExecutionPatch(MigrateRunbookExecutionPatchProperties statusProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Properties = properties;
+            StatusProperties = statusProperties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties to update on the runbook execution. </summary>
-        internal MigrateRunbookExecutionPatchProperties Properties { get; set; }
+        internal MigrateRunbookExecutionPatchProperties StatusProperties { get; set; }
 
         /// <summary> Updated status for runbook execution. </summary>
-        public string MigrateRunbookExecutionPatchStatus
+        public string Status
         {
             get
             {
-                return Properties is null ? default : Properties.Status;
+                return StatusProperties is null ? default : StatusProperties.Status;
             }
             set
             {
-                if (Properties is null)
+                if (StatusProperties is null)
                 {
-                    Properties = new MigrateRunbookExecutionPatchProperties();
+                    StatusProperties = new MigrateRunbookExecutionPatchProperties();
                 }
-                Properties.Status = value;
+                StatusProperties.Status = value;
             }
         }
     }
