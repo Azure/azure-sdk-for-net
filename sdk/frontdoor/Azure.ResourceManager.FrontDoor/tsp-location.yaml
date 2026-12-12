@@ -1,4 +1,6 @@
 directory: specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor
-commit: 1e62aeba356e2b7428ac7c86451e10a64362bc45
+commit: 4575cb2d38cb23b292a2d7abd9867de10fb63c1b
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

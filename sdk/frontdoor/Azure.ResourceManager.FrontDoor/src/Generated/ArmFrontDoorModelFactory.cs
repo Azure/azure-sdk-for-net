@@ -801,23 +801,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
             return new FrontDoorTimeSeriesDataPoint(dateTimeUtc, value, default);
         }
 
-        /// <param name="provisioningState"> Provisioning state of the managed rule set. </param>
-        /// <param name="ruleSetId"> Id of the managed rule set. </param>
-        /// <param name="ruleSetType"> Type of the managed rule set. </param>
-        /// <param name="ruleSetVersion"> Version of the managed rule set type. </param>
-        /// <param name="ruleGroups"> Rule groups of the managed rule set. </param>
-        /// <returns> A new <see cref="Models.ManagedRuleSetDefinition"/> instance for mocking. </returns>
-        public static ManagedRuleSetDefinition ManagedRuleSetDefinition(string provisioningState = default, string ruleSetId = default, string ruleSetType = default, string ruleSetVersion = default, IEnumerable<ManagedRuleGroupDefinition> ruleGroups = default)
-        {
-            return new ManagedRuleSetDefinition(provisioningState is null && ruleSetId is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(
-                provisioningState,
-                ruleSetId,
-                ruleSetType,
-                ruleSetVersion,
-                (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(),
-                default), default);
-        }
-
         /// <summary> Describes a managed rule group. </summary>
         /// <param name="ruleGroupName"> Name of the managed rule group. </param>
         /// <param name="description"> Description of the managed rule group. </param>
@@ -836,8 +819,9 @@ namespace Azure.ResourceManager.FrontDoor.Models
         /// <param name="defaultAction"> Describes the default action to be applied when the managed rule matches. </param>
         /// <param name="defaultSensitivity"> Describes the default sensitivity to be applied when the managed rule matches. </param>
         /// <param name="description"> Describes the functionality of the managed rule. </param>
+        /// <param name="paranoiaLevel"> Describes the paranoia level of the managed rule. Applicable only for DRS rules. Omitted for Bot Manager, DDoS, and AI rules. </param>
         /// <returns> A new <see cref="Models.ManagedRuleDefinition"/> instance for mocking. </returns>
-        public static ManagedRuleDefinition ManagedRuleDefinition(string ruleId = default, ManagedRuleEnabledState? defaultState = default, RuleMatchActionType? defaultAction = default, FrontDoorSensitivityType? defaultSensitivity = default, string description = default)
+        public static ManagedRuleDefinition ManagedRuleDefinition(string ruleId = default, ManagedRuleEnabledState? defaultState = default, RuleMatchActionType? defaultAction = default, FrontDoorSensitivityType? defaultSensitivity = default, string description = default, FrontDoorParanoiaLevel? paranoiaLevel = default)
         {
             return new ManagedRuleDefinition(
                 ruleId,
@@ -845,6 +829,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 defaultAction,
                 defaultSensitivity,
                 description,
+                paranoiaLevel,
                 default);
         }
 
@@ -1084,29 +1069,24 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 default), default);
         }
 
-        /// <summary> Describes the a managed rule set definition. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="provisioningState"> Provisioning state of the managed rule set. </param>
-        /// <param name="ruleSetId"> Id of the managed rule set. </param>
-        /// <param name="ruleSetType"> Type of the managed rule set. </param>
-        /// <param name="ruleSetVersion"> Version of the managed rule set type. </param>
-        /// <param name="ruleGroups"> Rule groups of the managed rule set. </param>
-        /// <returns> A new <see cref="Models.ManagedRuleSetDefinition"/> instance for mocking. </returns>
+        /// <summary> Describes a managed rule definition. </summary>
+        /// <param name="ruleId"> Identifier for the managed rule. </param>
+        /// <param name="defaultState"> Describes the default state for the managed rule. </param>
+        /// <param name="defaultAction"> Describes the default action to be applied when the managed rule matches. </param>
+        /// <param name="defaultSensitivity"> Describes the default sensitivity to be applied when the managed rule matches. </param>
+        /// <param name="description"> Describes the functionality of the managed rule. </param>
+        /// <returns> A new <see cref="Models.ManagedRuleDefinition"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ManagedRuleSetDefinition ManagedRuleSetDefinition(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string provisioningState, string ruleSetId, string ruleSetType, string ruleSetVersion, IEnumerable<ManagedRuleGroupDefinition> ruleGroups)
+        public static ManagedRuleDefinition ManagedRuleDefinition(string ruleId, ManagedRuleEnabledState? defaultState, RuleMatchActionType? defaultAction, FrontDoorSensitivityType? defaultSensitivity, string description)
         {
-            return new ManagedRuleSetDefinition(provisioningState is null && ruleSetId is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(
-                provisioningState,
-                ruleSetId,
-                ruleSetType,
-                ruleSetVersion,
-                (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(),
-                default), default);
+            return new ManagedRuleDefinition(
+                ruleId,
+                defaultState,
+                defaultAction,
+                defaultSensitivity,
+                description,
+                default,
+                default);
         }
 
         /// <summary> Defines web application firewall policy. </summary>
@@ -1157,6 +1137,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 defaultAction,
                 default,
                 description,
+                default,
                 default);
         }
 
