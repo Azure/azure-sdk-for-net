@@ -23,14 +23,14 @@ public sealed class VoiceSessionRejectedMessage : VoiceOutboundMessage
     /// <summary>Initializes a readiness rejection.</summary>
     public VoiceSessionRejectedMessage(
         string code,
-        bool retriable,
+        bool isRetriable,
         string? message = null,
         string? id = null,
         DateTimeOffset? timestamp = null)
         : base("session.rejected", id, timestamp)
     {
         Code = code;
-        Retriable = retriable;
+        IsRetriable = isRetriable;
         Message = message;
     }
 
@@ -38,7 +38,7 @@ public sealed class VoiceSessionRejectedMessage : VoiceOutboundMessage
     public string Code { get; }
 
     /// <summary>Gets whether retry may succeed without deployment changes.</summary>
-    public bool Retriable { get; }
+    public bool IsRetriable { get; }
 
     /// <summary>Gets optional sanitized diagnostic detail.</summary>
     public string? Message { get; }
@@ -52,7 +52,7 @@ public sealed class VoiceResponseCreatedMessage : VoiceOutboundMessage
     public VoiceResponseCreatedMessage(
         string responseId,
         IEnumerable<string>? inReplyTo = null,
-        int? admissionTimeoutMs = null,
+        TimeSpan? admissionTimeout = null,
         string? supersedeKey = null,
         string? id = null,
         DateTimeOffset? timestamp = null)
@@ -60,7 +60,7 @@ public sealed class VoiceResponseCreatedMessage : VoiceOutboundMessage
     {
         ResponseId = responseId;
         InReplyTo = inReplyTo is null ? null : VoiceModelHelpers.CopyStrings(inReplyTo, nameof(inReplyTo));
-        AdmissionTimeoutMs = admissionTimeoutMs;
+        AdmissionTimeout = admissionTimeout;
         SupersedeKey = supersedeKey;
     }
 
@@ -71,7 +71,7 @@ public sealed class VoiceResponseCreatedMessage : VoiceOutboundMessage
     public IReadOnlyList<string>? InReplyTo { get; }
 
     /// <summary>Gets the optional proactive admission timeout.</summary>
-    public int? AdmissionTimeoutMs { get; }
+    public TimeSpan? AdmissionTimeout { get; }
 
     /// <summary>Gets the optional proactive supersession key.</summary>
     public string? SupersedeKey { get; }
@@ -164,6 +164,35 @@ public sealed class VoiceResponseOutputTextDoneMessage : VoiceOutboundMessage
 
     /// <summary>Gets an optional Voice Live synthesis merge patch.</summary>
     public BinaryData? Voice { get; }
+}
+
+/// <summary>Completes one non-audio application-data output item.</summary>
+[Experimental("AAAS001")]
+public sealed class VoiceResponseOutputDataDoneMessage : VoiceOutboundMessage
+{
+    /// <summary>Initializes a complete data item, copying the supplied JSON bytes.</summary>
+    public VoiceResponseOutputDataDoneMessage(
+        string responseId,
+        string itemId,
+        BinaryData data,
+        string? id = null,
+        DateTimeOffset? timestamp = null)
+        : base("response.output_data.done", id, timestamp)
+    {
+        ArgumentNullException.ThrowIfNull(data);
+        ResponseId = responseId;
+        ItemId = itemId;
+        Data = VoiceModelHelpers.CopyBinaryData(data)!;
+    }
+
+    /// <summary>Gets the owning response identifier.</summary>
+    public string ResponseId { get; }
+
+    /// <summary>Gets the output item identifier.</summary>
+    public string ItemId { get; }
+
+    /// <summary>Gets the application JSON object.</summary>
+    public BinaryData Data { get; }
 }
 
 /// <summary>Explicitly completes normal response generation.</summary>

@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ComputeLimit
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ComputeLimitGuestSubscriptionData, ComputeLimitGuestSubscriptionResource>(new ComputeLimitGuestSubscriptionDataAsyncCollectionResultOfT(_guestSubscriptionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "ComputeLimitGuestSubscriptionCollection.GetAll"), data => new ComputeLimitGuestSubscriptionResource(Client, data));
+            return new AsyncPageableWrapper<ComputeLimitGuestSubscriptionData, ComputeLimitGuestSubscriptionResource>(new GuestSubscriptions.GetBySubscriptionLocationResourceAsyncCollectionResultOfT(_guestSubscriptionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "ComputeLimitGuestSubscriptionCollection.GetAll"), data => new ComputeLimitGuestSubscriptionResource(Client, data));
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.ComputeLimit
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ComputeLimitGuestSubscriptionData, ComputeLimitGuestSubscriptionResource>(new ComputeLimitGuestSubscriptionDataCollectionResultOfT(_guestSubscriptionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "ComputeLimitGuestSubscriptionCollection.GetAll"), data => new ComputeLimitGuestSubscriptionResource(Client, data));
+            return new PageableWrapper<ComputeLimitGuestSubscriptionData, ComputeLimitGuestSubscriptionResource>(new GuestSubscriptions.GetBySubscriptionLocationResourceCollectionResultOfT(_guestSubscriptionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "ComputeLimitGuestSubscriptionCollection.GetAll"), data => new ComputeLimitGuestSubscriptionResource(Client, data));
         }
 
         /// <summary>

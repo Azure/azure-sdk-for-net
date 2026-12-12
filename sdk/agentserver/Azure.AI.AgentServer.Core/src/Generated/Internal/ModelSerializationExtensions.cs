@@ -9,13 +9,14 @@ using System;
 using System.Buffers;
 using System.Buffers.Text;
 using System.ClientModel.Primitives;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     internal static partial class ModelSerializationExtensions
     {
@@ -302,7 +303,7 @@ namespace Azure.AI.AgentServer.Core.Storage
                     }
                     writer.WriteEndObject();
                     break;
-                case IEnumerable<object> objectEnumerable:
+                case IEnumerable objectEnumerable:
                     writer.WriteStartArray();
                     foreach (var item in objectEnumerable)
                     {

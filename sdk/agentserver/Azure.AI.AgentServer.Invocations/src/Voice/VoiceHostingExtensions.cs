@@ -10,7 +10,7 @@ namespace Azure.AI.AgentServer.Invocations.Voice;
 
 /// <summary>Registration extensions for the typed Voice event relay.</summary>
 /// <remarks>
-/// Typed Voice registration exposes both <c>/conversation_engine</c> and the
+/// Typed Voice registration exposes both <c>/voice_conversation_engine</c> and the
 /// existing <c>/invocations_ws</c> route when Invocations routes are mapped.
 /// Hosted agent protocol declarations are configured separately.
 /// </remarks>
@@ -19,8 +19,7 @@ public static class VoiceHostingExtensions
 {
     /// <summary>Registers one Voice handler in a manually composed service collection.</summary>
     public static IServiceCollection AddVoice<THandler>(
-        this IServiceCollection services,
-        Action<InvocationsServerOptions>? configure = null)
+        this IServiceCollection services)
         where THandler : VoiceHandler
     {
         ArgumentNullException.ThrowIfNull(services);
@@ -32,7 +31,7 @@ public static class VoiceHostingExtensions
         }
 
         VoiceTracingRegistration.Add(services);
-        services.AddInvocationsServer(configure);
+        services.AddInvocationsServer();
         // Factory aliases capture disposable results independently, so THandler needs one DI owner.
         var marker = new VoiceRegistrationMarker(typeof(VoiceHandlerAdapter<THandler>));
         services.AddScoped<InvocationWebSocketHandler, THandler>();
@@ -47,12 +46,11 @@ public static class VoiceHostingExtensions
 
     /// <summary>Registers the typed Voice relay with an AgentServer builder.</summary>
     public static AgentHostBuilder AddVoice<THandler>(
-        this AgentHostBuilder builder,
-        Action<InvocationsServerOptions>? configure = null)
+        this AgentHostBuilder builder)
         where THandler : VoiceHandler
     {
         ArgumentNullException.ThrowIfNull(builder);
-        builder.Services.AddVoice<THandler>(configure);
+        builder.Services.AddVoice<THandler>();
         builder.RegisterProtocol("Voice", endpoints => endpoints.MapInvocationsServer());
         return builder;
     }

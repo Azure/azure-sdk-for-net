@@ -1,14 +1,17 @@
 # Release History
 
-## 1.6.0-beta.2 (Unreleased)
+## 1.6.0 (2026-12-10)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Upgraded the default API version to `2026-07-15`.
+- Added `BackupRetentionLockExpiresOn` to account backup policies.
+- Added `IsPerPartitionAutomaticFailoverEnabled` to account data, create/update content, and patches.
+- Added `CosmosDBThroughputBucket` and `ThroughputBuckets` to throughput settings.
 
 ### Other Changes
+
+- Removed APIs introduced only in preview releases that are not available in the stable `2026-07-15` API version.
 
 ## 1.6.0-beta.1 (2026-09-22)
 

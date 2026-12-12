@@ -1,14 +1,19 @@
 # Sample Voice 1: Typed Voice relay
 
 This sample implements the Voice Live Bridge Protocol 1.0 as a typed event relay
-over `/conversation_engine` and the existing `/invocations_ws` endpoint. The
+over `/voice_conversation_engine` and the existing `/invocations_ws` endpoint. The
 handler explicitly acknowledges startup, creates every response and output ID,
 and owns cancellation for its response tasks.
 
+Caller interruptions arrive as `user.barge_in`, dispatched to `OnUserBargeInAsync` with a `VoiceUserBargeInEvent`. Voice Live senders must use the same event contract. Interruption cancellation and the `heard_text` snapshot are unchanged.
+
 ## Prerequisites
 
+This sample requires `Azure.AI.AgentServer.Invocations` version `1.0.0` or later,
+which contains `VoiceUserBargeInEvent`, `OnUserBargeInAsync`, and the CE route.
+
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Declare Voice support
@@ -32,7 +37,7 @@ code, and declare the following in the hosted agent definition instead:
 
 ```json
 "protocol_versions": [
-  { "protocol": "conversation_engine", "version": "1.0.0" }
+  { "protocol": "voice_conversation_engine", "version": "1.0.0" }
 ]
 ```
 
@@ -52,7 +57,7 @@ legacy deployments can keep their startup code, manifest, and metadata unchanged
 
 ## Implement the handler
 
-The typed Voice relay is experimental and may change or be removed. To use any of its APIs, suppress the `AAAS001` warning:
+The typed Voice relay is experimental and may change or be removed. Its `AAAS001` diagnostic is a compile-time error unless suppressed:
 
 ```C#
 #pragma warning disable AAAS001
@@ -75,7 +80,7 @@ public class VoiceSupportHandler : VoiceHandler
         if (!string.Equals(start.ProtocolVersion, "1.0", StringComparison.Ordinal))
         {
             return session.SendAsync(
-                new VoiceSessionRejectedMessage("protocol_mismatch", retriable: false),
+                new VoiceSessionRejectedMessage("protocol_mismatch", isRetriable: false),
                 cancellationToken);
         }
 
@@ -135,9 +140,9 @@ public class VoiceSupportHandler : VoiceHandler
             generation);
     }
 
-    protected override Task OnBargeInAsync(
+    protected override Task OnUserBargeInAsync(
         VoiceSession session,
-        VoiceBargeInEvent bargeIn,
+        VoiceUserBargeInEvent bargeIn,
         CancellationToken cancellationToken)
     {
         CancelGeneration(bargeIn.ResponseId, VoiceTurnOutcome.Cancelled);

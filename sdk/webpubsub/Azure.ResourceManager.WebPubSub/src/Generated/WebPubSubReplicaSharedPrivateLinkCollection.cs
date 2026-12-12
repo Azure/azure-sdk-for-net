@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WebPubSub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebPubSubSharedPrivateLinkData, WebPubSubReplicaSharedPrivateLinkResource>(new WebPubSubSharedPrivateLinkDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<WebPubSubSharedPrivateLinkData, WebPubSubReplicaSharedPrivateLinkResource>(new SharedPrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _sharedPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.WebPubSub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebPubSubSharedPrivateLinkData, WebPubSubReplicaSharedPrivateLinkResource>(new WebPubSubSharedPrivateLinkData0CollectionResultOfT(
+            return new PageableWrapper<WebPubSubSharedPrivateLinkData, WebPubSubReplicaSharedPrivateLinkResource>(new SharedPrivateLinkResources.GetAllCollectionResultOfT(
                 _sharedPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

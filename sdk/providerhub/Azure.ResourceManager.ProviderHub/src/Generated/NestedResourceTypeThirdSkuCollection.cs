@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.ProviderHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResourceTypeSkuData, NestedResourceTypeThirdSkuResource>(new ResourceTypeSkuDataAsync2CollectionResultOfT(
+            return new AsyncPageableWrapper<ResourceTypeSkuData, NestedResourceTypeThirdSkuResource>(new NestedResourceTypeThirdSku.GetByResourceTypeRegistrationsNestedResourceTypeThirdAsyncCollectionResultOfT(
                 _nestedResourceTypeThirdSkuRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Parent.Name,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ProviderHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResourceTypeSkuData, NestedResourceTypeThirdSkuResource>(new ResourceTypeSkuData2CollectionResultOfT(
+            return new PageableWrapper<ResourceTypeSkuData, NestedResourceTypeThirdSkuResource>(new NestedResourceTypeThirdSku.GetByResourceTypeRegistrationsNestedResourceTypeThirdCollectionResultOfT(
                 _nestedResourceTypeThirdSkuRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Parent.Name,

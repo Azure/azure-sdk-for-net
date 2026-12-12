@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Updated the default API version to `2026-04-01` and added corresponding `ResourceVersions.V2026_04_01` constants.
+- Added `Asn` and `Ja4` values to `FrontDoorWebApplicationFirewallPolicyGroupByVariableName`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

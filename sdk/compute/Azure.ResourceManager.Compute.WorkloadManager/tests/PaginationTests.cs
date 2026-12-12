@@ -18,9 +18,9 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
         private static IEnumerable<TestCaseData> CancellationCases()
         {
             foreach (string list in new[] { "Bindings", "Links", "Capabilities", "ResourceGroup", "Subscription" })
-            foreach (bool pages in new[] { false, true })
-            foreach (string mode in new[] { "Method", "Enumeration", "BothMethod", "BothEnumeration" })
-                yield return new TestCaseData(list, pages, mode);
+                foreach (bool pages in new[] { false, true })
+                    foreach (string mode in new[] { "Method", "Enumeration", "BothMethod", "BothEnumeration" })
+                        yield return new TestCaseData(list, pages, mode);
         }
 
         [TestCaseSource(nameof(CancellationCases))]
@@ -69,11 +69,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
 
             if (isAsync)
             {
-                await foreach (var item in subscription.GetWorkloadSpacesAsync()) { }
+                await foreach (var item in subscription.GetWorkloadSpacesAsync())
+                { }
             }
             else
             {
-                foreach (var item in subscription.GetWorkloadSpaces()) { }
+                foreach (var item in subscription.GetWorkloadSpaces())
+                { }
             }
 
             Assert.That(transport.Requests, Has.Count.EqualTo(2));
@@ -99,11 +101,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
         {
             if (pages)
             {
-                await foreach (var page in source.AsPages().WithCancellation(token)) { }
+                await foreach (var page in source.AsPages().WithCancellation(token))
+                { }
             }
             else
             {
-                await foreach (var item in source.WithCancellation(token)) { }
+                await foreach (var item in source.WithCancellation(token))
+                { }
             }
         }
     }

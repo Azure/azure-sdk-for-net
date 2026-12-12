@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             {
                 CancellationToken = cancellationToken
             };
-            return new SkuDetailsAsyncCollectionResultOfT(
+            return new Capacities.GetSkusForCapacityAsyncCollectionResultOfT(
                 _capacitiesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             {
                 CancellationToken = cancellationToken
             };
-            return new SkuDetailsCollectionResultOfT(
+            return new Capacities.GetSkusForCapacityCollectionResultOfT(
                 _capacitiesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

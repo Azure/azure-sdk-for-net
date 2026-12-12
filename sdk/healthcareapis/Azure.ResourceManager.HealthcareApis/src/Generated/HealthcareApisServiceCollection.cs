@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new HealthcareApisServiceDataAsyncCollectionResultOfT(_servicesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisServiceCollection.GetAll"), data => new HealthcareApisServiceResource(Client, data));
+            return new AsyncPageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new Services.GetByResourceGroupAsyncCollectionResultOfT(_servicesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisServiceCollection.GetAll"), data => new HealthcareApisServiceResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new HealthcareApisServiceDataCollectionResultOfT(_servicesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisServiceCollection.GetAll"), data => new HealthcareApisServiceResource(Client, data));
+            return new PageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new Services.GetByResourceGroupCollectionResultOfT(_servicesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisServiceCollection.GetAll"), data => new HealthcareApisServiceResource(Client, data));
         }
 
         /// <summary>

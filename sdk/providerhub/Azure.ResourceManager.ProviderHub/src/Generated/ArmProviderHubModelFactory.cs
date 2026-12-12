@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="asyncOperationPollingRules"> The async operation polling rules. </param>
         /// <param name="serviceTreeInfos"></param>
         /// <returns> A new <see cref="Models.ProviderResourceType"/> instance for mocking. </returns>
-        public static ProviderResourceType ProviderResourceType(string name, ResourceRoutingType? routingType, AdditionalOptionResourceType? additionalOptions, CrossTenantTokenValidation? crossTenantTokenValidation, ResourceValidation? resourceValidation, IEnumerable<string> allowedUnauthorizedActions, IEnumerable<AllowedUnauthorizedActionsExtension> allowedUnauthorizedActionsExtensions, IEnumerable<AuthorizationActionMapping> authorizationActionMappings, IEnumerable<LinkedAccessCheck> linkedAccessChecks, string defaultApiVersion, IEnumerable<LoggingRule> loggingRules, IEnumerable<ThrottlingRule> throttlingRules, IEnumerable<ResourceProviderEndpoint> endpoints, MarketplaceType? marketplaceType, IdentityManagementType? managementType, BinaryData metadata, IEnumerable<string> requiredFeatures, FeaturesPolicy? requiredFeaturesPolicy, IEnumerable<ProviderSubscriptionStateRule> subscriptionStateRules, ProviderRequestHeaderOptions requestHeaderOptions, string skuLink, IEnumerable<string> disallowedActionVerbs, TemplateDeploymentPolicy templateDeploymentPolicy, IEnumerable<ProviderHubExtendedLocationOptions> extendedLocations, IEnumerable<LinkedOperationRule> linkedOperationRules, ManifestResourceDeletionPolicy? resourceDeletionPolicy, IEnumerable<ResourceDeletionPolicyAndProperties> resourceDeletionPolicies, ProviderQuotaRule quotaRule, IEnumerable<ProviderNotification> notifications, IEnumerable<LinkedNotificationRule> linkedNotificationRules, AsyncOperationPollingRules asyncOperationPollingRules, IEnumerable<ServiceTreeInfo> serviceTreeInfos)
+        public static ProviderResourceType ProviderResourceType(string name = default, ResourceRoutingType? routingType = default, AdditionalOptionResourceType? additionalOptions = default, CrossTenantTokenValidation? crossTenantTokenValidation = default, ResourceValidation? resourceValidation = default, IEnumerable<string> allowedUnauthorizedActions = default, IEnumerable<AllowedUnauthorizedActionsExtension> allowedUnauthorizedActionsExtensions = default, IEnumerable<AuthorizationActionMapping> authorizationActionMappings = default, IEnumerable<LinkedAccessCheck> linkedAccessChecks = default, string defaultApiVersion = default, IEnumerable<LoggingRule> loggingRules = default, IEnumerable<ThrottlingRule> throttlingRules = default, IEnumerable<ResourceProviderEndpoint> endpoints = default, MarketplaceType? marketplaceType = default, IdentityManagementType? managementType = default, BinaryData metadata = default, IEnumerable<string> requiredFeatures = default, FeaturesPolicy? requiredFeaturesPolicy = default, IEnumerable<ProviderSubscriptionStateRule> subscriptionStateRules = default, ProviderRequestHeaderOptions requestHeaderOptions = default, string skuLink = default, IEnumerable<string> disallowedActionVerbs = default, TemplateDeploymentPolicy templateDeploymentPolicy = default, IEnumerable<ProviderHubExtendedLocationOptions> extendedLocations = default, IEnumerable<LinkedOperationRule> linkedOperationRules = default, ManifestResourceDeletionPolicy? resourceDeletionPolicy = default, IEnumerable<ResourceDeletionPolicyAndProperties> resourceDeletionPolicies = default, ProviderQuotaRule quotaRule = default, IEnumerable<ProviderNotification> notifications = default, IEnumerable<LinkedNotificationRule> linkedNotificationRules = default, AsyncOperationPollingRules asyncOperationPollingRules = default, IEnumerable<ServiceTreeInfo> serviceTreeInfos = default)
         {
             allowedUnauthorizedActions ??= new ChangeTrackingList<string>();
             allowedUnauthorizedActionsExtensions ??= new ChangeTrackingList<AllowedUnauthorizedActionsExtension>();
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="linkedType"> The linked type. </param>
         /// <param name="options"> The options for the linked access check. </param>
         /// <returns> A new <see cref="Models.LinkedAccessCheck"/> instance for mocking. </returns>
-        public static LinkedAccessCheck LinkedAccessCheck(string actionName, string linkedProperty, string linkedAction, string linkedActionVerb, string linkedType, LinkedAccessCheckOption? options)
+        public static LinkedAccessCheck LinkedAccessCheck(string actionName = default, string linkedProperty = default, string linkedAction = default, string linkedActionVerb = default, string linkedType = default, LinkedAccessCheckOption? options = default)
         {
             return new LinkedAccessCheck(
                 actionName,
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="interval"> The interval. </param>
         /// <param name="bucketSize"> The bucket size. </param>
         /// <returns> A new <see cref="Models.ThrottlingMetric"/> instance for mocking. </returns>
-        public static ThrottlingMetric ThrottlingMetric(ThrottlingMetricType metricType, long limit, TimeSpan? interval, string bucketSize)
+        public static ThrottlingMetric ThrottlingMetric(ThrottlingMetricType metricType = default, long limit = default, TimeSpan? interval = default, string bucketSize = default)
         {
             return new ThrottlingMetric(metricType, limit, interval, bucketSize, default);
         }
@@ -440,10 +440,9 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="profitCenterCode"> The profit center code for the subscription. </param>
         /// <param name="profitCenterProgramId"> The profit center program id for the subscription. </param>
         /// <param name="featureManagementOwners"> List of feature management owners. </param>
-        /// <param name="featureApprovalClaims"> List of claims to approve or reject feature registration. </param>
         /// <param name="serviceTreeInfos"></param>
         /// <returns> A new <see cref="Models.ResourceProviderManagement"/> instance for mocking. </returns>
-        public static ResourceProviderManagement ResourceProviderManagement(IEnumerable<string> schemaOwners = default, IEnumerable<string> manifestOwners = default, IEnumerable<string> authorizationOwners = default, string incidentRoutingService = default, string incidentRoutingTeam = default, string incidentContactEmail = default, ResourceAccessPolicy? resourceAccessPolicy = default, IEnumerable<ResourceAccessRole> resourceAccessRoleList = default, IEnumerable<string> expeditedRolloutSubmitters = default, ServerFailureResponseMessageType? serverFailureResponseMessageType = default, ExpeditedRolloutMetadata expeditedRolloutMetadata = default, IEnumerable<string> canaryManifestOwners = default, string profitCenterCode = default, string profitCenterProgramId = default, IEnumerable<string> featureManagementOwners = default, IEnumerable<string> featureApprovalClaims = default, IEnumerable<ServiceTreeInfo> serviceTreeInfos = default)
+        public static ResourceProviderManagement ResourceProviderManagement(IEnumerable<string> schemaOwners = default, IEnumerable<string> manifestOwners = default, IEnumerable<string> authorizationOwners = default, string incidentRoutingService = default, string incidentRoutingTeam = default, string incidentContactEmail = default, ResourceAccessPolicy? resourceAccessPolicy = default, IEnumerable<ResourceAccessRole> resourceAccessRoleList = default, IEnumerable<string> expeditedRolloutSubmitters = default, ServerFailureResponseMessageType? serverFailureResponseMessageType = default, ExpeditedRolloutMetadata expeditedRolloutMetadata = default, IEnumerable<string> canaryManifestOwners = default, string profitCenterCode = default, string profitCenterProgramId = default, IEnumerable<string> featureManagementOwners = default, IEnumerable<ServiceTreeInfo> serviceTreeInfos = default)
         {
             schemaOwners ??= new ChangeTrackingList<string>();
             manifestOwners ??= new ChangeTrackingList<string>();
@@ -452,7 +451,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
             expeditedRolloutSubmitters ??= new ChangeTrackingList<string>();
             canaryManifestOwners ??= new ChangeTrackingList<string>();
             featureManagementOwners ??= new ChangeTrackingList<string>();
-            featureApprovalClaims ??= new ChangeTrackingList<string>();
             serviceTreeInfos ??= new ChangeTrackingList<ServiceTreeInfo>();
 
             return new ResourceProviderManagement(
@@ -471,7 +469,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 profitCenterCode,
                 profitCenterProgramId,
                 (featureManagementOwners ?? new ChangeTrackingList<string>()).ToList(),
-                (featureApprovalClaims ?? new ChangeTrackingList<string>()).ToList(),
                 (serviceTreeInfos ?? new ChangeTrackingList<ServiceTreeInfo>()).ToList(),
                 default);
         }
@@ -545,12 +542,10 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <summary> The CheckinManifestContent. </summary>
         /// <param name="environment"> The environment supplied to the checkin manifest operation. </param>
         /// <param name="baselineArmManifestLocation"> The baseline ARM manifest location supplied to the checkin manifest operation. </param>
-        /// <param name="swaggerUri"> The URI of the signed-off OpenAPI specification pull request associated with the manifest check-in. </param>
-        /// <param name="checkinComment"> The comment associated with the manifest check-in. </param>
         /// <returns> A new <see cref="Models.CheckinManifestContent"/> instance for mocking. </returns>
-        public static CheckinManifestContent CheckinManifestContent(string environment = default, AzureLocation baselineArmManifestLocation = default, Uri swaggerUri = default, string checkinComment = default)
+        public static CheckinManifestContent CheckinManifestContent(string environment = default, AzureLocation baselineArmManifestLocation = default)
         {
-            return new CheckinManifestContent(environment, baselineArmManifestLocation, swaggerUri, checkinComment, default);
+            return new CheckinManifestContent(environment, baselineArmManifestLocation, default);
         }
 
         /// <summary> The CheckinManifestInfo. </summary>
@@ -620,7 +615,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="actionType"> The action type. </param>
         /// <param name="properties"> Anything. </param>
         /// <returns> A new <see cref="Models.LocalizedOperationDefinition"/> instance for mocking. </returns>
-        public static LocalizedOperationDefinition LocalizedOperationDefinition(string name, bool? isDataAction, OperationOrigins? origin, LocalizedOperationDisplayDefinition display, OperationActionType? actionType, BinaryData properties)
+        public static LocalizedOperationDefinition LocalizedOperationDefinition(string name = default, bool? isDataAction = default, OperationOrigins? origin = default, LocalizedOperationDisplayDefinition display = default, OperationActionType? actionType = default, BinaryData properties = default)
         {
             return new LocalizedOperationDefinition(
                 name,
@@ -653,7 +648,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="zhHant"> Display information of the operation for zh-Hant locale. </param>
         /// <param name="qpsPloc"> Display information of the operation for qps-Ploc pseudo locale. </param>
         /// <returns> A new <see cref="Models.LocalizedOperationDisplayDefinition"/> instance for mocking. </returns>
-        public static LocalizedOperationDisplayDefinition LocalizedOperationDisplayDefinition(OperationsDisplayDefinition @default, OperationsDisplayDefinition en, OperationsDisplayDefinition cs, OperationsDisplayDefinition de, OperationsDisplayDefinition es, OperationsDisplayDefinition fr, OperationsDisplayDefinition hu, OperationsDisplayDefinition it, OperationsDisplayDefinition ja, OperationsDisplayDefinition ko, OperationsDisplayDefinition nl, OperationsDisplayDefinition pl, OperationsDisplayDefinition ptBR, OperationsDisplayDefinition ptPT, OperationsDisplayDefinition ru, OperationsDisplayDefinition sv, OperationsDisplayDefinition zhHans, OperationsDisplayDefinition zhHant, LocalizedOperationDisplayDefinitionQpsPloc qpsPloc)
+        public static LocalizedOperationDisplayDefinition LocalizedOperationDisplayDefinition(OperationsDisplayDefinition @default = default, OperationsDisplayDefinition en = default, OperationsDisplayDefinition cs = default, OperationsDisplayDefinition de = default, OperationsDisplayDefinition es = default, OperationsDisplayDefinition fr = default, OperationsDisplayDefinition hu = default, OperationsDisplayDefinition it = default, OperationsDisplayDefinition ja = default, OperationsDisplayDefinition ko = default, OperationsDisplayDefinition nl = default, OperationsDisplayDefinition pl = default, OperationsDisplayDefinition ptBR = default, OperationsDisplayDefinition ptPT = default, OperationsDisplayDefinition ru = default, OperationsDisplayDefinition sv = default, OperationsDisplayDefinition zhHans = default, OperationsDisplayDefinition zhHant = default, LocalizedOperationDisplayDefinitionQpsPloc qpsPloc = default)
         {
             return new LocalizedOperationDisplayDefinition(
                 @default,
@@ -725,10 +720,9 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="providerRegistration"> The provider registration. </param>
         /// <param name="resourceTypeRegistrations"> The resource type registrations. </param>
         /// <param name="rolloutId"> The rollout id. </param>
-        /// <param name="rolloutOrchestrationMetadata"> Orchestration metadata associated with the rollout. </param>
         /// <param name="manifestCheckinSpecification"> The manifest checkin specification. </param>
         /// <returns> A new <see cref="Models.CustomRolloutSpecification"/> instance for mocking. </returns>
-        public static CustomRolloutSpecification CustomRolloutSpecification(CustomRolloutAutoProvisionConfig autoProvisionConfig = default, IEnumerable<AzureLocation> canaryRegions = default, IEnumerable<string> releaseScopes = default, bool? refreshSubscriptionRegistration = default, bool? skipReleaseScopeValidation = default, ProviderRegistrationData providerRegistration = default, IEnumerable<ResourceTypeRegistrationData> resourceTypeRegistrations = default, string rolloutId = default, RolloutOrchestrationMetadata rolloutOrchestrationMetadata = default, ManifestCheckinSpecification manifestCheckinSpecification = default)
+        public static CustomRolloutSpecification CustomRolloutSpecification(CustomRolloutAutoProvisionConfig autoProvisionConfig = default, IEnumerable<AzureLocation> canaryRegions = default, IEnumerable<string> releaseScopes = default, bool? refreshSubscriptionRegistration = default, bool? skipReleaseScopeValidation = default, ProviderRegistrationData providerRegistration = default, IEnumerable<ResourceTypeRegistrationData> resourceTypeRegistrations = default, string rolloutId = default, ManifestCheckinSpecification manifestCheckinSpecification = default)
         {
             releaseScopes ??= new ChangeTrackingList<string>();
             resourceTypeRegistrations ??= new ChangeTrackingList<ResourceTypeRegistrationData>();
@@ -742,7 +736,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 providerRegistration,
                 (resourceTypeRegistrations ?? new ChangeTrackingList<ResourceTypeRegistrationData>()).ToList(),
                 rolloutId,
-                rolloutOrchestrationMetadata,
                 manifestCheckinSpecification,
                 default);
         }
@@ -824,19 +817,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public static SubscriptionStateOverrideAction SubscriptionStateOverrideAction(SubscriptionTransitioningState state = default, SubscriptionNotificationOperation action = default)
         {
             return new SubscriptionStateOverrideAction(state, action, default);
-        }
-
-        /// <summary> Resource provider lifecycle information. </summary>
-        /// <param name="isolationType"> The isolation type. </param>
-        /// <param name="partnerCategory"> The partner category. </param>
-        /// <param name="lifecycleStage"> The lifecycle stage. </param>
-        /// <param name="allowedSubscriptions"> The list of allowed subscriptions for this resource provider. </param>
-        /// <returns> A new <see cref="Models.ResourceProviderLifecycleInfo"/> instance for mocking. </returns>
-        public static ResourceProviderLifecycleInfo ResourceProviderLifecycleInfo(IsolationType? isolationType = default, PartnerCategory? partnerCategory = default, LifecycleStage? lifecycleStage = default, IEnumerable<string> allowedSubscriptions = default)
-        {
-            allowedSubscriptions ??= new ChangeTrackingList<string>();
-
-            return new ResourceProviderLifecycleInfo(isolationType, partnerCategory, lifecycleStage, (allowedSubscriptions ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> The TemplateDeploymentOptions. </summary>
@@ -948,7 +928,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="privateEndpointConfiguration"> The private endpoint configuration. </param>
         /// <param name="writeLockState"> The state of write lock feature. The feature will ensure a deterministic sequence of write-operation within and across the verbs. Also the feature will ensure that the semantics of synchronous and long-running operations are honored. </param>
         /// <param name="isSuperScaleEnabled"> Indicates whether super scale is enabled. </param>
-        /// <param name="lifecycleStage"> The lifecycle stage. </param>
         /// <param name="resourceConcurrencyControlOptions"> The resource concurrency control options. </param>
         /// <param name="resourceGraphConfiguration"> The resource graph configuration. </param>
         /// <param name="management"> The resource provider management. </param>
@@ -994,7 +973,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="serviceTreeInfos"></param>
         /// <param name="dstsConfiguration"></param>
         /// <returns> A new <see cref="Models.ResourceTypeRegistrationProperties"/> instance for mocking. </returns>
-        public static ResourceTypeRegistrationProperties ResourceTypeRegistrationProperties(ResourceRoutingType? routingType = default, AdditionalOptionResourceTypeRegistration? additionalOptions = default, CrossTenantTokenValidation? crossTenantTokenValidation = default, ResourceTypeRegistrationRegionality? regionality = default, IEnumerable<ResourceTypeEndpoint> endpoints = default, ExtensionOptions extensionOptionsResourceCreationBegin = default, MarketplaceType? marketplaceType = default, IEnumerable<SwaggerSpecification> swaggerSpecifications = default, IEnumerable<string> allowedUnauthorizedActions = default, IEnumerable<AllowedUnauthorizedActionsExtension> allowedUnauthorizedActionsExtensions = default, IEnumerable<AuthorizationActionMapping> authorizationActionMappings = default, IEnumerable<LinkedAccessCheck> linkedAccessChecks = default, string defaultApiVersion = default, IEnumerable<LoggingRule> loggingRules = default, IEnumerable<ThrottlingRule> throttlingRules = default, IEnumerable<string> requiredFeatures = default, FeaturesPolicy? requiredFeaturesPolicy = default, bool? isAsyncOperationEnabled = default, ProviderHubProvisioningState? provisioningState = default, bool? isThirdPartyS2SEnabled = default, SubscriptionLifecycleNotificationSpecifications subscriptionLifecycleNotificationSpecifications = default, bool? isPureProxy = default, IdentityManagementProperties identityManagement = default, CheckNameAvailabilitySpecifications checkNameAvailabilitySpecifications = default, IEnumerable<string> disallowedActionVerbs = default, ProviderRequestHeaderOptions requestHeaderOptions = default, IEnumerable<ProviderSubscriptionStateRule> subscriptionStateRules = default, TemplateDeploymentOptions templateDeploymentOptions = default, IEnumerable<ProviderHubExtendedLocationOptions> extendedLocations = default, ResourceMovePolicy resourceMovePolicy = default, ResourceDeletionPolicy? resourceDeletionPolicy = default, IEnumerable<ResourceDeletionPolicyAndProperties> resourceDeletionPolicies = default, ResourceTypeManagedResourceGroupConfiguration managedResourceGroupConfiguration = default, PrivateEndpointConfiguration privateEndpointConfiguration = default, WriteLockState? writeLockState = default, bool? isSuperScaleEnabled = default, LifecycleStage? lifecycleStage = default, IDictionary<string, ResourceConcurrencyControlOption> resourceConcurrencyControlOptions = default, ResourceGraphConfiguration resourceGraphConfiguration = default, ResourceProviderManagement management = default, bool? isNoncompliantCollectionResponseAllowed = default, ResourceTypeOnBehalfOfToken onBehalfOfTokens = default, ResourceTypeCategory? category = default, ResourceValidation? resourceValidation = default, IEnumerable<string> disallowedEndUserOperations = default, IDictionary<string, BinaryData> metadata = default, string skuLink = default, ProviderQuotaRule quotaRule = default, IEnumerable<ProviderNotification> notifications = default, IEnumerable<LinkedNotificationRule> linkedNotificationRules = default, AsyncOperationPollingRules asyncOperationPollingRules = default, TokenAuthConfiguration tokenAuthConfiguration = default, TemplateDeploymentPolicy templateDeploymentPolicy = default, bool? isEmptyRoleAssignmentsAllowed = default, PolicyExecutionType? policyExecutionType = default, AvailabilityZonePolicy? availabilityZonePolicy = default, IEnumerable<AsyncTimeoutRule> asyncTimeoutRules = default, IEnumerable<string> commonApiVersions = default, IEnumerable<ResourceTypeRegistrationApiProfile> apiProfiles = default, IEnumerable<LinkedOperationRule> linkedOperationRules = default, string legacyName = default, IEnumerable<string> legacyNames = default, IEnumerable<string> allowedTemplateDeploymentReferenceActions = default, ResourceTypeRegistrationLegacyPolicy legacyPolicy = default, string manifestLink = default, ResourceTypeRegistrationCapacityRule capacityRule = default, bool? isAddOnPlanConversionAllowed = default, IEnumerable<AllowedResourceName> allowedResourceNames = default, ResourceTypeRegistrationResourceCache resourceCache = default, ProviderResourceQueryFilterOption? resourceQueryManagementFilterOption = default, bool? areTagsSupported = default, ResourceTypeRegistrationResourceManagementOptions resourceManagementOptions = default, string groupingTag = default, bool? isAddResourceListTargetLocationsAllowed = default, CommonApiVersionsMergeMode? commonApiVersionsMergeMode = default, string routingRuleHostResourceType = default, FrontdoorRequestMode? frontdoorRequestMode = default, ProviderResourceSubType? resourceSubType = default, string asyncOperationResourceTypeName = default, IEnumerable<ServiceTreeInfo> serviceTreeInfos = default, ProviderDstsConfiguration dstsConfiguration = default)
+        public static ResourceTypeRegistrationProperties ResourceTypeRegistrationProperties(ResourceRoutingType? routingType = default, AdditionalOptionResourceTypeRegistration? additionalOptions = default, CrossTenantTokenValidation? crossTenantTokenValidation = default, ResourceTypeRegistrationRegionality? regionality = default, IEnumerable<ResourceTypeEndpoint> endpoints = default, ExtensionOptions extensionOptionsResourceCreationBegin = default, MarketplaceType? marketplaceType = default, IEnumerable<SwaggerSpecification> swaggerSpecifications = default, IEnumerable<string> allowedUnauthorizedActions = default, IEnumerable<AllowedUnauthorizedActionsExtension> allowedUnauthorizedActionsExtensions = default, IEnumerable<AuthorizationActionMapping> authorizationActionMappings = default, IEnumerable<LinkedAccessCheck> linkedAccessChecks = default, string defaultApiVersion = default, IEnumerable<LoggingRule> loggingRules = default, IEnumerable<ThrottlingRule> throttlingRules = default, IEnumerable<string> requiredFeatures = default, FeaturesPolicy? requiredFeaturesPolicy = default, bool? isAsyncOperationEnabled = default, ProviderHubProvisioningState? provisioningState = default, bool? isThirdPartyS2SEnabled = default, SubscriptionLifecycleNotificationSpecifications subscriptionLifecycleNotificationSpecifications = default, bool? isPureProxy = default, IdentityManagementProperties identityManagement = default, CheckNameAvailabilitySpecifications checkNameAvailabilitySpecifications = default, IEnumerable<string> disallowedActionVerbs = default, ProviderRequestHeaderOptions requestHeaderOptions = default, IEnumerable<ProviderSubscriptionStateRule> subscriptionStateRules = default, TemplateDeploymentOptions templateDeploymentOptions = default, IEnumerable<ProviderHubExtendedLocationOptions> extendedLocations = default, ResourceMovePolicy resourceMovePolicy = default, ResourceDeletionPolicy? resourceDeletionPolicy = default, IEnumerable<ResourceDeletionPolicyAndProperties> resourceDeletionPolicies = default, ResourceTypeManagedResourceGroupConfiguration managedResourceGroupConfiguration = default, PrivateEndpointConfiguration privateEndpointConfiguration = default, WriteLockState? writeLockState = default, bool? isSuperScaleEnabled = default, IDictionary<string, ResourceConcurrencyControlOption> resourceConcurrencyControlOptions = default, ResourceGraphConfiguration resourceGraphConfiguration = default, ResourceProviderManagement management = default, bool? isNoncompliantCollectionResponseAllowed = default, ResourceTypeOnBehalfOfToken onBehalfOfTokens = default, ResourceTypeCategory? category = default, ResourceValidation? resourceValidation = default, IEnumerable<string> disallowedEndUserOperations = default, IDictionary<string, BinaryData> metadata = default, string skuLink = default, ProviderQuotaRule quotaRule = default, IEnumerable<ProviderNotification> notifications = default, IEnumerable<LinkedNotificationRule> linkedNotificationRules = default, AsyncOperationPollingRules asyncOperationPollingRules = default, TokenAuthConfiguration tokenAuthConfiguration = default, TemplateDeploymentPolicy templateDeploymentPolicy = default, bool? isEmptyRoleAssignmentsAllowed = default, PolicyExecutionType? policyExecutionType = default, AvailabilityZonePolicy? availabilityZonePolicy = default, IEnumerable<AsyncTimeoutRule> asyncTimeoutRules = default, IEnumerable<string> commonApiVersions = default, IEnumerable<ResourceTypeRegistrationApiProfile> apiProfiles = default, IEnumerable<LinkedOperationRule> linkedOperationRules = default, string legacyName = default, IEnumerable<string> legacyNames = default, IEnumerable<string> allowedTemplateDeploymentReferenceActions = default, ResourceTypeRegistrationLegacyPolicy legacyPolicy = default, string manifestLink = default, ResourceTypeRegistrationCapacityRule capacityRule = default, bool? isAddOnPlanConversionAllowed = default, IEnumerable<AllowedResourceName> allowedResourceNames = default, ResourceTypeRegistrationResourceCache resourceCache = default, ProviderResourceQueryFilterOption? resourceQueryManagementFilterOption = default, bool? areTagsSupported = default, ResourceTypeRegistrationResourceManagementOptions resourceManagementOptions = default, string groupingTag = default, bool? isAddResourceListTargetLocationsAllowed = default, CommonApiVersionsMergeMode? commonApiVersionsMergeMode = default, string routingRuleHostResourceType = default, FrontdoorRequestMode? frontdoorRequestMode = default, ProviderResourceSubType? resourceSubType = default, string asyncOperationResourceTypeName = default, IEnumerable<ServiceTreeInfo> serviceTreeInfos = default, ProviderDstsConfiguration dstsConfiguration = default)
         {
             endpoints ??= new ChangeTrackingList<ResourceTypeEndpoint>();
             swaggerSpecifications ??= new ChangeTrackingList<SwaggerSpecification>();
@@ -1060,7 +1039,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 privateEndpointConfiguration,
                 writeLockState is null ? default : new WriteLockConfiguration(writeLockState, default),
                 isSuperScaleEnabled,
-                lifecycleStage is null ? default : new ResourceTypeLifecycleInfo(lifecycleStage, default),
                 resourceConcurrencyControlOptions ?? new ChangeTrackingDictionary<string, ResourceConcurrencyControlOption>(),
                 resourceGraphConfiguration,
                 management,
@@ -1125,7 +1103,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="dataBoundary"> The data boundary. </param>
         /// <param name="dstsConfiguration"></param>
         /// <returns> A new <see cref="Models.ResourceTypeEndpoint"/> instance for mocking. </returns>
-        public static ResourceTypeEndpoint ResourceTypeEndpoint(ResourceTypeEndpointKind? kind, bool? isEnabled, IEnumerable<string> apiVersions, IEnumerable<AzureLocation> locations, IEnumerable<string> requiredFeatures, FeaturesPolicy? requiredFeaturesPolicy, IEnumerable<ResourceTypeExtension> extensions, TimeSpan? timeout, ProviderEndpointTypeResourceType? endpointType, TokenAuthConfiguration tokenAuthConfiguration, string skuLink, Uri endpointUri, string apiVersion, IEnumerable<string> zones, ResourceTypeDataBoundary? dataBoundary, ProviderDstsConfiguration dstsConfiguration)
+        public static ResourceTypeEndpoint ResourceTypeEndpoint(ResourceTypeEndpointKind? kind = default, bool? isEnabled = default, IEnumerable<string> apiVersions = default, IEnumerable<AzureLocation> locations = default, IEnumerable<string> requiredFeatures = default, FeaturesPolicy? requiredFeaturesPolicy = default, IEnumerable<ResourceTypeExtension> extensions = default, TimeSpan? timeout = default, ProviderEndpointTypeResourceType? endpointType = default, TokenAuthConfiguration tokenAuthConfiguration = default, string skuLink = default, Uri endpointUri = default, string apiVersion = default, IEnumerable<string> zones = default, ResourceTypeDataBoundary? dataBoundary = default, ProviderDstsConfiguration dstsConfiguration = default)
         {
             apiVersions ??= new ChangeTrackingList<string>();
             locations ??= new ChangeTrackingList<AzureLocation>();
@@ -1177,15 +1155,15 @@ namespace Azure.ResourceManager.ProviderHub.Models
             return new ExtensionOptions((request ?? new ChangeTrackingList<ExtensionOptionType>()).ToList(), (response ?? new ChangeTrackingList<ExtensionOptionType>()).ToList(), default);
         }
 
+        /// <summary> The SwaggerSpecification. </summary>
         /// <param name="apiVersions"> The api versions. </param>
         /// <param name="swaggerSpecFolderUri"> The swagger spec folder uri. </param>
-        /// <param name="lifecycleStage"> The lifecycle stage. </param>
         /// <returns> A new <see cref="Models.SwaggerSpecification"/> instance for mocking. </returns>
-        public static SwaggerSpecification SwaggerSpecification(IEnumerable<string> apiVersions = default, Uri swaggerSpecFolderUri = default, LifecycleStage? lifecycleStage = default)
+        public static SwaggerSpecification SwaggerSpecification(IEnumerable<string> apiVersions = default, Uri swaggerSpecFolderUri = default)
         {
             apiVersions ??= new ChangeTrackingList<string>();
 
-            return new SwaggerSpecification((apiVersions ?? new ChangeTrackingList<string>()).ToList(), swaggerSpecFolderUri, lifecycleStage is null ? default : new SwaggerSpecificationLifecycleInfo(lifecycleStage, default), default);
+            return new SwaggerSpecification((apiVersions ?? new ChangeTrackingList<string>()).ToList(), swaggerSpecFolderUri, default);
         }
 
         /// <summary> The IdentityManagementProperties. </summary>
@@ -1370,7 +1348,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="deleteDependencies"> Delete dependencies. </param>
         /// <param name="nestedProvisioningSupportMinimumApiVersion"> Minimum API version. </param>
         /// <returns> A new <see cref="Models.ResourceTypeRegistrationResourceManagementOptions"/> instance for mocking. </returns>
-        public static ResourceTypeRegistrationResourceManagementOptions ResourceTypeRegistrationResourceManagementOptions(BatchProvisioningSupport batchProvisioningSupport, IEnumerable<ResourceTypeRegistrationDeleteDependency> deleteDependencies, string nestedProvisioningSupportMinimumApiVersion)
+        public static ResourceTypeRegistrationResourceManagementOptions ResourceTypeRegistrationResourceManagementOptions(BatchProvisioningSupport batchProvisioningSupport = default, IEnumerable<ResourceTypeRegistrationDeleteDependency> deleteDependencies = default, string nestedProvisioningSupportMinimumApiVersion = default)
         {
             deleteDependencies ??= new ChangeTrackingList<ResourceTypeRegistrationDeleteDependency>();
 
@@ -1421,24 +1399,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
             return new ResourceTypeRegistrationDeleteDependency((requiredFeatures ?? new ChangeTrackingList<string>()).ToList(), linkedProperty, linkedType, default);
         }
 
-        /// <summary> Orchestration metadata associated with a rollout. </summary>
-        /// <param name="isForManifestBuildout"> Whether the rollout is used for manifest buildout. </param>
-        /// <param name="deploymentType"> The deployment type associated with the rollout. </param>
-        /// <param name="trafficRing"> The traffic ring associated with the rollout. </param>
-        /// <param name="serviceGroup"> The service group associated with the rollout. </param>
-        /// <param name="serviceIdentifier"> The identifier of the service associated with the rollout. </param>
-        /// <returns> A new <see cref="Models.RolloutOrchestrationMetadata"/> instance for mocking. </returns>
-        public static RolloutOrchestrationMetadata RolloutOrchestrationMetadata(bool? isForManifestBuildout = default, string deploymentType = default, string trafficRing = default, string serviceGroup = default, string serviceIdentifier = default)
-        {
-            return new RolloutOrchestrationMetadata(
-                isForManifestBuildout,
-                deploymentType,
-                trafficRing,
-                serviceGroup,
-                serviceIdentifier,
-                default);
-        }
-
         /// <summary> The manifest checkin specification. </summary>
         /// <param name="manifestCheckinOption"> The manifest checkin option. </param>
         /// <param name="manifestCheckinParams"> The manifest checkin params. </param>
@@ -1454,7 +1414,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="manifestCheckinStatus"> The manifest checkin status. </param>
         /// <param name="completedRegionsInfo"> Information about the manifests applied to the completed regions. </param>
         /// <returns> A new <see cref="Models.CustomRolloutStatus"/> instance for mocking. </returns>
-        public static CustomRolloutStatus CustomRolloutStatus(IEnumerable<AzureLocation> completedRegions, IDictionary<string, ExtendedErrorInfo> failedOrSkippedRegions, CheckinManifestInfo manifestCheckinStatus, IEnumerable<AppliedManifestInfo> completedRegionsInfo)
+        public static CustomRolloutStatus CustomRolloutStatus(IEnumerable<AzureLocation> completedRegions = default, IDictionary<string, ExtendedErrorInfo> failedOrSkippedRegions = default, CheckinManifestInfo manifestCheckinStatus = default, IEnumerable<AppliedManifestInfo> completedRegionsInfo = default)
         {
             completedRegions ??= new ChangeTrackingList<AzureLocation>();
             failedOrSkippedRegions ??= new ChangeTrackingDictionary<string, ExtendedErrorInfo>();
@@ -1498,17 +1458,10 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="manifestAppliedOn"> Time at which the manifest was applied. </param>
         /// <param name="previousCommitId"> Commit id of previous manifest. </param>
         /// <param name="appliedCommitId"> Commit id of manifest being applied. </param>
-        /// <param name="rootProviderNamespace"> The root resource provider namespace. </param>
         /// <returns> A new <see cref="Models.AppliedManifestInfo"/> instance for mocking. </returns>
-        public static AppliedManifestInfo AppliedManifestInfo(string region = default, DateTimeOffset? manifestAppliedOn = default, string previousCommitId = default, string appliedCommitId = default, string rootProviderNamespace = default)
+        public static AppliedManifestInfo AppliedManifestInfo(string region = default, DateTimeOffset? manifestAppliedOn = default, string previousCommitId = default, string appliedCommitId = default)
         {
-            return new AppliedManifestInfo(
-                region,
-                manifestAppliedOn,
-                previousCommitId,
-                appliedCommitId,
-                rootProviderNamespace,
-                default);
+            return new AppliedManifestInfo(region, manifestAppliedOn, previousCommitId, appliedCommitId, default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
@@ -1551,7 +1504,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="autoProvisionConfig"> The auto provisioning config. </param>
         /// <param name="manifestCheckinSpecification"> The manifest checkin specification. </param>
         /// <returns> A new <see cref="Models.DefaultRolloutSpecification"/> instance for mocking. </returns>
-        public static DefaultRolloutSpecification DefaultRolloutSpecification(bool? isExpeditedRolloutEnabled, CanaryTrafficRegionRolloutConfiguration canary, TrafficRegionRolloutConfiguration lowTraffic, TrafficRegionRolloutConfiguration mediumTraffic, TrafficRegionRolloutConfiguration highTraffic, TrafficRegionRolloutConfiguration restOfTheWorldGroupOne, TrafficRegionRolloutConfiguration restOfTheWorldGroupTwo, ProviderRegistrationData providerRegistration, IEnumerable<ResourceTypeRegistrationData> resourceTypeRegistrations, DefaultRolloutAutoProvisionConfig autoProvisionConfig, ManifestCheckinSpecification manifestCheckinSpecification)
+        public static DefaultRolloutSpecification DefaultRolloutSpecification(bool? isExpeditedRolloutEnabled = default, CanaryTrafficRegionRolloutConfiguration canary = default, TrafficRegionRolloutConfiguration lowTraffic = default, TrafficRegionRolloutConfiguration mediumTraffic = default, TrafficRegionRolloutConfiguration highTraffic = default, TrafficRegionRolloutConfiguration restOfTheWorldGroupOne = default, TrafficRegionRolloutConfiguration restOfTheWorldGroupTwo = default, ProviderRegistrationData providerRegistration = default, IEnumerable<ResourceTypeRegistrationData> resourceTypeRegistrations = default, DefaultRolloutAutoProvisionConfig autoProvisionConfig = default, ManifestCheckinSpecification manifestCheckinSpecification = default)
         {
             resourceTypeRegistrations ??= new ChangeTrackingList<ResourceTypeRegistrationData>();
 
@@ -1863,7 +1816,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="resourceTypes"> The resource types from the defined resource types in the provider namespace that the application can access. If no resource types are specified and the role is service owner, the default is * which is all resource types. </param>
         /// <param name="isApplicationIdExcludedFromManifest"> Exclude application id from 'providerAuthorizations' section of manifest?. </param>
         /// <returns> A new <see cref="Models.ApplicationDataAuthorization"/> instance for mocking. </returns>
-        public static ApplicationDataAuthorization ApplicationDataAuthorization(ApplicationOwnershipRole role, IEnumerable<string> resourceTypes, bool? isApplicationIdExcludedFromManifest)
+        public static ApplicationDataAuthorization ApplicationDataAuthorization(ApplicationOwnershipRole role = default, IEnumerable<string> resourceTypes = default, bool? isApplicationIdExcludedFromManifest = default)
         {
             resourceTypes ??= new ChangeTrackingList<string>();
 
@@ -1921,67 +1874,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
             return new ManifestInfoProperties(manifest, manifestUri, commitId, default);
         }
 
-        /// <summary> An independently managed endpoint definition for a Resource Type Registration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> The endpoint configuration. </param>
-        /// <param name="kind"> The endpoint kind used to select the routing behavior. </param>
-        /// <returns> A new <see cref="ProviderHub.EndpointRegistrationData"/> instance for mocking. </returns>
-        public static EndpointRegistrationData EndpointRegistrationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EndpointRegistrationProperties properties = default, ResourceTypeEndpointKind? kind = default)
-        {
-            return new EndpointRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                default);
-        }
-
-        /// <param name="isEnabled"> Whether the endpoint is enabled. </param>
-        /// <param name="apiVersions"> The api versions. </param>
-        /// <param name="locations"> The locations. </param>
-        /// <param name="requiredFeatures"> The required features. </param>
-        /// <param name="requiredFeaturesPolicy"> The required feature policy. </param>
-        /// <param name="extensions"> The extensions. </param>
-        /// <param name="timeout"> The timeout. </param>
-        /// <param name="endpointType"> The endpoint type. </param>
-        /// <param name="tokenAuthConfiguration"> The token auth configuration. </param>
-        /// <param name="skuLink"> The sku link. </param>
-        /// <param name="apiVersion"> Api version. </param>
-        /// <param name="zones"> List of zones. </param>
-        /// <param name="dataBoundary"> The data boundary. </param>
-        /// <param name="endpointUri"> The URI of the endpoint. </param>
-        /// <returns> A new <see cref="Models.EndpointRegistrationProperties"/> instance for mocking. </returns>
-        public static EndpointRegistrationProperties EndpointRegistrationProperties(bool? isEnabled = default, IEnumerable<string> apiVersions = default, IEnumerable<AzureLocation> locations = default, IEnumerable<string> requiredFeatures = default, FeaturesPolicy? requiredFeaturesPolicy = default, IEnumerable<ResourceTypeExtension> extensions = default, TimeSpan? timeout = default, ProviderEndpointTypeResourceType? endpointType = default, TokenAuthConfiguration tokenAuthConfiguration = default, string skuLink = default, string apiVersion = default, IEnumerable<string> zones = default, ResourceTypeDataBoundary? dataBoundary = default, Uri endpointUri = default)
-        {
-            apiVersions ??= new ChangeTrackingList<string>();
-            locations ??= new ChangeTrackingList<AzureLocation>();
-            requiredFeatures ??= new ChangeTrackingList<string>();
-            extensions ??= new ChangeTrackingList<ResourceTypeExtension>();
-            zones ??= new ChangeTrackingList<string>();
-
-            return new EndpointRegistrationProperties(
-                isEnabled,
-                (apiVersions ?? new ChangeTrackingList<string>()).ToList(),
-                (locations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
-                (requiredFeatures ?? new ChangeTrackingList<string>()).ToList(),
-                requiredFeaturesPolicy is null ? default : new ProviderFeaturesRule(requiredFeaturesPolicy.GetValueOrDefault(), default),
-                (extensions ?? new ChangeTrackingList<ResourceTypeExtension>()).ToList(),
-                timeout,
-                endpointType,
-                tokenAuthConfiguration,
-                skuLink,
-                apiVersion,
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                dataBoundary,
-                endpointUri,
-                default);
-        }
-
         /// <summary> The ResourceManagementAction. </summary>
         /// <param name="resources"> resource management action content. </param>
         /// <returns> A new <see cref="Models.ResourceManagementAction"/> instance for mocking. </returns>
@@ -2001,284 +1893,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public static ResourceManagementEntity ResourceManagementEntity(ResourceIdentifier resourceId = default, string homeTenantId = default, AzureLocation? location = default, string status = default)
         {
             return new ResourceManagementEntity(resourceId, homeTenantId, location, status, default);
-        }
-
-        /// <summary> The ResourceProviderManagement. </summary>
-        /// <param name="schemaOwners"> The schema owners. </param>
-        /// <param name="manifestOwners"> The manifest owners. </param>
-        /// <param name="authorizationOwners"> The authorization owners. </param>
-        /// <param name="incidentRoutingService"> The incident routing service. </param>
-        /// <param name="incidentRoutingTeam"> The incident routing team. </param>
-        /// <param name="incidentContactEmail"> The incident contact email. </param>
-        /// <param name="resourceAccessPolicy"> The resource access policy. </param>
-        /// <param name="resourceAccessRoleList"> The resource access roles. </param>
-        /// <param name="expeditedRolloutSubmitters"> List of expedited rollout submitters. </param>
-        /// <param name="serverFailureResponseMessageType"> Type of server failure response message. </param>
-        /// <param name="expeditedRolloutMetadata"> Metadata for expedited rollout. </param>
-        /// <param name="canaryManifestOwners"> List of manifest owners for canary. </param>
-        /// <param name="profitCenterCode"> The profit center code for the subscription. </param>
-        /// <param name="profitCenterProgramId"> The profit center program id for the subscription. </param>
-        /// <param name="featureManagementOwners"> List of feature management owners. </param>
-        /// <param name="serviceTreeInfos"></param>
-        /// <returns> A new <see cref="Models.ResourceProviderManagement"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ResourceProviderManagement ResourceProviderManagement(IEnumerable<string> schemaOwners, IEnumerable<string> manifestOwners, IEnumerable<string> authorizationOwners, string incidentRoutingService, string incidentRoutingTeam, string incidentContactEmail, ResourceAccessPolicy? resourceAccessPolicy, IEnumerable<ResourceAccessRole> resourceAccessRoleList, IEnumerable<string> expeditedRolloutSubmitters, ServerFailureResponseMessageType? serverFailureResponseMessageType, ExpeditedRolloutMetadata expeditedRolloutMetadata, IEnumerable<string> canaryManifestOwners, string profitCenterCode, string profitCenterProgramId, IEnumerable<string> featureManagementOwners, IEnumerable<ServiceTreeInfo> serviceTreeInfos)
-        {
-            return new ResourceProviderManagement(
-                (schemaOwners ?? new ChangeTrackingList<string>()).ToList(),
-                (manifestOwners ?? new ChangeTrackingList<string>()).ToList(),
-                (authorizationOwners ?? new ChangeTrackingList<string>()).ToList(),
-                incidentRoutingService,
-                incidentRoutingTeam,
-                incidentContactEmail,
-                resourceAccessPolicy,
-                (resourceAccessRoleList ?? new ChangeTrackingList<ResourceAccessRole>()).ToList(),
-                (expeditedRolloutSubmitters ?? new ChangeTrackingList<string>()).ToList(),
-                serverFailureResponseMessageType is null ? default : new ResourceProviderErrorResponseMessageOptions(serverFailureResponseMessageType, default),
-                expeditedRolloutMetadata,
-                (canaryManifestOwners ?? new ChangeTrackingList<string>()).ToList(),
-                profitCenterCode,
-                profitCenterProgramId,
-                (featureManagementOwners ?? new ChangeTrackingList<string>()).ToList(),
-                default,
-                (serviceTreeInfos ?? new ChangeTrackingList<ServiceTreeInfo>()).ToList(),
-                default);
-        }
-
-        /// <summary> The CheckinManifestContent. </summary>
-        /// <param name="environment"> The environment supplied to the checkin manifest operation. </param>
-        /// <param name="baselineArmManifestLocation"> The baseline ARM manifest location supplied to the checkin manifest operation. </param>
-        /// <returns> A new <see cref="Models.CheckinManifestContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CheckinManifestContent CheckinManifestContent(string environment, AzureLocation baselineArmManifestLocation)
-        {
-            return new CheckinManifestContent(environment, baselineArmManifestLocation, default, default, default);
-        }
-
-        /// <summary> The CustomRolloutSpecification. </summary>
-        /// <param name="autoProvisionConfig"> The auto provisioning configuration. </param>
-        /// <param name="canaryRegions"></param>
-        /// <param name="releaseScopes"> The list of ARM regions scoped for the release. </param>
-        /// <param name="refreshSubscriptionRegistration"> Whether refreshing subscription registration is enabled or disabled. </param>
-        /// <param name="skipReleaseScopeValidation"> Whether release scope validation should be skipped. </param>
-        /// <param name="providerRegistration"> The provider registration. </param>
-        /// <param name="resourceTypeRegistrations"> The resource type registrations. </param>
-        /// <param name="rolloutId"> The rollout id. </param>
-        /// <param name="manifestCheckinSpecification"> The manifest checkin specification. </param>
-        /// <returns> A new <see cref="Models.CustomRolloutSpecification"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CustomRolloutSpecification CustomRolloutSpecification(CustomRolloutAutoProvisionConfig autoProvisionConfig, IEnumerable<AzureLocation> canaryRegions, IEnumerable<string> releaseScopes, bool? refreshSubscriptionRegistration, bool? skipReleaseScopeValidation, ProviderRegistrationData providerRegistration, IEnumerable<ResourceTypeRegistrationData> resourceTypeRegistrations, string rolloutId, ManifestCheckinSpecification manifestCheckinSpecification)
-        {
-            return new CustomRolloutSpecification(
-                autoProvisionConfig,
-                canaryRegions is null ? default : new TrafficRegions((canaryRegions ?? new ChangeTrackingList<AzureLocation>()).ToList(), default),
-                (releaseScopes ?? new ChangeTrackingList<string>()).ToList(),
-                refreshSubscriptionRegistration,
-                skipReleaseScopeValidation,
-                providerRegistration,
-                (resourceTypeRegistrations ?? new ChangeTrackingList<ResourceTypeRegistrationData>()).ToList(),
-                rolloutId,
-                default,
-                manifestCheckinSpecification,
-                default);
-        }
-
-        /// <summary> The ResourceTypeRegistrationProperties. </summary>
-        /// <param name="routingType"> The resource routing type. </param>
-        /// <param name="additionalOptions"> The additional options. </param>
-        /// <param name="crossTenantTokenValidation"> The cross tenant token validation. </param>
-        /// <param name="regionality"> The regionality. </param>
-        /// <param name="endpoints"> The extensions. </param>
-        /// <param name="extensionOptionsResourceCreationBegin"> Resource creation begin. </param>
-        /// <param name="marketplaceType"> The marketplace type. </param>
-        /// <param name="swaggerSpecifications"> The swagger specifications. </param>
-        /// <param name="allowedUnauthorizedActions"> The allowed unauthorized actions. </param>
-        /// <param name="allowedUnauthorizedActionsExtensions"> The allowed unauthorized actions extensions. </param>
-        /// <param name="authorizationActionMappings"> The authorization action mappings. </param>
-        /// <param name="linkedAccessChecks"> The linked access checks. </param>
-        /// <param name="defaultApiVersion"> The default api version. </param>
-        /// <param name="loggingRules"> The logging rules. </param>
-        /// <param name="throttlingRules"> The throttling rules. </param>
-        /// <param name="requiredFeatures"> The required features. </param>
-        /// <param name="requiredFeaturesPolicy"> The required feature policy. </param>
-        /// <param name="isAsyncOperationEnabled"> Whether async operation is enabled. </param>
-        /// <param name="provisioningState"> The provisioning state. </param>
-        /// <param name="isThirdPartyS2SEnabled"> Whether third party S2S is enabled. </param>
-        /// <param name="subscriptionLifecycleNotificationSpecifications"> The subscription lifecycle notification specifications. </param>
-        /// <param name="isPureProxy"> Whether it is pure proxy. </param>
-        /// <param name="identityManagement"> The identity management. </param>
-        /// <param name="checkNameAvailabilitySpecifications"> The check name availability specifications. </param>
-        /// <param name="disallowedActionVerbs"> The disallowed action verbs. </param>
-        /// <param name="requestHeaderOptions"> The request header options. </param>
-        /// <param name="subscriptionStateRules"> The subscription state rules. </param>
-        /// <param name="templateDeploymentOptions"> The template deployment options. </param>
-        /// <param name="extendedLocations"> The extended locations. </param>
-        /// <param name="resourceMovePolicy"> The resource move policy. </param>
-        /// <param name="resourceDeletionPolicy"> The resource deletion policy. </param>
-        /// <param name="resourceDeletionPolicies"> List of resource deletion policies added. </param>
-        /// <param name="managedResourceGroupConfiguration"> The managed resource group configuration. </param>
-        /// <param name="privateEndpointConfiguration"> The private endpoint configuration. </param>
-        /// <param name="writeLockState"> The state of write lock feature. The feature will ensure a deterministic sequence of write-operation within and across the verbs. Also the feature will ensure that the semantics of synchronous and long-running operations are honored. </param>
-        /// <param name="isSuperScaleEnabled"> Indicates whether super scale is enabled. </param>
-        /// <param name="resourceConcurrencyControlOptions"> The resource concurrency control options. </param>
-        /// <param name="resourceGraphConfiguration"> The resource graph configuration. </param>
-        /// <param name="management"> The resource provider management. </param>
-        /// <param name="isNoncompliantCollectionResponseAllowed"> Indicates whether a non compliance response is allowed for a LIST call. </param>
-        /// <param name="onBehalfOfTokens"> The on behalf of tokens. </param>
-        /// <param name="category"> The category. </param>
-        /// <param name="resourceValidation"> The resource validation. </param>
-        /// <param name="disallowedEndUserOperations"> The disallowed end user operations. </param>
-        /// <param name="metadata"> The metadata. </param>
-        /// <param name="skuLink"> The sku link. </param>
-        /// <param name="quotaRule"> The quota rule. </param>
-        /// <param name="notifications"> The notifications. </param>
-        /// <param name="linkedNotificationRules"> The linked notification rules. </param>
-        /// <param name="asyncOperationPollingRules"> The async operation polling rules. </param>
-        /// <param name="tokenAuthConfiguration"> The token auth configuration. </param>
-        /// <param name="templateDeploymentPolicy"> The template deployment policy. </param>
-        /// <param name="isEmptyRoleAssignmentsAllowed"> The allow empty role assignments. </param>
-        /// <param name="policyExecutionType"> The policy execution type. </param>
-        /// <param name="availabilityZonePolicy"></param>
-        /// <param name="asyncTimeoutRules"> Async timeout rules. </param>
-        /// <param name="commonApiVersions"> Common API versions for the resource type. </param>
-        /// <param name="apiProfiles"> The api profiles. </param>
-        /// <param name="linkedOperationRules"> The linked operation rules. </param>
-        /// <param name="legacyName"> The legacy name. </param>
-        /// <param name="legacyNames"> The legacy names. </param>
-        /// <param name="allowedTemplateDeploymentReferenceActions"> Allowed template deployment reference actions. </param>
-        /// <param name="legacyPolicy"> The legacy policy. </param>
-        /// <param name="manifestLink"> Manifest link. </param>
-        /// <param name="capacityRule"> Capacity rule. </param>
-        /// <param name="isAddOnPlanConversionAllowed"> Add-on plan conversion allowed. </param>
-        /// <param name="allowedResourceNames"> The allowed resource names. </param>
-        /// <param name="resourceCache"> Resource cache options. </param>
-        /// <param name="resourceQueryManagementFilterOption"> Filter option. </param>
-        /// <param name="areTagsSupported"> Whether tags are supported. </param>
-        /// <param name="resourceManagementOptions"> Resource management options. </param>
-        /// <param name="groupingTag"> Grouping tag. </param>
-        /// <param name="isAddResourceListTargetLocationsAllowed"> Add resource list target locations?. </param>
-        /// <param name="commonApiVersionsMergeMode"> Common api versions merge mode. </param>
-        /// <param name="routingRuleHostResourceType"> Hosted resource type. </param>
-        /// <param name="frontdoorRequestMode"> The frontdoor request mode. </param>
-        /// <param name="resourceSubType"> The resource sub type. </param>
-        /// <param name="asyncOperationResourceTypeName"> The async operation resource type name. </param>
-        /// <param name="serviceTreeInfos"></param>
-        /// <param name="dstsConfiguration"></param>
-        /// <returns> A new <see cref="Models.ResourceTypeRegistrationProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ResourceTypeRegistrationProperties ResourceTypeRegistrationProperties(ResourceRoutingType? routingType, AdditionalOptionResourceTypeRegistration? additionalOptions, CrossTenantTokenValidation? crossTenantTokenValidation, ResourceTypeRegistrationRegionality? regionality, IEnumerable<ResourceTypeEndpoint> endpoints, ExtensionOptions extensionOptionsResourceCreationBegin, MarketplaceType? marketplaceType, IEnumerable<SwaggerSpecification> swaggerSpecifications, IEnumerable<string> allowedUnauthorizedActions, IEnumerable<AllowedUnauthorizedActionsExtension> allowedUnauthorizedActionsExtensions, IEnumerable<AuthorizationActionMapping> authorizationActionMappings, IEnumerable<LinkedAccessCheck> linkedAccessChecks, string defaultApiVersion, IEnumerable<LoggingRule> loggingRules, IEnumerable<ThrottlingRule> throttlingRules, IEnumerable<string> requiredFeatures, FeaturesPolicy? requiredFeaturesPolicy, bool? isAsyncOperationEnabled, ProviderHubProvisioningState? provisioningState, bool? isThirdPartyS2SEnabled, SubscriptionLifecycleNotificationSpecifications subscriptionLifecycleNotificationSpecifications, bool? isPureProxy, IdentityManagementProperties identityManagement, CheckNameAvailabilitySpecifications checkNameAvailabilitySpecifications, IEnumerable<string> disallowedActionVerbs, ProviderRequestHeaderOptions requestHeaderOptions, IEnumerable<ProviderSubscriptionStateRule> subscriptionStateRules, TemplateDeploymentOptions templateDeploymentOptions, IEnumerable<ProviderHubExtendedLocationOptions> extendedLocations, ResourceMovePolicy resourceMovePolicy, ResourceDeletionPolicy? resourceDeletionPolicy, IEnumerable<ResourceDeletionPolicyAndProperties> resourceDeletionPolicies, ResourceTypeManagedResourceGroupConfiguration managedResourceGroupConfiguration, PrivateEndpointConfiguration privateEndpointConfiguration, WriteLockState? writeLockState, bool? isSuperScaleEnabled, IDictionary<string, ResourceConcurrencyControlOption> resourceConcurrencyControlOptions, ResourceGraphConfiguration resourceGraphConfiguration, ResourceProviderManagement management, bool? isNoncompliantCollectionResponseAllowed, ResourceTypeOnBehalfOfToken onBehalfOfTokens, ResourceTypeCategory? category, ResourceValidation? resourceValidation, IEnumerable<string> disallowedEndUserOperations, IDictionary<string, BinaryData> metadata, string skuLink, ProviderQuotaRule quotaRule, IEnumerable<ProviderNotification> notifications, IEnumerable<LinkedNotificationRule> linkedNotificationRules, AsyncOperationPollingRules asyncOperationPollingRules, TokenAuthConfiguration tokenAuthConfiguration, TemplateDeploymentPolicy templateDeploymentPolicy, bool? isEmptyRoleAssignmentsAllowed, PolicyExecutionType? policyExecutionType, AvailabilityZonePolicy? availabilityZonePolicy, IEnumerable<AsyncTimeoutRule> asyncTimeoutRules, IEnumerable<string> commonApiVersions, IEnumerable<ResourceTypeRegistrationApiProfile> apiProfiles, IEnumerable<LinkedOperationRule> linkedOperationRules, string legacyName, IEnumerable<string> legacyNames, IEnumerable<string> allowedTemplateDeploymentReferenceActions, ResourceTypeRegistrationLegacyPolicy legacyPolicy, string manifestLink, ResourceTypeRegistrationCapacityRule capacityRule, bool? isAddOnPlanConversionAllowed, IEnumerable<AllowedResourceName> allowedResourceNames, ResourceTypeRegistrationResourceCache resourceCache, ProviderResourceQueryFilterOption? resourceQueryManagementFilterOption, bool? areTagsSupported, ResourceTypeRegistrationResourceManagementOptions resourceManagementOptions, string groupingTag, bool? isAddResourceListTargetLocationsAllowed, CommonApiVersionsMergeMode? commonApiVersionsMergeMode, string routingRuleHostResourceType, FrontdoorRequestMode? frontdoorRequestMode, ProviderResourceSubType? resourceSubType, string asyncOperationResourceTypeName, IEnumerable<ServiceTreeInfo> serviceTreeInfos, ProviderDstsConfiguration dstsConfiguration)
-        {
-            return new ResourceTypeRegistrationProperties(
-                routingType,
-                additionalOptions,
-                crossTenantTokenValidation,
-                regionality,
-                (endpoints ?? new ChangeTrackingList<ResourceTypeEndpoint>()).ToList(),
-                extensionOptionsResourceCreationBegin is null ? default : new ResourceTypeExtensionOptions(extensionOptionsResourceCreationBegin, default),
-                marketplaceType,
-                (swaggerSpecifications ?? new ChangeTrackingList<SwaggerSpecification>()).ToList(),
-                (allowedUnauthorizedActions ?? new ChangeTrackingList<string>()).ToList(),
-                (allowedUnauthorizedActionsExtensions ?? new ChangeTrackingList<AllowedUnauthorizedActionsExtension>()).ToList(),
-                (authorizationActionMappings ?? new ChangeTrackingList<AuthorizationActionMapping>()).ToList(),
-                (linkedAccessChecks ?? new ChangeTrackingList<LinkedAccessCheck>()).ToList(),
-                defaultApiVersion,
-                (loggingRules ?? new ChangeTrackingList<LoggingRule>()).ToList(),
-                (throttlingRules ?? new ChangeTrackingList<ThrottlingRule>()).ToList(),
-                (requiredFeatures ?? new ChangeTrackingList<string>()).ToList(),
-                requiredFeaturesPolicy is null ? default : new ProviderFeaturesRule(requiredFeaturesPolicy.GetValueOrDefault(), default),
-                isAsyncOperationEnabled,
-                provisioningState,
-                isThirdPartyS2SEnabled,
-                subscriptionLifecycleNotificationSpecifications,
-                isPureProxy,
-                identityManagement,
-                checkNameAvailabilitySpecifications,
-                (disallowedActionVerbs ?? new ChangeTrackingList<string>()).ToList(),
-                requestHeaderOptions,
-                (subscriptionStateRules ?? new ChangeTrackingList<ProviderSubscriptionStateRule>()).ToList(),
-                templateDeploymentOptions,
-                (extendedLocations ?? new ChangeTrackingList<ProviderHubExtendedLocationOptions>()).ToList(),
-                resourceMovePolicy,
-                resourceDeletionPolicy,
-                (resourceDeletionPolicies ?? new ChangeTrackingList<ResourceDeletionPolicyAndProperties>()).ToList(),
-                managedResourceGroupConfiguration,
-                privateEndpointConfiguration,
-                writeLockState is null ? default : new WriteLockConfiguration(writeLockState, default),
-                isSuperScaleEnabled,
-                default,
-                resourceConcurrencyControlOptions ?? new ChangeTrackingDictionary<string, ResourceConcurrencyControlOption>(),
-                resourceGraphConfiguration,
-                management,
-                isNoncompliantCollectionResponseAllowed is null ? default : new OpenApiConfiguration(isNoncompliantCollectionResponseAllowed is null ? default : new OpenApiValidation(isNoncompliantCollectionResponseAllowed, default), default),
-                onBehalfOfTokens,
-                category,
-                resourceValidation,
-                (disallowedEndUserOperations ?? new ChangeTrackingList<string>()).ToList(),
-                metadata ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                skuLink,
-                quotaRule,
-                (notifications ?? new ChangeTrackingList<ProviderNotification>()).ToList(),
-                (linkedNotificationRules ?? new ChangeTrackingList<LinkedNotificationRule>()).ToList(),
-                asyncOperationPollingRules is null ? default : new ResourceProviderAuthorizationRules(asyncOperationPollingRules, default),
-                tokenAuthConfiguration,
-                templateDeploymentPolicy,
-                isEmptyRoleAssignmentsAllowed,
-                policyExecutionType,
-                availabilityZonePolicy is null ? default : new ResourceTypeRegistrationAvailabilityZoneRule(availabilityZonePolicy, default),
-                (asyncTimeoutRules ?? new ChangeTrackingList<AsyncTimeoutRule>()).ToList(),
-                (commonApiVersions ?? new ChangeTrackingList<string>()).ToList(),
-                (apiProfiles ?? new ChangeTrackingList<ResourceTypeRegistrationApiProfile>()).ToList(),
-                (linkedOperationRules ?? new ChangeTrackingList<LinkedOperationRule>()).ToList(),
-                legacyName,
-                (legacyNames ?? new ChangeTrackingList<string>()).ToList(),
-                (allowedTemplateDeploymentReferenceActions ?? new ChangeTrackingList<string>()).ToList(),
-                legacyPolicy,
-                manifestLink,
-                capacityRule,
-                isAddOnPlanConversionAllowed is null ? default : new ResourceTypeRegistrationMarketplaceOptions(isAddOnPlanConversionAllowed, default),
-                (allowedResourceNames ?? new ChangeTrackingList<AllowedResourceName>()).ToList(),
-                resourceCache,
-                resourceQueryManagementFilterOption is null ? default : new ProviderResourceQueryManagement(resourceQueryManagementFilterOption, default),
-                areTagsSupported,
-                resourceManagementOptions,
-                groupingTag,
-                isAddResourceListTargetLocationsAllowed,
-                commonApiVersionsMergeMode is null ? default : new ResourceTypeCommonAttributeManagement(commonApiVersionsMergeMode, default),
-                routingRuleHostResourceType is null ? default : new ResourceTypeRegistrationRoutingRule(routingRuleHostResourceType, default),
-                frontdoorRequestMode,
-                resourceSubType,
-                asyncOperationResourceTypeName,
-                (serviceTreeInfos ?? new ChangeTrackingList<ServiceTreeInfo>()).ToList(),
-                dstsConfiguration,
-                default);
-        }
-
-        /// <summary> The SwaggerSpecification. </summary>
-        /// <param name="apiVersions"> The api versions. </param>
-        /// <param name="swaggerSpecFolderUri"> The swagger spec folder uri. </param>
-        /// <returns> A new <see cref="Models.SwaggerSpecification"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static SwaggerSpecification SwaggerSpecification(IEnumerable<string> apiVersions, Uri swaggerSpecFolderUri)
-        {
-            return new SwaggerSpecification((apiVersions ?? new ChangeTrackingList<string>()).ToList(), swaggerSpecFolderUri, default, default);
-        }
-
-        /// <summary> Information about a manifest applied to a region. </summary>
-        /// <param name="region"> Region to which the manifest was applied. </param>
-        /// <param name="manifestAppliedOn"> Time at which the manifest was applied. </param>
-        /// <param name="previousCommitId"> Commit id of previous manifest. </param>
-        /// <param name="appliedCommitId"> Commit id of manifest being applied. </param>
-        /// <returns> A new <see cref="Models.AppliedManifestInfo"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static AppliedManifestInfo AppliedManifestInfo(string region, DateTimeOffset? manifestAppliedOn, string previousCommitId, string appliedCommitId)
-        {
-            return new AppliedManifestInfo(
-                region,
-                manifestAppliedOn,
-                previousCommitId,
-                appliedCommitId,
-                default,
-                default);
         }
 
         /// <summary> The ProviderRegistrationProperties. </summary>
@@ -2360,7 +1974,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 subscriptionLifecycleNotificationSpecifications,
                 privateResourceProviderAllowedSubscriptions is null ? default : new PrivateResourceProviderConfiguration((privateResourceProviderAllowedSubscriptions ?? new ChangeTrackingList<string>()).ToList(), default),
                 tokenAuthConfiguration,
-                default,
                 default,
                 default);
         }
@@ -2504,7 +2117,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 profitCenterCode,
                 profitCenterProgramId,
                 default,
-                default,
                 (serviceTreeInfos ?? new ChangeTrackingList<ServiceTreeInfo>()).ToList(),
                 default);
         }
@@ -2595,7 +2207,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 skipReleaseScopeValidation,
                 providerRegistration,
                 (resourceTypeRegistrations ?? new ChangeTrackingList<ResourceTypeRegistrationData>()).ToList(),
-                default,
                 default,
                 default,
                 default);
@@ -2713,7 +2324,6 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 (extendedLocations ?? new ChangeTrackingList<ProviderHubExtendedLocationOptions>()).ToList(),
                 resourceMovePolicy,
                 resourceDeletionPolicy,
-                default,
                 default,
                 default,
                 default,

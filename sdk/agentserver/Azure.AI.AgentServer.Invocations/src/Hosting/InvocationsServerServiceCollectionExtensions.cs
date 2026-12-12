@@ -17,21 +17,9 @@ public static class InvocationsServerServiceCollectionExtensions
     /// Registers the Invocations API server SDK services into the dependency injection container.
     /// </summary>
     /// <param name="services">The service collection to add services to.</param>
-    /// <param name="configure">Optional callback to configure <see cref="InvocationsServerOptions"/>.</param>
     /// <returns>The service collection for chaining.</returns>
-    public static IServiceCollection AddInvocationsServer(
-        this IServiceCollection services,
-        Action<InvocationsServerOptions>? configure = null)
+    public static IServiceCollection AddInvocationsServer(this IServiceCollection services)
     {
-        if (configure is not null)
-        {
-            services.Configure(configure);
-        }
-        else
-        {
-            services.Configure<InvocationsServerOptions>(_ => { });
-        }
-
         // Register activity source as singleton (virtual → mockable)
         services.TryAddSingleton<InvocationsActivitySource>();
 
