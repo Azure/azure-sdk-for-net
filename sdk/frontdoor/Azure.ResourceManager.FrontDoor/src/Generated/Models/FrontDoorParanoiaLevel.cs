@@ -12,7 +12,7 @@ using Azure.ResourceManager.FrontDoor;
 namespace Azure.ResourceManager.FrontDoor.Models
 {
     /// <summary> OWASP CRS paranoia level of a managed rule. Applicable only for DRS rules. </summary>
-    public readonly partial struct ParanoiaLevel : IEquatable<ParanoiaLevel>
+    public readonly partial struct FrontDoorParanoiaLevel : IEquatable<FrontDoorParanoiaLevel>
     {
         private readonly string _value;
         /// <summary> Paranoia level 1. </summary>
@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
         /// <summary> Paranoia level 4. </summary>
         private const string PL4Value = "PL4";
 
-        /// <summary> Initializes a new instance of <see cref="ParanoiaLevel"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FrontDoorParanoiaLevel"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ParanoiaLevel(string value)
+        public FrontDoorParanoiaLevel(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -35,41 +35,41 @@ namespace Azure.ResourceManager.FrontDoor.Models
         }
 
         /// <summary> Paranoia level 1. </summary>
-        public static ParanoiaLevel PL1 { get; } = new ParanoiaLevel(PL1Value);
+        public static FrontDoorParanoiaLevel PL1 { get; } = new FrontDoorParanoiaLevel(PL1Value);
 
         /// <summary> Paranoia level 2. </summary>
-        public static ParanoiaLevel PL2 { get; } = new ParanoiaLevel(PL2Value);
+        public static FrontDoorParanoiaLevel PL2 { get; } = new FrontDoorParanoiaLevel(PL2Value);
 
         /// <summary> Paranoia level 3. </summary>
-        public static ParanoiaLevel PL3 { get; } = new ParanoiaLevel(PL3Value);
+        public static FrontDoorParanoiaLevel PL3 { get; } = new FrontDoorParanoiaLevel(PL3Value);
 
         /// <summary> Paranoia level 4. </summary>
-        public static ParanoiaLevel PL4 { get; } = new ParanoiaLevel(PL4Value);
+        public static FrontDoorParanoiaLevel PL4 { get; } = new FrontDoorParanoiaLevel(PL4Value);
 
-        /// <summary> Determines if two <see cref="ParanoiaLevel"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="FrontDoorParanoiaLevel"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ParanoiaLevel left, ParanoiaLevel right) => left.Equals(right);
+        public static bool operator ==(FrontDoorParanoiaLevel left, FrontDoorParanoiaLevel right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ParanoiaLevel"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="FrontDoorParanoiaLevel"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ParanoiaLevel left, ParanoiaLevel right) => !left.Equals(right);
+        public static bool operator !=(FrontDoorParanoiaLevel left, FrontDoorParanoiaLevel right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ParanoiaLevel"/>. </summary>
+        /// <summary> Converts a string to a <see cref="FrontDoorParanoiaLevel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ParanoiaLevel(string value) => new ParanoiaLevel(value);
+        public static implicit operator FrontDoorParanoiaLevel(string value) => new FrontDoorParanoiaLevel(value);
 
-        /// <summary> Converts a string to a <see cref="ParanoiaLevel"/>. </summary>
+        /// <summary> Converts a string to a <see cref="FrontDoorParanoiaLevel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ParanoiaLevel?(string value) => value == null ? null : new ParanoiaLevel(value);
+        public static implicit operator FrontDoorParanoiaLevel?(string value) => value == null ? (FrontDoorParanoiaLevel?)null : new FrontDoorParanoiaLevel(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ParanoiaLevel other && Equals(other);
+        public override bool Equals(object obj) => obj is FrontDoorParanoiaLevel other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ParanoiaLevel other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(FrontDoorParanoiaLevel other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

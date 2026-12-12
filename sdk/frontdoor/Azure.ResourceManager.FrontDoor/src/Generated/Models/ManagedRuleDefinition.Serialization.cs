@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
             RuleMatchActionType? defaultAction = default;
             FrontDoorSensitivityType? defaultSensitivity = default;
             string description = default;
-            ParanoiaLevel? paranoiaLevel = default;
+            FrontDoorParanoiaLevel? paranoiaLevel = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
                     {
                         continue;
                     }
-                    paranoiaLevel = new ParanoiaLevel(prop.Value.GetString());
+                    paranoiaLevel = new FrontDoorParanoiaLevel(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

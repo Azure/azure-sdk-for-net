@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
         /// <summary> Autonomous System Number. </summary>
         private const string AsnValue = "Asn";
         /// <summary> JA4 TLS fingerprint. </summary>
-        private const string Ja4Value = "Ja4";
+        private const string JA4Value = "Ja4";
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorWebApplicationFirewallPolicyGroupByVariableName"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
         public static FrontDoorWebApplicationFirewallPolicyGroupByVariableName Asn { get; } = new FrontDoorWebApplicationFirewallPolicyGroupByVariableName(AsnValue);
 
         /// <summary> JA4 TLS fingerprint. </summary>
-        public static FrontDoorWebApplicationFirewallPolicyGroupByVariableName Ja4 { get; } = new FrontDoorWebApplicationFirewallPolicyGroupByVariableName(Ja4Value);
+        public static FrontDoorWebApplicationFirewallPolicyGroupByVariableName JA4 { get; } = new FrontDoorWebApplicationFirewallPolicyGroupByVariableName(JA4Value);
 
         /// <summary> Determines if two <see cref="FrontDoorWebApplicationFirewallPolicyGroupByVariableName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

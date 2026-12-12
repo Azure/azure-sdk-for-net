@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> Converts a string to a <see cref="ManagedRuleSetStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ManagedRuleSetStatus?(string value) => value == null ? null : new ManagedRuleSetStatus(value);
+        public static implicit operator ManagedRuleSetStatus?(string value) => value == null ? (ManagedRuleSetStatus?)null : new ManagedRuleSetStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

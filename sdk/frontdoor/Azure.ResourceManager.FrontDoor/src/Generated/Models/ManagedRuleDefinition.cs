@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
         /// <param name="description"> Describes the functionality of the managed rule. </param>
         /// <param name="paranoiaLevel"> Describes the paranoia level of the managed rule. Applicable only for DRS rules. Omitted for Bot Manager, DDoS, and AI rules. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedRuleDefinition(string ruleId, ManagedRuleEnabledState? defaultState, RuleMatchActionType? defaultAction, FrontDoorSensitivityType? defaultSensitivity, string description, ParanoiaLevel? paranoiaLevel, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedRuleDefinition(string ruleId, ManagedRuleEnabledState? defaultState, RuleMatchActionType? defaultAction, FrontDoorSensitivityType? defaultSensitivity, string description, FrontDoorParanoiaLevel? paranoiaLevel, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RuleId = ruleId;
             DefaultState = defaultState;
@@ -63,6 +63,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> Describes the paranoia level of the managed rule. Applicable only for DRS rules. Omitted for Bot Manager, DDoS, and AI rules. </summary>
         [WirePath("paranoiaLevel")]
-        public ParanoiaLevel? ParanoiaLevel { get; }
+        public FrontDoorParanoiaLevel? ParanoiaLevel { get; }
     }
 }

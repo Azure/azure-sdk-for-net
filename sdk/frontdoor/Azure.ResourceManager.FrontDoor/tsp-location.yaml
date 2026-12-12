@@ -1,5 +1,5 @@
 directory: specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor
-commit: 530ebfb31d6cf1b28f2c475013b0657d1a01c2a6
+commit: 4575cb2d38cb23b292a2d7abd9867de10fb63c1b
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
