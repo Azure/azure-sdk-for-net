@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 using NUnit.Framework;
 
 namespace Azure.Core.Tests
@@ -1201,6 +1202,31 @@ namespace Azure.Core.Tests
             ResourceIdentifier id = GetResourceIdentifier(TrackedResourceId);
             Assert.IsFalse(null >= id);
             Assert.IsTrue(id >= null);
+        }
+    
+
+        [Test]
+        public void NewtonsoftSerializationWithNonArmValue()
+        {
+            var id = new ResourceIdentifier("api://my-function-app");
+
+            string json = JsonConvert.SerializeObject(id);
+            ResourceIdentifier deserialized = JsonConvert.DeserializeObject<ResourceIdentifier>(json);
+
+            Assert.AreEqual("\"api://my-function-app\"", json);
+            Assert.AreEqual(id, deserialized);
+        }
+
+        [Test]
+        public void SystemTextJsonSerializationWithNonArmValue()
+        {
+            var id = new ResourceIdentifier("api://my-function-app");
+
+            string json = System.Text.Json.JsonSerializer.Serialize(id);
+            ResourceIdentifier deserialized = System.Text.Json.JsonSerializer.Deserialize<ResourceIdentifier>(json);
+
+            Assert.AreEqual("\"api://my-function-app\"", json);
+            Assert.AreEqual(id, deserialized);
         }
     }
 }
