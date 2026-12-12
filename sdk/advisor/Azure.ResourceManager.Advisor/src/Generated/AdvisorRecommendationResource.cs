@@ -17,11 +17,11 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.Advisor
 {
     /// <summary>
-    /// A class representing a ResourceRecommendationBase along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ResourceRecommendationBaseResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetResourceRecommendationBases method.
+    /// A class representing a AdvisorRecommendation along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AdvisorRecommendationResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetAdvisorRecommendations method.
     /// </summary>
-    public partial class ResourceRecommendationBaseResource : ArmResource
+    public partial class AdvisorRecommendationResource : ArmResource
     {
         private readonly ClientDiagnostics _resourceRecommendationBasesClientDiagnostics;
         private readonly ResourceRecommendationBases _resourceRecommendationBasesRestClient;
@@ -29,28 +29,28 @@ namespace Azure.ResourceManager.Advisor
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Advisor/recommendations";
 
-        /// <summary> Initializes a new instance of ResourceRecommendationBaseResource for mocking. </summary>
-        protected ResourceRecommendationBaseResource()
+        /// <summary> Initializes a new instance of AdvisorRecommendationResource for mocking. </summary>
+        protected AdvisorRecommendationResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResourceRecommendationBaseResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AdvisorRecommendationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ResourceRecommendationBaseResource(ArmClient client, AdvisorRecommendationData data) : this(client, data.Id)
+        internal AdvisorRecommendationResource(ArmClient client, AdvisorRecommendationData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResourceRecommendationBaseResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AdvisorRecommendationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal ResourceRecommendationBaseResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal AdvisorRecommendationResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string resourceRecommendationBaseApiVersion);
+            TryGetApiVersion(ResourceType, out string advisorRecommendationApiVersion);
             _resourceRecommendationBasesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", ResourceType.Namespace, Diagnostics);
-            _resourceRecommendationBasesRestClient = new ResourceRecommendationBases(_resourceRecommendationBasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceRecommendationBaseApiVersion ?? "2026-08-01-preview");
+            _resourceRecommendationBasesRestClient = new ResourceRecommendationBases(_resourceRecommendationBasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorRecommendationApiVersion ?? "2026-08-01-preview");
             ValidateResourceId(id);
         }
 
@@ -106,14 +106,14 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ResourceRecommendationBaseResource"/>. </description>
+        /// <description> <see cref="AdvisorRecommendationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ResourceRecommendationBaseResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AdvisorRecommendationResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _resourceRecommendationBasesClientDiagnostics.CreateScope("ResourceRecommendationBaseResource.Get");
+            using DiagnosticScope scope = _resourceRecommendationBasesClientDiagnostics.CreateScope("AdvisorRecommendationResource.Get");
             scope.Start();
             try
             {
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Advisor
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ResourceRecommendationBaseResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -154,14 +154,14 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ResourceRecommendationBaseResource"/>. </description>
+        /// <description> <see cref="AdvisorRecommendationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ResourceRecommendationBaseResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<AdvisorRecommendationResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _resourceRecommendationBasesClientDiagnostics.CreateScope("ResourceRecommendationBaseResource.Get");
+            using DiagnosticScope scope = _resourceRecommendationBasesClientDiagnostics.CreateScope("AdvisorRecommendationResource.Get");
             scope.Start();
             try
             {
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.Advisor
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ResourceRecommendationBaseResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.Advisor
             }
         }
 
-        /// <summary> Gets a collection of AdvisorSuppressionContracts in the <see cref="ResourceRecommendationBaseResource"/>. </summary>
+        /// <summary> Gets a collection of AdvisorSuppressionContracts in the <see cref="AdvisorRecommendationResource"/>. </summary>
         /// <returns> An object representing collection of AdvisorSuppressionContracts and their operations over a AdvisorSuppressionContractResource. </returns>
         public virtual AdvisorSuppressionContractCollection GetAdvisorSuppressionContracts()
         {

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Advisor.Models
 {
     /// <summary> Properties for recommendation state patch payload. </summary>
-    public partial class RecommendationStatePropertiesPayload
+    internal partial class RecommendationStatePropertiesPayload
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

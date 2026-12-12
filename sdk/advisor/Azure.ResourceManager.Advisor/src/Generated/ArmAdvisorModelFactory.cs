@@ -95,14 +95,14 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="impactedValue"> The resource identified by Advisor. </param>
         /// <param name="criticalityScore"> The criticality score assigned to the recommendation. </param>
         /// <param name="criticality"> The criticality assigned to the recommendation. </param>
-        /// <param name="scoreChangedAt"> The time when the recommendation's criticality score last changed. </param>
+        /// <param name="scoreChangedOn"> The time when the recommendation's criticality score last changed. </param>
         /// <param name="serviceGroupId"> The service group ID associated with the recommendation. </param>
         /// <param name="savings"> The estimated savings associated with the recommendation. </param>
         /// <param name="recommendationStatus"> The state of the Recommendation. </param>
         /// <param name="completionType"> The type of recommendation completion, which is either MarkedByUser or SystemVerified. </param>
         /// <param name="recommendationDismissReason"> The reason the Recommendation was dismissed. </param>
         /// <param name="postponedUntilOn"> The time the Recommendation was postponed until. </param>
-        /// <param name="lastRefreshed"> The most recent time Advisor evaluated the recommendation for validity (re-ingested). </param>
+        /// <param name="lastRefreshedOn"> The most recent time Advisor evaluated the recommendation for validity (re-ingested). </param>
         /// <param name="lastUpdatedOn"> The most recent time the recommendation state changed (manual or automated). </param>
         /// <param name="createdOn"> The created time of the recommendation. </param>
         /// <param name="metadata"> The recommendation metadata. </param>
@@ -125,14 +125,14 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="notes"> Additional notes for the Recommendation. </param>
         /// <param name="trackedPriority"> The Priority of the Recommendation. </param>
         /// <returns> A new <see cref="Advisor.AdvisorRecommendationData"/> instance for mocking. </returns>
-        public static AdvisorRecommendationData AdvisorRecommendationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecommendationCategory? category = default, RecommendationControlType? control = default, RecommendationBusinessImpact? impact = default, string impactedField = default, string impactedValue = default, string criticalityScore = default, string criticality = default, string scoreChangedAt = default, string serviceGroupId = default, ResourceRecommendationSavings savings = default, RecommendationStatus? recommendationStatus = default, string completionType = default, RecommendationDismissReason? recommendationDismissReason = default, DateTimeOffset? postponedUntilOn = default, DateTimeOffset? lastRefreshed = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, IDictionary<string, BinaryData> metadata = default, string recommendationTypeId = default, RecommendationRisk? risk = default, RecommendationShortDescription shortDescription = default, string suppressionId = default, IDictionary<string, string> extendedProperties = default, RecommendationResourceMetadata resourceMetadata = default, string description = default, string label = default, string learnMoreLink = default, string potentialBenefits = default, IEnumerable<IDictionary<string, BinaryData>> actions = default, IDictionary<string, BinaryData> remediation = default, IDictionary<string, BinaryData> exposedMetadataProperties = default, RecommendationReview review = default, RecommendationResourceWorkload resourceWorkload = default, string sourceSystem = default, string notes = default, RecommendationPriority? trackedPriority = default)
+        public static AdvisorRecommendationData AdvisorRecommendationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecommendationCategory? category = default, RecommendationControlType? control = default, RecommendationBusinessImpact? impact = default, string impactedField = default, string impactedValue = default, string criticalityScore = default, string criticality = default, DateTimeOffset? scoreChangedOn = default, string serviceGroupId = default, ResourceRecommendationSavings savings = default, RecommendationStatus? recommendationStatus = default, RecommendationCompletionType? completionType = default, RecommendationDismissReason? recommendationDismissReason = default, DateTimeOffset? postponedUntilOn = default, DateTimeOffset? lastRefreshedOn = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, IDictionary<string, BinaryData> metadata = default, string recommendationTypeId = default, RecommendationRisk? risk = default, RecommendationShortDescription shortDescription = default, string suppressionId = default, IDictionary<string, string> extendedProperties = default, RecommendationResourceMetadata resourceMetadata = default, string description = default, string label = default, string learnMoreLink = default, string potentialBenefits = default, IEnumerable<IDictionary<string, BinaryData>> actions = default, IDictionary<string, BinaryData> remediation = default, IDictionary<string, BinaryData> exposedMetadataProperties = default, RecommendationReview review = default, RecommendationResourceWorkload resourceWorkload = default, string sourceSystem = default, string notes = default, RecommendationPriority? trackedPriority = default)
         {
             return new AdvisorRecommendationData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                category is null && control is null && impact is null && impactedField is null && impactedValue is null && criticalityScore is null && criticality is null && scoreChangedAt is null && serviceGroupId is null && savings is null && recommendationStatus is null && completionType is null && recommendationDismissReason is null && postponedUntilOn is null && lastRefreshed is null && lastUpdatedOn is null && createdOn is null && metadata is null && recommendationTypeId is null && risk is null && shortDescription is null && suppressionId is null && extendedProperties is null && resourceMetadata is null && description is null && label is null && learnMoreLink is null && potentialBenefits is null && actions is null && remediation is null && exposedMetadataProperties is null && trackedPriority is null && review is null && resourceWorkload is null && sourceSystem is null && notes is null ? default : new AdvisorRecommendationProperties(
+                category is null && control is null && impact is null && impactedField is null && impactedValue is null && criticalityScore is null && criticality is null && scoreChangedOn is null && serviceGroupId is null && savings is null && recommendationStatus is null && completionType is null && recommendationDismissReason is null && postponedUntilOn is null && lastRefreshedOn is null && lastUpdatedOn is null && createdOn is null && metadata is null && recommendationTypeId is null && risk is null && shortDescription is null && suppressionId is null && extendedProperties is null && resourceMetadata is null && description is null && label is null && learnMoreLink is null && potentialBenefits is null && actions is null && remediation is null && exposedMetadataProperties is null && trackedPriority is null && review is null && resourceWorkload is null && sourceSystem is null && notes is null ? default : new AdvisorRecommendationProperties(
                     category,
                     control,
                     impact,
@@ -140,14 +140,14 @@ namespace Azure.ResourceManager.Advisor.Models
                     impactedValue,
                     criticalityScore,
                     criticality,
-                    scoreChangedAt,
+                    scoreChangedOn,
                     serviceGroupId,
                     savings,
                     recommendationStatus,
                     completionType,
                     recommendationDismissReason,
                     postponedUntilOn,
-                    lastRefreshed,
+                    lastRefreshedOn,
                     lastUpdatedOn,
                     createdOn,
                     metadata ?? new ChangeTrackingDictionary<string, BinaryData>(),
@@ -251,22 +251,13 @@ namespace Azure.ResourceManager.Advisor.Models
             return new RecommendationResourceWorkload(id, name, default);
         }
 
-        /// <summary> The recommendation patch payload. </summary>
-        /// <param name="properties"> The properties for recommendation patch payload. </param>
-        /// <returns> A new <see cref="Models.ServiceGroupRecommendationPatch"/> instance for mocking. </returns>
-        public static ServiceGroupRecommendationPatch ServiceGroupRecommendationPatch(RecommendationStatePropertiesPayload properties = default)
-        {
-            return new ServiceGroupRecommendationPatch(properties, default);
-        }
-
-        /// <summary> Properties for recommendation state patch payload. </summary>
         /// <param name="recommendationStatus"> The state of the recommendation. </param>
         /// <param name="recommendationDismissReason"> The reason the state of the Recommendation was changed. </param>
         /// <param name="postponedUntilOn"> The time the Recommendation was postponed until. </param>
-        /// <returns> A new <see cref="Models.RecommendationStatePropertiesPayload"/> instance for mocking. </returns>
-        public static RecommendationStatePropertiesPayload RecommendationStatePropertiesPayload(RecommendationStatus? recommendationStatus = default, RecommendationDismissReason? recommendationDismissReason = default, DateTimeOffset? postponedUntilOn = default)
+        /// <returns> A new <see cref="Models.AdvisorRecommendationPatch"/> instance for mocking. </returns>
+        public static AdvisorRecommendationPatch AdvisorRecommendationPatch(RecommendationStatus? recommendationStatus = default, RecommendationDismissReason? recommendationDismissReason = default, DateTimeOffset? postponedUntilOn = default)
         {
-            return new RecommendationStatePropertiesPayload(recommendationStatus, recommendationDismissReason, postponedUntilOn, default);
+            return new AdvisorRecommendationPatch(recommendationStatus is null && recommendationDismissReason is null && postponedUntilOn is null ? default : new RecommendationStatePropertiesPayload(recommendationStatus, recommendationDismissReason, postponedUntilOn, default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>

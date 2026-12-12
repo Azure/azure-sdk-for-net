@@ -389,12 +389,12 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> or <paramref name="patch"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<AdvisorRecommendationData>> UpdateAsync(string recommendationId, ServiceGroupRecommendationPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AdvisorRecommendationData>> UpdateAdvisorRecommendationAsync(string recommendationId, AdvisorRecommendationPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = ResourceRecommendationBasesClientDiagnostics.CreateScope("MockableAdvisorSubscriptionResource.Update");
+            using DiagnosticScope scope = ResourceRecommendationBasesClientDiagnostics.CreateScope("MockableAdvisorSubscriptionResource.UpdateAdvisorRecommendation");
             scope.Start();
             try
             {
@@ -402,7 +402,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ResourceRecommendationBasesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), recommendationId, ServiceGroupRecommendationPatch.ToRequestContent(patch), context);
+                HttpMessage message = ResourceRecommendationBasesRestClient.CreateUpdateAdvisorRecommendationRequest(Guid.Parse(Id.SubscriptionId), recommendationId, AdvisorRecommendationPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AdvisorRecommendationData> response = Response.FromValue(AdvisorRecommendationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -440,12 +440,12 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> or <paramref name="patch"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<AdvisorRecommendationData> Update(string recommendationId, ServiceGroupRecommendationPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<AdvisorRecommendationData> UpdateAdvisorRecommendation(string recommendationId, AdvisorRecommendationPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = ResourceRecommendationBasesClientDiagnostics.CreateScope("MockableAdvisorSubscriptionResource.Update");
+            using DiagnosticScope scope = ResourceRecommendationBasesClientDiagnostics.CreateScope("MockableAdvisorSubscriptionResource.UpdateAdvisorRecommendation");
             scope.Start();
             try
             {
@@ -453,7 +453,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ResourceRecommendationBasesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), recommendationId, ServiceGroupRecommendationPatch.ToRequestContent(patch), context);
+                HttpMessage message = ResourceRecommendationBasesRestClient.CreateUpdateAdvisorRecommendationRequest(Guid.Parse(Id.SubscriptionId), recommendationId, AdvisorRecommendationPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AdvisorRecommendationData> response = Response.FromValue(AdvisorRecommendationData.FromResponse(result), result);
                 if (response.Value == null)

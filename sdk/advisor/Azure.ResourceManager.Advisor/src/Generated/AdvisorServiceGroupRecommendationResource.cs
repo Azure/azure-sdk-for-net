@@ -18,11 +18,11 @@ using Azure.ResourceManager.Advisor.Models;
 namespace Azure.ResourceManager.Advisor
 {
     /// <summary>
-    /// A class representing a ServiceGroupRecommendation along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ServiceGroupRecommendationResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetServiceGroupRecommendations method.
+    /// A class representing a AdvisorServiceGroupRecommendation along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AdvisorServiceGroupRecommendationResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetAdvisorServiceGroupRecommendations method.
     /// </summary>
-    public partial class ServiceGroupRecommendationResource : ArmResource
+    public partial class AdvisorServiceGroupRecommendationResource : ArmResource
     {
         private readonly ClientDiagnostics _serviceGroupRecommendationsClientDiagnostics;
         private readonly ServiceGroupRecommendations _serviceGroupRecommendationsRestClient;
@@ -30,28 +30,28 @@ namespace Azure.ResourceManager.Advisor
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Advisor/recommendations";
 
-        /// <summary> Initializes a new instance of ServiceGroupRecommendationResource for mocking. </summary>
-        protected ServiceGroupRecommendationResource()
+        /// <summary> Initializes a new instance of AdvisorServiceGroupRecommendationResource for mocking. </summary>
+        protected AdvisorServiceGroupRecommendationResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ServiceGroupRecommendationResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AdvisorServiceGroupRecommendationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ServiceGroupRecommendationResource(ArmClient client, AdvisorRecommendationData data) : this(client, data.Id)
+        internal AdvisorServiceGroupRecommendationResource(ArmClient client, AdvisorRecommendationData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ServiceGroupRecommendationResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AdvisorServiceGroupRecommendationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal ServiceGroupRecommendationResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal AdvisorServiceGroupRecommendationResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string serviceGroupRecommendationApiVersion);
+            TryGetApiVersion(ResourceType, out string advisorServiceGroupRecommendationApiVersion);
             _serviceGroupRecommendationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", ResourceType.Namespace, Diagnostics);
-            _serviceGroupRecommendationsRestClient = new ServiceGroupRecommendations(_serviceGroupRecommendationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, serviceGroupRecommendationApiVersion ?? "2026-08-01-preview");
+            _serviceGroupRecommendationsRestClient = new ServiceGroupRecommendations(_serviceGroupRecommendationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorServiceGroupRecommendationApiVersion ?? "2026-08-01-preview");
             ValidateResourceId(id);
         }
 
@@ -107,14 +107,14 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ServiceGroupRecommendationResource"/>. </description>
+        /// <description> <see cref="AdvisorServiceGroupRecommendationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ServiceGroupRecommendationResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AdvisorServiceGroupRecommendationResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationResource.Get");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationResource.Get");
             scope.Start();
             try
             {
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.Advisor
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -155,14 +155,14 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ServiceGroupRecommendationResource"/>. </description>
+        /// <description> <see cref="AdvisorServiceGroupRecommendationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ServiceGroupRecommendationResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<AdvisorServiceGroupRecommendationResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationResource.Get");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationResource.Get");
             scope.Start();
             try
             {
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Advisor
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -203,18 +203,18 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ServiceGroupRecommendationResource"/>. </description>
+        /// <description> <see cref="AdvisorServiceGroupRecommendationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<ServiceGroupRecommendationResource>> UpdateAsync(ServiceGroupRecommendationPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AdvisorServiceGroupRecommendationResource>> UpdateAsync(AdvisorRecommendationPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationResource.Update");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationResource.Update");
             scope.Start();
             try
             {
@@ -222,14 +222,14 @@ namespace Azure.ResourceManager.Advisor
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupRecommendationsRestClient.CreateUpdateByServiceGroupRequest(Id.Parent.Name, Id.Name, ServiceGroupRecommendationPatch.ToRequestContent(patch), context);
+                HttpMessage message = _serviceGroupRecommendationsRestClient.CreateUpdateByServiceGroupRequest(Id.Parent.Name, Id.Name, AdvisorRecommendationPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AdvisorRecommendationData> response = Response.FromValue(AdvisorRecommendationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -255,18 +255,18 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ServiceGroupRecommendationResource"/>. </description>
+        /// <description> <see cref="AdvisorServiceGroupRecommendationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<ServiceGroupRecommendationResource> Update(ServiceGroupRecommendationPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<AdvisorServiceGroupRecommendationResource> Update(AdvisorRecommendationPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationResource.Update");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationResource.Update");
             scope.Start();
             try
             {
@@ -274,14 +274,14 @@ namespace Azure.ResourceManager.Advisor
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceGroupRecommendationsRestClient.CreateUpdateByServiceGroupRequest(Id.Parent.Name, Id.Name, ServiceGroupRecommendationPatch.ToRequestContent(patch), context);
+                HttpMessage message = _serviceGroupRecommendationsRestClient.CreateUpdateByServiceGroupRequest(Id.Parent.Name, Id.Name, AdvisorRecommendationPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AdvisorRecommendationData> response = Response.FromValue(AdvisorRecommendationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {

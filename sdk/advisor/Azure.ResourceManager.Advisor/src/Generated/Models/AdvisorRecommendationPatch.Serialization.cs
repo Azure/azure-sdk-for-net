@@ -15,61 +15,61 @@ using Azure.ResourceManager.Advisor;
 namespace Azure.ResourceManager.Advisor.Models
 {
     /// <summary> The recommendation patch payload. </summary>
-    public partial class ServiceGroupRecommendationPatch : IJsonModel<ServiceGroupRecommendationPatch>
+    public partial class AdvisorRecommendationPatch : IJsonModel<AdvisorRecommendationPatch>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ServiceGroupRecommendationPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual AdvisorRecommendationPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceGroupRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeServiceGroupRecommendationPatch(document.RootElement, options);
+                        return DeserializeAdvisorRecommendationPatch(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ServiceGroupRecommendationPatch)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AdvisorRecommendationPatch)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceGroupRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAdvisorContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ServiceGroupRecommendationPatch)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AdvisorRecommendationPatch)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ServiceGroupRecommendationPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AdvisorRecommendationPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceGroupRecommendationPatch IPersistableModel<ServiceGroupRecommendationPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AdvisorRecommendationPatch IPersistableModel<AdvisorRecommendationPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ServiceGroupRecommendationPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<AdvisorRecommendationPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="serviceGroupRecommendationPatch"> The <see cref="ServiceGroupRecommendationPatch"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ServiceGroupRecommendationPatch serviceGroupRecommendationPatch)
+        /// <param name="advisorRecommendationPatch"> The <see cref="AdvisorRecommendationPatch"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(AdvisorRecommendationPatch advisorRecommendationPatch)
         {
-            if (serviceGroupRecommendationPatch == null)
+            if (advisorRecommendationPatch == null)
             {
                 return null;
             }
-            return RequestContent.Create(serviceGroupRecommendationPatch, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(advisorRecommendationPatch, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ServiceGroupRecommendationPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AdvisorRecommendationPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceGroupRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ServiceGroupRecommendationPatch)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AdvisorRecommendationPatch)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Properties))
             {
@@ -109,24 +109,24 @@ namespace Azure.ResourceManager.Advisor.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceGroupRecommendationPatch IJsonModel<ServiceGroupRecommendationPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AdvisorRecommendationPatch IJsonModel<AdvisorRecommendationPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ServiceGroupRecommendationPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual AdvisorRecommendationPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceGroupRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ServiceGroupRecommendationPatch)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AdvisorRecommendationPatch)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeServiceGroupRecommendationPatch(document.RootElement, options);
+            return DeserializeAdvisorRecommendationPatch(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ServiceGroupRecommendationPatch DeserializeServiceGroupRecommendationPatch(JsonElement element, ModelReaderWriterOptions options)
+        internal static AdvisorRecommendationPatch DeserializeAdvisorRecommendationPatch(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServiceGroupRecommendationPatch(properties, additionalBinaryDataProperties);
+            return new AdvisorRecommendationPatch(properties, additionalBinaryDataProperties);
         }
     }
 }

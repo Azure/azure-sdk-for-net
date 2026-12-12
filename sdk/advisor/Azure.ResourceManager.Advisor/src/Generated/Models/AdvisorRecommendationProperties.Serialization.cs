@@ -109,10 +109,10 @@ namespace Azure.ResourceManager.Advisor.Models
                 writer.WritePropertyName("criticality"u8);
                 writer.WriteStringValue(Criticality);
             }
-            if (options.Format != "W" && Optional.IsDefined(ScoreChangedAt))
+            if (options.Format != "W" && Optional.IsDefined(ScoreChangedOn))
             {
                 writer.WritePropertyName("scoreChangedAt"u8);
-                writer.WriteStringValue(ScoreChangedAt);
+                writer.WriteStringValue(ScoreChangedOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(ServiceGroupId))
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Advisor.Models
             if (Optional.IsDefined(CompletionType))
             {
                 writer.WritePropertyName("completionType"u8);
-                writer.WriteStringValue(CompletionType);
+                writer.WriteStringValue(CompletionType.Value.ToString());
             }
             if (Optional.IsDefined(RecommendationDismissReason))
             {
@@ -144,10 +144,10 @@ namespace Azure.ResourceManager.Advisor.Models
                 writer.WritePropertyName("postponedUntilDateTime"u8);
                 writer.WriteStringValue(PostponedUntilOn.Value, "O");
             }
-            if (Optional.IsDefined(LastRefreshed))
+            if (Optional.IsDefined(LastRefreshedOn))
             {
                 writer.WritePropertyName("lastRefreshed"u8);
-                writer.WriteStringValue(LastRefreshed.Value, "O");
+                writer.WriteStringValue(LastRefreshedOn.Value, "O");
             }
             if (Optional.IsDefined(LastUpdatedOn))
             {
@@ -396,14 +396,14 @@ namespace Azure.ResourceManager.Advisor.Models
             string impactedValue = default;
             string criticalityScore = default;
             string criticality = default;
-            string scoreChangedAt = default;
+            DateTimeOffset? scoreChangedOn = default;
             string serviceGroupId = default;
             ResourceRecommendationSavings savings = default;
             RecommendationStatus? recommendationStatus = default;
-            string completionType = default;
+            RecommendationCompletionType? completionType = default;
             RecommendationDismissReason? recommendationDismissReason = default;
             DateTimeOffset? postponedUntilOn = default;
-            DateTimeOffset? lastRefreshed = default;
+            DateTimeOffset? lastRefreshedOn = default;
             DateTimeOffset? lastUpdatedOn = default;
             DateTimeOffset? createdOn = default;
             IDictionary<string, BinaryData> metadata = default;
@@ -477,7 +477,11 @@ namespace Azure.ResourceManager.Advisor.Models
                 }
                 if (prop.NameEquals("scoreChangedAt"u8))
                 {
-                    scoreChangedAt = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    scoreChangedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("serviceGroupId"u8))
@@ -505,7 +509,11 @@ namespace Azure.ResourceManager.Advisor.Models
                 }
                 if (prop.NameEquals("completionType"u8))
                 {
-                    completionType = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    completionType = new RecommendationCompletionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recommendationDismissReason"u8))
@@ -532,7 +540,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     {
                         continue;
                     }
-                    lastRefreshed = prop.Value.GetDateTimeOffset("O");
+                    lastRefreshedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("lastUpdated"u8))
@@ -777,14 +785,14 @@ namespace Azure.ResourceManager.Advisor.Models
                 impactedValue,
                 criticalityScore,
                 criticality,
-                scoreChangedAt,
+                scoreChangedOn,
                 serviceGroupId,
                 savings,
                 recommendationStatus,
                 completionType,
                 recommendationDismissReason,
                 postponedUntilOn,
-                lastRefreshed,
+                lastRefreshedOn,
                 lastUpdatedOn,
                 createdOn,
                 metadata ?? new ChangeTrackingDictionary<string, BinaryData>(),

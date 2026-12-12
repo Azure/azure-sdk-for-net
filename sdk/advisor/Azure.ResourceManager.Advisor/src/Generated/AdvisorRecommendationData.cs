@@ -104,11 +104,11 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The time when the recommendation's criticality score last changed. </summary>
-        public string ScoreChangedAt
+        public DateTimeOffset? ScoreChangedOn
         {
             get
             {
-                return Properties is null ? default : Properties.ScoreChangedAt;
+                return Properties is null ? default : Properties.ScoreChangedOn;
             }
         }
 
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The type of recommendation completion, which is either MarkedByUser or SystemVerified. </summary>
-        public string CompletionType
+        public RecommendationCompletionType? CompletionType
         {
             get
             {
@@ -167,11 +167,11 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The most recent time Advisor evaluated the recommendation for validity (re-ingested). </summary>
-        public DateTimeOffset? LastRefreshed
+        public DateTimeOffset? LastRefreshedOn
         {
             get
             {
-                return Properties is null ? default : Properties.LastRefreshed;
+                return Properties is null ? default : Properties.LastRefreshedOn;
             }
         }
 

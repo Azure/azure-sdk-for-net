@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Advisor.Models
 
         /// <summary> Converts a string to a <see cref="RecommendationDismissReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RecommendationDismissReason?(string value) => value == null ? null : new RecommendationDismissReason(value);
+        public static implicit operator RecommendationDismissReason?(string value) => value == null ? (RecommendationDismissReason?)null : new RecommendationDismissReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

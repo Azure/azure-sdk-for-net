@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Advisor
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string recommendationId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateAdvisorRecommendationRequest(Guid subscriptionId, string recommendationId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

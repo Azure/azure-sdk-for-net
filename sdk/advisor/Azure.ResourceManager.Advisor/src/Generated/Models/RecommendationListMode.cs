@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Advisor.Models
         private readonly string _value;
         /// <summary> Returns all recommendations. </summary>
         private const string AllValue = "all";
-        /// <summary> Returns prioritized subset of recommendations ordered descending by their criticality score. </summary>
+        /// <summary> Returns recommendations in descending order of criticality score, if present. </summary>
         private const string ContextualValue = "contextual";
 
         /// <summary> Initializes a new instance of <see cref="RecommendationListMode"/>. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <summary> Returns all recommendations. </summary>
         public static RecommendationListMode All { get; } = new RecommendationListMode(AllValue);
 
-        /// <summary> Returns prioritized subset of recommendations ordered descending by their criticality score. </summary>
+        /// <summary> Returns recommendations in descending order of criticality score, if present. </summary>
         public static RecommendationListMode Contextual { get; } = new RecommendationListMode(ContextualValue);
 
         /// <summary> Determines if two <see cref="RecommendationListMode"/> values are the same. </summary>
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Advisor.Models
 
         /// <summary> Converts a string to a <see cref="RecommendationListMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RecommendationListMode?(string value) => value == null ? null : new RecommendationListMode(value);
+        public static implicit operator RecommendationListMode?(string value) => value == null ? (RecommendationListMode?)null : new RecommendationListMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

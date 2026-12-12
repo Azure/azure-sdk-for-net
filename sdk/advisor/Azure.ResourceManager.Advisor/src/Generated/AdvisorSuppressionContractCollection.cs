@@ -18,8 +18,8 @@ namespace Azure.ResourceManager.Advisor
 {
     /// <summary>
     /// A class representing a collection of <see cref="AdvisorSuppressionContractResource"/> and their operations.
-    /// Each <see cref="AdvisorSuppressionContractResource"/> in the collection will belong to the same instance of <see cref="ResourceRecommendationBaseResource"/>.
-    /// To get a <see cref="AdvisorSuppressionContractCollection"/> instance call the GetAdvisorSuppressionContracts method from an instance of <see cref="ResourceRecommendationBaseResource"/>.
+    /// Each <see cref="AdvisorSuppressionContractResource"/> in the collection will belong to the same instance of <see cref="AdvisorRecommendationResource"/>.
+    /// To get a <see cref="AdvisorSuppressionContractCollection"/> instance call the GetAdvisorSuppressionContracts method from an instance of <see cref="AdvisorRecommendationResource"/>.
     /// </summary>
     public partial class AdvisorSuppressionContractCollection : ArmCollection
     {
@@ -46,9 +46,9 @@ namespace Azure.ResourceManager.Advisor
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ResourceRecommendationBaseResource.ResourceType)
+            if (id.ResourceType != AdvisorRecommendationResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ResourceRecommendationBaseResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, AdvisorRecommendationResource.ResourceType), nameof(id));
             }
         }
 

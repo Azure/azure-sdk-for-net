@@ -14,7 +14,7 @@ using Azure.ResourceManager.Advisor;
 namespace Azure.ResourceManager.Advisor.Models
 {
     /// <summary> Properties for recommendation state patch payload. </summary>
-    public partial class RecommendationStatePropertiesPayload : IJsonModel<RecommendationStatePropertiesPayload>
+    internal partial class RecommendationStatePropertiesPayload : IJsonModel<RecommendationStatePropertiesPayload>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

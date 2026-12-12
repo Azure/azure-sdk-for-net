@@ -20,28 +20,28 @@ using Azure.ResourceManager.Advisor.Models;
 namespace Azure.ResourceManager.Advisor
 {
     /// <summary>
-    /// A class representing a collection of <see cref="ServiceGroupRecommendationResource"/> and their operations.
-    /// Each <see cref="ServiceGroupRecommendationResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
-    /// To get a <see cref="ServiceGroupRecommendationCollection"/> instance call the GetServiceGroupRecommendations method from an instance of <see cref="ArmResource"/>.
+    /// A class representing a collection of <see cref="AdvisorServiceGroupRecommendationResource"/> and their operations.
+    /// Each <see cref="AdvisorServiceGroupRecommendationResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
+    /// To get a <see cref="AdvisorServiceGroupRecommendationCollection"/> instance call the GetAdvisorServiceGroupRecommendations method from an instance of <see cref="ArmResource"/>.
     /// </summary>
-    public partial class ServiceGroupRecommendationCollection : ArmCollection, IEnumerable<ServiceGroupRecommendationResource>, IAsyncEnumerable<ServiceGroupRecommendationResource>
+    public partial class AdvisorServiceGroupRecommendationCollection : ArmCollection, IEnumerable<AdvisorServiceGroupRecommendationResource>, IAsyncEnumerable<AdvisorServiceGroupRecommendationResource>
     {
         private readonly ClientDiagnostics _serviceGroupRecommendationsClientDiagnostics;
         private readonly ServiceGroupRecommendations _serviceGroupRecommendationsRestClient;
 
-        /// <summary> Initializes a new instance of ServiceGroupRecommendationCollection for mocking. </summary>
-        protected ServiceGroupRecommendationCollection()
+        /// <summary> Initializes a new instance of AdvisorServiceGroupRecommendationCollection for mocking. </summary>
+        protected AdvisorServiceGroupRecommendationCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ServiceGroupRecommendationCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AdvisorServiceGroupRecommendationCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal ServiceGroupRecommendationCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal AdvisorServiceGroupRecommendationCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ServiceGroupRecommendationResource.ResourceType, out string serviceGroupRecommendationApiVersion);
-            _serviceGroupRecommendationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", ServiceGroupRecommendationResource.ResourceType.Namespace, Diagnostics);
-            _serviceGroupRecommendationsRestClient = new ServiceGroupRecommendations(_serviceGroupRecommendationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, serviceGroupRecommendationApiVersion ?? "2026-08-01-preview");
+            TryGetApiVersion(AdvisorServiceGroupRecommendationResource.ResourceType, out string advisorServiceGroupRecommendationApiVersion);
+            _serviceGroupRecommendationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", AdvisorServiceGroupRecommendationResource.ResourceType.Namespace, Diagnostics);
+            _serviceGroupRecommendationsRestClient = new ServiceGroupRecommendations(_serviceGroupRecommendationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorServiceGroupRecommendationApiVersion ?? "2026-08-01-preview");
             ValidateResourceId(id);
         }
 
@@ -76,11 +76,11 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<ServiceGroupRecommendationResource>> GetAsync(string recommendationId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AdvisorServiceGroupRecommendationResource>> GetAsync(string recommendationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationCollection.Get");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationCollection.Get");
             scope.Start();
             try
             {
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.Advisor
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -125,11 +125,11 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<ServiceGroupRecommendationResource> Get(string recommendationId, CancellationToken cancellationToken = default)
+        public virtual Response<AdvisorServiceGroupRecommendationResource> Get(string recommendationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationCollection.Get");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationCollection.Get");
             scope.Start();
             try
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.Advisor
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -182,14 +182,14 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="top"> The number of recommendations per page. </param>
         /// <param name="skipToken"> The page-continuation token for the next page. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ServiceGroupRecommendationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ServiceGroupRecommendationResource> GetAllAsync(string filter = default, RecommendationListMode? mode = default, int? top = default, string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AdvisorServiceGroupRecommendationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AdvisorServiceGroupRecommendationResource> GetAllAsync(string filter = default, RecommendationListMode? mode = default, int? top = default, string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvisorRecommendationData, ServiceGroupRecommendationResource>(new AdvisorRecommendationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<AdvisorRecommendationData, AdvisorServiceGroupRecommendationResource>(new ServiceGroupRecommendations.ListByServiceGroupAsyncCollectionResultOfT(
                 _serviceGroupRecommendationsRestClient,
                 Id.Name,
                 filter,
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Advisor
                 top,
                 skipToken,
                 context,
-                "ServiceGroupRecommendationCollection.GetAll"), data => new ServiceGroupRecommendationResource(Client, data));
+                "AdvisorServiceGroupRecommendationCollection.GetAll"), data => new AdvisorServiceGroupRecommendationResource(Client, data));
         }
 
         /// <summary>
@@ -229,14 +229,14 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="top"> The number of recommendations per page. </param>
         /// <param name="skipToken"> The page-continuation token for the next page. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ServiceGroupRecommendationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ServiceGroupRecommendationResource> GetAll(string filter = default, RecommendationListMode? mode = default, int? top = default, string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AdvisorServiceGroupRecommendationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AdvisorServiceGroupRecommendationResource> GetAll(string filter = default, RecommendationListMode? mode = default, int? top = default, string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvisorRecommendationData, ServiceGroupRecommendationResource>(new AdvisorRecommendationData0CollectionResultOfT(
+            return new PageableWrapper<AdvisorRecommendationData, AdvisorServiceGroupRecommendationResource>(new ServiceGroupRecommendations.ListByServiceGroupCollectionResultOfT(
                 _serviceGroupRecommendationsRestClient,
                 Id.Name,
                 filter,
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Advisor
                 top,
                 skipToken,
                 context,
-                "ServiceGroupRecommendationCollection.GetAll"), data => new ServiceGroupRecommendationResource(Client, data));
+                "AdvisorServiceGroupRecommendationCollection.GetAll"), data => new AdvisorServiceGroupRecommendationResource(Client, data));
         }
 
         /// <summary>
@@ -272,7 +272,7 @@ namespace Azure.ResourceManager.Advisor
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationCollection.Exists");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationCollection.Exists");
             scope.Start();
             try
             {
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Advisor
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationCollection.Exists");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationCollection.Exists");
             scope.Start();
             try
             {
@@ -382,11 +382,11 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<ServiceGroupRecommendationResource>> GetIfExistsAsync(string recommendationId, CancellationToken cancellationToken = default)
+        public virtual async Task<NullableResponse<AdvisorServiceGroupRecommendationResource>> GetIfExistsAsync(string recommendationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationCollection.GetIfExists");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -411,9 +411,9 @@ namespace Azure.ResourceManager.Advisor
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<ServiceGroupRecommendationResource>(response.GetRawResponse());
+                    return new NoValueResponse<AdvisorServiceGroupRecommendationResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -443,11 +443,11 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<ServiceGroupRecommendationResource> GetIfExists(string recommendationId, CancellationToken cancellationToken = default)
+        public virtual NullableResponse<AdvisorServiceGroupRecommendationResource> GetIfExists(string recommendationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
 
-            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("ServiceGroupRecommendationCollection.GetIfExists");
+            using DiagnosticScope scope = _serviceGroupRecommendationsClientDiagnostics.CreateScope("AdvisorServiceGroupRecommendationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -472,9 +472,9 @@ namespace Azure.ResourceManager.Advisor
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<ServiceGroupRecommendationResource>(response.GetRawResponse());
+                    return new NoValueResponse<AdvisorServiceGroupRecommendationResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new ServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AdvisorServiceGroupRecommendationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -483,7 +483,7 @@ namespace Azure.ResourceManager.Advisor
             }
         }
 
-        IEnumerator<ServiceGroupRecommendationResource> IEnumerable<ServiceGroupRecommendationResource>.GetEnumerator()
+        IEnumerator<AdvisorServiceGroupRecommendationResource> IEnumerable<AdvisorServiceGroupRecommendationResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -494,7 +494,7 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<ServiceGroupRecommendationResource> IAsyncEnumerable<ServiceGroupRecommendationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<AdvisorServiceGroupRecommendationResource> IAsyncEnumerable<AdvisorServiceGroupRecommendationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }

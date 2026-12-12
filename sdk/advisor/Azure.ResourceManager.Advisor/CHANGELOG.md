@@ -1,14 +1,16 @@
 # Release History
 
-## 1.0.0-beta.7 (Unreleased)
+## 1.0.0-beta.7 (2026-12-12)
 
 ### Features Added
 
+- Upgraded API version to `2026-08-01-preview`.
+- Added service group recommendation operations (`AdvisorServiceGroupRecommendationResource` and `AdvisorServiceGroupRecommendationCollection`).
+- Added recommendation state update support (`UpdateAdvisorRecommendation` / `UpdateAdvisorRecommendationAsync`) and new recommendation properties including `Criticality`, `CriticalityScore`, `ScoreChangedOn`, `ServiceGroupId`, `Savings`, `RecommendationStatus`, `CompletionType`, `RecommendationDismissReason`, `PostponedUntilOn`, and `LastRefreshedOn`.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Removed preview triage resources and models (`AdvisorTriageResource`, `AdvisorTriageRecommendationResource`, and related types) and replaced legacy `TrackedRecommendationProperties` patch properties on `AdvisorRecommendationPatch` with `RecommendationStatus`, `RecommendationDismissReason`, and `PostponedUntilOn`.
 
 ## 1.0.0-beta.6 (2026-04-17)
 
