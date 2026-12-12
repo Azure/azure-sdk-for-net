@@ -708,7 +708,6 @@ namespace Azure.ResourceManager.NetApp.Models
                     throughputMibps,
                     dataProtection,
                     isDefaultQuotaEnabled,
-                    asyncDirectoryDelete: null,
                     defaultUserQuotaInKiBs,
                     defaultGroupQuotaInKiBs,
                     unixPermissions,
@@ -720,7 +719,6 @@ namespace Azure.ResourceManager.NetApp.Models
                     smbAccessBasedEnumeration,
                     smbNonBrowsable,
                     smbOplocks: null,
-                    geoNamespaceProperties: null,
                     additionalBinaryDataProperties: null),
                 additionalBinaryDataProperties: null);
         }
