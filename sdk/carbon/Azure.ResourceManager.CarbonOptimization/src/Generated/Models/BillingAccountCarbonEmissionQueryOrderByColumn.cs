@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <summary> Converts a string to a <see cref="BillingAccountCarbonEmissionQueryOrderByColumn"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BillingAccountCarbonEmissionQueryOrderByColumn?(string value) => value == null ? null : new BillingAccountCarbonEmissionQueryOrderByColumn(value);
+        public static implicit operator BillingAccountCarbonEmissionQueryOrderByColumn?(string value) => value == null ? (BillingAccountCarbonEmissionQueryOrderByColumn?)null : new BillingAccountCarbonEmissionQueryOrderByColumn(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

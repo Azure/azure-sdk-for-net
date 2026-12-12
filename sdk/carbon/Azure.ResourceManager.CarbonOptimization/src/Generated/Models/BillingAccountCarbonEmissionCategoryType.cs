@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <summary> Converts a string to a <see cref="BillingAccountCarbonEmissionCategoryType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BillingAccountCarbonEmissionCategoryType?(string value) => value == null ? null : new BillingAccountCarbonEmissionCategoryType(value);
+        public static implicit operator BillingAccountCarbonEmissionCategoryType?(string value) => value == null ? (BillingAccountCarbonEmissionCategoryType?)null : new BillingAccountCarbonEmissionCategoryType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
