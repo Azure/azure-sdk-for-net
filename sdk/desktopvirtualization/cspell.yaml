@@ -12,4 +12,5 @@ overrides:
       - nvme
       - redirector
       - ssoadfs
+      - Nvme
       - SSDLRS

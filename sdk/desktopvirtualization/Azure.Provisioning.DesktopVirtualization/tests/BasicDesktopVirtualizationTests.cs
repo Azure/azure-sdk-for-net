@@ -18,7 +18,7 @@ public class BasicDesktopVirtualizationTests
                 Infrastructure infra = new();
 
                 VirtualWorkspace workspace =
-                    new(nameof(workspace), VirtualWorkspace.ResourceVersions.V2026_04_01_PREVIEW)
+                    new(nameof(workspace), VirtualWorkspace.ResourceVersions.V2026_04_16)
                     {
                         Description = "Example virtual desktop workspace",
                         FriendlyName = "Example workspace",
@@ -41,7 +41,7 @@ public class BasicDesktopVirtualizationTests
             @description('The location for the resource(s) to be deployed.')
             param location string = resourceGroup().location
 
-            resource workspace 'Microsoft.DesktopVirtualization/workspaces@2026-04-01-preview' = {
+            resource workspace 'Microsoft.DesktopVirtualization/workspaces@2026-04-16' = {
               name: take('workspace-${uniqueString(resourceGroup().id)}', 64)
               location: location
               properties: {
