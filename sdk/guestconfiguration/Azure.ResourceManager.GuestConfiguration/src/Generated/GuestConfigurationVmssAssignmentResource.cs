@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new GuestConfigurationAssignmentReportsVMSSGetReportsAsyncCollectionResultOfT(
+            return new GuestConfigurationAssignmentReportsVMSS.GetReportsAsyncCollectionResultOfT(
                 _guestConfigurationAssignmentReportsVMSSRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new GuestConfigurationAssignmentReportsVMSSGetReportsCollectionResultOfT(
+            return new GuestConfigurationAssignmentReportsVMSS.GetReportsCollectionResultOfT(
                 _guestConfigurationAssignmentReportsVMSSRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

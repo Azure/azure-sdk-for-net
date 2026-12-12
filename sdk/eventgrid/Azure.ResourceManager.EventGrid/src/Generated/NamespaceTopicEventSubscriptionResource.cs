@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new NamespaceTopicEventSubscriptionsGetDeliveryAttributesAsyncCollectionResultOfT(
+            return new NamespaceTopicEventSubscriptions.GetDeliveryAttributesAsyncCollectionResultOfT(
                 _namespaceTopicEventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -474,7 +474,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new NamespaceTopicEventSubscriptionsGetDeliveryAttributesCollectionResultOfT(
+            return new NamespaceTopicEventSubscriptions.GetDeliveryAttributesCollectionResultOfT(
                 _namespaceTopicEventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

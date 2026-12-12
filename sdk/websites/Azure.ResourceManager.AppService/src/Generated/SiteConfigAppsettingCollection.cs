@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiKeyVaultReferenceData, SiteConfigAppsettingResource>(new AppSettingKeyVaultReferenceGetAppSettingsKeyVaultReferencesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiKeyVaultReferenceData, SiteConfigAppsettingResource>(new AppSettingKeyVaultReference.GetAppSettingsKeyVaultReferencesAsyncCollectionResultOfT(
                 _appSettingKeyVaultReferenceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiKeyVaultReferenceData, SiteConfigAppsettingResource>(new AppSettingKeyVaultReferenceGetAppSettingsKeyVaultReferencesCollectionResultOfT(
+            return new PageableWrapper<ApiKeyVaultReferenceData, SiteConfigAppsettingResource>(new AppSettingKeyVaultReference.GetAppSettingsKeyVaultReferencesCollectionResultOfT(
                 _appSettingKeyVaultReferenceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

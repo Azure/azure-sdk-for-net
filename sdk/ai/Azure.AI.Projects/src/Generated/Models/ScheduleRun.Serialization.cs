@@ -97,10 +97,10 @@ namespace Azure.AI.Projects.Evaluation
                 writer.WritePropertyName("success"u8);
                 writer.WriteBooleanValue(Success);
             }
-            if (Optional.IsDefined(TriggerTime))
+            if (Optional.IsDefined(TriggerAt))
             {
                 writer.WritePropertyName("triggerTime"u8);
-                writer.WriteStringValue(TriggerTime.Value, "O");
+                writer.WriteStringValue(TriggerAt.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(Error))
             {
@@ -168,7 +168,7 @@ namespace Azure.AI.Projects.Evaluation
             string runId = default;
             string scheduleId = default;
             bool success = default;
-            DateTimeOffset? triggerTime = default;
+            DateTimeOffset? triggerAt = default;
             string error = default;
             IReadOnlyDictionary<string, string> properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    triggerTime = prop.Value.GetDateTimeOffset("O");
+                    triggerAt = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -222,16 +222,16 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ScheduleRun(
                 runId,
                 scheduleId,
                 success,
-                triggerTime,
+                triggerAt,
                 error,
-                properties,
+                properties ?? new ChangeTrackingDictionary<string, string>(),
                 additionalBinaryDataProperties);
         }
     }

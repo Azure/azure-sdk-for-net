@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkusGetBySubscriptionAsyncCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
+            return new AsyncPageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkus.GetBySubscriptionAsyncCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkusGetBySubscriptionCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
+            return new PageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkus.GetBySubscriptionCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
         }
 
         /// <summary>

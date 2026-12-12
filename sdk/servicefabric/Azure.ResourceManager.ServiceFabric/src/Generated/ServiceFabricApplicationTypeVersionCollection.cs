@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ServiceFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceFabricApplicationTypeVersionData, ServiceFabricApplicationTypeVersionResource>(new ApplicationTypeVersionsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceFabricApplicationTypeVersionData, ServiceFabricApplicationTypeVersionResource>(new ApplicationTypeVersions.GetAllAsyncCollectionResultOfT(
                 _applicationTypeVersionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.ServiceFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceFabricApplicationTypeVersionData, ServiceFabricApplicationTypeVersionResource>(new ApplicationTypeVersionsGetAllCollectionResultOfT(
+            return new PageableWrapper<ServiceFabricApplicationTypeVersionData, ServiceFabricApplicationTypeVersionResource>(new ApplicationTypeVersions.GetAllCollectionResultOfT(
                 _applicationTypeVersionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

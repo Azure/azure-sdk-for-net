@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrencesGetAttachedResourcesAsyncCollectionResultOfT(
+            return new Occurrences.GetAttachedResourcesAsyncCollectionResultOfT(
                 _occurrencesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrencesGetAttachedResourcesCollectionResultOfT(
+            return new Occurrences.GetAttachedResourcesCollectionResultOfT(
                 _occurrencesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

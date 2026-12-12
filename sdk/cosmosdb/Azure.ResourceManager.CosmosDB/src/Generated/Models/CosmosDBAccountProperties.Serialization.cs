@@ -350,6 +350,11 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 writer.WritePropertyName("enforceHierarchicalPartitionKeyIdLastLevel"u8);
                 writer.WriteBooleanValue(IsHierarchicalPartitionKeyIdLastLevelEnforced.Value);
             }
+            if (Optional.IsDefined(IsPerPartitionAutomaticFailoverEnabled))
+            {
+                writer.WritePropertyName("perPartitionAutomaticFailoverEnabled"u8);
+                writer.WriteBooleanValue(IsPerPartitionAutomaticFailoverEnabled.Value);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -436,6 +441,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
             DefaultPriorityLevel? defaultPriorityLevel = default;
             bool? enablePerRegionPerPartitionAutoscale = default;
             bool? isHierarchicalPartitionKeyIdLastLevelEnforced = default;
+            bool? isPerPartitionAutomaticFailoverEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -872,9 +878,18 @@ namespace Azure.ResourceManager.CosmosDB.Models
                     isHierarchicalPartitionKeyIdLastLevelEnforced = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("perPartitionAutomaticFailoverEnabled"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    isPerPartitionAutomaticFailoverEnabled = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new CosmosDBAccountProperties(
@@ -922,6 +937,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 defaultPriorityLevel,
                 enablePerRegionPerPartitionAutoscale,
                 isHierarchicalPartitionKeyIdLastLevelEnforced,
+                isPerPartitionAutomaticFailoverEnabled,
                 additionalBinaryDataProperties);
         }
     }

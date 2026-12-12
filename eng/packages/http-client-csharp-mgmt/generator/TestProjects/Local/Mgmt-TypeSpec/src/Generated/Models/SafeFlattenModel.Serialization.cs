@@ -96,9 +96,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 writer.WritePropertyName("flattenedProperty"u8);
                 writer.WriteStartArray();
+                bool hasPatch = Patch.Contains("$"u8, "flattenedProperty"u8);
                 for (int i = 0; i < FlattenedProperty.Count; i++)
                 {
-                    if (Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.flattenedProperty[{i}]")))
+                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.flattenedProperty[{i}]")))
                     {
                         continue;
                     }
@@ -170,7 +171,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     flattenedProperty = array;
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new SafeFlattenModel(flattenedProperty ?? new ChangeTrackingList<string>(), patch);
         }

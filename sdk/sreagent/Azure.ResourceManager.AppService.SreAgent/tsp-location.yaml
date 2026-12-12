@@ -1,6 +1,6 @@
 directory: specification/app/resource-manager/Microsoft.App/SreAgent
-commit: 431bfdd102a3a4f63b74380462b055f0c1fc5f2f
+commit: d3983dcfbae5c5a74da2dec4fbfbea9106b2a9b6
 repo: Azure/azure-rest-api-specs
-additionalDirectories: 
+additionalDirectories:
 
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

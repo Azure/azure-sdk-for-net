@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayHybridConnectionData, RelayHybridConnectionResource>(new HybridConnectionsGetByNamespaceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RelayHybridConnectionData, RelayHybridConnectionResource>(new HybridConnections.GetByNamespaceAsyncCollectionResultOfT(
                 _hybridConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayHybridConnectionData, RelayHybridConnectionResource>(new HybridConnectionsGetByNamespaceCollectionResultOfT(
+            return new PageableWrapper<RelayHybridConnectionData, RelayHybridConnectionResource>(new HybridConnections.GetByNamespaceCollectionResultOfT(
                 _hybridConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

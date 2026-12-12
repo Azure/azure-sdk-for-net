@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecipientTransferDetailData, RecipientTransferDetailResource>(new RecipientTransfersGetAllAsyncCollectionResultOfT(_recipientTransfersRestClient, context, "RecipientTransferDetailCollection.GetAll"), data => new RecipientTransferDetailResource(Client, data));
+            return new AsyncPageableWrapper<RecipientTransferDetailData, RecipientTransferDetailResource>(new RecipientTransfers.GetAllAsyncCollectionResultOfT(_recipientTransfersRestClient, context, "RecipientTransferDetailCollection.GetAll"), data => new RecipientTransferDetailResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecipientTransferDetailData, RecipientTransferDetailResource>(new RecipientTransfersGetAllCollectionResultOfT(_recipientTransfersRestClient, context, "RecipientTransferDetailCollection.GetAll"), data => new RecipientTransferDetailResource(Client, data));
+            return new PageableWrapper<RecipientTransferDetailData, RecipientTransferDetailResource>(new RecipientTransfers.GetAllCollectionResultOfT(_recipientTransfersRestClient, context, "RecipientTransferDetailCollection.GetAll"), data => new RecipientTransferDetailResource(Client, data));
         }
 
         /// <summary>

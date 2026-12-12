@@ -637,9 +637,14 @@ public class EvaluationsTest : ProjectsClientTestBase
                 Model = TestEnvironment.FOUNDRY_MODEL_NAME,
             };
         }
-        AgentTaxonomyInput agentTaxonomyInput = new(target: target, riskCategories: [RiskCategory.ProhibitedActions]);
-        EvaluationTaxonomy evalTaxonomyInput = new(agentTaxonomyInput)
+        AgentTaxonomyInput agentTaxonomyInput = new()
         {
+            Target = target,
+            RiskCategories = { RiskCategory.ProhibitedActions }
+        };
+        EvaluationTaxonomy evalTaxonomyInput = new()
+        {
+            TaxonomyInput = agentTaxonomyInput,
             Description = "Taxonomy for red teaming evaluation"
         };
         EvaluationTaxonomy taxonomy = await projectClient.EvaluationTaxonomies.CreateAsync("TestTaxonomy", body: evalTaxonomyInput);
@@ -946,7 +951,7 @@ public class EvaluationsTest : ProjectsClientTestBase
         AzureAIAgentTarget target = new(name: "TheAgent")
         {
             Version = "42",
-            Tools = {tool}
+            Tools = { tool }
         };
         BinaryData targetJson = ModelReaderWriter.Write(target, ModelReaderWriterOptions.Json);
         AzureAIAgentTarget targetRehydrated = ModelReaderWriter.Read<AzureAIAgentTarget>(targetJson, ModelReaderWriterOptions.Json);

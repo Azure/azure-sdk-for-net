@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             if (Optional.IsDefined(TargetVersion))
             {
                 writer.WritePropertyName("targetVersion"u8);
-                writer.WriteStringValue(TargetVersion.Value.ToString());
+                SerializeTargetVersion(writer, options);
             }
             if (Optional.IsCollectionDefined(PolicyDetails))
             {
@@ -184,11 +184,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 }
                 if (prop.NameEquals("targetVersion"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    targetVersion = new PostgreSqlFlexibleServerVersion(prop.Value.GetString());
+                    DeserializeTargetVersion(prop, ref targetVersion);
                     continue;
                 }
                 if (prop.NameEquals("policyDetails"u8))
@@ -207,7 +203,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new MajorVersionUpgradePrecheckProperties(

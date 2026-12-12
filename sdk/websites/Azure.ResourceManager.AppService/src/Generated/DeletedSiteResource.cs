@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebGlobalGetDeletedWebAppSnapshotsAsyncCollectionResultOfT(_globalRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "DeletedSiteResource.GetDeletedWebAppSnapshots");
+            return new Global.GetDeletedWebAppSnapshotsAsyncCollectionResultOfT(_globalRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "DeletedSiteResource.GetDeletedWebAppSnapshots");
         }
 
         /// <summary>
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebGlobalGetDeletedWebAppSnapshotsCollectionResultOfT(_globalRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "DeletedSiteResource.GetDeletedWebAppSnapshots");
+            return new Global.GetDeletedWebAppSnapshotsCollectionResultOfT(_globalRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "DeletedSiteResource.GetDeletedWebAppSnapshots");
         }
     }
 }

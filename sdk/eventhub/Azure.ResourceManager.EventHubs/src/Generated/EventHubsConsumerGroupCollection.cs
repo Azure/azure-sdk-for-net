@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsConsumerGroupData, EventHubsConsumerGroupResource>(new ConsumerGroupsGetByEventHubAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EventHubsConsumerGroupData, EventHubsConsumerGroupResource>(new ConsumerGroups.GetByEventHubAsyncCollectionResultOfT(
                 _consumerGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsConsumerGroupData, EventHubsConsumerGroupResource>(new ConsumerGroupsGetByEventHubCollectionResultOfT(
+            return new PageableWrapper<EventHubsConsumerGroupData, EventHubsConsumerGroupResource>(new ConsumerGroups.GetByEventHubCollectionResultOfT(
                 _consumerGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

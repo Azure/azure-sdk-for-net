@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DependencyMap
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DependencyMapDiscoverySourceData, DependencyMapDiscoverySourceResource>(new DiscoverySourcesGetByMapsResourceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DependencyMapDiscoverySourceData, DependencyMapDiscoverySourceResource>(new DiscoverySources.GetByMapsResourceAsyncCollectionResultOfT(
                 _discoverySourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DependencyMap
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DependencyMapDiscoverySourceData, DependencyMapDiscoverySourceResource>(new DiscoverySourcesGetByMapsResourceCollectionResultOfT(
+            return new PageableWrapper<DependencyMapDiscoverySourceData, DependencyMapDiscoverySourceResource>(new DiscoverySources.GetByMapsResourceCollectionResultOfT(
                 _discoverySourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

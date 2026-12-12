@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayAuthorizationRuleData, RelayHybridConnectionAuthorizationRuleResource>(new HybridConnectionsGetAuthorizationRulesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RelayAuthorizationRuleData, RelayHybridConnectionAuthorizationRuleResource>(new HybridConnections.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _hybridConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayAuthorizationRuleData, RelayHybridConnectionAuthorizationRuleResource>(new HybridConnectionsGetAuthorizationRulesCollectionResultOfT(
+            return new PageableWrapper<RelayAuthorizationRuleData, RelayHybridConnectionAuthorizationRuleResource>(new HybridConnections.GetAuthorizationRulesCollectionResultOfT(
                 _hybridConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -6,8 +6,10 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
@@ -36,9 +38,8 @@ namespace Azure.Generator.Management.Providers
         private readonly CSharpType _itemType;
         private readonly bool _isAsync;
         private readonly IReadOnlyList<ParameterProvider> _constructorParameters;
-        private readonly TypeProvider _backCompatProvider;
-        private readonly string _methodName;
-        private readonly string _enclosingTypeName;
+
+        internal ClientProvider RestClient => _restClient;
 
         private readonly FieldProvider _clientField;
         private readonly IReadOnlyList<FieldProvider> _parameterFields;
@@ -49,25 +50,24 @@ namespace Azure.Generator.Management.Providers
             new("continuationToken", $"A continuation token indicating where to resume paging.", new CSharpType(typeof(string)));
         private static readonly ParameterProvider PageSizeHintParameter =
             new("pageSizeHint", $"The number of items per page.", new CSharpType(typeof(int?)));
+        private static readonly ParameterProvider CancellationTokenParameter =
+            new("cancellationToken", $"The cancellation token to use.", typeof(CancellationToken));
+        private static readonly ParameterProvider EnumerationCancellationTokenParameter =
+            new("cancellationToken", $"The cancellation token to use.", typeof(CancellationToken),
+                attributes: [new AttributeStatement(typeof(EnumeratorCancellationAttribute))]);
 
         public ArrayResponseCollectionResultDefinition(
             ClientProvider restClient,
             InputServiceMethod serviceMethod,
             CSharpType itemType,
             bool isAsync,
-            IReadOnlyList<ParameterProvider> constructorParameters,
-            TypeProvider backCompatProvider,
-            string methodName,
-            string enclosingTypeName)
+            IReadOnlyList<ParameterProvider> constructorParameters)
         {
             _restClient = restClient;
             _serviceMethod = serviceMethod;
             _itemType = itemType;
             _isAsync = isAsync;
             _constructorParameters = constructorParameters;
-            _backCompatProvider = backCompatProvider;
-            _methodName = methodName;
-            _enclosingTypeName = enclosingTypeName;
 
             _clientField = new FieldProvider(
                 FieldModifiers.Private | FieldModifiers.ReadOnly,
@@ -91,26 +91,87 @@ namespace Azure.Generator.Management.Providers
                 this);
         }
 
+        internal static bool IsArrayResponseMethod(InputServiceMethod method) =>
+            method is not InputPagingServiceMethod &&
+            !method.IsLongRunningOperation() &&
+            method.GetResponseBodyType()?.IsList == true;
+
+        // TypeProvider.BuildRelativeFilePath() is abstract so nested providers must still implement it.
+        // This provider is not emitted as a standalone file; it is written as a nested type inside
+        // <ClientName>.Collections.cs via ClientCollectionsProvider.NestedTypes (matching CollectionResultDefinition).
         protected override string BuildRelativeFilePath() =>
-            Path.Combine("src", "Generated", "CollectionResults", $"{Name}.cs");
+            Path.Combine("src", "Generated", $"{_restClient.Name}.Collections.cs");
+
+        protected override TypeProvider BuildDeclaringTypeProvider() => _restClient;
+
+        protected override bool IsRootedByDeclaringType => false;
+
+        protected override string BuildNamespace() => _restClient.Type.Namespace;
 
         protected override string BuildName()
         {
-            // Prefer CrossLanguageDefinitionId (e.g., "Compute.VirtualMachineExtensionImages.listVersions")
-            // converted to a valid C# identifier. CrossLanguageDefinitionId is stable across @@clientName
-            // customizations and uniquely identifies the operation, which avoids name collisions when
-            // multiple operations on the same enclosing type are surfaced under one user-facing method
-            // name (e.g., a tuple resource collection exposing two list operations both as "GetAll").
-            // Fall back to the enclosing type and method name if the CrossLanguageDefinitionId is not available.
-            var asyncSuffix = _isAsync ? "Async" : string.Empty;
-            var operationIdentifier = !string.IsNullOrEmpty(_serviceMethod.CrossLanguageDefinitionId)
-                ? _serviceMethod.CrossLanguageDefinitionId.ToIdentifierName()
-                : $"{_enclosingTypeName}_{_methodName}".ToIdentifierName();
-            return $"{operationIdentifier}{asyncSuffix}CollectionResultOfT";
+            var inputClient = ManagementClientGenerator.Instance.InputLibrary.GetClientByMethod(_serviceMethod);
+            var operations = inputClient is not null
+                ? inputClient.Methods
+                    .Where(IsArrayResponseMethod)
+                    .Select(m => m.Operation)
+                    .Distinct()
+                    .ToList()
+                : new List<InputOperation>();
+            if (!operations.Contains(_serviceMethod.Operation))
+            {
+                operations.Add(_serviceMethod.Operation);
+            }
+
+            var name = GetName(_serviceMethod.Operation, _isAsync);
+            var reservedNames = (inputClient?.Methods.SelectMany(m => new[] { m.Name, $"{m.Name}Async" }) ?? [])
+                .Concat(_restClient.RestClient.Methods.Select(m => m.Signature.Name))
+                .Concat(_restClient.Fields.Select(f => f.Name))
+                .Concat(_restClient.Properties.Select(p => p.Name))
+                .Concat(_restClient.NestedTypes.Where(t => t is not ArrayResponseCollectionResultDefinition).Select(t => t.Name))
+                .Concat(_restClient.CollectionResultProviders.NestedTypes.Where(t => t is not ArrayResponseCollectionResultDefinition).Select(t => t.Name))
+                .ToHashSet(StringComparer.Ordinal);
+            reservedNames.Add(_restClient.Name);
+
+            if (_restClient.CustomCodeView is { } customCodeView)
+            {
+                var customType = ManagementClientGenerator.Instance.SourceInputModel.Customization?
+                    .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
+                reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
+            }
+
+            // Allocate in input operation order, skipping client members and previously assigned helpers.
+            var candidate = name;
+            var suffix = 2;
+            foreach (var operation in operations)
+            {
+                foreach (var isAsync in new[] { false, true })
+                {
+                    if (GetName(operation, isAsync) != name)
+                    {
+                        continue;
+                    }
+
+                    while (!reservedNames.Add(candidate))
+                    {
+                        candidate = $"{name}{suffix++}";
+                    }
+
+                    if (operation == _serviceMethod.Operation && isAsync == _isAsync)
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            return name;
         }
 
+        private static string GetName(InputOperation operation, bool isAsync)
+            => $"{operation.Name.ToIdentifierName()}{(isAsync ? "Async" : "")}CollectionResultOfT";
+
         protected override TypeSignatureModifiers BuildDeclarationModifiers() =>
-            TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial;
+            TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial | TypeSignatureModifiers.Class;
 
         protected override IReadOnlyList<CSharpType> BuildHelperDependencyTypes() => [_restClient.Type];
 
@@ -166,7 +227,9 @@ namespace Azure.Generator.Management.Providers
 
         protected override MethodProvider[] BuildMethods()
         {
-            return [BuildAsPagesMethod(), BuildGetNextResponseMethod(), BuildParseArrayFromResponseMethod()];
+            return _isAsync
+                ? [BuildAsPagesMethod(), BuildAsPagesAsyncMethod(), BuildGetNextResponseMethod(), BuildParseArrayFromResponseMethod()]
+                : [BuildAsPagesMethod(), BuildGetNextResponseMethod(), BuildParseArrayFromResponseMethod()];
         }
 
         private MethodProvider BuildAsPagesMethod()
@@ -174,15 +237,28 @@ namespace Azure.Generator.Management.Providers
             var signature = new MethodSignature(
                 "AsPages",
                 $"Gets the pages of {Name} as an enumerable collection.",
-                _isAsync
-                    ? MethodSignatureModifiers.Async | MethodSignatureModifiers.Public | MethodSignatureModifiers.Override
-                    : MethodSignatureModifiers.Public | MethodSignatureModifiers.Override,
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Override,
                 _isAsync
                     ? new CSharpType(typeof(IAsyncEnumerable<>), new CSharpType(typeof(Page<>), _itemType))
                     : new CSharpType(typeof(IEnumerable<>), new CSharpType(typeof(Page<>), _itemType)),
                 $"The pages of {Name} as an enumerable collection.",
                 [ContinuationTokenParameter, PageSizeHintParameter]);
 
+            return new MethodProvider(signature, _isAsync
+                ? [Return(This.Invoke("AsPagesAsync", [ContinuationTokenParameter, PageSizeHintParameter,
+                    _contextField.NullConditional().Property(nameof(RequestContext.CancellationToken)).NullCoalesce(Default)]))]
+                : BuildAsPagesMethodBody(), this);
+        }
+
+        private MethodProvider BuildAsPagesAsyncMethod()
+        {
+            var signature = new MethodSignature(
+                "AsPagesAsync",
+                null,
+                MethodSignatureModifiers.Private | MethodSignatureModifiers.Async,
+                new CSharpType(typeof(IAsyncEnumerable<>), new CSharpType(typeof(Page<>), _itemType)),
+                null,
+                [ContinuationTokenParameter, PageSizeHintParameter, EnumerationCancellationTokenParameter]);
             return new MethodProvider(signature, BuildAsPagesMethodBody(), this);
         }
 
@@ -191,7 +267,8 @@ namespace Azure.Generator.Management.Providers
             var statements = new List<MethodBodyStatement>
             {
                 Declare("response", new CSharpType(typeof(Response), isNullable: true),
-                    This.Invoke(_isAsync ? "GetNextResponseAsync" : "GetNextResponse", [PageSizeHintParameter, Null], _isAsync),
+                    This.Invoke(_isAsync ? "GetNextResponseAsync" : "GetNextResponse",
+                        _isAsync ? [PageSizeHintParameter, Null, EnumerationCancellationTokenParameter] : [PageSizeHintParameter, Null], _isAsync),
                     out var responseVariable),
                 new IfStatement(responseVariable.Is(Null)) { new YieldBreakStatement() },
                 Declare("result", new CSharpType(typeof(IReadOnlyList<>), _itemType),
@@ -221,20 +298,14 @@ namespace Azure.Generator.Management.Providers
                 modifiers,
                 returnType,
                 null,
-                [PageSizeHintParameter, nextLinkParameter]);
+                _isAsync ? [PageSizeHintParameter, nextLinkParameter, CancellationTokenParameter] : [PageSizeHintParameter, nextLinkParameter]);
 
             return new MethodProvider(signature, BuildGetNextResponseMethodBody(), this);
         }
 
         private MethodBodyStatement[] BuildGetNextResponseMethodBody()
         {
-            // Since we're generating collection result, we just need to call the Create*Request method on the client
-            // The method name is derived from the original convenience method name from the REST client, not the potentially customized _methodName
-            // (e.g., operation "listDependencies" -> convenience method "GetDependencies" -> request method "CreateGetDependenciesRequest")
-            var convenienceMethod = _restClient.GetConvenienceMethodByOperation(_serviceMethod.Operation, _isAsync, _backCompatProvider);
-            var originalMethodName = convenienceMethod.Signature.Name;
-            var baseName = originalMethodName.EndsWith("Async") ? originalMethodName.Substring(0, originalMethodName.Length - 5) : originalMethodName;
-            var createRequestMethodName = $"Create{baseName}Request";
+            var createRequestMethodName = _restClient.GetRequestMethodByOperation(_serviceMethod.Operation).Signature.Name;
 
             var requestArgs = new List<ValueExpression>();
 
@@ -258,13 +329,22 @@ namespace Azure.Generator.Management.Providers
                 scopeVariable.Invoke("Start").Terminate()
             };
 
-            var tryStatements = new List<MethodBodyStatement>
-            {
-                Return(_clientField.Property("Pipeline").Invoke(
-                    _isAsync ? "ProcessMessageAsync" : "ProcessMessage",
-                    [messageVariable, _contextField],
-                    _isAsync))
-            };
+            ValueExpression context = _contextField;
+            var message = messageVariable.ToApi<HttpMessageApi>();
+            var options = context.ToApi<HttpRequestOptionsApi>();
+            var declareErrorOptions = new DeclarationExpression(typeof(ErrorOptions), "errorOptions", out var errorOptions);
+            MethodBodyStatement[] tryStatements = _isAsync
+                ?
+                [
+                    declareErrorOptions.Assign(options.ErrorOptions().NullCoalesce(FrameworkEnumValue(ErrorOptions.Default))).Terminate(),
+                    _clientField.Property("Pipeline").Invoke(nameof(HttpPipeline.SendAsync), [messageVariable, CancellationTokenParameter], true).Terminate(),
+                    new IfStatement(message.Response().IsError().And(new BinaryOperatorExpression("&", errorOptions, options.NoThrow()).NotEqual(options.NoThrow())))
+                    {
+                        Throw(ManagementClientGenerator.Instance.TypeFactory.ClientResponseApi.ToExpression().CreateAsync(message.Response()))
+                    },
+                    Return(message.Response())
+                ]
+                : [Return(_clientField.Property("Pipeline").Invoke("ProcessMessage", [messageVariable, _contextField]))];
 
             var catchBlock = Catch(
                 Declare<Exception>("e", out var exceptionVariable),

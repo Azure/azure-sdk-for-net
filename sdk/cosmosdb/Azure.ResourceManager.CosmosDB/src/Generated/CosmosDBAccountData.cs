@@ -706,6 +706,24 @@ namespace Azure.ResourceManager.CosmosDB
             }
         }
 
+        /// <summary> Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false. </summary>
+        [WirePath("properties.perPartitionAutomaticFailoverEnabled")]
+        public bool? IsPerPartitionAutomaticFailoverEnabled
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsPerPartitionAutomaticFailoverEnabled;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CosmosDBAccountProperties();
+                }
+                Properties.IsPerPartitionAutomaticFailoverEnabled = value;
+            }
+        }
+
         /// <summary> Describes the version of the MongoDB account. </summary>
         [WirePath("properties.apiProperties.serverVersion")]
         public CosmosDBServerVersion? ApiServerVersion

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SignalRSharedPrivateLinkResourceData, SignalRReplicaSharedPrivateLinkResource>(new SignalRReplicaSharedPrivateLinkResourcesGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SignalRSharedPrivateLinkResourceData, SignalRReplicaSharedPrivateLinkResource>(new SignalRReplicaSharedPrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _signalRReplicaSharedPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SignalRSharedPrivateLinkResourceData, SignalRReplicaSharedPrivateLinkResource>(new SignalRReplicaSharedPrivateLinkResourcesGetAllCollectionResultOfT(
+            return new PageableWrapper<SignalRSharedPrivateLinkResourceData, SignalRReplicaSharedPrivateLinkResource>(new SignalRReplicaSharedPrivateLinkResources.GetAllCollectionResultOfT(
                 _signalRReplicaSharedPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

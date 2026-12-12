@@ -4,13 +4,20 @@
 
 using System;
 using System.Collections.Generic;
-using OpenAI;
+using System.Diagnostics.CodeAnalysis;
+using OpenAI.Containers;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An automatically provisioned container environment for a shell tool stored in a toolbox. </summary>
     public partial class ToolboxShellContainerAutoEnvironment : ToolboxShellEnvironment
     {
+#pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
+        [Experimental("AAIP002")]
+        private ContainerMemoryLimit? _memoryLimit;
+#pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
+        private bool _memoryLimitIsDefined;
+
         /// <summary> Initializes a new instance of <see cref="ToolboxShellContainerAutoEnvironment"/>. </summary>
         public ToolboxShellContainerAutoEnvironment() : base("container_auto")
         {
@@ -23,12 +30,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="fileIds"> An optional list of uploaded files to make available to your code. </param>
         /// <param name="memoryLimit"></param>
-        /// <param name="skills"> An optional list of skills referenced by id or inline data. </param>
+        /// <param name="skills"> An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks. Skill references do not count toward these limits. </param>
         /// <param name="networkPolicy"> The network access policy for the container. When omitted, the service defaults to disabled outbound network access. </param>
+        [Experimental("AAIP002")]
         internal ToolboxShellContainerAutoEnvironment(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> fileIds, ContainerMemoryLimit? memoryLimit, IList<ContainerSkill> skills, ToolboxShellNetworkPolicy networkPolicy) : base(@type, additionalBinaryDataProperties)
         {
             FileIds = fileIds;
-            MemoryLimit = memoryLimit;
+            _memoryLimit = memoryLimit;
             Skills = skills;
             NetworkPolicy = networkPolicy;
         }
@@ -37,9 +45,21 @@ namespace Azure.AI.Projects.Agents
         public IList<string> FileIds { get; }
 
         /// <summary> Gets or sets the MemoryLimit. </summary>
-        public ContainerMemoryLimit? MemoryLimit { get; set; }
+        [Experimental("AAIP002")]
+        public ContainerMemoryLimit? MemoryLimit
+        {
+            get
+            {
+                return _memoryLimit;
+            }
+            set
+            {
+                _memoryLimit = value;
+                _memoryLimitIsDefined = true;
+            }
+        }
 
-        /// <summary> An optional list of skills referenced by id or inline data. </summary>
+        /// <summary> An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks. Skill references do not count toward these limits. </summary>
         public IList<ContainerSkill> Skills { get; }
 
         /// <summary> The network access policy for the container. When omitted, the service defaults to disabled outbound network access. </summary>

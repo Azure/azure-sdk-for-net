@@ -277,7 +277,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AccessReviewScheduleDefinitionData, ScopeAccessReviewScheduleDefinitionResource>(new ScopeAccessReviewScheduleDefinitionsGetAllAsyncCollectionResultOfT(_scopeAccessReviewScheduleDefinitionsRestClient, Id.ToString(), filter, context, "ScopeAccessReviewScheduleDefinitionCollection.GetAll"), data => new ScopeAccessReviewScheduleDefinitionResource(Client, data));
+            return new AsyncPageableWrapper<AccessReviewScheduleDefinitionData, ScopeAccessReviewScheduleDefinitionResource>(new ScopeAccessReviewScheduleDefinitions.GetAllAsyncCollectionResultOfT(_scopeAccessReviewScheduleDefinitionsRestClient, Id.ToString(), filter, context, "ScopeAccessReviewScheduleDefinitionCollection.GetAll"), data => new ScopeAccessReviewScheduleDefinitionResource(Client, data));
         }
 
         /// <summary>
@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AccessReviewScheduleDefinitionData, ScopeAccessReviewScheduleDefinitionResource>(new ScopeAccessReviewScheduleDefinitionsGetAllCollectionResultOfT(_scopeAccessReviewScheduleDefinitionsRestClient, Id.ToString(), filter, context, "ScopeAccessReviewScheduleDefinitionCollection.GetAll"), data => new ScopeAccessReviewScheduleDefinitionResource(Client, data));
+            return new PageableWrapper<AccessReviewScheduleDefinitionData, ScopeAccessReviewScheduleDefinitionResource>(new ScopeAccessReviewScheduleDefinitions.GetAllCollectionResultOfT(_scopeAccessReviewScheduleDefinitionsRestClient, Id.ToString(), filter, context, "ScopeAccessReviewScheduleDefinitionCollection.GetAll"), data => new ScopeAccessReviewScheduleDefinitionResource(Client, data));
         }
 
         /// <summary>
