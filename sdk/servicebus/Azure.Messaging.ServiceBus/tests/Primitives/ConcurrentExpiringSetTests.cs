@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Azure.Messaging.ServiceBus.Primitives;
 using NUnit.Framework;
@@ -15,27 +16,69 @@ namespace Azure.Messaging.ServiceBus.Tests.Primitives
         [Test]
         public async Task AddOrUpdateRacingWithCleanupResetDoesNotLoseWakeup()
         {
+            using var atResetWindow = new ManualResetEventSlim(false);
+            using var resumeReset = new ManualResetEventSlim(false);
+            int hookCalls = 0;
+
             using var set = new ConcurrentExpiringSet<int>(TimeSpan.Zero);
             var dict = (ConcurrentDictionary<int, DateTimeOffset>)typeof(ConcurrentExpiringSet<int>)
                 .GetField("_dictionary", BindingFlags.Instance | BindingFlags.NonPublic)
                 .GetValue(set);
 
-            // Repeatedly add a single already-expired entry right as the background cleanup loop
-            // drains the previous entry and transitions through the empty-set TCS reset window.
-            for (int i = 0; i < 1000; i++)
+            set.OnBeforeCleanupReset = () =>
             {
-                set.AddOrUpdate(i, DateTimeOffset.UtcNow.AddSeconds(-1));
-
-                var deadline = DateTimeOffset.UtcNow.AddMilliseconds(250);
-                while (!dict.IsEmpty && DateTimeOffset.UtcNow < deadline)
+                if (Interlocked.Increment(ref hookCalls) == 1)
                 {
-                    await Task.Yield();
+                    atResetWindow.Set();
+                    Assert.IsTrue(resumeReset.Wait(TimeSpan.FromSeconds(5)));
                 }
+            };
 
-                Assert.IsTrue(
-                    dict.IsEmpty,
-                    $"Lost wakeup on iteration {i}: expired entry remained uncollected in _dictionary.");
+            // Trigger an initial cleanup pass that drains key 1 and pauses right after observing
+            // _dictionary.IsEmpty and before publishing the replacement TaskCompletionSource.
+            set.AddOrUpdate(1, DateTimeOffset.UtcNow.AddSeconds(-1));
+            Assert.IsTrue(atResetWindow.Wait(TimeSpan.FromSeconds(5)), "Cleanup loop did not reach the reset window.");
+
+            // Insert an already-expired entry while paused in the window, signaling the old TCS,
+            // then allow cleanup to publish its replacement TCS.
+            set.AddOrUpdate(2, DateTimeOffset.UtcNow.AddSeconds(-1));
+            resumeReset.Set();
+
+            var deadline = DateTimeOffset.UtcNow.AddSeconds(5);
+            while (!dict.IsEmpty && DateTimeOffset.UtcNow < deadline)
+            {
+                await Task.Delay(10);
             }
+
+            Assert.IsTrue(dict.IsEmpty, "Lost wakeup: expired entry inserted during cleanup reset window was never evicted.");
+        }
+
+        [Test]
+        public void AddOrUpdateRacingWithDisposeThrowsAndLeavesDictionaryEmpty()
+        {
+            using var afterDisposedCheck = new ManualResetEventSlim(false);
+            using var resumeInsert = new ManualResetEventSlim(false);
+
+            using var set = new ConcurrentExpiringSet<int>(TimeSpan.FromSeconds(30));
+            var dict = (ConcurrentDictionary<int, DateTimeOffset>)typeof(ConcurrentExpiringSet<int>)
+                .GetField("_dictionary", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetValue(set);
+
+            set.OnBeforeAddInsert = () =>
+            {
+                afterDisposedCheck.Set();
+                Assert.IsTrue(resumeInsert.Wait(TimeSpan.FromSeconds(5)));
+            };
+
+            var addTask = Task.Run(() => set.AddOrUpdate(42, DateTimeOffset.UtcNow.AddMinutes(5)));
+            Assert.IsTrue(afterDisposedCheck.Wait(TimeSpan.FromSeconds(5)), "AddOrUpdate did not reach the post-disposed-check window.");
+
+            // Dispose completes and clears _dictionary before AddOrUpdate writes its entry.
+            set.Dispose();
+            resumeInsert.Set();
+
+            Assert.ThrowsAsync<ObjectDisposedException>(async () => await addTask);
+            Assert.IsTrue(dict.IsEmpty, "Entry inserted concurrently with Dispose remained leaked in _dictionary.");
         }
     }
 }

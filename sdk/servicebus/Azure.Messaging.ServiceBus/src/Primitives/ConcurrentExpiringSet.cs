@@ -21,11 +21,15 @@ namespace Azure.Messaging.ServiceBus.Primitives
 
         private int _disposeSignaled;
 
-        public bool IsDisposed { get; private set; }
+        public bool IsDisposed => Volatile.Read(ref _disposeSignaled) != 0;
 
         private static readonly TimeSpan DefaultDelayBetweenCleanups = TimeSpan.FromSeconds(30);
 
         private readonly TimeSpan _delayBetweenCleanups;
+
+        internal Action OnBeforeAddInsert { get; set; }
+
+        internal Action OnBeforeCleanupReset { get; set; }
 
         public ConcurrentExpiringSet() : this(DefaultDelayBetweenCleanups)
         {
@@ -42,6 +46,8 @@ namespace Azure.Messaging.ServiceBus.Primitives
         public void AddOrUpdate(TKey key, DateTimeOffset expiration)
         {
             ThrowIfDisposed();
+
+            OnBeforeAddInsert?.Invoke();
 
             _dictionary[key] = expiration;
             if (IsDisposed)
@@ -66,8 +72,6 @@ namespace Azure.Messaging.ServiceBus.Primitives
             {
                 return;
             }
-
-            IsDisposed = true;
 
             _tokenSource.Cancel();
             _cleanupTaskCompletionSource.TrySetCanceled();
@@ -101,6 +105,7 @@ namespace Azure.Messaging.ServiceBus.Primitives
                 if (_dictionary.IsEmpty)
                 {
                     var newTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    OnBeforeCleanupReset?.Invoke();
                     _cleanupTaskCompletionSource = newTcs;
                     if (!_dictionary.IsEmpty || _disposeSignaled != 0)
                     {
