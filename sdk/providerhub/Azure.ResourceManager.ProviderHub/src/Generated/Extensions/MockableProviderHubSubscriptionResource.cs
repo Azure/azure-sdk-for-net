@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.ProviderHub.Mocking
 
         private ClientDiagnostics ProviderMonitorSettingsClientDiagnostics => _providerMonitorSettingsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ProviderHub.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ProviderMonitorSettings ProviderMonitorSettingsRestClient => _providerMonitorSettingsRestClient ??= new ProviderMonitorSettings(ProviderMonitorSettingsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-10-01");
+        private ProviderMonitorSettings ProviderMonitorSettingsRestClient => _providerMonitorSettingsRestClient ??= new ProviderMonitorSettings(ProviderMonitorSettingsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ProviderHub/providerMonitorSettings", out string apiVersion) ? apiVersion : "2025-10-01");
 
         /// <summary> Gets a collection of ProviderRegistrations in the <see cref="SubscriptionResource"/>. </summary>
         /// <returns> An object representing collection of ProviderRegistrations and their operations over a ProviderRegistrationResource. </returns>
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.ProviderHub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProviderMonitorSettingData, ProviderMonitorSettingResource>(new ProviderMonitorSettingDataAsync0CollectionResultOfT(ProviderMonitorSettingsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableProviderHubSubscriptionResource.GetProviderMonitorSettings"), data => new ProviderMonitorSettingResource(Client, data));
+            return new AsyncPageableWrapper<ProviderMonitorSettingData, ProviderMonitorSettingResource>(new ProviderMonitorSettings.GetBySubscriptionAsyncCollectionResultOfT(ProviderMonitorSettingsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableProviderHubSubscriptionResource.GetProviderMonitorSettings"), data => new ProviderMonitorSettingResource(Client, data));
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ProviderHub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProviderMonitorSettingData, ProviderMonitorSettingResource>(new ProviderMonitorSettingData0CollectionResultOfT(ProviderMonitorSettingsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableProviderHubSubscriptionResource.GetProviderMonitorSettings"), data => new ProviderMonitorSettingResource(Client, data));
+            return new PageableWrapper<ProviderMonitorSettingData, ProviderMonitorSettingResource>(new ProviderMonitorSettings.GetBySubscriptionCollectionResultOfT(ProviderMonitorSettingsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableProviderHubSubscriptionResource.GetProviderMonitorSettings"), data => new ProviderMonitorSettingResource(Client, data));
         }
     }
 }

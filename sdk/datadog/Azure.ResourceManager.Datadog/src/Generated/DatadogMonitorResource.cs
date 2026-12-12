@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Datadog
             _monitorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Datadog", ResourceType.Namespace, Diagnostics);
             _monitorsRestClient = new Monitors(_monitorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, datadogMonitorApiVersion ?? "2025-12-26-preview");
             _datadogMonitorResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Datadog", ResourceType.Namespace, Diagnostics);
-            _datadogMonitorResourcesRestClient = new DatadogMonitorResources(_datadogMonitorResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, datadogMonitorApiVersion ?? "2025-12-26-preview");
+            _datadogMonitorResourcesRestClient = new DatadogMonitorResources(_datadogMonitorResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Datadog/monitors", out string datadogMonitorResourcesApiVersionOverride) ? datadogMonitorResourcesApiVersionOverride : "2025-12-26-preview");
             _billingInfoClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Datadog", ResourceType.Namespace, Diagnostics);
             _billingInfoRestClient = new BillingInfo(_billingInfoClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, datadogMonitorApiVersion ?? "2025-12-26-preview");
             _organizationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Datadog", ResourceType.Namespace, Diagnostics);
@@ -943,7 +943,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogApiKeyAsyncCollectionResultOfT(
+            return new Monitors.GetApiKeysAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -981,7 +981,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogApiKeyCollectionResultOfT(
+            return new Monitors.GetApiKeysCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1019,7 +1019,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogHostAsyncCollectionResultOfT(
+            return new Monitors.GetHostsAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1057,7 +1057,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogHostCollectionResultOfT(
+            return new Monitors.GetHostsCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1095,7 +1095,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogLinkedResourceResultAsyncCollectionResultOfT(
+            return new Monitors.GetLinkedResourcesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1133,7 +1133,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogLinkedResourceResultCollectionResultOfT(
+            return new Monitors.GetLinkedResourcesCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1171,7 +1171,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogMonitoredResourceResultAsyncCollectionResultOfT(
+            return new Monitors.GetMonitoredResourcesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1209,7 +1209,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogMonitoredResourceResultCollectionResultOfT(
+            return new Monitors.GetMonitoredResourcesCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1251,7 +1251,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogSreAgentConfigurationAsyncCollectionResultOfT(
+            return new Monitors.ManageSreAgentConnectorsAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1294,7 +1294,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogSreAgentConfigurationCollectionResultOfT(
+            return new Monitors.ManageSreAgentConnectorsCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -129,7 +129,7 @@ namespace Azure.Search.Documents.Models
                     writer.WriteNull("@search.answers"u8);
                 }
             }
-            if (options.Format != "W" && (_debugInfoIsDefined || Optional.IsDefined(DebugInfo)))
+            if (options.Format != "W" && Optional.IsDefined(DebugInfo, _debugInfoIsDefined))
             {
                 if (DebugInfo != null)
                 {
@@ -223,7 +223,7 @@ namespace Azure.Search.Documents.Models
             IReadOnlyDictionary<string, IList<FacetResult>> facets = default;
             IReadOnlyList<QueryAnswerResult> answers = new ChangeTrackingList<QueryAnswerResult>();
             bool debugInfoIsDefined = false;
-            DebugInfo debugInfo = default;
+            SearchResultsDebugInfo debugInfo = default;
             SearchOptions nextPageParameters = default;
             IReadOnlyList<SearchResult> results = default;
             string nextLink = default;
@@ -300,7 +300,7 @@ namespace Azure.Search.Documents.Models
                         debugInfo = null;
                         continue;
                     }
-                    debugInfo = DebugInfo.DeserializeDebugInfo(prop.Value, options);
+                    debugInfo = SearchResultsDebugInfo.DeserializeSearchResultsDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("@search.nextPageParameters"u8))

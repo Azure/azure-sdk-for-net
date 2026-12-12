@@ -107,7 +107,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WritePropertyName("lastUpdatedAt"u8);
                 writer.WriteStringValue(LastUpdatedOn.Value, "O");
             }
-            if (options.Format != "W" && (_errorMessageIsDefined || Optional.IsDefined(ErrorMessage)))
+            if (options.Format != "W" && Optional.IsDefined(ErrorMessage, _errorMessageIsDefined))
             {
                 if (ErrorMessage != null)
                 {
@@ -318,6 +318,14 @@ namespace Azure.Search.Documents.Indexes.Models
             {
                 _errorMessageIsDefined = errorMessageIsDefined
             };
+        }
+
+        /// <summary> Converts a response to a KnowledgeSourceFile using the LRO result path. </summary>
+        /// <param name="response"> The response from the service. </param>
+        internal static KnowledgeSourceFile FromLroResponse(Response response)
+        {
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeSourceFile(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
         }
     }
 }

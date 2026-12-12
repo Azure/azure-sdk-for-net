@@ -75,7 +75,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             {
                 throw new FormatException($"The model {nameof(KnowledgeSourceIngestionParameters)} does not support writing '{format}' format.");
             }
-            if (_identityIsDefined || Optional.IsDefined(Identity))
+            if (Optional.IsDefined(Identity, _identityIsDefined))
             {
                 if (Identity != null)
                 {
@@ -87,7 +87,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     writer.WriteNull("identity"u8);
                 }
             }
-            if (_embeddingModelIsDefined || Optional.IsDefined(EmbeddingModel))
+            if (Optional.IsDefined(EmbeddingModel, _embeddingModelIsDefined))
             {
                 if (EmbeddingModel != null)
                 {
@@ -99,7 +99,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     writer.WriteNull("embeddingModel"u8);
                 }
             }
-            if (_chatCompletionModelIsDefined || Optional.IsDefined(ChatCompletionModel))
+            if (Optional.IsDefined(ChatCompletionModel, _chatCompletionModelIsDefined))
             {
                 if (ChatCompletionModel != null)
                 {
@@ -116,7 +116,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 writer.WritePropertyName("disableImageVerbalization"u8);
                 writer.WriteBooleanValue(DisableImageVerbalization.Value);
             }
-            if (_ingestionScheduleIsDefined || Optional.IsDefined(IngestionSchedule))
+            if (Optional.IsDefined(IngestionSchedule, _ingestionScheduleIsDefined))
             {
                 if (IngestionSchedule != null)
                 {
@@ -145,7 +145,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     writer.WriteNull("ingestionPermissionOptions"u8);
                 }
             }
-            if (_contentExtractionModeIsDefined || Optional.IsDefined(ContentExtractionMode))
+            if (Optional.IsDefined(ContentExtractionMode, _contentExtractionModeIsDefined))
             {
                 if (ContentExtractionMode != null)
                 {
@@ -157,7 +157,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     writer.WriteNull("contentExtractionMode"u8);
                 }
             }
-            if (_aiServicesIsDefined || Optional.IsDefined(AiServices))
+            if (Optional.IsDefined(AiServices, _aiServicesIsDefined))
             {
                 if (AiServices != null)
                 {
@@ -183,6 +183,11 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             {
                 writer.WritePropertyName("networkAccessMode"u8);
                 writer.WriteStringValue(NetworkAccessMode.Value.ToString());
+            }
+            if (Optional.IsDefined(Cache))
+            {
+                writer.WritePropertyName("cache"u8);
+                writer.WriteObjectValue(Cache, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -240,9 +245,10 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             KnowledgeSourceContentExtractionMode? contentExtractionMode = default;
             bool aiServicesIsDefined = false;
             AIServices aiServices = default;
-            AssetStore assetStore = default;
-            FreshnessPolicy freshnessPolicy = default;
+            KnowledgeSourceAssetStore assetStore = default;
+            KnowledgeSourceFreshnessPolicy freshnessPolicy = default;
             KnowledgeSourceNetworkAccessMode? networkAccessMode = default;
+            KnowledgeSourceCache cache = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -342,7 +348,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    assetStore = AssetStore.DeserializeAssetStore(prop.Value, options);
+                    assetStore = KnowledgeSourceAssetStore.DeserializeKnowledgeSourceAssetStore(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("freshnessPolicy"u8))
@@ -351,7 +357,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    freshnessPolicy = FreshnessPolicy.DeserializeFreshnessPolicy(prop.Value, options);
+                    freshnessPolicy = KnowledgeSourceFreshnessPolicy.DeserializeKnowledgeSourceFreshnessPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("networkAccessMode"u8))
@@ -361,6 +367,15 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         continue;
                     }
                     networkAccessMode = new KnowledgeSourceNetworkAccessMode(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("cache"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    cache = KnowledgeSourceCache.DeserializeKnowledgeSourceCache(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -380,6 +395,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 assetStore,
                 freshnessPolicy,
                 networkAccessMode,
+                cache,
                 additionalBinaryDataProperties)
             {
                 _identityIsDefined = identityIsDefined,

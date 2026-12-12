@@ -1075,10 +1075,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="resourceId"> Fully-qualified resource identifier of the credits associated with the shortfall. </param>
         /// <param name="balanceVersion"> Points to BalanceVersion document that indicates the remaining commitment balance when the credit was created. </param>
         /// <param name="systemId"> This is an identifier of the shortfall which will not change for its lifetime. </param>
-        /// <returns> A new <see cref="Models.ChargeShortfallRequest"/> instance for mocking. </returns>
-        public static ChargeShortfallRequest ChargeShortfallRequest(string productCode = default, BillingBenefitsCommitment charge = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, float? balanceVersion = default, string systemId = default)
+        /// <returns> A new <see cref="Models.ChargeShortfallContent"/> instance for mocking. </returns>
+        public static ChargeShortfallContent ChargeShortfallContent(string productCode = default, BillingBenefitsCommitment charge = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, float? balanceVersion = default, string systemId = default)
         {
-            return new ChargeShortfallRequest(productCode is null && charge is null && startsOn is null && endsOn is null && resourceId is null && balanceVersion is null && systemId is null ? default : new Shortfall(
+            return new ChargeShortfallContent(productCode is null && charge is null && startsOn is null && endsOn is null && resourceId is null && balanceVersion is null && systemId is null ? default : new Shortfall(
                 productCode,
                 charge,
                 startsOn,
@@ -1215,25 +1215,25 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new SavingsPlanUpdateValidateContent((benefits ?? new ChangeTrackingList<BillingBenefitsSavingsPlanPatchProperties>()).ToList(), default);
         }
 
-        /// <summary> The SavingsPlanValidateResponse. </summary>
+        /// <summary> The SavingsPlanValidateResult. </summary>
         /// <param name="benefits"></param>
         /// <param name="nextLink"> Url to get the next page. </param>
-        /// <returns> A new <see cref="Models.SavingsPlanValidateResponse"/> instance for mocking. </returns>
-        public static SavingsPlanValidateResponse SavingsPlanValidateResponse(IEnumerable<SavingsPlanValidateResult> benefits = default, string nextLink = default)
+        /// <returns> A new <see cref="Models.SavingsPlanValidateResult"/> instance for mocking. </returns>
+        public static SavingsPlanValidateResult SavingsPlanValidateResult(IEnumerable<SavingsPlanValidationDetail> benefits = default, string nextLink = default)
         {
-            benefits ??= new ChangeTrackingList<SavingsPlanValidateResult>();
+            benefits ??= new ChangeTrackingList<SavingsPlanValidationDetail>();
 
-            return new SavingsPlanValidateResponse((benefits ?? new ChangeTrackingList<SavingsPlanValidateResult>()).ToList(), nextLink, default);
+            return new SavingsPlanValidateResult((benefits ?? new ChangeTrackingList<SavingsPlanValidationDetail>()).ToList(), nextLink, default);
         }
 
         /// <summary> Benefit scope response property. </summary>
         /// <param name="isValid"> Indicates if the provided input was valid. </param>
         /// <param name="reasonCode"> Failure reason code if the provided input was invalid. </param>
         /// <param name="reason"> Failure reason if the provided input was invalid. </param>
-        /// <returns> A new <see cref="Models.SavingsPlanValidateResult"/> instance for mocking. </returns>
-        public static SavingsPlanValidateResult SavingsPlanValidateResult(bool? isValid = default, string reasonCode = default, string reason = default)
+        /// <returns> A new <see cref="Models.SavingsPlanValidationDetail"/> instance for mocking. </returns>
+        public static SavingsPlanValidationDetail SavingsPlanValidationDetail(bool? isValid = default, string reasonCode = default, string reason = default)
         {
-            return new SavingsPlanValidateResult(isValid, reasonCode, reason, default);
+            return new SavingsPlanValidationDetail(isValid, reasonCode, reason, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1338,12 +1338,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
 
         /// <summary> Request to validate any benefit. </summary>
         /// <param name="benefits"> Defines benefits for validation. </param>
-        /// <returns> A new <see cref="Models.BenefitValidateRequest"/> instance for mocking. </returns>
-        public static BenefitValidateRequest BenefitValidateRequest(IEnumerable<BenefitValidateModel> benefits = default)
+        /// <returns> A new <see cref="Models.BenefitValidateContent"/> instance for mocking. </returns>
+        public static BenefitValidateContent BenefitValidateContent(IEnumerable<BenefitValidateModel> benefits = default)
         {
             benefits ??= new ChangeTrackingList<BenefitValidateModel>();
 
-            return new BenefitValidateRequest((benefits ?? new ChangeTrackingList<BenefitValidateModel>()).ToList(), default);
+            return new BenefitValidateContent((benefits ?? new ChangeTrackingList<BenefitValidateModel>()).ToList(), default);
         }
 
         /// <summary>
@@ -1472,12 +1472,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Benefit validate response. </summary>
         /// <param name="benefits"> Defines benefit validation response for benefits. </param>
         /// <param name="nextLink"> Url to get the next page. </param>
-        /// <returns> A new <see cref="Models.BenefitValidateResponse"/> instance for mocking. </returns>
-        public static BenefitValidateResponse BenefitValidateResponse(IEnumerable<BenefitValidateResponseProperty> benefits = default, string nextLink = default)
+        /// <returns> A new <see cref="Models.BenefitValidateResult"/> instance for mocking. </returns>
+        public static BenefitValidateResult BenefitValidateResult(IEnumerable<BenefitValidateResponseProperty> benefits = default, string nextLink = default)
         {
             benefits ??= new ChangeTrackingList<BenefitValidateResponseProperty>();
 
-            return new BenefitValidateResponse((benefits ?? new ChangeTrackingList<BenefitValidateResponseProperty>()).ToList(), nextLink, default);
+            return new BenefitValidateResult((benefits ?? new ChangeTrackingList<BenefitValidateResponseProperty>()).ToList(), nextLink, default);
         }
 
         /// <summary> Benefit validate response property. </summary>
@@ -1496,10 +1496,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="includeContributors"> Setting it to true will return the list of contributors associated with the MACC. </param>
         /// <param name="includeMilestones"> Setting it to true will return the list of milestones associated with the MACC. </param>
         /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
-        /// <returns> A new <see cref="Models.SellerResourceListRequest"/> instance for mocking. </returns>
-        public static SellerResourceListRequest SellerResourceListRequest(ResourceIdentifier billingAccountResourceId = default, string filter = default, bool? includeContributors = default, bool? includeMilestones = default, ResourceIdentifier primaryResourceId = default)
+        /// <returns> A new <see cref="Models.SellerResourceListContent"/> instance for mocking. </returns>
+        public static SellerResourceListContent SellerResourceListContent(ResourceIdentifier billingAccountResourceId = default, string filter = default, bool? includeContributors = default, bool? includeMilestones = default, ResourceIdentifier primaryResourceId = default)
         {
-            return new SellerResourceListRequest(billingAccountResourceId is null && filter is null && includeContributors is null && includeMilestones is null && primaryResourceId is null ? default : new SellerResourceListRequestProperties(
+            return new SellerResourceListContent(billingAccountResourceId is null && filter is null && includeContributors is null && includeMilestones is null && primaryResourceId is null ? default : new SellerResourceListRequestProperties(
                 billingAccountResourceId,
                 filter,
                 includeContributors,

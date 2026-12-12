@@ -494,7 +494,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AdvisorConfigurationDataAsyncCollectionResultOfT(ConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorConfigurationsBySubscription");
+            return new Configurations.GetAdvisorConfigurationsBySubscriptionAsyncCollectionResultOfT(ConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorConfigurationsBySubscription");
         }
 
         /// <summary>
@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AdvisorConfigurationDataCollectionResultOfT(ConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorConfigurationsBySubscription");
+            return new Configurations.GetAdvisorConfigurationsBySubscriptionCollectionResultOfT(ConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorConfigurationsBySubscription");
         }
 
         /// <summary>
@@ -808,7 +808,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvisorSuppressionContractData, AdvisorSuppressionContractResource>(new AdvisorSuppressionContractDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AdvisorSuppressionContractData, AdvisorSuppressionContractResource>(new SuppressionsOperationGroup.GetAdvisorSuppressionContractsAsyncCollectionResultOfT(
                 SuppressionsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -844,7 +844,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvisorSuppressionContractData, AdvisorSuppressionContractResource>(new AdvisorSuppressionContractDataCollectionResultOfT(
+            return new PageableWrapper<AdvisorSuppressionContractData, AdvisorSuppressionContractResource>(new SuppressionsOperationGroup.GetAdvisorSuppressionContractsCollectionResultOfT(
                 SuppressionsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -878,7 +878,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AdvisorAssessmentTypeAsyncCollectionResultOfT(AssessmentTypesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorAssessmentTypes");
+            return new AssessmentTypesOperationGroup.GetAdvisorAssessmentTypesAsyncCollectionResultOfT(AssessmentTypesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorAssessmentTypes");
         }
 
         /// <summary>
@@ -906,7 +906,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AdvisorAssessmentTypeCollectionResultOfT(AssessmentTypesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorAssessmentTypes");
+            return new AssessmentTypesOperationGroup.GetAdvisorAssessmentTypesCollectionResultOfT(AssessmentTypesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorAssessmentTypes");
         }
 
         /// <summary>
@@ -934,7 +934,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AdvisorWorkloadAsyncCollectionResultOfT(WorkloadsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorWorkloads");
+            return new WorkloadsOperationGroup.GetAdvisorWorkloadsAsyncCollectionResultOfT(WorkloadsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorWorkloads");
         }
 
         /// <summary>
@@ -962,7 +962,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AdvisorWorkloadCollectionResultOfT(WorkloadsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorWorkloads");
+            return new WorkloadsOperationGroup.GetAdvisorWorkloadsCollectionResultOfT(WorkloadsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAdvisorSubscriptionResource.GetAdvisorWorkloads");
         }
     }
 }

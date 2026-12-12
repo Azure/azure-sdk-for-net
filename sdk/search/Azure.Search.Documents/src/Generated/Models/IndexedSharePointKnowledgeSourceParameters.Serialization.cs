@@ -84,7 +84,7 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(ConnectionString);
             writer.WritePropertyName("containerName"u8);
             writer.WriteStringValue(ContainerName.ToString());
-            if (_queryIsDefined || Optional.IsDefined(Query))
+            if (Optional.IsDefined(Query, _queryIsDefined))
             {
                 if (Query != null)
                 {
@@ -96,7 +96,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("query"u8);
                 }
             }
-            if (_ingestionParametersIsDefined || Optional.IsDefined(IngestionParameters))
+            if (Optional.IsDefined(IngestionParameters, _ingestionParametersIsDefined))
             {
                 if (IngestionParameters != null)
                 {
@@ -107,11 +107,6 @@ namespace Azure.Search.Documents.Indexes.Models
                 {
                     writer.WriteNull("ingestionParameters"u8);
                 }
-            }
-            if (Optional.IsDefined(QueryHints))
-            {
-                writer.WritePropertyName("queryHints"u8);
-                writer.WriteObjectValue(QueryHints, options);
             }
             if (options.Format != "W" && Optional.IsDefined(CreatedResources))
             {
@@ -166,7 +161,6 @@ namespace Azure.Search.Documents.Indexes.Models
             string query = default;
             bool ingestionParametersIsDefined = false;
             KnowledgeSourceIngestionParameters ingestionParameters = default;
-            SearchIndexKnowledgeSourceQueryHints queryHints = default;
             CreatedResources createdResources = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -203,15 +197,6 @@ namespace Azure.Search.Documents.Indexes.Models
                     ingestionParameters = KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("queryHints"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    queryHints = SearchIndexKnowledgeSourceQueryHints.DeserializeSearchIndexKnowledgeSourceQueryHints(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("createdResources"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -231,7 +216,6 @@ namespace Azure.Search.Documents.Indexes.Models
                 containerName,
                 query,
                 ingestionParameters,
-                queryHints,
                 createdResources,
                 additionalBinaryDataProperties)
             {

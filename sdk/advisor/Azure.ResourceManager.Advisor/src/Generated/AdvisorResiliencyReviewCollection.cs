@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvisorResiliencyReviewData, AdvisorResiliencyReviewResource>(new AdvisorResiliencyReviewDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AdvisorResiliencyReviewData, AdvisorResiliencyReviewResource>(new ResiliencyReviews.GetAllAsyncCollectionResultOfT(
                 _resiliencyReviewsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvisorResiliencyReviewData, AdvisorResiliencyReviewResource>(new AdvisorResiliencyReviewDataCollectionResultOfT(
+            return new PageableWrapper<AdvisorResiliencyReviewData, AdvisorResiliencyReviewResource>(new ResiliencyReviews.GetAllCollectionResultOfT(
                 _resiliencyReviewsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,

@@ -97,6 +97,11 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 writer.WriteEndArray();
             }
+            if (Optional.IsDefined(GraphProfile))
+            {
+                writer.WritePropertyName("graphProfile"u8);
+                writer.WriteObjectValue(GraphProfile, options);
+            }
             if (Optional.IsCollectionDefined(ScoringProfiles))
             {
                 writer.WritePropertyName("scoringProfiles"u8);
@@ -112,7 +117,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WritePropertyName("defaultScoringProfile"u8);
                 writer.WriteStringValue(DefaultScoringProfile);
             }
-            if (_corsOptionsIsDefined || Optional.IsDefined(CorsOptions))
+            if (Optional.IsDefined(CorsOptions, _corsOptionsIsDefined))
             {
                 if (CorsOptions != null)
                 {
@@ -184,7 +189,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 writer.WriteEndArray();
             }
-            if (_encryptionKeyIsDefined || Optional.IsDefined(EncryptionKey))
+            if (Optional.IsDefined(EncryptionKey, _encryptionKeyIsDefined))
             {
                 if (EncryptionKey != null)
                 {
@@ -201,7 +206,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WritePropertyName("similarity"u8);
                 writer.WriteObjectValue(Similarity, options);
             }
-            if (_semanticSearchIsDefined || Optional.IsDefined(SemanticSearch))
+            if (Optional.IsDefined(SemanticSearch, _semanticSearchIsDefined))
             {
                 if (SemanticSearch != null)
                 {
@@ -213,7 +218,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("semantic"u8);
                 }
             }
-            if (_vectorSearchIsDefined || Optional.IsDefined(VectorSearch))
+            if (Optional.IsDefined(VectorSearch, _vectorSearchIsDefined))
             {
                 if (VectorSearch != null)
                 {
@@ -225,7 +230,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("vectorSearch"u8);
                 }
             }
-            if (_permissionFilterOptionIsDefined || Optional.IsDefined(PermissionFilterOption))
+            if (Optional.IsDefined(PermissionFilterOption, _permissionFilterOptionIsDefined))
             {
                 if (PermissionFilterOption != null)
                 {
@@ -237,7 +242,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("permissionFilterOption"u8);
                 }
             }
-            if (_purviewEnabledIsDefined || Optional.IsDefined(PurviewEnabled))
+            if (Optional.IsDefined(PurviewEnabled, _purviewEnabledIsDefined))
             {
                 if (PurviewEnabled != null)
                 {
@@ -248,6 +253,16 @@ namespace Azure.Search.Documents.Indexes.Models
                 {
                     writer.WriteNull("purviewEnabled"u8);
                 }
+            }
+            if (Optional.IsDefined(SharePointConnectorAppRegistration))
+            {
+                writer.WritePropertyName("sharePointConnectorAppRegistration"u8);
+                writer.WriteObjectValue(SharePointConnectorAppRegistration, options);
+            }
+            if (Optional.IsDefined(OneLakeSecuritySource))
+            {
+                writer.WritePropertyName("oneLakeSecuritySource"u8);
+                writer.WriteObjectValue(OneLakeSecuritySource, options);
             }
             if (Optional.IsDefined(ETag))
             {
@@ -299,6 +314,7 @@ namespace Azure.Search.Documents.Indexes.Models
             string name = default;
             string description = default;
             IList<SearchField> fields = default;
+            GraphProfile graphProfile = default;
             IList<ScoringProfile> scoringProfiles = default;
             string defaultScoringProfile = default;
             bool corsOptionsIsDefined = false;
@@ -320,6 +336,8 @@ namespace Azure.Search.Documents.Indexes.Models
             SearchIndexPermissionFilterOption? permissionFilterOption = default;
             bool purviewEnabledIsDefined = false;
             bool? purviewEnabled = default;
+            SharePointConnectorAppRegistration sharePointConnectorAppRegistration = default;
+            OneLakeSecuritySource oneLakeSecuritySource = default;
             ETag? eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -346,6 +364,15 @@ namespace Azure.Search.Documents.Indexes.Models
                         array.Add(SearchField.DeserializeSearchField(item, options));
                     }
                     fields = array;
+                    continue;
+                }
+                if (prop.NameEquals("graphProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    graphProfile = GraphProfile.DeserializeGraphProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scoringProfiles"u8))
@@ -526,6 +553,24 @@ namespace Azure.Search.Documents.Indexes.Models
                     purviewEnabled = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("sharePointConnectorAppRegistration"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sharePointConnectorAppRegistration = SharePointConnectorAppRegistration.DeserializeSharePointConnectorAppRegistration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("oneLakeSecuritySource"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    oneLakeSecuritySource = OneLakeSecuritySource.DeserializeOneLakeSecuritySource(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("@odata.etag"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -544,6 +589,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 name,
                 description,
                 fields ?? new ChangeTrackingList<SearchField>(),
+                graphProfile,
                 scoringProfiles ?? new ChangeTrackingList<ScoringProfile>(),
                 defaultScoringProfile,
                 corsOptions,
@@ -559,6 +605,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 vectorSearch,
                 permissionFilterOption,
                 purviewEnabled,
+                sharePointConnectorAppRegistration,
+                oneLakeSecuritySource,
                 eTag,
                 additionalBinaryDataProperties)
             {

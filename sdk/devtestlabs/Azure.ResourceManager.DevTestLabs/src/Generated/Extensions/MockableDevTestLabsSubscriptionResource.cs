@@ -37,11 +37,11 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
 
         private ClientDiagnostics LabsClientDiagnostics => _labsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevTestLabs.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Labs LabsRestClient => _labsRestClient ??= new Labs(LabsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2018-09-15");
+        private Labs LabsRestClient => _labsRestClient ??= new Labs(LabsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevTestLab/labs", out string apiVersion) ? apiVersion : "2018-09-15");
 
         private ClientDiagnostics DevTestLabGlobalSchedulesClientDiagnostics => _devTestLabGlobalSchedulesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevTestLabs.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private DevTestLabGlobalSchedules DevTestLabGlobalSchedulesRestClient => _devTestLabGlobalSchedulesRestClient ??= new DevTestLabGlobalSchedules(DevTestLabGlobalSchedulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2018-09-15");
+        private DevTestLabGlobalSchedules DevTestLabGlobalSchedulesRestClient => _devTestLabGlobalSchedulesRestClient ??= new DevTestLabGlobalSchedules(DevTestLabGlobalSchedulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevTestLab/schedules", out string apiVersion0) ? apiVersion0 : "2018-09-15");
 
         /// <summary>
         /// List labs in a subscription.
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabData, DevTestLabResource>(new DevTestLabDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DevTestLabData, DevTestLabResource>(new Labs.GetBySubscriptionAsyncCollectionResultOfT(
                 LabsRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabData, DevTestLabResource>(new DevTestLabData0CollectionResultOfT(
+            return new PageableWrapper<DevTestLabData, DevTestLabResource>(new Labs.GetBySubscriptionCollectionResultOfT(
                 LabsRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabScheduleDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabGlobalSchedules.GetBySubscriptionAsyncCollectionResultOfT(
                 DevTestLabGlobalSchedulesRestClient,
                 Id.SubscriptionId,
                 expand,
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabScheduleData1CollectionResultOfT(
+            return new PageableWrapper<DevTestLabScheduleData, DevTestLabGlobalScheduleResource>(new DevTestLabGlobalSchedules.GetBySubscriptionCollectionResultOfT(
                 DevTestLabGlobalSchedulesRestClient,
                 Id.SubscriptionId,
                 expand,

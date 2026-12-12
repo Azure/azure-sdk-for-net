@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="CodeDependencyResolution"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CodeDependencyResolution?(string value) => value == null ? null : new CodeDependencyResolution(value);
+        public static implicit operator CodeDependencyResolution?(string value) => value == null ? (CodeDependencyResolution?)null : new CodeDependencyResolution(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

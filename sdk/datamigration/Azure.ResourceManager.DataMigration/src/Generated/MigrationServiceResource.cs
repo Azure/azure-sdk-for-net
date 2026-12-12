@@ -52,9 +52,8 @@ namespace Azure.ResourceManager.DataMigration
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MigrationServiceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string migrationServiceApiVersion);
             _migrationServicesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataMigration", ResourceType.Namespace, Diagnostics);
-            _migrationServicesRestClient = new MigrationServices(_migrationServicesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, migrationServiceApiVersion ?? "2025-09-01-preview");
+            _migrationServicesRestClient = new MigrationServices(_migrationServicesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DataMigration/migrationServices", out string migrationServicesApiVersionOverride) ? migrationServicesApiVersionOverride : "2025-09-01-preview");
             ValidateResourceId(id);
         }
 
@@ -435,7 +434,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseMigrationBaseAsyncCollectionResultOfT(
+            return new MigrationServices.GetMigrationsAsyncCollectionResultOfT(
                 _migrationServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -473,7 +472,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseMigrationBaseCollectionResultOfT(
+            return new MigrationServices.GetMigrationsCollectionResultOfT(
                 _migrationServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

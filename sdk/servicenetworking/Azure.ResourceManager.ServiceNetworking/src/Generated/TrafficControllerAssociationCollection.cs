@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TrafficControllerAssociationData, TrafficControllerAssociationResource>(new TrafficControllerAssociationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TrafficControllerAssociationData, TrafficControllerAssociationResource>(new AssociationsInterface.GetByTrafficControllerAsyncCollectionResultOfT(
                 _associationsInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TrafficControllerAssociationData, TrafficControllerAssociationResource>(new TrafficControllerAssociationDataCollectionResultOfT(
+            return new PageableWrapper<TrafficControllerAssociationData, TrafficControllerAssociationResource>(new AssociationsInterface.GetByTrafficControllerCollectionResultOfT(
                 _associationsInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

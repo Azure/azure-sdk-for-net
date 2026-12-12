@@ -63,59 +63,59 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
 
         private ClientDiagnostics AccessBridgesClientDiagnostics => _accessBridgesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AccessBridges AccessBridgesRestClient => _accessBridgesRestClient ??= new AccessBridges(AccessBridgesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private AccessBridges AccessBridgesRestClient => _accessBridgesRestClient ??= new AccessBridges(AccessBridgesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/accessBridges", out string apiVersion) ? apiVersion : "2026-07-01");
 
         private ClientDiagnostics BareMetalMachinesClientDiagnostics => _bareMetalMachinesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private BareMetalMachines BareMetalMachinesRestClient => _bareMetalMachinesRestClient ??= new BareMetalMachines(BareMetalMachinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private BareMetalMachines BareMetalMachinesRestClient => _bareMetalMachinesRestClient ??= new BareMetalMachines(BareMetalMachinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/bareMetalMachines", out string apiVersion0) ? apiVersion0 : "2026-07-01");
 
         private ClientDiagnostics CloudServicesNetworksClientDiagnostics => _cloudServicesNetworksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private CloudServicesNetworks CloudServicesNetworksRestClient => _cloudServicesNetworksRestClient ??= new CloudServicesNetworks(CloudServicesNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private CloudServicesNetworks CloudServicesNetworksRestClient => _cloudServicesNetworksRestClient ??= new CloudServicesNetworks(CloudServicesNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/cloudServicesNetworks", out string apiVersion1) ? apiVersion1 : "2026-07-01");
 
         private ClientDiagnostics ClusterManagersClientDiagnostics => _clusterManagersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ClusterManagers ClusterManagersRestClient => _clusterManagersRestClient ??= new ClusterManagers(ClusterManagersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private ClusterManagers ClusterManagersRestClient => _clusterManagersRestClient ??= new ClusterManagers(ClusterManagersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/clusterManagers", out string apiVersion2) ? apiVersion2 : "2026-07-01");
 
         private ClientDiagnostics ClustersClientDiagnostics => _clustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Clusters ClustersRestClient => _clustersRestClient ??= new Clusters(ClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private Clusters ClustersRestClient => _clustersRestClient ??= new Clusters(ClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/clusters", out string apiVersion3) ? apiVersion3 : "2026-07-01");
 
         private ClientDiagnostics KubernetesClustersClientDiagnostics => _kubernetesClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private KubernetesClusters KubernetesClustersRestClient => _kubernetesClustersRestClient ??= new KubernetesClusters(KubernetesClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private KubernetesClusters KubernetesClustersRestClient => _kubernetesClustersRestClient ??= new KubernetesClusters(KubernetesClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/kubernetesClusters", out string apiVersion4) ? apiVersion4 : "2026-07-01");
 
         private ClientDiagnostics KubernetesVersionsClientDiagnostics => _kubernetesVersionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private KubernetesVersions KubernetesVersionsRestClient => _kubernetesVersionsRestClient ??= new KubernetesVersions(KubernetesVersionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private KubernetesVersions KubernetesVersionsRestClient => _kubernetesVersionsRestClient ??= new KubernetesVersions(KubernetesVersionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/kubernetesVersions", out string apiVersion5) ? apiVersion5 : "2026-07-01");
 
         private ClientDiagnostics L2NetworksClientDiagnostics => _l2NetworksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private L2Networks L2NetworksRestClient => _l2NetworksRestClient ??= new L2Networks(L2NetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private L2Networks L2NetworksRestClient => _l2NetworksRestClient ??= new L2Networks(L2NetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/l2Networks", out string apiVersion6) ? apiVersion6 : "2026-07-01");
 
         private ClientDiagnostics L3NetworksClientDiagnostics => _l3NetworksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private L3Networks L3NetworksRestClient => _l3NetworksRestClient ??= new L3Networks(L3NetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private L3Networks L3NetworksRestClient => _l3NetworksRestClient ??= new L3Networks(L3NetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/l3Networks", out string apiVersion7) ? apiVersion7 : "2026-07-01");
 
         private ClientDiagnostics RacksClientDiagnostics => _racksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Racks RacksRestClient => _racksRestClient ??= new Racks(RacksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private Racks RacksRestClient => _racksRestClient ??= new Racks(RacksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/racks", out string apiVersion8) ? apiVersion8 : "2026-07-01");
 
         private ClientDiagnostics StorageAppliancesClientDiagnostics => _storageAppliancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private StorageAppliances StorageAppliancesRestClient => _storageAppliancesRestClient ??= new StorageAppliances(StorageAppliancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private StorageAppliances StorageAppliancesRestClient => _storageAppliancesRestClient ??= new StorageAppliances(StorageAppliancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/storageAppliances", out string apiVersion9) ? apiVersion9 : "2026-07-01");
 
         private ClientDiagnostics TrunkedNetworksClientDiagnostics => _trunkedNetworksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private TrunkedNetworks TrunkedNetworksRestClient => _trunkedNetworksRestClient ??= new TrunkedNetworks(TrunkedNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private TrunkedNetworks TrunkedNetworksRestClient => _trunkedNetworksRestClient ??= new TrunkedNetworks(TrunkedNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/trunkedNetworks", out string apiVersion10) ? apiVersion10 : "2026-07-01");
 
         private ClientDiagnostics VirtualMachinesClientDiagnostics => _virtualMachinesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private VirtualMachines VirtualMachinesRestClient => _virtualMachinesRestClient ??= new VirtualMachines(VirtualMachinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private VirtualMachines VirtualMachinesRestClient => _virtualMachinesRestClient ??= new VirtualMachines(VirtualMachinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/virtualMachines", out string apiVersion11) ? apiVersion11 : "2026-07-01");
 
         private ClientDiagnostics VolumesClientDiagnostics => _volumesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkCloud.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Volumes VolumesRestClient => _volumesRestClient ??= new Volumes(VolumesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private Volumes VolumesRestClient => _volumesRestClient ??= new Volumes(VolumesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkCloud/volumes", out string apiVersion12) ? apiVersion12 : "2026-07-01");
 
         /// <summary> Gets a collection of NetworkCloudRackSkus in the <see cref="SubscriptionResource"/>. </summary>
         /// <returns> An object representing collection of NetworkCloudRackSkus and their operations over a NetworkCloudRackSkuResource. </returns>
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudAccessBridgeData, NetworkCloudAccessBridgeResource>(new NetworkCloudAccessBridgeDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudAccessBridgeData, NetworkCloudAccessBridgeResource>(new AccessBridges.GetBySubscriptionAsyncCollectionResultOfT(
                 AccessBridgesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudAccessBridgeData, NetworkCloudAccessBridgeResource>(new NetworkCloudAccessBridgeData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudAccessBridgeData, NetworkCloudAccessBridgeResource>(new AccessBridges.GetBySubscriptionCollectionResultOfT(
                 AccessBridgesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudBareMetalMachineData, NetworkCloudBareMetalMachineResource>(new NetworkCloudBareMetalMachineDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudBareMetalMachineData, NetworkCloudBareMetalMachineResource>(new BareMetalMachines.GetBySubscriptionAsyncCollectionResultOfT(
                 BareMetalMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudBareMetalMachineData, NetworkCloudBareMetalMachineResource>(new NetworkCloudBareMetalMachineData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudBareMetalMachineData, NetworkCloudBareMetalMachineResource>(new BareMetalMachines.GetBySubscriptionCollectionResultOfT(
                 BareMetalMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -353,7 +353,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudCloudServicesNetworkData, NetworkCloudCloudServicesNetworkResource>(new NetworkCloudCloudServicesNetworkDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudCloudServicesNetworkData, NetworkCloudCloudServicesNetworkResource>(new CloudServicesNetworks.GetBySubscriptionAsyncCollectionResultOfT(
                 CloudServicesNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -389,7 +389,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudCloudServicesNetworkData, NetworkCloudCloudServicesNetworkResource>(new NetworkCloudCloudServicesNetworkData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudCloudServicesNetworkData, NetworkCloudCloudServicesNetworkResource>(new CloudServicesNetworks.GetBySubscriptionCollectionResultOfT(
                 CloudServicesNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -425,7 +425,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudClusterManagerData, NetworkCloudClusterManagerResource>(new NetworkCloudClusterManagerDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudClusterManagerData, NetworkCloudClusterManagerResource>(new ClusterManagers.GetBySubscriptionAsyncCollectionResultOfT(
                 ClusterManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -461,7 +461,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudClusterManagerData, NetworkCloudClusterManagerResource>(new NetworkCloudClusterManagerData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudClusterManagerData, NetworkCloudClusterManagerResource>(new ClusterManagers.GetBySubscriptionCollectionResultOfT(
                 ClusterManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -497,7 +497,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudClusterData, NetworkCloudClusterResource>(new NetworkCloudClusterDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudClusterData, NetworkCloudClusterResource>(new Clusters.GetBySubscriptionAsyncCollectionResultOfT(
                 ClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -533,7 +533,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudClusterData, NetworkCloudClusterResource>(new NetworkCloudClusterData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudClusterData, NetworkCloudClusterResource>(new Clusters.GetBySubscriptionCollectionResultOfT(
                 ClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -569,7 +569,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudKubernetesClusterData, NetworkCloudKubernetesClusterResource>(new NetworkCloudKubernetesClusterDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudKubernetesClusterData, NetworkCloudKubernetesClusterResource>(new KubernetesClusters.GetBySubscriptionAsyncCollectionResultOfT(
                 KubernetesClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -605,7 +605,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudKubernetesClusterData, NetworkCloudKubernetesClusterResource>(new NetworkCloudKubernetesClusterData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudKubernetesClusterData, NetworkCloudKubernetesClusterResource>(new KubernetesClusters.GetBySubscriptionCollectionResultOfT(
                 KubernetesClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -641,7 +641,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudKubernetesVersionData, NetworkCloudKubernetesVersionResource>(new NetworkCloudKubernetesVersionDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudKubernetesVersionData, NetworkCloudKubernetesVersionResource>(new KubernetesVersions.GetBySubscriptionAsyncCollectionResultOfT(
                 KubernetesVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -677,7 +677,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudKubernetesVersionData, NetworkCloudKubernetesVersionResource>(new NetworkCloudKubernetesVersionData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudKubernetesVersionData, NetworkCloudKubernetesVersionResource>(new KubernetesVersions.GetBySubscriptionCollectionResultOfT(
                 KubernetesVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -713,7 +713,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudL2NetworkData, NetworkCloudL2NetworkResource>(new NetworkCloudL2NetworkDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudL2NetworkData, NetworkCloudL2NetworkResource>(new L2Networks.GetBySubscriptionAsyncCollectionResultOfT(
                 L2NetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -749,7 +749,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudL2NetworkData, NetworkCloudL2NetworkResource>(new NetworkCloudL2NetworkData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudL2NetworkData, NetworkCloudL2NetworkResource>(new L2Networks.GetBySubscriptionCollectionResultOfT(
                 L2NetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -785,7 +785,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudL3NetworkData, NetworkCloudL3NetworkResource>(new NetworkCloudL3NetworkDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudL3NetworkData, NetworkCloudL3NetworkResource>(new L3Networks.GetBySubscriptionAsyncCollectionResultOfT(
                 L3NetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -821,7 +821,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudL3NetworkData, NetworkCloudL3NetworkResource>(new NetworkCloudL3NetworkData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudL3NetworkData, NetworkCloudL3NetworkResource>(new L3Networks.GetBySubscriptionCollectionResultOfT(
                 L3NetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -857,7 +857,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudRackData, NetworkCloudRackResource>(new NetworkCloudRackDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudRackData, NetworkCloudRackResource>(new Racks.GetBySubscriptionAsyncCollectionResultOfT(
                 RacksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -893,7 +893,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudRackData, NetworkCloudRackResource>(new NetworkCloudRackData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudRackData, NetworkCloudRackResource>(new Racks.GetBySubscriptionCollectionResultOfT(
                 RacksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -929,7 +929,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudStorageApplianceData, NetworkCloudStorageApplianceResource>(new NetworkCloudStorageApplianceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudStorageApplianceData, NetworkCloudStorageApplianceResource>(new StorageAppliances.GetBySubscriptionAsyncCollectionResultOfT(
                 StorageAppliancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -965,7 +965,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudStorageApplianceData, NetworkCloudStorageApplianceResource>(new NetworkCloudStorageApplianceData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudStorageApplianceData, NetworkCloudStorageApplianceResource>(new StorageAppliances.GetBySubscriptionCollectionResultOfT(
                 StorageAppliancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1001,7 +1001,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudTrunkedNetworkData, NetworkCloudTrunkedNetworkResource>(new NetworkCloudTrunkedNetworkDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudTrunkedNetworkData, NetworkCloudTrunkedNetworkResource>(new TrunkedNetworks.GetBySubscriptionAsyncCollectionResultOfT(
                 TrunkedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1037,7 +1037,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudTrunkedNetworkData, NetworkCloudTrunkedNetworkResource>(new NetworkCloudTrunkedNetworkData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudTrunkedNetworkData, NetworkCloudTrunkedNetworkResource>(new TrunkedNetworks.GetBySubscriptionCollectionResultOfT(
                 TrunkedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1073,7 +1073,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudVirtualMachineData, NetworkCloudVirtualMachineResource>(new NetworkCloudVirtualMachineDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudVirtualMachineData, NetworkCloudVirtualMachineResource>(new VirtualMachines.GetBySubscriptionAsyncCollectionResultOfT(
                 VirtualMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1109,7 +1109,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudVirtualMachineData, NetworkCloudVirtualMachineResource>(new NetworkCloudVirtualMachineData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudVirtualMachineData, NetworkCloudVirtualMachineResource>(new VirtualMachines.GetBySubscriptionCollectionResultOfT(
                 VirtualMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1145,7 +1145,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudVolumeData, NetworkCloudVolumeResource>(new NetworkCloudVolumeDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudVolumeData, NetworkCloudVolumeResource>(new Volumes.GetBySubscriptionAsyncCollectionResultOfT(
                 VolumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1181,7 +1181,7 @@ namespace Azure.ResourceManager.NetworkCloud.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudVolumeData, NetworkCloudVolumeResource>(new NetworkCloudVolumeData0CollectionResultOfT(
+            return new PageableWrapper<NetworkCloudVolumeData, NetworkCloudVolumeResource>(new Volumes.GetBySubscriptionCollectionResultOfT(
                 VolumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,

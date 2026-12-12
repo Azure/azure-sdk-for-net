@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.AppNetwork.Models
         /// <param name="connectivityProfile"> Connectivity profile. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <returns> A new <see cref="Models.AppLinkMemberProperties"/> instance for mocking. </returns>
-        public static AppLinkMemberProperties AppLinkMemberProperties(AppLinkClusterType? clusterType = default, ResourceIdentifier metadataResourceId = default, AppLinkUpgradeProfile upgradeProfile = default, string observabilityMetricsEndpoint = default, AppLinkConnectivityProfile connectivityProfile = default, AppLinkProvisioningState? provisioningState = default)
+        public static AppLinkMemberProperties AppLinkMemberProperties(AppLinkClusterType? clusterType = default, ResourceIdentifier metadataResourceId = default, AppLinkUpgradeProfile upgradeProfile = default, Uri observabilityMetricsEndpoint = default, AppLinkConnectivityProfile connectivityProfile = default, AppLinkProvisioningState? provisioningState = default)
         {
             return new AppLinkMemberProperties(
                 clusterType,
@@ -120,10 +120,11 @@ namespace Azure.ResourceManager.AppNetwork.Models
         /// <param name="eastWestGatewayVisibility"> East-West gateway visibility. </param>
         /// <param name="privateConnectSubnetResourceId"> Delegated Subnet to AppLink. </param>
         /// <param name="network"> The network name for an Azure Kubernetes Application Network member. </param>
+        /// <param name="controlPlaneFqdn"> Fully qualified hostname of the member's managed control plane. Available after its DNS record is assigned; doesn't include a scheme, port, or path. </param>
         /// <returns> A new <see cref="Models.AppLinkConnectivityProfile"/> instance for mocking. </returns>
-        public static AppLinkConnectivityProfile AppLinkConnectivityProfile(AppLinkEastWestGatewayVisibility? eastWestGatewayVisibility = default, ResourceIdentifier privateConnectSubnetResourceId = default, string network = default)
+        public static AppLinkConnectivityProfile AppLinkConnectivityProfile(AppLinkEastWestGatewayVisibility? eastWestGatewayVisibility = default, ResourceIdentifier privateConnectSubnetResourceId = default, string network = default, string controlPlaneFqdn = default)
         {
-            return new AppLinkConnectivityProfile(eastWestGatewayVisibility is null ? default : new EastWestGatewayProfile(eastWestGatewayVisibility.GetValueOrDefault(), default), privateConnectSubnetResourceId is null ? default : new PrivateConnectProfile(privateConnectSubnetResourceId, default), network, default);
+            return new AppLinkConnectivityProfile(eastWestGatewayVisibility is null ? default : new EastWestGatewayProfile(eastWestGatewayVisibility.GetValueOrDefault(), default), privateConnectSubnetResourceId is null ? default : new PrivateConnectProfile(privateConnectSubnetResourceId, default), network, controlPlaneFqdn, default);
         }
 
         /// <summary> The type used for update operations of the AppLinkMember. </summary>

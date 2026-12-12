@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Search.Documents;
 using Azure.Search.Documents.KnowledgeBases.Models;
+using Azure.Search.Documents.Models;
 
 namespace Azure.Search.Documents.Indexes.Models
 {
@@ -84,7 +85,7 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(ConnectionString);
             writer.WritePropertyName("containerName"u8);
             writer.WriteStringValue(ContainerName);
-            if (_folderPathIsDefined || Optional.IsDefined(FolderPath))
+            if (Optional.IsDefined(FolderPath, _folderPathIsDefined))
             {
                 if (FolderPath != null)
                 {
@@ -101,7 +102,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WritePropertyName("isADLSGen2"u8);
                 writer.WriteBooleanValue(IsADLSGen2.Value);
             }
-            if (_ingestionParametersIsDefined || Optional.IsDefined(IngestionParameters))
+            if (Optional.IsDefined(IngestionParameters, _ingestionParametersIsDefined))
             {
                 if (IngestionParameters != null)
                 {
@@ -113,10 +114,15 @@ namespace Azure.Search.Documents.Indexes.Models
                     writer.WriteNull("ingestionParameters"u8);
                 }
             }
-            if (Optional.IsDefined(QueryHints))
+            if (Optional.IsDefined(GraphExtraction))
             {
-                writer.WritePropertyName("queryHints"u8);
-                writer.WriteObjectValue(QueryHints, options);
+                writer.WritePropertyName("graphExtraction"u8);
+                writer.WriteObjectValue(GraphExtraction, options);
+            }
+            if (Optional.IsDefined(TopicGraph))
+            {
+                writer.WritePropertyName("topicGraph"u8);
+                writer.WriteObjectValue(TopicGraph, options);
             }
             if (options.Format != "W" && Optional.IsDefined(CreatedResources))
             {
@@ -172,7 +178,8 @@ namespace Azure.Search.Documents.Indexes.Models
             bool? isADLSGen2 = default;
             bool ingestionParametersIsDefined = false;
             KnowledgeSourceIngestionParameters ingestionParameters = default;
-            SearchIndexKnowledgeSourceQueryHints queryHints = default;
+            KnowledgeSourceGraphExtractionParameters graphExtraction = default;
+            VectorQueryTopicGraph topicGraph = default;
             CreatedResources createdResources = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -218,13 +225,22 @@ namespace Azure.Search.Documents.Indexes.Models
                     ingestionParameters = KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("queryHints"u8))
+                if (prop.NameEquals("graphExtraction"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    queryHints = SearchIndexKnowledgeSourceQueryHints.DeserializeSearchIndexKnowledgeSourceQueryHints(prop.Value, options);
+                    graphExtraction = KnowledgeSourceGraphExtractionParameters.DeserializeKnowledgeSourceGraphExtractionParameters(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("topicGraph"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    topicGraph = VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdResources"u8))
@@ -247,7 +263,8 @@ namespace Azure.Search.Documents.Indexes.Models
                 folderPath,
                 isADLSGen2,
                 ingestionParameters,
-                queryHints,
+                graphExtraction,
+                topicGraph,
                 createdResources,
                 additionalBinaryDataProperties)
             {

@@ -164,17 +164,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <summary> Gets the AzureKeyVault. </summary>
         public static MachineLearningConnectionCategory AzureKeyVault { get; } = new MachineLearningConnectionCategory(AzureKeyVaultValue);
 
-        /// <summary> Gets the AzureSqlDb. </summary>
-        public static MachineLearningConnectionCategory AzureSqlDb { get; } = new MachineLearningConnectionCategory(AzureSqlDbValue);
-
         /// <summary> Gets the AzureSynapseAnalytics. </summary>
         public static MachineLearningConnectionCategory AzureSynapseAnalytics { get; } = new MachineLearningConnectionCategory(AzureSynapseAnalyticsValue);
-
-        /// <summary> Gets the AzureMySqlDb. </summary>
-        public static MachineLearningConnectionCategory AzureMySqlDb { get; } = new MachineLearningConnectionCategory(AzureMySqlDbValue);
-
-        /// <summary> Gets the AzurePostgresDb. </summary>
-        public static MachineLearningConnectionCategory AzurePostgresDb { get; } = new MachineLearningConnectionCategory(AzurePostgresDbValue);
 
         /// <summary> Gets the ADLSGen2. </summary>
         public static MachineLearningConnectionCategory ADLSGen2 { get; } = new MachineLearningConnectionCategory(ADLSGen2Value);
@@ -522,7 +513,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> Converts a string to a <see cref="MachineLearningConnectionCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MachineLearningConnectionCategory?(string value) => value == null ? null : new MachineLearningConnectionCategory(value);
+        public static implicit operator MachineLearningConnectionCategory?(string value) => value == null ? (MachineLearningConnectionCategory?)null : new MachineLearningConnectionCategory(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
