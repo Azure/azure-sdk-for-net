@@ -195,6 +195,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public partial class CostAllocationRuleDetails : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -238,6 +239,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public enum CostManagementAlertCategory
@@ -302,6 +304,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public partial class CostManagementExport : Azure.Provisioning.Primitives.ProvisionableResource
@@ -330,6 +333,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public partial class CostManagementSetting : Azure.Provisioning.Primitives.ProvisionableResource
@@ -344,6 +348,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public partial class CostManagementView : Azure.Provisioning.Primitives.ProvisionableResource
@@ -375,6 +380,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public enum CultureCode
@@ -427,6 +433,13 @@ namespace Azure.Provisioning.CostManagement
         public CurrentSpend() { }
         public Azure.Provisioning.BicepValue<float> Amount { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Unit { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CustomerMetadata : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CustomerMetadata() { }
+        public Azure.Provisioning.BicepValue<string> BillingAccountId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> BillingProfileId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public enum DataOverwriteBehaviorType
@@ -620,6 +633,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public partial class GenerateDetailedCostReportOperationStatuses : Azure.Provisioning.Primitives.ProvisionableResource
@@ -641,12 +655,39 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public enum GranularityType
     {
         Daily = 0,
         Monthly = 1,
+    }
+    public partial class MarkupRule : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public MarkupRule(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CostManagement.MarkupRuleProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Primitives.ProvisionableResource Scope { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CostManagement.MarkupRule FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_06_01;
+        }
+    }
+    public partial class MarkupRuleProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public MarkupRuleProperties() { }
+        public Azure.Provisioning.CostManagement.CustomerMetadata CustomerDetails { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> EndsOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<double> Percentage { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> StartsOn { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class NotificationProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -774,6 +815,7 @@ namespace Azure.Provisioning.CostManagement
         public static partial class ResourceVersions
         {
             public static readonly string V2025_03_01;
+            public static readonly string V2026_06_01;
         }
     }
     public enum ScheduledActionDaysOfWeek
