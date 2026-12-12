@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Azure
+namespace Azure.Core
 {
 internal class ResourceIdentifierJsonConverter : JsonConverter<ResourceIdentifier>
 {
