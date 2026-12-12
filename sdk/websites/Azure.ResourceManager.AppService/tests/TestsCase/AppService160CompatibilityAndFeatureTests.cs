@@ -57,6 +57,98 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
         }
 
         [Test]
+        public void ModelFactory_ApplicationStackResourceAndSiteExtensionInfoData_PreserveGaBehavior()
+        {
+            ApplicationStackResource stackOnlyName = ArmAppServiceModelFactory.ApplicationStackResource(stackName: "dotnet");
+            Assert.AreEqual("dotnet", stackOnlyName.StackName);
+            Assert.IsNull(stackOnlyName.Display);
+
+            ApplicationStackResource stackWithDisplay = ArmAppServiceModelFactory.ApplicationStackResource(
+                name: "stack-res",
+                stackName: "node",
+                display: "Node.js",
+                kind: "linux");
+            Assert.AreEqual("stack-res", stackWithDisplay.Name);
+            Assert.AreEqual("node", stackWithDisplay.StackName);
+            Assert.AreEqual("Node.js", stackWithDisplay.Display);
+            Assert.AreEqual("linux", stackWithDisplay.Kind);
+
+            SiteExtensionInfoData extOptional = ArmAppServiceModelFactory.SiteExtensionInfoData(
+                name: "x",
+                title: "y",
+                provisioningState: "Succeeded",
+                kind: "siteextension");
+            Assert.AreEqual("x", extOptional.Name);
+            Assert.AreEqual("y", extOptional.Title);
+            Assert.AreEqual("Succeeded", extOptional.ProvisioningState);
+            Assert.AreEqual("siteextension", extOptional.Kind);
+
+            SiteExtensionInfoData extPositional = ArmAppServiceModelFactory.SiteExtensionInfoData(
+                null,
+                "pos",
+                default,
+                null,
+                "ext-1",
+                "PositionalExt",
+                SiteExtensionType.Gallery,
+                null,
+                null,
+                "1.0.0",
+                null,
+                null,
+                null,
+                null,
+                null,
+                new[] { "Microsoft" },
+                null,
+                null,
+                5,
+                true,
+                null,
+                null,
+                "Succeeded",
+                "ok",
+                "k1");
+            Assert.AreEqual("pos", extPositional.Name);
+            Assert.AreEqual("ext-1", extPositional.ExtensionId);
+            Assert.AreEqual("PositionalExt", extPositional.Title);
+            Assert.AreEqual("Succeeded", extPositional.ProvisioningState);
+            Assert.AreEqual("k1", extPositional.Kind);
+            Assert.AreEqual("Microsoft", extPositional.Authors.Single());
+
+            SiteExtensionInfoData extLegacyKindFirst = ArmAppServiceModelFactory.SiteExtensionInfoData(
+                null,
+                "legacy",
+                default,
+                null,
+                "k2",
+                "ext-2",
+                "LegacyExt",
+                SiteExtensionType.WebRoot,
+                null,
+                null,
+                "2.0.0",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "Accepted",
+                "legacy-comment");
+            Assert.AreEqual("legacy", extLegacyKindFirst.Name);
+            Assert.AreEqual("k2", extLegacyKindFirst.Kind);
+            Assert.AreEqual("ext-2", extLegacyKindFirst.ExtensionId);
+            Assert.AreEqual("Accepted", extLegacyKindFirst.ProvisioningState);
+        }
+
+        [Test]
         public void New160Models_AIGatewayAndAIIntegration_SerializeAndDeserialize()
         {
             var gatewayData = ArmAppServiceModelFactory.AIGatewayData(

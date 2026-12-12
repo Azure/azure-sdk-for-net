@@ -7510,37 +7510,6 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="stackName"> Application stack name. </param>
-        /// <param name="display"> Application stack display name. </param>
-        /// <param name="dependency"> Application stack dependency. </param>
-        /// <param name="majorVersions"> List of major versions available. </param>
-        /// <param name="frameworks"> List of frameworks associated with application stack. </param>
-        /// <param name="isDeprecated"> &lt;code&gt;true&lt;/code&gt; if this is the stack is deprecated; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
-        /// <param name="kind"> Kind of resource. </param>
-        /// <returns> A new <see cref="Models.ApplicationStackResource"/> instance for mocking. </returns>
-        public static ApplicationStackResource ApplicationStackResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string stackName = default, string display = default, string dependency = default, IEnumerable<StackMajorVersion> majorVersions = default, IEnumerable<ApplicationStack> frameworks = default, IEnumerable<ApplicationStack> isDeprecated = default, string kind = default)
-        {
-            return new ApplicationStackResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                display is null && dependency is null && majorVersions is null && frameworks is null && isDeprecated is null ? default : new ApplicationStack(
-                    default,
-                    display,
-                    dependency,
-                    (majorVersions ?? new ChangeTrackingList<StackMajorVersion>()).ToList(),
-                    (frameworks ?? new ChangeTrackingList<ApplicationStack>()).ToList(),
-                    (isDeprecated ?? new ChangeTrackingList<ApplicationStack>()).ToList(),
-                    default),
-                kind,
-                default);
-        }
-
         /// <summary> Application stack. </summary>
         /// <param name="name"> Application stack name. </param>
         /// <param name="display"> Application stack display name. </param>
@@ -9219,67 +9188,6 @@ namespace Azure.ResourceManager.AppService.Models
                 resourceType,
                 systemData,
                 provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default),
-                kind,
-                default);
-        }
-
-        /// <summary> Site Extension Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="extensionId"> Site extension ID. </param>
-        /// <param name="title"></param>
-        /// <param name="extensionType"> Site extension type. </param>
-        /// <param name="summary"> Summary description. </param>
-        /// <param name="description"> Detailed description. </param>
-        /// <param name="version"> Version information. </param>
-        /// <param name="extensionUri"> Extension URL. </param>
-        /// <param name="projectUri"> Project URL. </param>
-        /// <param name="iconUri"> Icon URL. </param>
-        /// <param name="licenseUri"> License URL. </param>
-        /// <param name="feedUri"> Feed URL. </param>
-        /// <param name="authors"> List of authors. </param>
-        /// <param name="installerCommandLineParams"> Installer command line parameters. </param>
-        /// <param name="publishedOn"> Published timestamp. </param>
-        /// <param name="downloadCount"> Count of downloads. </param>
-        /// <param name="localIsLatestVersion"> &lt;code&gt;true&lt;/code&gt; if the local version is the latest version; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
-        /// <param name="localPath"> Local path. </param>
-        /// <param name="installedOn"> Installed timestamp. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="comment"> Site Extension comment. </param>
-        /// <param name="kind"> Kind of resource. </param>
-        /// <returns> A new <see cref="AppService.SiteExtensionInfoData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static SiteExtensionInfoData SiteExtensionInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string extensionId, string title, SiteExtensionType? extensionType, string summary, string description, string version, Uri extensionUri, Uri projectUri, Uri iconUri, Uri licenseUri, Uri feedUri, IEnumerable<string> authors, string installerCommandLineParams, DateTimeOffset? publishedOn, int? downloadCount, bool? localIsLatestVersion, string localPath, DateTimeOffset? installedOn, string provisioningState, string comment, string kind)
-        {
-            return new SiteExtensionInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                extensionId is null && title is null && extensionType is null && summary is null && description is null && version is null && extensionUri is null && projectUri is null && iconUri is null && licenseUri is null && feedUri is null && authors is null && installerCommandLineParams is null && publishedOn is null && downloadCount is null && localIsLatestVersion is null && localPath is null && installedOn is null && provisioningState is null && comment is null ? default : new SiteExtensionInfoProperties(
-                    extensionId,
-                    title,
-                    extensionType,
-                    summary,
-                    description,
-                    version,
-                    extensionUri,
-                    projectUri,
-                    iconUri,
-                    licenseUri,
-                    feedUri,
-                    (authors ?? new ChangeTrackingList<string>()).ToList(),
-                    installerCommandLineParams,
-                    publishedOn,
-                    downloadCount,
-                    localIsLatestVersion,
-                    localPath,
-                    installedOn,
-                    provisioningState,
-                    comment,
-                    default),
                 kind,
                 default);
         }
