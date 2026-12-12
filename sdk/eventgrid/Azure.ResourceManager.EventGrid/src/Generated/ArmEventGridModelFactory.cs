@@ -350,8 +350,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// Indicates whether auto-scaling is enabled for the namespace. When enabled, the namespace will automatically scale
         /// between minimumThroughputUnits and maximumThroughputUnits based on usage patterns.
         /// </param>
-        /// <param name="minimumThroughputUnits"> Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </param>
-        /// <param name="maximumThroughputUnits"> Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </param>
+        /// <param name="minimumThroughputUnits"> Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </param>
+        /// <param name="maximumThroughputUnits"> Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </param>
         /// <returns> A new <see cref="Models.EventGridNamespaceAutoScaleConfiguration"/> instance for mocking. </returns>
         public static EventGridNamespaceAutoScaleConfiguration EventGridNamespaceAutoScaleConfiguration(bool? isAutoScaleEnabled = default, int? minimumThroughputUnits = default, int? maximumThroughputUnits = default)
         {
@@ -430,13 +430,13 @@ namespace Azure.ResourceManager.EventGrid.Models
                 default);
         }
 
-        /// <summary> UpdateAutoScaleConfiguration definition. </summary>
+        /// <summary> Auto-scale settings to update on the namespace resource. </summary>
         /// <param name="isAutoScaleEnabled">
         /// Indicates whether auto-scaling is enabled for the namespace. When enabled, the namespace will automatically scale
         /// between minimumThroughputUnits and maximumThroughputUnits based on usage patterns.
         /// </param>
-        /// <param name="minimumThroughputUnits"> Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </param>
-        /// <param name="maximumThroughputUnits"> Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </param>
+        /// <param name="minimumThroughputUnits"> Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </param>
+        /// <param name="maximumThroughputUnits"> Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </param>
         /// <returns> A new <see cref="Models.EventGridNamespaceAutoScalePatch"/> instance for mocking. </returns>
         public static EventGridNamespaceAutoScalePatch EventGridNamespaceAutoScalePatch(bool? isAutoScaleEnabled = default, int? minimumThroughputUnits = default, int? maximumThroughputUnits = default)
         {
