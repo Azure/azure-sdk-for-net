@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <summary> Delta format. </summary>
         private const string Delta10Value = "Delta/1.0";
         /// <summary> W3C Web of Things JSON-LD format. </summary>
-        private const string JsonLD11Value = "JsonLD/1.1";
+        private const string JsonLd1_1Value = "JsonLD/1.1";
 
         /// <summary> Initializes a new instance of <see cref="DeviceRegistrySchemaFormat"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public static DeviceRegistrySchemaFormat Delta10 { get; } = new DeviceRegistrySchemaFormat(Delta10Value);
 
         /// <summary> W3C Web of Things JSON-LD format. </summary>
-        public static DeviceRegistrySchemaFormat JsonLD11 { get; } = new DeviceRegistrySchemaFormat(JsonLD11Value);
+        public static DeviceRegistrySchemaFormat JsonLd1_1 { get; } = new DeviceRegistrySchemaFormat(JsonLd1_1Value);
 
         /// <summary> Determines if two <see cref="DeviceRegistrySchemaFormat"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

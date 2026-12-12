@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 return null;
             }
             DeviceRegistryStatusError error = default;
-            HealthState healthState = default;
+            DeviceRegistryHealthState healthState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    healthState = HealthState.DeserializeHealthState(prop.Value, options);
+                    healthState = DeviceRegistryHealthState.DeserializeDeviceRegistryHealthState(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

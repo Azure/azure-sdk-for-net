@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         private readonly string _value;
         /// <summary> Azure Device Provisioning Service. </summary>
-        private const string DPSValue = "Microsoft.Devices/provisioningServices";
+        private const string DpsValue = "Microsoft.Devices/provisioningServices";
 
         /// <summary> Initializes a new instance of <see cref="ProvisioningEndpointType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Azure Device Provisioning Service. </summary>
-        public static ProvisioningEndpointType DPS { get; } = new ProvisioningEndpointType(DPSValue);
+        public static ProvisioningEndpointType Dps { get; } = new ProvisioningEndpointType(DpsValue);
 
         /// <summary> Determines if two <see cref="ProvisioningEndpointType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

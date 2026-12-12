@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="error"> Defines the error related to this endpoint. </param>
         /// <param name="healthState"> Health state of the endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeviceStatusEndpoint(DeviceRegistryStatusError error, HealthState healthState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeviceStatusEndpoint(DeviceRegistryStatusError error, DeviceRegistryHealthState healthState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Error = error;
             HealthState = healthState;
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public DeviceRegistryStatusError Error { get; }
 
         /// <summary> Health state of the endpoint. </summary>
-        public HealthState HealthState { get; }
+        public DeviceRegistryHealthState HealthState { get; }
     }
 }

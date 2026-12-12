@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         private readonly string _value;
         /// <summary> Indicate the ECC key type. </summary>
-        private const string ECCValue = "ECC";
+        private const string EccValue = "ECC";
 
         /// <summary> Initializes a new instance of <see cref="CertificateAuthorityKeyType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Indicate the ECC key type. </summary>
-        public static CertificateAuthorityKeyType ECC { get; } = new CertificateAuthorityKeyType(ECCValue);
+        public static CertificateAuthorityKeyType Ecc { get; } = new CertificateAuthorityKeyType(EccValue);
 
         /// <summary> Determines if two <see cref="CertificateAuthorityKeyType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

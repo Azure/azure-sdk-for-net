@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="managementGroups"> Array of management group statuses that describe the status of each management group. </param>
         /// <param name="healthState"> The details about the runtime health state of the asset. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeviceRegistryNamespaceAssetStatus(DeviceRegistryStatusConfig config, IReadOnlyList<DeviceRegistryNamespaceAssetStatusDataset> datasets, IReadOnlyList<DeviceRegistryNamespaceAssetStatusEventGroup> eventGroups, IReadOnlyList<DeviceRegistryNamespaceAssetStatusStream> streams, IReadOnlyList<DeviceRegistryNamespaceAssetStatusManagementGroup> managementGroups, HealthState healthState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeviceRegistryNamespaceAssetStatus(DeviceRegistryStatusConfig config, IReadOnlyList<DeviceRegistryNamespaceAssetStatusDataset> datasets, IReadOnlyList<DeviceRegistryNamespaceAssetStatusEventGroup> eventGroups, IReadOnlyList<DeviceRegistryNamespaceAssetStatusStream> streams, IReadOnlyList<DeviceRegistryNamespaceAssetStatusManagementGroup> managementGroups, DeviceRegistryHealthState healthState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Config = config;
             Datasets = datasets;
@@ -61,6 +61,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public IReadOnlyList<DeviceRegistryNamespaceAssetStatusManagementGroup> ManagementGroups { get; }
 
         /// <summary> The details about the runtime health state of the asset. </summary>
-        public HealthState HealthState { get; }
+        public DeviceRegistryHealthState HealthState { get; }
     }
 }

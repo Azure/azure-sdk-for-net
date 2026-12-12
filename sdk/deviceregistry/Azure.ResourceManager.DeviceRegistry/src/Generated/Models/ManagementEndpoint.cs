@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.DeviceRegistry;
 
 namespace Azure.ResourceManager.DeviceRegistry.Models
@@ -21,9 +22,9 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="endpointType"> Type of connection used for management endpoint. </param>
         /// <param name="address"> The endpoint address to connect to. </param>
         /// <param name="scopeId"> The scope ID for the management endpoint. </param>
-        /// <param name="resourceId"> The messaging endpoint Azure resource Id. </param>
+        /// <param name="resourceId"> The management endpoint Azure resource Id. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpointType"/>, <paramref name="address"/>, <paramref name="scopeId"/> or <paramref name="resourceId"/> is null. </exception>
-        public ManagementEndpoint(string endpointType, string address, string scopeId, string resourceId)
+        public ManagementEndpoint(string endpointType, string address, string scopeId, ResourceIdentifier resourceId)
         {
             Argument.AssertNotNull(endpointType, nameof(endpointType));
             Argument.AssertNotNull(address, nameof(address));
@@ -40,9 +41,9 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="endpointType"> Type of connection used for management endpoint. </param>
         /// <param name="address"> The endpoint address to connect to. </param>
         /// <param name="scopeId"> The scope ID for the management endpoint. </param>
-        /// <param name="resourceId"> The messaging endpoint Azure resource Id. </param>
+        /// <param name="resourceId"> The management endpoint Azure resource Id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagementEndpoint(string endpointType, string address, string scopeId, string resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagementEndpoint(string endpointType, string address, string scopeId, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EndpointType = endpointType;
             Address = address;
@@ -60,7 +61,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <summary> The scope ID for the management endpoint. </summary>
         public string ScopeId { get; set; }
 
-        /// <summary> The messaging endpoint Azure resource Id. </summary>
-        public string ResourceId { get; set; }
+        /// <summary> The management endpoint Azure resource Id. </summary>
+        public ResourceIdentifier ResourceId { get; set; }
     }
 }

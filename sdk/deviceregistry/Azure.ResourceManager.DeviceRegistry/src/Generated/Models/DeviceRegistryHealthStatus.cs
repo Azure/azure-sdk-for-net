@@ -12,7 +12,7 @@ using Azure.ResourceManager.DeviceRegistry;
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary> Defines the health state of the resource. </summary>
-    public readonly partial struct HealthStatus : IEquatable<HealthStatus>
+    public readonly partial struct DeviceRegistryHealthStatus : IEquatable<DeviceRegistryHealthStatus>
     {
         private readonly string _value;
         /// <summary> Resource state is unknown. </summary>
@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <summary> Resource is not functioning as expected. </summary>
         private const string UnavailableValue = "Unavailable";
 
-        /// <summary> Initializes a new instance of <see cref="HealthStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DeviceRegistryHealthStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public HealthStatus(string value)
+        public DeviceRegistryHealthStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -35,41 +35,41 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Resource state is unknown. </summary>
-        public static HealthStatus Unknown { get; } = new HealthStatus(UnknownValue);
+        public static DeviceRegistryHealthStatus Unknown { get; } = new DeviceRegistryHealthStatus(UnknownValue);
 
         /// <summary> Resource is Available and functioning as expected. </summary>
-        public static HealthStatus Available { get; } = new HealthStatus(AvailableValue);
+        public static DeviceRegistryHealthStatus Available { get; } = new DeviceRegistryHealthStatus(AvailableValue);
 
         /// <summary> Resource health is degraded. </summary>
-        public static HealthStatus Degraded { get; } = new HealthStatus(DegradedValue);
+        public static DeviceRegistryHealthStatus Degraded { get; } = new DeviceRegistryHealthStatus(DegradedValue);
 
         /// <summary> Resource is not functioning as expected. </summary>
-        public static HealthStatus Unavailable { get; } = new HealthStatus(UnavailableValue);
+        public static DeviceRegistryHealthStatus Unavailable { get; } = new DeviceRegistryHealthStatus(UnavailableValue);
 
-        /// <summary> Determines if two <see cref="HealthStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DeviceRegistryHealthStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(HealthStatus left, HealthStatus right) => left.Equals(right);
+        public static bool operator ==(DeviceRegistryHealthStatus left, DeviceRegistryHealthStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="HealthStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DeviceRegistryHealthStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(HealthStatus left, HealthStatus right) => !left.Equals(right);
+        public static bool operator !=(DeviceRegistryHealthStatus left, DeviceRegistryHealthStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="HealthStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DeviceRegistryHealthStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HealthStatus(string value) => new HealthStatus(value);
+        public static implicit operator DeviceRegistryHealthStatus(string value) => new DeviceRegistryHealthStatus(value);
 
-        /// <summary> Converts a string to a <see cref="HealthStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DeviceRegistryHealthStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HealthStatus?(string value) => value == null ? null : new HealthStatus(value);
+        public static implicit operator DeviceRegistryHealthStatus?(string value) => value == null ? null : new DeviceRegistryHealthStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is HealthStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is DeviceRegistryHealthStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(HealthStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DeviceRegistryHealthStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

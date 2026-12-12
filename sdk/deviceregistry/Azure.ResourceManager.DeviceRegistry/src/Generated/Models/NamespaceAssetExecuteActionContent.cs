@@ -13,16 +13,16 @@ using Azure.ResourceManager.DeviceRegistry;
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary> The request body for the executeAction operation on NamespaceAsset. </summary>
-    public partial class NamespaceAssetExecuteActionRequest
+    public partial class NamespaceAssetExecuteActionContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="NamespaceAssetExecuteActionRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="NamespaceAssetExecuteActionContent"/>. </summary>
         /// <param name="managementActionName"> Name of the management action to be executed. </param>
         /// <param name="managementGroupName"> Name of the management group under which the action is to be executed. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="managementActionName"/> or <paramref name="managementGroupName"/> is null. </exception>
-        public NamespaceAssetExecuteActionRequest(string managementActionName, string managementGroupName)
+        public NamespaceAssetExecuteActionContent(string managementActionName, string managementGroupName)
         {
             Argument.AssertNotNull(managementActionName, nameof(managementActionName));
             Argument.AssertNotNull(managementGroupName, nameof(managementGroupName));
@@ -32,12 +32,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             Payload = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="NamespaceAssetExecuteActionRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="NamespaceAssetExecuteActionContent"/>. </summary>
         /// <param name="managementActionName"> Name of the management action to be executed. </param>
         /// <param name="managementGroupName"> Name of the management group under which the action is to be executed. </param>
         /// <param name="payload"> Payload required for executing the management action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NamespaceAssetExecuteActionRequest(string managementActionName, string managementGroupName, IDictionary<string, BinaryData> payload, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NamespaceAssetExecuteActionContent(string managementActionName, string managementGroupName, IDictionary<string, BinaryData> payload, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ManagementActionName = managementActionName;
             ManagementGroupName = managementGroupName;

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
@@ -31,7 +32,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="linkingError"> The error detail surfaced when this messaging endpoint is in the Failed linking state. </param>
         /// <param name="provisioning"> The provisioning configuration for this messaging endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MessagingEndpoint(string endpointType, string address, string resourceId, string deviceAddress, InboundCallerIdentity inboundCallerIdentity, NamespaceLinkingStateValue? linkingState, NamespaceLinkingError linkingError, MessagingEndpointProvisioning provisioning, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MessagingEndpoint(string endpointType, string address, ResourceIdentifier resourceId, string deviceAddress, InboundCallerIdentity inboundCallerIdentity, NamespaceLinkingStateValue? linkingState, NamespaceLinkingError linkingError, MessagingEndpointProvisioning provisioning, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EndpointType = endpointType;
             Address = address;
@@ -51,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public string Address { get; set; }
 
         /// <summary> The messaging endpoint Azure resource Id. </summary>
-        public string ResourceId { get; set; }
+        public ResourceIdentifier ResourceId { get; set; }
 
         /// <summary> The endpoint address used by devices. </summary>
         public string DeviceAddress { get; }

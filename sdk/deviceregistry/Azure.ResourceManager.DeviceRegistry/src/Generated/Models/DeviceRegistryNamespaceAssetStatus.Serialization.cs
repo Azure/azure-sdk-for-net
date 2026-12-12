@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             IReadOnlyList<DeviceRegistryNamespaceAssetStatusEventGroup> eventGroups = default;
             IReadOnlyList<DeviceRegistryNamespaceAssetStatusStream> streams = default;
             IReadOnlyList<DeviceRegistryNamespaceAssetStatusManagementGroup> managementGroups = default;
-            HealthState healthState = default;
+            DeviceRegistryHealthState healthState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    healthState = HealthState.DeserializeHealthState(prop.Value, options);
+                    healthState = DeviceRegistryHealthState.DeserializeDeviceRegistryHealthState(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

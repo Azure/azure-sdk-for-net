@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
-using Azure;
 using Azure.ResourceManager.DeviceRegistry.Models;
 using Azure.ResourceManager.Models;
 
@@ -67,6 +66,7 @@ namespace Azure.ResourceManager.DeviceRegistry
     [ModelReaderWriterBuildable(typeof(DeviceRegistryEvent))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryEventBase))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryExtendedLocation))]
+    [ModelReaderWriterBuildable(typeof(DeviceRegistryHealthState))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespaceAssetData))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespaceAssetPatch))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespaceAssetProperties))]
@@ -95,6 +95,7 @@ namespace Azure.ResourceManager.DeviceRegistry
     [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespacePatch))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespaceProperties))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespaceResource))]
+    [ModelReaderWriterBuildable(typeof(DeviceRegistryNamespaceUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistrySchemaData))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistrySchemaProperties))]
     [ModelReaderWriterBuildable(typeof(DeviceRegistrySchemaRegistryData))]
@@ -120,7 +121,6 @@ namespace Azure.ResourceManager.DeviceRegistry
     [ModelReaderWriterBuildable(typeof(EventMqttDestination))]
     [ModelReaderWriterBuildable(typeof(EventStorageDestination))]
     [ModelReaderWriterBuildable(typeof(ExternalCertificateAuthorityIssuer))]
-    [ModelReaderWriterBuildable(typeof(HealthState))]
     [ModelReaderWriterBuildable(typeof(HostAuthentication))]
     [ModelReaderWriterBuildable(typeof(InboundCallerIdentity))]
     [ModelReaderWriterBuildable(typeof(InboundEndpoints))]
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DeviceRegistry
     [ModelReaderWriterBuildable(typeof(MessagingEndpoints))]
     [ModelReaderWriterBuildable(typeof(MicrosoftCertificateAuthorityIssuer))]
     [ModelReaderWriterBuildable(typeof(MqttDestinationConfiguration))]
-    [ModelReaderWriterBuildable(typeof(NamespaceAssetExecuteActionRequest))]
+    [ModelReaderWriterBuildable(typeof(NamespaceAssetExecuteActionContent))]
     [ModelReaderWriterBuildable(typeof(NamespaceAssetListResult))]
     [ModelReaderWriterBuildable(typeof(NamespaceAssetUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(NamespaceDataset))]
@@ -162,8 +162,6 @@ namespace Azure.ResourceManager.DeviceRegistry
     [ModelReaderWriterBuildable(typeof(NamespaceMigrateContent))]
     [ModelReaderWriterBuildable(typeof(NamespaceProvisioning))]
     [ModelReaderWriterBuildable(typeof(NamespaceStream))]
-    [ModelReaderWriterBuildable(typeof(NamespaceUpdateProperties))]
-    [ModelReaderWriterBuildable(typeof(ResourceManager.Models.OperationStatusResult))]
     [ModelReaderWriterBuildable(typeof(OptionalPropertiesCertificatePolicyConfiguration))]
     [ModelReaderWriterBuildable(typeof(OutboundEndpoints))]
     [ModelReaderWriterBuildable(typeof(OutboundIdentity))]
@@ -174,7 +172,6 @@ namespace Azure.ResourceManager.DeviceRegistry
     [ModelReaderWriterBuildable(typeof(RegistryDeviceProperties))]
     [ModelReaderWriterBuildable(typeof(RegistryDeviceResource))]
     [ModelReaderWriterBuildable(typeof(RegistryDeviceUpdateProperties))]
-    [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(RootCertificateAuthorityProperties))]
     [ModelReaderWriterBuildable(typeof(SchemaListResult))]
     [ModelReaderWriterBuildable(typeof(SchemaRegistryListResult))]

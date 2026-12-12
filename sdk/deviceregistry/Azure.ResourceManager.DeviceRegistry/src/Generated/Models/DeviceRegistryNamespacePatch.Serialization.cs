@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            NamespaceUpdateProperties properties = default;
+            DeviceRegistryNamespaceUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    properties = NamespaceUpdateProperties.DeserializeNamespaceUpdateProperties(prop.Value, options);
+                    properties = DeviceRegistryNamespaceUpdateProperties.DeserializeDeviceRegistryNamespaceUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

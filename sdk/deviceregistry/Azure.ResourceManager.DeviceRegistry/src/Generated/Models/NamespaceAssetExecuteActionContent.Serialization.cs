@@ -15,66 +15,66 @@ using Azure.ResourceManager.DeviceRegistry;
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary> The request body for the executeAction operation on NamespaceAsset. </summary>
-    public partial class NamespaceAssetExecuteActionRequest : IJsonModel<NamespaceAssetExecuteActionRequest>
+    public partial class NamespaceAssetExecuteActionContent : IJsonModel<NamespaceAssetExecuteActionContent>
     {
-        /// <summary> Initializes a new instance of <see cref="NamespaceAssetExecuteActionRequest"/> for deserialization. </summary>
-        internal NamespaceAssetExecuteActionRequest()
+        /// <summary> Initializes a new instance of <see cref="NamespaceAssetExecuteActionContent"/> for deserialization. </summary>
+        internal NamespaceAssetExecuteActionContent()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual NamespaceAssetExecuteActionRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual NamespaceAssetExecuteActionContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeNamespaceAssetExecuteActionRequest(document.RootElement, options);
+                        return DeserializeNamespaceAssetExecuteActionContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionRequest)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerDeviceRegistryContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionRequest)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<NamespaceAssetExecuteActionRequest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<NamespaceAssetExecuteActionContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NamespaceAssetExecuteActionRequest IPersistableModel<NamespaceAssetExecuteActionRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        NamespaceAssetExecuteActionContent IPersistableModel<NamespaceAssetExecuteActionContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<NamespaceAssetExecuteActionRequest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<NamespaceAssetExecuteActionContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="namespaceAssetExecuteActionRequest"> The <see cref="NamespaceAssetExecuteActionRequest"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(NamespaceAssetExecuteActionRequest namespaceAssetExecuteActionRequest)
+        /// <param name="namespaceAssetExecuteActionContent"> The <see cref="NamespaceAssetExecuteActionContent"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(NamespaceAssetExecuteActionContent namespaceAssetExecuteActionContent)
         {
-            if (namespaceAssetExecuteActionRequest == null)
+            if (namespaceAssetExecuteActionContent == null)
             {
                 return null;
             }
-            return RequestContent.Create(namespaceAssetExecuteActionRequest, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(namespaceAssetExecuteActionContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<NamespaceAssetExecuteActionRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<NamespaceAssetExecuteActionContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionRequest)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("managementActionName"u8);
             writer.WriteStringValue(ManagementActionName);
@@ -136,24 +136,24 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NamespaceAssetExecuteActionRequest IJsonModel<NamespaceAssetExecuteActionRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        NamespaceAssetExecuteActionContent IJsonModel<NamespaceAssetExecuteActionContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual NamespaceAssetExecuteActionRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual NamespaceAssetExecuteActionContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NamespaceAssetExecuteActionContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionRequest)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(NamespaceAssetExecuteActionContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeNamespaceAssetExecuteActionRequest(document.RootElement, options);
+            return DeserializeNamespaceAssetExecuteActionContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static NamespaceAssetExecuteActionRequest DeserializeNamespaceAssetExecuteActionRequest(JsonElement element, ModelReaderWriterOptions options)
+        internal static NamespaceAssetExecuteActionContent DeserializeNamespaceAssetExecuteActionContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new NamespaceAssetExecuteActionRequest(managementActionName, managementGroupName, payload ?? new ChangeTrackingDictionary<string, BinaryData>(), additionalBinaryDataProperties);
+            return new NamespaceAssetExecuteActionContent(managementActionName, managementGroupName, payload ?? new ChangeTrackingDictionary<string, BinaryData>(), additionalBinaryDataProperties);
         }
     }
 }

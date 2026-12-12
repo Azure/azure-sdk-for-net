@@ -468,7 +468,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="linkingError"> The error detail surfaced when this messaging endpoint is in the Failed linking state. </param>
         /// <param name="provisioning"> The provisioning configuration for this messaging endpoint. </param>
         /// <returns> A new <see cref="Models.MessagingEndpoint"/> instance for mocking. </returns>
-        public static MessagingEndpoint MessagingEndpoint(string endpointType = default, string address = default, string resourceId = default, string deviceAddress = default, InboundCallerIdentity inboundCallerIdentity = default, NamespaceLinkingStateValue? linkingState = default, NamespaceLinkingError linkingError = default, MessagingEndpointProvisioning provisioning = default)
+        public static MessagingEndpoint MessagingEndpoint(string endpointType = default, string address = default, ResourceIdentifier resourceId = default, string deviceAddress = default, InboundCallerIdentity inboundCallerIdentity = default, NamespaceLinkingStateValue? linkingState = default, NamespaceLinkingError linkingError = default, MessagingEndpointProvisioning provisioning = default)
         {
             return new MessagingEndpoint(
                 endpointType,
@@ -513,9 +513,9 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="endpointType"> Type of connection used for management endpoint. </param>
         /// <param name="address"> The endpoint address to connect to. </param>
         /// <param name="scopeId"> The scope ID for the management endpoint. </param>
-        /// <param name="resourceId"> The messaging endpoint Azure resource Id. </param>
+        /// <param name="resourceId"> The management endpoint Azure resource Id. </param>
         /// <returns> A new <see cref="Models.ManagementEndpoint"/> instance for mocking. </returns>
-        public static ManagementEndpoint ManagementEndpoint(string endpointType = default, string address = default, string scopeId = default, string resourceId = default)
+        public static ManagementEndpoint ManagementEndpoint(string endpointType = default, string address = default, string scopeId = default, ResourceIdentifier resourceId = default)
         {
             return new ManagementEndpoint(endpointType, address, scopeId, resourceId, default);
         }
@@ -552,7 +552,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespacePatch"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespacePatch DeviceRegistryNamespacePatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NamespaceUpdateProperties properties = default)
+        public static DeviceRegistryNamespacePatch DeviceRegistryNamespacePatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, DeviceRegistryNamespaceUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -563,10 +563,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="managementEndpoints"> Dictionary of management endpoints. </param>
         /// <param name="provisioningEndpoints"> Dictionary of provisioning endpoints. </param>
         /// <param name="outboundIdentity"> The identity used for outbound calls from the ADR namespace. If not specified and the namespace has a system-assigned identity enabled, the system-assigned identity is used by default. </param>
-        /// <returns> A new <see cref="Models.NamespaceUpdateProperties"/> instance for mocking. </returns>
-        public static NamespaceUpdateProperties NamespaceUpdateProperties(IDictionary<string, MessagingEndpoint> messagingEndpoints = default, IDictionary<string, ManagementEndpoint> managementEndpoints = default, IDictionary<string, ProvisioningEndpoint> provisioningEndpoints = default, OutboundIdentity outboundIdentity = default)
+        /// <returns> A new <see cref="Models.DeviceRegistryNamespaceUpdateProperties"/> instance for mocking. </returns>
+        public static DeviceRegistryNamespaceUpdateProperties DeviceRegistryNamespaceUpdateProperties(IDictionary<string, MessagingEndpoint> messagingEndpoints = default, IDictionary<string, ManagementEndpoint> managementEndpoints = default, IDictionary<string, ProvisioningEndpoint> provisioningEndpoints = default, OutboundIdentity outboundIdentity = default)
         {
-            return new NamespaceUpdateProperties(messagingEndpoints is null ? default : new Messaging(messagingEndpoints ?? new ChangeTrackingDictionary<string, MessagingEndpoint>(), default), managementEndpoints is null ? default : new Management(managementEndpoints ?? new ChangeTrackingDictionary<string, ManagementEndpoint>(), default), provisioningEndpoints is null ? default : new NamespaceProvisioning(provisioningEndpoints ?? new ChangeTrackingDictionary<string, ProvisioningEndpoint>(), default), outboundIdentity, default);
+            return new DeviceRegistryNamespaceUpdateProperties(messagingEndpoints is null ? default : new Messaging(messagingEndpoints ?? new ChangeTrackingDictionary<string, MessagingEndpoint>(), default), managementEndpoints is null ? default : new Management(managementEndpoints ?? new ChangeTrackingDictionary<string, ManagementEndpoint>(), default), provisioningEndpoints is null ? default : new NamespaceProvisioning(provisioningEndpoints ?? new ChangeTrackingDictionary<string, ProvisioningEndpoint>(), default), outboundIdentity, default);
         }
 
         /// <summary> Request body for the migrate resources operation in to Namespace resource. </summary>
@@ -953,7 +953,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="managementGroups"> Array of management group statuses that describe the status of each management group. </param>
         /// <param name="healthState"> The details about the runtime health state of the asset. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespaceAssetStatus"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespaceAssetStatus DeviceRegistryNamespaceAssetStatus(DeviceRegistryStatusConfig config = default, IEnumerable<DeviceRegistryNamespaceAssetStatusDataset> datasets = default, IEnumerable<DeviceRegistryNamespaceAssetStatusEventGroup> eventGroups = default, IEnumerable<DeviceRegistryNamespaceAssetStatusStream> streams = default, IEnumerable<DeviceRegistryNamespaceAssetStatusManagementGroup> managementGroups = default, HealthState healthState = default)
+        public static DeviceRegistryNamespaceAssetStatus DeviceRegistryNamespaceAssetStatus(DeviceRegistryStatusConfig config = default, IEnumerable<DeviceRegistryNamespaceAssetStatusDataset> datasets = default, IEnumerable<DeviceRegistryNamespaceAssetStatusEventGroup> eventGroups = default, IEnumerable<DeviceRegistryNamespaceAssetStatusStream> streams = default, IEnumerable<DeviceRegistryNamespaceAssetStatusManagementGroup> managementGroups = default, DeviceRegistryHealthState healthState = default)
         {
             datasets ??= new ChangeTrackingList<DeviceRegistryNamespaceAssetStatusDataset>();
             eventGroups ??= new ChangeTrackingList<DeviceRegistryNamespaceAssetStatusEventGroup>();
@@ -1067,17 +1067,17 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Represents the health state of a resource. </summary>
         /// <param name="status"> The high-level health status of the resource. </param>
-        /// <param name="lastTransitionTime"> The timestamp (RFC3339) when the health status last changed. </param>
-        /// <param name="lastUpdateTime"> The timestamp (RFC3339) when the health status was last updated, even if the status did not change. </param>
+        /// <param name="lastTransitionOn"> The timestamp (RFC3339) when the health status last changed. </param>
+        /// <param name="lastUpdatedOn"> The timestamp (RFC3339) when the health status was last updated, even if the status did not change. </param>
         /// <param name="message"> A human-readable message describing the last transition. </param>
         /// <param name="reasonCode"> Unique, CamelCase reason code describing the cause of the last health state transition. </param>
-        /// <returns> A new <see cref="Models.HealthState"/> instance for mocking. </returns>
-        public static HealthState HealthState(HealthStatus? status = default, string lastTransitionTime = default, string lastUpdateTime = default, string message = default, string reasonCode = default)
+        /// <returns> A new <see cref="Models.DeviceRegistryHealthState"/> instance for mocking. </returns>
+        public static DeviceRegistryHealthState DeviceRegistryHealthState(DeviceRegistryHealthStatus? status = default, DateTimeOffset? lastTransitionOn = default, DateTimeOffset? lastUpdatedOn = default, string message = default, string reasonCode = default)
         {
-            return new HealthState(
+            return new DeviceRegistryHealthState(
                 status,
-                lastTransitionTime,
-                lastUpdateTime,
+                lastTransitionOn,
+                lastUpdatedOn,
                 message,
                 reasonCode,
                 default);
@@ -1164,12 +1164,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="managementActionName"> Name of the management action to be executed. </param>
         /// <param name="managementGroupName"> Name of the management group under which the action is to be executed. </param>
         /// <param name="payload"> Payload required for executing the management action. </param>
-        /// <returns> A new <see cref="Models.NamespaceAssetExecuteActionRequest"/> instance for mocking. </returns>
-        public static NamespaceAssetExecuteActionRequest NamespaceAssetExecuteActionRequest(string managementActionName = default, string managementGroupName = default, IDictionary<string, BinaryData> payload = default)
+        /// <returns> A new <see cref="Models.NamespaceAssetExecuteActionContent"/> instance for mocking. </returns>
+        public static NamespaceAssetExecuteActionContent NamespaceAssetExecuteActionContent(string managementActionName = default, string managementGroupName = default, IDictionary<string, BinaryData> payload = default)
         {
             payload ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new NamespaceAssetExecuteActionRequest(managementActionName, managementGroupName, payload ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
+            return new NamespaceAssetExecuteActionContent(managementActionName, managementGroupName, payload ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
         }
 
         /// <summary> Device definition. </summary>
@@ -1321,7 +1321,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="error"> Defines the error related to this endpoint. </param>
         /// <param name="healthState"> Health state of the endpoint. </param>
         /// <returns> A new <see cref="Models.DeviceStatusEndpoint"/> instance for mocking. </returns>
-        public static DeviceStatusEndpoint DeviceStatusEndpoint(DeviceRegistryStatusError error = default, HealthState healthState = default)
+        public static DeviceStatusEndpoint DeviceStatusEndpoint(DeviceRegistryStatusError error = default, DeviceRegistryHealthState healthState = default)
         {
             return new DeviceStatusEndpoint(error, healthState, default);
         }
@@ -2103,21 +2103,15 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="DeviceRegistry.CertificatePolicyData"/> instance for mocking. </returns>
-        public static CertificatePolicyData CertificatePolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CertificatePolicyProperties properties = default)
+        public static CertificatePolicyData CertificatePolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CertificatePolicyProperties properties = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
             return new CertificatePolicyData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 default);
         }
@@ -2131,14 +2125,11 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new CertificatePolicyProperties(provisioningState, uuid, certificateValidityPeriodInDays is null ? default : new CertificatePolicyConfiguration(certificateValidityPeriodInDays.GetValueOrDefault(), default), default);
         }
 
-        /// <param name="tags"> Resource tags. </param>
         /// <param name="certificateValidityPeriodInDays"> The validity period in days. </param>
         /// <returns> A new <see cref="Models.CertificatePolicyPatch"/> instance for mocking. </returns>
-        public static CertificatePolicyPatch CertificatePolicyPatch(IDictionary<string, string> tags = default, int? certificateValidityPeriodInDays = default)
+        public static CertificatePolicyPatch CertificatePolicyPatch(int? certificateValidityPeriodInDays = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new CertificatePolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), certificateValidityPeriodInDays is null ? default : new CertificatePolicyUpdateProperties(new OptionalPropertiesCertificatePolicyConfiguration(certificateValidityPeriodInDays, default), default), default);
+            return new CertificatePolicyPatch(certificateValidityPeriodInDays is null ? default : new CertificatePolicyUpdateProperties(new OptionalPropertiesCertificatePolicyConfiguration(certificateValidityPeriodInDays, default), default), default);
         }
 
         /// <summary> A Registry Device resource is a tracked resource with a provisioning lifecycle. The different capabilities of the device are defined through child Device Capability resources. </summary>
@@ -2151,7 +2142,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="eTag"> Resource etag. </param>
         /// <returns> A new <see cref="DeviceRegistry.RegistryDeviceData"/> instance for mocking. </returns>
-        public static RegistryDeviceData RegistryDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RegistryDeviceProperties properties = default, string eTag = default)
+        public static RegistryDeviceData RegistryDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RegistryDeviceProperties properties = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
