@@ -554,21 +554,39 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 Assert.AreEqual("mutated-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
             }
 
-            // AppCertificatePatch JSON serialization round-trip and deserialization
+            // AppCertificatePatch wire ("W") and JSON ("J") serialization round-trip and deserialization
             var certPatch = new AppCertificatePatch
             {
                 PfxBlob = pfxBytes,
                 Password = "patch-password"
             };
+            BinaryData wirePatch = ModelReaderWriter.Write(certPatch, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(wirePatch))
+            {
+                Assert.AreEqual("patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
+            }
+
             BinaryData patchJson = ModelReaderWriter.Write(certPatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
             using (JsonDocument doc = JsonDocument.Parse(patchJson))
             {
                 Assert.AreEqual("patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
             }
 
-            AppCertificatePatch roundTrippedPatch = ModelReaderWriter.Read<AppCertificatePatch>(patchJson, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            AppCertificatePatch roundTrippedPatch = ModelReaderWriter.Read<AppCertificatePatch>(wirePatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
             Assert.AreEqual("patch-password", roundTrippedPatch.Password);
             CollectionAssert.AreEqual(pfxBytes, roundTrippedPatch.PfxBlob);
+
+            // Unset Password is omitted from wire payload
+            var patchWithoutPassword = new AppCertificatePatch
+            {
+                KeyVaultSecretName = "my-secret"
+            };
+            BinaryData wirePatchWithoutPassword = ModelReaderWriter.Write(patchWithoutPassword, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(wirePatchWithoutPassword))
+            {
+                Assert.IsFalse(doc.RootElement.GetProperty("properties").TryGetProperty("password", out _));
+                Assert.AreEqual("my-secret", doc.RootElement.GetProperty("properties").GetProperty("keyVaultSecretName").GetString());
+            }
 
             string rawPatchJson = @"{ ""properties"": { ""password"": ""from-json-patch"" } }";
             AppCertificatePatch deserializedPatch = ModelReaderWriter.Read<AppCertificatePatch>(
@@ -582,8 +600,8 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 password: "initial-patch-password");
             Assert.AreEqual("initial-patch-password", factoryPatch.Password);
             factoryPatch.Password = "mutated-patch-password";
-            BinaryData mutatedPatchJson = ModelReaderWriter.Write(factoryPatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
-            using (JsonDocument doc = JsonDocument.Parse(mutatedPatchJson))
+            BinaryData mutatedWirePatch = ModelReaderWriter.Write(factoryPatch, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(mutatedWirePatch))
             {
                 Assert.AreEqual("mutated-patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
             }
