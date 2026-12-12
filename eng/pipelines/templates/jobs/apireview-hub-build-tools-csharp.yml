@@ -1,0 +1,29 @@
+parameters:
+  - name: languageRepoResource
+    type: string
+  - name: toolsRef
+    type: string
+  - name: languageToolsRef
+    type: string
+  - name: poolName
+    type: string
+    default: azsdk-pool
+  - name: imageOverride
+    type: string
+    default: ubuntu-24.04
+
+jobs:
+  - template: /eng/common/pipelines/templates/jobs/apireview-hub-build-tools-base.yml
+    parameters:
+      languageRepoResource: ${{ parameters.languageRepoResource }}
+      toolsRef: ${{ parameters.toolsRef }}
+      languageToolsRef: ${{ parameters.languageToolsRef }}
+      poolName: ${{ parameters.poolName }}
+      imageOverride: ${{ parameters.imageOverride }}
+      stepList:
+        - pwsh: |
+            $ErrorActionPreference = 'Stop'
+            $scripts = Join-Path '$(LanguageToolsSourceDirectory)' 'eng/scripts'
+            $files = 'Generate-ApiReviewArtifact.ps1', 'Select-ApiTargetFramework.ps1'
+            Copy-Item -LiteralPath ($files | ForEach-Object { Join-Path $scripts $_ }) -Destination '$(BinOutputDirectory)'
+          displayName: Stage C# API review bundle tools

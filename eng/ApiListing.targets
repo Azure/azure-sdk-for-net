@@ -4,13 +4,14 @@
     <_RefSourceOutputPath>$([System.IO.Directory]::GetParent('$(MSBuildProjectDirectory)'))/api/</_RefSourceOutputPath>
     <GenAPIAdditionalParameters>--exclude-attributes-list "$(MSBuildThisFileDirectory)ApiListing.exclude-attributes.txt" $(GenAPIAdditionalParameters)</GenAPIAdditionalParameters>
     <GenAPITargetPath>$(_RefSourceOutputPath)$(AssemblyName).$(TargetFramework).cs</GenAPITargetPath>
+    <GenAPITargetPath Condition="'$(ExportCanonicalApi)' == 'true'">$(_RefSourceOutputPath)api.cs</GenAPITargetPath>
   </PropertyGroup>
 
   <Target Name="RemoveExistingListings">
 
     <ItemGroup>
-      <!-- Remove all files that don't start with $(AssemblyName) and the current target -->
-      <_ListingsToRemove Include="$(_RefSourceOutputPath)*" Exclude="$(_RefSourceOutputPath)$(AssemblyName).*.cs" />
+      <!-- Do not remove the checked-in canonical bundle during a legacy export. -->
+      <_ListingsToRemove Condition="'$(ExportCanonicalApi)' != 'true'" Include="$(_RefSourceOutputPath)*" Exclude="$(_RefSourceOutputPath)$(AssemblyName).*.cs;$(_RefSourceOutputPath)api.cs;$(_RefSourceOutputPath)metadata.md;$(_RefSourceOutputPath)version.md;$(_RefSourceOutputPath)api.metadata.yml" />
       <_ListingsToRemove Include="$(GenAPITargetPath)" />
     </ItemGroup>
     
@@ -27,14 +28,28 @@
   <Target 
     Name="ExportApiCrossTarget"
     DependsOnTargets="_SetExportApiInnerTarget;DispatchToInnerBuilds"
-    Condition="'$(IsCrossTargetingBuild)' == 'true'" />
+    Condition="'$(IsCrossTargetingBuild)' == 'true' and '$(ExportCanonicalApi)' != 'true'" />
+
+  <Target Name="ExportCanonicalApiCrossTarget" Condition="'$(IsCrossTargetingBuild)' == 'true' and '$(ExportCanonicalApi)' == 'true'">
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)scripts/Select-ApiTargetFramework.ps1&quot; -TargetFrameworks &quot;$(TargetFrameworks)&quot;" ConsoleToMSBuild="true" StandardOutputImportance="Low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_ApiTargetFramework" />
+    </Exec>
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="ExportApi" Properties="TargetFramework=$(_ApiTargetFramework)" />
+  </Target>
 
   <Target 
     Name="ExportApiInner"
     DependsOnTargets="Build;RemoveExistingListings;GenerateReferenceAssemblySource"
-    Condition="'$(IsInnerBuild)' == 'true'" />
+    Condition="'$(IsInnerBuild)' == 'true'">
+    <Exec Condition="'$(ExportCanonicalApi)' == 'true'"
+          Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)scripts/Write-ApiReviewMetadata.ps1&quot; -RepositoryRoot &quot;$(RepoRoot).&quot; -PackagePath &quot;$(MSBuildProjectDirectory)/..&quot; -PackageName &quot;$(PackageId)&quot; -PackageVersion &quot;$(_VersionInProject)&quot; -TargetFramework &quot;$(TargetFramework)&quot; -AssetsFile &quot;$(ProjectAssetsFile)&quot; -OutputDirectory &quot;$(_RefSourceOutputPath)&quot;" />
+    <ItemGroup Condition="'$(ExportCanonicalApi)' == 'true'">
+      <_LegacyApiListings Include="$(_RefSourceOutputPath)$(AssemblyName).net*.cs" />
+    </ItemGroup>
+    <Delete Files="@(_LegacyApiListings)" />
+  </Target>
 
-  <Target Name="ExportApi" DependsOnTargets="ExportApiCrossTarget;ExportApiInner" Condition="'$(GenerateAPIListing)' == 'true'" />
+  <Target Name="ExportApi" DependsOnTargets="ExportApiCrossTarget;ExportCanonicalApiCrossTarget;ExportApiInner" Condition="'$(GenerateAPIListing)' == 'true'" />
 
   <Target Name="_CheckGenerateAPIListingValue" AfterTargets="Build">
     <Error
