@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.Quota.Models
     /// Business status of a quota transfer. Distinct from `provisioningState`, which only
     /// reports the ARM LRO outcome of the most recent call.
     /// </summary>
-    public readonly partial struct TransferStatus : IEquatable<TransferStatus>
+    public readonly partial struct QuotaTransferStatus : IEquatable<QuotaTransferStatus>
     {
         private readonly string _value;
         /// <summary> The transfer has been created on the donor side and is awaiting recipient action. </summary>
@@ -33,10 +33,10 @@ namespace Azure.ResourceManager.Quota.Models
         /// <summary> The transfer terminated with a failure. </summary>
         private const string FailedValue = "Failed";
 
-        /// <summary> Initializes a new instance of <see cref="TransferStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="QuotaTransferStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public TransferStatus(string value)
+        public QuotaTransferStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -44,50 +44,50 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> The transfer has been created on the donor side and is awaiting recipient action. </summary>
-        public static TransferStatus Pending { get; } = new TransferStatus(PendingValue);
+        public static QuotaTransferStatus Pending { get; } = new QuotaTransferStatus(PendingValue);
 
         /// <summary> The recipient has approved the transfer; quota commit is in progress. </summary>
-        public static TransferStatus Accepted { get; } = new TransferStatus(AcceptedValue);
+        public static QuotaTransferStatus Accepted { get; } = new QuotaTransferStatus(AcceptedValue);
 
         /// <summary> The transfer has been applied and quota is committed at the recipient. </summary>
-        public static TransferStatus Completed { get; } = new TransferStatus(CompletedValue);
+        public static QuotaTransferStatus Completed { get; } = new QuotaTransferStatus(CompletedValue);
 
         /// <summary> The donor cancelled the transfer before it was approved. </summary>
-        public static TransferStatus Cancelled { get; } = new TransferStatus(CancelledValue);
+        public static QuotaTransferStatus Cancelled { get; } = new QuotaTransferStatus(CancelledValue);
 
         /// <summary> The recipient rejected the transfer. </summary>
-        public static TransferStatus Rejected { get; } = new TransferStatus(RejectedValue);
+        public static QuotaTransferStatus Rejected { get; } = new QuotaTransferStatus(RejectedValue);
 
         /// <summary> The transfer aged out before the recipient approved or rejected it. </summary>
-        public static TransferStatus Expired { get; } = new TransferStatus(ExpiredValue);
+        public static QuotaTransferStatus Expired { get; } = new QuotaTransferStatus(ExpiredValue);
 
         /// <summary> The transfer terminated with a failure. </summary>
-        public static TransferStatus Failed { get; } = new TransferStatus(FailedValue);
+        public static QuotaTransferStatus Failed { get; } = new QuotaTransferStatus(FailedValue);
 
-        /// <summary> Determines if two <see cref="TransferStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="QuotaTransferStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(TransferStatus left, TransferStatus right) => left.Equals(right);
+        public static bool operator ==(QuotaTransferStatus left, QuotaTransferStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="TransferStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="QuotaTransferStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(TransferStatus left, TransferStatus right) => !left.Equals(right);
+        public static bool operator !=(QuotaTransferStatus left, QuotaTransferStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="TransferStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="QuotaTransferStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TransferStatus(string value) => new TransferStatus(value);
+        public static implicit operator QuotaTransferStatus(string value) => new QuotaTransferStatus(value);
 
-        /// <summary> Converts a string to a <see cref="TransferStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="QuotaTransferStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TransferStatus?(string value) => value == null ? (TransferStatus?)null : new TransferStatus(value);
+        public static implicit operator QuotaTransferStatus?(string value) => value == null ? (QuotaTransferStatus?)null : new QuotaTransferStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TransferStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is QuotaTransferStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(TransferStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(QuotaTransferStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

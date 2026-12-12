@@ -189,8 +189,8 @@ namespace Azure.ResourceManager.Quota.Models
             {
                 return null;
             }
-            TransferProvisioningState? provisioningState = default;
-            TransferStatus? transferStatus = default;
+            QuotaTransferProvisioningState? provisioningState = default;
+            QuotaTransferStatus? transferStatus = default;
             string transferId = default;
             string displayName = default;
             string comment = default;
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    provisioningState = new TransferProvisioningState(prop.Value.GetString());
+                    provisioningState = new QuotaTransferProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferStatus"u8))
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    transferStatus = new TransferStatus(prop.Value.GetString());
+                    transferStatus = new QuotaTransferStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferId"u8))

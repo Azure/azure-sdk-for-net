@@ -615,7 +615,7 @@ namespace Azure.ResourceManager.Quota.Models
         /// Mutually exclusive with `approval`.
         /// </param>
         /// <returns> A new <see cref="Models.QuotaTransferProperties"/> instance for mocking. </returns>
-        public static QuotaTransferProperties QuotaTransferProperties(TransferProvisioningState? provisioningState = default, TransferStatus? transferStatus = default, string transferId = default, string displayName = default, string comment = default, string destinationSubscriptionId = default, string destinationTenantId = default, string billingAccountId = default, string resourceName = default, long amount = default, bool? isAutoApproveEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? expiresOn = default, string createdBy = default, QuotaTransferApprovalRecord approval = default, QuotaTransferCancellationRecord cancellation = default)
+        public static QuotaTransferProperties QuotaTransferProperties(QuotaTransferProvisioningState? provisioningState = default, QuotaTransferStatus? transferStatus = default, string transferId = default, string displayName = default, string comment = default, string destinationSubscriptionId = default, string destinationTenantId = default, string billingAccountId = default, string resourceName = default, long amount = default, bool? isAutoApproveEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? expiresOn = default, string createdBy = default, QuotaTransferApprovalRecord approval = default, QuotaTransferCancellationRecord cancellation = default)
         {
             return new QuotaTransferProperties(
                 provisioningState,
@@ -694,13 +694,13 @@ namespace Azure.ResourceManager.Quota.Models
         /// <param name="provisioningState"> The status of the underlying ARM resource operation. </param>
         /// <param name="transferStatus"> The business status of the transfer. </param>
         /// <param name="transferId"> Server-generated identifier of the transfer (matches the URI key). </param>
-        /// <param name="transferRef"> Fully qualified ARM resource id of the donor-side quotaTransfers resource. </param>
+        /// <param name="transferResourceId"> Fully qualified ARM resource id of the donor-side quotaTransfers resource. </param>
         /// <param name="sourceSubscriptionId"> Donor subscription id. The recipient subscription is the one in the request URI. </param>
         /// <param name="sourceTenantId"> Donor tenant id, resolved by the service from the donor subscription. </param>
         /// <param name="billingAccountId"> Billing account id both donor and recipient subscriptions roll up to. </param>
         /// <param name="resourceName"> The quota dimension being moved. </param>
         /// <param name="amount"> Amount being transferred in the resource's native unit. </param>
-        /// <param name="sourceEtag">
+        /// <param name="sourceETag">
         /// ETag of the donor-side source document at the time the inbox entry was projected. Used
         /// as the If-Match value on approve and reject requests.
         /// </param>
@@ -713,19 +713,19 @@ namespace Azure.ResourceManager.Quota.Models
         /// Mutually exclusive with `approval`.
         /// </param>
         /// <returns> A new <see cref="Models.IncomingQuotaTransferProperties"/> instance for mocking. </returns>
-        public static IncomingQuotaTransferProperties IncomingQuotaTransferProperties(TransferProvisioningState? provisioningState = default, TransferStatus? transferStatus = default, string transferId = default, ResourceIdentifier transferRef = default, string sourceSubscriptionId = default, string sourceTenantId = default, string billingAccountId = default, string resourceName = default, long? amount = default, ETag? sourceEtag = default, QuotaTransferApprovalRecord approval = default, QuotaTransferRejectionRecord rejection = default)
+        public static IncomingQuotaTransferProperties IncomingQuotaTransferProperties(QuotaTransferProvisioningState? provisioningState = default, QuotaTransferStatus? transferStatus = default, string transferId = default, ResourceIdentifier transferResourceId = default, string sourceSubscriptionId = default, string sourceTenantId = default, string billingAccountId = default, string resourceName = default, long? amount = default, ETag? sourceETag = default, QuotaTransferApprovalRecord approval = default, QuotaTransferRejectionRecord rejection = default)
         {
             return new IncomingQuotaTransferProperties(
                 provisioningState,
                 transferStatus,
                 transferId,
-                transferRef,
+                transferResourceId,
                 sourceSubscriptionId,
                 sourceTenantId,
                 billingAccountId,
                 resourceName,
                 amount,
-                sourceEtag,
+                sourceETag,
                 approval,
                 rejection,
                 default);

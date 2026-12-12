@@ -800,7 +800,7 @@ namespace Azure.ResourceManager.Quota.Models
         public static Azure.ResourceManager.Quota.Models.GroupQuotaUsagesBase GroupQuotaUsagesBase(string value = null, string localizedValue = null, long? limit = default(long?), long? usages = default(long?), string unit = null) { throw null; }
         public static Azure.ResourceManager.Quota.Models.IncomingQuotaTransferApproveContent IncomingQuotaTransferApproveContent(string comment = null) { throw null; }
         public static Azure.ResourceManager.Quota.IncomingQuotaTransferData IncomingQuotaTransferData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Quota.Models.IncomingQuotaTransferProperties properties = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
-        public static Azure.ResourceManager.Quota.Models.IncomingQuotaTransferProperties IncomingQuotaTransferProperties(Azure.ResourceManager.Quota.Models.TransferProvisioningState? provisioningState = default(Azure.ResourceManager.Quota.Models.TransferProvisioningState?), Azure.ResourceManager.Quota.Models.TransferStatus? transferStatus = default(Azure.ResourceManager.Quota.Models.TransferStatus?), string transferId = null, Azure.Core.ResourceIdentifier transferRef = null, string sourceSubscriptionId = null, string sourceTenantId = null, string billingAccountId = null, string resourceName = null, long? amount = default(long?), Azure.ETag? sourceEtag = default(Azure.ETag?), Azure.ResourceManager.Quota.Models.QuotaTransferApprovalRecord approval = null, Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord rejection = null) { throw null; }
+        public static Azure.ResourceManager.Quota.Models.IncomingQuotaTransferProperties IncomingQuotaTransferProperties(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState? provisioningState = default(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState?), Azure.ResourceManager.Quota.Models.QuotaTransferStatus? transferStatus = default(Azure.ResourceManager.Quota.Models.QuotaTransferStatus?), string transferId = null, Azure.Core.ResourceIdentifier transferResourceId = null, string sourceSubscriptionId = null, string sourceTenantId = null, string billingAccountId = null, string resourceName = null, long? amount = default(long?), Azure.ETag? sourceETag = default(Azure.ETag?), Azure.ResourceManager.Quota.Models.QuotaTransferApprovalRecord approval = null, Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord rejection = null) { throw null; }
         public static Azure.ResourceManager.Quota.Models.IncomingQuotaTransferRejectContent IncomingQuotaTransferRejectContent(string reason = null) { throw null; }
         public static Azure.ResourceManager.Quota.Models.QuotaAllocationRequestBase QuotaAllocationRequestBase(long? limit = default(long?), string value = null, string localizedValue = null, string region = null) { throw null; }
         public static Azure.ResourceManager.Quota.QuotaAllocationRequestStatusData QuotaAllocationRequestStatusData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Quota.Models.QuotaAllocationRequestBase requestedResource = null, System.DateTimeOffset? requestSubmittedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Quota.Models.QuotaRequestStatus? provisioningState = default(Azure.ResourceManager.Quota.Models.QuotaRequestStatus?), string faultCode = null) { throw null; }
@@ -816,7 +816,7 @@ namespace Azure.ResourceManager.Quota.Models
         public static Azure.ResourceManager.Quota.Models.QuotaTransferCancelContent QuotaTransferCancelContent(string reason = null) { throw null; }
         public static Azure.ResourceManager.Quota.Models.QuotaTransferCancellationRecord QuotaTransferCancellationRecord(string reason = null, string actor = null, System.DateTimeOffset occurredOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.Quota.QuotaTransferData QuotaTransferData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Quota.Models.QuotaTransferProperties properties = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
-        public static Azure.ResourceManager.Quota.Models.QuotaTransferProperties QuotaTransferProperties(Azure.ResourceManager.Quota.Models.TransferProvisioningState? provisioningState = default(Azure.ResourceManager.Quota.Models.TransferProvisioningState?), Azure.ResourceManager.Quota.Models.TransferStatus? transferStatus = default(Azure.ResourceManager.Quota.Models.TransferStatus?), string transferId = null, string displayName = null, string comment = null, string destinationSubscriptionId = null, string destinationTenantId = null, string billingAccountId = null, string resourceName = null, long amount = (long)0, bool? isAutoApproveEnabled = default(bool?), System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? expiresOn = default(System.DateTimeOffset?), string createdBy = null, Azure.ResourceManager.Quota.Models.QuotaTransferApprovalRecord approval = null, Azure.ResourceManager.Quota.Models.QuotaTransferCancellationRecord cancellation = null) { throw null; }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferProperties QuotaTransferProperties(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState? provisioningState = default(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState?), Azure.ResourceManager.Quota.Models.QuotaTransferStatus? transferStatus = default(Azure.ResourceManager.Quota.Models.QuotaTransferStatus?), string transferId = null, string displayName = null, string comment = null, string destinationSubscriptionId = null, string destinationTenantId = null, string billingAccountId = null, string resourceName = null, long amount = (long)0, bool? isAutoApproveEnabled = default(bool?), System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? expiresOn = default(System.DateTimeOffset?), string createdBy = null, Azure.ResourceManager.Quota.Models.QuotaTransferApprovalRecord approval = null, Azure.ResourceManager.Quota.Models.QuotaTransferCancellationRecord cancellation = null) { throw null; }
         public static Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord QuotaTransferRejectionRecord(string reason = null, string actor = null, System.DateTimeOffset occurredOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.Quota.Models.QuotaUsagesObject QuotaUsagesObject(int value = 0, Azure.ResourceManager.Quota.Models.QuotaUsagesType? usagesType = default(Azure.ResourceManager.Quota.Models.QuotaUsagesType?)) { throw null; }
         public static Azure.ResourceManager.Quota.Models.QuotaUsagesProperties QuotaUsagesProperties(Azure.ResourceManager.Quota.Models.QuotaUsagesObject usages = null, string unit = null, Azure.ResourceManager.Quota.Models.QuotaRequestResourceName name = null, string resourceTypeName = null, System.TimeSpan? quotaPeriod = default(System.TimeSpan?), bool? isQuotaApplicable = default(bool?), System.BinaryData properties = null) { throw null; }
@@ -1133,15 +1133,15 @@ namespace Azure.ResourceManager.Quota.Models
         public long? Amount { get { throw null; } }
         public Azure.ResourceManager.Quota.Models.QuotaTransferApprovalRecord Approval { get { throw null; } }
         public string BillingAccountId { get { throw null; } }
-        public Azure.ResourceManager.Quota.Models.TransferProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord Rejection { get { throw null; } }
         public string ResourceName { get { throw null; } }
-        public Azure.ETag? SourceEtag { get { throw null; } }
+        public Azure.ETag? SourceETag { get { throw null; } }
         public string SourceSubscriptionId { get { throw null; } }
         public string SourceTenantId { get { throw null; } }
         public string TransferId { get { throw null; } }
-        public Azure.Core.ResourceIdentifier TransferRef { get { throw null; } }
-        public Azure.ResourceManager.Quota.Models.TransferStatus? TransferStatus { get { throw null; } }
+        public Azure.Core.ResourceIdentifier TransferResourceId { get { throw null; } }
+        public Azure.ResourceManager.Quota.Models.QuotaTransferStatus? TransferStatus { get { throw null; } }
         protected virtual Azure.ResourceManager.Quota.Models.IncomingQuotaTransferProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Quota.Models.IncomingQuotaTransferProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1420,10 +1420,10 @@ namespace Azure.ResourceManager.Quota.Models
         public string DisplayName { get { throw null; } set { } }
         public System.DateTimeOffset? ExpiresOn { get { throw null; } }
         public bool? IsAutoApproveEnabled { get { throw null; } set { } }
-        public Azure.ResourceManager.Quota.Models.TransferProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState? ProvisioningState { get { throw null; } }
         public string ResourceName { get { throw null; } set { } }
         public string TransferId { get { throw null; } }
-        public Azure.ResourceManager.Quota.Models.TransferStatus? TransferStatus { get { throw null; } }
+        public Azure.ResourceManager.Quota.Models.QuotaTransferStatus? TransferStatus { get { throw null; } }
         protected virtual Azure.ResourceManager.Quota.Models.QuotaTransferProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Quota.Models.QuotaTransferProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1433,6 +1433,24 @@ namespace Azure.ResourceManager.Quota.Models
         Azure.ResourceManager.Quota.Models.QuotaTransferProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct QuotaTransferProvisioningState : System.IEquatable<Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public QuotaTransferProvisioningState(string value) { throw null; }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState Canceled { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState Failed { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState Succeeded { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState left, Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState left, Azure.ResourceManager.Quota.Models.QuotaTransferProvisioningState right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class QuotaTransferRejectionRecord : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord>
     {
@@ -1449,6 +1467,28 @@ namespace Azure.ResourceManager.Quota.Models
         Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaTransferRejectionRecord>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct QuotaTransferStatus : System.IEquatable<Azure.ResourceManager.Quota.Models.QuotaTransferStatus>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public QuotaTransferStatus(string value) { throw null; }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Accepted { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Cancelled { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Completed { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Expired { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Failed { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Pending { get { throw null; } }
+        public static Azure.ResourceManager.Quota.Models.QuotaTransferStatus Rejected { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Quota.Models.QuotaTransferStatus other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Quota.Models.QuotaTransferStatus left, Azure.ResourceManager.Quota.Models.QuotaTransferStatus right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Quota.Models.QuotaTransferStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Quota.Models.QuotaTransferStatus? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Quota.Models.QuotaTransferStatus left, Azure.ResourceManager.Quota.Models.QuotaTransferStatus right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class QuotaUsagesObject : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Quota.Models.QuotaUsagesObject>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.QuotaUsagesObject>
     {
@@ -1592,45 +1632,5 @@ namespace Azure.ResourceManager.Quota.Models
         Azure.ResourceManager.Quota.Models.SubscriptionQuotaDetails System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.SubscriptionQuotaDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.SubscriptionQuotaDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Quota.Models.SubscriptionQuotaDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct TransferProvisioningState : System.IEquatable<Azure.ResourceManager.Quota.Models.TransferProvisioningState>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public TransferProvisioningState(string value) { throw null; }
-        public static Azure.ResourceManager.Quota.Models.TransferProvisioningState Canceled { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferProvisioningState Failed { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferProvisioningState Succeeded { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Quota.Models.TransferProvisioningState other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Quota.Models.TransferProvisioningState left, Azure.ResourceManager.Quota.Models.TransferProvisioningState right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Quota.Models.TransferProvisioningState (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Quota.Models.TransferProvisioningState? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Quota.Models.TransferProvisioningState left, Azure.ResourceManager.Quota.Models.TransferProvisioningState right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct TransferStatus : System.IEquatable<Azure.ResourceManager.Quota.Models.TransferStatus>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public TransferStatus(string value) { throw null; }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Accepted { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Cancelled { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Completed { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Expired { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Failed { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Pending { get { throw null; } }
-        public static Azure.ResourceManager.Quota.Models.TransferStatus Rejected { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Quota.Models.TransferStatus other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Quota.Models.TransferStatus left, Azure.ResourceManager.Quota.Models.TransferStatus right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Quota.Models.TransferStatus (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Quota.Models.TransferStatus? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Quota.Models.TransferStatus left, Azure.ResourceManager.Quota.Models.TransferStatus right) { throw null; }
-        public override string ToString() { throw null; }
     }
 }

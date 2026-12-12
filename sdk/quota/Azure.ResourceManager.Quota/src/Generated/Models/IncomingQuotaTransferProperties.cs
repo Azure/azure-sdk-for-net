@@ -28,13 +28,13 @@ namespace Azure.ResourceManager.Quota.Models
         /// <param name="provisioningState"> The status of the underlying ARM resource operation. </param>
         /// <param name="transferStatus"> The business status of the transfer. </param>
         /// <param name="transferId"> Server-generated identifier of the transfer (matches the URI key). </param>
-        /// <param name="transferRef"> Fully qualified ARM resource id of the donor-side quotaTransfers resource. </param>
+        /// <param name="transferResourceId"> Fully qualified ARM resource id of the donor-side quotaTransfers resource. </param>
         /// <param name="sourceSubscriptionId"> Donor subscription id. The recipient subscription is the one in the request URI. </param>
         /// <param name="sourceTenantId"> Donor tenant id, resolved by the service from the donor subscription. </param>
         /// <param name="billingAccountId"> Billing account id both donor and recipient subscriptions roll up to. </param>
         /// <param name="resourceName"> The quota dimension being moved. </param>
         /// <param name="amount"> Amount being transferred in the resource's native unit. </param>
-        /// <param name="sourceEtag">
+        /// <param name="sourceETag">
         /// ETag of the donor-side source document at the time the inbox entry was projected. Used
         /// as the If-Match value on approve and reject requests.
         /// </param>
@@ -47,18 +47,18 @@ namespace Azure.ResourceManager.Quota.Models
         /// Mutually exclusive with `approval`.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IncomingQuotaTransferProperties(TransferProvisioningState? provisioningState, TransferStatus? transferStatus, string transferId, ResourceIdentifier transferRef, string sourceSubscriptionId, string sourceTenantId, string billingAccountId, string resourceName, long? amount, ETag? sourceEtag, QuotaTransferApprovalRecord approval, QuotaTransferRejectionRecord rejection, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal IncomingQuotaTransferProperties(QuotaTransferProvisioningState? provisioningState, QuotaTransferStatus? transferStatus, string transferId, ResourceIdentifier transferResourceId, string sourceSubscriptionId, string sourceTenantId, string billingAccountId, string resourceName, long? amount, ETag? sourceETag, QuotaTransferApprovalRecord approval, QuotaTransferRejectionRecord rejection, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             TransferStatus = transferStatus;
             TransferId = transferId;
-            TransferRef = transferRef;
+            TransferResourceId = transferResourceId;
             SourceSubscriptionId = sourceSubscriptionId;
             SourceTenantId = sourceTenantId;
             BillingAccountId = billingAccountId;
             ResourceName = resourceName;
             Amount = amount;
-            SourceEtag = sourceEtag;
+            SourceETag = sourceETag;
             Approval = approval;
             Rejection = rejection;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -66,11 +66,11 @@ namespace Azure.ResourceManager.Quota.Models
 
         /// <summary> The status of the underlying ARM resource operation. </summary>
         [WirePath("provisioningState")]
-        public TransferProvisioningState? ProvisioningState { get; }
+        public QuotaTransferProvisioningState? ProvisioningState { get; }
 
         /// <summary> The business status of the transfer. </summary>
         [WirePath("transferStatus")]
-        public TransferStatus? TransferStatus { get; }
+        public QuotaTransferStatus? TransferStatus { get; }
 
         /// <summary> Server-generated identifier of the transfer (matches the URI key). </summary>
         [WirePath("transferId")]
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Quota.Models
 
         /// <summary> Fully qualified ARM resource id of the donor-side quotaTransfers resource. </summary>
         [WirePath("transferRef")]
-        public ResourceIdentifier TransferRef { get; }
+        public ResourceIdentifier TransferResourceId { get; }
 
         /// <summary> Donor subscription id. The recipient subscription is the one in the request URI. </summary>
         [WirePath("sourceSubscriptionId")]
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.Quota.Models
         /// as the If-Match value on approve and reject requests.
         /// </summary>
         [WirePath("sourceEtag")]
-        public ETag? SourceEtag { get; }
+        public ETag? SourceETag { get; }
 
         /// <summary>
         /// Approval record. Populated when `transferStatus` is `Accepted` or `Completed`.
