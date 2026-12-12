@@ -3,7 +3,9 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
@@ -311,6 +313,201 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             Assert.AreEqual(1, deploymentStatus.Errors.Count);
             Assert.AreEqual("DeployFailed", deploymentStatus.Errors[0].Code);
             Assert.AreEqual("Deployment failed", deploymentStatus.Errors[0].Message);
+        }
+
+        [Test]
+        public void ModelFactory_RestoredGa150NamedArgOverloads_CompileAndPreserveProperties()
+        {
+            DateTimeOffset expiresAt = new DateTimeOffset(2026, 12, 31, 0, 0, 0, TimeSpan.Zero);
+            byte[] pfxBytes = new byte[] { 1, 2, 3 };
+            byte[] cerBytes = new byte[] { 4, 5, 6 };
+            byte[] pubBytes = new byte[] { 7, 8, 9 };
+            Uri apiUri = new Uri("https://contoso.example/swagger.json");
+            Uri vpnUri = new Uri("https://contoso.example/vpn.zip");
+            Uri certUri = new Uri("https://contoso.vault.azure.net/secrets/cert");
+            Uri metricUri = new Uri("https://contoso.example/metrics");
+
+            // Group A: 9 kind-first overloads restored with GA 1.5.0 defaults
+            AppServiceVirtualNetworkGatewayData vnetGw = ArmAppServiceModelFactory.AppServiceVirtualNetworkGatewayData(
+                name: "gw1",
+                vnetName: "vnet1",
+                vpnPackageUri: vpnUri,
+                kind: "vnetgw");
+            Assert.AreEqual("gw1", vnetGw.Name);
+            Assert.AreEqual("vnet1", vnetGw.VnetName);
+            Assert.AreEqual(vpnUri, vnetGw.VpnPackageUri);
+            Assert.AreEqual("vnetgw", vnetGw.Kind);
+
+            ContinuousWebJobData webJob = ArmAppServiceModelFactory.ContinuousWebJobData(
+                name: "job1",
+                status: ContinuousWebJobStatus.Running,
+                detailedStatus: "healthy",
+                kind: "webjob");
+            Assert.AreEqual("job1", webJob.Name);
+            Assert.AreEqual(ContinuousWebJobStatus.Running, webJob.Status);
+            Assert.AreEqual("healthy", webJob.DetailedStatus);
+            Assert.AreEqual("webjob", webJob.Kind);
+
+            CsmPublishingCredentialsPoliciesEntityData pubCred = ArmAppServiceModelFactory.CsmPublishingCredentialsPoliciesEntityData(
+                name: "ftp",
+                allow: true,
+                kind: "cred");
+            Assert.AreEqual("ftp", pubCred.Name);
+            Assert.AreEqual(true, pubCred.Allow);
+            Assert.AreEqual("cred", pubCred.Kind);
+
+            AppServiceDetectorData detector = ArmAppServiceModelFactory.AppServiceDetectorData(
+                name: "det1",
+                kind: "detector");
+            Assert.AreEqual("det1", detector.Name);
+            Assert.AreEqual("detector", detector.Kind);
+
+            AppServiceSourceControlData sourceControl = ArmAppServiceModelFactory.AppServiceSourceControlData(
+                name: "github",
+                expireOn: expiresAt,
+                kind: "sc");
+            Assert.AreEqual("github", sourceControl.Name);
+            Assert.AreEqual(expiresAt, sourceControl.ExpireOn);
+            Assert.AreEqual("sc", sourceControl.Kind);
+
+            AseV3NetworkingConfigurationData aseNet = ArmAppServiceModelFactory.AseV3NetworkingConfigurationData(
+                name: "ase-net",
+                windowsOutboundIPAddresses: new[] { IPAddress.Loopback },
+                isFtpEnabled: true,
+                kind: "ase");
+            Assert.AreEqual("ase-net", aseNet.Name);
+            Assert.AreEqual(IPAddress.Loopback, aseNet.WindowsOutboundIPAddresses.Single());
+            Assert.AreEqual(true, aseNet.IsFtpEnabled);
+            Assert.AreEqual("ase", aseNet.Kind);
+
+            SiteContainerData container = ArmAppServiceModelFactory.SiteContainerData(
+                name: "main",
+                image: "mcr.microsoft.com/appsvc/app:1",
+                targetPort: "8080",
+                isMain: true,
+                inheritAppSettingsAndConnectionStrings: true,
+                kind: "container");
+            Assert.AreEqual("main", container.Name);
+            Assert.AreEqual("mcr.microsoft.com/appsvc/app:1", container.Image);
+            Assert.AreEqual("8080", container.TargetPort);
+            Assert.AreEqual(true, container.IsMain);
+            Assert.AreEqual(true, container.InheritAppSettingsAndConnectionStrings);
+            Assert.AreEqual("container", container.Kind);
+
+            CustomDnsSuffixConfigurationData dnsSuffix = ArmAppServiceModelFactory.CustomDnsSuffixConfigurationData(
+                name: "dns1",
+                dnsSuffix: "apps.contoso.com",
+                certificateUri: certUri,
+                kind: "dns");
+            Assert.AreEqual("dns1", dnsSuffix.Name);
+            Assert.AreEqual("apps.contoso.com", dnsSuffix.DnsSuffix);
+            Assert.AreEqual(certUri, dnsSuffix.CertificateUri);
+            Assert.AreEqual("dns", dnsSuffix.Kind);
+
+            AppServiceEnvironmentData ase = ArmAppServiceModelFactory.AppServiceEnvironmentData(
+                name: "ase1",
+                location: AzureLocation.EastUS,
+                dnsSuffix: "ase.contoso.com",
+                kind: "ASEV3");
+            Assert.AreEqual("ase1", ase.Name);
+            Assert.AreEqual(AzureLocation.EastUS, ase.Location);
+            Assert.AreEqual("ase.contoso.com", ase.DnsSuffix);
+            Assert.AreEqual("ASEV3", ase.Kind);
+
+            // Group B: 6 customized-property factory methods restored with GA 1.5.0 defaults and data-loss fixes
+            AppCertificateData cert = ArmAppServiceModelFactory.AppCertificateData(
+                name: "cert1",
+                location: AzureLocation.WestUS2,
+                password: "secret",
+                friendlyName: "friendly",
+                pfxBlob: pfxBytes,
+                expireOn: expiresAt,
+                cerBlob: cerBytes,
+                kind: "cert");
+            Assert.AreEqual("cert1", cert.Name);
+            Assert.AreEqual("secret", cert.Password);
+            Assert.AreEqual("friendly", cert.FriendlyName);
+            CollectionAssert.AreEqual(pfxBytes, cert.PfxBlob);
+            Assert.AreEqual(expiresAt, cert.ExpireOn);
+            CollectionAssert.AreEqual(cerBytes, cert.CerBlob);
+            Assert.AreEqual("cert", cert.Kind);
+
+            AppCertificatePatch certPatch = ArmAppServiceModelFactory.AppCertificatePatch(
+                name: "cert-patch",
+                password: "patch-secret",
+                pfxBlob: pfxBytes,
+                expireOn: expiresAt,
+                cerBlob: cerBytes,
+                kind: "patch");
+            Assert.AreEqual("cert-patch", certPatch.Name);
+            Assert.AreEqual("patch-secret", certPatch.Password);
+            CollectionAssert.AreEqual(pfxBytes, certPatch.PfxBlob);
+            Assert.AreEqual(expiresAt, certPatch.ExpireOn);
+            CollectionAssert.AreEqual(cerBytes, certPatch.CerBlob);
+            Assert.AreEqual("patch", certPatch.Kind);
+
+            PublicCertificateData pubCert = ArmAppServiceModelFactory.PublicCertificateData(
+                name: "pub1",
+                blob: pubBytes,
+                publicCertificateLocation: PublicCertificateLocation.CurrentUserMy,
+                thumbprintString: "ABCD",
+                kind: "pub");
+            Assert.AreEqual("pub1", pubCert.Name);
+            CollectionAssert.AreEqual(pubBytes, pubCert.Blob);
+            Assert.AreEqual(PublicCertificateLocation.CurrentUserMy, pubCert.PublicCertificateLocation);
+            Assert.AreEqual("ABCD", pubCert.ThumbprintString);
+            Assert.AreEqual("pub", pubCert.Kind);
+
+            PublicCertificateData pubCertLegacy = ArmAppServiceModelFactory.PublicCertificateData(
+                null,
+                "pub-legacy",
+                default,
+                null,
+                "pub-k",
+                pubBytes,
+                PublicCertificateLocation.LocalMachineMy,
+                "EFGH");
+            Assert.AreEqual("pub-legacy", pubCertLegacy.Name);
+            Assert.AreEqual("pub-k", pubCertLegacy.Kind);
+            CollectionAssert.AreEqual(pubBytes, pubCertLegacy.Blob);
+
+            ResourceMetricDefinition metricDef = ArmAppServiceModelFactory.ResourceMetricDefinition(
+                name: "cpu",
+                unit: "Percent",
+                primaryAggregationType: "Average",
+                metricAvailabilities: new[] { ArmAppServiceModelFactory.ResourceMetricAvailability("PT1M", "P30D") },
+                resourceUri: metricUri,
+                properties: new Dictionary<string, string> { ["k"] = "v" },
+                kind: "metric");
+            Assert.AreEqual("cpu", metricDef.Name);
+            Assert.AreEqual("Percent", metricDef.Unit);
+            Assert.AreEqual("Average", metricDef.PrimaryAggregationType);
+            Assert.AreEqual(1, metricDef.MetricAvailabilities.Count);
+            Assert.AreEqual(metricUri, metricDef.ResourceUri);
+            Assert.AreEqual("v", metricDef.Properties["k"]);
+            Assert.AreEqual("metric", metricDef.Kind);
+
+            SiteConfigData siteConfigData = ArmAppServiceModelFactory.SiteConfigData(
+                name: "web",
+                numberOfWorkers: 3,
+                apiDefinitionUri: apiUri,
+                http20ProxyFlag: 2,
+                kind: "app");
+            Assert.AreEqual("web", siteConfigData.Name);
+            Assert.AreEqual(3, siteConfigData.NumberOfWorkers);
+            Assert.AreEqual(apiUri, siteConfigData.ApiDefinitionUri);
+            Assert.AreEqual(apiUri.AbsoluteUri, siteConfigData.ApiDefinitionUriStringValue);
+            Assert.AreEqual(2, siteConfigData.Http20ProxyFlag);
+            Assert.AreEqual("app", siteConfigData.Kind);
+
+            SiteConfigProperties siteConfigProps = ArmAppServiceModelFactory.SiteConfigProperties(
+                numberOfWorkers: 4,
+                apiDefinitionUri: apiUri,
+                http20ProxyFlag: 1);
+            Assert.AreEqual(4, siteConfigProps.NumberOfWorkers);
+            Assert.AreEqual(apiUri, siteConfigProps.ApiDefinitionUri);
+            Assert.AreEqual(apiUri.AbsoluteUri, siteConfigProps.ApiDefinitionUriStringValue);
+            Assert.AreEqual(1, siteConfigProps.Http20ProxyFlag);
         }
     }
 }
