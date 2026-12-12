@@ -6,6 +6,9 @@ using System.Linq;
 using Azure.Generator.Tests.Common;
 using Azure.Generator.Tests.TestHelpers;
 using Azure.Generator.Visitors;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
@@ -523,7 +526,11 @@ namespace Azure.Generator.Tests.Visitors
             }
 
             Assert.IsNotNull(protocolMethod);
-            Assert.AreEqual(Helpers.GetExpectedFromFile(includeRequiredHeader.ToString()), protocolMethod!.BodyStatements!.ToDisplayString());
+            clientProvider.Update(methods: [protocolMethod!], constructors: [], properties: [], fields: [], nestedTypes: []);
+            var output = new TypeProviderWriter(clientProvider).Write().Content;
+            var actualMethod = CSharpSyntaxTree.ParseText(output).GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().Single();
+            var expectedMethod = SyntaxFactory.ParseMemberDeclaration(Helpers.GetExpectedFromFile(includeRequiredHeader.ToString()))!;
+            Assert.AreEqual(expectedMethod.NormalizeWhitespace().ToFullString(), actualMethod.WithoutLeadingTrivia().NormalizeWhitespace().ToFullString());
         }
 
         [TestCase("If-Match", "If-None-Match")]
