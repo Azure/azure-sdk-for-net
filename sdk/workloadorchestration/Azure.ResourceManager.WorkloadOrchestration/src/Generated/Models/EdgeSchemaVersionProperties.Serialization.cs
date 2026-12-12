@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    value = prop.Value.GetString();
+                    DeserializeValue(prop, ref value);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
