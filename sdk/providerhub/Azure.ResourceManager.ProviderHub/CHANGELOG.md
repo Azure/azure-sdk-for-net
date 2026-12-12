@@ -1,14 +1,15 @@
 # Release History
 
-## 1.4.0-beta.1 (Unreleased)
+## 1.4.0-beta.1 (2026-12-12)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Updated the default API version to `2026-10-01`.
+- Added endpoint registration resources (`EndpointRegistrationResource`, `NestedResourceTypeFirstEndpointRegistrationResource`, `NestedResourceTypeSecondEndpointRegistrationResource`, and `NestedResourceTypeThirdEndpointRegistrationResource`) along with their collections, `EndpointRegistrationData`, and `EndpointRegistrationProperties`.
+- Added `NestedResourceTypeFirstRegistrationResource` and `NestedResourceTypeFirstRegistrationCollection` for first-level nested resource type registrations.
+- Added resource provider lifecycle types (`ResourceProviderLifecycle`, `ResourceProviderIsolationType`, `ResourceProviderPartnerCategory`, and `ProviderHubLifecycleStage`) and properties (`ProviderRegistrationProperties.Lifecycle`, `ResourceTypeRegistrationProperties.LifecycleStage`, and `SwaggerSpecification.LifecycleStage`).
+- Added `RolloutOrchestrationMetadata` and `CustomRolloutSpecification.RolloutOrchestrationMetadata`.
+- Added `CheckinManifestContent.SwaggerUri`, `CheckinManifestContent.CheckinComment`, `ResourceProviderManagement.FeatureApprovalClaims`, `AppliedManifestInfo.RootProviderNamespace`, and `OptInHeaderType` values (`UserContext` and `AuxiliaryUserContext`).
 
 ## 1.3.0 (2026-10-06)
 
