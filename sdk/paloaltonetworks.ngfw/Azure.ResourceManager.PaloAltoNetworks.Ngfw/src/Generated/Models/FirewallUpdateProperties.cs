@@ -30,26 +30,28 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="isStrataCloudManaged"> Strata Cloud Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="panoramaConfig"> Panorama Configuration. </param>
-        /// <param name="strataCloudManagerConfig"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
+        /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
         /// <param name="associatedRulestack"> Associated Rulestack. </param>
         /// <param name="dnsSettings"> DNS settings for Firewall. </param>
         /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
         /// <param name="planData"> Billing plan information. </param>
         /// <param name="marketplaceDetails"> Marketplace details. </param>
+        /// <param name="aiGatewayConfiguration"> AI Gateway configuration updates for an AIRSM firewall. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirewallUpdateProperties(ETag? panETag, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, StrataCloudManagerConfig strataCloudManagerConfig, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IList<FirewallFrontendSetting> frontEndSettings, FirewallBillingPlanInfo planData, PanFirewallMarketplaceDetails marketplaceDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirewallUpdateProperties(ETag? panETag, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, StrataCloudManagerConfiguration strataCloudManagerConfiguration, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IList<FirewallFrontendSetting> frontEndSettings, FirewallBillingPlanInfo planData, PanFirewallMarketplaceDetails marketplaceDetails, AIGatewayConfigurationPatch aiGatewayConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PanETag = panETag;
             NetworkProfile = networkProfile;
             IsPanoramaManaged = isPanoramaManaged;
             IsStrataCloudManaged = isStrataCloudManaged;
             PanoramaConfig = panoramaConfig;
-            StrataCloudManagerConfig = strataCloudManagerConfig;
+            StrataCloudManagerConfiguration = strataCloudManagerConfiguration;
             AssociatedRulestack = associatedRulestack;
             DnsSettings = dnsSettings;
             FrontEndSettings = frontEndSettings;
             PlanData = planData;
             MarketplaceDetails = marketplaceDetails;
+            AIGatewayConfiguration = aiGatewayConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -69,7 +71,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         public FirewallPanoramaConfiguration PanoramaConfig { get; set; }
 
         /// <summary> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </summary>
-        internal StrataCloudManagerConfig StrataCloudManagerConfig { get; set; }
+        public StrataCloudManagerConfiguration StrataCloudManagerConfiguration { get; set; }
 
         /// <summary> Associated Rulestack. </summary>
         public RulestackDetails AssociatedRulestack { get; set; }
@@ -86,17 +88,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <summary> Marketplace details. </summary>
         public PanFirewallMarketplaceDetails MarketplaceDetails { get; set; }
 
-        /// <summary> Strata Cloud Manager name which is intended to manage the policy for this firewall. </summary>
-        public string CloudManagerName
-        {
-            get
-            {
-                return StrataCloudManagerConfig is null ? default : StrataCloudManagerConfig.CloudManagerName;
-            }
-            set
-            {
-                StrataCloudManagerConfig = new StrataCloudManagerConfig(value);
-            }
-        }
+        /// <summary> AI Gateway configuration updates for an AIRSM firewall. </summary>
+        public AIGatewayConfigurationPatch AIGatewayConfiguration { get; set; }
     }
 }

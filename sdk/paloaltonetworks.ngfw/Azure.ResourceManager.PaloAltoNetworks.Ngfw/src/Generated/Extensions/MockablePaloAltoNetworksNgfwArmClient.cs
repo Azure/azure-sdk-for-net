@@ -57,6 +57,29 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             return new LogIngestionSettingsResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="AIGatewayLogSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="AIGatewayLogSettingsResource"/> object. </returns>
+        public virtual AIGatewayLogSettingsResource GetAIGatewayLogSettingsResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AIGatewayLogSettingsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
+            return new AIGatewayLogSettingsResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> object. </returns>
+        public virtual PaloAltoNetworksMarketplaceOfferResource GetPaloAltoNetworksMarketplaceOfferResource(ResourceIdentifier id)
+        {
+            return new PaloAltoNetworksMarketplaceOfferResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="GlobalRulestackResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="GlobalRulestackResource"/> object. </returns>
