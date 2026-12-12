@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVirtualMachineAsyncCollectionResultOfT(
+            return new Fleets.GetVirtualMachinesAsyncCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVirtualMachineCollectionResultOfT(
+            return new Fleets.GetVirtualMachinesCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -518,7 +518,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVmssAsyncCollectionResultOfT(
+            return new Fleets.GetVirtualMachineScaleSetsAsyncCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -556,7 +556,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVmssCollectionResultOfT(
+            return new Fleets.GetVirtualMachineScaleSetsCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

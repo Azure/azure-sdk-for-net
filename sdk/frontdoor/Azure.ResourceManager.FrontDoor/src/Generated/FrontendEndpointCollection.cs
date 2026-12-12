@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontendEndpointData, FrontendEndpointResource>(new FrontendEndpointDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FrontendEndpointData, FrontendEndpointResource>(new FrontendEndpoints.GetByFrontDoorAsyncCollectionResultOfT(
                 _frontendEndpointsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontendEndpointData, FrontendEndpointResource>(new FrontendEndpointDataCollectionResultOfT(
+            return new PageableWrapper<FrontendEndpointData, FrontendEndpointResource>(new FrontendEndpoints.GetByFrontDoorCollectionResultOfT(
                 _frontendEndpointsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

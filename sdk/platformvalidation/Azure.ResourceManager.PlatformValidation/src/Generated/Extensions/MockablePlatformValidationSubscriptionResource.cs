@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.PlatformValidation.Mocking
 
         private ClientDiagnostics CloudValidationsClientDiagnostics => _cloudValidationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PlatformValidation.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private CloudValidations CloudValidationsRestClient => _cloudValidationsRestClient ??= new CloudValidations(CloudValidationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private CloudValidations CloudValidationsRestClient => _cloudValidationsRestClient ??= new CloudValidations(CloudValidationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.PlatformValidation/cloudValidations", out string apiVersion) ? apiVersion : "2026-08-01-preview");
 
         private ClientDiagnostics OperationStatusClientDiagnostics => _operationStatusClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PlatformValidation.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.PlatformValidation.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudValidationData, CloudValidationResource>(new CloudValidationDataAsync0CollectionResultOfT(CloudValidationsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockablePlatformValidationSubscriptionResource.GetCloudValidations"), data => new CloudValidationResource(Client, data));
+            return new AsyncPageableWrapper<CloudValidationData, CloudValidationResource>(new CloudValidations.GetBySubscriptionAsyncCollectionResultOfT(CloudValidationsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockablePlatformValidationSubscriptionResource.GetCloudValidations"), data => new CloudValidationResource(Client, data));
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.PlatformValidation.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudValidationData, CloudValidationResource>(new CloudValidationData0CollectionResultOfT(CloudValidationsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockablePlatformValidationSubscriptionResource.GetCloudValidations"), data => new CloudValidationResource(Client, data));
+            return new PageableWrapper<CloudValidationData, CloudValidationResource>(new CloudValidations.GetBySubscriptionCollectionResultOfT(CloudValidationsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockablePlatformValidationSubscriptionResource.GetCloudValidations"), data => new CloudValidationResource(Client, data));
         }
 
         /// <summary>

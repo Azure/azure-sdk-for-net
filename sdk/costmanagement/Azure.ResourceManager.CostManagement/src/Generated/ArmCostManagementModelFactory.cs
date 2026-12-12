@@ -1173,10 +1173,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> The cost allocation rule check name availability request. </summary>
         /// <param name="name"> Rule name. </param>
         /// <param name="type"> Resource type. This is expected to be Microsoft.CostManagement/costAllocationRules. </param>
-        /// <returns> A new <see cref="Models.CostAllocationRuleCheckNameAvailabilityRequest"/> instance for mocking. </returns>
-        public static CostAllocationRuleCheckNameAvailabilityRequest CostAllocationRuleCheckNameAvailabilityRequest(string name = default, string @type = default)
+        /// <returns> A new <see cref="Models.CostAllocationRuleCheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CostAllocationRuleCheckNameAvailabilityContent CostAllocationRuleCheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new CostAllocationRuleCheckNameAvailabilityRequest(name, @type, default);
+            return new CostAllocationRuleCheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The cost allocation rule check name availability response. </summary>
@@ -1197,7 +1197,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="kind"> Reservation or SavingsPlan. </param>
         /// <param name="properties"> The properties of the benefit recommendations. </param>
         /// <returns> A new <see cref="Models.BenefitRecommendationModel"/> instance for mocking. </returns>
-        public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountBenefitKind? kind, BenefitRecommendationProperties properties)
+        public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountBenefitKind? kind = default, BenefitRecommendationProperties properties = default)
         {
             return new BenefitRecommendationModel(
                 id,
@@ -1923,7 +1923,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="kind"> Reservation or SavingsPlan. </param>
         /// <returns> A new <see cref="Models.BenefitRecommendationModel"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BenefitRecommendationProperties properties = default, BillingAccountBenefitKind? kind = default)
+        public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BenefitRecommendationProperties properties, BillingAccountBenefitKind? kind)
         {
             return new BenefitRecommendationModel(
                 id,

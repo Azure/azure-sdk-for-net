@@ -1176,6 +1176,24 @@ function Update-ReleaseStatusInReleasePlan($releasePlanWorkItemId, $status, $ver
     Write-Host "Updated release status for [$LanguageShort] in Release Plan [$releasePlanWorkItemId]"
 }
 
+function IsProvisioningTypeSpecEmitter()
+{
+    # Azure DevOps exposes the TypeSpecEmitter pipeline variable as TYPESPECEMITTER, and Linux env names are case-sensitive.
+    $emitterEntry = [Environment]::GetEnvironmentVariables().GetEnumerator() |
+        Where-Object { $_.Key -ieq "TypeSpecEmitter" } |
+        Select-Object -First 1
+    if (!$emitterEntry)
+    {
+        return $false
+    }
+
+    $provisioningEmitters = @(
+        "@azure-typespec/http-client-csharp-provisioning",
+        "@azure-tools/typespec-ts-provisioning"
+    )
+    return $provisioningEmitters -contains "$($emitterEntry.Value)".Trim()
+}
+
 function Update-PullRequestInReleasePlan($releasePlanWorkItemId, $pullRequestUrl, $status, $languageName)
 {
     $devopsFieldLanguage = Get-LanguageDevOpsName -LanguageShort $languageName
@@ -1183,6 +1201,12 @@ function Update-PullRequestInReleasePlan($releasePlanWorkItemId, $pullRequestUrl
     {
         Write-Host "Unsupported language to update release plan, language [$languageName]"
         return $null
+    }
+
+    if (IsProvisioningTypeSpecEmitter)
+    {
+        Write-Host "Provisioning SDK emitter detected. Updating provisioning fields for language [$languageName]."
+        $devopsFieldLanguage = "$($devopsFieldLanguage)Provisioning"
     }
 
     $fields = @()

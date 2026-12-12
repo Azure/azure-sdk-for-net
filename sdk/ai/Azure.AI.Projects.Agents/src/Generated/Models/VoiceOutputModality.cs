@@ -56,7 +56,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceOutputModality"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceOutputModality?(string value) => value == null ? null : new VoiceOutputModality(value);
+        public static implicit operator VoiceOutputModality?(string value) => value == null ? (VoiceOutputModality?)null : new VoiceOutputModality(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -31,6 +31,136 @@ namespace Azure.ResourceManager.NetApp.Mocking
         {
         }
 
+        /// <summary> Gets a collection of NetAppExternalClusters in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppExternalClusters and their operations over a NetAppExternalClusterResource. </returns>
+        public virtual NetAppExternalClusterCollection GetNetAppExternalClusters()
+        {
+            return GetCachedClient(client => new NetAppExternalClusterCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Get the External Cluster
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalClusters/{externalClusterName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalClusters_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalClusterName"> The name of the ExternalCluster. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalClusterName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalClusterName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NetAppExternalClusterResource>> GetNetAppExternalClusterAsync(string externalClusterName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalClusterName, nameof(externalClusterName));
+
+            return await GetNetAppExternalClusters().GetAsync(externalClusterName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the External Cluster
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalClusters/{externalClusterName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalClusters_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalClusterName"> The name of the ExternalCluster. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalClusterName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalClusterName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetAppExternalClusterResource> GetNetAppExternalCluster(string externalClusterName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalClusterName, nameof(externalClusterName));
+
+            return GetNetAppExternalClusters().Get(externalClusterName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of NetAppExternalCacheConnections in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppExternalCacheConnections and their operations over a NetAppExternalCacheConnectionResource. </returns>
+        public virtual NetAppExternalCacheConnectionCollection GetNetAppExternalCacheConnections()
+        {
+            return GetCachedClient(client => new NetAppExternalCacheConnectionCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Get the External Cache Connection
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalCacheConnections/{externalCacheConnectionName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalCacheConnections_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalCacheConnectionName"> The name of the ExternalCacheConnection. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalCacheConnectionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalCacheConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NetAppExternalCacheConnectionResource>> GetNetAppExternalCacheConnectionAsync(string externalCacheConnectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalCacheConnectionName, nameof(externalCacheConnectionName));
+
+            return await GetNetAppExternalCacheConnections().GetAsync(externalCacheConnectionName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the External Cache Connection
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalCacheConnections/{externalCacheConnectionName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalCacheConnections_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalCacheConnectionName"> The name of the ExternalCacheConnection. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalCacheConnectionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalCacheConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnection(string externalCacheConnectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalCacheConnectionName, nameof(externalCacheConnectionName));
+
+            return GetNetAppExternalCacheConnections().Get(externalCacheConnectionName, cancellationToken);
+        }
+
         /// <summary> Gets a collection of NetAppAccounts in the <see cref="ResourceGroupResource"/>. </summary>
         /// <returns> An object representing collection of NetAppAccounts and their operations over a NetAppAccountResource. </returns>
         public virtual NetAppAccountCollection GetNetAppAccounts()
@@ -51,7 +181,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -80,7 +210,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

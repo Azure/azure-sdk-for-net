@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
         /// <returns> An object representing collection of ServiceFabricVmSizeResources and their operations over a ServiceFabricVmSizeResource. </returns>
         public virtual ServiceFabricVmSizeResourceCollection GetServiceFabricVmSizeResources(AzureLocation location)
         {
-            return GetCachedClient(client => new ServiceFabricVmSizeResourceCollection(client, Id, location));
+            return new ServiceFabricVmSizeResourceCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceFabricClusterData, ServiceFabricClusterResource>(new ServiceFabricClusterDataAsync0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableServiceFabricSubscriptionResource.GetServiceFabricClusters"), data => new ServiceFabricClusterResource(Client, data));
+            return new AsyncPageableWrapper<ServiceFabricClusterData, ServiceFabricClusterResource>(new Clusters.GetAllAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableServiceFabricSubscriptionResource.GetServiceFabricClusters"), data => new ServiceFabricClusterResource(Client, data));
         }
 
         /// <summary>
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceFabricClusterData, ServiceFabricClusterResource>(new ServiceFabricClusterData0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableServiceFabricSubscriptionResource.GetServiceFabricClusters"), data => new ServiceFabricClusterResource(Client, data));
+            return new PageableWrapper<ServiceFabricClusterData, ServiceFabricClusterResource>(new Clusters.GetAllCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableServiceFabricSubscriptionResource.GetServiceFabricClusters"), data => new ServiceFabricClusterResource(Client, data));
         }
 
         /// <summary>
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResultAsyncCollectionResultOfT(
+            return new ClusterVersionDetails.GetClusterVersionsAsyncCollectionResultOfT(
                 ClusterVersionDetailsRestClient,
                 Id.SubscriptionId,
                 location,
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResultCollectionResultOfT(
+            return new ClusterVersionDetails.GetClusterVersionsCollectionResultOfT(
                 ClusterVersionDetailsRestClient,
                 Id.SubscriptionId,
                 location,
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResultAsync0CollectionResultOfT(
+            return new ClusterVersionDetails.GetClusterVersionsByEnvironmentAsyncCollectionResultOfT(
                 ClusterVersionDetailsRestClient,
                 Id.SubscriptionId,
                 location,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResult0CollectionResultOfT(
+            return new ClusterVersionDetails.GetClusterVersionsByEnvironmentCollectionResultOfT(
                 ClusterVersionDetailsRestClient,
                 Id.SubscriptionId,
                 location,
@@ -366,7 +366,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResultAsync1CollectionResultOfT(ClusterVersionsRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricSubscriptionResource.GetClusterVersions");
+            return new ClusterVersions.GetClusterVersionsAsyncCollectionResultOfT(ClusterVersionsRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricSubscriptionResource.GetClusterVersions");
         }
 
         /// <summary>
@@ -395,7 +395,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResult1CollectionResultOfT(ClusterVersionsRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricSubscriptionResource.GetClusterVersions");
+            return new ClusterVersions.GetClusterVersionsCollectionResultOfT(ClusterVersionsRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricSubscriptionResource.GetClusterVersions");
         }
 
         /// <summary>
@@ -425,7 +425,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResultAsync2CollectionResultOfT(
+            return new ClusterVersions.GetClusterVersionsByEnvironmentAsyncCollectionResultOfT(
                 ClusterVersionsRestClient,
                 Id.SubscriptionId,
                 location,
@@ -461,7 +461,7 @@ namespace Azure.ResourceManager.ServiceFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ClusterCodeVersionsResult2CollectionResultOfT(
+            return new ClusterVersions.GetClusterVersionsByEnvironmentCollectionResultOfT(
                 ClusterVersionsRestClient,
                 Id.SubscriptionId,
                 location,

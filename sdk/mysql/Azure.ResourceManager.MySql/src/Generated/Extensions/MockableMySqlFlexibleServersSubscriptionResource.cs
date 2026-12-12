@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Mocking
         /// <returns> An object representing collection of MySqlFlexibleServersCapabilities and their operations over a MySqlFlexibleServersCapabilityResource. </returns>
         public virtual MySqlFlexibleServersCapabilityCollection GetMySqlFlexibleServersCapabilities(AzureLocation locationName)
         {
-            return GetCachedClient(client => new MySqlFlexibleServersCapabilityCollection(client, Id, locationName));
+            return new MySqlFlexibleServersCapabilityCollection(Client, Id, locationName);
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MySqlFlexibleServerData, MySqlFlexibleServerResource>(new MySqlFlexibleServerDataAsync0CollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMySqlFlexibleServersSubscriptionResource.GetMySqlFlexibleServers"), data => new MySqlFlexibleServerResource(Client, data));
+            return new AsyncPageableWrapper<MySqlFlexibleServerData, MySqlFlexibleServerResource>(new Servers.GetAllAsyncCollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMySqlFlexibleServersSubscriptionResource.GetMySqlFlexibleServers"), data => new MySqlFlexibleServerResource(Client, data));
         }
 
         /// <summary>
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MySqlFlexibleServerData, MySqlFlexibleServerResource>(new MySqlFlexibleServerData0CollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMySqlFlexibleServersSubscriptionResource.GetMySqlFlexibleServers"), data => new MySqlFlexibleServerResource(Client, data));
+            return new PageableWrapper<MySqlFlexibleServerData, MySqlFlexibleServerResource>(new Servers.GetAllCollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMySqlFlexibleServersSubscriptionResource.GetMySqlFlexibleServers"), data => new MySqlFlexibleServerResource(Client, data));
         }
 
         /// <summary>
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MySqlFlexibleServerCapabilityPropertiesAsyncCollectionResultOfT(LocationBasedCapabilitiesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableMySqlFlexibleServersSubscriptionResource.GetLocationBasedCapabilities");
+            return new LocationBasedCapabilities.GetLocationBasedCapabilitiesAsyncCollectionResultOfT(LocationBasedCapabilitiesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableMySqlFlexibleServersSubscriptionResource.GetLocationBasedCapabilities");
         }
 
         /// <summary>
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MySqlFlexibleServerCapabilityPropertiesCollectionResultOfT(LocationBasedCapabilitiesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableMySqlFlexibleServersSubscriptionResource.GetLocationBasedCapabilities");
+            return new LocationBasedCapabilities.GetLocationBasedCapabilitiesCollectionResultOfT(LocationBasedCapabilitiesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableMySqlFlexibleServersSubscriptionResource.GetLocationBasedCapabilities");
         }
 
         /// <summary>

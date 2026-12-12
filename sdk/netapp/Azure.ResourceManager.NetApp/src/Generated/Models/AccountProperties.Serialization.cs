@@ -13,7 +13,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> NetApp account properties. </summary>
     internal partial class AccountProperties : IJsonModel<AccountProperties>
     {
         /// <param name="data"> The data to parse. </param>
@@ -92,14 +91,14 @@ namespace Azure.ResourceManager.NetApp.Models
             if (Optional.IsDefined(EntraIdConfig))
             {
                 writer.WritePropertyName("entraIdConfig"u8);
-                writer.WriteObjectValue(EntraIdConfig, options);
+                WriteEntraIdConfig(writer, options);
             }
             if (Optional.IsDefined(Encryption))
             {
                 writer.WritePropertyName("encryption"u8);
                 writer.WriteObjectValue(Encryption, options);
             }
-            if (options.Format != "W" && (_disableShowmountIsDefined || Optional.IsDefined(DisableShowmount)))
+            if (options.Format != "W" && Optional.IsDefined(DisableShowmount, _disableShowmountIsDefined))
             {
                 if (DisableShowmount != null)
                 {
@@ -111,7 +110,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     writer.WriteNull("disableShowmount"u8);
                 }
             }
-            if (_nfsV4IdDomainIsDefined || Optional.IsDefined(NfsV4IdDomain))
+            if (Optional.IsDefined(NfsV4IdDomain, _nfsV4IdDomainIsDefined))
             {
                 if (NfsV4IdDomain != null)
                 {
@@ -177,7 +176,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             string provisioningState = default;
             IList<NetAppAccountActiveDirectory> activeDirectories = default;
-            EntraIdConfig entraIdConfig = default;
+            object entraIdConfig = default;
             NetAppAccountEncryption encryption = default;
             bool disableShowmountIsDefined = false;
             bool? disableShowmount = default;
@@ -209,11 +208,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 }
                 if (prop.NameEquals("entraIdConfig"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    entraIdConfig = EntraIdConfig.DeserializeEntraIdConfig(prop.Value, options);
+                    ReadEntraIdConfig(prop, ref entraIdConfig, options);
                     continue;
                 }
                 if (prop.NameEquals("encryption"u8))

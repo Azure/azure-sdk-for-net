@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Mocking
         /// <returns> An object representing collection of AIModels and their operations over a AIModelResource. </returns>
         public virtual AIModelCollection GetAIModels(AzureLocation location)
         {
-            return GetCachedClient(client => new AIModelCollection(client, Id, location));
+            return new AIModelCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AIManagerData, AIManagerResource>(new AIManagerDataAsync0CollectionResultOfT(AIManagersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceAIManagerSubscriptionResource.GetAIManagers"), data => new AIManagerResource(Client, data));
+            return new AsyncPageableWrapper<AIManagerData, AIManagerResource>(new AIManagers.GetBySubscriptionAsyncCollectionResultOfT(AIManagersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceAIManagerSubscriptionResource.GetAIManagers"), data => new AIManagerResource(Client, data));
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AIManagerData, AIManagerResource>(new AIManagerData0CollectionResultOfT(AIManagersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceAIManagerSubscriptionResource.GetAIManagers"), data => new AIManagerResource(Client, data));
+            return new PageableWrapper<AIManagerData, AIManagerResource>(new AIManagers.GetBySubscriptionCollectionResultOfT(AIManagersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerServiceAIManagerSubscriptionResource.GetAIManagers"), data => new AIManagerResource(Client, data));
         }
     }
 }
