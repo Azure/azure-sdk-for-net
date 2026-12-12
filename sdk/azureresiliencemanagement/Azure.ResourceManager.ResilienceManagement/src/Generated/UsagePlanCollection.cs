@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UsagePlanData, UsagePlanResource>(new UsagePlanDataAsyncCollectionResultOfT(_usagePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UsagePlanCollection.GetAll"), data => new UsagePlanResource(Client, data));
+            return new AsyncPageableWrapper<UsagePlanData, UsagePlanResource>(new UsagePlans.GetByResourceGroupAsyncCollectionResultOfT(_usagePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UsagePlanCollection.GetAll"), data => new UsagePlanResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UsagePlanData, UsagePlanResource>(new UsagePlanDataCollectionResultOfT(_usagePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UsagePlanCollection.GetAll"), data => new UsagePlanResource(Client, data));
+            return new PageableWrapper<UsagePlanData, UsagePlanResource>(new UsagePlans.GetByResourceGroupCollectionResultOfT(_usagePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UsagePlanCollection.GetAll"), data => new UsagePlanResource(Client, data));
         }
 
         /// <summary>

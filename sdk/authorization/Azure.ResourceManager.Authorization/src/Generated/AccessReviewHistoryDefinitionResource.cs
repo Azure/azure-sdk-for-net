@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewHistoryInstanceAsyncCollectionResultOfT(_accessReviewHistoryDefinitionInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "AccessReviewHistoryDefinitionResource.GetAll");
+            return new AccessReviewHistoryDefinitionInstances.GetAllAsyncCollectionResultOfT(_accessReviewHistoryDefinitionInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "AccessReviewHistoryDefinitionResource.GetAll");
         }
 
         /// <summary>
@@ -362,7 +362,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewHistoryInstanceCollectionResultOfT(_accessReviewHistoryDefinitionInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "AccessReviewHistoryDefinitionResource.GetAll");
+            return new AccessReviewHistoryDefinitionInstances.GetAllCollectionResultOfT(_accessReviewHistoryDefinitionInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "AccessReviewHistoryDefinitionResource.GetAll");
         }
 
         /// <summary>

@@ -1,18 +1,31 @@
 # Release History
 
-## 1.17.0-beta.1 (Unreleased)
+## 1.18.0-beta.1 (Unreleased)
+
+### Features Added
+
+- The configuration and dependency injection APIs are now generally available and no longer require suppressing the `SCME0002` experimental diagnostic. This includes `ClientSettings`, `CredentialSettings`, `IClientBuilder`, `ConfigurationExtensions.GetClientSettings<T>(IConfiguration, string)`, `ConfigurationExtensions.AddClient`, `ConfigurationExtensions.AddKeyedClient`, `AuthenticationPolicy.Create`, and the `ClientPipelineOptions(IConfigurationSection)` constructor. `CredentialResolver`, `AddCredentialResolver<T>`, `GetCredentialSettings`, the `GetClientSettings<T>` overloads that accept a resolver chain, and `IClientBuilder.ConfigureCredential` remain experimental (`SCME0002`), as do `ClientSettings.PostConfigure`, `ClientSettings.CredentialProvider`, `CredentialSettings.TokenProvider`, and `CredentialSettings.AdditionalProperties`.
+
+### Breaking Changes
+
+- Removed the experimental `IClientBuilder.PostConfigure` method (`SCME0002`). Use the `configureSettings` callback on `AddClient` or `AddKeyedClient` to modify settings, or `IClientBuilder.ConfigureCredential` to override credential configuration.
+- Moving `SCME0002` annotations from configuration types to individual members can require extending narrowly scoped suppressions. For example, calls to inherited `ClientSettings.CredentialProvider` and `ClientSettings.PostConfigure` now produce the diagnostic even when the derived type's declaration suppresses it. These members remain experimental; their signatures and runtime behavior are unchanged.
+
+### Bugs Fixed
+
+- Fixed `PipelineRequestHeaders.Add` and `PipelineRequestHeaders.Set` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
+
+### Other Changes
+
+## 1.17.0 (2026-11-04)
 
 ### Features Added
 
 - Added `ClientPipeline.Send` and `SendAsync` overloads accepting a `CancellationToken` to override cancellation for a send while preserving applied request options.
 
-### Breaking Changes
-
 ### Bugs Fixed
 
 - Fixed invalid JSON when `JsonPatch` replaces string-like values inside stored JSON objects or arrays.
-
-### Other Changes
 
 ## 1.16.0 (2026-09-16)
 

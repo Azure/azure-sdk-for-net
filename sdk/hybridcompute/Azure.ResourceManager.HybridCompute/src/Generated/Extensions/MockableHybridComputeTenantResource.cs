@@ -42,15 +42,15 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
 
         private ClientDiagnostics OperationsClientDiagnostics => _operationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HybridCompute.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Operations OperationsRestClient => _operationsRestClient ??= new Operations(OperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-15");
+        private Operations OperationsRestClient => _operationsRestClient ??= new Operations(OperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01");
 
         private ClientDiagnostics ExtensionTypeClientDiagnostics => _extensionTypeClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HybridCompute.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ExtensionType ExtensionTypeRestClient => _extensionTypeRestClient ??= new ExtensionType(ExtensionTypeClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-15");
+        private ExtensionType ExtensionTypeRestClient => _extensionTypeRestClient ??= new ExtensionType(ExtensionTypeClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01");
 
         private ClientDiagnostics ExtensionPublisherClientDiagnostics => _extensionPublisherClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HybridCompute.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ExtensionPublisher ExtensionPublisherRestClient => _extensionPublisherRestClient ??= new ExtensionPublisher(ExtensionPublisherClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-15");
+        private ExtensionPublisher ExtensionPublisherRestClient => _extensionPublisherRestClient ??= new ExtensionPublisher(ExtensionPublisherClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01");
 
         /// <summary> Gets a collection of HybridComputeExtensionValueV2s in the <see cref="TenantResource"/>. </summary>
         /// <param name="location"> The location for the resource. </param>
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeOperationValueAsyncCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
+            return new Operations.GetAllAsyncCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeOperationValueCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
+            return new Operations.GetAllCollectionResultOfT(OperationsRestClient, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionTypeAsyncCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionType.GetAllAsyncCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionTypeCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionType.GetAllCollectionResultOfT(ExtensionTypeRestClient, location, publisher, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionPublisherAsyncCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionPublisher.GetAllAsyncCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
         }
 
         /// <summary>
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-15. </description>
+        /// <description> 2026-09-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.HybridCompute.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridComputeExtensionPublisherCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
+            return new ExtensionPublisher.GetAllCollectionResultOfT(ExtensionPublisherRestClient, location, context, "MockableHybridComputeTenantResource.GetAll");
         }
     }
 }

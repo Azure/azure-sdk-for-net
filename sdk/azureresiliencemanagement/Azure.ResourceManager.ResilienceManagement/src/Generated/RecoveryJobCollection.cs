@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecoveryJobData, RecoveryJobResource>(new RecoveryJobDataAsyncCollectionResultOfT(_recoveryJobsRestClient, Id.Parent.Name, Id.Name, context, "RecoveryJobCollection.GetAll"), data => new RecoveryJobResource(Client, data));
+            return new AsyncPageableWrapper<RecoveryJobData, RecoveryJobResource>(new RecoveryJobs.GetAllAsyncCollectionResultOfT(_recoveryJobsRestClient, Id.Parent.Name, Id.Name, context, "RecoveryJobCollection.GetAll"), data => new RecoveryJobResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecoveryJobData, RecoveryJobResource>(new RecoveryJobDataCollectionResultOfT(_recoveryJobsRestClient, Id.Parent.Name, Id.Name, context, "RecoveryJobCollection.GetAll"), data => new RecoveryJobResource(Client, data));
+            return new PageableWrapper<RecoveryJobData, RecoveryJobResource>(new RecoveryJobs.GetAllCollectionResultOfT(_recoveryJobsRestClient, Id.Parent.Name, Id.Name, context, "RecoveryJobCollection.GetAll"), data => new RecoveryJobResource(Client, data));
         }
 
         /// <summary>

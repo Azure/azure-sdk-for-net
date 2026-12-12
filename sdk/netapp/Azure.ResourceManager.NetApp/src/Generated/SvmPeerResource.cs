@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp
     /// <summary>
     /// A class representing a SvmPeer along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="SvmPeerResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ClusterPeerResource"/> using the GetSvmPeers method.
+    /// Otherwise you can get one from its parent resource <see cref="NetAppClusterPeerResource"/> using the GetSvmPeers method.
     /// </summary>
     public partial class SvmPeerResource : ArmResource
     {
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.NetApp
         {
             TryGetApiVersion(ResourceType, out string svmPeerApiVersion);
             _svmPeersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", ResourceType.Namespace, Diagnostics);
-            _svmPeersRestClient = new SvmPeers(_svmPeersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, svmPeerApiVersion ?? "2026-08-15-preview");
+            _svmPeersRestClient = new SvmPeers(_svmPeersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, svmPeerApiVersion ?? "2026-09-15-preview");
             ValidateResourceId(id);
         }
 
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

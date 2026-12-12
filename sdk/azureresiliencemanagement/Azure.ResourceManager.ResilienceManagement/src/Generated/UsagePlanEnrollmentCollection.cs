@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UsagePlanEnrollmentData, UsagePlanEnrollmentResource>(new UsagePlanEnrollmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<UsagePlanEnrollmentData, UsagePlanEnrollmentResource>(new Enrollments.GetAllAsyncCollectionResultOfT(
                 _enrollmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UsagePlanEnrollmentData, UsagePlanEnrollmentResource>(new UsagePlanEnrollmentDataCollectionResultOfT(
+            return new PageableWrapper<UsagePlanEnrollmentData, UsagePlanEnrollmentResource>(new Enrollments.GetAllCollectionResultOfT(
                 _enrollmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
