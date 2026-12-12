@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="defenderForServers"> Defender for Servers service information. </param>
         /// <param name="defenderCspm"> Defender for Cloud's Cloud security posture management (CSPM) service information. </param>
         /// <returns> A new <see cref="Models.ManagedOpsServiceInformation"/> instance for mocking. </returns>
-        public static ManagedOpsServiceInformation ManagedOpsServiceInformation(ManagedOpsChangeTrackingInformation changeTrackingAndInventory = default, ManagedOpsAzureMonitorInformation azureMonitorInsights = default, UpdateManagerInformation azureUpdateManager = default, GuestConfigurationInformation azurePolicyAndMachineConfiguration = default, DefenderForServersInformation defenderForServers = default, DefenderCspmInformation defenderCspm = default)
+        public static ManagedOpsServiceInformation ManagedOpsServiceInformation(ManagedOpsChangeTrackingInformation changeTrackingAndInventory = default, ManagedOpsAzureMonitorInformation azureMonitorInsights = default, ManagedOpsUpdateManagerInformation azureUpdateManager = default, ManagedOpsGuestConfigurationInformation azurePolicyAndMachineConfiguration = default, ManagedOpsDefenderForServersInformation defenderForServers = default, ManagedOpsDefenderCspmInformation defenderCspm = default)
         {
             return new ManagedOpsServiceInformation(
                 changeTrackingAndInventory,
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <returns> A new <see cref="Models.ManagedOpsChangeTrackingInformation"/> instance for mocking. </returns>
-        public static ManagedOpsChangeTrackingInformation ManagedOpsChangeTrackingInformation(ResourceIdentifier dcrId = default, ManagedOpsEnablementStatus enablementStatus = default, ErrorDetails errorDetails = default)
+        public static ManagedOpsChangeTrackingInformation ManagedOpsChangeTrackingInformation(ResourceIdentifier dcrId = default, ManagedOpsEnablementStatus enablementStatus = default, ManagedOpsErrorDetails errorDetails = default)
         {
             return new ManagedOpsChangeTrackingInformation(dcrId, enablementStatus, errorDetails, default);
         }
@@ -112,10 +112,10 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <summary> Details of an error encountered during enabling a service. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Detailed error message. </param>
-        /// <returns> A new <see cref="Models.ErrorDetails"/> instance for mocking. </returns>
-        public static ErrorDetails ErrorDetails(string code = default, string message = default)
+        /// <returns> A new <see cref="Models.ManagedOpsErrorDetails"/> instance for mocking. </returns>
+        public static ManagedOpsErrorDetails ManagedOpsErrorDetails(string code = default, string message = default)
         {
-            return new ErrorDetails(code, message, default);
+            return new ManagedOpsErrorDetails(code, message, default);
         }
 
         /// <summary> Azure Monitor Insights service information. </summary>
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <returns> A new <see cref="Models.ManagedOpsAzureMonitorInformation"/> instance for mocking. </returns>
-        public static ManagedOpsAzureMonitorInformation ManagedOpsAzureMonitorInformation(ResourceIdentifier dcrId = default, ManagedOpsEnablementStatus enablementStatus = default, ErrorDetails errorDetails = default)
+        public static ManagedOpsAzureMonitorInformation ManagedOpsAzureMonitorInformation(ResourceIdentifier dcrId = default, ManagedOpsEnablementStatus enablementStatus = default, ManagedOpsErrorDetails errorDetails = default)
         {
             return new ManagedOpsAzureMonitorInformation(dcrId, enablementStatus, errorDetails, default);
         }
@@ -131,37 +131,37 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <summary> Azure Update Manager service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
-        /// <returns> A new <see cref="Models.UpdateManagerInformation"/> instance for mocking. </returns>
-        public static UpdateManagerInformation UpdateManagerInformation(ManagedOpsEnablementStatus enablementStatus = default, ErrorDetails errorDetails = default)
+        /// <returns> A new <see cref="Models.ManagedOpsUpdateManagerInformation"/> instance for mocking. </returns>
+        public static ManagedOpsUpdateManagerInformation ManagedOpsUpdateManagerInformation(ManagedOpsEnablementStatus enablementStatus = default, ManagedOpsErrorDetails errorDetails = default)
         {
-            return new UpdateManagerInformation(enablementStatus, errorDetails, default);
+            return new ManagedOpsUpdateManagerInformation(enablementStatus, errorDetails, default);
         }
 
         /// <summary> Azure Policy and Machine Configuration service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationInformation"/> instance for mocking. </returns>
-        public static GuestConfigurationInformation GuestConfigurationInformation(ManagedOpsEnablementStatus enablementStatus = default, ErrorDetails errorDetails = default)
+        /// <returns> A new <see cref="Models.ManagedOpsGuestConfigurationInformation"/> instance for mocking. </returns>
+        public static ManagedOpsGuestConfigurationInformation ManagedOpsGuestConfigurationInformation(ManagedOpsEnablementStatus enablementStatus = default, ManagedOpsErrorDetails errorDetails = default)
         {
-            return new GuestConfigurationInformation(enablementStatus, errorDetails, default);
+            return new ManagedOpsGuestConfigurationInformation(enablementStatus, errorDetails, default);
         }
 
         /// <summary> Defender for Servers service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
-        /// <returns> A new <see cref="Models.DefenderForServersInformation"/> instance for mocking. </returns>
-        public static DefenderForServersInformation DefenderForServersInformation(ManagedOpsEnablementStatus enablementStatus = default, ErrorDetails errorDetails = default)
+        /// <returns> A new <see cref="Models.ManagedOpsDefenderForServersInformation"/> instance for mocking. </returns>
+        public static ManagedOpsDefenderForServersInformation ManagedOpsDefenderForServersInformation(ManagedOpsEnablementStatus enablementStatus = default, ManagedOpsErrorDetails errorDetails = default)
         {
-            return new DefenderForServersInformation(enablementStatus, errorDetails, default);
+            return new ManagedOpsDefenderForServersInformation(enablementStatus, errorDetails, default);
         }
 
         /// <summary> Defender Cloud Security Posture Management (CSPM) service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
-        /// <returns> A new <see cref="Models.DefenderCspmInformation"/> instance for mocking. </returns>
-        public static DefenderCspmInformation DefenderCspmInformation(ManagedOpsEnablementStatus enablementStatus = default, ErrorDetails errorDetails = default)
+        /// <returns> A new <see cref="Models.ManagedOpsDefenderCspmInformation"/> instance for mocking. </returns>
+        public static ManagedOpsDefenderCspmInformation ManagedOpsDefenderCspmInformation(ManagedOpsEnablementStatus enablementStatus = default, ManagedOpsErrorDetails errorDetails = default)
         {
-            return new DefenderCspmInformation(enablementStatus, errorDetails, default);
+            return new ManagedOpsDefenderCspmInformation(enablementStatus, errorDetails, default);
         }
 
         /// <param name="managedOpUpdateDesiredConfiguration"> Desired configuration input by the user. </param>

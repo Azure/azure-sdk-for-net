@@ -11,25 +11,25 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ManagedOps.Models
 {
     /// <summary> Details of an error encountered during enabling a service. </summary>
-    public partial class ErrorDetails
+    public partial class ManagedOpsErrorDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ErrorDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ManagedOpsErrorDetails"/>. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Detailed error message. </param>
-        internal ErrorDetails(string code, string message)
+        internal ManagedOpsErrorDetails(string code, string message)
         {
             Code = code;
             Message = message;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ErrorDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ManagedOpsErrorDetails"/>. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Detailed error message. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ErrorDetails(string code, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedOpsErrorDetails(string code, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Code = code;
             Message = message;

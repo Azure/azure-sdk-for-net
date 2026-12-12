@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
             }
             ResourceIdentifier dcrId = default;
             ManagedOpsEnablementStatus enablementStatus = default;
-            ErrorDetails errorDetails = default;
+            ManagedOpsErrorDetails errorDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     {
                         continue;
                     }
-                    errorDetails = ErrorDetails.DeserializeErrorDetails(prop.Value, options);
+                    errorDetails = ManagedOpsErrorDetails.DeserializeManagedOpsErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

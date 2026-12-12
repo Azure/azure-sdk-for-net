@@ -13,57 +13,57 @@ using Azure.ResourceManager.ManagedOps;
 
 namespace Azure.ResourceManager.ManagedOps.Models
 {
-    /// <summary> Defender for Servers service information. </summary>
-    public partial class DefenderForServersInformation : IJsonModel<DefenderForServersInformation>
+    /// <summary> Defender Cloud Security Posture Management (CSPM) service information. </summary>
+    public partial class ManagedOpsDefenderCspmInformation : IJsonModel<ManagedOpsDefenderCspmInformation>
     {
-        /// <summary> Initializes a new instance of <see cref="DefenderForServersInformation"/> for deserialization. </summary>
-        internal DefenderForServersInformation()
+        /// <summary> Initializes a new instance of <see cref="ManagedOpsDefenderCspmInformation"/> for deserialization. </summary>
+        internal ManagedOpsDefenderCspmInformation()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DefenderForServersInformation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ManagedOpsDefenderCspmInformation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderForServersInformation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedOpsDefenderCspmInformation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDefenderForServersInformation(document.RootElement, options);
+                        return DeserializeManagedOpsDefenderCspmInformation(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DefenderForServersInformation)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ManagedOpsDefenderCspmInformation)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderForServersInformation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedOpsDefenderCspmInformation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerManagedOpsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DefenderForServersInformation)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ManagedOpsDefenderCspmInformation)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DefenderForServersInformation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ManagedOpsDefenderCspmInformation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DefenderForServersInformation IPersistableModel<DefenderForServersInformation>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ManagedOpsDefenderCspmInformation IPersistableModel<ManagedOpsDefenderCspmInformation>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DefenderForServersInformation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ManagedOpsDefenderCspmInformation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DefenderForServersInformation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ManagedOpsDefenderCspmInformation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderForServersInformation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedOpsDefenderCspmInformation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DefenderForServersInformation)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ManagedOpsDefenderCspmInformation)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("enablementStatus"u8);
             writer.WriteStringValue(EnablementStatus.ToString());
@@ -105,31 +105,31 @@ namespace Azure.ResourceManager.ManagedOps.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DefenderForServersInformation IJsonModel<DefenderForServersInformation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ManagedOpsDefenderCspmInformation IJsonModel<ManagedOpsDefenderCspmInformation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DefenderForServersInformation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ManagedOpsDefenderCspmInformation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderForServersInformation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ManagedOpsDefenderCspmInformation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DefenderForServersInformation)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ManagedOpsDefenderCspmInformation)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDefenderForServersInformation(document.RootElement, options);
+            return DeserializeManagedOpsDefenderCspmInformation(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static DefenderForServersInformation DeserializeDefenderForServersInformation(JsonElement element, ModelReaderWriterOptions options)
+        internal static ManagedOpsDefenderCspmInformation DeserializeManagedOpsDefenderCspmInformation(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             ManagedOpsEnablementStatus enablementStatus = default;
-            ErrorDetails errorDetails = default;
+            ManagedOpsErrorDetails errorDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     {
                         continue;
                     }
-                    errorDetails = ErrorDetails.DeserializeErrorDetails(prop.Value, options);
+                    errorDetails = ManagedOpsErrorDetails.DeserializeManagedOpsErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DefenderForServersInformation(enablementStatus, errorDetails, additionalBinaryDataProperties);
+            return new ManagedOpsDefenderCspmInformation(enablementStatus, errorDetails, additionalBinaryDataProperties);
         }
     }
 }

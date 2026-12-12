@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedOpsAzureMonitorInformation(ResourceIdentifier dcrId, ManagedOpsEnablementStatus enablementStatus, ErrorDetails errorDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedOpsAzureMonitorInformation(ResourceIdentifier dcrId, ManagedOpsEnablementStatus enablementStatus, ManagedOpsErrorDetails errorDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DcrId = dcrId;
             EnablementStatus = enablementStatus;
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.ManagedOps.Models
         public ManagedOpsEnablementStatus EnablementStatus { get; }
 
         /// <summary> Optional error message if the service is in Failed state. </summary>
-        public ErrorDetails ErrorDetails { get; }
+        public ManagedOpsErrorDetails ErrorDetails { get; }
     }
 }

@@ -5,10 +5,10 @@
 ### Features Added
 
 - Updated the default API version for `Microsoft.ManagedOps` to `2026-01-06-preview`.
-- Added `ErrorDetails` and exposed `ErrorDetails` on service information models (`ManagedOpsAzureMonitorInformation`, `ManagedOpsChangeTrackingInformation`, `UpdateManagerInformation`, `GuestConfigurationInformation`, `DefenderForServersInformation`, and `DefenderCspmInformation`).
+- Added `ManagedOpsErrorDetails` and exposed `ErrorDetails` on service information models (`ManagedOpsAzureMonitorInformation`, `ManagedOpsChangeTrackingInformation`, `ManagedOpsUpdateManagerInformation`, `ManagedOpsGuestConfigurationInformation`, `ManagedOpsDefenderForServersInformation`, and `ManagedOpsDefenderCspmInformation`).
 - Added `ManagedOpsProvisioningState.Accepted`.
 - Added `ManagedOpsSkuName` and `ManagedOpsSkuTier` extensible enums, public constructor `ManagedOpsSku(ManagedOpsSkuName, ManagedOpsSkuTier)`, and setter on `ManagedOpsProperties.Sku`.
-- Exposed `UpdateManagerInformation`, `GuestConfigurationInformation`, `DefenderForServersInformation`, and `DefenderCspmInformation` publicly and added corresponding factory methods on `ArmManagedOpsModelFactory`.
+- Exposed `ManagedOpsUpdateManagerInformation`, `ManagedOpsGuestConfigurationInformation`, `ManagedOpsDefenderForServersInformation`, and `ManagedOpsDefenderCspmInformation` publicly and added corresponding factory methods on `ArmManagedOpsModelFactory`.
 
 ### Other Changes
 
