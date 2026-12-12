@@ -3960,13 +3960,6 @@ namespace Azure.ResourceManager.Hci.Models
                 default);
         }
 
-        /// <param name="capacitySettingPatchAppliedPolicy"> Updated placement policy to apply to capacity calculations. </param>
-        /// <returns> A new <see cref="Models.HciClusterCapacitySettingPatch"/> instance for mocking. </returns>
-        public static HciClusterCapacitySettingPatch HciClusterCapacitySettingPatch(AppliedCapacityPolicy capacitySettingPatchAppliedPolicy = default)
-        {
-            return new HciClusterCapacitySettingPatch(capacitySettingPatchAppliedPolicy is null ? default : new CapacitySettingPatchProperties(capacitySettingPatchAppliedPolicy, default), default);
-        }
-
         /// <summary> Details of a particular GPU in an EdgeMachine. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>

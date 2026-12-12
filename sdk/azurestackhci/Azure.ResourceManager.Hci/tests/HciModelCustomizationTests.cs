@@ -82,6 +82,21 @@ namespace Azure.ResourceManager.Hci.Tests
         }
 
         [Test]
+        public void ArmHciModelFactoryHciClusterCapacitySettingPatchUsesAppliedPolicyParameter()
+        {
+            HciClusterCapacitySettingPatch emptyPatch = ArmHciModelFactory.HciClusterCapacitySettingPatch(appliedPolicy: null);
+            Assert.That(emptyPatch.AppliedPolicy, Is.Null);
+
+            var policy = new AppliedCapacityPolicy
+            {
+                CpuOvercommitRatio = 2.0f,
+                FailureDomainReservationCount = 1,
+            };
+            HciClusterCapacitySettingPatch patch = ArmHciModelFactory.HciClusterCapacitySettingPatch(appliedPolicy: policy);
+            Assert.That(patch.AppliedPolicy, Is.SameAs(policy));
+        }
+
+        [Test]
         public void DecimalStringEncodedGpuNumericPropertiesPreserveWireFormat()
         {
             string groupJson = """{"type":"NVIDIA A16","mode":"GPUP","partitionSizeInMB":"4096","totalAssignableGpuCount":"4","reservedAssignableGpuCount":"1","consumedAssignableGpuCount":"2","totalPartitionableGpuCount":"8","reservedPartitionableGpuCount":"2","consumedPartitionableGpuCount":"3"}""";
