@@ -291,12 +291,8 @@ namespace Azure.ResourceManager.CostManagement.PriceEstimation.Mocking
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="operationId"> The operation identifier from the estimatePrices Location header. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<PriceEstimateResult>> GetEstimatePricesOperationResultAsync(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
+        internal virtual async Task<ArmOperation<PriceEstimateResult>> GetEstimatePricesOperationResultAsync(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = PriceEstimationOperationsClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.GetEstimatePricesOperationResult");
             scope.Start();
             try
@@ -352,12 +348,8 @@ namespace Azure.ResourceManager.CostManagement.PriceEstimation.Mocking
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="operationId"> The operation identifier from the estimatePrices Location header. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<PriceEstimateResult> GetEstimatePricesOperationResult(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
+        internal virtual ArmOperation<PriceEstimateResult> GetEstimatePricesOperationResult(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
             using DiagnosticScope scope = PriceEstimationOperationsClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.GetEstimatePricesOperationResult");
             scope.Start();
             try

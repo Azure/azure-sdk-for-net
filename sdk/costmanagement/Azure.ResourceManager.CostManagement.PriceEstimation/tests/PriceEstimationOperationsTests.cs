@@ -125,23 +125,56 @@ namespace Azure.ResourceManager.CostManagement.PriceEstimation.Tests
         }
 
         [Test]
-        public async Task ExistingOperationResultCanBeRetrievedWithoutPostingAgain()
+        public async Task EstimatePricesOperationCanBeRehydratedWithoutPostingAgain()
         {
-            var transport = new MockTransport(new MockResponse(200).SetContent(ResultJson));
-            var client = CreateClient(transport);
-            var operation = await client.GetEstimatePricesOperationResultAsync(WaitUntil.Completed, "operation-1");
-            Assert.That(operation.HasCompleted, Is.True);
-            Assert.That(operation.Value.Currency, Is.EqualTo("USD"));
-            Assert.That(transport.Requests.Count, Is.EqualTo(1));
-            Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Get));
-            Assert.That(transport.SingleRequest.Uri.ToUri().AbsoluteUri, Is.EqualTo(PollingUri));
+            var startTransport = new MockTransport(PendingResponse());
+            var startClient = CreateClient(startTransport);
+            var originalOperation = await startClient.EstimatePricesAsync(WaitUntil.Started, CreateContent());
+            var rehydrationToken = originalOperation.GetRehydrationToken();
+            Assert.That(rehydrationToken.HasValue, Is.True);
+            Assert.That(startTransport.Requests.Count, Is.EqualTo(1));
+            Assert.That(startTransport.SingleRequest.Method, Is.EqualTo(RequestMethod.Post));
+
+            var resumeTransport = new MockTransport(
+                PendingResponse(),
+                new MockResponse(200).SetContent(ResultJson));
+            var resumeArmClient = CreateArmClient(resumeTransport);
+            ArmOperation<PriceEstimateResult> rehydratedOperation = IsAsync
+                ? await ArmOperation.RehydrateAsync<PriceEstimateResult>(resumeArmClient, rehydrationToken.Value)
+                : ArmOperation.Rehydrate<PriceEstimateResult>(resumeArmClient, rehydrationToken.Value);
+
+            Assert.That(rehydratedOperation.HasCompleted, Is.False);
+            if (IsAsync)
+            {
+                await rehydratedOperation.WaitForCompletionAsync();
+            }
+            else
+            {
+                rehydratedOperation.WaitForCompletion();
+            }
+
+            Assert.That(rehydratedOperation.HasCompleted, Is.True);
+            Assert.That(rehydratedOperation.HasValue, Is.True);
+            Assert.That(rehydratedOperation.Value.Currency, Is.EqualTo("USD"));
+            Assert.That(rehydratedOperation.Value.PricingEffectiveOn, Is.EqualTo(new DateTimeOffset(2026, 10, 1, 0, 0, 0, TimeSpan.Zero)));
+            Assert.That(resumeTransport.Requests.Count, Is.EqualTo(2));
+            for (int index = 0; index < resumeTransport.Requests.Count; index++)
+            {
+                Assert.That(resumeTransport.Requests[index].Method, Is.EqualTo(RequestMethod.Get));
+                Assert.That(resumeTransport.Requests[index].Uri.ToUri().AbsoluteUri, Is.EqualTo(PollingUri));
+            }
+        }
+
+        private static ArmClient CreateArmClient(MockTransport transport)
+        {
+            var options = new ArmClientOptions { Transport = transport };
+            options.Retry.MaxRetries = 0;
+            return new ArmClient(new MockCredential(), SubscriptionId, options);
         }
 
         private MockableCostManagementPriceEstimationSubscriptionResource CreateClient(MockTransport transport)
         {
-            var options = new ArmClientOptions { Transport = transport };
-            options.Retry.MaxRetries = 0;
-            var armClient = new ArmClient(new MockCredential(), SubscriptionId, options);
+            var armClient = CreateArmClient(transport);
             return InstrumentClient(new MockableCostManagementPriceEstimationSubscriptionResource(
                 armClient, new ResourceIdentifier("/subscriptions/" + SubscriptionId)));
         }
