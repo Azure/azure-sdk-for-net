@@ -15,16 +15,16 @@ internal class ResourceIdentifierJsonConverter : JsonConverter<ResourceIdentifie
     {
         if (reader.TokenType == JsonTokenType.Null)
         {
-            return null;
+            return null!;
         }
 
-        string value = reader.GetString();
-        return value == null ? null : new ResourceIdentifier(value);
+        string? value = reader.GetString();
+        return value == null ? null! : new ResourceIdentifier(value);
     }
 
     public override void Write(Utf8JsonWriter writer, ResourceIdentifier value, JsonSerializerOptions options)
     {
-        if (value == null)
+        if (value is null)
         {
             writer.WriteNullValue();
         }
