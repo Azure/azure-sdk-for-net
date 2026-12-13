@@ -13,7 +13,7 @@ namespace Azure.Core
     /// An Azure Resource Manager resource identifier.
     /// </summary>
     [JsonConverter(typeof(ResourceIdentifierJsonConverter))]
-    [TypeConverter(typeof(ResourceIdentifierTypeConverter))]     
+    [TypeConverter(typeof(ResourceIdentifierTypeConverter))]
     public sealed class ResourceIdentifier : IEquatable<ResourceIdentifier>, IComparable<ResourceIdentifier>
     {
         private enum SpecialType
