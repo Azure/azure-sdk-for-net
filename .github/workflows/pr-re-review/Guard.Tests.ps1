@@ -1066,6 +1066,18 @@ Describe 'Re-review prompt' {
         $script:PromptBody | Should -Match '\bpull_request_read\b'
     }
 
+    It 'uses offline pinned source for context and omitted listings, never a gateway ref or current main' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match 'source\.json'
+        $step1 | Should -Match 'source\.git show ''refs/review/head:'
+        $step1 | Should -Match 'refs/review/base'
+        $step1 | Should -Match 'every target framework''s API listing'
+        $step1 | Should -Match 'Do not use `get_file_contents`, raw URLs, or network Git commands'
+        $step1 | Should -Match 'required context cannot be read, call `report_incomplete`'
+        [regex]::Matches($script:PromptBody, '\bget_file_contents\b').Count | Should -Be 1
+        $script:PromptBody | Should -Match 'Read source only from the exported head and base trees'
+    }
+
     It 'discloses filtered conversation comments and reviews even when their requests succeed' {
         $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
         $step1 | Should -Match 'Inspect every `get_comments` and `get_reviews` response.*including successful responses'

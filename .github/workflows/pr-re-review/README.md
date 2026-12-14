@@ -21,7 +21,8 @@ gh workflow run pr-re-review.lock.yml --repo Azure/azure-sdk-for-net --ref <bran
 
 - **Changed files:** the patches come from GitHub's comparison of `base_sha...head_sha`, which is the pull request's diff at that head. GitHub lists at most 300 files for a comparison, so a replay fails rather than review a partial list.
 - **Review history:** `history/` beside the patches holds the review threads and reviews that were public at the cutoff, and `conversation-comments.json` holds the conversation comments from then. The prompt tells the agent to read them instead of the live pull request, and to read code only at the replayed commits.
-- **Conversation comments:** a live run gets `conversation-comments.json` too, because the MCP gateway's integrity filter blocks `issue_read get_comments` whenever one comment's author is below its `approved` level, and most pull requests have a comment from a bot it doesn't trust. Like the gateway, the file keeps the text only of comments by GitHub's own bots, owners, members, collaborators, and people with write access, and lists the others by author and link.
+- **Conversation comments:** a live run gets `conversation-comments.json` too. Like the gateway, the exporter trusts GitHub's built-in bots and this workflow's three configured additional bots, owners, members, collaborators, and people with write access. It lists other comments by identifier, author, and link without their bodies, and the review discloses them. Gateway filter mode can also remove items from otherwise successful responses.
+- **Source context:** live runs and replays get `source.json` and an offline bare repository, `source.git`, containing complete trees at the exact head and event-base commits. The exporter fetches both commits together, with depth one and without a blob filter, so unchanged objects are shared but no later fetch is needed. It checks out no PR files, runs no PR code or hooks, and stores no credentials or remote. The agent reads blobs with `git --git-dir=/tmp/gh-aw/pr-review-input/source.git show 'refs/review/head:<path>'` (or `refs/review/base` for a base comparison), never from current main. This includes surrounding code and all API listings; only the selected framework's patch is a mandatory Step 3 read. Source export adds download and disk costs but does not expand the mandatory patch read set, and the size gate does not fetch these optional context trees.
 - **Package pins:** `dependency-report.md` beside the patches comes from the replayed commits and the dev feed's metadata for the exact pinned versions, which doesn't change, so a replay gets the report a live run at that head would have, unless a pinned version reached the feed after the cutoff.
 - **Publishing:** nothing is published. A replay's safe outputs are staged, so `Process Safe Outputs` previews them instead of calling GitHub, and the live guard is skipped. `Evaluate the replayed re-review` records how the publication guard judged the run, and fails the job if the compiled workflow does not stage `Process Safe Outputs` for `workflow_dispatch`. Otherwise a replay ends green whatever its outcome, so read the outcome from the result.
 
@@ -93,7 +94,9 @@ Step 2 still verifies every concern against current code.
 `azure-sdk-automation[bot]` remains deliberately untrusted.
 
 The agent reads `conversation-comments.json` first, preserving main's export-time
-integrity policy, and discloses every withheld comment's identifier and link.
+integrity checks with the same three additional bot exceptions as the gateway,
+and discloses every withheld comment's identifier and link. A regression test
+exports a comment from every configured gateway bot to keep the policies aligned.
 It calls `get_comments` only when that export is missing. The agent also records
 every item named by filtering notices from fallback `get_comments` calls and
 `get_reviews`, including successful responses, and reads all returned items.
@@ -105,6 +108,14 @@ identifier) and the tool's reason, and states their concerns were not verified.
 There is no single-comment retry or additional author trust. Review-thread history
 and changed-file coverage remain required; other read failures still make the
 re-review incomplete.
+
+Gateway v0.5.10 assigns arbitrary SHA-pinned file reads insufficient integrity.
+Do not work around this by omitting the ref: that reads today's default branch,
+not necessarily the target head, and contaminates historical replays. The trusted
+exporter supplies the offline source repository instead, failing the run if it
+cannot fetch or verify the pinned commits. The prompt forbids network source
+reads, checking out PR source, or executing its contents. A missing snapshot,
+revision mismatch, or unavailable required context makes the review incomplete.
 
 An approving pull request review is not the guard's `approved` integrity level.
 Moving a branch out of a fork does not fix response-envelope classification either.
