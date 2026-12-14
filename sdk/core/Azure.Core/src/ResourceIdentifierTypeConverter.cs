@@ -7,8 +7,9 @@ using System.Globalization;
 
 namespace Azure.Core
 {
-    // TypeConverter for ResourceIdentifier so values that are not valid ARM
-    // resource IDs (for example, placeholders) round-trip as plain strings.
+    // Lets serializers that honour TypeConverter (for example Newtonsoft.Json) treat a
+    // ResourceIdentifier as its string value instead of evaluating its derived
+    // properties, which throw for non-ARM values such as "api://...".
     internal class ResourceIdentifierTypeConverter : TypeConverter
     {
         public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
