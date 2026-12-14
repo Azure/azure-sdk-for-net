@@ -9,24 +9,24 @@ using System.Linq;
 namespace Azure.AI.Projects
 {
     /// <summary> Paged collection of Connection items. </summary>
-    internal partial class PagedConnection
+    internal partial class PagedAIProjectConnection
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedConnection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedAIProjectConnection"/>. </summary>
         /// <param name="value"> The Connection items on this page. </param>
-        internal PagedConnection(IEnumerable<AIProjectConnection> value)
+        internal PagedAIProjectConnection(IEnumerable<AIProjectConnection> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedConnection"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedAIProjectConnection"/>. </summary>
         /// <param name="value"> The Connection items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="clientRequestId"> An opaque, globally-unique, client-generated string identifier for the request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedConnection(IList<AIProjectConnection> value, Uri nextLink, string clientRequestId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedAIProjectConnection(IList<AIProjectConnection> value, Uri nextLink, string clientRequestId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
