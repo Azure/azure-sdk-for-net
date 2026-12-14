@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="EnablementStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EnablementStatus?(string value) => value == null ? null : new EnablementStatus(value);
+        public static implicit operator EnablementStatus?(string value) => value == null ? (EnablementStatus?)null : new EnablementStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

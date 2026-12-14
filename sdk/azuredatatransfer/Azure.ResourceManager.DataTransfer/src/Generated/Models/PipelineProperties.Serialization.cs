@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 writer.WritePropertyName("connections"u8);
                 writer.WriteStartArray();
-                foreach (ReadPipelineConnection item in Connections)
+                foreach (PipelineConnection item in Connections)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 writer.WritePropertyName("subscribers"u8);
                 writer.WriteStartArray();
-                foreach (Subscriber item in Subscribers)
+                foreach (PipelineSubscriber item in Subscribers)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -110,31 +110,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
-            }
-            if (Optional.IsCollectionDefined(Policies))
-            {
-                writer.WritePropertyName("policies"u8);
-                writer.WriteStartArray();
-                foreach (string item in Policies)
-                {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    writer.WriteStringValue(item);
-                }
-                writer.WriteEndArray();
-            }
-            if (Optional.IsCollectionDefined(FlowTypes))
-            {
-                writer.WritePropertyName("flowTypes"u8);
-                writer.WriteStartArray();
-                foreach (FlowType item in FlowTypes)
-                {
-                    writer.WriteStringValue(item.ToString());
-                }
-                writer.WriteEndArray();
             }
             if (Optional.IsCollectionDefined(DisabledFlowTypes))
             {
@@ -146,11 +121,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(DisabledDataClass))
+            if (Optional.IsCollectionDefined(DisabledDataClasses))
             {
                 writer.WritePropertyName("disabledDataClass"u8);
                 writer.WriteStartArray();
-                foreach (DataClass item in DisabledDataClass)
+                foreach (DataClass item in DisabledDataClasses)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -215,13 +190,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
             }
             string remoteCloud = default;
             string displayName = default;
-            IReadOnlyList<ReadPipelineConnection> connections = default;
-            IList<Subscriber> subscribers = default;
+            IReadOnlyList<PipelineConnection> connections = default;
+            IList<PipelineSubscriber> subscribers = default;
             ProvisioningState? provisioningState = default;
-            IList<string> policies = default;
-            IList<FlowType> flowTypes = default;
             IList<FlowType> disabledFlowTypes = default;
-            IList<DataClass> disabledDataClass = default;
+            IList<DataClass> disabledDataClasses = default;
             string quarantineDownloadStorageAccount = default;
             string quarantineDownloadStorageContainer = default;
             PipelineStatus? status = default;
@@ -244,10 +217,10 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    List<ReadPipelineConnection> array = new List<ReadPipelineConnection>();
+                    List<PipelineConnection> array = new List<PipelineConnection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReadPipelineConnection.DeserializeReadPipelineConnection(item, options));
+                        array.Add(PipelineConnection.DeserializePipelineConnection(item, options));
                     }
                     connections = array;
                     continue;
@@ -258,10 +231,10 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    List<Subscriber> array = new List<Subscriber>();
+                    List<PipelineSubscriber> array = new List<PipelineSubscriber>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Subscriber.DeserializeSubscriber(item, options));
+                        array.Add(PipelineSubscriber.DeserializePipelineSubscriber(item, options));
                     }
                     subscribers = array;
                     continue;
@@ -273,41 +246,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
                         continue;
                     }
                     provisioningState = new ProvisioningState(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("policies"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<string> array = new List<string>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
-                    }
-                    policies = array;
-                    continue;
-                }
-                if (prop.NameEquals("flowTypes"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<FlowType> array = new List<FlowType>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(new FlowType(item.GetString()));
-                    }
-                    flowTypes = array;
                     continue;
                 }
                 if (prop.NameEquals("disabledFlowTypes"u8))
@@ -335,7 +273,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         array.Add(new DataClass(item.GetString()));
                     }
-                    disabledDataClass = array;
+                    disabledDataClasses = array;
                     continue;
                 }
                 if (prop.NameEquals("quarantineDownloadStorageAccount"u8))
@@ -365,13 +303,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
             return new PipelineProperties(
                 remoteCloud,
                 displayName,
-                connections ?? new ChangeTrackingList<ReadPipelineConnection>(),
-                subscribers ?? new ChangeTrackingList<Subscriber>(),
+                connections ?? new ChangeTrackingList<PipelineConnection>(),
+                subscribers ?? new ChangeTrackingList<PipelineSubscriber>(),
                 provisioningState,
-                policies ?? new ChangeTrackingList<string>(),
-                flowTypes ?? new ChangeTrackingList<FlowType>(),
                 disabledFlowTypes ?? new ChangeTrackingList<FlowType>(),
-                disabledDataClass ?? new ChangeTrackingList<DataClass>(),
+                disabledDataClasses ?? new ChangeTrackingList<DataClass>(),
                 quarantineDownloadStorageAccount,
                 quarantineDownloadStorageContainer,
                 status,

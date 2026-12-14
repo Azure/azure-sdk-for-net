@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="TransferRole"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TransferRole?(string value) => value == null ? null : new TransferRole(value);
+        public static implicit operator TransferRole?(string value) => value == null ? (TransferRole?)null : new TransferRole(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

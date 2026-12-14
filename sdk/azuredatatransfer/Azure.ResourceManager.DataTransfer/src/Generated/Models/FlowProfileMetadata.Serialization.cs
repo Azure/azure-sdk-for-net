@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             string pipeline = default;
             string name = default;
             DataClassType replicationScenario = default;
-            string flowProfileId = default;
+            Guid flowProfileId = default;
             FlowProfileStatus status = default;
             string description = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("flowProfileId"u8))
                 {
-                    flowProfileId = prop.Value.GetString();
+                    flowProfileId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("status"u8))

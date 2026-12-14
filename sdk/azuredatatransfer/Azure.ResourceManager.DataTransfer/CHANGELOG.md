@@ -4,8 +4,4 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Initial release of `Azure.ResourceManager.DataTransfer`, supporting API version `2026-06-29-preview`.

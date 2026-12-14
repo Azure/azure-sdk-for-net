@@ -13,8 +13,7 @@ using Azure.ResourceManager.DataTransfer;
 
 namespace Azure.ResourceManager.DataTransfer.Models
 {
-    /// <summary> The ListParameterBody. </summary>
-    public partial class ListParameterBody : IJsonModel<ListParameterBody>
+    internal partial class ListParameterBody : IJsonModel<ListParameterBody>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

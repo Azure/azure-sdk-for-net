@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataTransfer
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageTransferFlowData, StorageTransferFlowResource>(new StorageTransferFlowDataAsyncCollectionResultOfT(_storageTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StorageTransferFlowCollection.GetAll"), data => new StorageTransferFlowResource(Client, data));
+            return new AsyncPageableWrapper<StorageTransferFlowData, StorageTransferFlowResource>(new StorageTransferFlows.GetByResourceGroupAsyncCollectionResultOfT(_storageTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StorageTransferFlowCollection.GetAll"), data => new StorageTransferFlowResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DataTransfer
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageTransferFlowData, StorageTransferFlowResource>(new StorageTransferFlowDataCollectionResultOfT(_storageTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StorageTransferFlowCollection.GetAll"), data => new StorageTransferFlowResource(Client, data));
+            return new PageableWrapper<StorageTransferFlowData, StorageTransferFlowResource>(new StorageTransferFlows.GetByResourceGroupCollectionResultOfT(_storageTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StorageTransferFlowCollection.GetAll"), data => new StorageTransferFlowResource(Client, data));
         }
 
         /// <summary>

@@ -26,12 +26,8 @@ namespace Azure.ResourceManager.DataTransfer.Models
         {
             Pipeline = pipeline;
             ForceDisabledStatus = new ChangeTrackingList<ForceDisabledStatus>();
-            FlowTypes = new ChangeTrackingList<FlowType>();
-            FlowProfileList = new ChangeTrackingList<FlowProfileMetadata>();
+            FlowProfiles = new ChangeTrackingList<FlowProfileMetadata>();
             SecondaryContacts = new ChangeTrackingList<string>();
-            Policies = new ChangeTrackingList<string>();
-            Schemas = new ChangeTrackingList<Schema>();
-            SchemaUris = new ChangeTrackingList<Uri>();
             Tags = new ChangeTrackingDictionary<string, string>();
             Location = location;
         }
@@ -46,19 +42,15 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="statusReason"> Reason for status. </param>
         /// <param name="linkStatus"> Link status of the current connection. </param>
         /// <param name="linkedConnectionId"> Resource ID of the linked connection. </param>
-        /// <param name="flowTypes"> The flow types being requested for this connection. This FlowType property has reached end of life support starting version 2025-05-30-preview. Please create a FlowProfile resource instead. </param>
-        /// <param name="flowProfileList"> Provides a list of FlowProfiles . </param>
+        /// <param name="flowProfiles"> Provides a list of FlowProfiles . </param>
         /// <param name="requirementId"> Requirement ID of the connection. </param>
         /// <param name="remoteSubscriptionId"> Subscription ID to link cloud subscriptions together. </param>
         /// <param name="approver"> Approver of this connection request. </param>
         /// <param name="pin"> PIN to link requests together. </param>
-        /// <param name="dateSubmitted"> The timestamp that this connection request was submitted at. </param>
+        /// <param name="submittedOn"> The timestamp that this connection request was submitted at. </param>
         /// <param name="primaryContact"> The primary contact for this connection request. </param>
         /// <param name="secondaryContacts"> The secondary contacts for this connection request. </param>
         /// <param name="provisioningState"> Provisioning state of the connection. </param>
-        /// <param name="policies"> The policies for this connection. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schemas"> The schemas for this connection. The schemas property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schemaUris"> The schema URIs for this connection. The schemaUris property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
         /// <param name="apiHostname"> Hostname specific to API Flows. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -67,7 +59,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="type"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PendingConnection(string subscriptionId, string pipeline, Direction? direction, string justification, ConnectionStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string statusReason, LinkStatus? linkStatus, string linkedConnectionId, IList<FlowType> flowTypes, IList<FlowProfileMetadata> flowProfileList, string requirementId, string remoteSubscriptionId, string approver, string pin, DateTimeOffset? dateSubmitted, string primaryContact, IList<string> secondaryContacts, ProvisioningState? provisioningState, IList<string> policies, IList<Schema> schemas, IList<Uri> schemaUris, string apiHostname, IDictionary<string, string> tags, AzureLocation location, ResourceIdentifier id, string name, ResourceType? @type, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PendingConnection(string subscriptionId, string pipeline, DataTransferDirection? direction, string justification, ConnectionStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string statusReason, LinkStatus? linkStatus, ResourceIdentifier linkedConnectionId, IList<FlowProfileMetadata> flowProfiles, string requirementId, string remoteSubscriptionId, string approver, string pin, DateTimeOffset? submittedOn, string primaryContact, IList<string> secondaryContacts, ProvisioningState? provisioningState, string apiHostname, IDictionary<string, string> tags, AzureLocation location, ResourceIdentifier id, string name, ResourceType? @type, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SubscriptionId = subscriptionId;
             Pipeline = pipeline;
@@ -78,19 +70,15 @@ namespace Azure.ResourceManager.DataTransfer.Models
             StatusReason = statusReason;
             LinkStatus = linkStatus;
             LinkedConnectionId = linkedConnectionId;
-            FlowTypes = flowTypes;
-            FlowProfileList = flowProfileList;
+            FlowProfiles = flowProfiles;
             RequirementId = requirementId;
             RemoteSubscriptionId = remoteSubscriptionId;
             Approver = approver;
             Pin = pin;
-            DateSubmitted = dateSubmitted;
+            SubmittedOn = submittedOn;
             PrimaryContact = primaryContact;
             SecondaryContacts = secondaryContacts;
             ProvisioningState = provisioningState;
-            Policies = policies;
-            Schemas = schemas;
-            SchemaUris = schemaUris;
             ApiHostname = apiHostname;
             Tags = tags;
             Location = location;
@@ -108,7 +96,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string Pipeline { get; }
 
         /// <summary> Direction of data movement. </summary>
-        public Direction? Direction { get; }
+        public DataTransferDirection? Direction { get; }
 
         /// <summary> Justification for the connection request. </summary>
         public string Justification { get; }
@@ -126,13 +114,10 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public LinkStatus? LinkStatus { get; }
 
         /// <summary> Resource ID of the linked connection. </summary>
-        public string LinkedConnectionId { get; }
-
-        /// <summary> The flow types being requested for this connection. This FlowType property has reached end of life support starting version 2025-05-30-preview. Please create a FlowProfile resource instead. </summary>
-        public IList<FlowType> FlowTypes { get; }
+        public ResourceIdentifier LinkedConnectionId { get; }
 
         /// <summary> Provides a list of FlowProfiles . </summary>
-        public IList<FlowProfileMetadata> FlowProfileList { get; }
+        public IList<FlowProfileMetadata> FlowProfiles { get; }
 
         /// <summary> Requirement ID of the connection. </summary>
         public string RequirementId { get; }
@@ -147,7 +132,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string Pin { get; }
 
         /// <summary> The timestamp that this connection request was submitted at. </summary>
-        public DateTimeOffset? DateSubmitted { get; }
+        public DateTimeOffset? SubmittedOn { get; }
 
         /// <summary> The primary contact for this connection request. </summary>
         public string PrimaryContact { get; }
@@ -157,15 +142,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Provisioning state of the connection. </summary>
         public ProvisioningState? ProvisioningState { get; }
-
-        /// <summary> The policies for this connection. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public IList<string> Policies { get; }
-
-        /// <summary> The schemas for this connection. The schemas property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public IList<Schema> Schemas { get; }
-
-        /// <summary> The schema URIs for this connection. The schemaUris property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public IList<Uri> SchemaUris { get; }
 
         /// <summary> Hostname specific to API Flows. </summary>
         public string ApiHostname { get; }

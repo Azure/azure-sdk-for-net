@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="LinkStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LinkStatus?(string value) => value == null ? null : new LinkStatus(value);
+        public static implicit operator LinkStatus?(string value) => value == null ? (LinkStatus?)null : new LinkStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

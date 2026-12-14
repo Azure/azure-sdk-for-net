@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="FlowProfileStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FlowProfileStatus?(string value) => value == null ? null : new FlowProfileStatus(value);
+        public static implicit operator FlowProfileStatus?(string value) => value == null ? (FlowProfileStatus?)null : new FlowProfileStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

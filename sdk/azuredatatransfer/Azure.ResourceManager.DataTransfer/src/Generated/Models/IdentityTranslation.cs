@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="IdentityTranslation"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IdentityTranslation?(string value) => value == null ? null : new IdentityTranslation(value);
+        public static implicit operator IdentityTranslation?(string value) => value == null ? (IdentityTranslation?)null : new IdentityTranslation(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

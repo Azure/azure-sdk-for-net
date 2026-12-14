@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.DataTransfer
             return message;
         }
 
-        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
+        internal HttpMessage CreateGetPendingConnectionsRequest(Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.DataTransfer
             return message;
         }
 
-        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
+        internal HttpMessage CreateNextGetPendingConnectionsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -270,7 +270,7 @@ namespace Azure.ResourceManager.DataTransfer
             return message;
         }
 
-        internal HttpMessage CreateGetPendingFlowsListRequest(Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
+        internal HttpMessage CreateGetPendingFlowsRequest(Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.DataTransfer
             return message;
         }
 
-        internal HttpMessage CreateNextGetPendingFlowsListRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
+        internal HttpMessage CreateNextGetPendingFlowsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

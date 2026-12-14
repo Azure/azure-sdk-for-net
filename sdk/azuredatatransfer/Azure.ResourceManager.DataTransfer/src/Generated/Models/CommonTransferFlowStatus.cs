@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="CommonTransferFlowStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommonTransferFlowStatus?(string value) => value == null ? null : new CommonTransferFlowStatus(value);
+        public static implicit operator CommonTransferFlowStatus?(string value) => value == null ? (CommonTransferFlowStatus?)null : new CommonTransferFlowStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

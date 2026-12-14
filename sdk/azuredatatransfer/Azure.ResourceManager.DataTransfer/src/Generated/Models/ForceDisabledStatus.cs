@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="ForceDisabledStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ForceDisabledStatus?(string value) => value == null ? null : new ForceDisabledStatus(value);
+        public static implicit operator ForceDisabledStatus?(string value) => value == null ? (ForceDisabledStatus?)null : new ForceDisabledStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

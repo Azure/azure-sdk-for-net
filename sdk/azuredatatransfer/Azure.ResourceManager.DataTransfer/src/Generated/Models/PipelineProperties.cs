@@ -25,12 +25,10 @@ namespace Azure.ResourceManager.DataTransfer.Models
             Argument.AssertNotNull(remoteCloud, nameof(remoteCloud));
 
             RemoteCloud = remoteCloud;
-            Connections = new ChangeTrackingList<ReadPipelineConnection>();
-            Subscribers = new ChangeTrackingList<Subscriber>();
-            Policies = new ChangeTrackingList<string>();
-            FlowTypes = new ChangeTrackingList<FlowType>();
+            Connections = new ChangeTrackingList<PipelineConnection>();
+            Subscribers = new ChangeTrackingList<PipelineSubscriber>();
             DisabledFlowTypes = new ChangeTrackingList<FlowType>();
-            DisabledDataClass = new ChangeTrackingList<DataClass>();
+            DisabledDataClasses = new ChangeTrackingList<DataClass>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PipelineProperties"/>. </summary>
@@ -39,25 +37,21 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="connections"> Connections associated with pipeline. </param>
         /// <param name="subscribers"> Subscribers of this resource. </param>
         /// <param name="provisioningState"> Provisioning state of the pipeline. </param>
-        /// <param name="policies"> The policies for this pipeline. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="flowTypes"> The flow type for this flow. The flowTypes property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
         /// <param name="disabledFlowTypes"> The flow types that are disabled for this pipeline. </param>
-        /// <param name="disabledDataClass"> The DataClasses that are disabled for this pipeline. </param>
+        /// <param name="disabledDataClasses"> The DataClasses that are disabled for this pipeline. </param>
         /// <param name="quarantineDownloadStorageAccount"> Quarantine Download Storage Account. </param>
         /// <param name="quarantineDownloadStorageContainer"> Quarantine Download Storage Container. </param>
         /// <param name="status"> Status of the current pipeline. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PipelineProperties(string remoteCloud, string displayName, IReadOnlyList<ReadPipelineConnection> connections, IList<Subscriber> subscribers, ProvisioningState? provisioningState, IList<string> policies, IList<FlowType> flowTypes, IList<FlowType> disabledFlowTypes, IList<DataClass> disabledDataClass, string quarantineDownloadStorageAccount, string quarantineDownloadStorageContainer, PipelineStatus? status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PipelineProperties(string remoteCloud, string displayName, IReadOnlyList<PipelineConnection> connections, IList<PipelineSubscriber> subscribers, ProvisioningState? provisioningState, IList<FlowType> disabledFlowTypes, IList<DataClass> disabledDataClasses, string quarantineDownloadStorageAccount, string quarantineDownloadStorageContainer, PipelineStatus? status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RemoteCloud = remoteCloud;
             DisplayName = displayName;
             Connections = connections;
             Subscribers = subscribers;
             ProvisioningState = provisioningState;
-            Policies = policies;
-            FlowTypes = flowTypes;
             DisabledFlowTypes = disabledFlowTypes;
-            DisabledDataClass = disabledDataClass;
+            DisabledDataClasses = disabledDataClasses;
             QuarantineDownloadStorageAccount = quarantineDownloadStorageAccount;
             QuarantineDownloadStorageContainer = quarantineDownloadStorageContainer;
             Status = status;
@@ -71,25 +65,19 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string DisplayName { get; set; }
 
         /// <summary> Connections associated with pipeline. </summary>
-        public IReadOnlyList<ReadPipelineConnection> Connections { get; }
+        public IReadOnlyList<PipelineConnection> Connections { get; }
 
         /// <summary> Subscribers of this resource. </summary>
-        public IList<Subscriber> Subscribers { get; }
+        public IList<PipelineSubscriber> Subscribers { get; }
 
         /// <summary> Provisioning state of the pipeline. </summary>
         public ProvisioningState? ProvisioningState { get; }
-
-        /// <summary> The policies for this pipeline. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public IList<string> Policies { get; }
-
-        /// <summary> The flow type for this flow. The flowTypes property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public IList<FlowType> FlowTypes { get; }
 
         /// <summary> The flow types that are disabled for this pipeline. </summary>
         public IList<FlowType> DisabledFlowTypes { get; }
 
         /// <summary> The DataClasses that are disabled for this pipeline. </summary>
-        public IList<DataClass> DisabledDataClass { get; }
+        public IList<DataClass> DisabledDataClasses { get; }
 
         /// <summary> Quarantine Download Storage Account. </summary>
         public string QuarantineDownloadStorageAccount { get; set; }

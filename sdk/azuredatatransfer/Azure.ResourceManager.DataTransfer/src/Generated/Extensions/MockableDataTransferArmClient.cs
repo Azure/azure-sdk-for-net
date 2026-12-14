@@ -26,40 +26,36 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         {
         }
 
+        /// <summary> Gets an object representing a <see cref="DataTransferConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DataTransferConnectionResource"/> object. </returns>
+        public virtual DataTransferConnectionResource GetDataTransferConnectionResource(ResourceIdentifier id)
+        {
+            return new DataTransferConnectionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="DataTransferFlowResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DataTransferFlowResource"/> object. </returns>
+        public virtual DataTransferFlowResource GetDataTransferFlowResource(ResourceIdentifier id)
+        {
+            return new DataTransferFlowResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="DataTransferPipelineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DataTransferPipelineResource"/> object. </returns>
+        public virtual DataTransferPipelineResource GetDataTransferPipelineResource(ResourceIdentifier id)
+        {
+            return new DataTransferPipelineResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="FlowProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="FlowProfileResource"/> object. </returns>
         public virtual FlowProfileResource GetFlowProfileResource(ResourceIdentifier id)
         {
-            FlowProfileResource.ValidateResourceId(id);
             return new FlowProfileResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="PipelineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PipelineResource"/> object. </returns>
-        public virtual PipelineResource GetPipelineResource(ResourceIdentifier id)
-        {
-            PipelineResource.ValidateResourceId(id);
-            return new PipelineResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ConnectionResource"/> object. </returns>
-        public virtual ConnectionResource GetConnectionResource(ResourceIdentifier id)
-        {
-            ConnectionResource.ValidateResourceId(id);
-            return new ConnectionResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="FlowResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="FlowResource"/> object. </returns>
-        public virtual FlowResource GetFlowResource(ResourceIdentifier id)
-        {
-            FlowResource.ValidateResourceId(id);
-            return new FlowResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="StorageTransferFlowResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -67,7 +63,6 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <returns> Returns a <see cref="StorageTransferFlowResource"/> object. </returns>
         public virtual StorageTransferFlowResource GetStorageTransferFlowResource(ResourceIdentifier id)
         {
-            StorageTransferFlowResource.ValidateResourceId(id);
             return new StorageTransferFlowResource(Client, id);
         }
 
@@ -76,7 +71,6 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <returns> Returns a <see cref="MessagingTransferFlowResource"/> object. </returns>
         public virtual MessagingTransferFlowResource GetMessagingTransferFlowResource(ResourceIdentifier id)
         {
-            MessagingTransferFlowResource.ValidateResourceId(id);
             return new MessagingTransferFlowResource(Client, id);
         }
     }

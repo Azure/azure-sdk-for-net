@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataTransfer
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MessagingTransferFlowData, MessagingTransferFlowResource>(new MessagingTransferFlowDataAsyncCollectionResultOfT(_messagingTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MessagingTransferFlowCollection.GetAll"), data => new MessagingTransferFlowResource(Client, data));
+            return new AsyncPageableWrapper<MessagingTransferFlowData, MessagingTransferFlowResource>(new MessagingTransferFlows.GetByResourceGroupAsyncCollectionResultOfT(_messagingTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MessagingTransferFlowCollection.GetAll"), data => new MessagingTransferFlowResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DataTransfer
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MessagingTransferFlowData, MessagingTransferFlowResource>(new MessagingTransferFlowDataCollectionResultOfT(_messagingTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MessagingTransferFlowCollection.GetAll"), data => new MessagingTransferFlowResource(Client, data));
+            return new PageableWrapper<MessagingTransferFlowData, MessagingTransferFlowResource>(new MessagingTransferFlows.GetByResourceGroupCollectionResultOfT(_messagingTransferFlowsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MessagingTransferFlowCollection.GetAll"), data => new MessagingTransferFlowResource(Client, data));
         }
 
         /// <summary>

@@ -41,9 +41,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Represents standard message-based data, including Azure Service and Event Hub, used in message replication. </summary>
         public static DataClassType Messaging { get; } = new DataClassType(MessagingValue);
 
-        /// <summary> Represents transactional request/response data types from API endpoints. </summary>
-        public static DataClassType API { get; } = new DataClassType(APIValue);
-
         /// <summary> Represents data types that require continuous, real-time streaming replication (e.g., video). </summary>
         public static DataClassType Stream { get; } = new DataClassType(StreamValue);
 
@@ -72,7 +69,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="DataClassType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataClassType?(string value) => value == null ? null : new DataClassType(value);
+        public static implicit operator DataClassType?(string value) => value == null ? (DataClassType?)null : new DataClassType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

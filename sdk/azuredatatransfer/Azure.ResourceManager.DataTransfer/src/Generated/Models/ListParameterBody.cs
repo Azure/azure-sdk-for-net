@@ -7,11 +7,11 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.DataTransfer.Models
 {
-    /// <summary> The ListParameterBody. </summary>
-    public partial class ListParameterBody
+    internal partial class ListParameterBody
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         internal ConnectionIdList Connections { get; set; }
 
         /// <summary> Connection ID to target. </summary>
-        public IList<string> ConnectionsValue
+        public IList<ResourceIdentifier> ConnectionsValue
         {
             get
             {

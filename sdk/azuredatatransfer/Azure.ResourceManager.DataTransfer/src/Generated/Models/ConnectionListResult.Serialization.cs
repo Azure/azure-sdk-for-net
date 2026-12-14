@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ConnectionData item in Value)
+            foreach (DataTransferConnectionData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            IList<ConnectionData> value = default;
+            IList<DataTransferConnectionData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ConnectionData> array = new List<ConnectionData>();
+                    List<DataTransferConnectionData> array = new List<DataTransferConnectionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConnectionData.DeserializeConnectionData(item, options));
+                        array.Add(DataTransferConnectionData.DeserializeDataTransferConnectionData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConnectionListResult(value ?? new ChangeTrackingList<ConnectionData>(), nextLink, additionalBinaryDataProperties);
+            return new ConnectionListResult(value ?? new ChangeTrackingList<DataTransferConnectionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

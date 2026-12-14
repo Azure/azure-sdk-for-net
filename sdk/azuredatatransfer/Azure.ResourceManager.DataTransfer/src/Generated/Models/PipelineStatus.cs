@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="PipelineStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PipelineStatus?(string value) => value == null ? null : new PipelineStatus(value);
+        public static implicit operator PipelineStatus?(string value) => value == null ? (PipelineStatus?)null : new PipelineStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

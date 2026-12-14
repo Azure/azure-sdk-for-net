@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager.DataTransfer;
 using Azure.ResourceManager.Models;
@@ -17,6 +18,767 @@ namespace Azure.ResourceManager.DataTransfer.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmDataTransferModelFactory
     {
+
+        /// <summary> The connection resource definition. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> Properties of connection. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="DataTransfer.DataTransferConnectionData"/> instance for mocking. </returns>
+        public static DataTransferConnectionData DataTransferConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConnectionProperties properties = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataTransferConnectionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                identity,
+                default);
+        }
+
+        /// <summary> Properties of connection. </summary>
+        /// <param name="pipeline"> Pipeline to use to transfer data. </param>
+        /// <param name="direction"> Direction of data movement. </param>
+        /// <param name="justification"> Justification for the connection request. </param>
+        /// <param name="status"> Status of the connection. </param>
+        /// <param name="forceDisabledStatus"> Force disablement status of the current connection. </param>
+        /// <param name="statusReason"> Reason for status. </param>
+        /// <param name="linkStatus"> Link status of the current connection. </param>
+        /// <param name="linkedConnectionId"> Resource ID of the linked connection. </param>
+        /// <param name="flowProfiles"> Provides a list of FlowProfiles . </param>
+        /// <param name="requirementId"> Requirement ID of the connection. </param>
+        /// <param name="remoteSubscriptionId"> Subscription ID to link cloud subscriptions together. </param>
+        /// <param name="approver"> Approver of this connection request. </param>
+        /// <param name="pin"> PIN to link requests together. </param>
+        /// <param name="submittedOn"> The timestamp that this connection request was submitted at. </param>
+        /// <param name="primaryContact"> The primary contact for this connection request. </param>
+        /// <param name="secondaryContacts"> The secondary contacts for this connection request. </param>
+        /// <param name="provisioningState"> Provisioning state of the connection. </param>
+        /// <param name="apiHostname"> Hostname specific to API Flows. </param>
+        /// <returns> A new <see cref="Models.ConnectionProperties"/> instance for mocking. </returns>
+        public static ConnectionProperties ConnectionProperties(string pipeline = default, DataTransferDirection? direction = default, string justification = default, ConnectionStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string statusReason = default, LinkStatus? linkStatus = default, ResourceIdentifier linkedConnectionId = default, IEnumerable<FlowProfileMetadata> flowProfiles = default, string requirementId = default, string remoteSubscriptionId = default, string approver = default, string pin = default, DateTimeOffset? submittedOn = default, string primaryContact = default, IEnumerable<string> secondaryContacts = default, ProvisioningState? provisioningState = default, string apiHostname = default)
+        {
+            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
+            flowProfiles ??= new ChangeTrackingList<FlowProfileMetadata>();
+            secondaryContacts ??= new ChangeTrackingList<string>();
+
+            return new ConnectionProperties(
+                pipeline,
+                direction,
+                justification,
+                status,
+                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
+                statusReason,
+                linkStatus,
+                linkedConnectionId,
+                (flowProfiles ?? new ChangeTrackingList<FlowProfileMetadata>()).ToList(),
+                requirementId,
+                remoteSubscriptionId,
+                approver,
+                pin,
+                submittedOn,
+                primaryContact,
+                (secondaryContacts ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                apiHostname,
+                default);
+        }
+
+        /// <summary> The FlowProfile Metadata used to concisely provide all publicly viewable information. </summary>
+        /// <param name="pipeline"> The name of the parent Pipeline Azure resource associated with this FlowProfile. </param>
+        /// <param name="name"> The name of the FlowProfile. </param>
+        /// <param name="replicationScenario"> The data replication scenario handled by this FlowProfile. Please note, that this value cannot be updated after creation. See the FlowProfilePatchProperties to see updateable properties. </param>
+        /// <param name="flowProfileId"> A guid represented as a string for the FlowProfile resource, assigned by the system. </param>
+        /// <param name="status"> The operational status of the FlowProfile. </param>
+        /// <param name="description"> A description of the FlowProfile and its rulesets. The description should describe the flowprofile's purpose and rulesets applied. </param>
+        /// <returns> A new <see cref="Models.FlowProfileMetadata"/> instance for mocking. </returns>
+        public static FlowProfileMetadata FlowProfileMetadata(string pipeline = default, string name = default, DataClassType replicationScenario = default, Guid flowProfileId = default, FlowProfileStatus status = default, string description = default)
+        {
+            return new FlowProfileMetadata(
+                pipeline,
+                name,
+                replicationScenario,
+                flowProfileId,
+                status,
+                description,
+                default);
+        }
+
+        /// <summary> The connections resource patch definition. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.DataTransferConnectionPatch"/> instance for mocking. </returns>
+        public static DataTransferConnectionPatch DataTransferConnectionPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataTransferConnectionPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> The resource to reference. </summary>
+        /// <param name="id"> ID of the resource. </param>
+        /// <param name="statusReason"> Reason for resource operation. </param>
+        /// <returns> A new <see cref="Models.DataTransferResourceReference"/> instance for mocking. </returns>
+        public static DataTransferResourceReference DataTransferResourceReference(ResourceIdentifier id = default, string statusReason = default)
+        {
+            return new DataTransferResourceReference(id, statusReason, default);
+        }
+
+        /// <summary> Pending connection object. </summary>
+        /// <param name="subscriptionId"> Subscription ID of the pending connection. </param>
+        /// <param name="pipeline"> Pipeline to use to transfer data. </param>
+        /// <param name="direction"> Direction of data movement. </param>
+        /// <param name="justification"> Justification for the connection request. </param>
+        /// <param name="status"> Status of the connection. </param>
+        /// <param name="forceDisabledStatus"> Force disablement status of the current connection. </param>
+        /// <param name="statusReason"> Reason for status. </param>
+        /// <param name="linkStatus"> Link status of the current connection. </param>
+        /// <param name="linkedConnectionId"> Resource ID of the linked connection. </param>
+        /// <param name="flowProfiles"> Provides a list of FlowProfiles . </param>
+        /// <param name="requirementId"> Requirement ID of the connection. </param>
+        /// <param name="remoteSubscriptionId"> Subscription ID to link cloud subscriptions together. </param>
+        /// <param name="approver"> Approver of this connection request. </param>
+        /// <param name="pin"> PIN to link requests together. </param>
+        /// <param name="submittedOn"> The timestamp that this connection request was submitted at. </param>
+        /// <param name="primaryContact"> The primary contact for this connection request. </param>
+        /// <param name="secondaryContacts"> The secondary contacts for this connection request. </param>
+        /// <param name="provisioningState"> Provisioning state of the connection. </param>
+        /// <param name="apiHostname"> Hostname specific to API Flows. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="type"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <returns> A new <see cref="Models.PendingConnection"/> instance for mocking. </returns>
+        public static PendingConnection PendingConnection(string subscriptionId = default, string pipeline = default, DataTransferDirection? direction = default, string justification = default, ConnectionStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string statusReason = default, LinkStatus? linkStatus = default, ResourceIdentifier linkedConnectionId = default, IEnumerable<FlowProfileMetadata> flowProfiles = default, string requirementId = default, string remoteSubscriptionId = default, string approver = default, string pin = default, DateTimeOffset? submittedOn = default, string primaryContact = default, IEnumerable<string> secondaryContacts = default, ProvisioningState? provisioningState = default, string apiHostname = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier id = default, string name = default, ResourceType? @type = default, SystemData systemData = default)
+        {
+            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
+            flowProfiles ??= new ChangeTrackingList<FlowProfileMetadata>();
+            secondaryContacts ??= new ChangeTrackingList<string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new PendingConnection(
+                subscriptionId,
+                pipeline,
+                direction,
+                justification,
+                status,
+                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
+                statusReason,
+                linkStatus,
+                linkedConnectionId,
+                (flowProfiles ?? new ChangeTrackingList<FlowProfileMetadata>()).ToList(),
+                requirementId,
+                remoteSubscriptionId,
+                approver,
+                pin,
+                submittedOn,
+                primaryContact,
+                (secondaryContacts ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                apiHostname,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                id,
+                name,
+                @type,
+                systemData,
+                default);
+        }
+
+        /// <param name="subscriptionId"> Subscription ID of the pending flow. </param>
+        /// <param name="connectionId"> Connection ID of the pending flow. </param>
+        /// <param name="connection"> The connection associated with this flow. </param>
+        /// <param name="flowId"> Dataflow GUID associated with this flow. </param>
+        /// <param name="keyVaultUri"> URI to a Key Vault Secret containing a SAS token. </param>
+        /// <param name="linkStatus"> Link status of the current flow. </param>
+        /// <param name="linkedFlowId"> Resource ID of the linked flow. </param>
+        /// <param name="status"> Status of the current flow. </param>
+        /// <param name="forceDisabledStatus"> Force disablement status of the current flow. </param>
+        /// <param name="storageAccountName"> Storage Account. </param>
+        /// <param name="storageAccountId"> Storage Account ID. </param>
+        /// <param name="storageContainerName"> Storage Container Name. </param>
+        /// <param name="storageTableName"> Storage Table Name. </param>
+        /// <param name="serviceBusQueueId"> Service Bus Queue ID. </param>
+        /// <param name="flowProfile"> Type of FlowProfile to use for transfer via the flow. </param>
+        /// <param name="dataClass"> The Flow's data class. </param>
+        /// <param name="provisioningState"> Provisioning state of the flow. </param>
+        /// <param name="messagingOptions"> The messaging options for this flow. </param>
+        /// <param name="apiFlowOptions"> The API Flow configuration options for Azure Data Transfer API Flow type. </param>
+        /// <param name="customerManagedKeyVaultUri"> The URI to the customer managed key for this flow. </param>
+        /// <param name="streamId"> The flow stream identifier. </param>
+        /// <param name="streamProtocol"> The protocol of the stream. </param>
+        /// <param name="streamLatencyInMilliseconds"> The latency of the stream in milliseconds. </param>
+        /// <param name="passphrase"> The passphrase used for SRT streams. </param>
+        /// <param name="sourceAddresses"> A source IP address or CIDR range. </param>
+        /// <param name="destinationEndpoints"> The destination endpoints of the stream. </param>
+        /// <param name="destinationEndpointPorts"> The destination endpoint ports of the stream. </param>
+        /// <param name="eventHubId"> Event Hub ID. </param>
+        /// <param name="consumerGroup"> Event Hub Consumer Group. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="type"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <returns> A new <see cref="Models.PendingFlow"/> instance for mocking. </returns>
+        public static PendingFlow PendingFlow(string subscriptionId = default, string connectionId = default, SelectedResourceInfo connection = default, Guid? flowId = default, Uri keyVaultUri = default, LinkStatus? linkStatus = default, ResourceIdentifier linkedFlowId = default, FlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string storageAccountName = default, ResourceIdentifier storageAccountId = default, string storageContainerName = default, string storageTableName = default, ResourceIdentifier serviceBusQueueId = default, FlowProfileMetadata flowProfile = default, DataClass? dataClass = default, ProvisioningState? provisioningState = default, MessagingConfig messagingOptions = default, ApiFlowConfig apiFlowOptions = default, Uri customerManagedKeyVaultUri = default, string streamId = default, StreamProtocol? streamProtocol = default, long? streamLatencyInMilliseconds = default, string passphrase = default, IEnumerable<string> sourceAddresses = default, IEnumerable<string> destinationEndpoints = default, IEnumerable<long> destinationEndpointPorts = default, ResourceIdentifier eventHubId = default, string consumerGroup = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier id = default, string name = default, ResourceType? @type = default, SystemData systemData = default)
+        {
+            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
+            destinationEndpoints ??= new ChangeTrackingList<string>();
+            destinationEndpointPorts ??= new ChangeTrackingList<long>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new PendingFlow(
+                subscriptionId,
+                connectionId,
+                connection,
+                flowId,
+                keyVaultUri,
+                linkStatus,
+                linkedFlowId,
+                status,
+                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
+                storageAccountName,
+                storageAccountId,
+                storageContainerName,
+                storageTableName,
+                serviceBusQueueId,
+                flowProfile,
+                dataClass,
+                provisioningState,
+                messagingOptions,
+                apiFlowOptions,
+                customerManagedKeyVaultUri,
+                streamId,
+                streamProtocol,
+                streamLatencyInMilliseconds,
+                passphrase,
+                sourceAddresses is null ? default : new StreamSourceAddresses((sourceAddresses ?? new ChangeTrackingList<string>()).ToList(), default),
+                (destinationEndpoints ?? new ChangeTrackingList<string>()).ToList(),
+                (destinationEndpointPorts ?? new ChangeTrackingList<long>()).ToList(),
+                eventHubId,
+                consumerGroup,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                id,
+                name,
+                @type,
+                systemData,
+                default);
+        }
+
+        /// <summary> A resource selected from ARM. </summary>
+        /// <param name="name"> Name of the connection. </param>
+        /// <param name="id"> Id of the connection. </param>
+        /// <param name="location"> Location of the connection. </param>
+        /// <param name="subscriptionName"> Name of the subscription with the connection. </param>
+        /// <returns> A new <see cref="Models.SelectedResourceInfo"/> instance for mocking. </returns>
+        public static SelectedResourceInfo SelectedResourceInfo(string name = default, ResourceIdentifier id = default, AzureLocation? location = default, string subscriptionName = default)
+        {
+            return new SelectedResourceInfo(name, id, location, subscriptionName, default);
+        }
+
+        /// <summary> The option associated with messaging flows. </summary>
+        /// <param name="billingTier"> Billing tier for this messaging flow. </param>
+        /// <param name="performancePriority"> Field indicating whether to enable guaranteed delivery on the flow or not. The default disabled option chooses speed over consistency. When enabled, messages are delivered with minimal delay, but delivery is not guaranteed under all conditions. </param>
+        /// <returns> A new <see cref="Models.MessagingConfig"/> instance for mocking. </returns>
+        public static MessagingConfig MessagingConfig(FlowBillingTier? billingTier = default, EnablementStatus? performancePriority = default)
+        {
+            return new MessagingConfig(billingTier, performancePriority, default);
+        }
+
+        /// <summary> Properties specific to API Flow Type. </summary>
+        /// <param name="cname"> Unique CNAME to represent the Azure Data Transfer API Flow instance. </param>
+        /// <param name="apiMode"> Remote Calling Mode in the Azure Data Transfer API Flow, which describes how the API Flow will be invoked. </param>
+        /// <param name="authenticationMethods"> Optional and for advanced used only. A list of authentication methods to use when accessing the Azure Data Transfer API Flow. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </param>
+        /// <param name="remoteEndpointSettings"> Defines the destination remote endpoint for the API calls. </param>
+        /// <returns> A new <see cref="Models.ApiFlowConfig"/> instance for mocking. </returns>
+        public static ApiFlowConfig ApiFlowConfig(string cname = default, ApiMode? apiMode = default, IEnumerable<ApiFlowAuthentication> authenticationMethods = default, RemoteEndpointSettings remoteEndpointSettings = default)
+        {
+            authenticationMethods ??= new ChangeTrackingList<ApiFlowAuthentication>();
+
+            return new ApiFlowConfig(cname, apiMode, (authenticationMethods ?? new ChangeTrackingList<ApiFlowAuthentication>()).ToList(), remoteEndpointSettings, default);
+        }
+
+        /// <summary> Configures the authentication method and parameters for an Azure Data Transfer API Flow. </summary>
+        /// <param name="type"> Type of authentication mechanism. JWT by default. </param>
+        /// <param name="instance"> The identity provider's token service instance. </param>
+        /// <param name="tenantId"> A unique identifier representing the tenant of the identity provider's token service. </param>
+        /// <param name="authority"> The full URL endpoint used to acquire tokens, typically combining the instance and tenant ID to target a specific authentication context. </param>
+        /// <param name="applicationIds"> List of applicationIds allowed to authorize to this flow. This is used as an alternative to the RBAC authorization check. </param>
+        /// <param name="audience"> Audience of the identity of the remote endpoint service. By default, remoteEndpointSettings.endpoint will be used if a value is not provided. </param>
+        /// <param name="clientIdOverride"> The Flow can use an Entra app identity that is provided by the Flow user to obtain the token to call the remote endpoint. This field specifies the user provided app's clientId. </param>
+        /// <param name="identityTranslation"> Determines which identity to use for extracting the user token for Azure Data Transfer API Flow. </param>
+        /// <returns> A new <see cref="Models.ApiFlowAuthentication"/> instance for mocking. </returns>
+        public static ApiFlowAuthentication ApiFlowAuthentication(AuthenticationType? @type = default, string instance = default, string tenantId = default, Uri authority = default, IEnumerable<string> applicationIds = default, string audience = default, string clientIdOverride = default, IdentityTranslation? identityTranslation = default)
+        {
+            applicationIds ??= new ChangeTrackingList<string>();
+
+            return new ApiFlowAuthentication(
+                @type,
+                instance,
+                tenantId,
+                authority,
+                (applicationIds ?? new ChangeTrackingList<string>()).ToList(),
+                audience,
+                clientIdOverride,
+                identityTranslation,
+                default);
+        }
+
+        /// <summary> Properties to configure the destination remote endpoint for API calls. </summary>
+        /// <param name="endpoint"> The remote endpoint uri all API calls. </param>
+        /// <param name="authenticationMethods"> Optional and for advanced used only. A list of authentication methods to use when accessing the remote endpoint. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </param>
+        /// <returns> A new <see cref="Models.RemoteEndpointSettings"/> instance for mocking. </returns>
+        public static RemoteEndpointSettings RemoteEndpointSettings(Uri endpoint = default, IEnumerable<ApiFlowAuthentication> authenticationMethods = default)
+        {
+            authenticationMethods ??= new ChangeTrackingList<ApiFlowAuthentication>();
+
+            return new RemoteEndpointSettings(endpoint, (authenticationMethods ?? new ChangeTrackingList<ApiFlowAuthentication>()).ToList(), default);
+        }
+
+        /// <summary> The source IP address and CIDR ranges of the stream. </summary>
+        /// <param name="sourceAddresses"> A source IP address or CIDR range. </param>
+        /// <returns> A new <see cref="Models.StreamSourceAddresses"/> instance for mocking. </returns>
+        public static StreamSourceAddresses StreamSourceAddresses(IEnumerable<string> sourceAddresses = default)
+        {
+            sourceAddresses ??= new ChangeTrackingList<string>();
+
+            return new StreamSourceAddresses((sourceAddresses ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The flow resource definition. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> Properties of flow. </param>
+        /// <param name="plan"> Details of the resource plan. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="DataTransfer.DataTransferFlowData"/> instance for mocking. </returns>
+        public static DataTransferFlowData DataTransferFlowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, FlowProperties properties = default, ArmPlan plan = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataTransferFlowData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                plan,
+                identity,
+                default);
+        }
+
+        /// <param name="connection"> The connection associated with this flow. </param>
+        /// <param name="flowId"> Dataflow GUID associated with this flow. </param>
+        /// <param name="keyVaultUri"> URI to a Key Vault Secret containing a SAS token. </param>
+        /// <param name="linkStatus"> Link status of the current flow. </param>
+        /// <param name="linkedFlowId"> Resource ID of the linked flow. </param>
+        /// <param name="status"> Status of the current flow. </param>
+        /// <param name="forceDisabledStatus"> Force disablement status of the current flow. </param>
+        /// <param name="storageAccountName"> Storage Account. </param>
+        /// <param name="storageAccountId"> Storage Account ID. </param>
+        /// <param name="storageContainerName"> Storage Container Name. </param>
+        /// <param name="storageTableName"> Storage Table Name. </param>
+        /// <param name="serviceBusQueueId"> Service Bus Queue ID. </param>
+        /// <param name="flowProfile"> Type of FlowProfile to use for transfer via the flow. </param>
+        /// <param name="dataClass"> The Flow's data class. </param>
+        /// <param name="provisioningState"> Provisioning state of the flow. </param>
+        /// <param name="messagingOptions"> The messaging options for this flow. </param>
+        /// <param name="apiFlowOptions"> The API Flow configuration options for Azure Data Transfer API Flow type. </param>
+        /// <param name="customerManagedKeyVaultUri"> The URI to the customer managed key for this flow. </param>
+        /// <param name="streamId"> The flow stream identifier. </param>
+        /// <param name="streamProtocol"> The protocol of the stream. </param>
+        /// <param name="streamLatencyInMilliseconds"> The latency of the stream in milliseconds. </param>
+        /// <param name="passphrase"> The passphrase used for SRT streams. </param>
+        /// <param name="sourceAddresses"> A source IP address or CIDR range. </param>
+        /// <param name="destinationEndpoints"> The destination endpoints of the stream. </param>
+        /// <param name="destinationEndpointPorts"> The destination endpoint ports of the stream. </param>
+        /// <param name="eventHubId"> Event Hub ID. </param>
+        /// <param name="consumerGroup"> Event Hub Consumer Group. </param>
+        /// <returns> A new <see cref="Models.FlowProperties"/> instance for mocking. </returns>
+        public static FlowProperties FlowProperties(SelectedResourceInfo connection = default, Guid? flowId = default, Uri keyVaultUri = default, LinkStatus? linkStatus = default, ResourceIdentifier linkedFlowId = default, FlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string storageAccountName = default, ResourceIdentifier storageAccountId = default, string storageContainerName = default, string storageTableName = default, ResourceIdentifier serviceBusQueueId = default, FlowProfileMetadata flowProfile = default, DataClass? dataClass = default, ProvisioningState? provisioningState = default, MessagingConfig messagingOptions = default, ApiFlowConfig apiFlowOptions = default, Uri customerManagedKeyVaultUri = default, string streamId = default, StreamProtocol? streamProtocol = default, long? streamLatencyInMilliseconds = default, string passphrase = default, IEnumerable<string> sourceAddresses = default, IEnumerable<string> destinationEndpoints = default, IEnumerable<long> destinationEndpointPorts = default, ResourceIdentifier eventHubId = default, string consumerGroup = default)
+        {
+            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
+            destinationEndpoints ??= new ChangeTrackingList<string>();
+            destinationEndpointPorts ??= new ChangeTrackingList<long>();
+
+            return new FlowProperties(
+                connection,
+                flowId,
+                keyVaultUri,
+                linkStatus,
+                linkedFlowId,
+                status,
+                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
+                storageAccountName,
+                storageAccountId,
+                storageContainerName,
+                storageTableName,
+                serviceBusQueueId,
+                flowProfile,
+                dataClass,
+                provisioningState,
+                messagingOptions,
+                apiFlowOptions,
+                customerManagedKeyVaultUri,
+                streamId,
+                streamProtocol,
+                streamLatencyInMilliseconds,
+                passphrase,
+                sourceAddresses is null ? default : new StreamSourceAddresses((sourceAddresses ?? new ChangeTrackingList<string>()).ToList(), default),
+                (destinationEndpoints ?? new ChangeTrackingList<string>()).ToList(),
+                (destinationEndpointPorts ?? new ChangeTrackingList<long>()).ToList(),
+                eventHubId,
+                consumerGroup,
+                default);
+        }
+
+        /// <summary> The flows resource patch definition. </summary>
+        /// <param name="properties"> Properties of flows patch body. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.DataTransferFlowPatch"/> instance for mocking. </returns>
+        public static DataTransferFlowPatch DataTransferFlowPatch(DataTransferFlowPatchProperties properties = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataTransferFlowPatch(properties, identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Properties of flows patch body. </summary>
+        /// <param name="streamProtocol"> The protocol of the stream. </param>
+        /// <param name="passphrase"> The passphrase used for SRT streams. </param>
+        /// <param name="streamId"> The flow stream identifier. </param>
+        /// <param name="streamLatencyInMilliseconds"> The latency of the stream in milliseconds. </param>
+        /// <returns> A new <see cref="Models.DataTransferFlowPatchProperties"/> instance for mocking. </returns>
+        public static DataTransferFlowPatchProperties DataTransferFlowPatchProperties(StreamProtocol? streamProtocol = default, string passphrase = default, string streamId = default, long? streamLatencyInMilliseconds = default)
+        {
+            return new DataTransferFlowPatchProperties(streamProtocol, passphrase, streamId, streamLatencyInMilliseconds, default);
+        }
+
+        /// <summary> List of destination endpoint ports for the flow stream. </summary>
+        /// <param name="ports"> The destination endpoint port for the flow stream. </param>
+        /// <returns> A new <see cref="Models.FlowDestinationEndpointPortsResult"/> instance for mocking. </returns>
+        public static FlowDestinationEndpointPortsResult FlowDestinationEndpointPortsResult(IEnumerable<long> ports = default)
+        {
+            ports ??= new ChangeTrackingList<long>();
+
+            return new FlowDestinationEndpointPortsResult((ports ?? new ChangeTrackingList<long>()).ToList(), default);
+        }
+
+        /// <summary> List of destination endpoints for the flow stream. </summary>
+        /// <param name="endpoints"> The destination endpoints for the flow stream. </param>
+        /// <returns> A new <see cref="Models.FlowDestinationEndpointsResult"/> instance for mocking. </returns>
+        public static FlowDestinationEndpointsResult FlowDestinationEndpointsResult(IEnumerable<string> endpoints = default)
+        {
+            endpoints ??= new ChangeTrackingList<string>();
+
+            return new FlowDestinationEndpointsResult((endpoints ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The connection string for the specified streaming flow. </summary>
+        /// <param name="connectionString"> The connection string for the specified streaming flow. </param>
+        /// <returns> A new <see cref="Models.FlowStreamConnectionStringResult"/> instance for mocking. </returns>
+        public static FlowStreamConnectionStringResult FlowStreamConnectionStringResult(string connectionString = default)
+        {
+            return new FlowStreamConnectionStringResult(connectionString, default);
+        }
+
+        /// <summary> Set the destination endpoint ports for the specified flow. </summary>
+        /// <param name="ports"> The specified flow destination endpoint ports. </param>
+        /// <returns> A new <see cref="Models.FlowDestinationEndpointPortsContent"/> instance for mocking. </returns>
+        public static FlowDestinationEndpointPortsContent FlowDestinationEndpointPortsContent(IEnumerable<long> ports = default)
+        {
+            ports ??= new ChangeTrackingList<long>();
+
+            return new FlowDestinationEndpointPortsContent((ports ?? new ChangeTrackingList<long>()).ToList(), default);
+        }
+
+        /// <summary> Set the destination endpoints for the specified flow. </summary>
+        /// <param name="endpoints"> The specified flow destination endpoints. </param>
+        /// <returns> A new <see cref="Models.FlowDestinationEndpointsContent"/> instance for mocking. </returns>
+        public static FlowDestinationEndpointsContent FlowDestinationEndpointsContent(IEnumerable<string> endpoints = default)
+        {
+            endpoints ??= new ChangeTrackingList<string>();
+
+            return new FlowDestinationEndpointsContent((endpoints ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> Set the passphrase used for SRT streams. </summary>
+        /// <param name="value"> The passphrase used for SRT streams. </param>
+        /// <returns> A new <see cref="Models.FlowStreamPassphraseContent"/> instance for mocking. </returns>
+        public static FlowStreamPassphraseContent FlowStreamPassphraseContent(string value = default)
+        {
+            return new FlowStreamPassphraseContent(value, default);
+        }
+
+        /// <summary> Set the source addresses for the specified flow. </summary>
+        /// <param name="values"> Source addresses. </param>
+        /// <returns> A new <see cref="Models.FlowSourceAddressesContent"/> instance for mocking. </returns>
+        public static FlowSourceAddressesContent FlowSourceAddressesContent(IEnumerable<string> values = default)
+        {
+            values ??= new ChangeTrackingList<string>();
+
+            return new FlowSourceAddressesContent((values ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The pipeline resource definition. A Pipeline defines the scope and identity under which data replication scenarios are managed. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The set of configurable properties for the Pipeline resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="DataTransfer.DataTransferPipelineData"/> instance for mocking. </returns>
+        public static DataTransferPipelineData DataTransferPipelineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PipelineProperties properties = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataTransferPipelineData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                identity,
+                default);
+        }
+
+        /// <summary> Properties of pipeline. </summary>
+        /// <param name="remoteCloud"> Remote cloud of the data to be transferred or received. </param>
+        /// <param name="displayName"> Display name of this pipeline. </param>
+        /// <param name="connections"> Connections associated with pipeline. </param>
+        /// <param name="subscribers"> Subscribers of this resource. </param>
+        /// <param name="provisioningState"> Provisioning state of the pipeline. </param>
+        /// <param name="disabledFlowTypes"> The flow types that are disabled for this pipeline. </param>
+        /// <param name="disabledDataClasses"> The DataClasses that are disabled for this pipeline. </param>
+        /// <param name="quarantineDownloadStorageAccount"> Quarantine Download Storage Account. </param>
+        /// <param name="quarantineDownloadStorageContainer"> Quarantine Download Storage Container. </param>
+        /// <param name="status"> Status of the current pipeline. </param>
+        /// <returns> A new <see cref="Models.PipelineProperties"/> instance for mocking. </returns>
+        public static PipelineProperties PipelineProperties(string remoteCloud = default, string displayName = default, IEnumerable<PipelineConnection> connections = default, IEnumerable<PipelineSubscriber> subscribers = default, ProvisioningState? provisioningState = default, IEnumerable<FlowType> disabledFlowTypes = default, IEnumerable<DataClass> disabledDataClasses = default, string quarantineDownloadStorageAccount = default, string quarantineDownloadStorageContainer = default, PipelineStatus? status = default)
+        {
+            connections ??= new ChangeTrackingList<PipelineConnection>();
+            subscribers ??= new ChangeTrackingList<PipelineSubscriber>();
+            disabledFlowTypes ??= new ChangeTrackingList<FlowType>();
+            disabledDataClasses ??= new ChangeTrackingList<DataClass>();
+
+            return new PipelineProperties(
+                remoteCloud,
+                displayName,
+                (connections ?? new ChangeTrackingList<PipelineConnection>()).ToList(),
+                (subscribers ?? new ChangeTrackingList<PipelineSubscriber>()).ToList(),
+                provisioningState,
+                (disabledFlowTypes ?? new ChangeTrackingList<FlowType>()).ToList(),
+                (disabledDataClasses ?? new ChangeTrackingList<DataClass>()).ToList(),
+                quarantineDownloadStorageAccount,
+                quarantineDownloadStorageContainer,
+                status,
+                default);
+        }
+
+        /// <summary> The ReadPipelineconnection. </summary>
+        /// <param name="id"> Connection id inside pipeline. </param>
+        /// <param name="name"> Connection name inside pipeline. </param>
+        /// <param name="type"> Connection type inside pipeline. </param>
+        /// <param name="location"> Connection location inside pipeline. </param>
+        /// <param name="eTag"> Connection etag inside pipeline. </param>
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
+        /// <param name="properties"> Connection properties inside pipeline. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.PipelineConnection"/> instance for mocking. </returns>
+        public static PipelineConnection PipelineConnection(ResourceIdentifier id = default, string name = default, ResourceType? @type = default, AzureLocation? location = default, ETag? eTag = default, SystemData systemData = default, PipelineConnectionProperties properties = default, IReadOnlyDictionary<string, BinaryData> additionalProperties = default)
+        {
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new PipelineConnection(
+                id,
+                name,
+                @type,
+                location,
+                eTag,
+                systemData,
+                properties,
+                additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+        }
+
+        /// <summary> Connection properties inside pipeline. </summary>
+        /// <param name="metadata"> Internal metadata of the connection inside pipeline. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.PipelineConnectionProperties"/> instance for mocking. </returns>
+        public static PipelineConnectionProperties PipelineConnectionProperties(PipelineConnectionMetadata metadata = default, IReadOnlyDictionary<string, BinaryData> additionalProperties = default)
+        {
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new PipelineConnectionProperties(metadata, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+        }
+
+        /// <summary> Internal metadata of the connection inside pipeline. </summary>
+        /// <param name="operationStatus"> Operation status associated with the last patch request. </param>
+        /// <param name="statusSetBy"> User that last set the approved status for this connection. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.PipelineConnectionMetadata"/> instance for mocking. </returns>
+        public static PipelineConnectionMetadata PipelineConnectionMetadata(OperationStatusProperties operationStatus = default, string statusSetBy = default, IReadOnlyDictionary<string, BinaryData> additionalProperties = default)
+        {
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new PipelineConnectionMetadata(operationStatus, statusSetBy, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+        }
+
+        /// <summary> Operation status associated with the last patch request. </summary>
+        /// <param name="status"> Operation status for the last patch request for this connection. </param>
+        /// <param name="id"> Operation status ID of the last patch request for this connection. </param>
+        /// <param name="message"> Message for the operation for the last patch request for this connection. </param>
+        /// <returns> A new <see cref="Models.OperationStatusProperties"/> instance for mocking. </returns>
+        public static OperationStatusProperties OperationStatusProperties(ConnectionPatchOperationStatus? status = default, string id = default, string message = default)
+        {
+            return new OperationStatusProperties(status, id, message, default);
+        }
+
+        /// <summary> An individual that would like to subscribe to events that occur on a pipeline. </summary>
+        /// <param name="email"> Email of the subscriber. </param>
+        /// <param name="notifications"> Number specifying what notifications to receive. </param>
+        /// <returns> A new <see cref="Models.PipelineSubscriber"/> instance for mocking. </returns>
+        public static PipelineSubscriber PipelineSubscriber(string email = default, long? notifications = default)
+        {
+            return new PipelineSubscriber(email, notifications, default);
+        }
+
+        /// <summary> The pipelines resource patch definition. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="Models.DataTransferPipelinePatch"/> instance for mocking. </returns>
+        public static DataTransferPipelinePatch DataTransferPipelinePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataTransferPipelinePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
+        }
+
+        /// <summary> The request resource body to reference. </summary>
+        /// <param name="transferFlowIds"> ARM resource IDs of the transfer flows to approve or reject. </param>
+        /// <param name="statusReason"> Reason for resource operation. </param>
+        /// <returns> A new <see cref="Models.TransferFlowApprovalContent"/> instance for mocking. </returns>
+        public static TransferFlowApprovalContent TransferFlowApprovalContent(IEnumerable<ResourceIdentifier> transferFlowIds = default, string statusReason = default)
+        {
+            transferFlowIds ??= new ChangeTrackingList<ResourceIdentifier>();
+
+            return new TransferFlowApprovalContent((transferFlowIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), statusReason, default);
+        }
+
+        /// <summary> The resource response body to reference. </summary>
+        /// <param name="transferFlows"> The transfer flows that were approved or rejected, with their resulting status. </param>
+        /// <returns> A new <see cref="Models.TransferFlowApprovalResult"/> instance for mocking. </returns>
+        public static TransferFlowApprovalResult TransferFlowApprovalResult(IEnumerable<TransferFlowApprovalStatus> transferFlows = default)
+        {
+            transferFlows ??= new ChangeTrackingList<TransferFlowApprovalStatus>();
+
+            return new TransferFlowApprovalResult((transferFlows ?? new ChangeTrackingList<TransferFlowApprovalStatus>()).ToList(), default);
+        }
+
+        /// <summary> The resource to reference. </summary>
+        /// <param name="id"> ARM resource ID of the transfer flow. </param>
+        /// <param name="status"> Flow resource's status. </param>
+        /// <returns> A new <see cref="Models.TransferFlowApprovalStatus"/> instance for mocking. </returns>
+        public static TransferFlowApprovalStatus TransferFlowApprovalStatus(ResourceIdentifier id = default, CommonTransferFlowStatus? status = default)
+        {
+            return new TransferFlowApprovalStatus(id, status, default);
+        }
+
+        /// <summary> The action to be executed. </summary>
+        /// <param name="actionType"> Type of action to be executed. </param>
+        /// <param name="targetType"> Type of target to execute the action on. </param>
+        /// <param name="targets"> Targets for the action. </param>
+        /// <param name="justification"> Business justification for the action. </param>
+        /// <returns> A new <see cref="Models.DataTransferAction"/> instance for mocking. </returns>
+        public static DataTransferAction DataTransferAction(DataTransferActionType actionType = default, DataTransferActionTargetType targetType = default, IEnumerable<string> targets = default, string justification = default)
+        {
+            targets ??= new ChangeTrackingList<string>();
+
+            return new DataTransferAction(actionType, targetType, (targets ?? new ChangeTrackingList<string>()).ToList(), justification, default);
+        }
+
+        /// <summary> An array of flow resources. </summary>
+        /// <param name="value"> List flows by pipeline result by connection. </param>
+        /// <returns> A new <see cref="Models.PipelineFlowsResult"/> instance for mocking. </returns>
+        public static PipelineFlowsResult PipelineFlowsResult(IEnumerable<PipelineConnectionFlows> value = default)
+        {
+            value ??= new ChangeTrackingList<PipelineConnectionFlows>();
+
+            return new PipelineFlowsResult((value ?? new ChangeTrackingList<PipelineConnectionFlows>()).ToList(), default);
+        }
+
+        /// <summary> A connection resource id in addition to all child flow resources under this connection. </summary>
+        /// <param name="id"> ID of the connection. </param>
+        /// <param name="flows"> List of flows associated with the connection. </param>
+        /// <returns> A new <see cref="Models.PipelineConnectionFlows"/> instance for mocking. </returns>
+        public static PipelineConnectionFlows PipelineConnectionFlows(ResourceIdentifier id = default, IEnumerable<DataTransferFlowData> flows = default)
+        {
+            flows ??= new ChangeTrackingList<DataTransferFlowData>();
+
+            return new PipelineConnectionFlows(id, (flows ?? new ChangeTrackingList<DataTransferFlowData>()).ToList(), default);
+        }
+
+        /// <summary> The request resource body to reference for Flow resources. </summary>
+        /// <param name="status"> Status of the resource(s). If null, all statuses are considered. </param>
+        /// <param name="dataClassTypes"> Data class types of the resource(s). If null, all data class types are considered. </param>
+        /// <returns> A new <see cref="Models.TransferFlowFilter"/> instance for mocking. </returns>
+        public static TransferFlowFilter TransferFlowFilter(CommonTransferFlowStatus? status = default, IEnumerable<DataClassType> dataClassTypes = default)
+        {
+            dataClassTypes ??= new ChangeTrackingList<DataClassType>();
+
+            return new TransferFlowFilter(status, (dataClassTypes ?? new ChangeTrackingList<DataClassType>()).ToList(), default);
+        }
+
+        /// <summary> Compact summary of a transfer flow associated with a pipeline. </summary>
+        /// <param name="id"> ARM resource ID of the transfer flow. </param>
+        /// <param name="status"> Status of the transfer flow. </param>
+        /// <param name="transferRole"> Transfer role of the transfer flow. </param>
+        /// <param name="flowProfileName"> Name of the FlowProfile used by the transfer flow. </param>
+        /// <param name="remoteTransferFlowResourceId"> ARM resource ID of the paired transfer flow on the remote side of the pipeline. </param>
+        /// <param name="dataResourceId"> ARM resource ID of the data resource (storage container/table or messaging queue/event hub) used by the transfer flow. </param>
+        /// <param name="requestor"> The identity that requested the transfer flow. </param>
+        /// <param name="pipeline"> The pipeline associated with the transfer flow. </param>
+        /// <param name="dataClassType"> Data class type of the transfer flow. </param>
+        /// <param name="tenantId"> Tenant ID of the transfer flow. </param>
+        /// <returns> A new <see cref="Models.TransferFlowSummary"/> instance for mocking. </returns>
+        public static TransferFlowSummary TransferFlowSummary(ResourceIdentifier id = default, CommonTransferFlowStatus? status = default, TransferRole? transferRole = default, string flowProfileName = default, ResourceIdentifier remoteTransferFlowResourceId = default, ResourceIdentifier dataResourceId = default, string requestor = default, string pipeline = default, DataClassType? dataClassType = default, string tenantId = default)
+        {
+            return new TransferFlowSummary(
+                id,
+                status,
+                transferRole,
+                flowProfileName,
+                remoteTransferFlowResourceId,
+                dataResourceId,
+                requestor,
+                pipeline,
+                dataClassType,
+                tenantId,
+                default);
+        }
 
         /// <summary> Represents a FlowProfile Azure resource, which defines a data replication scenario with a specific data classification and a set of configurable policy rules. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -52,7 +814,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="description"> A user-defined description of the FlowProfile. </param>
         /// <param name="rulesets"> A set of configurable rulesets applied to this FlowProfile. </param>
         /// <returns> A new <see cref="Models.FlowProfileProperties"/> instance for mocking. </returns>
-        public static FlowProfileProperties FlowProfileProperties(ProvisioningState? provisioningState = default, string flowProfileId = default, DataClassType replicationScenario = default, FlowProfileStatus status = default, string description = default, FlowProfileRulesets rulesets = default)
+        public static FlowProfileProperties FlowProfileProperties(ProvisioningState? provisioningState = default, Guid? flowProfileId = default, DataClassType replicationScenario = default, FlowProfileStatus status = default, string description = default, FlowProfileRulesets rulesets = default)
         {
             return new FlowProfileProperties(
                 provisioningState,
@@ -64,17 +826,17 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 default);
         }
 
-        /// <param name="antivirusAvSolutions"> Optional. The list of antiviruses to be used as a scanning solution for replicating data. </param>
+        /// <param name="antivirusSolutions"> Optional. The list of antiviruses to be used as a scanning solution for replicating data. </param>
         /// <param name="archives"> Rules for handling archive files during replication. </param>
         /// <param name="dataSize"> Rules that enforce minimum and maximum data size limits. </param>
         /// <param name="mimeFilters"> Rules for filtering files based on MIME types. </param>
         /// <param name="xmlFilters"> Rules for filtering XML content using XSD schemas. </param>
         /// <param name="textMatchingDeny"> A list of text patterns to block, each with matching rules and case sensitivity options. </param>
         /// <returns> A new <see cref="Models.FlowProfileRulesets"/> instance for mocking. </returns>
-        public static FlowProfileRulesets FlowProfileRulesets(IEnumerable<AntivirusSolutions> antivirusAvSolutions = default, ArchiveRuleset archives = default, DataSizeRuleset dataSize = default, MimeFilterRuleset mimeFilters = default, XmlFilterRuleset xmlFilters = default, IEnumerable<TextMatchingRulesetDeny> textMatchingDeny = default)
+        public static FlowProfileRulesets FlowProfileRulesets(IEnumerable<AntivirusSolution> antivirusSolutions = default, ArchiveRuleset archives = default, DataSizeRuleset dataSize = default, MimeFilterRuleset mimeFilters = default, XmlFilterRuleset xmlFilters = default, IEnumerable<TextMatchingRulesetDeny> textMatchingDeny = default)
         {
             return new FlowProfileRulesets(
-                antivirusAvSolutions is null ? default : new AntivirusRuleset((antivirusAvSolutions ?? new ChangeTrackingList<AntivirusSolutions>()).ToList(), default),
+                antivirusSolutions is null ? default : new AntivirusRuleset((antivirusSolutions ?? new ChangeTrackingList<AntivirusSolution>()).ToList(), default),
                 archives,
                 dataSize,
                 mimeFilters,
@@ -107,7 +869,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="type"> Specifies whether the filter is an allow list or deny list. For more detail, please refer to the FilterType model. </param>
         /// <param name="filters"> Defines the Media types (f.k.a MIME types) and associated file extensions to be filtered. For more detail, please refer to the MimeTypeFiler model. </param>
         /// <returns> A new <see cref="Models.MimeFilterRuleset"/> instance for mocking. </returns>
-        public static MimeFilterRuleset MimeFilterRuleset(FilterType? @type = default, IEnumerable<MimeTypeFilter> filters = default)
+        public static MimeFilterRuleset MimeFilterRuleset(MimeFilterType? @type = default, IEnumerable<MimeTypeFilter> filters = default)
         {
             filters ??= new ChangeTrackingList<MimeTypeFilter>();
 
@@ -140,7 +902,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="matchType"> Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model. </param>
         /// <param name="caseSensitivity"> Specifies the text matching conditions based on casing. For more detail please refer to the Casing model. </param>
         /// <returns> A new <see cref="Models.TextMatchingRulesetDeny"/> instance for mocking. </returns>
-        public static TextMatchingRulesetDeny TextMatchingRulesetDeny(string text = default, MatchType matchType = default, Casing caseSensitivity = default)
+        public static TextMatchingRulesetDeny TextMatchingRulesetDeny(string text = default, TextMatchType matchType = default, TextMatchingCasing caseSensitivity = default)
         {
             return new TextMatchingRulesetDeny(text, matchType, caseSensitivity, default);
         }
@@ -166,878 +928,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public static FlowProfilePatchProperties FlowProfilePatchProperties(ProvisioningState? provisioningState = default, string description = default, FlowProfileRulesets rulesets = default, FlowProfileStatus? status = default)
         {
             return new FlowProfilePatchProperties(provisioningState, description, rulesets, status, default);
-        }
-
-        /// <summary> The pipeline resource definition. A Pipeline defines the scope and identity under which data replication scenarios are managed. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> The set of configurable properties for the Pipeline resource. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="DataTransfer.PipelineData"/> instance for mocking. </returns>
-        public static PipelineData PipelineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PipelineProperties properties = default, ManagedServiceIdentity identity = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PipelineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                identity,
-                default);
-        }
-
-        /// <summary> Properties of pipeline. </summary>
-        /// <param name="remoteCloud"> Remote cloud of the data to be transferred or received. </param>
-        /// <param name="displayName"> Display name of this pipeline. </param>
-        /// <param name="connections"> Connections associated with pipeline. </param>
-        /// <param name="subscribers"> Subscribers of this resource. </param>
-        /// <param name="provisioningState"> Provisioning state of the pipeline. </param>
-        /// <param name="policies"> The policies for this pipeline. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="flowTypes"> The flow type for this flow. The flowTypes property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="disabledFlowTypes"> The flow types that are disabled for this pipeline. </param>
-        /// <param name="disabledDataClass"> The DataClasses that are disabled for this pipeline. </param>
-        /// <param name="quarantineDownloadStorageAccount"> Quarantine Download Storage Account. </param>
-        /// <param name="quarantineDownloadStorageContainer"> Quarantine Download Storage Container. </param>
-        /// <param name="status"> Status of the current pipeline. </param>
-        /// <returns> A new <see cref="Models.PipelineProperties"/> instance for mocking. </returns>
-        public static PipelineProperties PipelineProperties(string remoteCloud = default, string displayName = default, IEnumerable<ReadPipelineConnection> connections = default, IEnumerable<Subscriber> subscribers = default, ProvisioningState? provisioningState = default, IEnumerable<string> policies = default, IEnumerable<FlowType> flowTypes = default, IEnumerable<FlowType> disabledFlowTypes = default, IEnumerable<DataClass> disabledDataClass = default, string quarantineDownloadStorageAccount = default, string quarantineDownloadStorageContainer = default, PipelineStatus? status = default)
-        {
-            connections ??= new ChangeTrackingList<ReadPipelineConnection>();
-            subscribers ??= new ChangeTrackingList<Subscriber>();
-            policies ??= new ChangeTrackingList<string>();
-            flowTypes ??= new ChangeTrackingList<FlowType>();
-            disabledFlowTypes ??= new ChangeTrackingList<FlowType>();
-            disabledDataClass ??= new ChangeTrackingList<DataClass>();
-
-            return new PipelineProperties(
-                remoteCloud,
-                displayName,
-                (connections ?? new ChangeTrackingList<ReadPipelineConnection>()).ToList(),
-                (subscribers ?? new ChangeTrackingList<Subscriber>()).ToList(),
-                provisioningState,
-                (policies ?? new ChangeTrackingList<string>()).ToList(),
-                (flowTypes ?? new ChangeTrackingList<FlowType>()).ToList(),
-                (disabledFlowTypes ?? new ChangeTrackingList<FlowType>()).ToList(),
-                (disabledDataClass ?? new ChangeTrackingList<DataClass>()).ToList(),
-                quarantineDownloadStorageAccount,
-                quarantineDownloadStorageContainer,
-                status,
-                default);
-        }
-
-        /// <summary> The ReadPipelineconnection. </summary>
-        /// <param name="id"> Connection id inside pipeline. </param>
-        /// <param name="name"> Connection name inside pipeline. </param>
-        /// <param name="type"> Connection type inside pipeline. </param>
-        /// <param name="location"> Connection location inside pipeline. </param>
-        /// <param name="eTag"> Connection etag inside pipeline. </param>
-        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
-        /// <param name="properties"> Connection properties inside pipeline. </param>
-        /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Models.ReadPipelineConnection"/> instance for mocking. </returns>
-        public static ReadPipelineConnection ReadPipelineConnection(string id = default, string name = default, string @type = default, string location = default, string eTag = default, SystemData systemData = default, PipelineConnectionProperties properties = default, IReadOnlyDictionary<string, BinaryData> additionalProperties = default)
-        {
-            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
-
-            return new ReadPipelineConnection(
-                id,
-                name,
-                @type,
-                location,
-                eTag,
-                systemData,
-                properties,
-                additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
-        }
-
-        /// <summary> Connection properties inside pipeline. </summary>
-        /// <param name="internalMetadata"> Internal metadata of the connection inside pipeline. </param>
-        /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Models.PipelineConnectionProperties"/> instance for mocking. </returns>
-        public static PipelineConnectionProperties PipelineConnectionProperties(InternalMetadataProperties internalMetadata = default, IReadOnlyDictionary<string, BinaryData> additionalProperties = default)
-        {
-            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
-
-            return new PipelineConnectionProperties(internalMetadata, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
-        }
-
-        /// <summary> Internal metadata of the connection inside pipeline. </summary>
-        /// <param name="operationStatus"> Operation status associated with the last patch request. </param>
-        /// <param name="statusSetBy"> User that last set the approved status for this connection. </param>
-        /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Models.InternalMetadataProperties"/> instance for mocking. </returns>
-        public static InternalMetadataProperties InternalMetadataProperties(OperationStatusProperties operationStatus = default, string statusSetBy = default, IReadOnlyDictionary<string, BinaryData> additionalProperties = default)
-        {
-            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
-
-            return new InternalMetadataProperties(operationStatus, statusSetBy, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
-        }
-
-        /// <summary> Operation status associated with the last patch request. </summary>
-        /// <param name="status"> Operation status for the last patch request for this connection. </param>
-        /// <param name="id"> Operation status ID of the last patch request for this connection. </param>
-        /// <param name="message"> Message for the operation for the last patch request for this connection. </param>
-        /// <returns> A new <see cref="Models.OperationStatusProperties"/> instance for mocking. </returns>
-        public static OperationStatusProperties OperationStatusProperties(OperationStatusEnum? status = default, string id = default, string message = default)
-        {
-            return new OperationStatusProperties(status, id, message, default);
-        }
-
-        /// <summary> An individual that would like to subscribe to events that occur on a pipeline. </summary>
-        /// <param name="email"> Email of the subscriber. </param>
-        /// <param name="notifications"> Number specifying what notifications to receive. </param>
-        /// <returns> A new <see cref="Models.Subscriber"/> instance for mocking. </returns>
-        public static Subscriber Subscriber(string email = default, long? notifications = default)
-        {
-            return new Subscriber(email, notifications, default);
-        }
-
-        /// <param name="pipelinesPatchFlowTypes"> The flow types allowed for this pipeline. FlowTypes has reached end of life support starting version 2025-05-30-preview. Please create and use the FlowProfile property instead. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.PipelinePatch"/> instance for mocking. </returns>
-        public static PipelinePatch PipelinePatch(IEnumerable<FlowType> pipelinesPatchFlowTypes = default, IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PipelinePatch(pipelinesPatchFlowTypes is null ? default : new PipelinesPatchProperties((pipelinesPatchFlowTypes ?? new ChangeTrackingList<FlowType>()).ToList(), default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
-        }
-
-        /// <summary> The resource to reference. </summary>
-        /// <param name="id"> ID of the resource. </param>
-        /// <param name="statusReason"> Reason for resource operation. </param>
-        /// <returns> A new <see cref="Models.ResourceBody"/> instance for mocking. </returns>
-        public static ResourceBody ResourceBody(string id = default, string statusReason = default)
-        {
-            return new ResourceBody(id, statusReason, default);
-        }
-
-        /// <summary> The connection resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> Properties of connection. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="DataTransfer.ConnectionData"/> instance for mocking. </returns>
-        public static ConnectionData ConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConnectionProperties properties = default, ManagedServiceIdentity identity = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new ConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                identity,
-                default);
-        }
-
-        /// <summary> Properties of connection. </summary>
-        /// <param name="pipeline"> Pipeline to use to transfer data. </param>
-        /// <param name="direction"> Direction of data movement. </param>
-        /// <param name="justification"> Justification for the connection request. </param>
-        /// <param name="status"> Status of the connection. </param>
-        /// <param name="forceDisabledStatus"> Force disablement status of the current connection. </param>
-        /// <param name="statusReason"> Reason for status. </param>
-        /// <param name="linkStatus"> Link status of the current connection. </param>
-        /// <param name="linkedConnectionId"> Resource ID of the linked connection. </param>
-        /// <param name="flowTypes"> The flow types being requested for this connection. This FlowType property has reached end of life support starting version 2025-05-30-preview. Please create a FlowProfile resource instead. </param>
-        /// <param name="flowProfileList"> Provides a list of FlowProfiles . </param>
-        /// <param name="requirementId"> Requirement ID of the connection. </param>
-        /// <param name="remoteSubscriptionId"> Subscription ID to link cloud subscriptions together. </param>
-        /// <param name="approver"> Approver of this connection request. </param>
-        /// <param name="pin"> PIN to link requests together. </param>
-        /// <param name="dateSubmitted"> The timestamp that this connection request was submitted at. </param>
-        /// <param name="primaryContact"> The primary contact for this connection request. </param>
-        /// <param name="secondaryContacts"> The secondary contacts for this connection request. </param>
-        /// <param name="provisioningState"> Provisioning state of the connection. </param>
-        /// <param name="policies"> The policies for this connection. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schemas"> The schemas for this connection. The schemas property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schemaUris"> The schema URIs for this connection. The schemaUris property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="apiHostname"> Hostname specific to API Flows. </param>
-        /// <returns> A new <see cref="Models.ConnectionProperties"/> instance for mocking. </returns>
-        public static ConnectionProperties ConnectionProperties(string pipeline = default, Direction? direction = default, string justification = default, ConnectionStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string statusReason = default, LinkStatus? linkStatus = default, string linkedConnectionId = default, IEnumerable<FlowType> flowTypes = default, IEnumerable<FlowProfileMetadata> flowProfileList = default, string requirementId = default, string remoteSubscriptionId = default, string approver = default, string pin = default, DateTimeOffset? dateSubmitted = default, string primaryContact = default, IEnumerable<string> secondaryContacts = default, ProvisioningState? provisioningState = default, IEnumerable<string> policies = default, IEnumerable<Schema> schemas = default, IEnumerable<Uri> schemaUris = default, string apiHostname = default)
-        {
-            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
-            flowTypes ??= new ChangeTrackingList<FlowType>();
-            flowProfileList ??= new ChangeTrackingList<FlowProfileMetadata>();
-            secondaryContacts ??= new ChangeTrackingList<string>();
-            policies ??= new ChangeTrackingList<string>();
-            schemas ??= new ChangeTrackingList<Schema>();
-            schemaUris ??= new ChangeTrackingList<Uri>();
-
-            return new ConnectionProperties(
-                pipeline,
-                direction,
-                justification,
-                status,
-                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
-                statusReason,
-                linkStatus,
-                linkedConnectionId,
-                (flowTypes ?? new ChangeTrackingList<FlowType>()).ToList(),
-                (flowProfileList ?? new ChangeTrackingList<FlowProfileMetadata>()).ToList(),
-                requirementId,
-                remoteSubscriptionId,
-                approver,
-                pin,
-                dateSubmitted,
-                primaryContact,
-                (secondaryContacts ?? new ChangeTrackingList<string>()).ToList(),
-                provisioningState,
-                (policies ?? new ChangeTrackingList<string>()).ToList(),
-                (schemas ?? new ChangeTrackingList<Schema>()).ToList(),
-                (schemaUris ?? new ChangeTrackingList<Uri>()).ToList(),
-                apiHostname,
-                default);
-        }
-
-        /// <summary> The FlowProfile Metadata used to concisely provide all publicly viewable information. </summary>
-        /// <param name="pipeline"> The name of the parent Pipeline Azure resource associated with this FlowProfile. </param>
-        /// <param name="name"> The name of the FlowProfile. </param>
-        /// <param name="replicationScenario"> The data replication scenario handled by this FlowProfile. Please note, that this value cannot be updated after creation. See the FlowProfilePatchProperties to see updateable properties. </param>
-        /// <param name="flowProfileId"> A guid represented as a string for the FlowProfile resource, assigned by the system. </param>
-        /// <param name="status"> The operational status of the FlowProfile. </param>
-        /// <param name="description"> A description of the FlowProfile and its rulesets. The description should describe the flowprofile's purpose and rulesets applied. </param>
-        /// <returns> A new <see cref="Models.FlowProfileMetadata"/> instance for mocking. </returns>
-        public static FlowProfileMetadata FlowProfileMetadata(string pipeline = default, string name = default, DataClassType replicationScenario = default, string flowProfileId = default, FlowProfileStatus status = default, string description = default)
-        {
-            return new FlowProfileMetadata(
-                pipeline,
-                name,
-                replicationScenario,
-                flowProfileId,
-                status,
-                description,
-                default);
-        }
-
-        /// <summary> The schema object. Schemas has reached end of life support starting version 2025-05-30-preview. Please manage schemas with a FlowProfile resource instead. </summary>
-        /// <param name="id"> ID associated with this schema. </param>
-        /// <param name="connectionId"> Connection ID associated with this schema. </param>
-        /// <param name="status"> Status of the schema. </param>
-        /// <param name="name"> Name of the schema. </param>
-        /// <param name="content"> Content of the schema. </param>
-        /// <param name="direction"> The direction of the schema. </param>
-        /// <param name="schemaUri"> Uri containing SAS token for the zipped schema. </param>
-        /// <param name="schemaType"> The Schema Type. </param>
-        /// <returns> A new <see cref="Models.Schema"/> instance for mocking. </returns>
-        public static Schema Schema(string id = default, string connectionId = default, SchemaStatus? status = default, string name = default, string content = default, Direction? direction = default, Uri schemaUri = default, SchemaType? schemaType = default)
-        {
-            return new Schema(
-                id,
-                connectionId,
-                status,
-                name,
-                content,
-                direction,
-                schemaUri,
-                schemaType,
-                default);
-        }
-
-        /// <summary> The request resource body to reference. </summary>
-        /// <param name="id"> ARM resource IDs of the transfer flows to approve or reject. </param>
-        /// <param name="statusReason"> Reason for resource operation. </param>
-        /// <returns> A new <see cref="Models.TransferFlowRequestBody"/> instance for mocking. </returns>
-        public static TransferFlowRequestBody TransferFlowRequestBody(IEnumerable<ResourceIdentifier> id = default, string statusReason = default)
-        {
-            id ??= new ChangeTrackingList<ResourceIdentifier>();
-
-            return new TransferFlowRequestBody((id ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), statusReason, default);
-        }
-
-        /// <summary> The resource response body to reference. </summary>
-        /// <param name="id"> The transfer flows that were approved or rejected, with their resulting status. </param>
-        /// <returns> A new <see cref="Models.TransferFlowResponseBody"/> instance for mocking. </returns>
-        public static TransferFlowResponseBody TransferFlowResponseBody(IEnumerable<TransferFlowIdBody> id = default)
-        {
-            id ??= new ChangeTrackingList<TransferFlowIdBody>();
-
-            return new TransferFlowResponseBody((id ?? new ChangeTrackingList<TransferFlowIdBody>()).ToList(), default);
-        }
-
-        /// <summary> The resource to reference. </summary>
-        /// <param name="id"> ARM resource ID of the transfer flow. </param>
-        /// <param name="status"> Flow resource's status. </param>
-        /// <returns> A new <see cref="Models.TransferFlowIdBody"/> instance for mocking. </returns>
-        public static TransferFlowIdBody TransferFlowIdBody(ResourceIdentifier id = default, CommonTransferFlowStatus? status = default)
-        {
-            return new TransferFlowIdBody(id, status, default);
-        }
-
-        /// <summary> The action to be executed. </summary>
-        /// <param name="actionType"> Type of action to be executed. </param>
-        /// <param name="targetType"> Type of target to execute the action on. </param>
-        /// <param name="targets"> Targets for the action. </param>
-        /// <param name="justification"> Business justification for the action. </param>
-        /// <returns> A new <see cref="Models.Action"/> instance for mocking. </returns>
-        public static Action Action(DateTransferActionType actionType = default, TargetType targetType = default, IEnumerable<string> targets = default, string justification = default)
-        {
-            targets ??= new ChangeTrackingList<string>();
-
-            return new Action(actionType, targetType, (targets ?? new ChangeTrackingList<string>()).ToList(), justification, default);
-        }
-
-        /// <param name="connectionsValue"> Connection ID to target. </param>
-        /// <returns> A new <see cref="Models.ListParameterBody"/> instance for mocking. </returns>
-        public static ListParameterBody ListParameterBody(IEnumerable<string> connectionsValue = default)
-        {
-            return new ListParameterBody(connectionsValue is null ? default : new ConnectionIdList((connectionsValue ?? new ChangeTrackingList<string>()).ToList(), default), default);
-        }
-
-        /// <summary> An array of flow resources. </summary>
-        /// <param name="value"> List flows by pipeline result by connection. </param>
-        /// <returns> A new <see cref="Models.ListFlowsByPipelineResult"/> instance for mocking. </returns>
-        public static ListFlowsByPipelineResult ListFlowsByPipelineResult(IEnumerable<ListFlowsByPipelineConnection> value = default)
-        {
-            value ??= new ChangeTrackingList<ListFlowsByPipelineConnection>();
-
-            return new ListFlowsByPipelineResult((value ?? new ChangeTrackingList<ListFlowsByPipelineConnection>()).ToList(), default);
-        }
-
-        /// <summary> A connection resource id in addition to all child flow resources under this connection. </summary>
-        /// <param name="id"> ID of the connection. </param>
-        /// <param name="flows"> List of flows associated with the connection. </param>
-        /// <returns> A new <see cref="Models.ListFlowsByPipelineConnection"/> instance for mocking. </returns>
-        public static ListFlowsByPipelineConnection ListFlowsByPipelineConnection(string id = default, IEnumerable<FlowData> flows = default)
-        {
-            flows ??= new ChangeTrackingList<FlowData>();
-
-            return new ListFlowsByPipelineConnection(id, (flows ?? new ChangeTrackingList<FlowData>()).ToList(), default);
-        }
-
-        /// <summary> The flow resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> Properties of flow. </param>
-        /// <param name="plan"> Details of the resource plan. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="DataTransfer.FlowData"/> instance for mocking. </returns>
-        public static FlowData FlowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, FlowProperties properties = default, ArmPlan plan = default, ManagedServiceIdentity identity = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new FlowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                plan,
-                identity,
-                default);
-        }
-
-        /// <param name="connection"> The connection associated with this flow. </param>
-        /// <param name="flowId"> Dataflow GUID associated with this flow. </param>
-        /// <param name="keyVaultUri"> URI to a Key Vault Secret containing a SAS token. </param>
-        /// <param name="linkStatus"> Link status of the current flow. </param>
-        /// <param name="linkedFlowId"> Resource ID of the linked flow. </param>
-        /// <param name="status"> Status of the current flow. </param>
-        /// <param name="forceDisabledStatus"> Force disablement status of the current flow. </param>
-        /// <param name="storageAccountName"> Storage Account. </param>
-        /// <param name="storageAccountId"> Storage Account ID. </param>
-        /// <param name="storageContainerName"> Storage Container Name. </param>
-        /// <param name="storageTableName"> Storage Table Name. </param>
-        /// <param name="serviceBusQueueId"> Service Bus Queue ID. </param>
-        /// <param name="flowProfile"> Type of FlowProfile to use for transfer via the flow. </param>
-        /// <param name="flowDataType"> The Flow's data class. </param>
-        /// <param name="flowType"> The flow type for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="dataType"> Type of data to transfer via the flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="provisioningState"> Provisioning state of the flow. </param>
-        /// <param name="policies"> The policies for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schema"> The selected schema for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="messagingOptions"> The messaging options for this flow. </param>
-        /// <param name="apiFlowOptions"> The API Flow configuration options for Azure Data Transfer API Flow type. </param>
-        /// <param name="customerManagedKeyVaultUri"> The URI to the customer managed key for this flow. </param>
-        /// <param name="streamId"> The flow stream identifier. </param>
-        /// <param name="streamProtocol"> The protocol of the stream. </param>
-        /// <param name="streamLatency"> The latency of the stream in milliseconds. </param>
-        /// <param name="passphrase"> The passphrase used for SRT streams. </param>
-        /// <param name="sourceAddresses"> A source IP address or CIDR range. </param>
-        /// <param name="destinationEndpoints"> The destination endpoints of the stream. </param>
-        /// <param name="destinationEndpointPorts"> The destination endpoint ports of the stream. </param>
-        /// <param name="eventHubId"> Event Hub ID. </param>
-        /// <param name="consumerGroup"> Event Hub Consumer Group. </param>
-        /// <returns> A new <see cref="Models.FlowProperties"/> instance for mocking. </returns>
-        public static FlowProperties FlowProperties(SelectedResource connection = default, string flowId = default, string keyVaultUri = default, LinkStatus? linkStatus = default, string linkedFlowId = default, FlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string storageAccountName = default, ResourceIdentifier storageAccountId = default, string storageContainerName = default, string storageTableName = default, ResourceIdentifier serviceBusQueueId = default, FlowProfileMetadata flowProfile = default, DataClass? flowDataType = default, FlowType? flowType = default, DataType? dataType = default, ProvisioningState? provisioningState = default, IEnumerable<string> policies = default, Schema schema = default, MessagingOptions messagingOptions = default, ApiFlowOptions apiFlowOptions = default, Uri customerManagedKeyVaultUri = default, string streamId = default, StreamProtocol? streamProtocol = default, long? streamLatency = default, string passphrase = default, IEnumerable<string> sourceAddresses = default, IEnumerable<string> destinationEndpoints = default, IEnumerable<long> destinationEndpointPorts = default, ResourceIdentifier eventHubId = default, string consumerGroup = default)
-        {
-            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
-            policies ??= new ChangeTrackingList<string>();
-            destinationEndpoints ??= new ChangeTrackingList<string>();
-            destinationEndpointPorts ??= new ChangeTrackingList<long>();
-
-            return new FlowProperties(
-                connection,
-                flowId,
-                keyVaultUri,
-                linkStatus,
-                linkedFlowId,
-                status,
-                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
-                storageAccountName,
-                storageAccountId,
-                storageContainerName,
-                storageTableName,
-                serviceBusQueueId,
-                flowProfile,
-                flowDataType,
-                flowType,
-                dataType,
-                provisioningState,
-                (policies ?? new ChangeTrackingList<string>()).ToList(),
-                schema,
-                messagingOptions,
-                apiFlowOptions,
-                customerManagedKeyVaultUri,
-                streamId,
-                streamProtocol,
-                streamLatency,
-                passphrase,
-                sourceAddresses is null ? default : new StreamSourceAddresses((sourceAddresses ?? new ChangeTrackingList<string>()).ToList(), default),
-                (destinationEndpoints ?? new ChangeTrackingList<string>()).ToList(),
-                (destinationEndpointPorts ?? new ChangeTrackingList<long>()).ToList(),
-                eventHubId,
-                consumerGroup,
-                default);
-        }
-
-        /// <summary> A resource selected from ARM. </summary>
-        /// <param name="name"> Name of the connection. </param>
-        /// <param name="id"> Id of the connection. </param>
-        /// <param name="location"> Location of the connection. </param>
-        /// <param name="subscriptionName"> Name of the subscription with the connection. </param>
-        /// <returns> A new <see cref="Models.SelectedResource"/> instance for mocking. </returns>
-        public static SelectedResource SelectedResource(string name = default, string id = default, string location = default, string subscriptionName = default)
-        {
-            return new SelectedResource(name, id, location, subscriptionName, default);
-        }
-
-        /// <summary> The option associated with messaging flows. </summary>
-        /// <param name="billingTier"> Billing tier for this messaging flow. </param>
-        /// <param name="performancePriority"> Field indicating whether to enable guaranteed delivery on the flow or not. The default disabled option chooses speed over consistency. When enabled, messages are delivered with minimal delay, but delivery is not guaranteed under all conditions. </param>
-        /// <returns> A new <see cref="Models.MessagingOptions"/> instance for mocking. </returns>
-        public static MessagingOptions MessagingOptions(FlowBillingTier? billingTier = default, EnablementStatus? performancePriority = default)
-        {
-            return new MessagingOptions(billingTier, performancePriority, default);
-        }
-
-        /// <summary> Properties specific to API Flow Type. </summary>
-        /// <param name="remoteEndpoint"> Remote host to which communication needs to be made. The property has reached end of life support starting version 2025-05-30-preview. Please create and use the remoteEndpointSettings.endpoint property instead. </param>
-        /// <param name="cname"> Unique CNAME to represent the Azure Data Transfer API Flow instance. </param>
-        /// <param name="apiMode"> Remote Calling Mode in the Azure Data Transfer API Flow, which describes how the API Flow will be invoked. </param>
-        /// <param name="identityTranslation"> Determines which identity to use for extracting the user token for Azure Data Transfer API Flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use the authentication property instead. </param>
-        /// <param name="senderClientId"> Sender's app user assigned Manage Identity client ID. The property has reached end of life support starting version 2025-05-30-preview. Please create and use the authentication property instead. </param>
-        /// <param name="remoteCallingModeClientId"> Remote stub app registration Client ID. The property has reached end of life support starting version 2025-05-30-preview. Please create and use the authentication property instead. </param>
-        /// <param name="audienceOverride"> Optional field to override the audience of the remote endpoint. The property has reached end of life support starting version 2025-05-30-preview. Please create and use the authentication property instead. </param>
-        /// <param name="authentication"> Optional and for advanced used only. A list of authentication methods to use when accessing the Azure Data Transfer API Flow. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </param>
-        /// <param name="remoteEndpointSettings"> Defines the destination remote endpoint for the API calls. </param>
-        /// <returns> A new <see cref="Models.ApiFlowOptions"/> instance for mocking. </returns>
-        public static ApiFlowOptions ApiFlowOptions(string remoteEndpoint = default, string cname = default, ApiMode? apiMode = default, IdentityTranslation? identityTranslation = default, string senderClientId = default, string remoteCallingModeClientId = default, string audienceOverride = default, IEnumerable<Authentication> authentication = default, RemoteEndpointSettings remoteEndpointSettings = default)
-        {
-            authentication ??= new ChangeTrackingList<Authentication>();
-
-            return new ApiFlowOptions(
-                remoteEndpoint,
-                cname,
-                apiMode,
-                identityTranslation,
-                senderClientId,
-                remoteCallingModeClientId,
-                audienceOverride,
-                (authentication ?? new ChangeTrackingList<Authentication>()).ToList(),
-                remoteEndpointSettings,
-                default);
-        }
-
-        /// <summary> Configures the authentication method and parameters for an Azure Data Transfer API Flow. </summary>
-        /// <param name="type"> Type of authentication mechanism. JWT by default. </param>
-        /// <param name="instance"> The identity provider's token service instance. </param>
-        /// <param name="tenantId"> A unique identifier representing the tenant of the identity provider's token service. </param>
-        /// <param name="authority"> The full URL endpoint used to acquire tokens, typically combining the instance and tenant ID to target a specific authentication context. </param>
-        /// <param name="applicationIds"> List of applicationIds allowed to authorize to this flow. This is used as an alternative to the RBAC authorization check. </param>
-        /// <param name="audience"> Audience of the identity of the remote endpoint service. By default, remoteEndpointSettings.endpoint will be used if a value is not provided. </param>
-        /// <param name="clientIdOverride"> The Flow can use an Entra app identity that is provided by the Flow user to obtain the token to call the remote endpoint. This field specifies the user provided app's clientId. </param>
-        /// <param name="identityTranslation"> Determines which identity to use for extracting the user token for Azure Data Transfer API Flow. </param>
-        /// <returns> A new <see cref="Models.Authentication"/> instance for mocking. </returns>
-        public static Authentication Authentication(AuthenticationType? @type = default, string instance = default, string tenantId = default, string authority = default, IEnumerable<string> applicationIds = default, string audience = default, string clientIdOverride = default, IdentityTranslation? identityTranslation = default)
-        {
-            applicationIds ??= new ChangeTrackingList<string>();
-
-            return new Authentication(
-                @type,
-                instance,
-                tenantId,
-                authority,
-                (applicationIds ?? new ChangeTrackingList<string>()).ToList(),
-                audience,
-                clientIdOverride,
-                identityTranslation,
-                default);
-        }
-
-        /// <summary> Properties to configure the destination remote endpoint for API calls. </summary>
-        /// <param name="endpoint"> The remote endpoint uri all API calls. </param>
-        /// <param name="authentication"> Optional and for advanced used only. A list of authentication methods to use when accessing the remote endpoint. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </param>
-        /// <returns> A new <see cref="Models.RemoteEndpointSettings"/> instance for mocking. </returns>
-        public static RemoteEndpointSettings RemoteEndpointSettings(string endpoint = default, IEnumerable<Authentication> authentication = default)
-        {
-            authentication ??= new ChangeTrackingList<Authentication>();
-
-            return new RemoteEndpointSettings(endpoint, (authentication ?? new ChangeTrackingList<Authentication>()).ToList(), default);
-        }
-
-        /// <summary> The source IP address and CIDR ranges of the stream. </summary>
-        /// <param name="sourceAddresses"> A source IP address or CIDR range. </param>
-        /// <returns> A new <see cref="Models.StreamSourceAddresses"/> instance for mocking. </returns>
-        public static StreamSourceAddresses StreamSourceAddresses(IEnumerable<string> sourceAddresses = default)
-        {
-            sourceAddresses ??= new ChangeTrackingList<string>();
-
-            return new StreamSourceAddresses((sourceAddresses ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> The request resource body to reference for Flow resources. </summary>
-        /// <param name="status"> Status of the resource(s). If null, all statuses are considered. </param>
-        /// <param name="dataClassTypes"> Data class types of the resource(s). If null, all data class types are considered. </param>
-        /// <returns> A new <see cref="Models.ListTransferFlowsRequestBody"/> instance for mocking. </returns>
-        public static ListTransferFlowsRequestBody ListTransferFlowsRequestBody(CommonTransferFlowStatus? status = default, IEnumerable<DataClassType> dataClassTypes = default)
-        {
-            dataClassTypes ??= new ChangeTrackingList<DataClassType>();
-
-            return new ListTransferFlowsRequestBody(status, (dataClassTypes ?? new ChangeTrackingList<DataClassType>()).ToList(), default);
-        }
-
-        /// <param name="bodyFlows"> Filters applied to the storage and messaging transfer flows returned. </param>
-        /// <returns> A new <see cref="Models.ListTransferFlowsParameterBody"/> instance for mocking. </returns>
-        public static ListTransferFlowsParameterBody ListTransferFlowsParameterBody(ListTransferFlowsRequestBody bodyFlows = default)
-        {
-            return new ListTransferFlowsParameterBody(bodyFlows is null ? default : new ListTransferFlowsByPipelineRequestBody(bodyFlows, default), default);
-        }
-
-        /// <summary> Compact summary of a transfer flow associated with a pipeline. </summary>
-        /// <param name="id"> ARM resource ID of the transfer flow. </param>
-        /// <param name="status"> Status of the transfer flow. </param>
-        /// <param name="transferRole"> Transfer role of the transfer flow. </param>
-        /// <param name="flowProfileName"> Name of the FlowProfile used by the transfer flow. </param>
-        /// <param name="remoteTransferFlowResourceId"> ARM resource ID of the paired transfer flow on the remote side of the pipeline. </param>
-        /// <param name="dataResourceId"> ARM resource ID of the data resource (storage container/table or messaging queue/event hub) used by the transfer flow. </param>
-        /// <param name="requestor"> The identity that requested the transfer flow. </param>
-        /// <param name="pipeline"> The pipeline associated with the transfer flow. </param>
-        /// <param name="dataClassType"> Data class type of the transfer flow. </param>
-        /// <param name="tenantId"> Tenant ID of the transfer flow. </param>
-        /// <returns> A new <see cref="Models.TransferFlowSummary"/> instance for mocking. </returns>
-        public static TransferFlowSummary TransferFlowSummary(ResourceIdentifier id = default, CommonTransferFlowStatus? status = default, TransferRole? transferRole = default, string flowProfileName = default, ResourceIdentifier remoteTransferFlowResourceId = default, ResourceIdentifier dataResourceId = default, string requestor = default, string pipeline = default, DataClassType? dataClassType = default, string tenantId = default)
-        {
-            return new TransferFlowSummary(
-                id,
-                status,
-                transferRole,
-                flowProfileName,
-                remoteTransferFlowResourceId,
-                dataResourceId,
-                requestor,
-                pipeline,
-                dataClassType,
-                tenantId,
-                default);
-        }
-
-        /// <summary> The schemas list result. SchemaListResults has reached end of life support starting version 2025-05-30-preview. Please manage schemas with a FlowProfile resource instead. </summary>
-        /// <param name="value"> Schemas array. </param>
-        /// <returns> A new <see cref="Models.SchemasListResult"/> instance for mocking. </returns>
-        public static SchemasListResult SchemasListResult(IEnumerable<Schema> value = default)
-        {
-            value ??= new ChangeTrackingList<Schema>();
-
-            return new SchemasListResult((value ?? new ChangeTrackingList<Schema>()).ToList(), default);
-        }
-
-        /// <summary> The connections resource patch definition. </summary>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.ConnectionPatch"/> instance for mocking. </returns>
-        public static ConnectionPatch ConnectionPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new ConnectionPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
-        }
-
-        /// <summary> Pending connection object. </summary>
-        /// <param name="subscriptionId"> Subscription ID of the pending connection. </param>
-        /// <param name="pipeline"> Pipeline to use to transfer data. </param>
-        /// <param name="direction"> Direction of data movement. </param>
-        /// <param name="justification"> Justification for the connection request. </param>
-        /// <param name="status"> Status of the connection. </param>
-        /// <param name="forceDisabledStatus"> Force disablement status of the current connection. </param>
-        /// <param name="statusReason"> Reason for status. </param>
-        /// <param name="linkStatus"> Link status of the current connection. </param>
-        /// <param name="linkedConnectionId"> Resource ID of the linked connection. </param>
-        /// <param name="flowTypes"> The flow types being requested for this connection. This FlowType property has reached end of life support starting version 2025-05-30-preview. Please create a FlowProfile resource instead. </param>
-        /// <param name="flowProfileList"> Provides a list of FlowProfiles . </param>
-        /// <param name="requirementId"> Requirement ID of the connection. </param>
-        /// <param name="remoteSubscriptionId"> Subscription ID to link cloud subscriptions together. </param>
-        /// <param name="approver"> Approver of this connection request. </param>
-        /// <param name="pin"> PIN to link requests together. </param>
-        /// <param name="dateSubmitted"> The timestamp that this connection request was submitted at. </param>
-        /// <param name="primaryContact"> The primary contact for this connection request. </param>
-        /// <param name="secondaryContacts"> The secondary contacts for this connection request. </param>
-        /// <param name="provisioningState"> Provisioning state of the connection. </param>
-        /// <param name="policies"> The policies for this connection. The policies property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schemas"> The schemas for this connection. The schemas property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schemaUris"> The schema URIs for this connection. The schemaUris property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="apiHostname"> Hostname specific to API Flows. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="type"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <returns> A new <see cref="Models.PendingConnection"/> instance for mocking. </returns>
-        public static PendingConnection PendingConnection(string subscriptionId = default, string pipeline = default, Direction? direction = default, string justification = default, ConnectionStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string statusReason = default, LinkStatus? linkStatus = default, string linkedConnectionId = default, IEnumerable<FlowType> flowTypes = default, IEnumerable<FlowProfileMetadata> flowProfileList = default, string requirementId = default, string remoteSubscriptionId = default, string approver = default, string pin = default, DateTimeOffset? dateSubmitted = default, string primaryContact = default, IEnumerable<string> secondaryContacts = default, ProvisioningState? provisioningState = default, IEnumerable<string> policies = default, IEnumerable<Schema> schemas = default, IEnumerable<Uri> schemaUris = default, string apiHostname = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier id = default, string name = default, ResourceType? @type = default, SystemData systemData = default)
-        {
-            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
-            flowTypes ??= new ChangeTrackingList<FlowType>();
-            flowProfileList ??= new ChangeTrackingList<FlowProfileMetadata>();
-            secondaryContacts ??= new ChangeTrackingList<string>();
-            policies ??= new ChangeTrackingList<string>();
-            schemas ??= new ChangeTrackingList<Schema>();
-            schemaUris ??= new ChangeTrackingList<Uri>();
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PendingConnection(
-                subscriptionId,
-                pipeline,
-                direction,
-                justification,
-                status,
-                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
-                statusReason,
-                linkStatus,
-                linkedConnectionId,
-                (flowTypes ?? new ChangeTrackingList<FlowType>()).ToList(),
-                (flowProfileList ?? new ChangeTrackingList<FlowProfileMetadata>()).ToList(),
-                requirementId,
-                remoteSubscriptionId,
-                approver,
-                pin,
-                dateSubmitted,
-                primaryContact,
-                (secondaryContacts ?? new ChangeTrackingList<string>()).ToList(),
-                provisioningState,
-                (policies ?? new ChangeTrackingList<string>()).ToList(),
-                (schemas ?? new ChangeTrackingList<Schema>()).ToList(),
-                (schemaUris ?? new ChangeTrackingList<Uri>()).ToList(),
-                apiHostname,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                id,
-                name,
-                @type,
-                systemData,
-                default);
-        }
-
-        /// <param name="subscriptionId"> Subscription ID of the pending flow. </param>
-        /// <param name="connectionId"> Connection ID of the pending flow. </param>
-        /// <param name="connection"> The connection associated with this flow. </param>
-        /// <param name="flowId"> Dataflow GUID associated with this flow. </param>
-        /// <param name="keyVaultUri"> URI to a Key Vault Secret containing a SAS token. </param>
-        /// <param name="linkStatus"> Link status of the current flow. </param>
-        /// <param name="linkedFlowId"> Resource ID of the linked flow. </param>
-        /// <param name="status"> Status of the current flow. </param>
-        /// <param name="forceDisabledStatus"> Force disablement status of the current flow. </param>
-        /// <param name="storageAccountName"> Storage Account. </param>
-        /// <param name="storageAccountId"> Storage Account ID. </param>
-        /// <param name="storageContainerName"> Storage Container Name. </param>
-        /// <param name="storageTableName"> Storage Table Name. </param>
-        /// <param name="serviceBusQueueId"> Service Bus Queue ID. </param>
-        /// <param name="flowProfile"> Type of FlowProfile to use for transfer via the flow. </param>
-        /// <param name="flowDataType"> The Flow's data class. </param>
-        /// <param name="flowType"> The flow type for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="dataType"> Type of data to transfer via the flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="provisioningState"> Provisioning state of the flow. </param>
-        /// <param name="policies"> The policies for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schema"> The selected schema for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="messagingOptions"> The messaging options for this flow. </param>
-        /// <param name="apiFlowOptions"> The API Flow configuration options for Azure Data Transfer API Flow type. </param>
-        /// <param name="customerManagedKeyVaultUri"> The URI to the customer managed key for this flow. </param>
-        /// <param name="streamId"> The flow stream identifier. </param>
-        /// <param name="streamProtocol"> The protocol of the stream. </param>
-        /// <param name="streamLatency"> The latency of the stream in milliseconds. </param>
-        /// <param name="passphrase"> The passphrase used for SRT streams. </param>
-        /// <param name="sourceAddresses"> A source IP address or CIDR range. </param>
-        /// <param name="destinationEndpoints"> The destination endpoints of the stream. </param>
-        /// <param name="destinationEndpointPorts"> The destination endpoint ports of the stream. </param>
-        /// <param name="eventHubId"> Event Hub ID. </param>
-        /// <param name="consumerGroup"> Event Hub Consumer Group. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="type"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <returns> A new <see cref="Models.PendingFlow"/> instance for mocking. </returns>
-        public static PendingFlow PendingFlow(string subscriptionId = default, string connectionId = default, SelectedResource connection = default, string flowId = default, string keyVaultUri = default, LinkStatus? linkStatus = default, string linkedFlowId = default, FlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string storageAccountName = default, ResourceIdentifier storageAccountId = default, string storageContainerName = default, string storageTableName = default, ResourceIdentifier serviceBusQueueId = default, FlowProfileMetadata flowProfile = default, DataClass? flowDataType = default, FlowType? flowType = default, DataType? dataType = default, ProvisioningState? provisioningState = default, IEnumerable<string> policies = default, Schema schema = default, MessagingOptions messagingOptions = default, ApiFlowOptions apiFlowOptions = default, Uri customerManagedKeyVaultUri = default, string streamId = default, StreamProtocol? streamProtocol = default, long? streamLatency = default, string passphrase = default, IEnumerable<string> sourceAddresses = default, IEnumerable<string> destinationEndpoints = default, IEnumerable<long> destinationEndpointPorts = default, ResourceIdentifier eventHubId = default, string consumerGroup = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier id = default, string name = default, ResourceType? @type = default, SystemData systemData = default)
-        {
-            forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
-            policies ??= new ChangeTrackingList<string>();
-            destinationEndpoints ??= new ChangeTrackingList<string>();
-            destinationEndpointPorts ??= new ChangeTrackingList<long>();
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PendingFlow(
-                subscriptionId,
-                connectionId,
-                connection,
-                flowId,
-                keyVaultUri,
-                linkStatus,
-                linkedFlowId,
-                status,
-                (forceDisabledStatus ?? new ChangeTrackingList<ForceDisabledStatus>()).ToList(),
-                storageAccountName,
-                storageAccountId,
-                storageContainerName,
-                storageTableName,
-                serviceBusQueueId,
-                flowProfile,
-                flowDataType,
-                flowType,
-                dataType,
-                provisioningState,
-                (policies ?? new ChangeTrackingList<string>()).ToList(),
-                schema,
-                messagingOptions,
-                apiFlowOptions,
-                customerManagedKeyVaultUri,
-                streamId,
-                streamProtocol,
-                streamLatency,
-                passphrase,
-                sourceAddresses is null ? default : new StreamSourceAddresses((sourceAddresses ?? new ChangeTrackingList<string>()).ToList(), default),
-                (destinationEndpoints ?? new ChangeTrackingList<string>()).ToList(),
-                (destinationEndpointPorts ?? new ChangeTrackingList<long>()).ToList(),
-                eventHubId,
-                consumerGroup,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                id,
-                name,
-                @type,
-                systemData,
-                default);
-        }
-
-        /// <summary> The flows resource patch definition. </summary>
-        /// <param name="properties"> Properties of flows patch body. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.FlowPatch"/> instance for mocking. </returns>
-        public static FlowPatch FlowPatch(FlowsPatchProperties properties = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new FlowPatch(properties, identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
-        }
-
-        /// <summary> Properties of flows patch body. </summary>
-        /// <param name="streamProtocol"> The protocol of the stream. </param>
-        /// <param name="passphrase"> The passphrase used for SRT streams. </param>
-        /// <param name="streamId"> The flow stream identifier. </param>
-        /// <param name="streamLatency"> The latency of the stream in milliseconds. </param>
-        /// <returns> A new <see cref="Models.FlowsPatchProperties"/> instance for mocking. </returns>
-        public static FlowsPatchProperties FlowsPatchProperties(StreamProtocol? streamProtocol = default, string passphrase = default, string streamId = default, long? streamLatency = default)
-        {
-            return new FlowsPatchProperties(streamProtocol, passphrase, streamId, streamLatency, default);
-        }
-
-        /// <summary> List of destination endpoint ports for the flow stream. </summary>
-        /// <param name="ports"> The destination endpoint port for the flow stream. </param>
-        /// <returns> A new <see cref="Models.GetDestinationEndpointPortsResult"/> instance for mocking. </returns>
-        public static GetDestinationEndpointPortsResult GetDestinationEndpointPortsResult(IEnumerable<long> ports = default)
-        {
-            ports ??= new ChangeTrackingList<long>();
-
-            return new GetDestinationEndpointPortsResult((ports ?? new ChangeTrackingList<long>()).ToList(), default);
-        }
-
-        /// <summary> List of destination endpoints for the flow stream. </summary>
-        /// <param name="endpoints"> The destination endpoints for the flow stream. </param>
-        /// <returns> A new <see cref="Models.GetDestinationEndpointsResult"/> instance for mocking. </returns>
-        public static GetDestinationEndpointsResult GetDestinationEndpointsResult(IEnumerable<string> endpoints = default)
-        {
-            endpoints ??= new ChangeTrackingList<string>();
-
-            return new GetDestinationEndpointsResult((endpoints ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> The connection string for the specified streaming flow. </summary>
-        /// <param name="connectionString"> The connection string for the specified streaming flow. </param>
-        /// <returns> A new <see cref="Models.GetStreamConnectionStringResult"/> instance for mocking. </returns>
-        public static GetStreamConnectionStringResult GetStreamConnectionStringResult(string connectionString = default)
-        {
-            return new GetStreamConnectionStringResult(connectionString, default);
-        }
-
-        /// <summary> Set the destination endpoint ports for the specified flow. </summary>
-        /// <param name="ports"> The specified flow destination endpoint ports. </param>
-        /// <returns> A new <see cref="Models.SetDestinationEndpointPorts"/> instance for mocking. </returns>
-        public static SetDestinationEndpointPorts SetDestinationEndpointPorts(IEnumerable<long> ports = default)
-        {
-            ports ??= new ChangeTrackingList<long>();
-
-            return new SetDestinationEndpointPorts((ports ?? new ChangeTrackingList<long>()).ToList(), default);
-        }
-
-        /// <summary> Set the destination endpoints for the specified flow. </summary>
-        /// <param name="endpoints"> The specified flow destination endpoints. </param>
-        /// <returns> A new <see cref="Models.SetDestinationEndpoints"/> instance for mocking. </returns>
-        public static SetDestinationEndpoints SetDestinationEndpoints(IEnumerable<string> endpoints = default)
-        {
-            endpoints ??= new ChangeTrackingList<string>();
-
-            return new SetDestinationEndpoints((endpoints ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> Set the passphrase used for SRT streams. </summary>
-        /// <param name="value"> The passphrase used for SRT streams. </param>
-        /// <returns> A new <see cref="Models.SetStreamPassphrase"/> instance for mocking. </returns>
-        public static SetStreamPassphrase SetStreamPassphrase(string value = default)
-        {
-            return new SetStreamPassphrase(value, default);
-        }
-
-        /// <summary> Set the source addresses for the specified flow. </summary>
-        /// <param name="values"> Source addresses. </param>
-        /// <returns> A new <see cref="Models.SetSourceAddresses"/> instance for mocking. </returns>
-        public static SetSourceAddresses SetSourceAddresses(IEnumerable<string> values = default)
-        {
-            values ??= new ChangeTrackingList<string>();
-
-            return new SetSourceAddresses((values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> The storage flow resource definition. </summary>
@@ -1080,7 +970,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// account is derived from this ID.
         /// </param>
         /// <returns> A new <see cref="Models.StorageTransferFlowProperties"/> instance for mocking. </returns>
-        public static StorageTransferFlowProperties StorageTransferFlowProperties(string pipeline = default, string flowId = default, TransferRole transferRole = default, ResourceIdentifier remoteTransferFlowResourceId = default, CommonTransferFlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string flowProfileName = default, ProvisioningState? provisioningState = default, ResourceIdentifier storageDataResourceId = default)
+        public static StorageTransferFlowProperties StorageTransferFlowProperties(string pipeline = default, Guid? flowId = default, TransferRole transferRole = default, ResourceIdentifier remoteTransferFlowResourceId = default, CommonTransferFlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string flowProfileName = default, ProvisioningState? provisioningState = default, ResourceIdentifier storageDataResourceId = default)
         {
             forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
 
@@ -1150,7 +1040,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="consumerGroup"> Event Hub consumer group. Only valid when messagingDataResourceId is an Event Hub. Defaults to "$Default". </param>
         /// <param name="messagingOptions"> The messaging options for this flow. </param>
         /// <returns> A new <see cref="Models.MessagingTransferFlowProperties"/> instance for mocking. </returns>
-        public static MessagingTransferFlowProperties MessagingTransferFlowProperties(string pipeline = default, string flowId = default, TransferRole transferRole = default, ResourceIdentifier remoteTransferFlowResourceId = default, CommonTransferFlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string flowProfileName = default, ProvisioningState? provisioningState = default, ResourceIdentifier messagingDataResourceId = default, string consumerGroup = default, MessagingOptions messagingOptions = default)
+        public static MessagingTransferFlowProperties MessagingTransferFlowProperties(string pipeline = default, Guid? flowId = default, TransferRole transferRole = default, ResourceIdentifier remoteTransferFlowResourceId = default, CommonTransferFlowStatus? status = default, IEnumerable<ForceDisabledStatus> forceDisabledStatus = default, string flowProfileName = default, ProvisioningState? provisioningState = default, ResourceIdentifier messagingDataResourceId = default, string consumerGroup = default, MessagingConfig messagingOptions = default)
         {
             forceDisabledStatus ??= new ChangeTrackingList<ForceDisabledStatus>();
 
@@ -1180,21 +1070,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
             return new MessagingTransferFlowPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <summary> The request used to list approved schemas within the resource provider. ListApprovedSchemaRequest has reached end of life support starting version 2025-05-30-preview. Please manage schemas with a FlowProfile resource instead. </summary>
-        /// <param name="pipeline"> The name of the pipeline to filter approved schemas. </param>
-        /// <param name="direction"> The direction pipeline to filter approved schemas. </param>
-        /// <returns> A new <see cref="Models.ListApprovedSchemasRequest"/> instance for mocking. </returns>
-        public static ListApprovedSchemasRequest ListApprovedSchemasRequest(string pipeline = default, Direction? direction = default)
-        {
-            return new ListApprovedSchemasRequest(pipeline, direction, default);
-        }
-
         /// <summary> Defines the required request body for retrieving FlowProfile information for a provided pipeline. </summary>
         /// <param name="pipeline"> The name of the pipeline for which to retrieve associated FlowProfiles. </param>
-        /// <returns> A new <see cref="Models.ListFlowProfilesRequest"/> instance for mocking. </returns>
-        public static ListFlowProfilesRequest ListFlowProfilesRequest(string pipeline = default)
+        /// <returns> A new <see cref="Models.FlowProfileFilterContent"/> instance for mocking. </returns>
+        public static FlowProfileFilterContent FlowProfileFilterContent(string pipeline = default)
         {
-            return new ListFlowProfilesRequest(pipeline, default);
+            return new FlowProfileFilterContent(pipeline, default);
         }
 
         /// <summary> The flow profiles list result. </summary>
@@ -1207,30 +1088,21 @@ namespace Azure.ResourceManager.DataTransfer.Models
             return new FlowProfilesListResult((value ?? new ChangeTrackingList<FlowProfileMetadata>()).ToList(), default);
         }
 
-        /// <summary> Result of the schema validation. ValidateSchemaResult has reached end of life support starting version 2025-05-30-preview. Please manage schemas with a FlowProfile resource instead. </summary>
-        /// <param name="status"> Validation status of the schema. </param>
-        /// <param name="message"> Message describing the schema validation. </param>
-        /// <returns> A new <see cref="Models.ValidateSchemaResult"/> instance for mocking. </returns>
-        public static ValidateSchemaResult ValidateSchemaResult(ValidateSchemaStatus? status = default, string message = default)
-        {
-            return new ValidateSchemaResult(status, message, default);
-        }
-
         /// <summary> Defines the required request body for retrieving Pipeline metadata for a provided pipeline. </summary>
         /// <param name="pipeline"> The name of the pipeline for which to retrieve associated metadata. </param>
-        /// <returns> A new <see cref="Models.ListPipelineMetadataRequest"/> instance for mocking. </returns>
-        public static ListPipelineMetadataRequest ListPipelineMetadataRequest(string pipeline = default)
+        /// <returns> A new <see cref="Models.PipelineMetadataFilterContent"/> instance for mocking. </returns>
+        public static PipelineMetadataFilterContent PipelineMetadataFilterContent(string pipeline = default)
         {
-            return new ListPipelineMetadataRequest(pipeline, default);
+            return new PipelineMetadataFilterContent(pipeline, default);
         }
 
         /// <summary> Defines the response body for retrieving Pipeline metadata for a provided pipeline. </summary>
         /// <param name="send"> Returns the settings associated with send direction of the pipeline. </param>
         /// <param name="receive"> Returns the settings associated with receive direction of the pipeline. </param>
-        /// <returns> A new <see cref="Models.ListPipelineMetadataResult"/> instance for mocking. </returns>
-        public static ListPipelineMetadataResult ListPipelineMetadataResult(DirectionSettings send = default, DirectionSettings receive = default)
+        /// <returns> A new <see cref="Models.PipelineMetadataResult"/> instance for mocking. </returns>
+        public static PipelineMetadataResult PipelineMetadataResult(DirectionSettings send = default, DirectionSettings receive = default)
         {
-            return new ListPipelineMetadataResult(send, receive, default);
+            return new PipelineMetadataResult(send, receive, default);
         }
 
         /// <summary>
@@ -1283,7 +1155,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="location"> The Azure location name of the flow in this cloud. </param>
         /// <param name="pairedLocation"> The Azure location name of the corresponding flow in the other cloud. </param>
         /// <returns> A new <see cref="Models.LocationMapping"/> instance for mocking. </returns>
-        public static LocationMapping LocationMapping(string location = default, string pairedLocation = default)
+        public static LocationMapping LocationMapping(AzureLocation location = default, AzureLocation pairedLocation = default)
         {
             return new LocationMapping(location, pairedLocation, default);
         }

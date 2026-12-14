@@ -10,8 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.DataTransfer.Models
 {
-    /// <summary> The ListTransferFlowsParameterBody. </summary>
-    public partial class ListTransferFlowsParameterBody
+    internal partial class ListTransferFlowsParameterBody
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -34,7 +33,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         internal ListTransferFlowsByPipelineRequestBody Body { get; set; }
 
         /// <summary> Filters applied to the storage and messaging transfer flows returned. </summary>
-        public ListTransferFlowsRequestBody BodyFlows
+        public TransferFlowFilter BodyFlows
         {
             get
             {

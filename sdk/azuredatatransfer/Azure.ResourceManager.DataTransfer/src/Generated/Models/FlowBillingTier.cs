@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="FlowBillingTier"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FlowBillingTier?(string value) => value == null ? null : new FlowBillingTier(value);
+        public static implicit operator FlowBillingTier?(string value) => value == null ? (FlowBillingTier?)null : new FlowBillingTier(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

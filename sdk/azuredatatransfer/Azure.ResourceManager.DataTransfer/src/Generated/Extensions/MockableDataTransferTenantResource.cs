@@ -41,102 +41,6 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         private AzureDataTransfer AzureDataTransferRestClient => _azureDataTransferRestClient ??= new AzureDataTransfer(AzureDataTransferClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-06-29-preview");
 
         /// <summary>
-        /// Retrieves the list of approved schemas available for Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.AzureDataTransfer/listApprovedSchemas. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AzureDataTransfer_ListApprovedSchemas. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request payload for listing approved schemas. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SchemasListResult>> GetApprovedSchemasAsync(ListApprovedSchemasRequest content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetApprovedSchemas");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = AzureDataTransferRestClient.CreateGetApprovedSchemasRequest(ListApprovedSchemasRequest.ToRequestContent(content), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SchemasListResult> response = Response.FromValue(SchemasListResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Retrieves the list of approved schemas available for Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.AzureDataTransfer/listApprovedSchemas. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AzureDataTransfer_ListApprovedSchemas. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request payload for listing approved schemas. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SchemasListResult> GetApprovedSchemas(ListApprovedSchemasRequest content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetApprovedSchemas");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = AzureDataTransferRestClient.CreateGetApprovedSchemasRequest(ListApprovedSchemasRequest.ToRequestContent(content), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<SchemasListResult> response = Response.FromValue(SchemasListResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
         /// Retrieves a list of FlowProfile resources associated with a specified pipeline.
         /// <list type="bullet">
         /// <item>
@@ -156,11 +60,11 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<FlowProfilesListResult>> GetFlowProfilesAsync(ListFlowProfilesRequest content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FlowProfilesListResult>> GetDataTransferFlowProfilesAsync(FlowProfileFilterContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetFlowProfiles");
+            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetDataTransferFlowProfiles");
             scope.Start();
             try
             {
@@ -168,7 +72,7 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AzureDataTransferRestClient.CreateGetFlowProfilesRequest(ListFlowProfilesRequest.ToRequestContent(content), context);
+                HttpMessage message = AzureDataTransferRestClient.CreateGetDataTransferFlowProfilesRequest(FlowProfileFilterContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<FlowProfilesListResult> response = Response.FromValue(FlowProfilesListResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -204,11 +108,11 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<FlowProfilesListResult> GetFlowProfiles(ListFlowProfilesRequest content, CancellationToken cancellationToken = default)
+        public virtual Response<FlowProfilesListResult> GetDataTransferFlowProfiles(FlowProfileFilterContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetFlowProfiles");
+            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetDataTransferFlowProfiles");
             scope.Start();
             try
             {
@@ -216,7 +120,7 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AzureDataTransferRestClient.CreateGetFlowProfilesRequest(ListFlowProfilesRequest.ToRequestContent(content), context);
+                HttpMessage message = AzureDataTransferRestClient.CreateGetDataTransferFlowProfilesRequest(FlowProfileFilterContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<FlowProfilesListResult> response = Response.FromValue(FlowProfilesListResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -233,15 +137,15 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         }
 
         /// <summary>
-        /// Validates the structure and content of a schema for use in Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
+        /// Retrieves the pipeline metadata associated with a specified pipeline.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.AzureDataTransfer/validateSchema. </description>
+        /// <description> /providers/Microsoft.AzureDataTransfer/listPipelineMetadata. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AzureDataTransfer_ValidateSchema. </description>
+        /// <description> AzureDataTransfer_ListPipelineMetadata. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -249,14 +153,14 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="schema"> The request body. </param>
+        /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="schema"/> is null. </exception>
-        public virtual async Task<Response<ValidateSchemaResult>> ValidateSchemaAsync(Schema schema, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual async Task<Response<PipelineMetadataResult>> GetDataTransferPipelineMetadataAsync(PipelineMetadataFilterContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(schema, nameof(schema));
+            Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.ValidateSchema");
+            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetDataTransferPipelineMetadata");
             scope.Start();
             try
             {
@@ -264,57 +168,9 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AzureDataTransferRestClient.CreateValidateSchemaRequest(Schema.ToRequestContent(schema), context);
+                HttpMessage message = AzureDataTransferRestClient.CreateGetDataTransferPipelineMetadataRequest(PipelineMetadataFilterContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ValidateSchemaResult> response = Response.FromValue(ValidateSchemaResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Validates the structure and content of a schema for use in Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.AzureDataTransfer/validateSchema. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AzureDataTransfer_ValidateSchema. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="schema"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="schema"/> is null. </exception>
-        public virtual Response<ValidateSchemaResult> ValidateSchema(Schema schema, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(schema, nameof(schema));
-
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.ValidateSchema");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = AzureDataTransferRestClient.CreateValidateSchemaRequest(Schema.ToRequestContent(schema), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<ValidateSchemaResult> response = Response.FromValue(ValidateSchemaResult.FromResponse(result), result);
+                Response<PipelineMetadataResult> response = Response.FromValue(PipelineMetadataResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -348,11 +204,11 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ListPipelineMetadataResult>> GetPipelineMetadataAsync(ListPipelineMetadataRequest content, CancellationToken cancellationToken = default)
+        public virtual Response<PipelineMetadataResult> GetDataTransferPipelineMetadata(PipelineMetadataFilterContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetPipelineMetadata");
+            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetDataTransferPipelineMetadata");
             scope.Start();
             try
             {
@@ -360,57 +216,9 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AzureDataTransferRestClient.CreateGetPipelineMetadataRequest(ListPipelineMetadataRequest.ToRequestContent(content), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ListPipelineMetadataResult> response = Response.FromValue(ListPipelineMetadataResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Retrieves the pipeline metadata associated with a specified pipeline.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.AzureDataTransfer/listPipelineMetadata. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AzureDataTransfer_ListPipelineMetadata. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ListPipelineMetadataResult> GetPipelineMetadata(ListPipelineMetadataRequest content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = AzureDataTransferClientDiagnostics.CreateScope("MockableDataTransferTenantResource.GetPipelineMetadata");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = AzureDataTransferRestClient.CreateGetPipelineMetadataRequest(ListPipelineMetadataRequest.ToRequestContent(content), context);
+                HttpMessage message = AzureDataTransferRestClient.CreateGetDataTransferPipelineMetadataRequest(PipelineMetadataFilterContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ListPipelineMetadataResult> response = Response.FromValue(ListPipelineMetadataResult.FromResponse(result), result);
+                Response<PipelineMetadataResult> response = Response.FromValue(PipelineMetadataResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

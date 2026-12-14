@@ -49,9 +49,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> (API) Replicates request/response data through RESTful API endpoints. </summary>
         public static DataClass ApiEndpoint { get; } = new DataClass(ApiEndpointValue);
 
-        /// <summary> (API) Replicates request/response data through SDK-based integrations. </summary>
-        public static DataClass ApiSDK { get; } = new DataClass(ApiSDKValue);
-
         /// <summary> (Stream) Enables replication of real-time video streaming data. </summary>
         public static DataClass Video { get; } = new DataClass(VideoValue);
 
@@ -77,7 +74,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="DataClass"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataClass?(string value) => value == null ? null : new DataClass(value);
+        public static implicit operator DataClass?(string value) => value == null ? (DataClass?)null : new DataClass(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

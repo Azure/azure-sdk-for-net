@@ -80,12 +80,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 throw new FormatException($"The model {nameof(RemoteEndpointSettings)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("endpoint"u8);
-            writer.WriteStringValue(Endpoint);
-            if (Optional.IsCollectionDefined(Authentication))
+            writer.WriteStringValue(Endpoint.AbsoluteUri);
+            if (Optional.IsCollectionDefined(AuthenticationMethods))
             {
                 writer.WritePropertyName("authentication"u8);
                 writer.WriteStartArray();
-                foreach (Authentication item in Authentication)
+                foreach (ApiFlowAuthentication item in AuthenticationMethods)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -133,14 +133,14 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            string endpoint = default;
-            IList<Authentication> authentication = default;
+            Uri endpoint = default;
+            IList<ApiFlowAuthentication> authenticationMethods = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("endpoint"u8))
                 {
-                    endpoint = prop.Value.GetString();
+                    endpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("authentication"u8))
@@ -149,12 +149,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    List<Authentication> array = new List<Authentication>();
+                    List<ApiFlowAuthentication> array = new List<ApiFlowAuthentication>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.Authentication.DeserializeAuthentication(item, options));
+                        array.Add(ApiFlowAuthentication.DeserializeApiFlowAuthentication(item, options));
                     }
-                    authentication = array;
+                    authenticationMethods = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RemoteEndpointSettings(endpoint, authentication ?? new ChangeTrackingList<Authentication>(), additionalBinaryDataProperties);
+            return new RemoteEndpointSettings(endpoint, authenticationMethods ?? new ChangeTrackingList<ApiFlowAuthentication>(), additionalBinaryDataProperties);
         }
     }
 }

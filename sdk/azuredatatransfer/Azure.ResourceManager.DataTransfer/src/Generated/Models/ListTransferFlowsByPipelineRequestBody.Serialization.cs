@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            ListTransferFlowsRequestBody flows = default;
+            TransferFlowFilter flows = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    flows = ListTransferFlowsRequestBody.DeserializeListTransferFlowsRequestBody(prop.Value, options);
+                    flows = TransferFlowFilter.DeserializeTransferFlowFilter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

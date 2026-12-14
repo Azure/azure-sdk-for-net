@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
     {
         private readonly string _value;
         /// <summary> The API flow will forward calls to a custom Software Development Kit implementation. </summary>
-        private const string SDKValue = "SDK";
+        private const string SdkValue = "SDK";
         /// <summary> The API flow will forward calls to a specified endpoint. </summary>
         private const string EndpointValue = "Endpoint";
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> The API flow will forward calls to a custom Software Development Kit implementation. </summary>
-        public static ApiMode SDK { get; } = new ApiMode(SDKValue);
+        public static ApiMode Sdk { get; } = new ApiMode(SdkValue);
 
         /// <summary> The API flow will forward calls to a specified endpoint. </summary>
         public static ApiMode Endpoint { get; } = new ApiMode(EndpointValue);
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Converts a string to a <see cref="ApiMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ApiMode?(string value) => value == null ? null : new ApiMode(value);
+        public static implicit operator ApiMode?(string value) => value == null ? (ApiMode?)null : new ApiMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

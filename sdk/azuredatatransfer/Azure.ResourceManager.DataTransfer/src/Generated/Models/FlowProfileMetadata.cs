@@ -24,12 +24,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="flowProfileId"> A guid represented as a string for the FlowProfile resource, assigned by the system. </param>
         /// <param name="status"> The operational status of the FlowProfile. </param>
         /// <param name="description"> A description of the FlowProfile and its rulesets. The description should describe the flowprofile's purpose and rulesets applied. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="pipeline"/>, <paramref name="name"/>, <paramref name="flowProfileId"/> or <paramref name="description"/> is null. </exception>
-        public FlowProfileMetadata(string pipeline, string name, DataClassType replicationScenario, string flowProfileId, FlowProfileStatus status, string description)
+        /// <exception cref="ArgumentNullException"> <paramref name="pipeline"/>, <paramref name="name"/> or <paramref name="description"/> is null. </exception>
+        public FlowProfileMetadata(string pipeline, string name, DataClassType replicationScenario, Guid flowProfileId, FlowProfileStatus status, string description)
         {
             Argument.AssertNotNull(pipeline, nameof(pipeline));
             Argument.AssertNotNull(name, nameof(name));
-            Argument.AssertNotNull(flowProfileId, nameof(flowProfileId));
             Argument.AssertNotNull(description, nameof(description));
 
             Pipeline = pipeline;
@@ -48,7 +47,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="status"> The operational status of the FlowProfile. </param>
         /// <param name="description"> A description of the FlowProfile and its rulesets. The description should describe the flowprofile's purpose and rulesets applied. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FlowProfileMetadata(string pipeline, string name, DataClassType replicationScenario, string flowProfileId, FlowProfileStatus status, string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FlowProfileMetadata(string pipeline, string name, DataClassType replicationScenario, Guid flowProfileId, FlowProfileStatus status, string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Pipeline = pipeline;
             Name = name;
@@ -69,7 +68,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public DataClassType ReplicationScenario { get; set; }
 
         /// <summary> A guid represented as a string for the FlowProfile resource, assigned by the system. </summary>
-        public string FlowProfileId { get; set; }
+        public Guid FlowProfileId { get; set; }
 
         /// <summary> The operational status of the FlowProfile. </summary>
         public FlowProfileStatus Status { get; set; }

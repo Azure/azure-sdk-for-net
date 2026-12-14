@@ -128,8 +128,8 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 return null;
             }
             string text = default;
-            MatchType matchType = default;
-            Casing caseSensitivity = default;
+            TextMatchType matchType = default;
+            TextMatchingCasing caseSensitivity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -140,12 +140,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("matchType"u8))
                 {
-                    matchType = new MatchType(prop.Value.GetString());
+                    matchType = new TextMatchType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("caseSensitivity"u8))
                 {
-                    caseSensitivity = new Casing(prop.Value.GetString());
+                    caseSensitivity = new TextMatchingCasing(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
