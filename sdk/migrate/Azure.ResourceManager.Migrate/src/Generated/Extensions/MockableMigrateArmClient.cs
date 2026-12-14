@@ -57,21 +57,5 @@ namespace Azure.ResourceManager.Migrate.Mocking
         {
             return new MigrateTaskResource(Client, id);
         }
-
-        /// <summary> Gets an object representing a <see cref="MigrateRunbookResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MigrateRunbookResource"/> object. </returns>
-        public virtual MigrateRunbookResource GetMigrateRunbookResource(ResourceIdentifier id)
-        {
-            return new MigrateRunbookResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="MigrateRunbookExecutionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MigrateRunbookExecutionResource"/> object. </returns>
-        public virtual MigrateRunbookExecutionResource GetMigrateRunbookExecutionResource(ResourceIdentifier id)
-        {
-            return new MigrateRunbookExecutionResource(Client, id);
-        }
     }
 }

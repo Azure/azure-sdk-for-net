@@ -113,10 +113,10 @@ namespace Azure.ResourceManager.Migrate.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (options.Format != "W" && Optional.IsDefined(CompletionOn))
+            if (options.Format != "W" && Optional.IsDefined(CompletedOn))
             {
                 writer.WritePropertyName("completionDate"u8);
-                writer.WriteStringValue(CompletionOn.Value, "O");
+                writer.WriteStringValue(CompletedOn.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Migrate.Models
             string status = default;
             MigrateTaskScope scope = default;
             string description = default;
-            DateTimeOffset? completionOn = default;
+            DateTimeOffset? completedOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    completionOn = prop.Value.GetDateTimeOffset("O");
+                    completedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 status,
                 scope,
                 description,
-                completionOn,
+                completedOn,
                 additionalBinaryDataProperties);
         }
     }

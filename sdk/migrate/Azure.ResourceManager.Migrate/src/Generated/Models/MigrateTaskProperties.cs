@@ -46,9 +46,9 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="status"> Task Status. </param>
         /// <param name="scope"> Task Scope. </param>
         /// <param name="description"> Task Description. </param>
-        /// <param name="completionOn"> Task completion Date. </param>
+        /// <param name="completedOn"> Task completion Date. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrateTaskProperties(MigrateProvisioningState? provisioningState, ResourceIdentifier scopeId, string stage, MigrateTaskType taskType, string displayName, bool isEditable, string status, MigrateTaskScope scope, string description, DateTimeOffset? completionOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrateTaskProperties(MigrateProvisioningState? provisioningState, ResourceIdentifier scopeId, string stage, MigrateTaskType taskType, string displayName, bool isEditable, string status, MigrateTaskScope scope, string description, DateTimeOffset? completedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ScopeId = scopeId;
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Migrate.Models
             Status = status;
             Scope = scope;
             Description = description;
-            CompletionOn = completionOn;
+            CompletedOn = completedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -91,6 +91,6 @@ namespace Azure.ResourceManager.Migrate.Models
         public string Description { get; set; }
 
         /// <summary> Task completion Date. </summary>
-        public DateTimeOffset? CompletionOn { get; }
+        public DateTimeOffset? CompletedOn { get; }
     }
 }
