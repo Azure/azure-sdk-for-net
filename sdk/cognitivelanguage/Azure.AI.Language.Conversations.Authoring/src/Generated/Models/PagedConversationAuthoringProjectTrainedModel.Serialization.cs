@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.AI.Language.Conversations.Authoring
 {
-    /// <summary> Paged collection of AnalyzeConversationAuthoringSupportedLanguage items. </summary>
-    internal partial class PagedAnalyzeConversationAuthoringSupportedLanguage : IJsonModel<PagedAnalyzeConversationAuthoringSupportedLanguage>
+    /// <summary> Paged collection of AnalyzeConversationAuthoringProjectTrainedModel items. </summary>
+    internal partial class PagedConversationAuthoringProjectTrainedModel : IJsonModel<PagedConversationAuthoringProjectTrainedModel>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringSupportedLanguage"/> for deserialization. </summary>
-        internal PagedAnalyzeConversationAuthoringSupportedLanguage()
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringProjectTrainedModel"/> for deserialization. </summary>
+        internal PagedConversationAuthoringProjectTrainedModel()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedAnalyzeConversationAuthoringSupportedLanguage PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedConversationAuthoringProjectTrainedModel PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringProjectTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedAnalyzeConversationAuthoringSupportedLanguage(document.RootElement, options);
+                        return DeserializePagedConversationAuthoringProjectTrainedModel(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringSupportedLanguage)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedConversationAuthoringProjectTrainedModel)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringProjectTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageConversationsAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringSupportedLanguage)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedConversationAuthoringProjectTrainedModel)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedConversationAuthoringProjectTrainedModel>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedAnalyzeConversationAuthoringSupportedLanguage IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedConversationAuthoringProjectTrainedModel IPersistableModel<PagedConversationAuthoringProjectTrainedModel>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedConversationAuthoringProjectTrainedModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedAnalyzeConversationAuthoringSupportedLanguage"/> from. </param>
-        public static explicit operator PagedAnalyzeConversationAuthoringSupportedLanguage(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringProjectTrainedModel"/> from. </param>
+        public static explicit operator PagedConversationAuthoringProjectTrainedModel(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedAnalyzeConversationAuthoringSupportedLanguage(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedConversationAuthoringProjectTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedAnalyzeConversationAuthoringSupportedLanguage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedConversationAuthoringProjectTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringProjectTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringSupportedLanguage)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedConversationAuthoringProjectTrainedModel)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ConversationAuthoringSupportedLanguage item in Value)
+            foreach (ConversationAuthoringProjectTrainedModel item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedAnalyzeConversationAuthoringSupportedLanguage IJsonModel<PagedAnalyzeConversationAuthoringSupportedLanguage>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedConversationAuthoringProjectTrainedModel IJsonModel<PagedConversationAuthoringProjectTrainedModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedAnalyzeConversationAuthoringSupportedLanguage JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedConversationAuthoringProjectTrainedModel JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeConversationAuthoringSupportedLanguage>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringProjectTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedAnalyzeConversationAuthoringSupportedLanguage)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedConversationAuthoringProjectTrainedModel)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedAnalyzeConversationAuthoringSupportedLanguage(document.RootElement, options);
+            return DeserializePagedConversationAuthoringProjectTrainedModel(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedAnalyzeConversationAuthoringSupportedLanguage DeserializePagedAnalyzeConversationAuthoringSupportedLanguage(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedConversationAuthoringProjectTrainedModel DeserializePagedConversationAuthoringProjectTrainedModel(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<ConversationAuthoringSupportedLanguage> value = default;
+            IList<ConversationAuthoringProjectTrainedModel> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ConversationAuthoringSupportedLanguage> array = new List<ConversationAuthoringSupportedLanguage>();
+                    List<ConversationAuthoringProjectTrainedModel> array = new List<ConversationAuthoringProjectTrainedModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringSupportedLanguage.DeserializeConversationAuthoringSupportedLanguage(item, options));
+                        array.Add(ConversationAuthoringProjectTrainedModel.DeserializeConversationAuthoringProjectTrainedModel(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedAnalyzeConversationAuthoringSupportedLanguage(value ?? new ChangeTrackingList<ConversationAuthoringSupportedLanguage>(), nextLink, additionalBinaryDataProperties);
+            return new PagedConversationAuthoringProjectTrainedModel(value ?? new ChangeTrackingList<ConversationAuthoringProjectTrainedModel>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

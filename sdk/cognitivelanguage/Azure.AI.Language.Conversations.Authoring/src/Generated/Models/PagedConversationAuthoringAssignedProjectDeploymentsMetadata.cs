@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.AI.Language.Conversations.Authoring
 {
     /// <summary> Paged collection of AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata items. </summary>
-    internal partial class PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata
+    internal partial class PagedConversationAuthoringAssignedProjectDeploymentsMetadata
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringAssignedProjectDeploymentsMetadata"/>. </summary>
         /// <param name="value"> The AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata items on this page. </param>
-        internal PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata(IEnumerable<ConversationAuthoringAssignedProjectDeploymentsMetadata> value)
+        internal PagedConversationAuthoringAssignedProjectDeploymentsMetadata(IEnumerable<ConversationAuthoringAssignedProjectDeploymentsMetadata> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringAssignedProjectDeploymentsMetadata"/>. </summary>
         /// <param name="value"> The AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedAnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata(IList<ConversationAuthoringAssignedProjectDeploymentsMetadata> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedConversationAuthoringAssignedProjectDeploymentsMetadata(IList<ConversationAuthoringAssignedProjectDeploymentsMetadata> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
