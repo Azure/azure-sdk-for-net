@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="associatedAssessmentId"> Associated Assessment Id. </param>
         /// <param name="associatedWaveIds"> associated Wave Id. </param>
         /// <param name="executionStatus"> Migration Entity Group Status. </param>
-        /// <param name="executionStartsOn"> Execution Start Date. </param>
+        /// <param name="executionStartedOn"> Execution Start Date. </param>
         /// <param name="migrationPath"> Migration path. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationEntityGroupProperties(MigrateProvisioningState? provisioningState, string applicationId, string applicationDisplayName, ResourceIdentifier associatedAssessmentId, IList<ResourceIdentifier> associatedWaveIds, string executionStatus, DateTimeOffset? executionStartsOn, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationEntityGroupProperties(MigrateProvisioningState? provisioningState, string applicationId, string applicationDisplayName, ResourceIdentifier associatedAssessmentId, IList<ResourceIdentifier> associatedWaveIds, string executionStatus, DateTimeOffset? executionStartedOn, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ApplicationId = applicationId;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Migrate.Models
             AssociatedAssessmentId = associatedAssessmentId;
             AssociatedWaveIds = associatedWaveIds;
             ExecutionStatus = executionStatus;
-            ExecutionStartsOn = executionStartsOn;
+            ExecutionStartedOn = executionStartedOn;
             MigrationPath = migrationPath;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public string ExecutionStatus { get; }
 
         /// <summary> Execution Start Date. </summary>
-        public DateTimeOffset? ExecutionStartsOn { get; }
+        public DateTimeOffset? ExecutionStartedOn { get; }
 
         /// <summary> Migration path. </summary>
         public string MigrationPath { get; set; }

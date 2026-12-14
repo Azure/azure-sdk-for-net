@@ -113,10 +113,10 @@ namespace Azure.ResourceManager.Migrate.Models
                 writer.WritePropertyName("plannedCompletionDate"u8);
                 writer.WriteStringValue(PlannedCompletedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(ActualStartsOn))
+            if (options.Format != "W" && Optional.IsDefined(ActualStartedOn))
             {
                 writer.WritePropertyName("actualStartDate"u8);
-                writer.WriteStringValue(ActualStartsOn.Value, "O");
+                writer.WriteStringValue(ActualStartedOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(Stage))
             {
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Migrate.Models
             string status = default;
             DateTimeOffset plannedStartsOn = default;
             DateTimeOffset? plannedCompletedOn = default;
-            DateTimeOffset? actualStartsOn = default;
+            DateTimeOffset? actualStartedOn = default;
             string stage = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    actualStartsOn = prop.Value.GetDateTimeOffset("O");
+                    actualStartedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("stage"u8))
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 status,
                 plannedStartsOn,
                 plannedCompletedOn,
-                actualStartsOn,
+                actualStartedOn,
                 stage,
                 additionalBinaryDataProperties);
         }

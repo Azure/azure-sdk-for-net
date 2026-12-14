@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="associatedAssessmentId"> Associated Assessment Id. </param>
         /// <param name="associatedWaveId"> associated Wave Id. </param>
         /// <param name="associatedMigrationEntityGroupIds"> associated Migration Entity Group Id. </param>
-        /// <param name="executionStartsOn"> Execution start date for Migration Entity. </param>
+        /// <param name="executionStartedOn"> Execution start date for Migration Entity. </param>
         /// <param name="target"> Target of the Migration Entity. </param>
         /// <param name="migrationStrategy"> Strategy of Migration Entity. </param>
         /// <param name="executionStage"> Execution Stage of Migration Entity. </param>
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="migrationPath"> Migration path. </param>
         /// <param name="assessedEntityArmId"> Assessed Entity ARM Id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationEntityProperties(MigrateProvisioningState? provisioningState, ResourceIdentifier partnerResourceArmId, ResourceIdentifier targetAzureResourceArmId, ResourceIdentifier associatedInventoryResourceId, string inventoryDisplayName, ResourceIdentifier associatedAssessmentId, ResourceIdentifier associatedWaveId, IList<ResourceIdentifier> associatedMigrationEntityGroupIds, DateTimeOffset? executionStartsOn, string target, MigrationStrategy? migrationStrategy, string executionStage, string executionStatus, string executionReadiness, MigrationSpecificProperties migrationSpecificProperties, string migrationTool, string migrationPath, ResourceIdentifier assessedEntityArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationEntityProperties(MigrateProvisioningState? provisioningState, ResourceIdentifier partnerResourceArmId, ResourceIdentifier targetAzureResourceArmId, ResourceIdentifier associatedInventoryResourceId, string inventoryDisplayName, ResourceIdentifier associatedAssessmentId, ResourceIdentifier associatedWaveId, IList<ResourceIdentifier> associatedMigrationEntityGroupIds, DateTimeOffset? executionStartedOn, string target, MigrationStrategy? migrationStrategy, string executionStage, string executionStatus, string executionReadiness, MigrationSpecificProperties migrationSpecificProperties, string migrationTool, string migrationPath, ResourceIdentifier assessedEntityArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             PartnerResourceArmId = partnerResourceArmId;
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Migrate.Models
             AssociatedAssessmentId = associatedAssessmentId;
             AssociatedWaveId = associatedWaveId;
             AssociatedMigrationEntityGroupIds = associatedMigrationEntityGroupIds;
-            ExecutionStartsOn = executionStartsOn;
+            ExecutionStartedOn = executionStartedOn;
             Target = target;
             MigrationStrategy = migrationStrategy;
             ExecutionStage = executionStage;
@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public IList<ResourceIdentifier> AssociatedMigrationEntityGroupIds { get; }
 
         /// <summary> Execution start date for Migration Entity. </summary>
-        public DateTimeOffset? ExecutionStartsOn { get; }
+        public DateTimeOffset? ExecutionStartedOn { get; }
 
         /// <summary> Target of the Migration Entity. </summary>
         public string Target { get; set; }

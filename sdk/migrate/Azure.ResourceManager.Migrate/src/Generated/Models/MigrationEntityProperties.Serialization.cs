@@ -124,10 +124,10 @@ namespace Azure.ResourceManager.Migrate.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStartsOn))
+            if (options.Format != "W" && Optional.IsDefined(ExecutionStartedOn))
             {
                 writer.WritePropertyName("executionStartDate"u8);
-                writer.WriteStringValue(ExecutionStartsOn.Value, "O");
+                writer.WriteStringValue(ExecutionStartedOn.Value, "O");
             }
             if (Optional.IsDefined(Target))
             {
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.Migrate.Models
             ResourceIdentifier associatedAssessmentId = default;
             ResourceIdentifier associatedWaveId = default;
             IList<ResourceIdentifier> associatedMigrationEntityGroupIds = default;
-            DateTimeOffset? executionStartsOn = default;
+            DateTimeOffset? executionStartedOn = default;
             string target = default;
             MigrationStrategy? migrationStrategy = default;
             string executionStage = default;
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    executionStartsOn = prop.Value.GetDateTimeOffset("O");
+                    executionStartedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("target"u8))
@@ -393,7 +393,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 associatedAssessmentId,
                 associatedWaveId,
                 associatedMigrationEntityGroupIds ?? new ChangeTrackingList<ResourceIdentifier>(),
-                executionStartsOn,
+                executionStartedOn,
                 target,
                 migrationStrategy,
                 executionStage,

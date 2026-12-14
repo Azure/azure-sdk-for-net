@@ -114,10 +114,10 @@ namespace Azure.ResourceManager.Migrate.Models
                 writer.WritePropertyName("executionStatus"u8);
                 writer.WriteStringValue(ExecutionStatus);
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStartsOn))
+            if (options.Format != "W" && Optional.IsDefined(ExecutionStartedOn))
             {
                 writer.WritePropertyName("executionStartDate"u8);
-                writer.WriteStringValue(ExecutionStartsOn.Value, "O");
+                writer.WriteStringValue(ExecutionStartedOn.Value, "O");
             }
             if (Optional.IsDefined(MigrationPath))
             {
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Migrate.Models
             ResourceIdentifier associatedAssessmentId = default;
             IList<ResourceIdentifier> associatedWaveIds = default;
             string executionStatus = default;
-            DateTimeOffset? executionStartsOn = default;
+            DateTimeOffset? executionStartedOn = default;
             string migrationPath = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    executionStartsOn = prop.Value.GetDateTimeOffset("O");
+                    executionStartedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("migrationPath"u8))
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 associatedAssessmentId,
                 associatedWaveIds ?? new ChangeTrackingList<ResourceIdentifier>(),
                 executionStatus,
-                executionStartsOn,
+                executionStartedOn,
                 migrationPath,
                 additionalBinaryDataProperties);
         }

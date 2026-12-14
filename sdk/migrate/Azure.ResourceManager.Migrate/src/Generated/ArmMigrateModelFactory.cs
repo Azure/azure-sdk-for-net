@@ -251,10 +251,10 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="status"> The status of the wave. </param>
         /// <param name="plannedStartsOn"> Planned start date of the wave. </param>
         /// <param name="plannedCompletedOn"> Planned completion date of the wave. </param>
-        /// <param name="actualStartsOn"> Actual start date of the wave. </param>
+        /// <param name="actualStartedOn"> Actual start date of the wave. </param>
         /// <param name="stage"> The current stage of the wave. </param>
         /// <returns> A new <see cref="Models.MigrateWaveProperties"/> instance for mocking. </returns>
-        public static MigrateWaveProperties MigrateWaveProperties(MigrateProvisioningState? provisioningState = default, string description = default, string displayName = default, string argQuery = default, string status = default, DateTimeOffset plannedStartsOn = default, DateTimeOffset? plannedCompletedOn = default, DateTimeOffset? actualStartsOn = default, string stage = default)
+        public static MigrateWaveProperties MigrateWaveProperties(MigrateProvisioningState? provisioningState = default, string description = default, string displayName = default, string argQuery = default, string status = default, DateTimeOffset plannedStartsOn = default, DateTimeOffset? plannedCompletedOn = default, DateTimeOffset? actualStartedOn = default, string stage = default)
         {
             return new MigrateWaveProperties(
                 provisioningState,
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 status,
                 plannedStartsOn,
                 plannedCompletedOn,
-                actualStartsOn,
+                actualStartedOn,
                 stage,
                 default);
         }
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="associatedAssessmentId"> Associated Assessment Id. </param>
         /// <param name="associatedWaveId"> associated Wave Id. </param>
         /// <param name="associatedMigrationEntityGroupIds"> associated Migration Entity Group Id. </param>
-        /// <param name="executionStartsOn"> Execution start date for Migration Entity. </param>
+        /// <param name="executionStartedOn"> Execution start date for Migration Entity. </param>
         /// <param name="target"> Target of the Migration Entity. </param>
         /// <param name="migrationStrategy"> Strategy of Migration Entity. </param>
         /// <param name="executionStage"> Execution Stage of Migration Entity. </param>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="migrationPath"> Migration path. </param>
         /// <param name="assessedEntityArmId"> Assessed Entity ARM Id. </param>
         /// <returns> A new <see cref="Models.MigrationEntityProperties"/> instance for mocking. </returns>
-        public static MigrationEntityProperties MigrationEntityProperties(MigrateProvisioningState? provisioningState = default, ResourceIdentifier partnerResourceArmId = default, ResourceIdentifier targetAzureResourceArmId = default, ResourceIdentifier associatedInventoryResourceId = default, string inventoryDisplayName = default, ResourceIdentifier associatedAssessmentId = default, ResourceIdentifier associatedWaveId = default, IEnumerable<ResourceIdentifier> associatedMigrationEntityGroupIds = default, DateTimeOffset? executionStartsOn = default, string target = default, MigrationStrategy? migrationStrategy = default, string executionStage = default, string executionStatus = default, string executionReadiness = default, MigrationSpecificProperties migrationSpecificProperties = default, string migrationTool = default, string migrationPath = default, ResourceIdentifier assessedEntityArmId = default)
+        public static MigrationEntityProperties MigrationEntityProperties(MigrateProvisioningState? provisioningState = default, ResourceIdentifier partnerResourceArmId = default, ResourceIdentifier targetAzureResourceArmId = default, ResourceIdentifier associatedInventoryResourceId = default, string inventoryDisplayName = default, ResourceIdentifier associatedAssessmentId = default, ResourceIdentifier associatedWaveId = default, IEnumerable<ResourceIdentifier> associatedMigrationEntityGroupIds = default, DateTimeOffset? executionStartedOn = default, string target = default, MigrationStrategy? migrationStrategy = default, string executionStage = default, string executionStatus = default, string executionReadiness = default, MigrationSpecificProperties migrationSpecificProperties = default, string migrationTool = default, string migrationPath = default, ResourceIdentifier assessedEntityArmId = default)
         {
             associatedMigrationEntityGroupIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 associatedAssessmentId,
                 associatedWaveId,
                 (associatedMigrationEntityGroupIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                executionStartsOn,
+                executionStartedOn,
                 target,
                 migrationStrategy,
                 executionStage,
@@ -382,10 +382,10 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="associatedAssessmentId"> Associated Assessment Id. </param>
         /// <param name="associatedWaveIds"> associated Wave Id. </param>
         /// <param name="executionStatus"> Migration Entity Group Status. </param>
-        /// <param name="executionStartsOn"> Execution Start Date. </param>
+        /// <param name="executionStartedOn"> Execution Start Date. </param>
         /// <param name="migrationPath"> Migration path. </param>
         /// <returns> A new <see cref="Models.MigrationEntityGroupProperties"/> instance for mocking. </returns>
-        public static MigrationEntityGroupProperties MigrationEntityGroupProperties(MigrateProvisioningState? provisioningState = default, string applicationId = default, string applicationDisplayName = default, ResourceIdentifier associatedAssessmentId = default, IEnumerable<ResourceIdentifier> associatedWaveIds = default, string executionStatus = default, DateTimeOffset? executionStartsOn = default, string migrationPath = default)
+        public static MigrationEntityGroupProperties MigrationEntityGroupProperties(MigrateProvisioningState? provisioningState = default, string applicationId = default, string applicationDisplayName = default, ResourceIdentifier associatedAssessmentId = default, IEnumerable<ResourceIdentifier> associatedWaveIds = default, string executionStatus = default, DateTimeOffset? executionStartedOn = default, string migrationPath = default)
         {
             associatedWaveIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
@@ -396,7 +396,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 associatedAssessmentId,
                 (associatedWaveIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 executionStatus,
-                executionStartsOn,
+                executionStartedOn,
                 migrationPath,
                 default);
         }

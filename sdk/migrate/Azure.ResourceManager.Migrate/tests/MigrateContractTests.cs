@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.Migrate.Tests
             Assert.That(deserialized.Stage, Is.EqualTo("Replicate"));
             Assert.That(deserialized.PlannedStartsOn, Is.EqualTo(plannedStart));
             Assert.That(deserialized.PlannedCompletedOn, Is.EqualTo(plannedComplete));
-            Assert.That(deserialized.ActualStartsOn, Is.EqualTo(DateTimeOffset.Parse("2026-07-02T08:00:00Z")));
+            Assert.That(deserialized.ActualStartedOn, Is.EqualTo(DateTimeOffset.Parse("2026-07-02T08:00:00Z")));
 
             MigrateWaveProperties factoryWave = ArmMigrateModelFactory.MigrateWaveProperties(
                 provisioningState: MigrateProvisioningState.Succeeded,
@@ -277,11 +277,12 @@ namespace Azure.ResourceManager.Migrate.Tests
                 status: "Ready",
                 plannedStartsOn: plannedStart,
                 plannedCompletedOn: plannedComplete,
-                actualStartsOn: null,
+                actualStartedOn: null,
                 stage: "Plan");
 
             Assert.That(factoryWave.ArgQuery, Is.EqualTo("resources | take 1"));
             Assert.That(factoryWave.PlannedCompletedOn, Is.EqualTo(plannedComplete));
+            Assert.That(factoryWave.ActualStartedOn, Is.Null);
         }
 
         [Test]
@@ -305,6 +306,7 @@ namespace Azure.ResourceManager.Migrate.Tests
                     "associatedAssessmentId": "{{AssessmentId}}",
                     "associatedWaveId": "{{WaveId}}",
                     "associatedMigrationEntityGroupIds": ["{{EntityGroupId}}"],
+                    "executionStartDate": "2026-07-03T09:30:00Z",
                     "migrationStrategy": "Rehost",
                     "executionStage": "Replicating",
                     "executionStatus": "Healthy",
@@ -329,8 +331,36 @@ namespace Azure.ResourceManager.Migrate.Tests
             Assert.That(entity.Properties.AssociatedInventoryResourceId, Is.EqualTo(InventoryId));
             Assert.That(entity.Properties.AssociatedWaveId, Is.EqualTo(WaveId));
             Assert.That(entity.Properties.AssociatedMigrationEntityGroupIds, Is.EqualTo(new[] { EntityGroupId }));
+            Assert.That(entity.Properties.ExecutionStartedOn, Is.EqualTo(DateTimeOffset.Parse("2026-07-03T09:30:00Z")));
             Assert.That(entity.Properties.MigrationStrategy, Is.EqualTo(MigrationStrategy.Rehost));
             Assert.That(entity.Properties.MigrationSpecificProperties, Is.InstanceOf<ServerMigrationSpecificProperties>());
+
+            DateTimeOffset executionStarted = DateTimeOffset.Parse("2026-07-04T10:15:00Z");
+            MigrationEntityProperties factoryEntity = ArmMigrateModelFactory.MigrationEntityProperties(
+                associatedInventoryResourceId: InventoryId,
+                inventoryDisplayName: "web-vm-02",
+                executionStartedOn: executionStarted);
+            Assert.That(factoryEntity.ExecutionStartedOn, Is.EqualTo(executionStarted));
+
+            string entityGroupJson = """
+                {
+                  "applicationId": "app-001",
+                  "applicationDisplayName": "Contoso Billing",
+                  "executionStatus": "InProgress",
+                  "executionStartDate": "2026-07-04T10:15:00Z"
+                }
+                """;
+            MigrationEntityGroupProperties deserializedGroup = ModelReaderWriter.Read<MigrationEntityGroupProperties>(
+                BinaryData.FromString(entityGroupJson),
+                ModelReaderWriterOptions.Json,
+                AzureResourceManagerMigrateContext.Default);
+            Assert.That(deserializedGroup.ExecutionStartedOn, Is.EqualTo(executionStarted));
+
+            MigrationEntityGroupProperties factoryGroup = ArmMigrateModelFactory.MigrationEntityGroupProperties(
+                applicationId: "app-001",
+                applicationDisplayName: "Contoso Billing",
+                executionStartedOn: executionStarted);
+            Assert.That(factoryGroup.ExecutionStartedOn, Is.EqualTo(executionStarted));
 
             ServerMigrationSpecificProperties serverProps = (ServerMigrationSpecificProperties)entity.Properties.MigrationSpecificProperties;
             Assert.That(serverProps.DrApplianceInventoryId, Is.EqualTo(applianceId));
