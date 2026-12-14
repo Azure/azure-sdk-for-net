@@ -428,7 +428,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new DscNodeReportAsyncCollectionResultOfT(
+            return new NodeReports.GetNodeReportsByNodeAsyncCollectionResultOfT(
                 _nodeReportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new DscNodeReportCollectionResultOfT(
+            return new NodeReports.GetNodeReportsByNodeCollectionResultOfT(
                 _nodeReportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

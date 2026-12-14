@@ -916,6 +916,7 @@
 # ######## Eng Sys ########
 /eng/                                                              @danieljurek @raych1 @Azure/azure-sdk-write-net-core
 /eng/common/                                                       @Azure/azure-sdk-eng @Azure/azure-sdk-sync-approvers @Azure/azure-sdk-write-net-core
+/eng/scripts/docs/                                                 @XiaofeiCao @live1206
 /eng/mgmt/                                                         @ArthurMa1978 @m-nash
 
 # Add owners for notifications for specific pipelines

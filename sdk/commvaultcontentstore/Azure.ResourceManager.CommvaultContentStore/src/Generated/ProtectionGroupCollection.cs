@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProtectionGroupData, ProtectionGroupResource>(new ProtectionGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ProtectionGroupData, ProtectionGroupResource>(new ProtectionGroups.GetByCloudAccountAsyncCollectionResultOfT(
                 _protectionGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProtectionGroupData, ProtectionGroupResource>(new ProtectionGroupDataCollectionResultOfT(
+            return new PageableWrapper<ProtectionGroupData, ProtectionGroupResource>(new ProtectionGroups.GetByCloudAccountCollectionResultOfT(
                 _protectionGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

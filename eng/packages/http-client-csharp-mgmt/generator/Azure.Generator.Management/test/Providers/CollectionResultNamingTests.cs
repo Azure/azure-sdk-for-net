@@ -1,13 +1,12 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
-using Microsoft.TypeSpec.Generator.Providers;
-using Azure.Generator.Management.Visitors;
 using NUnit.Framework;
 
 namespace Azure.Generator.Management.Tests.Providers
@@ -16,213 +15,78 @@ namespace Azure.Generator.Management.Tests.Providers
     {
         [TestCase(false)]
         [TestCase(true)]
-        public void OutputLibraryWriterEmitsTopLevelPageableHelpers(bool isAsync)
-        {
-            var (plugin, client, _, _) = CreateScenario(operationCount: 2,
-                configurationJson: """{"disable-xml-docs":false}""");
-            var helpers = client.CollectionResultProviders.NestedTypes;
-            var allocatedNames = helpers.ToDictionary(helper => helper, helper => helper.Name);
-            // Match CSharpGen: materialize every provider before running the complete registered
-            // visitor pipeline. In particular, upstream resets helpers before NameVisitor restores
-            // their compact identities; writing an unvisited library does not exercise that cache.
-            var ensureBuilt = typeof(TypeProvider).GetMethod("EnsureBuilt",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
-            foreach (var provider in plugin.OutputLibrary.TypeProviders)
-            {
-                ensureBuilt.Invoke(provider, null);
-            }
-            var visitLibrary = typeof(Microsoft.TypeSpec.Generator.LibraryVisitor).GetMethod("VisitLibrary",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
-            foreach (var visitor in plugin.Visitors)
-            {
-                TestContext.Out.WriteLine($"Visiting {visitor.GetType().Name}");
-                visitLibrary.Invoke(visitor, [plugin.OutputLibrary]);
-            }
-            var providers = plugin.OutputLibrary.TypeProviders;
-            var files = providers.Select(provider => plugin.GetWriter(provider).Write()).ToArray();
-            var selected = helpers.OfType<CollectionResultDefinition>()
-                .Where(helper => helper.Methods.Any(method => method.Signature.Name == (isAsync ? "GetNextResponseAsync" : "GetNextResponse")))
-                .ToArray();
-
-            Assert.That(selected, Is.Not.Empty, "Exercise helpers created by the actual client method flow.");
-            var suffix = isAsync ? "Async" : "";
-            Assert.That(selected.Select(helper => helper.Name), Is.EquivalentTo(new[]
-            {
-                $"ManagementGroupChildResourceData{suffix}CollectionResultOfT",
-                $"ManagementGroupChildResourceData{suffix}0CollectionResultOfT",
-                $"BinaryData{suffix}CollectionResult",
-                $"BinaryData{suffix}0CollectionResult"
-            }), "Exercise both the initial compact allocation and its collision suffix.");
-            Assert.That(providers.OfType<ClientCollectionsProvider>(), Is.Empty,
-                "Management must emit separate top-level helper files, not nested client groups.");
-            foreach (var helper in selected)
-            {
-                Assert.That(helper.Name, Is.EqualTo(allocatedNames[helper]));
-                Assert.That(providers.Count(provider => ReferenceEquals(provider, helper)), Is.EqualTo(1));
-                var file = files.Single(file => file.Name == helper.RelativeFilePath);
-                var tree = Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(file.Content);
-                var declaration = tree.GetRoot().DescendantNodes()
-                    .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.ClassDeclarationSyntax>()
-                    .Single(type => type.Identifier.ValueText == helper.Name);
-                Assert.That(declaration.Parent, Is.InstanceOf<Microsoft.CodeAnalysis.CSharp.Syntax.BaseNamespaceDeclarationSyntax>(),
-                    "The actual writer output must declare the helper at namespace scope.");
-                Assert.That(file.Content, Does.Contain(isAsync ? "GetNextResponseAsync" : "GetNextResponse"));
-                Assert.That(file.Content, Does.Contain("AsPages"));
-                Assert.That(file.Content, Does.Contain($"Initializes a new instance of {helper.Name},"),
-                    "Delegated constructor documentation must use the emitted top-level identity.");
-            }
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void RegularPageableHelperHasCompactName(bool isAsync)
+        public void RegularPageableHelperUsesUpstreamNestedNaming(bool isAsync)
         {
             var (plugin, client, methods, itemType) = CreateScenario();
             var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var expectedName = $"ManagementGroupChildResourceData{(isAsync ? "Async" : "")}CollectionResultOfT";
+            var expectedName = $"GetByManagementGroup{(isAsync ? "Async" : "")}CollectionResultOfT";
 
             Assert.That(helper.Name, Is.EqualTo(expectedName));
-            Assert.That(helper.DeclaringTypeProvider, Is.Null, "Management helpers must retain their top-level customization identity.");
-            Assert.That(helper.Type.DeclaringType, Is.Null);
-            Assert.That(helper.RelativeFilePath, Is.EqualTo(Path.Combine("src", "Generated", "CollectionResults", $"{expectedName}.cs")));
+            Assert.That(helper.DeclaringTypeProvider, Is.SameAs(client));
             Assert.That(helper.Constructors.Single().Signature.Type.Name, Is.EqualTo(expectedName));
-            Assert.That(helper.Methods.Any(m => m.Signature.Name == (isAsync ? "GetNextResponseAsync" : "GetNextResponse")), Is.True);
-
-            const string projectPath = "eng/packages/http-client-csharp-mgmt/generator/TestProjects/Spector/http/azure/resource-manager/management-group";
-            Assert.That(49 + Path.Combine(projectPath, helper.RelativeFilePath).Length, Is.LessThanOrEqualTo(260));
         }
 
         [TestCase(false)]
         [TestCase(true)]
-        public void DistinctOperationsReturningSameItemHaveUniqueNames(bool isAsync)
+        public void ArrayCollectionResultHelperUsesNestedNamingAndPerClientCollisionTracking(bool isAsync)
         {
-            var (plugin, client, methods, itemType) = CreateScenario(operationCount: 3);
             var suffix = isAsync ? "Async" : "";
-            var helpers = methods.Select(method => plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, method, itemType, isAsync)).ToArray();
+            var dependency = InputFactory.Model("Dependency", usage: InputModelTypeUsage.Output);
+            var collidingOp1 = InputFactory.Operation(
+                "getByManagementGroup",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var collidingOp2 = InputFactory.Operation(
+                "getByManagementGroup",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var dependenciesOp = InputFactory.Operation(
+                "listDependencies",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var collidingMethod1 = InputFactory.BasicServiceMethod("getByManagementGroup", collidingOp1);
+            var collidingMethod2 = InputFactory.BasicServiceMethod("getByManagementGroup", collidingOp2);
+            var dependenciesMethod = InputFactory.BasicServiceMethod("listDependencies", dependenciesOp);
 
-            Assert.That(helpers.Select(h => h.Name), Is.EqualTo(new[]
-            {
-                $"ManagementGroupChildResourceData{suffix}CollectionResultOfT",
-                $"ManagementGroupChildResourceData{suffix}0CollectionResultOfT",
-                $"ManagementGroupChildResourceData{suffix}1CollectionResultOfT"
-            }));
+            var otherDependenciesOp = InputFactory.Operation(
+                "listDependencies",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var otherDependenciesMethod = InputFactory.BasicServiceMethod("listDependencies", otherDependenciesOp);
+            var otherInputClient = InputFactory.Client("OtherChildResources", methods: [otherDependenciesMethod]);
+
+            var (plugin, client, _, itemType) = CreateScenario(
+                additionalMethods: [collidingMethod1, collidingMethod2, dependenciesMethod],
+                additionalClients: [otherInputClient],
+                additionalModels: [dependency]);
+            var otherClient = plugin.TypeFactory.CreateClient(otherInputClient)!;
+
+            // Colliding with an existing regular paging helper on the same client appends suffix 2, 3, ...
+            // deterministically in input operation order regardless of construction order, and survives Reset().
+            var collidingHelper2 = new ArrayResponseCollectionResultDefinition(client, collidingMethod2, itemType, isAsync, []);
+            var collidingHelper1 = new ArrayResponseCollectionResultDefinition(client, collidingMethod1, itemType, isAsync, []);
+            var pagingBaseName = $"GetByManagementGroup{suffix}CollectionResultOfT";
+            Assert.That(collidingHelper1.Name, Is.EqualTo($"{pagingBaseName}2"));
+            Assert.That(collidingHelper2.Name, Is.EqualTo($"{pagingBaseName}3"));
+
+            collidingHelper2.Reset();
+            Assert.That(collidingHelper2.Name, Is.EqualTo($"{pagingBaseName}3"));
+
+            // Another client tracks collisions independently.
+            var helper = plugin.OutputLibrary.GetOrCreateArrayResponseCollectionResultDefinition(client, dependenciesMethod, itemType, isAsync, []);
+            var deduplicatedHelper = plugin.OutputLibrary.GetOrCreateArrayResponseCollectionResultDefinition(client, dependenciesMethod, itemType, isAsync, []);
+            var otherHelper = plugin.OutputLibrary.GetOrCreateArrayResponseCollectionResultDefinition(otherClient, otherDependenciesMethod, itemType, isAsync, []);
+
+            Assert.That(deduplicatedHelper, Is.SameAs(helper));
+            Assert.That(helper.Name, Is.EqualTo($"GetDependencies{suffix}CollectionResultOfT"));
+            Assert.That(otherHelper.Name, Is.EqualTo($"GetDependencies{suffix}CollectionResultOfT"));
+            Assert.That(helper.DeclaringTypeProvider, Is.SameAs(client));
+            Assert.That(helper.Type.Namespace, Is.EqualTo(client.Type.Namespace));
+            Assert.That(helper.RelativeFilePath, Is.EqualTo(Path.Combine("src", "Generated", $"{client.Name}.Collections.cs")));
+            Assert.That(helper.Constructors.Single().Signature.Type.Name, Is.EqualTo($"GetDependencies{suffix}CollectionResultOfT"));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void RebuiltHelperForSameOperationKeepsItsName(bool isAsync)
-        {
-            var (plugin, client, methods, itemType) = CreateScenario();
-            var first = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var rebuilt = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-
-            Assert.That(rebuilt.Name, Is.EqualTo(first.Name));
-            Assert.That(rebuilt.RelativeFilePath, Is.EqualTo(first.RelativeFilePath));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void ItemModelRenameDoesNotAllocateAnotherHelperName(bool isAsync)
-        {
-            var (plugin, client, methods, itemType) = CreateScenario();
-            var first = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var expectedName = first.Name;
-            plugin.TypeFactory.CSharpTypeMap[itemType]!.Update(name: "RenamedChildResourceData");
-
-            var rebuilt = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-
-            Assert.That(rebuilt.Name, Is.EqualTo(expectedName));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void RegularAndArrayHelpersShareCollisionTracking(bool isAsync)
-        {
-            var (plugin, client, methods, itemType) = CreateScenario();
-            var baseName = $"ManagementGroupChildResourceData{(isAsync ? "Async" : "")}";
-            plugin.OutputLibrary.GetUniqueCollectionResultName(baseName);
-
-            var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-
-            Assert.That(helper.Name, Is.EqualTo($"{baseName}0CollectionResultOfT"));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void SameOperationOnDifferentClientsHasUniqueHelpers(bool isAsync)
-        {
-            var (plugin, client, methods, itemType) = CreateScenario();
-            var otherClient = plugin.TypeFactory.CreateClient(InputFactory.Client("OtherChildResources", methods: methods))!;
-            var first = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var second = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(otherClient, methods[0], itemType, isAsync);
-
-            Assert.That(second.Name, Is.EqualTo($"ManagementGroupChildResourceData{(isAsync ? "Async" : "")}0CollectionResultOfT"));
-            Assert.That(second.Name, Is.Not.EqualTo(first.Name));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void VisitorRestoresCompactNameAfterProviderReset(bool isAsync)
-        {
-            var (plugin, client, methods, itemType) = CreateScenario(
-                configurationJson: """{"disable-xml-docs":false}""");
-            var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var expectedName = helper.Name;
-            var expectedPath = helper.RelativeFilePath;
-
-            // The upstream match-conditions visitor resets collection results after they are created.
-            helper.Reset();
-            // Constructors may be inspected before methods and before the final allocated name is
-            // restored. Both caches must then reflect the final Update performed by NameVisitor.
-            _ = helper.Constructors;
-            _ = helper.Methods;
-            new TestNameVisitor().Apply(helper);
-
-            Assert.That(helper.Name, Is.EqualTo(expectedName));
-            Assert.That(helper.RelativeFilePath, Is.EqualTo(expectedPath));
-            Assert.That(helper.Constructors.Single().Signature.Type.Name, Is.EqualTo(expectedName));
-            var file = plugin.GetWriter(helper).Write();
-            Assert.That(file.Content, Does.Contain($"Initializes a new instance of {expectedName},"));
-            var constructor = Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(file.Content)
-                .GetRoot().DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.ConstructorDeclarationSyntax>().Single();
-            Assert.That(constructor.Identifier.ValueText, Is.EqualTo(expectedName));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void RenamedHelperDocumentationUsesAllocatedName(bool isAsync)
-        {
-            var (plugin, client, methods, itemType) = CreateScenario();
-            var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var expectedName = helper.Name;
-            helper.Reset();
-            // Simulate an upstream visitor inspecting methods before management renaming runs.
-            _ = helper.Methods;
-            new TestNameVisitor().Apply(helper);
-            var asPages = helper.Methods.Single(m => m.Signature.Name == "AsPages");
-
-            Assert.That(asPages.XmlDocs.Summary!.Lines.Single().ToString(), Does.Contain(expectedName));
-            Assert.That(asPages.XmlDocs.Returns!.Lines.Single().ToString(), Does.Contain(expectedName));
-        }
-
-        private class TestNameVisitor : NameVisitor
-        {
-            public TypeProvider? Apply(TypeProvider type) => VisitType(type);
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void NonGenericHelperHasCompactName(bool isAsync)
-        {
-            var (plugin, client, methods, _) = CreateScenario();
-            var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], null, isAsync);
-
-            Assert.That(helper.Name, Is.EqualTo($"BinaryData{(isAsync ? "Async" : "")}CollectionResult"));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void ExplicitHelperCustomizationIsPreserved(bool isAsync)
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void ArrayCollectionResultAvoidsCollisionWithNestedCodeGenTypeAlias(bool isAsync, bool renamedFirst)
         {
             var suffix = isAsync ? "Async" : "";
             var source = $$"""
@@ -235,71 +99,84 @@ namespace Azure.Generator.Management.Tests.Providers
                 }
                 namespace Samples
                 {
-                    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("ManagementGroupChildResourcesGetByManagementGroup{{suffix}}CollectionResultOfT")]
-                    internal partial class CustomizedChildren{{suffix}}CollectionResultOfT
+                    internal partial class ManagementGroupChildResources
                     {
-                        internal string CustomMember => "preserved";
+                        [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("GetAll{{suffix}}CollectionResultOfT")]
+                        internal partial class GetOther{{suffix}}CollectionResultOfT
+                        {
+                            internal string CustomMember => "preserved";
+                        }
                     }
                 }
                 """;
-            var (plugin, client, methods, itemType) = CreateScenario(customizationSources: [source]);
-            var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
+            var dependency = InputFactory.Model("Dependency", usage: InputModelTypeUsage.Output);
+            var getAllOp = InputFactory.Operation("getAll", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var getOtherOp = InputFactory.Operation("getOther", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var getAllMethod = InputFactory.BasicServiceMethod("getAll", getAllOp);
+            var getOtherMethod = InputFactory.BasicServiceMethod("getOther", getOtherOp);
+            var (_, client, _, itemType) = CreateScenario(
+                additionalMethods: [getAllMethod, getOtherMethod],
+                additionalModels: [dependency],
+                customizationSources: [source]);
 
-            Assert.That(helper.Name, Is.EqualTo($"CustomizedChildren{suffix}CollectionResultOfT"));
-            Assert.That(helper.CustomCodeView, Is.Not.Null);
-            Assert.That(helper.CustomCodeView!.Properties.Select(p => p.Name), Does.Contain("CustomMember"));
+            ArrayResponseCollectionResultDefinition renamed;
+            ArrayResponseCollectionResultDefinition colliding;
+            if (renamedFirst)
+            {
+                renamed = new ArrayResponseCollectionResultDefinition(client, getAllMethod, itemType, isAsync, []);
+                colliding = new ArrayResponseCollectionResultDefinition(client, getOtherMethod, itemType, isAsync, []);
+            }
+            else
+            {
+                colliding = new ArrayResponseCollectionResultDefinition(client, getOtherMethod, itemType, isAsync, []);
+                renamed = new ArrayResponseCollectionResultDefinition(client, getAllMethod, itemType, isAsync, []);
+            }
+
+            Assert.That(renamed.Name, Is.EqualTo($"GetOther{suffix}CollectionResultOfT"));
+            Assert.That(renamed.CustomCodeView, Is.Not.Null);
+            Assert.That(renamed.CustomCodeView!.Properties.Select(p => p.Name), Does.Contain("CustomMember"));
+            Assert.That(colliding.Name, Is.EqualTo($"GetOther{suffix}CollectionResultOfT2"));
+            Assert.That(colliding.CustomCodeView, Is.Null);
         }
 
         [TestCase(false)]
         [TestCase(true)]
-        public void HandwrittenHelperReferencesKeepExistingIdentity(bool isAsync)
-        {
-            var expectedName = $"ManagementGroupChildResourcesGetByManagementGroup{(isAsync ? "Async" : "")}CollectionResultOfT";
-            var source = $$"""
-                namespace Samples
-                {
-                    internal class PagingCustomization
-                    {
-                        internal object Create() => new {{expectedName}}(null, null, null);
-                    }
-                }
-                """;
-            var (plugin, client, methods, itemType) = CreateScenario(customizationSources: [source]);
-            var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-
-            Assert.That(helper.Name, Is.EqualTo(expectedName));
-            Assert.That(helper.CustomCodeView, Is.Null, "A reference is not a partial type customization");
-            Assert.That(helper.RelativeFilePath, Is.EqualTo(Path.Combine("src", "Generated", "CollectionResults", $"{expectedName}.cs")));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void CustomizedHelperNameParticipatesInCollisionTracking(bool isAsync)
+        public void ArrayCollectionResultAvoidsCustomClientMembers(bool isAsync)
         {
             var suffix = isAsync ? "Async" : "";
             var source = $$"""
-                namespace Microsoft.TypeSpec.Generator.Customizations
-                {
-                    internal class CodeGenTypeAttribute : System.Attribute
-                    {
-                        public CodeGenTypeAttribute(string name) { }
-                    }
-                }
                 namespace Samples
                 {
-                    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("ManagementGroupChildResourcesGetByManagementGroup{{suffix}}CollectionResultOfT")]
-                    internal partial class ManagementGroupChildResourceData{{suffix}}CollectionResultOfT { }
+                    internal partial class ManagementGroupChildResources
+                    {
+                        internal int GetBlocked{{suffix}}CollectionResultOfT { get; }
+
+                        internal class GetCustomNested{{suffix}}CollectionResultOfT { }
+                    }
                 }
                 """;
-            var (plugin, client, methods, itemType) = CreateScenario(operationCount: 2, customizationSources: [source]);
-            var customized = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
-            var generated = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[1], itemType, isAsync);
+            var dependency = InputFactory.Model("Dependency", usage: InputModelTypeUsage.Output);
+            var blockedOp = InputFactory.Operation("getBlocked", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var customNestedOp = InputFactory.Operation("getCustomNested", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var blockedMethod = InputFactory.BasicServiceMethod("getBlocked", blockedOp);
+            var customNestedMethod = InputFactory.BasicServiceMethod("getCustomNested", customNestedOp);
+            var (_, client, _, itemType) = CreateScenario(
+                additionalMethods: [blockedMethod, customNestedMethod],
+                additionalModels: [dependency],
+                customizationSources: [source]);
 
-            Assert.That(customized.Name, Is.EqualTo($"ManagementGroupChildResourceData{suffix}CollectionResultOfT"));
-            Assert.That(generated.Name, Is.EqualTo($"ManagementGroupChildResourceData{suffix}0CollectionResultOfT"));
+            var blockedHelper = new ArrayResponseCollectionResultDefinition(client, blockedMethod, itemType, isAsync, []);
+            var customNestedHelper = new ArrayResponseCollectionResultDefinition(client, customNestedMethod, itemType, isAsync, []);
+
+            Assert.That(blockedHelper.Name, Is.EqualTo($"GetBlocked{suffix}CollectionResultOfT2"));
+            Assert.That(customNestedHelper.Name, Is.EqualTo($"GetCustomNested{suffix}CollectionResultOfT2"));
         }
 
-        private static (ManagementClientGenerator Plugin, ClientProvider Client, InputPagingServiceMethod[] Methods, CSharpType ItemType) CreateScenario(int operationCount = 1, IEnumerable<string>? customizationSources = null, string? configurationJson = null)
+        private static (ManagementClientGenerator Plugin, ClientProvider Client, InputPagingServiceMethod[] Methods, CSharpType ItemType) CreateScenario(
+            IEnumerable<InputServiceMethod>? additionalMethods = null,
+            IEnumerable<InputClient>? additionalClients = null,
+            IEnumerable<InputModelType>? additionalModels = null,
+            IEnumerable<string>? customizationSources = null)
         {
             var item = InputFactory.Model("ManagementGroupChildResourceData", usage: InputModelTypeUsage.Output);
             var page = InputFactory.Model("ChildResourceListResult", usage: InputModelTypeUsage.Output, properties:
@@ -307,21 +184,22 @@ namespace Azure.Generator.Management.Tests.Providers
                 InputFactory.Property("value", InputFactory.Array(item)),
                 InputFactory.Property("nextLink", InputPrimitiveType.String)
             ]);
-            var methods = Enumerable.Range(0, operationCount).Select(index =>
-            {
-                var operation = InputFactory.Operation(
-                    index == 0 ? "GetByManagementGroup" : $"GetByManagementGroup{index}",
-                    responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: page)]);
-                return InputFactory.PagingServiceMethod(operation.Name, operation,
-                    pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
-            }).ToArray();
+            var operation = InputFactory.Operation(
+                "GetByManagementGroup",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: page)]);
+            var method = InputFactory.PagingServiceMethod(
+                operation.Name,
+                operation,
+                pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+            InputServiceMethod[] methods = [method, .. additionalMethods ?? []];
             var inputClient = InputFactory.Client("ManagementGroupChildResources", methods: methods);
+            InputClient[] clients = [inputClient, .. additionalClients ?? []];
+            InputModelType[] models = [item, page, .. additionalModels ?? []];
             var plugin = ManagementMockHelpers.LoadMockPlugin(
-                clients: () => [inputClient], inputModels: () => [item, page], customizationSources: customizationSources,
-                configurationJson: configurationJson).Object;
+                clients: () => clients, inputModels: () => models, customizationSources: customizationSources).Object;
             var client = plugin.TypeFactory.CreateClient(inputClient)!;
             var itemType = plugin.TypeFactory.CreateCSharpType(item)!;
-            return (plugin, client, methods, itemType);
+            return (plugin, client, [method], itemType);
         }
     }
 }

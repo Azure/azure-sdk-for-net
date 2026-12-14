@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ClusterMeshProfileData, ClusterMeshProfileResource>(new ClusterMeshProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ClusterMeshProfileData, ClusterMeshProfileResource>(new ClusterMeshProfiles.GetByFleetAsyncCollectionResultOfT(
                 _clusterMeshProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ClusterMeshProfileData, ClusterMeshProfileResource>(new ClusterMeshProfileDataCollectionResultOfT(
+            return new PageableWrapper<ClusterMeshProfileData, ClusterMeshProfileResource>(new ClusterMeshProfiles.GetByFleetCollectionResultOfT(
                 _clusterMeshProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CloudHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthModelSignalDefinitionData, HealthModelSignalDefinitionResource>(new HealthModelSignalDefinitionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HealthModelSignalDefinitionData, HealthModelSignalDefinitionResource>(new SignalDefinitions.GetByHealthModelAsyncCollectionResultOfT(
                 _signalDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.CloudHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthModelSignalDefinitionData, HealthModelSignalDefinitionResource>(new HealthModelSignalDefinitionDataCollectionResultOfT(
+            return new PageableWrapper<HealthModelSignalDefinitionData, HealthModelSignalDefinitionResource>(new SignalDefinitions.GetByHealthModelCollectionResultOfT(
                 _signalDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

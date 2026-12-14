@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.RedisEnterprise
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AccessPolicyAssignmentData, AccessPolicyAssignmentResource>(new AccessPolicyAssignmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AccessPolicyAssignmentData, AccessPolicyAssignmentResource>(new AccessPolicyAssignment.GetAllAsyncCollectionResultOfT(
                 _accessPolicyAssignmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.RedisEnterprise
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AccessPolicyAssignmentData, AccessPolicyAssignmentResource>(new AccessPolicyAssignmentDataCollectionResultOfT(
+            return new PageableWrapper<AccessPolicyAssignmentData, AccessPolicyAssignmentResource>(new AccessPolicyAssignment.GetAllCollectionResultOfT(
                 _accessPolicyAssignmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

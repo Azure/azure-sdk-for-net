@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabricDataAsyncCollectionResultOfT(_networkFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricCollection.GetAll"), data => new NetworkFabricResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabrics.GetByResourceGroupAsyncCollectionResultOfT(_networkFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricCollection.GetAll"), data => new NetworkFabricResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabricDataCollectionResultOfT(_networkFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricCollection.GetAll"), data => new NetworkFabricResource(Client, data));
+            return new PageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabrics.GetByResourceGroupCollectionResultOfT(_networkFabricsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkFabricCollection.GetAll"), data => new NetworkFabricResource(Client, data));
         }
 
         /// <summary>

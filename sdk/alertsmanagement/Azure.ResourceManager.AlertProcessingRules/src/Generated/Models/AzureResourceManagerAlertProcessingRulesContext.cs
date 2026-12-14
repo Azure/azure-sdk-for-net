@@ -28,6 +28,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
     [ModelReaderWriterBuildable(typeof(AlertProcessingRuleSchedule))]
     [ModelReaderWriterBuildable(typeof(AlertProcessingRuleWeeklyRecurrence))]
     [ModelReaderWriterBuildable(typeof(DailyRecurrence))]
+    [ModelReaderWriterBuildable(typeof(PatchProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerAlertProcessingRulesContext : ModelReaderWriterContext
     {

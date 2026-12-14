@@ -548,7 +548,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new DataProtectionBackupRecoveryPointDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new FetchSecondaryRecoveryPointsOperationGroup.GetSecondaryRecoveryPointsAsyncCollectionResultOfT(
                 FetchSecondaryRecoveryPointsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -592,7 +592,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new DataProtectionBackupRecoveryPointData0CollectionResultOfT(
+            return new PageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new FetchSecondaryRecoveryPointsOperationGroup.GetSecondaryRecoveryPointsCollectionResultOfT(
                 FetchSecondaryRecoveryPointsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -733,7 +733,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new DataProtectionBackupJobDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new FetchCrossRegionRestoreJobsOperationGroup.GetCrossRegionRestoreJobsAsyncCollectionResultOfT(
                 FetchCrossRegionRestoreJobsOperationGroupRestClient,
                 Id.ResourceGroupName,
                 Guid.Parse(Id.SubscriptionId),
@@ -775,7 +775,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new DataProtectionBackupJobData0CollectionResultOfT(
+            return new PageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new FetchCrossRegionRestoreJobsOperationGroup.GetCrossRegionRestoreJobsCollectionResultOfT(
                 FetchCrossRegionRestoreJobsOperationGroupRestClient,
                 Id.ResourceGroupName,
                 Guid.Parse(Id.SubscriptionId),

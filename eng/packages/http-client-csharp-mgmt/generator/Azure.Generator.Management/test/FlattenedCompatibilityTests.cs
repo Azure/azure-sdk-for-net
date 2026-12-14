@@ -686,8 +686,11 @@ namespace Azure.Generator.Mgmt.Tests
                     }
                 }
                 """ : null;
-            var inner = InputFactory.Model("CapacityProperties", properties: [InputFactory.Property("size", InputPrimitiveType.Int64)]);
-            var wrapper = InputFactory.Property("capacity", inner);
+            var inner = InputFactory.Model("CapacityProperties", properties:
+                [InputFactory.Property("size", InputPrimitiveType.Int64, isRequired: customInitializer)]);
+            var wrapper = InputFactory.Property("capacity",
+                customInitializer ? new InputNullableType(inner) : inner,
+                isRequired: customInitializer);
             Flatten(wrapper);
             var input = InputFactory.Model("CapacityModel", properties: [wrapper]);
             var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner],
@@ -707,9 +710,13 @@ namespace Azure.Generator.Mgmt.Tests
                     signature.Modifiers, signature.Parameters, signature.Attributes, new ConstructorInitializer(false, [argument])));
             }
             var size = new ParameterProvider("size", $"", typeof(long?));
-            constructors.Add(new ConstructorProvider(
-                new ConstructorSignature(model.Type, null, MethodSignatureModifiers.Public, [size]),
-                new ExpressionStatement(new AssignmentExpression(new MemberExpression(This, "Size"), size)), model));
+            if (!constructors.Any(constructor => constructor.Signature.Parameters is [var parameter] &&
+                parameter.Type.Equals(new CSharpType(typeof(long?)))))
+            {
+                constructors.Add(new ConstructorProvider(
+                    new ConstructorSignature(model.Type, null, MethodSignatureModifiers.Public, [size]),
+                    new ExpressionStatement(new AssignmentExpression(new MemberExpression(This, "Size"), size)), model));
+            }
             if (ambiguousTargets)
             {
                 constructors.Add(new ConstructorProvider(

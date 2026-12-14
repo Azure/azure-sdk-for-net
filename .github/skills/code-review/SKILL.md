@@ -54,7 +54,8 @@ relaxes the hard breaking-change or Framework Design Guideline rules in `review-
    tests, performance, and maintainability.
 2. **Hard rules:** `references/review-quality.md`.
 3. **Azure SDK repository rules:** relevant sections of `references/repository-rules.md` and
-   `references/naming-rules.md`, including management-specific clauses for the owning library.
+   `references/naming-rules.md`, including management-specific clauses for the owning library, and
+   the owning library's entries in `references/package-decisions.md`.
 4. **Derived convention:** local project, then repository, then ecosystem practice.
 
 Do not emit duplicate findings when multiple layers identify the same problem.
@@ -67,7 +68,9 @@ Determine the changed files and the intended behavior. For a PR, read its descri
 issues, prior review submissions, and all review threads before forming findings.
 
 On a re-review, focus on commits and replies added since the previous review. Do not re-report old
-findings or narrate fixes.
+findings or narrate fixes. An earlier finding is fixed only when the outcome its rule requires holds
+at the new head: removing, hiding, or suppressing the capability a rule requires is not a fix, and an
+author's preference does not override a documented rule.
 
 Released baselines are comparison evidence; novelty since a release alone does not put an API in
 scope. Recover existing or prior baseline metadata when an in-scope comparison needs it. If that
@@ -76,8 +79,9 @@ evidence is unavailable, state the limitation rather than inventing a baseline o
 ### 2. Load only the relevant repository-rule sections
 
 Use the changed paths and symbols to select sections from
-[references/repository-rules.md](references/repository-rules.md) and
-[references/naming-rules.md](references/naming-rules.md):
+[references/repository-rules.md](references/repository-rules.md),
+[references/naming-rules.md](references/naming-rules.md), and
+[references/package-decisions.md](references/package-decisions.md):
 
 | Changed area | Sections to consult |
 |---|---|
@@ -85,9 +89,10 @@ Use the changed paths and symbols to select sections from
 | `.github/CODEOWNERS*`, labels, ownership files | CODEOWNERS and Labels |
 | `api/*.cs`, new or changed `public`/`protected` API | Breaking Changes; Client Design; Naming; Semantic Value Types; Commonly Overlooked; Generated Code; Packaging, Versioning, Dependencies |
 | Client or model implementation under `src/**` | Client Design; Naming; Semantic Value Types; Analyzer Warnings and Suppressions; Implementation; Packaging, Versioning, Dependencies |
-| Client or credential construction: a new constructor, parameter, options property, or credential type, or new supported values, identity kinds, or hosts — also when only the changelog or PR description shows it | Client Design; Testing |
+| Client or credential construction: a new constructor, parameter, options property, or credential type, or new supported values, identity kinds, or hosts; or a constructor, `*ClientSettings` type, host extension, or `ConfigurationSchema.json` being removed, hidden, suppressed, or left out of the package — also when only the changelog or PR description shows it | Client Design; Testing |
 | Design doc or proposal that sketches API or implementation, such as `design/*.md` | The rows for the code it plans, applied to the planned shape as if it were in the diff |
 | Management library | Applicable sections above; management clauses in Naming and Packaging, Versioning, Dependencies |
+| A library with its own section in `references/package-decisions.md` | Applying Package Decisions; that library's section |
 | Tests, test projects, test infrastructure | Analyzer Warnings and Suppressions; Testing |
 | `.csproj`, package versions, references, feeds, CPM files | Shared Configuration; Packaging, Versioning, Dependencies |
 | `CHANGELOG.md` | Packaging, Versioning, Dependencies |
@@ -130,3 +135,4 @@ When no candidate survives the evidence filter, leave no comments.
 - [Review quality and general rules](references/review-quality.md)
 - [Azure SDK for .NET repository rules](references/repository-rules.md)
 - [C# naming rules](references/naming-rules.md)
+- [Package decisions](references/package-decisions.md)

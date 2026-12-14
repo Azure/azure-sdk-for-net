@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RansomwareReportData, RansomwareReportResource>(new RansomwareReportDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RansomwareReportData, RansomwareReportResource>(new RansomwareReports.GetAllAsyncCollectionResultOfT(
                 _ransomwareReportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RansomwareReportData, RansomwareReportResource>(new RansomwareReportDataCollectionResultOfT(
+            return new PageableWrapper<RansomwareReportData, RansomwareReportResource>(new RansomwareReports.GetAllCollectionResultOfT(
                 _ransomwareReportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

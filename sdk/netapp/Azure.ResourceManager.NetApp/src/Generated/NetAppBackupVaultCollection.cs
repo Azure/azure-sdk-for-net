@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppBackupVaultData, NetAppBackupVaultResource>(new NetAppBackupVaultDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppBackupVaultData, NetAppBackupVaultResource>(new BackupVaults.GetByNetAppAccountAsyncCollectionResultOfT(
                 _backupVaultsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppBackupVaultData, NetAppBackupVaultResource>(new NetAppBackupVaultDataCollectionResultOfT(
+            return new PageableWrapper<NetAppBackupVaultData, NetAppBackupVaultResource>(new BackupVaults.GetByNetAppAccountCollectionResultOfT(
                 _backupVaultsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

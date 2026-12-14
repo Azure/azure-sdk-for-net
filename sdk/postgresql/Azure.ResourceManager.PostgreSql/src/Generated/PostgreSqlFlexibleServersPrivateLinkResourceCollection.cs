@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgreSqlFlexibleServersPrivateLinkResourceData, PostgreSqlFlexibleServersPrivateLinkResource>(new PostgreSqlFlexibleServersPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PostgreSqlFlexibleServersPrivateLinkResourceData, PostgreSqlFlexibleServersPrivateLinkResource>(new PrivateLinkResources.GetByServerAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgreSqlFlexibleServersPrivateLinkResourceData, PostgreSqlFlexibleServersPrivateLinkResource>(new PostgreSqlFlexibleServersPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<PostgreSqlFlexibleServersPrivateLinkResourceData, PostgreSqlFlexibleServersPrivateLinkResource>(new PrivateLinkResources.GetByServerCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

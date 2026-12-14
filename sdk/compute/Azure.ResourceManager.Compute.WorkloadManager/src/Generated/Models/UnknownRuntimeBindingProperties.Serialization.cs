@@ -115,6 +115,9 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             }
             WorkloadManagerProvisioningState? provisioningState = default;
             ResourceIdentifier providerResourceId = default;
+            RuntimeState? state = default;
+            RuntimeOwnership? ownership = default;
+            string message = default;
             RuntimeBindingProvisioningMode provisioningMode = default;
             RuntimeIdentityProfile identityProfile = default;
             RuntimeNetworkProfile networkProfile = default;
@@ -137,6 +140,29 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                         continue;
                     }
                     providerResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("state"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    state = new RuntimeState(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("ownership"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    ownership = new RuntimeOwnership(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("message"u8))
+                {
+                    message = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningMode"u8))
@@ -170,6 +196,9 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             return new UnknownRuntimeBindingProperties(
                 provisioningState,
                 providerResourceId,
+                state,
+                ownership,
+                message,
                 provisioningMode,
                 identityProfile,
                 networkProfile,

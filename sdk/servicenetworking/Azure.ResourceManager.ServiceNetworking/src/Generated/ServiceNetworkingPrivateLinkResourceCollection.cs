@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceNetworkingPrivateLinkResourceData, ServiceNetworkingPrivateLinkResource>(new ServiceNetworkingPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceNetworkingPrivateLinkResourceData, ServiceNetworkingPrivateLinkResource>(new PrivateLinkResourcesInterface.GetByTrafficControllerAsyncCollectionResultOfT(
                 _privateLinkResourcesInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceNetworkingPrivateLinkResourceData, ServiceNetworkingPrivateLinkResource>(new ServiceNetworkingPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<ServiceNetworkingPrivateLinkResourceData, ServiceNetworkingPrivateLinkResource>(new PrivateLinkResourcesInterface.GetByTrafficControllerCollectionResultOfT(
                 _privateLinkResourcesInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

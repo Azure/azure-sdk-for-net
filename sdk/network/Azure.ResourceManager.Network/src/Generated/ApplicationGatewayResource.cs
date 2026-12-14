@@ -431,7 +431,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationGatewayPrivateLinkResourceAsyncCollectionResultOfT(
+            return new ApplicationGatewayPrivateLinkResources.GetApplicationGatewayPrivateLinkResourcesAsyncCollectionResultOfT(
                 _applicationGatewayPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationGatewayPrivateLinkResourceCollectionResultOfT(
+            return new ApplicationGatewayPrivateLinkResources.GetApplicationGatewayPrivateLinkResourcesCollectionResultOfT(
                 _applicationGatewayPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

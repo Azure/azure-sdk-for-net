@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.ContainerServiceAIManager
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ModelSourceData, ModelSourceResource>(new ModelSourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ModelSourceData, ModelSourceResource>(new ModelSources.GetAllAsyncCollectionResultOfT(
                 _modelSourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.ContainerServiceAIManager
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ModelSourceData, ModelSourceResource>(new ModelSourceDataCollectionResultOfT(
+            return new PageableWrapper<ModelSourceData, ModelSourceResource>(new ModelSources.GetAllCollectionResultOfT(
                 _modelSourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

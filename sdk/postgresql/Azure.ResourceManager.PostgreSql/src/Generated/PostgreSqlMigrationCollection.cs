@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgreSqlMigrationData, PostgreSqlMigrationResource>(new PostgreSqlMigrationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PostgreSqlMigrationData, PostgreSqlMigrationResource>(new Migrations.GetByTargetServerAsyncCollectionResultOfT(
                 _migrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgreSqlMigrationData, PostgreSqlMigrationResource>(new PostgreSqlMigrationDataCollectionResultOfT(
+            return new PageableWrapper<PostgreSqlMigrationData, PostgreSqlMigrationResource>(new Migrations.GetByTargetServerCollectionResultOfT(
                 _migrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

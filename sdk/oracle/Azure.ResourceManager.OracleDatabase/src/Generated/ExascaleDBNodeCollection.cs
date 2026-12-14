@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExascaleDBNodeData, ExascaleDBNodeResource>(new ExascaleDBNodeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ExascaleDBNodeData, ExascaleDBNodeResource>(new ExascaleDBNodes.GetByParentAsyncCollectionResultOfT(
                 _exascaleDBNodesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExascaleDBNodeData, ExascaleDBNodeResource>(new ExascaleDBNodeDataCollectionResultOfT(
+            return new PageableWrapper<ExascaleDBNodeData, ExascaleDBNodeResource>(new ExascaleDBNodes.GetByParentCollectionResultOfT(
                 _exascaleDBNodesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

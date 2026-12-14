@@ -5,8 +5,8 @@
 
 [CmdletBinding()]
 param(
-    # The size gate measures only the read set, which does not include the dependency report.
-    [switch]$SkipDependencyReport
+    # The size gate measures only the read set, which includes neither the dependency report nor the .NET SDK owners.
+    [switch]$ReadSetOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,7 +49,8 @@ if ($replay) {
 $recoveredPatches = Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
 Write-Host "Exported $($pullRequest.Files.Count) changed files at $($pullRequest.HeadSha) to $env:REVIEW_INPUT_DIR."
 
-if (!$SkipDependencyReport) {
+$owners = @()
+if (!$ReadSetOnly) {
     $baseSha = if ($replay) { $env:REPLAY_BASE_SHA } else { $env:PR_BASE_SHA }
     try {
         $reported = Export-PrReReviewDependencyReport -Files $pullRequest.Files -RecoveredPatches $recoveredPatches -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR
@@ -58,20 +59,35 @@ if (!$SkipDependencyReport) {
         # The report is supporting evidence, so a review without it is still worth running.
         Write-Host "::warning::Could not write the dependency report: $($_.Exception.Message)"
     }
+    $number = if ($replay) { [int]$env:REPLAY_PULL_REQUEST } else { [int]$env:PR_NUMBER }
+    # Unlike the report and owners, the review is incomplete without the conversation, so a failure stops it before the agent starts.
+    $conversationCutoff = if ($replay) { @{ Cutoff = $cutoff } } else { @{} }
+    $conversation = Export-PrReReviewConversation -Repository $env:GITHUB_REPOSITORY -Number $number -InputDirectory $env:REVIEW_INPUT_DIR @conversationCutoff
+    Write-Host "Exported $($conversation.Comments) conversation comments, and withheld the text of $($conversation.Withheld) whose authors the integrity policy doesn't trust."
+    try {
+        $owners = @(Export-PrReReviewSdkOwners -Repository $env:GITHUB_REPOSITORY -Number $number -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS)
+        Write-Host ".NET SDK owners to ask about a concern dismissed twice: $(if ($owners.Count) { $owners -join ', ' } else { 'none' })."
+    } catch {
+        # Without the file, a second re-raise asks no one.
+        Write-Host "::warning::Could not export the .NET SDK owners: $($_.Exception.Message)"
+    }
 }
 
 if ($replay) {
-    $threads = Export-PrReReviewHistory -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:REPLAY_PULL_REQUEST) -HeadSha $env:REPLAY_HEAD_SHA -BaseSha $env:REPLAY_BASE_SHA -Files $pullRequest.Files -Cutoff $cutoff -InputDirectory $env:REVIEW_INPUT_DIR
+    $threadComments = @(Export-PrReReviewHistory -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:REPLAY_PULL_REQUEST) -HeadSha $env:REPLAY_HEAD_SHA -BaseSha $env:REPLAY_BASE_SHA -Files $pullRequest.Files -Cutoff $cutoff -InputDirectory $env:REVIEW_INPUT_DIR)
     # Stored beside the markers, outside the agent's view, for the replay guard.
     $summary = [ordered]@{
+        repository = $env:GITHUB_REPOSITORY
         pullRequest = [int]$env:REPLAY_PULL_REQUEST
         headSha = $env:REPLAY_HEAD_SHA
         baseSha = $env:REPLAY_BASE_SHA
         mergeBaseSha = $pullRequest.MergeBaseSha
         historyCutoff = $env:REPLAY_HISTORY_CUTOFF
         changedFiles = $pullRequest.Files.Count
-        threads = $threads
+        threads = $threadComments.Count
+        threadComments = $threadComments
+        sdkOwners = $owners
     }
-    [IO.File]::WriteAllText((Join-Path ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($env:REVIEW_INPUT_MARKERS))) 'replay.json'), (ConvertTo-Json -InputObject $summary))
-    Write-Host "Exported the review history of #$env:REPLAY_PULL_REQUEST as of $env:REPLAY_HISTORY_CUTOFF ($threads review threads) for a replay."
+    [IO.File]::WriteAllText((Join-Path ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($env:REVIEW_INPUT_MARKERS))) 'replay.json'), (ConvertTo-Json -InputObject $summary -Depth 5))
+    Write-Host "Exported the review history of #$env:REPLAY_PULL_REQUEST as of $env:REPLAY_HISTORY_CUTOFF ($($threadComments.Count) review threads) for a replay."
 }

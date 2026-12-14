@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaceDataAsync0CollectionResultOfT(HealthcareApisWorkspacesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisWorkspaces"), data => new HealthcareApisWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaces.GetBySubscriptionAsyncCollectionResultOfT(HealthcareApisWorkspacesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisWorkspaces"), data => new HealthcareApisWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaceData0CollectionResultOfT(HealthcareApisWorkspacesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisWorkspaces"), data => new HealthcareApisWorkspaceResource(Client, data));
+            return new PageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaces.GetBySubscriptionCollectionResultOfT(HealthcareApisWorkspacesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisWorkspaces"), data => new HealthcareApisWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new HealthcareApisServiceDataAsync0CollectionResultOfT(ServicesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisServices"), data => new HealthcareApisServiceResource(Client, data));
+            return new AsyncPageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new Services.GetAllAsyncCollectionResultOfT(ServicesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisServices"), data => new HealthcareApisServiceResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new HealthcareApisServiceData0CollectionResultOfT(ServicesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisServices"), data => new HealthcareApisServiceResource(Client, data));
+            return new PageableWrapper<HealthcareApisServiceData, HealthcareApisServiceResource>(new Services.GetAllCollectionResultOfT(ServicesRestClient, Id.SubscriptionId, context, "MockableHealthcareApisSubscriptionResource.GetHealthcareApisServices"), data => new HealthcareApisServiceResource(Client, data));
         }
 
         /// <summary>

@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Dns
             };
 
             return new AsyncPageableWrapper<DnsRecordData, TResource>(
-                new RecordSetsGetByTypeAsyncCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
+                new RecordSets.GetByTypeAsyncCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
                 data => createResource(client, data.Id));
         }
 
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.Dns
             };
 
             return new PageableWrapper<DnsRecordData, TResource>(
-                new RecordSetsGetByTypeCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
+                new RecordSets.GetByTypeCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
                 data => createResource(client, data.Id));
         }
     }

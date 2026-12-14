@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new DataProtectionBackupInstanceDataAsync0CollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
+            return new AsyncPageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new BackupInstancesExtensionRoutingOperationGroup.GetDataProtectionBackupInstancesAsyncCollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new DataProtectionBackupInstanceData0CollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
+            return new PageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new BackupInstancesExtensionRoutingOperationGroup.GetDataProtectionBackupInstancesCollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
         }
     }
 }

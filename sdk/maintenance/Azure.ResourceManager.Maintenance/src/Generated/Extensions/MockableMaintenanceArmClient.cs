@@ -682,7 +682,7 @@ namespace Azure.ResourceManager.Maintenance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new UpdatesGetUpdatesByParentAsyncCollectionResultOfT(
+            return new Updates.GetUpdatesByParentAsyncCollectionResultOfT(
                 UpdatesRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -724,7 +724,7 @@ namespace Azure.ResourceManager.Maintenance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new UpdatesGetUpdatesByParentCollectionResultOfT(
+            return new Updates.GetUpdatesByParentCollectionResultOfT(
                 UpdatesRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -766,7 +766,7 @@ namespace Azure.ResourceManager.Maintenance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new UpdatesGetAllAsyncCollectionResultOfT(
+            return new Updates.GetAllAsyncCollectionResultOfT(
                 UpdatesRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -806,7 +806,7 @@ namespace Azure.ResourceManager.Maintenance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new UpdatesGetAllCollectionResultOfT(
+            return new Updates.GetAllCollectionResultOfT(
                 UpdatesRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,

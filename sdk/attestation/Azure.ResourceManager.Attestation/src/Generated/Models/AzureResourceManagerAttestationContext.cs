@@ -27,6 +27,10 @@ namespace Azure.ResourceManager.Attestation
     [ModelReaderWriterBuildable(typeof(AttestationProviderPatchProperties))]
     [ModelReaderWriterBuildable(typeof(AttestationProviderResource))]
     [ModelReaderWriterBuildable(typeof(AttestationServiceCreationSpecificParams))]
+    [ModelReaderWriterBuildable(typeof(JsonWebKeySet))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpoint))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionProperties))]
+    [ModelReaderWriterBuildable(typeof(StatusResult))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerAttestationContext : ModelReaderWriterContext
     {
