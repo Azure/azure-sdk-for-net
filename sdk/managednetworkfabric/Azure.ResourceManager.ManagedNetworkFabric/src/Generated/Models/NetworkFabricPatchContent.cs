@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> The upgrade profile to be used by devices in the network fabric during device operations. </summary>
-        public IList<UpgradeProfilePropertiesPatchProperties> UpgradeProfile
+        public IList<NetworkFabricDeviceUpgradeProfilePatch> UpgradeProfiles
         {
             get
             {
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 {
                     Properties = new NetworkFabricPatchProperties();
                 }
-                return Properties.UpgradeProfile;
+                return Properties.UpgradeProfiles;
             }
         }
 

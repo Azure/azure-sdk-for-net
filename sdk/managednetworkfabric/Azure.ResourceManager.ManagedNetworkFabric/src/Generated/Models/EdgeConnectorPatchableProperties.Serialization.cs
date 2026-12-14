@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 return null;
             }
-            ConnectivityModel? connectivityModel = default;
+            EdgeConnectorConnectivityModel? connectivityModel = default;
             string version = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    connectivityModel = new ConnectivityModel(prop.Value.GetString());
+                    connectivityModel = new EdgeConnectorConnectivityModel(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("version"u8))

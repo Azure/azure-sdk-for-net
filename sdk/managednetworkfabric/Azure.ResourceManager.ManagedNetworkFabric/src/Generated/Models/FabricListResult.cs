@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 
         /// <summary> Initializes a new instance of <see cref="FabricListResult"/>. </summary>
         /// <param name="value"> The Fabric items on this page. </param>
-        internal FabricListResult(IEnumerable<FabricData> value)
+        internal FabricListResult(IEnumerable<PhysicalNetworkFabricData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="value"> The Fabric items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FabricListResult(IList<FabricData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FabricListResult(IList<PhysicalNetworkFabricData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> The Fabric items on this page. </summary>
-        public IList<FabricData> Value { get; }
+        public IList<PhysicalNetworkFabricData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

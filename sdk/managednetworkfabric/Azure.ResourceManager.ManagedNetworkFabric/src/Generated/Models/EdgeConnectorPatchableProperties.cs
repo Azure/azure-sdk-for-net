@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="connectivityModel"> How the EdgeConnector establishes connectivity to on-prem infrastructure. </param>
         /// <param name="version"> Software version of the control plane. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeConnectorPatchableProperties(ConnectivityModel? connectivityModel, string version, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeConnectorPatchableProperties(EdgeConnectorConnectivityModel? connectivityModel, string version, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectivityModel = connectivityModel;
             Version = version;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> How the EdgeConnector establishes connectivity to on-prem infrastructure. </summary>
-        public ConnectivityModel? ConnectivityModel { get; set; }
+        public EdgeConnectorConnectivityModel? ConnectivityModel { get; set; }
 
         /// <summary> Software version of the control plane. </summary>
         public string Version { get; set; }

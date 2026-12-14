@@ -496,7 +496,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary> Operational state of networkFabric indicating if the resources of the fabric are reachable and services are available. </summary>
-        public OperationalState? OperationalState
+        public NetworkFabricOperationalState? OperationalState
         {
             get
             {
@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary> The upgrade profile to be used by devices in the network fabric during device operations. </summary>
-        public IList<UpgradeProfileProperties> UpgradeProfile
+        public IList<NetworkFabricDeviceUpgradeProfile> UpgradeProfiles
         {
             get
             {
@@ -530,7 +530,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                 {
                     Properties = new NetworkFabricProperties();
                 }
-                return Properties.UpgradeProfile;
+                return Properties.UpgradeProfiles;
             }
         }
 

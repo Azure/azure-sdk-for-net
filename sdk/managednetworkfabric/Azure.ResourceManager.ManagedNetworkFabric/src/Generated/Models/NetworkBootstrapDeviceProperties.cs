@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="operationalState"> Operational state of networkBootstrapDevice indicating if the device is reachable and services are available. </param>
         /// <param name="secretRotationStatus"> Secret rotation status for the terminal server's secrets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkBootstrapDeviceProperties(string annotation, string hostName, string serialNumber, IList<ResourceIdentifier> controlPlaneAcls, string version, string networkDeviceSku, ResourceIdentifier networkFabricId, string secondaryManagementIPv4Address, string dhcpV4ServerIPAddress, string primaryManagementIPv6Address, string secondaryManagementIPv6Address, NetworkFabricProvisioningState? provisioningState, string primaryManagementIPv4Address, NetworkFabricAdministrativeState? administrativeState, NetworkFabricConfigurationState? configurationState, OperationalState? operationalState, IReadOnlyList<NetworkFabricSecretRotationStatus> secretRotationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkBootstrapDeviceProperties(string annotation, string hostName, string serialNumber, IList<ResourceIdentifier> controlPlaneAcls, string version, string networkDeviceSku, ResourceIdentifier networkFabricId, string secondaryManagementIPv4Address, string dhcpV4ServerIPAddress, string primaryManagementIPv6Address, string secondaryManagementIPv6Address, NetworkFabricProvisioningState? provisioningState, string primaryManagementIPv4Address, NetworkFabricAdministrativeState? administrativeState, NetworkFabricConfigurationState? configurationState, NetworkFabricOperationalState? operationalState, IReadOnlyList<NetworkFabricSecretRotationStatus> secretRotationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Annotation = annotation;
             HostName = hostName;
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public NetworkFabricConfigurationState? ConfigurationState { get; }
 
         /// <summary> Operational state of networkBootstrapDevice indicating if the device is reachable and services are available. </summary>
-        public OperationalState? OperationalState { get; }
+        public NetworkFabricOperationalState? OperationalState { get; }
 
         /// <summary> Secret rotation status for the terminal server's secrets. </summary>
         public IReadOnlyList<NetworkFabricSecretRotationStatus> SecretRotationStatus { get; } = new ChangeTrackingList<NetworkFabricSecretRotationStatus>();

@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary> Operational state of networkBootstrapDevice indicating if the device is reachable and services are available. </summary>
-        public OperationalState? OperationalState
+        public NetworkFabricOperationalState? OperationalState
         {
             get
             {

@@ -772,45 +772,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new NetworkFabricErrorResult(error, default);
         }
 
-        /// <summary> The response of the action validate configuration. </summary>
-        /// <param name="id"> Fully qualified ID for the async operation. </param>
-        /// <param name="name"> Name of the async operation. </param>
-        /// <param name="status"> Operation status. </param>
-        /// <param name="percentComplete"> Percent of the operation that is complete. </param>
-        /// <param name="startsOn"> The start time of the operation. </param>
-        /// <param name="endsOn"> The end time of the operation. </param>
-        /// <param name="operations"> The operations list. </param>
-        /// <param name="error"> If present, details of the operation error. </param>
-        /// <param name="resourceId"> Fully qualified ID of the resource against which the original async operation was started. </param>
-        /// <param name="properties"> Network Device Run Rw Command Response properties. </param>
-        /// <returns> A new <see cref="Models.ValidateConfigurationResponseV2"/> instance for mocking. </returns>
-        public static ValidateConfigurationResponseV2 ValidateConfigurationResponseV2(ResourceIdentifier id = default, string name = default, string status = default, double? percentComplete = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<OperationStatusResult> operations = default, ResponseError error = default, ResourceIdentifier resourceId = default, ValidateConfigurationResponseProperties properties = default)
-        {
-            operations ??= new ChangeTrackingList<OperationStatusResult>();
-
-            return new ValidateConfigurationResponseV2(
-                id,
-                name,
-                status,
-                percentComplete,
-                startsOn,
-                endsOn,
-                (operations ?? new ChangeTrackingList<OperationStatusResult>()).ToList(),
-                error,
-                resourceId,
-                properties,
-                default);
-        }
-
-        /// <summary> The response of the action validate configuration. </summary>
-        /// <param name="configurationState"> Gets the configuration state. </param>
-        /// <param name="uri"> URL for the details of the response. </param>
-        /// <returns> A new <see cref="Models.ValidateConfigurationResponseProperties"/> instance for mocking. </returns>
-        public static ValidateConfigurationResponseProperties ValidateConfigurationResponseProperties(NetworkFabricConfigurationState? configurationState = default, string uri = default)
-        {
-            return new ValidateConfigurationResponseProperties(configurationState, uri, default);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -2304,7 +2265,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkDeviceData"/> instance for mocking. </returns>
-        public static NetworkDeviceData NetworkDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string annotation = default, string hostName = default, string serialNumber = default, NetworkFabricIdentitySelector identitySelector = default, string version = default, string networkDeviceSku = default, NetworkDeviceRole? networkDeviceRole = default, ResourceIdentifier networkRackId = default, IPAddress managementIPv4Address = default, string managementIPv6Address = default, string rwDeviceConfig = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, OperationalState? operationalState = default, IEnumerable<NetworkFabricSecretRotationStatus> secretRotationStatus = default, IEnumerable<NetworkFabricCertificateRotationStatus> certificateRotationStatus = default, ResourceIdentifier networkFabricId = default, string lastOperationDetails = default, ManagedServiceIdentity identity = default)
+        public static NetworkDeviceData NetworkDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string annotation = default, string hostName = default, string serialNumber = default, NetworkFabricIdentitySelector identitySelector = default, string version = default, string networkDeviceSku = default, NetworkDeviceRole? networkDeviceRole = default, ResourceIdentifier networkRackId = default, IPAddress managementIPv4Address = default, string managementIPv6Address = default, string rwDeviceConfig = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricOperationalState? operationalState = default, IEnumerable<NetworkFabricSecretRotationStatus> secretRotationStatus = default, IEnumerable<NetworkFabricCertificateRotationStatus> certificateRotationStatus = default, ResourceIdentifier networkFabricId = default, string lastOperationDetails = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2701,7 +2662,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkDeviceInterfaceData"/> instance for mocking. </returns>
-        public static NetworkDeviceInterfaceData NetworkDeviceInterfaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, IPAddress ipv4Address, string ipv6Address, string description, string additionalDescription, ResourceIdentifier networkFabricId, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, OperationalState? operationalState = default, string lastOperationDetails = default, ManagedServiceIdentity identity = default)
+        public static NetworkDeviceInterfaceData NetworkDeviceInterfaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, IPAddress ipv4Address, string ipv6Address, string description, string additionalDescription, ResourceIdentifier networkFabricId, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricOperationalState? operationalState = default, string lastOperationDetails = default, ManagedServiceIdentity identity = default)
         {
             return new NetworkDeviceInterfaceData(
                 id,
@@ -2761,7 +2722,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="vmSkuName"> The SKU that will be used for creating the VMS for AKS cluster. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkFabricControllerData"/> instance for mocking. </returns>
-        public static NetworkFabricControllerData NetworkFabricControllerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string annotation, IEnumerable<ExpressRouteConnectionInformation> infrastructureExpressRouteConnections, IEnumerable<ExpressRouteConnectionInformation> workloadExpressRouteConnections, NetworkFabricControllerServices infrastructureServices, NetworkFabricControllerServices workloadServices, ManagedResourceGroupConfiguration managedResourceGroupConfiguration, IEnumerable<ResourceIdentifier> networkFabricIds, IsWorkloadManagementNetworkEnabled? isWorkloadManagementNetworkEnabled, IEnumerable<ResourceIdentifier> tenantInternetGatewayIds, string ipv4AddressSpace, string ipv6AddressSpace, NetworkFabricControllerSKU? nfcSku, NetworkFabricProvisioningState? provisioningState, OperationalState? operationalState, string lastOperationDetails, string vmSkuName, ManagedServiceIdentity identity = default)
+        public static NetworkFabricControllerData NetworkFabricControllerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string annotation, IEnumerable<ExpressRouteConnectionInformation> infrastructureExpressRouteConnections, IEnumerable<ExpressRouteConnectionInformation> workloadExpressRouteConnections, NetworkFabricControllerServices infrastructureServices, NetworkFabricControllerServices workloadServices, ManagedResourceGroupConfiguration managedResourceGroupConfiguration, IEnumerable<ResourceIdentifier> networkFabricIds, IsWorkloadManagementNetworkEnabled? isWorkloadManagementNetworkEnabled, IEnumerable<ResourceIdentifier> tenantInternetGatewayIds, string ipv4AddressSpace, string ipv6AddressSpace, NetworkFabricControllerSKU? nfcSku, NetworkFabricProvisioningState? provisioningState, NetworkFabricOperationalState? operationalState, string lastOperationDetails, string vmSkuName, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2902,13 +2863,13 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="administrativeState"> Administrative state of the resource. </param>
         /// <param name="operationalState"> Operational state of networkFabric indicating if the resources of the fabric are reachable and services are available. </param>
         /// <param name="secretArchiveSettings"> The settings for a customer secret archive that may be used to hold copies of credentials for the Network Fabric. </param>
-        /// <param name="upgradeProfile"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
+        /// <param name="upgradeProfiles"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
         /// <param name="secretRotationSummaryActivePasswordSetCount"> The number of active password sets configured on the devices. </param>
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
         /// <param name="qosConfigurationState"> QoS configuration state. Default is Disabled. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkFabricData"/> instance for mocking. </returns>
-        public static NetworkFabricData NetworkFabricData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string annotation, string networkFabricSku, string fabricVersion, IEnumerable<string> routerIds, StorageAccountConfiguration storageAccountConfiguration, IEnumerable<NetworkFabricLock> fabricLocks, ResourceIdentifier networkFabricControllerId, int? rackCount, int serverCountPerRack, string ipv4Prefix = default, string ipv6Prefix = default, long fabricAsn = default, ResourceIdentifier networkBootstrapDeviceId = default, NetworkFabricTerminalServerConfiguration terminalServerSettings = default, ManagementNetworkConfigurationProperties managementNetworkConfiguration = default, IEnumerable<string> racks = default, IEnumerable<string> l2IsolationDomains = default, IEnumerable<string> l3IsolationDomains = default, int? hardwareAlertThreshold = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, IEnumerable<NetworkFabricFeatureFlag> featureFlags = default, IEnumerable<ResourceIdentifier> trustedIPPrefixes = default, UniqueRouteDistinguisherProperties uniqueRdConfiguration = default, int? storageArrayCount = default, IEnumerable<string> activeCommitBatches = default, AuthorizedTransceiverProperties authorizedTransceiver = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, OperationalState? operationalState = default, SecretArchiveSettings secretArchiveSettings = default, IEnumerable<UpgradeProfileProperties> upgradeProfile = default, long? secretRotationSummaryActivePasswordSetCount = default, string lastOperationDetails = default, NetworkFabricQosConfigurationState? qosConfigurationState = default, ManagedServiceIdentity identity = default)
+        public static NetworkFabricData NetworkFabricData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string annotation, string networkFabricSku, string fabricVersion, IEnumerable<string> routerIds, StorageAccountConfiguration storageAccountConfiguration, IEnumerable<NetworkFabricLock> fabricLocks, ResourceIdentifier networkFabricControllerId, int? rackCount, int serverCountPerRack, string ipv4Prefix = default, string ipv6Prefix = default, long fabricAsn = default, ResourceIdentifier networkBootstrapDeviceId = default, NetworkFabricTerminalServerConfiguration terminalServerSettings = default, ManagementNetworkConfigurationProperties managementNetworkConfiguration = default, IEnumerable<string> racks = default, IEnumerable<string> l2IsolationDomains = default, IEnumerable<string> l3IsolationDomains = default, int? hardwareAlertThreshold = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, IEnumerable<NetworkFabricFeatureFlag> featureFlags = default, IEnumerable<ResourceIdentifier> trustedIPPrefixes = default, UniqueRouteDistinguisherProperties uniqueRdConfiguration = default, int? storageArrayCount = default, IEnumerable<string> activeCommitBatches = default, AuthorizedTransceiverProperties authorizedTransceiver = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricOperationalState? operationalState = default, SecretArchiveSettings secretArchiveSettings = default, IEnumerable<NetworkFabricDeviceUpgradeProfile> upgradeProfiles = default, long? secretRotationSummaryActivePasswordSetCount = default, string lastOperationDetails = default, NetworkFabricQosConfigurationState? qosConfigurationState = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2955,7 +2916,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     operationalState,
                     qosConfigurationState is null ? default : new QosProperties(qosConfigurationState, default),
                     secretArchiveSettings,
-                    (upgradeProfile ?? new ChangeTrackingList<UpgradeProfileProperties>()).ToList()),
+                    (upgradeProfiles ?? new ChangeTrackingList<NetworkFabricDeviceUpgradeProfile>()).ToList()),
                 identity,
                 default);
         }
@@ -2994,9 +2955,9 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="operationalState"> Operational state of networkFabric indicating if the resources of the fabric are reachable and services are available. </param>
         /// <param name="qosConfigurationState"> QoS configuration state. Default is Disabled. </param>
         /// <param name="secretArchiveSettings"> The settings for a customer secret archive that may be used to hold copies of credentials for the Network Fabric. </param>
-        /// <param name="upgradeProfile"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
+        /// <param name="upgradeProfiles"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
         /// <returns> A new <see cref="Models.NetworkFabricProperties"/> instance for mocking. </returns>
-        public static NetworkFabricProperties NetworkFabricProperties(string annotation = default, string networkFabricSku = default, string fabricVersion = default, IEnumerable<string> routerIds = default, StorageAccountConfiguration storageAccountConfiguration = default, IEnumerable<NetworkFabricLock> fabricLocks = default, ResourceIdentifier networkFabricControllerId = default, int? rackCount = default, int serverCountPerRack = default, string ipv4Prefix = default, string ipv6Prefix = default, long fabricAsn = default, ResourceIdentifier networkBootstrapDeviceId = default, NetworkFabricTerminalServerConfiguration terminalServerSettings = default, ManagementNetworkConfigurationProperties managementNetworkConfiguration = default, IEnumerable<string> racks = default, IEnumerable<string> l2IsolationDomains = default, IEnumerable<string> l3IsolationDomains = default, int? hardwareAlertThreshold = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, IEnumerable<NetworkFabricFeatureFlag> featureFlags = default, IEnumerable<ResourceIdentifier> trustedIPPrefixes = default, UniqueRouteDistinguisherProperties uniqueRdConfiguration = default, int? storageArrayCount = default, IEnumerable<string> activeCommitBatches = default, long? secretRotationSummaryActivePasswordSetCount = default, string lastOperationDetails = default, AuthorizedTransceiverProperties authorizedTransceiver = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, OperationalState? operationalState = default, NetworkFabricQosConfigurationState? qosConfigurationState = default, SecretArchiveSettings secretArchiveSettings = default, IEnumerable<UpgradeProfileProperties> upgradeProfile = default)
+        public static NetworkFabricProperties NetworkFabricProperties(string annotation = default, string networkFabricSku = default, string fabricVersion = default, IEnumerable<string> routerIds = default, StorageAccountConfiguration storageAccountConfiguration = default, IEnumerable<NetworkFabricLock> fabricLocks = default, ResourceIdentifier networkFabricControllerId = default, int? rackCount = default, int serverCountPerRack = default, string ipv4Prefix = default, string ipv6Prefix = default, long fabricAsn = default, ResourceIdentifier networkBootstrapDeviceId = default, NetworkFabricTerminalServerConfiguration terminalServerSettings = default, ManagementNetworkConfigurationProperties managementNetworkConfiguration = default, IEnumerable<string> racks = default, IEnumerable<string> l2IsolationDomains = default, IEnumerable<string> l3IsolationDomains = default, int? hardwareAlertThreshold = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, IEnumerable<NetworkFabricFeatureFlag> featureFlags = default, IEnumerable<ResourceIdentifier> trustedIPPrefixes = default, UniqueRouteDistinguisherProperties uniqueRdConfiguration = default, int? storageArrayCount = default, IEnumerable<string> activeCommitBatches = default, long? secretRotationSummaryActivePasswordSetCount = default, string lastOperationDetails = default, AuthorizedTransceiverProperties authorizedTransceiver = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricOperationalState? operationalState = default, NetworkFabricQosConfigurationState? qosConfigurationState = default, SecretArchiveSettings secretArchiveSettings = default, IEnumerable<NetworkFabricDeviceUpgradeProfile> upgradeProfiles = default)
         {
             routerIds ??= new ChangeTrackingList<string>();
             fabricLocks ??= new ChangeTrackingList<NetworkFabricLock>();
@@ -3007,7 +2968,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             featureFlags ??= new ChangeTrackingList<NetworkFabricFeatureFlag>();
             trustedIPPrefixes ??= new ChangeTrackingList<ResourceIdentifier>();
             activeCommitBatches ??= new ChangeTrackingList<string>();
-            upgradeProfile ??= new ChangeTrackingList<UpgradeProfileProperties>();
+            upgradeProfiles ??= new ChangeTrackingList<NetworkFabricDeviceUpgradeProfile>();
 
             return new NetworkFabricProperties(
                 annotation,
@@ -3045,7 +3006,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 operationalState,
                 qosConfigurationState is null ? default : new QosProperties(qosConfigurationState, default),
                 secretArchiveSettings,
-                (upgradeProfile ?? new ChangeTrackingList<UpgradeProfileProperties>()).ToList());
+                (upgradeProfiles ?? new ChangeTrackingList<NetworkFabricDeviceUpgradeProfile>()).ToList());
         }
 
         /// <summary> Storage account configuration. </summary>
@@ -3197,21 +3158,21 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new SecretArchiveSettings(associatedIdentity, vaultUri, default);
         }
 
-        /// <param name="preUpgradeMaxEnteringMaintenanceTimeoutInSeconds"> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </param>
+        /// <param name="preUpgradeMaxEnteringMaintenanceTimeout"> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </param>
         /// <param name="postUpgradeProfile"> The post-upgrade configuration parameters to be used by devices in the network fabric during device upgrade operations. </param>
-        /// <returns> A new <see cref="Models.UpgradeProfileProperties"/> instance for mocking. </returns>
-        public static UpgradeProfileProperties UpgradeProfileProperties(int? preUpgradeMaxEnteringMaintenanceTimeoutInSeconds = default, PostUpgradeProfileProperties postUpgradeProfile = default)
+        /// <returns> A new <see cref="Models.NetworkFabricDeviceUpgradeProfile"/> instance for mocking. </returns>
+        public static NetworkFabricDeviceUpgradeProfile NetworkFabricDeviceUpgradeProfile(TimeSpan? preUpgradeMaxEnteringMaintenanceTimeout = default, NetworkFabricDevicePostUpgradeProfile postUpgradeProfile = default)
         {
-            return new UpgradeProfileProperties(preUpgradeMaxEnteringMaintenanceTimeoutInSeconds is null ? default : new PreUpgradeProfileProperties(preUpgradeMaxEnteringMaintenanceTimeoutInSeconds, default), postUpgradeProfile, default);
+            return new NetworkFabricDeviceUpgradeProfile(preUpgradeMaxEnteringMaintenanceTimeout is null ? default : new PreUpgradeProfileProperties(preUpgradeMaxEnteringMaintenanceTimeout, default), postUpgradeProfile, default);
         }
 
         /// <summary> The post-upgrade configuration parameters to be used by devices in the network fabric during device upgrade operations. </summary>
-        /// <param name="maxExitingMaintenanceTimeoutInSeconds"> Maximum wait time in seconds for during the post-upgrade process for devices in the network fabric to successfully move out of maintenance mode. </param>
-        /// <param name="mlagReloadDelayTimeoutInSeconds"> Maximum time in seconds to wait for MLAG reload delay on devices in the network fabric. </param>
-        /// <returns> A new <see cref="Models.PostUpgradeProfileProperties"/> instance for mocking. </returns>
-        public static PostUpgradeProfileProperties PostUpgradeProfileProperties(int? maxExitingMaintenanceTimeoutInSeconds = default, int? mlagReloadDelayTimeoutInSeconds = default)
+        /// <param name="maxExitingMaintenanceTimeout"> Maximum wait time in seconds for during the post-upgrade process for devices in the network fabric to successfully move out of maintenance mode. </param>
+        /// <param name="mlagReloadDelayTimeout"> Maximum time in seconds to wait for MLAG reload delay on devices in the network fabric. </param>
+        /// <returns> A new <see cref="Models.NetworkFabricDevicePostUpgradeProfile"/> instance for mocking. </returns>
+        public static NetworkFabricDevicePostUpgradeProfile NetworkFabricDevicePostUpgradeProfile(TimeSpan? maxExitingMaintenanceTimeout = default, TimeSpan? mlagReloadDelayTimeout = default)
         {
-            return new PostUpgradeProfileProperties(maxExitingMaintenanceTimeoutInSeconds, mlagReloadDelayTimeoutInSeconds, default);
+            return new NetworkFabricDevicePostUpgradeProfile(maxExitingMaintenanceTimeout, mlagReloadDelayTimeout, default);
         }
 
         /// <param name="tags"> Resource tags. </param>
@@ -3231,15 +3192,15 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="featureFlags"> NetworkFabric feature flag configuration information. </param>
         /// <param name="authorizedTransceiver"> Authorized transciever configuration for NetworkFabric. </param>
         /// <param name="secretArchiveSettings"> The settings for a customer secret archive that may be used to hold copies of credentials for the Network Fabric. </param>
-        /// <param name="upgradeProfile"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
+        /// <param name="upgradeProfiles"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
         /// <param name="qosConfigurationState"> QoS configuration state. Default is Disabled. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Models.NetworkFabricPatchContent"/> instance for mocking. </returns>
-        public static NetworkFabricPatchContent NetworkFabricPatchContent(IDictionary<string, string> tags = default, string annotation = default, int? rackCount = default, int? serverCountPerRack = default, string ipv4Prefix = default, string ipv6Prefix = default, long? fabricAsn = default, NetworkFabricTerminalServerPatchConfiguration terminalServerSettings = default, ManagementNetworkConfigurationPatchableProperties managementNetworkConfiguration = default, StorageAccountPatchConfiguration storageAccountConfiguration = default, int? hardwareAlertThreshold = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, IEnumerable<ResourceIdentifier> trustedIPPrefixes = default, UniqueRouteDistinguisherPatchProperties uniqueRdConfiguration = default, IEnumerable<NetworkFabricFeatureFlag> featureFlags = default, AuthorizedTransceiverPatchProperties authorizedTransceiver = default, SecretArchivePatchSettings secretArchiveSettings = default, IEnumerable<UpgradeProfilePropertiesPatchProperties> upgradeProfile = default, NetworkFabricQosConfigurationState? qosConfigurationState = default, NetworkFabricManagedServiceIdentityPatch identity = default)
+        public static NetworkFabricPatchContent NetworkFabricPatchContent(IDictionary<string, string> tags = default, string annotation = default, int? rackCount = default, int? serverCountPerRack = default, string ipv4Prefix = default, string ipv6Prefix = default, long? fabricAsn = default, NetworkFabricTerminalServerPatchConfiguration terminalServerSettings = default, ManagementNetworkConfigurationPatchableProperties managementNetworkConfiguration = default, StorageAccountPatchConfiguration storageAccountConfiguration = default, int? hardwareAlertThreshold = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, IEnumerable<ResourceIdentifier> trustedIPPrefixes = default, UniqueRouteDistinguisherPatchProperties uniqueRdConfiguration = default, IEnumerable<NetworkFabricFeatureFlag> featureFlags = default, AuthorizedTransceiverPatchProperties authorizedTransceiver = default, SecretArchivePatchSettings secretArchiveSettings = default, IEnumerable<NetworkFabricDeviceUpgradeProfilePatch> upgradeProfiles = default, NetworkFabricQosConfigurationState? qosConfigurationState = default, NetworkFabricManagedServiceIdentityPatch identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NetworkFabricPatchContent(tags ?? new ChangeTrackingDictionary<string, string>(), default, annotation is null && rackCount is null && serverCountPerRack is null && ipv4Prefix is null && ipv6Prefix is null && fabricAsn is null && terminalServerSettings is null && managementNetworkConfiguration is null && storageAccountConfiguration is null && hardwareAlertThreshold is null && controlPlaneAcls is null && trustedIPPrefixes is null && uniqueRdConfiguration is null && qosConfigurationState is null && featureFlags is null && authorizedTransceiver is null && secretArchiveSettings is null && upgradeProfile is null ? default : new NetworkFabricPatchProperties(
+            return new NetworkFabricPatchContent(tags ?? new ChangeTrackingDictionary<string, string>(), default, annotation is null && rackCount is null && serverCountPerRack is null && ipv4Prefix is null && ipv6Prefix is null && fabricAsn is null && terminalServerSettings is null && managementNetworkConfiguration is null && storageAccountConfiguration is null && hardwareAlertThreshold is null && controlPlaneAcls is null && trustedIPPrefixes is null && uniqueRdConfiguration is null && qosConfigurationState is null && featureFlags is null && authorizedTransceiver is null && secretArchiveSettings is null && upgradeProfiles is null ? default : new NetworkFabricPatchProperties(
                 annotation,
                 rackCount,
                 serverCountPerRack,
@@ -3257,7 +3218,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 (featureFlags ?? new ChangeTrackingList<NetworkFabricFeatureFlag>()).ToList(),
                 authorizedTransceiver,
                 secretArchiveSettings,
-                (upgradeProfile ?? new ChangeTrackingList<UpgradeProfilePropertiesPatchProperties>()).ToList(),
+                (upgradeProfiles ?? new ChangeTrackingList<NetworkFabricDeviceUpgradeProfilePatch>()).ToList(),
                 default), identity);
         }
 
@@ -3374,21 +3335,21 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new SecretArchivePatchSettings(associatedIdentity, vaultUri, default);
         }
 
-        /// <param name="preUpgradeMaxEnteringMaintenanceTimeoutInSeconds"> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </param>
+        /// <param name="preUpgradeMaxEnteringMaintenanceTimeout"> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </param>
         /// <param name="postUpgradeProfile"> The post-upgrade configuration parameters to be used by devices in the network fabric during device upgrade operations. </param>
-        /// <returns> A new <see cref="Models.UpgradeProfilePropertiesPatchProperties"/> instance for mocking. </returns>
-        public static UpgradeProfilePropertiesPatchProperties UpgradeProfilePropertiesPatchProperties(int? preUpgradeMaxEnteringMaintenanceTimeoutInSeconds = default, PostUpgradeProfilePatchProperties postUpgradeProfile = default)
+        /// <returns> A new <see cref="Models.NetworkFabricDeviceUpgradeProfilePatch"/> instance for mocking. </returns>
+        public static NetworkFabricDeviceUpgradeProfilePatch NetworkFabricDeviceUpgradeProfilePatch(TimeSpan? preUpgradeMaxEnteringMaintenanceTimeout = default, NetworkFabricDevicePostUpgradeProfilePatch postUpgradeProfile = default)
         {
-            return new UpgradeProfilePropertiesPatchProperties(preUpgradeMaxEnteringMaintenanceTimeoutInSeconds is null ? default : new PreUpgradeProfilePatchProperties(preUpgradeMaxEnteringMaintenanceTimeoutInSeconds, default), postUpgradeProfile, default);
+            return new NetworkFabricDeviceUpgradeProfilePatch(preUpgradeMaxEnteringMaintenanceTimeout is null ? default : new PreUpgradeProfilePatchProperties(preUpgradeMaxEnteringMaintenanceTimeout, default), postUpgradeProfile, default);
         }
 
         /// <summary> The post-upgrade configuration parameters to be used by devices in the network fabric during device upgrade operations. </summary>
-        /// <param name="maxExitingMaintenanceTimeoutInSeconds"> Maximum wait time in seconds for during the post-upgrade process for devices in the network fabric to successfully move out of maintenance mode. </param>
-        /// <param name="mlagReloadDelayTimeoutInSeconds"> Maximum time in seconds to wait for MLAG reload delay on devices in the network fabric. </param>
-        /// <returns> A new <see cref="Models.PostUpgradeProfilePatchProperties"/> instance for mocking. </returns>
-        public static PostUpgradeProfilePatchProperties PostUpgradeProfilePatchProperties(int? maxExitingMaintenanceTimeoutInSeconds = default, int? mlagReloadDelayTimeoutInSeconds = default)
+        /// <param name="maxExitingMaintenanceTimeout"> Maximum wait time in seconds for during the post-upgrade process for devices in the network fabric to successfully move out of maintenance mode. </param>
+        /// <param name="mlagReloadDelayTimeout"> Maximum time in seconds to wait for MLAG reload delay on devices in the network fabric. </param>
+        /// <returns> A new <see cref="Models.NetworkFabricDevicePostUpgradeProfilePatch"/> instance for mocking. </returns>
+        public static NetworkFabricDevicePostUpgradeProfilePatch NetworkFabricDevicePostUpgradeProfilePatch(TimeSpan? maxExitingMaintenanceTimeout = default, TimeSpan? mlagReloadDelayTimeout = default)
         {
-            return new PostUpgradeProfilePatchProperties(maxExitingMaintenanceTimeoutInSeconds, mlagReloadDelayTimeoutInSeconds, default);
+            return new NetworkFabricDevicePostUpgradeProfilePatch(maxExitingMaintenanceTimeout, mlagReloadDelayTimeout, default);
         }
 
         /// <summary> Model used for Upgrade Network Fabric Properties. </summary>
@@ -3412,12 +3373,12 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="generateBaseConfiguration"> Indicates if base configuration needs to be generated afresh. </param>
         /// <param name="configurationRegenerationType"> Type of configuration regeneration to be performed. </param>
         /// <param name="deviceTypes"> The types of devices for which the configuration needs to be refreshed. If not provided, configuration will be refreshed for all device types. </param>
-        /// <returns> A new <see cref="Models.RefreshConfigurationRequestProperties"/> instance for mocking. </returns>
-        public static RefreshConfigurationRequestProperties RefreshConfigurationRequestProperties(GenerateBaseConfiguration generateBaseConfiguration = default, ConfigurationRegenerationType configurationRegenerationType = default, IEnumerable<NetworkFabricRefreshDeviceTypes> deviceTypes = default)
+        /// <returns> A new <see cref="Models.NetworkFabricRefreshConfigurationContent"/> instance for mocking. </returns>
+        public static NetworkFabricRefreshConfigurationContent NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState generateBaseConfiguration = default, NetworkFabricConfigurationRegenerationType configurationRegenerationType = default, IEnumerable<NetworkFabricRefreshDeviceType> deviceTypes = default)
         {
-            deviceTypes ??= new ChangeTrackingList<NetworkFabricRefreshDeviceTypes>();
+            deviceTypes ??= new ChangeTrackingList<NetworkFabricRefreshDeviceType>();
 
-            return new RefreshConfigurationRequestProperties(generateBaseConfiguration, configurationRegenerationType, (deviceTypes ?? new ChangeTrackingList<NetworkFabricRefreshDeviceTypes>()).ToList(), default);
+            return new NetworkFabricRefreshConfigurationContent(generateBaseConfiguration, configurationRegenerationType, (deviceTypes ?? new ChangeTrackingList<NetworkFabricRefreshDeviceType>()).ToList(), default);
         }
 
         /// <summary> Validation configuration properties. </summary>
@@ -4911,7 +4872,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="secretRotationStatus"> Secret rotation status for the terminal server's secrets. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkBootstrapDeviceData"/> instance for mocking. </returns>
-        public static NetworkBootstrapDeviceData NetworkBootstrapDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string annotation = default, string hostName = default, string serialNumber = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, string version = default, string networkDeviceSku = default, ResourceIdentifier networkFabricId = default, string secondaryManagementIPv4Address = default, string dhcpV4ServerIPAddress = default, string primaryManagementIPv6Address = default, string secondaryManagementIPv6Address = default, NetworkFabricProvisioningState? provisioningState = default, string primaryManagementIPv4Address = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, OperationalState? operationalState = default, IEnumerable<NetworkFabricSecretRotationStatus> secretRotationStatus = default, ManagedServiceIdentity identity = default)
+        public static NetworkBootstrapDeviceData NetworkBootstrapDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string annotation = default, string hostName = default, string serialNumber = default, IEnumerable<ResourceIdentifier> controlPlaneAcls = default, string version = default, string networkDeviceSku = default, ResourceIdentifier networkFabricId = default, string secondaryManagementIPv4Address = default, string dhcpV4ServerIPAddress = default, string primaryManagementIPv6Address = default, string secondaryManagementIPv6Address = default, NetworkFabricProvisioningState? provisioningState = default, string primaryManagementIPv4Address = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricOperationalState? operationalState = default, IEnumerable<NetworkFabricSecretRotationStatus> secretRotationStatus = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -5117,7 +5078,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="serialNumber"> Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber. </param>
         /// <param name="operationalState"> Operational state of networkBootstrapInterface indicating if the interface is reachable. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkBootstrapInterfaceData"/> instance for mocking. </returns>
-        public static NetworkBootstrapInterfaceData NetworkBootstrapInterfaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string annotation = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, string physicalIdentifier = default, string connectedTo = default, NetworkDeviceInterfaceType? interfaceType = default, string description = default, string additionalDescription = default, string ipv4Address = default, string ipv6Address = default, string serialNumber = default, OperationalState? operationalState = default)
+        public static NetworkBootstrapInterfaceData NetworkBootstrapInterfaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string annotation = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, string physicalIdentifier = default, string connectedTo = default, NetworkDeviceInterfaceType? interfaceType = default, string description = default, string additionalDescription = default, string ipv4Address = default, string ipv6Address = default, string serialNumber = default, NetworkFabricOperationalState? operationalState = default)
         {
             return new NetworkBootstrapInterfaceData(
                 id,
@@ -5181,7 +5142,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="managedFabricIds"> ARM resource IDs of Fabric resources managed by this EdgeConnector. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Models.EdgeConnectorProperties"/> instance for mocking. </returns>
-        public static EdgeConnectorProperties EdgeConnectorProperties(ConnectivityModel? connectivityModel = default, string version = default, IEnumerable<ResourceIdentifier> managedFabricIds = default, NetworkFabricProvisioningState? provisioningState = default)
+        public static EdgeConnectorProperties EdgeConnectorProperties(EdgeConnectorConnectivityModel? connectivityModel = default, string version = default, IEnumerable<ResourceIdentifier> managedFabricIds = default, NetworkFabricProvisioningState? provisioningState = default)
         {
             managedFabricIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
@@ -5203,7 +5164,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="connectivityModel"> How the EdgeConnector establishes connectivity to on-prem infrastructure. </param>
         /// <param name="version"> Software version of the control plane. </param>
         /// <returns> A new <see cref="Models.EdgeConnectorPatchableProperties"/> instance for mocking. </returns>
-        public static EdgeConnectorPatchableProperties EdgeConnectorPatchableProperties(ConnectivityModel? connectivityModel = default, string version = default)
+        public static EdgeConnectorPatchableProperties EdgeConnectorPatchableProperties(EdgeConnectorConnectivityModel? connectivityModel = default, string version = default)
         {
             return new EdgeConnectorPatchableProperties(connectivityModel, version, default);
         }
@@ -5216,12 +5177,12 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Fabric properties. </param>
-        /// <returns> A new <see cref="ManagedNetworkFabric.FabricData"/> instance for mocking. </returns>
-        public static FabricData FabricData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, FabricProperties properties = default)
+        /// <returns> A new <see cref="ManagedNetworkFabric.PhysicalNetworkFabricData"/> instance for mocking. </returns>
+        public static PhysicalNetworkFabricData PhysicalNetworkFabricData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PhysicalNetworkFabricProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new FabricData(
+            return new PhysicalNetworkFabricData(
                 id,
                 name,
                 resourceType,
@@ -5237,30 +5198,30 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="infrastructureServices"> Infrastructure service endpoints. </param>
         /// <param name="operationPolicy"> Operation policy for device interaction. </param>
         /// <param name="controllerEndpoint"> URL of the SDN controller API endpoint. </param>
-        /// <param name="controllerCredentialRef"> ARM resource ID of the Key Vault secret for controller credentials. </param>
+        /// <param name="controllerCredentialId"> ARM resource ID of the Key Vault secret for controller credentials. </param>
         /// <param name="edgeConnectorId"> ARM resource ID of the EdgeConnector. </param>
         /// <param name="managementMode"> Management mode. </param>
         /// <param name="controllerType"> Controller type for device interaction. </param>
         /// <param name="rackCount"> Number of physical racks. </param>
         /// <param name="fabricSku"> Predefined topology identifier. </param>
-        /// <param name="customerVnetId"> ARM ID of the customer's Azure VNet. </param>
+        /// <param name="customerVirtualNetworkId"> ARM ID of the customer's Azure VNet. </param>
         /// <param name="customerSubnetId"> ARM ID of the customer's subnet. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <returns> A new <see cref="Models.FabricProperties"/> instance for mocking. </returns>
-        public static FabricProperties FabricProperties(InfrastructureNetworks infrastructureNetworks = default, InfrastructureServices infrastructureServices = default, OperationPolicy? operationPolicy = default, string controllerEndpoint = default, ResourceIdentifier controllerCredentialRef = default, ResourceIdentifier edgeConnectorId = default, ManagementMode managementMode = default, ControllerType? controllerType = default, int? rackCount = default, string fabricSku = default, ResourceIdentifier customerVnetId = default, ResourceIdentifier customerSubnetId = default, NetworkFabricProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.PhysicalNetworkFabricProperties"/> instance for mocking. </returns>
+        public static PhysicalNetworkFabricProperties PhysicalNetworkFabricProperties(InfrastructureNetworks infrastructureNetworks = default, InfrastructureServices infrastructureServices = default, NetworkFabricOperationPolicy? operationPolicy = default, Uri controllerEndpoint = default, ResourceIdentifier controllerCredentialId = default, ResourceIdentifier edgeConnectorId = default, NetworkFabricManagementMode managementMode = default, NetworkFabricControllerType? controllerType = default, int? rackCount = default, string fabricSku = default, ResourceIdentifier customerVirtualNetworkId = default, ResourceIdentifier customerSubnetId = default, NetworkFabricProvisioningState? provisioningState = default)
         {
-            return new FabricProperties(
+            return new PhysicalNetworkFabricProperties(
                 infrastructureNetworks,
                 infrastructureServices,
                 operationPolicy,
                 controllerEndpoint,
-                controllerCredentialRef,
+                controllerCredentialId,
                 edgeConnectorId,
                 managementMode,
                 controllerType,
                 rackCount,
                 fabricSku,
-                customerVnetId,
+                customerVirtualNetworkId,
                 customerSubnetId,
                 provisioningState,
                 default);
@@ -5271,17 +5232,17 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="pxe"> PXE boot network. Typical VLAN: 40. </param>
         /// <param name="bmc"> BMC/iDRAC network. Typical VLAN: 41. </param>
         /// <param name="storage"> Storage data plane network. Typical VLAN: 42. </param>
-        /// <param name="storageMgmt"> Storage management plane network. Typical VLAN: 37. </param>
+        /// <param name="storageManagement"> Storage management plane network. Typical VLAN: 37. </param>
         /// <param name="pdu"> PDU management network. Typical VLAN: 43. </param>
         /// <returns> A new <see cref="Models.InfrastructureNetworks"/> instance for mocking. </returns>
-        public static InfrastructureNetworks InfrastructureNetworks(InfraNetwork management = default, InfraNetwork pxe = default, InfraNetwork bmc = default, InfraNetwork storage = default, InfraNetworkOptionalIP storageMgmt = default, InfraNetwork pdu = default)
+        public static InfrastructureNetworks InfrastructureNetworks(InfrastructureNetwork management = default, InfrastructureNetwork pxe = default, InfrastructureNetwork bmc = default, InfrastructureNetwork storage = default, InfrastructureNetworkOptionalIP storageManagement = default, InfrastructureNetwork pdu = default)
         {
             return new InfrastructureNetworks(
                 management,
                 pxe,
                 bmc,
                 storage,
-                storageMgmt,
+                storageManagement,
                 pdu,
                 default);
         }
@@ -5290,18 +5251,18 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="vlanId"> 802.1Q VLAN ID. </param>
         /// <param name="ipv4Subnet"> IPv4 subnet in CIDR notation. </param>
         /// <param name="ipv4Gateway"> Default gateway IP. </param>
-        /// <param name="ipv4StartAddr"> Start of allocatable IP range. </param>
-        /// <param name="ipv4EndAddr"> End of allocatable IP range. </param>
+        /// <param name="ipv4StartAddress"> Start of allocatable IP range. </param>
+        /// <param name="ipv4EndAddress"> End of allocatable IP range. </param>
         /// <param name="mtu"> Maximum Transmission Unit. </param>
-        /// <returns> A new <see cref="Models.InfraNetwork"/> instance for mocking. </returns>
-        public static InfraNetwork InfraNetwork(int vlanId = default, string ipv4Subnet = default, string ipv4Gateway = default, string ipv4StartAddr = default, string ipv4EndAddr = default, int? mtu = default)
+        /// <returns> A new <see cref="Models.InfrastructureNetwork"/> instance for mocking. </returns>
+        public static InfrastructureNetwork InfrastructureNetwork(int vlanId = default, string ipv4Subnet = default, string ipv4Gateway = default, string ipv4StartAddress = default, string ipv4EndAddress = default, int? mtu = default)
         {
-            return new InfraNetwork(
+            return new InfrastructureNetwork(
                 vlanId,
                 ipv4Subnet,
                 ipv4Gateway,
-                ipv4StartAddr,
-                ipv4EndAddr,
+                ipv4StartAddress,
+                ipv4EndAddress,
                 mtu,
                 default);
         }
@@ -5310,18 +5271,18 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="vlanId"> 802.1Q VLAN ID. </param>
         /// <param name="ipv4Subnet"> IPv4 subnet in CIDR notation. </param>
         /// <param name="ipv4Gateway"> Default gateway IP. </param>
-        /// <param name="ipv4StartAddr"> Start of allocatable IP range. </param>
-        /// <param name="ipv4EndAddr"> End of allocatable IP range. </param>
+        /// <param name="ipv4StartAddress"> Start of allocatable IP range. </param>
+        /// <param name="ipv4EndAddress"> End of allocatable IP range. </param>
         /// <param name="mtu"> Maximum Transmission Unit. </param>
-        /// <returns> A new <see cref="Models.InfraNetworkOptionalIP"/> instance for mocking. </returns>
-        public static InfraNetworkOptionalIP InfraNetworkOptionalIP(int vlanId = default, string ipv4Subnet = default, string ipv4Gateway = default, string ipv4StartAddr = default, string ipv4EndAddr = default, int? mtu = default)
+        /// <returns> A new <see cref="Models.InfrastructureNetworkOptionalIP"/> instance for mocking. </returns>
+        public static InfrastructureNetworkOptionalIP InfrastructureNetworkOptionalIP(int vlanId = default, string ipv4Subnet = default, string ipv4Gateway = default, string ipv4StartAddress = default, string ipv4EndAddress = default, int? mtu = default)
         {
-            return new InfraNetworkOptionalIP(
+            return new InfrastructureNetworkOptionalIP(
                 vlanId,
                 ipv4Subnet,
                 ipv4Gateway,
-                ipv4StartAddr,
-                ipv4EndAddr,
+                ipv4StartAddress,
+                ipv4EndAddress,
                 mtu,
                 default);
         }
@@ -5354,12 +5315,12 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <summary> Fabric patch body. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> Resource properties. </param>
-        /// <returns> A new <see cref="Models.FabricPatch"/> instance for mocking. </returns>
-        public static FabricPatch FabricPatch(IDictionary<string, string> tags = default, FabricPatchableProperties properties = default)
+        /// <returns> A new <see cref="Models.PhysicalNetworkFabricPatch"/> instance for mocking. </returns>
+        public static PhysicalNetworkFabricPatch PhysicalNetworkFabricPatch(IDictionary<string, string> tags = default, PhysicalNetworkFabricPatchProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new FabricPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new PhysicalNetworkFabricPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> Fabric patchable properties. </summary>
@@ -5367,16 +5328,16 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="infrastructureServices"> Infrastructure service endpoints. </param>
         /// <param name="operationPolicy"> Operation policy for device interaction. </param>
         /// <param name="controllerEndpoint"> URL of the SDN controller API endpoint. </param>
-        /// <param name="controllerCredentialRef"> ARM resource ID of the Key Vault secret for controller credentials. </param>
-        /// <returns> A new <see cref="Models.FabricPatchableProperties"/> instance for mocking. </returns>
-        public static FabricPatchableProperties FabricPatchableProperties(PatchInfrastructureNetworks infrastructureNetworks = default, PatchInfrastructureServices infrastructureServices = default, OperationPolicy? operationPolicy = default, string controllerEndpoint = default, ResourceIdentifier controllerCredentialRef = default)
+        /// <param name="controllerCredentialId"> ARM resource ID of the Key Vault secret for controller credentials. </param>
+        /// <returns> A new <see cref="Models.PhysicalNetworkFabricPatchProperties"/> instance for mocking. </returns>
+        public static PhysicalNetworkFabricPatchProperties PhysicalNetworkFabricPatchProperties(InfrastructureNetworksPatch infrastructureNetworks = default, InfrastructureServicesPatch infrastructureServices = default, NetworkFabricOperationPolicy? operationPolicy = default, Uri controllerEndpoint = default, ResourceIdentifier controllerCredentialId = default)
         {
-            return new FabricPatchableProperties(
+            return new PhysicalNetworkFabricPatchProperties(
                 infrastructureNetworks,
                 infrastructureServices,
                 operationPolicy,
                 controllerEndpoint,
-                controllerCredentialRef,
+                controllerCredentialId,
                 default);
         }
 
@@ -5385,17 +5346,17 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="pxe"> PXE boot network. </param>
         /// <param name="bmc"> BMC/iDRAC network. </param>
         /// <param name="storage"> Storage data plane network. </param>
-        /// <param name="storageMgmt"> Storage management plane network. </param>
+        /// <param name="storageManagement"> Storage management plane network. </param>
         /// <param name="pdu"> PDU management network. </param>
-        /// <returns> A new <see cref="Models.PatchInfrastructureNetworks"/> instance for mocking. </returns>
-        public static PatchInfrastructureNetworks PatchInfrastructureNetworks(PatchInfraNetwork management = default, PatchInfraNetwork pxe = default, PatchInfraNetwork bmc = default, PatchInfraNetwork storage = default, PatchInfraNetwork storageMgmt = default, PatchInfraNetwork pdu = default)
+        /// <returns> A new <see cref="Models.InfrastructureNetworksPatch"/> instance for mocking. </returns>
+        public static InfrastructureNetworksPatch InfrastructureNetworksPatch(InfrastructureNetworkPatch management = default, InfrastructureNetworkPatch pxe = default, InfrastructureNetworkPatch bmc = default, InfrastructureNetworkPatch storage = default, InfrastructureNetworkPatch storageManagement = default, InfrastructureNetworkPatch pdu = default)
         {
-            return new PatchInfrastructureNetworks(
+            return new InfrastructureNetworksPatch(
                 management,
                 pxe,
                 bmc,
                 storage,
-                storageMgmt,
+                storageManagement,
                 pdu,
                 default);
         }
@@ -5404,18 +5365,18 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="vlanId"> 802.1Q VLAN ID. </param>
         /// <param name="ipv4Subnet"> IPv4 subnet in CIDR notation. </param>
         /// <param name="ipv4Gateway"> Default gateway IP. </param>
-        /// <param name="ipv4StartAddr"> Start of allocatable IP range. </param>
-        /// <param name="ipv4EndAddr"> End of allocatable IP range. </param>
+        /// <param name="ipv4StartAddress"> Start of allocatable IP range. </param>
+        /// <param name="ipv4EndAddress"> End of allocatable IP range. </param>
         /// <param name="mtu"> Maximum Transmission Unit. </param>
-        /// <returns> A new <see cref="Models.PatchInfraNetwork"/> instance for mocking. </returns>
-        public static PatchInfraNetwork PatchInfraNetwork(int? vlanId = default, string ipv4Subnet = default, string ipv4Gateway = default, string ipv4StartAddr = default, string ipv4EndAddr = default, int? mtu = default)
+        /// <returns> A new <see cref="Models.InfrastructureNetworkPatch"/> instance for mocking. </returns>
+        public static InfrastructureNetworkPatch InfrastructureNetworkPatch(int? vlanId = default, string ipv4Subnet = default, string ipv4Gateway = default, string ipv4StartAddress = default, string ipv4EndAddress = default, int? mtu = default)
         {
-            return new PatchInfraNetwork(
+            return new InfrastructureNetworkPatch(
                 vlanId,
                 ipv4Subnet,
                 ipv4Gateway,
-                ipv4StartAddr,
-                ipv4EndAddr,
+                ipv4StartAddress,
+                ipv4EndAddress,
                 mtu,
                 default);
         }
@@ -5424,25 +5385,25 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="platformProxy"> Platform proxy configuration. </param>
         /// <param name="ntpServers"> NTP server IPs or hostnames. </param>
         /// <param name="dnsServers"> DNS server IPs. </param>
-        /// <returns> A new <see cref="Models.PatchInfrastructureServices"/> instance for mocking. </returns>
-        public static PatchInfrastructureServices PatchInfrastructureServices(PatchPlatformProxy platformProxy = default, IEnumerable<string> ntpServers = default, IEnumerable<string> dnsServers = default)
+        /// <returns> A new <see cref="Models.InfrastructureServicesPatch"/> instance for mocking. </returns>
+        public static InfrastructureServicesPatch InfrastructureServicesPatch(PlatformProxyPatch platformProxy = default, IEnumerable<string> ntpServers = default, IEnumerable<string> dnsServers = default)
         {
             ntpServers ??= new ChangeTrackingList<string>();
             dnsServers ??= new ChangeTrackingList<string>();
 
-            return new PatchInfrastructureServices(platformProxy, (ntpServers ?? new ChangeTrackingList<string>()).ToList(), (dnsServers ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new InfrastructureServicesPatch(platformProxy, (ntpServers ?? new ChangeTrackingList<string>()).ToList(), (dnsServers ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Platform proxy configuration for PATCH. All fields optional. </summary>
         /// <param name="httpProxy"> HTTP proxy endpoint URL, or proxy bare host:port. </param>
         /// <param name="httpsProxy"> HTTPS proxy endpoint URL, or proxy bare host:port for 443. </param>
         /// <param name="noProxy"> CIDRs, hostnames, and domain suffixes that bypass the proxy. </param>
-        /// <returns> A new <see cref="Models.PatchPlatformProxy"/> instance for mocking. </returns>
-        public static PatchPlatformProxy PatchPlatformProxy(string httpProxy = default, string httpsProxy = default, IEnumerable<string> noProxy = default)
+        /// <returns> A new <see cref="Models.PlatformProxyPatch"/> instance for mocking. </returns>
+        public static PlatformProxyPatch PlatformProxyPatch(string httpProxy = default, string httpsProxy = default, IEnumerable<string> noProxy = default)
         {
             noProxy ??= new ChangeTrackingList<string>();
 
-            return new PatchPlatformProxy(httpProxy, httpsProxy, (noProxy ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new PlatformProxyPatch(httpProxy, httpsProxy, (noProxy ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> The Internet Gateway resource definition. </summary>

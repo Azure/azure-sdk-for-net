@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="managedFabricIds"> ARM resource IDs of Fabric resources managed by this EdgeConnector. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeConnectorProperties(ConnectivityModel? connectivityModel, string version, IReadOnlyList<ResourceIdentifier> managedFabricIds, NetworkFabricProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeConnectorProperties(EdgeConnectorConnectivityModel? connectivityModel, string version, IReadOnlyList<ResourceIdentifier> managedFabricIds, NetworkFabricProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectivityModel = connectivityModel;
             Version = version;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> How the EdgeConnector establishes connectivity to on-prem infrastructure. </summary>
-        public ConnectivityModel? ConnectivityModel { get; set; }
+        public EdgeConnectorConnectivityModel? ConnectivityModel { get; set; }
 
         /// <summary> Software version of the control plane. </summary>
         public string Version { get; set; }

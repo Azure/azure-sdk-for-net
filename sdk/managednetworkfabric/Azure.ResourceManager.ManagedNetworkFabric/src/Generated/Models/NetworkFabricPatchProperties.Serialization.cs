@@ -192,11 +192,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     writer.WriteNull("secretArchiveSettings"u8);
                 }
             }
-            if (Optional.IsCollectionDefined(UpgradeProfile))
+            if (Optional.IsCollectionDefined(UpgradeProfiles))
             {
                 writer.WritePropertyName("upgradeProfile"u8);
                 writer.WriteStartArray();
-                foreach (UpgradeProfilePropertiesPatchProperties item in UpgradeProfile)
+                foreach (NetworkFabricDeviceUpgradeProfilePatch item in UpgradeProfiles)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             AuthorizedTransceiverPatchProperties authorizedTransceiver = default;
             bool secretArchiveSettingsIsDefined = false;
             SecretArchivePatchSettings secretArchiveSettings = default;
-            IList<UpgradeProfilePropertiesPatchProperties> upgradeProfile = default;
+            IList<NetworkFabricDeviceUpgradeProfilePatch> upgradeProfiles = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -444,12 +444,12 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    List<UpgradeProfilePropertiesPatchProperties> array = new List<UpgradeProfilePropertiesPatchProperties>();
+                    List<NetworkFabricDeviceUpgradeProfilePatch> array = new List<NetworkFabricDeviceUpgradeProfilePatch>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpgradeProfilePropertiesPatchProperties.DeserializeUpgradeProfilePropertiesPatchProperties(item, options));
+                        array.Add(NetworkFabricDeviceUpgradeProfilePatch.DeserializeNetworkFabricDeviceUpgradeProfilePatch(item, options));
                     }
-                    upgradeProfile = array;
+                    upgradeProfiles = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -475,7 +475,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 featureFlags ?? new ChangeTrackingList<NetworkFabricFeatureFlag>(),
                 authorizedTransceiver,
                 secretArchiveSettings,
-                upgradeProfile ?? new ChangeTrackingList<UpgradeProfilePropertiesPatchProperties>(),
+                upgradeProfiles ?? new ChangeTrackingList<NetworkFabricDeviceUpgradeProfilePatch>(),
                 additionalBinaryDataProperties)
             {
                 _secretArchiveSettingsIsDefined = secretArchiveSettingsIsDefined

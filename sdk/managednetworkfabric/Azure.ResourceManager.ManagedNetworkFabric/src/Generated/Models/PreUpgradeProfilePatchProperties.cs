@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PreUpgradeProfilePatchProperties"/>. </summary>
-        /// <param name="maxEnteringMaintenanceTimeoutInSeconds"> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </param>
+        /// <param name="maxEnteringMaintenanceTimeout"> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PreUpgradeProfilePatchProperties(int? maxEnteringMaintenanceTimeoutInSeconds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PreUpgradeProfilePatchProperties(TimeSpan? maxEnteringMaintenanceTimeout, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            MaxEnteringMaintenanceTimeoutInSeconds = maxEnteringMaintenanceTimeoutInSeconds;
+            MaxEnteringMaintenanceTimeout = maxEnteringMaintenanceTimeout;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Maximum wait time in seconds for during the pre-upgrade process for devices in the network fabric to successfully move into maintenance mode. </summary>
-        public int? MaxEnteringMaintenanceTimeoutInSeconds { get; set; }
+        public TimeSpan? MaxEnteringMaintenanceTimeout { get; set; }
     }
 }

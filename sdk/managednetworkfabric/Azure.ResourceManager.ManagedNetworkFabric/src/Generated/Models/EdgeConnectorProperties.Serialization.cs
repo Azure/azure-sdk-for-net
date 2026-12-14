@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 return null;
             }
-            ConnectivityModel? connectivityModel = default;
+            EdgeConnectorConnectivityModel? connectivityModel = default;
             string version = default;
             IReadOnlyList<ResourceIdentifier> managedFabricIds = default;
             NetworkFabricProvisioningState? provisioningState = default;
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    connectivityModel = new ConnectivityModel(prop.Value.GetString());
+                    connectivityModel = new EdgeConnectorConnectivityModel(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("version"u8))

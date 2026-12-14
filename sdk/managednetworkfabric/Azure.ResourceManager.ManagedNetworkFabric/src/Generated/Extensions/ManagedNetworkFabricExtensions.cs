@@ -524,21 +524,21 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="FabricResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="PhysicalNetworkFabricResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricArmClient.GetFabricResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricArmClient.GetPhysicalNetworkFabricResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="FabricResource"/> object. </returns>
-        public static FabricResource GetFabricResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PhysicalNetworkFabricResource"/> object. </returns>
+        public static PhysicalNetworkFabricResource GetPhysicalNetworkFabricResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableManagedNetworkFabricArmClient(client).GetFabricResource(id);
+            return GetMockableManagedNetworkFabricArmClient(client).GetPhysicalNetworkFabricResource(id);
         }
 
         /// <summary>
@@ -1642,27 +1642,27 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary>
-        /// Gets a collection of Fabrics in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of PhysicalNetworkFabrics in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricResourceGroupResource.GetFabrics()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricResourceGroupResource.GetPhysicalNetworkFabrics()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of Fabrics and their operations over a FabricResource. </returns>
-        public static FabricCollection GetFabrics(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of PhysicalNetworkFabrics and their operations over a PhysicalNetworkFabricResource. </returns>
+        public static PhysicalNetworkFabricCollection GetPhysicalNetworkFabrics(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableManagedNetworkFabricResourceGroupResource(resourceGroupResource).GetFabrics();
+            return GetMockableManagedNetworkFabricResourceGroupResource(resourceGroupResource).GetPhysicalNetworkFabrics();
         }
 
         /// <summary>
         /// Gets the specified Fabric.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricResourceGroupResource.GetFabricAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricResourceGroupResource.GetPhysicalNetworkFabricAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -1670,18 +1670,18 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<FabricResource>> GetFabricAsync(this ResourceGroupResource resourceGroupResource, string fabricName, CancellationToken cancellationToken = default)
+        public static async Task<Response<PhysicalNetworkFabricResource>> GetPhysicalNetworkFabricAsync(this ResourceGroupResource resourceGroupResource, string fabricName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableManagedNetworkFabricResourceGroupResource(resourceGroupResource).GetFabricAsync(fabricName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableManagedNetworkFabricResourceGroupResource(resourceGroupResource).GetPhysicalNetworkFabricAsync(fabricName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets the specified Fabric.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricResourceGroupResource.GetFabric(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricResourceGroupResource.GetPhysicalNetworkFabric(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -1689,11 +1689,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<FabricResource> GetFabric(this ResourceGroupResource resourceGroupResource, string fabricName, CancellationToken cancellationToken = default)
+        public static Response<PhysicalNetworkFabricResource> GetPhysicalNetworkFabric(this ResourceGroupResource resourceGroupResource, string fabricName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableManagedNetworkFabricResourceGroupResource(resourceGroupResource).GetFabric(fabricName, cancellationToken);
+            return GetMockableManagedNetworkFabricResourceGroupResource(resourceGroupResource).GetPhysicalNetworkFabric(fabricName, cancellationToken);
         }
 
         /// <summary>
@@ -2530,36 +2530,36 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// Lists Fabrics by subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricSubscriptionResource.GetFabricsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricSubscriptionResource.GetPhysicalNetworkFabricsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="FabricResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<FabricResource> GetFabricsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PhysicalNetworkFabricResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<PhysicalNetworkFabricResource> GetPhysicalNetworkFabricsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableManagedNetworkFabricSubscriptionResource(subscriptionResource).GetFabricsAsync(cancellationToken);
+            return GetMockableManagedNetworkFabricSubscriptionResource(subscriptionResource).GetPhysicalNetworkFabricsAsync(cancellationToken);
         }
 
         /// <summary>
         /// Lists Fabrics by subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricSubscriptionResource.GetFabrics(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableManagedNetworkFabricSubscriptionResource.GetPhysicalNetworkFabrics(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="FabricResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<FabricResource> GetFabrics(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PhysicalNetworkFabricResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<PhysicalNetworkFabricResource> GetPhysicalNetworkFabrics(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableManagedNetworkFabricSubscriptionResource(subscriptionResource).GetFabrics(cancellationToken);
+            return GetMockableManagedNetworkFabricSubscriptionResource(subscriptionResource).GetPhysicalNetworkFabrics(cancellationToken);
         }
     }
 }

@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="ipv6Address"> IPv6Address of the interface. </param>
         /// <param name="serialNumber"> Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber. </param>
         /// <param name="operationalState"> Operational state of networkBootstrapInterface indicating if the interface is reachable. </param>
-        internal NetworkBootstrapInterfaceProperties(string annotation, IDictionary<string, BinaryData> additionalBinaryDataProperties, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, NetworkFabricConfigurationState? configurationState, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, string description, string additionalDescription, string ipv4Address, string ipv6Address, string serialNumber, OperationalState? operationalState) : base(annotation, additionalBinaryDataProperties)
+        internal NetworkBootstrapInterfaceProperties(string annotation, IDictionary<string, BinaryData> additionalBinaryDataProperties, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, NetworkFabricConfigurationState? configurationState, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, string description, string additionalDescription, string ipv4Address, string ipv6Address, string serialNumber, NetworkFabricOperationalState? operationalState) : base(annotation, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             AdministrativeState = administrativeState;
@@ -83,6 +83,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public string SerialNumber { get; set; }
 
         /// <summary> Operational state of networkBootstrapInterface indicating if the interface is reachable. </summary>
-        public OperationalState? OperationalState { get; }
+        public NetworkFabricOperationalState? OperationalState { get; }
     }
 }

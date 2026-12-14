@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             string primaryManagementIPv4Address = default;
             NetworkFabricAdministrativeState? administrativeState = default;
             NetworkFabricConfigurationState? configurationState = default;
-            OperationalState? operationalState = default;
+            NetworkFabricOperationalState? operationalState = default;
             IReadOnlyList<NetworkFabricSecretRotationStatus> secretRotationStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -350,7 +350,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    operationalState = new OperationalState(prop.Value.GetString());
+                    operationalState = new NetworkFabricOperationalState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("secretRotationStatus"u8))

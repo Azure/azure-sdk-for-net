@@ -1331,11 +1331,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             return GetEdgeConnectors().Get(edgeConnectorName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of Fabrics in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of Fabrics and their operations over a FabricResource. </returns>
-        public virtual FabricCollection GetFabrics()
+        /// <summary> Gets a collection of PhysicalNetworkFabrics in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of PhysicalNetworkFabrics and their operations over a PhysicalNetworkFabricResource. </returns>
+        public virtual PhysicalNetworkFabricCollection GetPhysicalNetworkFabrics()
         {
-            return GetCachedClient(client => new FabricCollection(client, Id));
+            return GetCachedClient(client => new PhysicalNetworkFabricCollection(client, Id));
         }
 
         /// <summary>
@@ -1360,11 +1360,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="fabricName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="fabricName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<FabricResource>> GetFabricAsync(string fabricName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PhysicalNetworkFabricResource>> GetPhysicalNetworkFabricAsync(string fabricName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(fabricName, nameof(fabricName));
 
-            return await GetFabrics().GetAsync(fabricName, cancellationToken).ConfigureAwait(false);
+            return await GetPhysicalNetworkFabrics().GetAsync(fabricName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1389,11 +1389,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="fabricName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="fabricName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<FabricResource> GetFabric(string fabricName, CancellationToken cancellationToken = default)
+        public virtual Response<PhysicalNetworkFabricResource> GetPhysicalNetworkFabric(string fabricName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(fabricName, nameof(fabricName));
 
-            return GetFabrics().Get(fabricName, cancellationToken);
+            return GetPhysicalNetworkFabrics().Get(fabricName, cancellationToken);
         }
     }
 }

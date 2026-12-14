@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectorDataAsyncCollectionResultOfT(_edgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeConnectorCollection.GetAll"), data => new EdgeConnectorResource(Client, data));
+            return new AsyncPageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectors.GetByResourceGroupAsyncCollectionResultOfT(_edgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeConnectorCollection.GetAll"), data => new EdgeConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectorDataCollectionResultOfT(_edgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeConnectorCollection.GetAll"), data => new EdgeConnectorResource(Client, data));
+            return new PageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectors.GetByResourceGroupCollectionResultOfT(_edgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeConnectorCollection.GetAll"), data => new EdgeConnectorResource(Client, data));
         }
 
         /// <summary>

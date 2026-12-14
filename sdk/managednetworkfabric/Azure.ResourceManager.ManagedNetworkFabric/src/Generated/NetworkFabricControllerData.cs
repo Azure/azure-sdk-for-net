@@ -231,7 +231,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary> Operational state of networkFabricController indicating if the resources of the controller are reachable and services are available. </summary>
-        public OperationalState? OperationalState
+        public NetworkFabricOperationalState? OperationalState
         {
             get
             {

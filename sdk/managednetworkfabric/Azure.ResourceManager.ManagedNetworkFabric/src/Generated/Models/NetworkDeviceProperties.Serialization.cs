@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             NetworkFabricConfigurationState? configurationState = default;
             NetworkFabricProvisioningState? provisioningState = default;
             NetworkFabricAdministrativeState? administrativeState = default;
-            OperationalState? operationalState = default;
+            NetworkFabricOperationalState? operationalState = default;
             IReadOnlyList<NetworkFabricSecretRotationStatus> secretRotationStatus = default;
             IReadOnlyList<NetworkFabricCertificateRotationStatus> certificateRotationStatus = default;
             ResourceIdentifier networkFabricId = default;
@@ -360,7 +360,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    operationalState = new OperationalState(prop.Value.GetString());
+                    operationalState = new NetworkFabricOperationalState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("secretRotationStatus"u8))

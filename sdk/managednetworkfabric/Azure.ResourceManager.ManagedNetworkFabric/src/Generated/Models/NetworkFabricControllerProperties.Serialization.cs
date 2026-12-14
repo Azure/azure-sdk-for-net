@@ -241,7 +241,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             NetworkFabricControllerSKU? nfcSku = default;
             LastOperationProperties lastOperation = default;
             NetworkFabricProvisioningState? provisioningState = default;
-            OperationalState? operationalState = default;
+            NetworkFabricOperationalState? operationalState = default;
             VmProfile vmProfile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    operationalState = new OperationalState(prop.Value.GetString());
+                    operationalState = new NetworkFabricOperationalState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("vmProfile"u8))

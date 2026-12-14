@@ -1378,7 +1378,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectorDataAsync0CollectionResultOfT(EdgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetEdgeConnectors"), data => new EdgeConnectorResource(Client, data));
+            return new AsyncPageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectors.GetBySubscriptionAsyncCollectionResultOfT(EdgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetEdgeConnectors"), data => new EdgeConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -1406,7 +1406,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectorData0CollectionResultOfT(EdgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetEdgeConnectors"), data => new EdgeConnectorResource(Client, data));
+            return new PageableWrapper<EdgeConnectorData, EdgeConnectorResource>(new EdgeConnectors.GetBySubscriptionCollectionResultOfT(EdgeConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetEdgeConnectors"), data => new EdgeConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -1427,14 +1427,14 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="FabricResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FabricResource> GetFabricsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PhysicalNetworkFabricResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<PhysicalNetworkFabricResource> GetPhysicalNetworkFabricsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FabricData, FabricResource>(new FabricDataAsync0CollectionResultOfT(FabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetFabrics"), data => new FabricResource(Client, data));
+            return new AsyncPageableWrapper<PhysicalNetworkFabricData, PhysicalNetworkFabricResource>(new Fabrics.GetBySubscriptionAsyncCollectionResultOfT(FabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetPhysicalNetworkFabrics"), data => new PhysicalNetworkFabricResource(Client, data));
         }
 
         /// <summary>
@@ -1455,14 +1455,14 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="FabricResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FabricResource> GetFabrics(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PhysicalNetworkFabricResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<PhysicalNetworkFabricResource> GetPhysicalNetworkFabrics(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FabricData, FabricResource>(new FabricData0CollectionResultOfT(FabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetFabrics"), data => new FabricResource(Client, data));
+            return new PageableWrapper<PhysicalNetworkFabricData, PhysicalNetworkFabricResource>(new Fabrics.GetBySubscriptionCollectionResultOfT(FabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetPhysicalNetworkFabrics"), data => new PhysicalNetworkFabricResource(Client, data));
         }
     }
 }

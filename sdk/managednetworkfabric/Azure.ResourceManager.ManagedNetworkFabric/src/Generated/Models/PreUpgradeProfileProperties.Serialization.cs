@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 throw new FormatException($"The model {nameof(PreUpgradeProfileProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(MaxEnteringMaintenanceTimeoutInSeconds))
+            if (Optional.IsDefined(MaxEnteringMaintenanceTimeout))
             {
                 writer.WritePropertyName("maxEnteringMaintenanceTimeoutInSeconds"u8);
-                writer.WriteNumberValue(MaxEnteringMaintenanceTimeoutInSeconds.Value);
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(MaxEnteringMaintenanceTimeout.Value.TotalSeconds)));
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 return null;
             }
-            int? maxEnteringMaintenanceTimeoutInSeconds = default;
+            TimeSpan? maxEnteringMaintenanceTimeout = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    maxEnteringMaintenanceTimeoutInSeconds = prop.Value.GetInt32();
+                    maxEnteringMaintenanceTimeout = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PreUpgradeProfileProperties(maxEnteringMaintenanceTimeoutInSeconds, additionalBinaryDataProperties);
+            return new PreUpgradeProfileProperties(maxEnteringMaintenanceTimeout, additionalBinaryDataProperties);
         }
     }
 }

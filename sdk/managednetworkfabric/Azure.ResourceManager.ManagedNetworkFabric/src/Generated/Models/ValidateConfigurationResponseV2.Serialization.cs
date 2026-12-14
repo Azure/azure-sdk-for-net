@@ -17,8 +17,7 @@ using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
-    /// <summary> The response of the action validate configuration. </summary>
-    public partial class ValidateConfigurationResponseV2 : IJsonModel<ValidateConfigurationResponseV2>
+    internal partial class ValidateConfigurationResponseV2 : IJsonModel<ValidateConfigurationResponseV2>
     {
         /// <summary> Initializes a new instance of <see cref="ValidateConfigurationResponseV2"/> for deserialization. </summary>
         internal ValidateConfigurationResponseV2()

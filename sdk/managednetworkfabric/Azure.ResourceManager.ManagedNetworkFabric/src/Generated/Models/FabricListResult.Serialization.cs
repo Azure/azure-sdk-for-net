@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (FabricData item in Value)
+            foreach (PhysicalNetworkFabricData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 return null;
             }
-            IList<FabricData> value = default;
+            IList<PhysicalNetworkFabricData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<FabricData> array = new List<FabricData>();
+                    List<PhysicalNetworkFabricData> array = new List<PhysicalNetworkFabricData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FabricData.DeserializeFabricData(item, options));
+                        array.Add(PhysicalNetworkFabricData.DeserializePhysicalNetworkFabricData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FabricListResult(value ?? new ChangeTrackingList<FabricData>(), nextLink, additionalBinaryDataProperties);
+            return new FabricListResult(value ?? new ChangeTrackingList<PhysicalNetworkFabricData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

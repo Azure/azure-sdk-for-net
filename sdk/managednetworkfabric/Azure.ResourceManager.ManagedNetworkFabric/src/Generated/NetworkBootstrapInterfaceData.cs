@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         }
 
         /// <summary> Operational state of networkBootstrapInterface indicating if the interface is reachable. </summary>
-        public OperationalState? OperationalState
+        public NetworkFabricOperationalState? OperationalState
         {
             get
             {

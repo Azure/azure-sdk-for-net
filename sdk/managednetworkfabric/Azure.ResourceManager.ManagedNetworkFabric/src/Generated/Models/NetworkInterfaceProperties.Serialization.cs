@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             NetworkFabricProvisioningState? provisioningState = default;
             NetworkFabricAdministrativeState? administrativeState = default;
             NetworkFabricConfigurationState? configurationState = default;
-            OperationalState? operationalState = default;
+            NetworkFabricOperationalState? operationalState = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("annotation"u8))
@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    operationalState = new OperationalState(prop.Value.GetString());
+                    operationalState = new NetworkFabricOperationalState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

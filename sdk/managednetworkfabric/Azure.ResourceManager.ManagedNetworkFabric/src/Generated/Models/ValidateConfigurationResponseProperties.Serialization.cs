@@ -13,8 +13,7 @@ using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
-    /// <summary> The response of the action validate configuration. </summary>
-    public partial class ValidateConfigurationResponseProperties : IJsonModel<ValidateConfigurationResponseProperties>
+    internal partial class ValidateConfigurationResponseProperties : IJsonModel<ValidateConfigurationResponseProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

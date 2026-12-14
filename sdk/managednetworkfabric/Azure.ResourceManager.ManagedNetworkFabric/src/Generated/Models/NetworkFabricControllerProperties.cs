@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="operationalState"> Operational state of networkFabricController indicating if the resources of the controller are reachable and services are available. </param>
         /// <param name="vmProfile"> The VM profile configuration for the NFC's associated compute (VM) resources. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkFabricControllerProperties(string annotation, IList<ExpressRouteConnectionInformation> infrastructureExpressRouteConnections, IList<ExpressRouteConnectionInformation> workloadExpressRouteConnections, NetworkFabricControllerServices infrastructureServices, NetworkFabricControllerServices workloadServices, ManagedResourceGroupConfiguration managedResourceGroupConfiguration, IReadOnlyList<ResourceIdentifier> networkFabricIds, IsWorkloadManagementNetworkEnabled? isWorkloadManagementNetworkEnabled, IReadOnlyList<ResourceIdentifier> tenantInternetGatewayIds, string ipv4AddressSpace, string ipv6AddressSpace, NetworkFabricControllerSKU? nfcSku, LastOperationProperties lastOperation, NetworkFabricProvisioningState? provisioningState, OperationalState? operationalState, VmProfile vmProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkFabricControllerProperties(string annotation, IList<ExpressRouteConnectionInformation> infrastructureExpressRouteConnections, IList<ExpressRouteConnectionInformation> workloadExpressRouteConnections, NetworkFabricControllerServices infrastructureServices, NetworkFabricControllerServices workloadServices, ManagedResourceGroupConfiguration managedResourceGroupConfiguration, IReadOnlyList<ResourceIdentifier> networkFabricIds, IsWorkloadManagementNetworkEnabled? isWorkloadManagementNetworkEnabled, IReadOnlyList<ResourceIdentifier> tenantInternetGatewayIds, string ipv4AddressSpace, string ipv6AddressSpace, NetworkFabricControllerSKU? nfcSku, LastOperationProperties lastOperation, NetworkFabricProvisioningState? provisioningState, NetworkFabricOperationalState? operationalState, VmProfile vmProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Annotation = annotation;
             InfrastructureExpressRouteConnections = infrastructureExpressRouteConnections;
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public NetworkFabricProvisioningState? ProvisioningState { get; }
 
         /// <summary> Operational state of networkFabricController indicating if the resources of the controller are reachable and services are available. </summary>
-        public OperationalState? OperationalState { get; }
+        public NetworkFabricOperationalState? OperationalState { get; }
 
         /// <summary> The VM profile configuration for the NFC's associated compute (VM) resources. </summary>
         internal VmProfile VmProfile { get; set; }

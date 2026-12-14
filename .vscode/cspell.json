@@ -957,6 +957,12 @@
         "reimaging"
       ]
     },
+    {
+      "filename": "**/sdk/managednetworkfabric/**/*.cs",
+      "words": [
+        "mlag"
+      ]
+    },
 
     {
       "filename": "**/sdk/maps/Azure.Maps.TimeZones/**/*.cs",

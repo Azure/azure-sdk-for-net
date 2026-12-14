@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             FeatureFlags = new ChangeTrackingList<NetworkFabricFeatureFlag>();
             TrustedIPPrefixes = new ChangeTrackingList<ResourceIdentifier>();
             ActiveCommitBatches = new ChangeTrackingList<string>();
-            UpgradeProfile = new ChangeTrackingList<UpgradeProfileProperties>();
+            UpgradeProfiles = new ChangeTrackingList<NetworkFabricDeviceUpgradeProfile>();
         }
 
         /// <summary> Initializes a new instance of <see cref="NetworkFabricProperties"/>. </summary>
@@ -87,8 +87,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="operationalState"> Operational state of networkFabric indicating if the resources of the fabric are reachable and services are available. </param>
         /// <param name="qosConfiguration"> NetworkFabric QoS Configuration. </param>
         /// <param name="secretArchiveSettings"> The settings for a customer secret archive that may be used to hold copies of credentials for the Network Fabric. </param>
-        /// <param name="upgradeProfile"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
-        internal NetworkFabricProperties(string annotation, IDictionary<string, BinaryData> additionalBinaryDataProperties, string networkFabricSku, string fabricVersion, IReadOnlyList<string> routerIds, StorageAccountConfiguration storageAccountConfiguration, IReadOnlyList<NetworkFabricLock> fabricLocks, ResourceIdentifier networkFabricControllerId, int? rackCount, int serverCountPerRack, string ipv4Prefix, string ipv6Prefix, long fabricAsn, ResourceIdentifier networkBootstrapDeviceId, NetworkFabricTerminalServerConfiguration terminalServerSettings, ManagementNetworkConfigurationProperties managementNetworkConfiguration, IReadOnlyList<string> racks, IReadOnlyList<string> l2IsolationDomains, IReadOnlyList<string> l3IsolationDomains, int? hardwareAlertThreshold, IList<ResourceIdentifier> controlPlaneAcls, IList<NetworkFabricFeatureFlag> featureFlags, IList<ResourceIdentifier> trustedIPPrefixes, UniqueRouteDistinguisherProperties uniqueRdConfiguration, int? storageArrayCount, IReadOnlyList<string> activeCommitBatches, SecretRotationSummary secretRotationSummary, LastOperationProperties lastOperation, AuthorizedTransceiverProperties authorizedTransceiver, NetworkFabricConfigurationState? configurationState, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, OperationalState? operationalState, QosProperties qosConfiguration, SecretArchiveSettings secretArchiveSettings, IList<UpgradeProfileProperties> upgradeProfile) : base(annotation, additionalBinaryDataProperties)
+        /// <param name="upgradeProfiles"> The upgrade profile to be used by devices in the network fabric during device operations. </param>
+        internal NetworkFabricProperties(string annotation, IDictionary<string, BinaryData> additionalBinaryDataProperties, string networkFabricSku, string fabricVersion, IReadOnlyList<string> routerIds, StorageAccountConfiguration storageAccountConfiguration, IReadOnlyList<NetworkFabricLock> fabricLocks, ResourceIdentifier networkFabricControllerId, int? rackCount, int serverCountPerRack, string ipv4Prefix, string ipv6Prefix, long fabricAsn, ResourceIdentifier networkBootstrapDeviceId, NetworkFabricTerminalServerConfiguration terminalServerSettings, ManagementNetworkConfigurationProperties managementNetworkConfiguration, IReadOnlyList<string> racks, IReadOnlyList<string> l2IsolationDomains, IReadOnlyList<string> l3IsolationDomains, int? hardwareAlertThreshold, IList<ResourceIdentifier> controlPlaneAcls, IList<NetworkFabricFeatureFlag> featureFlags, IList<ResourceIdentifier> trustedIPPrefixes, UniqueRouteDistinguisherProperties uniqueRdConfiguration, int? storageArrayCount, IReadOnlyList<string> activeCommitBatches, SecretRotationSummary secretRotationSummary, LastOperationProperties lastOperation, AuthorizedTransceiverProperties authorizedTransceiver, NetworkFabricConfigurationState? configurationState, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, NetworkFabricOperationalState? operationalState, QosProperties qosConfiguration, SecretArchiveSettings secretArchiveSettings, IList<NetworkFabricDeviceUpgradeProfile> upgradeProfiles) : base(annotation, additionalBinaryDataProperties)
         {
             NetworkFabricSku = networkFabricSku;
             FabricVersion = fabricVersion;
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             OperationalState = operationalState;
             QosConfiguration = qosConfiguration;
             SecretArchiveSettings = secretArchiveSettings;
-            UpgradeProfile = upgradeProfile;
+            UpgradeProfiles = upgradeProfiles;
         }
 
         /// <summary> Supported Network Fabric SKU.Example: Compute / Aggregate racks. Once the user chooses a particular SKU, only supported racks can be added to the Network Fabric. The SKU determines whether it is a single / multi rack Network Fabric. </summary>
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public NetworkFabricAdministrativeState? AdministrativeState { get; }
 
         /// <summary> Operational state of networkFabric indicating if the resources of the fabric are reachable and services are available. </summary>
-        public OperationalState? OperationalState { get; }
+        public NetworkFabricOperationalState? OperationalState { get; }
 
         /// <summary> NetworkFabric QoS Configuration. </summary>
         internal QosProperties QosConfiguration { get; set; }
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public SecretArchiveSettings SecretArchiveSettings { get; set; }
 
         /// <summary> The upgrade profile to be used by devices in the network fabric during device operations. </summary>
-        public IList<UpgradeProfileProperties> UpgradeProfile { get; } = new ChangeTrackingList<UpgradeProfileProperties>();
+        public IList<NetworkFabricDeviceUpgradeProfile> UpgradeProfiles { get; } = new ChangeTrackingList<NetworkFabricDeviceUpgradeProfile>();
 
         /// <summary> The number of active password sets configured on the devices. </summary>
         public long? SecretRotationSummaryActivePasswordSetCount

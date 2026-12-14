@@ -239,17 +239,15 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
         /// <returns> Returns a <see cref="EdgeConnectorResource"/> object. </returns>
         public virtual EdgeConnectorResource GetEdgeConnectorResource(ResourceIdentifier id)
         {
-            EdgeConnectorResource.ValidateResourceId(id);
             return new EdgeConnectorResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="FabricResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PhysicalNetworkFabricResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="FabricResource"/> object. </returns>
-        public virtual FabricResource GetFabricResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PhysicalNetworkFabricResource"/> object. </returns>
+        public virtual PhysicalNetworkFabricResource GetPhysicalNetworkFabricResource(ResourceIdentifier id)
         {
-            FabricResource.ValidateResourceId(id);
-            return new FabricResource(Client, id);
+            return new PhysicalNetworkFabricResource(Client, id);
         }
     }
 }

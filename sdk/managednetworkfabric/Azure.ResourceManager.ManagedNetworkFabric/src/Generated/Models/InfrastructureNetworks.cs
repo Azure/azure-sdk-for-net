@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="bmc"> BMC/iDRAC network. Typical VLAN: 41. </param>
         /// <param name="storage"> Storage data plane network. Typical VLAN: 42. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="management"/>, <paramref name="pxe"/>, <paramref name="bmc"/> or <paramref name="storage"/> is null. </exception>
-        public InfrastructureNetworks(InfraNetwork management, InfraNetwork pxe, InfraNetwork bmc, InfraNetwork storage)
+        public InfrastructureNetworks(InfrastructureNetwork management, InfrastructureNetwork pxe, InfrastructureNetwork bmc, InfrastructureNetwork storage)
         {
             Argument.AssertNotNull(management, nameof(management));
             Argument.AssertNotNull(pxe, nameof(pxe));
@@ -41,36 +41,36 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="pxe"> PXE boot network. Typical VLAN: 40. </param>
         /// <param name="bmc"> BMC/iDRAC network. Typical VLAN: 41. </param>
         /// <param name="storage"> Storage data plane network. Typical VLAN: 42. </param>
-        /// <param name="storageMgmt"> Storage management plane network. Typical VLAN: 37. </param>
+        /// <param name="storageManagement"> Storage management plane network. Typical VLAN: 37. </param>
         /// <param name="pdu"> PDU management network. Typical VLAN: 43. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal InfrastructureNetworks(InfraNetwork management, InfraNetwork pxe, InfraNetwork bmc, InfraNetwork storage, InfraNetworkOptionalIP storageMgmt, InfraNetwork pdu, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal InfrastructureNetworks(InfrastructureNetwork management, InfrastructureNetwork pxe, InfrastructureNetwork bmc, InfrastructureNetwork storage, InfrastructureNetworkOptionalIP storageManagement, InfrastructureNetwork pdu, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Management = management;
             Pxe = pxe;
             Bmc = bmc;
             Storage = storage;
-            StorageMgmt = storageMgmt;
+            StorageManagement = storageManagement;
             Pdu = pdu;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> OAM management network. Typical VLAN: 39. </summary>
-        public InfraNetwork Management { get; set; }
+        public InfrastructureNetwork Management { get; set; }
 
         /// <summary> PXE boot network. Typical VLAN: 40. </summary>
-        public InfraNetwork Pxe { get; set; }
+        public InfrastructureNetwork Pxe { get; set; }
 
         /// <summary> BMC/iDRAC network. Typical VLAN: 41. </summary>
-        public InfraNetwork Bmc { get; set; }
+        public InfrastructureNetwork Bmc { get; set; }
 
         /// <summary> Storage data plane network. Typical VLAN: 42. </summary>
-        public InfraNetwork Storage { get; set; }
+        public InfrastructureNetwork Storage { get; set; }
 
         /// <summary> Storage management plane network. Typical VLAN: 37. </summary>
-        public InfraNetworkOptionalIP StorageMgmt { get; set; }
+        public InfrastructureNetworkOptionalIP StorageManagement { get; set; }
 
         /// <summary> PDU management network. Typical VLAN: 43. </summary>
-        public InfraNetwork Pdu { get; set; }
+        public InfrastructureNetwork Pdu { get; set; }
     }
 }

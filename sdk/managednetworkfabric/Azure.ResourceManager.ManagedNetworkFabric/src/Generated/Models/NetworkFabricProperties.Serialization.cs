@@ -305,11 +305,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 writer.WritePropertyName("secretArchiveSettings"u8);
                 writer.WriteObjectValue(SecretArchiveSettings, options);
             }
-            if (Optional.IsCollectionDefined(UpgradeProfile))
+            if (Optional.IsCollectionDefined(UpgradeProfiles))
             {
                 writer.WritePropertyName("upgradeProfile"u8);
                 writer.WriteStartArray();
-                foreach (UpgradeProfileProperties item in UpgradeProfile)
+                foreach (NetworkFabricDeviceUpgradeProfile item in UpgradeProfiles)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -374,10 +374,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             NetworkFabricConfigurationState? configurationState = default;
             NetworkFabricProvisioningState? provisioningState = default;
             NetworkFabricAdministrativeState? administrativeState = default;
-            OperationalState? operationalState = default;
+            NetworkFabricOperationalState? operationalState = default;
             QosProperties qosConfiguration = default;
             SecretArchiveSettings secretArchiveSettings = default;
-            IList<UpgradeProfileProperties> upgradeProfile = default;
+            IList<NetworkFabricDeviceUpgradeProfile> upgradeProfiles = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("annotation"u8))
@@ -719,7 +719,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    operationalState = new OperationalState(prop.Value.GetString());
+                    operationalState = new NetworkFabricOperationalState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("qosConfiguration"u8))
@@ -746,12 +746,12 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    List<UpgradeProfileProperties> array = new List<UpgradeProfileProperties>();
+                    List<NetworkFabricDeviceUpgradeProfile> array = new List<NetworkFabricDeviceUpgradeProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpgradeProfileProperties.DeserializeUpgradeProfileProperties(item, options));
+                        array.Add(NetworkFabricDeviceUpgradeProfile.DeserializeNetworkFabricDeviceUpgradeProfile(item, options));
                     }
-                    upgradeProfile = array;
+                    upgradeProfiles = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -795,7 +795,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 operationalState,
                 qosConfiguration,
                 secretArchiveSettings,
-                upgradeProfile ?? new ChangeTrackingList<UpgradeProfileProperties>());
+                upgradeProfiles ?? new ChangeTrackingList<NetworkFabricDeviceUpgradeProfile>());
         }
     }
 }

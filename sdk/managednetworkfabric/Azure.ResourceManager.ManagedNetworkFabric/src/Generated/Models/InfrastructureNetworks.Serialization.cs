@@ -87,10 +87,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             writer.WriteObjectValue(Bmc, options);
             writer.WritePropertyName("storage"u8);
             writer.WriteObjectValue(Storage, options);
-            if (Optional.IsDefined(StorageMgmt))
+            if (Optional.IsDefined(StorageManagement))
             {
                 writer.WritePropertyName("storageMgmt"u8);
-                writer.WriteObjectValue(StorageMgmt, options);
+                writer.WriteObjectValue(StorageManagement, options);
             }
             if (Optional.IsDefined(Pdu))
             {
@@ -139,33 +139,33 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 return null;
             }
-            InfraNetwork management = default;
-            InfraNetwork pxe = default;
-            InfraNetwork bmc = default;
-            InfraNetwork storage = default;
-            InfraNetworkOptionalIP storageMgmt = default;
-            InfraNetwork pdu = default;
+            InfrastructureNetwork management = default;
+            InfrastructureNetwork pxe = default;
+            InfrastructureNetwork bmc = default;
+            InfrastructureNetwork storage = default;
+            InfrastructureNetworkOptionalIP storageManagement = default;
+            InfrastructureNetwork pdu = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("management"u8))
                 {
-                    management = InfraNetwork.DeserializeInfraNetwork(prop.Value, options);
+                    management = InfrastructureNetwork.DeserializeInfrastructureNetwork(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("pxe"u8))
                 {
-                    pxe = InfraNetwork.DeserializeInfraNetwork(prop.Value, options);
+                    pxe = InfrastructureNetwork.DeserializeInfrastructureNetwork(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("bmc"u8))
                 {
-                    bmc = InfraNetwork.DeserializeInfraNetwork(prop.Value, options);
+                    bmc = InfrastructureNetwork.DeserializeInfrastructureNetwork(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storage"u8))
                 {
-                    storage = InfraNetwork.DeserializeInfraNetwork(prop.Value, options);
+                    storage = InfrastructureNetwork.DeserializeInfrastructureNetwork(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageMgmt"u8))
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    storageMgmt = InfraNetworkOptionalIP.DeserializeInfraNetworkOptionalIP(prop.Value, options);
+                    storageManagement = InfrastructureNetworkOptionalIP.DeserializeInfrastructureNetworkOptionalIP(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("pdu"u8))
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     {
                         continue;
                     }
-                    pdu = InfraNetwork.DeserializeInfraNetwork(prop.Value, options);
+                    pdu = InfrastructureNetwork.DeserializeInfrastructureNetwork(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 pxe,
                 bmc,
                 storage,
-                storageMgmt,
+                storageManagement,
                 pdu,
                 additionalBinaryDataProperties);
         }
