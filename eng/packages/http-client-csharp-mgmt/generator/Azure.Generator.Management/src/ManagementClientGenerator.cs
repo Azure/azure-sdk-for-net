@@ -66,10 +66,8 @@ namespace Azure.Generator.Management
             SerializationVisitor.UpdateSerializationMethods(provider);
             if (provider is ModelFactoryProvider modelFactory)
             {
-                // Run model-factory repairs at write time, after all visitors have finalized model constructor
-                // shape/order. This keeps both current factory bodies and EBV overloads aligned with the final constructors.
-                ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods);
-                ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(modelFactory.Methods);
+                // MTG owns model-factory bodies. Management only validates historical overloads
+                // that it synthesized from the last contract.
                 ModelFactoryBackwardCompatHelper.RemoveUnsafeHistoricalFactoryOverloads(modelFactory);
             }
             else

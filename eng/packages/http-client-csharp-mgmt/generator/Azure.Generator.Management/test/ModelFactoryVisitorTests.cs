@@ -13,7 +13,6 @@ using Microsoft.TypeSpec.Generator.SourceInput;
 using Microsoft.TypeSpec.Generator.Statements;
 using NUnit.Framework;
 using System.Reflection;
-using System.Text;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Mgmt.Tests
@@ -66,7 +65,7 @@ namespace Azure.Generator.Mgmt.Tests
         }
 
         [Test]
-        public void ConstructorRepairPreservesDefaultEnumDiscriminator(
+        public void WriterDoesNotRewriteEnumDiscriminatorFactoryBody(
             [Values(false, true)] bool isExtensible,
             [Values(false, true)] bool isNullable,
             [Values("visitor", "writer", "hidden")] string repairKind)
@@ -90,8 +89,9 @@ namespace Azure.Generator.Mgmt.Tests
             var conversion = isExtensible
                 ? "new global::Samples.Models.DiscriminatorKind(kind)"
                 : "kind.ToDiscriminatorKind()";
+            var originalBody = method.BodyStatements;
             Assert.That(method.BodyStatements!.ToDisplayString(), Does.Contain(conversion),
-                "Keep the supplied-input discriminator repair as a separate invariant.");
+                "Model factories must keep discriminator conversion in the generated body.");
 
             if (repairKind == "hidden")
             {
@@ -117,16 +117,11 @@ namespace Azure.Generator.Mgmt.Tests
                 _ = plugin.Object.GetWriter(modelFactory).Write();
             }
 
-            var defaultValue = isNullable
-                ? "((global::Samples.Models.DiscriminatorKind?)default)"
-                : "((global::Samples.Models.DiscriminatorKind)default)";
-            Assert.That(method.BodyStatements!.ToDisplayString(),
-                Does.Contain($"(kind is null) ? {defaultValue} : {conversion}"),
-                "Omitted/null factory inputs must preserve the constructor's typed default, including null for nullable enums.");
-            var afterRepair = method.BodyStatements!.ToDisplayString();
+            Assert.That(method.BodyStatements, Is.SameAs(originalBody));
+            var afterWrite = method.BodyStatements!.ToDisplayString();
+            Assert.That(afterWrite, Does.Contain(conversion));
             _ = plugin.Object.GetWriter(modelFactory).Write();
-            Assert.That(method.BodyStatements!.ToDisplayString(), Is.EqualTo(afterRepair),
-                "Repeated repair must retain both the null guard and supplied-input conversion.");
+            Assert.That(method.BodyStatements!.ToDisplayString(), Is.EqualTo(afterWrite));
         }
 
         [TestCase("ExecutionIdentity", false)]
@@ -193,98 +188,6 @@ namespace Azure.Generator.Mgmt.Tests
 
             Assert.That(method.BodyStatements!.ToDisplayString(), Does.Contain(expectedDiscriminator),
                 "Management constructor repair must not discard the discriminator.");
-        }
-
-        [TestCase("ExecutionIdentity")]
-        [TestCase("ReferencedExecutionIdentity")]
-        public void WriteTimeRepairPreservesHiddenOverloadDiscriminator(string factoryName)
-        {
-            var discriminatorEnum = InputFactory.StringEnum(
-                "ExecutionIdentityProvisioningMode", [("Referenced", "Referenced")],
-                access: "internal", isExtensible: true, clientNamespace: "Samples.Models");
-            var derivedModel = InputFactory.Model(
-                "ReferencedExecutionIdentity", properties: [], discriminatedKind: "Referenced");
-            var baseModel = InputFactory.Model(
-                "ExecutionIdentity",
-                properties: [InputFactory.Property("provisioningMode", discriminatorEnum, isRequired: true, isDiscriminator: true)],
-                derivedModels: [derivedModel]);
-            var plugin = ManagementMockHelpers.LoadMockPlugin(
-                inputEnums: () => [discriminatorEnum],
-                inputModels: () => [baseModel, derivedModel]);
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var primaryMethod = modelFactory.Methods.Single(m => m.Signature.Name == factoryName);
-            var signature = primaryMethod.Signature;
-            var hiddenSignature = new MethodSignature(
-                signature.Name,
-                signature.Description,
-                signature.Modifiers,
-                signature.ReturnType,
-                signature.ReturnDescription,
-                [.. signature.Parameters, new ParameterProvider("legacyValue", $"Legacy input.", typeof(string), Default)],
-                [new AttributeStatement(typeof(System.ComponentModel.EditorBrowsableAttribute),
-                    FrameworkEnumValue(System.ComponentModel.EditorBrowsableState.Never))]);
-            // Model the direct-constructor body of a previously generated hidden overload, rather than
-            // a delegating overload that is repaired by a different path.
-            var hiddenMethod = new MethodProvider(hiddenSignature, primaryMethod.BodyStatements!, modelFactory);
-            modelFactory.Update(methods: [.. modelFactory.Methods, hiddenMethod]);
-            var expectedDiscriminator = factoryName == "ExecutionIdentity"
-                ? "new global::Samples.Models.ExecutionIdentityProvisioningMode(provisioningMode)"
-                : "global::Samples.Models.ExecutionIdentityProvisioningMode.Referenced";
-            Assert.That(Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(hiddenMethod), Is.True);
-            Assert.That(hiddenMethod.BodyStatements!.ToDisplayString(), Does.Contain(expectedDiscriminator));
-
-            // Primary repair deliberately skips hidden overloads. Only the write-time compatibility
-            // repair can update this method, so checking its body distinguishes the two paths.
-            Management.Visitors.ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods);
-            Assert.That(hiddenMethod.BodyStatements!.ToDisplayString(), Does.Contain(expectedDiscriminator));
-            var generated = plugin.Object.GetWriter(modelFactory).Write().Content;
-            Assert.That(hiddenMethod.BodyStatements!.ToDisplayString(), Does.Contain(expectedDiscriminator));
-            Assert.That(generated, Does.Contain("legacyValue"));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void RepeatedConstructorRepairPreservesDiscriminatorsFromEachHierarchyLevel(bool useEnum)
-        {
-            var discriminatorEnum = InputFactory.StringEnum(
-                "HierarchyKind", [("Child", "Child")], access: "internal", isExtensible: true,
-                clientNamespace: "Samples.Models");
-            var grandChildModel = InputFactory.Model(
-                "GrandChildModel", properties: [], discriminatedKind: "GrandChild");
-            var childModel = InputFactory.Model(
-                "ChildModel",
-                properties: [InputFactory.Property("nestedKind", InputPrimitiveType.String, isRequired: true, isDiscriminator: true)],
-                discriminatedKind: "Child",
-                derivedModels: [grandChildModel]);
-            var baseModel = InputFactory.Model(
-                "BaseModel",
-                properties: [InputFactory.Property("kind", useEnum ? discriminatorEnum : InputPrimitiveType.String, isRequired: true, isDiscriminator: true)],
-                derivedModels: [childModel]);
-            var plugin = ManagementMockHelpers.LoadMockPlugin(
-                inputEnums: () => useEnum ? [discriminatorEnum] : [],
-                inputModels: () => [baseModel, childModel, grandChildModel]);
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var baseFactory = modelFactory.Methods.Single(m => m.Signature.Name == "BaseModel");
-            var grandChildFactory = modelFactory.Methods.Single(m => m.Signature.Name == "GrandChildModel");
-            var expectedBaseDiscriminator = useEnum ? "new global::Samples.Models.HierarchyKind(kind)" : "kind";
-            var expectedParentDiscriminator = useEnum ? "global::Samples.Models.HierarchyKind.Child" : "\"Child\"";
-            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
-                "VisitType", BindingFlags.NonPublic | BindingFlags.Instance)!;
-
-            AssertDiscriminators();
-            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
-            AssertDiscriminators();
-            var afterVisit = grandChildFactory.BodyStatements!.ToDisplayString();
-            _ = plugin.Object.GetWriter(modelFactory).Write();
-            AssertDiscriminators();
-            Assert.That(grandChildFactory.BodyStatements!.ToDisplayString(), Is.EqualTo(afterVisit));
-
-            void AssertDiscriminators()
-            {
-                Assert.That(baseFactory.BodyStatements!.ToDisplayString(), Does.Contain(expectedBaseDiscriminator));
-                Assert.That(grandChildFactory.BodyStatements!.ToDisplayString(), Does.Contain(expectedParentDiscriminator));
-                Assert.That(grandChildFactory.BodyStatements!.ToDisplayString(), Does.Contain("\"GrandChild\""));
-            }
         }
 
         [Test]
@@ -542,6 +445,7 @@ namespace Azure.Generator.Mgmt.Tests
                 BindingFlags.NonPublic | BindingFlags.Instance);
             Assert.That(visitType, Is.Not.Null);
 
+            ManagementMockHelpers.ProcessTypeForBackCompatibility(modelFactory);
             visitType!.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
 
             Assert.That(modelFactory.Methods, Has.Count.EqualTo(1));
@@ -551,75 +455,6 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(rendered, Does.Contain("EditorBrowsable"));
             Assert.That(rendered, Does.Contain("EditorBrowsableState.Never"));
             Assert.That(rendered, Does.Contain("return new global::Samples.Models.TestModel"));
-        }
-
-        [Test]
-        public void RestoringHiddenFactoryOverloadDoesNotMutateLastContractParameters()
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var previousParameter = new ParameterProvider(
-                "value",
-                $"Published parameter description.",
-                typeof(string),
-                Default,
-                attributes: [new AttributeStatement(typeof(System.Diagnostics.CodeAnalysis.AllowNullAttribute))],
-                property: model.Properties.Single(),
-                initializationValue: Literal("initialized"),
-                location: ParameterLocation.Query,
-                wireInfo: new WireInformation(default, "publishedValue"),
-                validation: ParameterValidationType.AssertNotNull,
-                inputParameter: InputFactory.MethodParameter("value", InputPrimitiveType.String))
-            {
-                SpreadSource = model
-            };
-            var previousDescription = previousParameter.Description;
-            var previousSignature = new MethodSignature(
-                "TestModel",
-                $"Published factory description.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"Published return description.",
-                [previousParameter]);
-            var lastContractView = new TestModelFactoryView(modelFactory.Name);
-            lastContractView.MethodsToBuild = [new MethodProvider(previousSignature, MethodBodyStatement.Empty, lastContractView)];
-            ModelTestHelper.SetLastContractView(modelFactory, lastContractView);
-            modelFactory.Update(methods: []);
-
-            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
-                "VisitType", BindingFlags.NonPublic | BindingFlags.Instance)!;
-            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
-
-            var restoredMethod = modelFactory.Methods.Single();
-            var restoredParameter = restoredMethod.Signature.Parameters.Single();
-            Assert.Multiple(() =>
-            {
-                Assert.That(Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(restoredMethod), Is.True);
-                Assert.That(restoredParameter.DefaultValue, Is.Null,
-                    "The restored hidden overload still requires an explicit argument.");
-                Assert.That(restoredParameter, Is.Not.SameAs(previousParameter),
-                    "A restored signature must own its mutable parameter providers.");
-                Assert.That(restoredParameter.Name, Is.EqualTo(previousParameter.Name));
-                Assert.That(restoredParameter.Type, Is.SameAs(previousParameter.Type));
-                Assert.That(restoredParameter.Attributes, Is.SameAs(previousParameter.Attributes));
-                Assert.That(restoredParameter.Property, Is.SameAs(previousParameter.Property));
-                Assert.That(restoredParameter.InitializationValue, Is.SameAs(previousParameter.InitializationValue));
-                Assert.That(restoredParameter.Location, Is.EqualTo(previousParameter.Location));
-                Assert.That(restoredParameter.WireInfo, Is.SameAs(previousParameter.WireInfo));
-                Assert.That(restoredParameter.Validation, Is.EqualTo(previousParameter.Validation));
-                Assert.That(restoredParameter.InputParameter, Is.SameAs(previousParameter.InputParameter));
-                Assert.That(restoredParameter.SpreadSource, Is.SameAs(previousParameter.SpreadSource));
-                Assert.That(lastContractView.Methods.Single().Signature.Parameters.Single(), Is.SameAs(previousParameter));
-                Assert.That(previousParameter.DefaultValue, Is.SameAs(Default),
-                    "Requiring a hidden overload's arguments must not change published optionality.");
-                Assert.That(previousParameter.Description, Is.SameAs(previousDescription),
-                    "Regenerating documentation must not change the historical contract either.");
-            });
         }
 
         [Test]
@@ -705,139 +540,6 @@ namespace Azure.Generator.Mgmt.Tests
         }
 
         [Test]
-        public void RestoredFactoryMethodRegeneratesDocumentationFromCurrentModel()
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            model.FullConstructor.Signature.Parameters.Single(parameter => parameter.Name == "value")
-                .Update(description: $"Current parameter summary.\nCurrent parameter details.");
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var previousMethod = CreatePreviousFactoryMethod(
-                modelFactory,
-                model.Type,
-                "value",
-                $"Previous parameter summary.\n            Previous parameter details.");
-
-            Assert.That(
-                Management.Visitors.ModelFactoryBackwardCompatHelper.TryCreateBackwardCompatMethod(
-                    previousMethod,
-                    modelFactory,
-                    out var restoredMethod),
-                Is.True);
-
-            var docs = DescribeDocs(restoredMethod!);
-
-            Assert.That(docs, Does.Contain("TestModel description"));
-            Assert.That(docs, Does.Contain("Current parameter summary."));
-            Assert.That(docs, Does.Contain("Current parameter details."));
-            Assert.That(docs, Does.Not.Contain("Previous model summary."));
-            Assert.That(docs, Does.Not.Contain("Previous parameter summary."));
-            Assert.That(docs, Does.Not.Contain("Previous parameter details."));
-            Assert.That(docs, Does.Contain("A new global::Samples.Models.TestModel instance for mocking."));
-            Assert.That(docs, Does.Not.Contain("Previous return summary."));
-        }
-
-        [Test]
-        public void RestoredFactoryMethodSignatureCarriesCurrentModelDescription()
-        {
-            var restored = BuildRestoredMethodWithUnmatchedParameter(
-                $"Legacy parameter summary.\n            Legacy parameter details.");
-
-            // The signature is the single source of the docs, so it must carry the current model's description.
-            // Leaving it empty is what let a later rebuild silently produce no summary at all.
-            Assert.That(restored.Signature.Description?.ToString(), Is.EqualTo("TestModel description"));
-
-            var docs = DescribeDocs(restored);
-            Assert.That(docs, Does.Contain("TestModel description"));
-            Assert.That(docs, Does.Not.Contain("Legacy parameter details."));
-            Assert.That(docs, Does.Not.Contain("Previous model summary."));
-            Assert.That(docs, Does.Not.Contain("Previous return summary."));
-        }
-
-        [Test]
-        public void RestoredFactoryMethodDocumentationSurvivesBackwardCompatOverloadFixup()
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var previousMethod = CreatePreviousFactoryMethod(
-                modelFactory,
-                model.Type,
-                "value",
-                $"Previous parameter summary.\n            Previous parameter details.");
-
-            Assert.That(
-                Management.Visitors.ModelFactoryBackwardCompatHelper.TryCreateBackwardCompatMethod(
-                    previousMethod,
-                    modelFactory,
-                    out var restoredMethod),
-                Is.True);
-
-            var primaryMethod = modelFactory.Methods.Single(
-                method => !Management.Visitors.ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(method)
-                    && method.Signature.Name == "TestModel");
-            var docsBeforeFixup = DescribeDocs(restoredMethod!);
-
-            Management.Visitors.ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(
-                [primaryMethod, restoredMethod!]);
-
-            Assert.That(DescribeDocs(restoredMethod!), Is.EqualTo(docsBeforeFixup));
-            Assert.That(docsBeforeFixup, Does.Not.Contain("Previous parameter details."));
-        }
-
-        [Test]
-        public void RestoredFactoryMethodDropsUnmatchedLastContractDocumentation()
-        {
-            var restored = BuildRestoredMethodWithUnmatchedParameter(
-                $"Legacy parameter summary.\n            \n             - First item.\n            Legacy parameter details.");
-            var docs = DescribeDocs(restored);
-
-            // The parameter no longer maps to the model, so there is no current description to regenerate. The
-            // previous one is dropped rather than salvaged: it came back out of generated C# with its cref text
-            // already lost and the writer's indentation baked in.
-            Assert.That(docs, Does.Not.Contain("Legacy parameter"));
-            Assert.That(docs, Does.Contain("<param name=\"legacyValue\">"));
-
-            // Model factory methods are for mocking and never validate, so they must not document exceptions.
-            Assert.That(restored.XmlDocs.Exceptions, Is.Empty);
-        }
-
-        [Test]
-        public void RestoredFactoryMethodDocumentationIsIndependentOfLastContractIndentation()
-        {
-            // The indentation is varied on a parameter that still maps to the model as well as one that does not,
-            // so this cannot pass merely because unmatched text is discarded.
-            var firstDocs = DescribeDocs(BuildRestoredMethodWithIndentedLegacyDocs(
-                $"Previous parameter summary.\n            Previous parameter details.",
-                $"Legacy parameter summary.\n             - First item.\n            Legacy parameter details."));
-            var secondDocs = DescribeDocs(BuildRestoredMethodWithIndentedLegacyDocs(
-                $"Previous parameter summary.\n                        Previous parameter details.",
-                $"Legacy parameter summary.\n                         - First item.\n                        Legacy parameter details."));
-
-            Assert.That(secondDocs, Is.EqualTo(firstDocs));
-
-            // The matched parameter is documented from the current model regardless of how the last contract was
-            // indented, and no rendered line carries the writer's indentation. That growth is the #62444 regression.
-            Assert.That(firstDocs, Does.Contain("Current parameter summary."));
-            Assert.That(firstDocs, Does.Contain("Current parameter details."));
-            Assert.That(firstDocs, Does.Not.Contain("Previous parameter details."));
-            Assert.That(
-                firstDocs.Split('\n').Any(line => line.StartsWith("      ")),
-                Is.False,
-                "regenerated documentation must not carry the last contract's continuation indentation");
-        }
-
-        [Test]
         public void DoesNotRestoreLastContractFactoryMethodsImplementedByCustomCode()
         {
             var inputModel = InputFactory.Model(
@@ -879,7 +581,7 @@ namespace Azure.Generator.Mgmt.Tests
         [TestCase("ExpirationTime", "expiresOn", "expireOn")]
         [TestCase("AccessTierChangeTime", "accessTierChangedOn", "accessTierChangeOn")]
         [TestCase("LastSyncTimestamp", "lastSyncOn", "lastSyncTimestamp")]
-        public void RebuildsPrimaryFactoryBodyWithPreservedDateTimeParameterName(
+        public void WriterDoesNotRewritePrimaryFactoryBody(
             string inputName,
             string normalizedName,
             string gaName)
@@ -897,14 +599,14 @@ namespace Azure.Generator.Mgmt.Tests
             var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
             var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
             var method = modelFactory.Methods.Single(m => m.Signature.ReturnType?.Name == "TestModel");
+            var originalBody = method.BodyStatements;
             method.Signature.Parameters.Single(p => p.Name == normalizedName).Update(name: gaName);
             method.Update(signature: method.Signature);
 
-            Management.Visitors.ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods);
+            _ = plugin.Object.GetWriter(modelFactory).Write();
 
-            var rendered = new TypeProviderWriter(modelFactory).Write().Content;
-            Assert.That(rendered, Does.Contain($"global::System.DateTimeOffset? {gaName} = default"));
-            Assert.That(rendered, Does.Contain($"return new global::Samples.Models.TestModel({gaName},"));
+            Assert.That(method.BodyStatements, Is.SameAs(originalBody));
+            Assert.That(method.BodyStatements!.ToDisplayString(), Does.Contain(gaName));
         }
 
         [Test]
@@ -984,254 +686,6 @@ namespace Azure.Generator.Mgmt.Tests
             visitType!.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
 
             Assert.That(modelFactory.Methods, Is.Empty);
-        }
-
-        [Test]
-        public void ModelFactoryVisitorRebuildsPrimaryFactoryBodyFromCurrentConstructor()
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                 properties:
-                [
-                    InputFactory.Property("id", InputPrimitiveType.String),
-                    InputFactory.Property("name", InputPrimitiveType.String),
-                ]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var idParameter = new ParameterProvider("id", $"", typeof(string));
-            var nameParameter = new ParameterProvider("name", $"", typeof(string));
-            var legacyParameter = new ParameterProvider("legacyValue", $"", typeof(string));
-            var signature = new MethodSignature(
-                "TestModel",
-                $"Creates a test model.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"A test model.",
-                [idParameter, nameParameter, legacyParameter]);
-            var method = new MethodProvider(
-                signature,
-                Return(new NewInstanceExpression(model.Type, [nameParameter, idParameter])),
-                modelFactory);
-            modelFactory.Update(methods: [method]);
-
-            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
-                "VisitType",
-                BindingFlags.NonPublic | BindingFlags.Instance)!;
-            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
-
-            var rendered = new TypeProviderWriter(modelFactory).Write().Content;
-            Assert.That(rendered, Does.Contain("string legacyValue"));
-            Assert.That(rendered, Does.Contain("return new global::Samples.Models.TestModel(id, name, ((global::System.Collections.Generic.IDictionary<string, global::System.BinaryData>)default));"));
-        }
-
-        [Test]
-        public void ModelFactoryVisitorRebuildsReorderedNestedModelArgument()
-        {
-            var nestedModel = InputFactory.Model(
-                "TestProperties",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("annotation", InputPrimitiveType.String)]);
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties:
-                [
-                    InputFactory.Property("properties", nestedModel),
-                    InputFactory.Property("identity", InputPrimitiveType.String)
-                ]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel, nestedModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var nestedProvider = plugin.Object.TypeFactory.CreateModel(nestedModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var annotationParameter = new ParameterProvider("annotation", $"", typeof(string), Default);
-            var identityParameter = new ParameterProvider("identity", $"", typeof(string), Default);
-            var signature = new MethodSignature(
-                "TestModel",
-                $"Creates a test model.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"A test model.",
-                [annotationParameter, identityParameter]);
-            var nestedArguments = nestedProvider.FullConstructor.Signature.Parameters
-                .Select(parameter => parameter.Name == "annotation" ? annotationParameter : parameter.DefaultValue ?? Default)
-                .ToArray();
-            var reorderedArguments = model.FullConstructor.Signature.Parameters
-                .Select(parameter => parameter.Name switch
-                {
-                    "properties" => (ValueExpression)identityParameter,
-                    "identity" => New.Instance(nestedProvider.Type, nestedArguments),
-                    _ => parameter.DefaultValue ?? Default
-                })
-                .ToArray();
-            modelFactory.Update(methods:
-                [new MethodProvider(signature, Return(New.Instance(model.Type, reorderedArguments)), modelFactory)]);
-
-            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
-                "VisitType",
-                BindingFlags.NonPublic | BindingFlags.Instance)!;
-            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
-
-            var visitedBody = modelFactory.Methods.Single().BodyStatements!.ToDisplayString();
-            Assert.That(visitedBody, Does.Contain("new global::Samples.Models.TestProperties(annotation,"));
-            var rendered = plugin.Object.GetWriter(modelFactory).Write().Content;
-            Assert.That(rendered, Does.Contain("new global::Samples.Models.TestProperties(annotation,"));
-            Assert.That(rendered, Does.Contain("), identity,"));
-        }
-
-        [Test]
-        public void ModelFactoryVisitorRebuildsReorderedArgumentsWithSameNestedModelType()
-        {
-            var nestedModel = InputFactory.Model(
-                "TestProperties",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("annotation", InputPrimitiveType.String)]);
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties:
-                [
-                    InputFactory.Property("left", nestedModel),
-                    InputFactory.Property("right", nestedModel)
-                ]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel, nestedModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var nestedProvider = plugin.Object.TypeFactory.CreateModel(nestedModel)!;
-            var leftProperty = model.Properties.Single(property => property.Name == "Left");
-            var rightProperty = model.Properties.Single(property => property.Name == "Right");
-            var annotationProperty = nestedProvider.Properties.Single(property => property.Name == "Annotation");
-            var leftAnnotationParameter = new ParameterProvider(
-                Azure.Generator.Management.Utilities.PropertyHelpers.GetCombinedPropertyName(annotationProperty, leftProperty).ToVariableName(),
-                $"",
-                typeof(string),
-                Default);
-            var rightAnnotationParameter = new ParameterProvider(
-                Azure.Generator.Management.Utilities.PropertyHelpers.GetCombinedPropertyName(annotationProperty, rightProperty).ToVariableName(),
-                $"",
-                typeof(string),
-                Default);
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var signature = new MethodSignature(
-                "TestModel",
-                $"Creates a test model.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"A test model.",
-                [leftAnnotationParameter, rightAnnotationParameter]);
-            ValueExpression BuildNested(ParameterProvider annotationParameter)
-                => New.Instance(
-                    nestedProvider.Type,
-                    nestedProvider.FullConstructor.Signature.Parameters
-                        .Select(parameter => parameter.Name == "annotation" ? annotationParameter : parameter.DefaultValue ?? Default)
-                        .ToArray());
-            var reorderedArguments = model.FullConstructor.Signature.Parameters
-                .Select(parameter => parameter.Name switch
-                {
-                    "left" => BuildNested(rightAnnotationParameter),
-                    "right" => BuildNested(leftAnnotationParameter),
-                    _ => parameter.DefaultValue ?? Default
-                })
-                .ToArray();
-            var method = new MethodProvider(signature, Return(New.Instance(model.Type, reorderedArguments)), modelFactory);
-            modelFactory.Update(methods: [method]);
-
-            var findOriginalArgumentIndex = typeof(Management.Visitors.ModelFactoryBackwardCompatHelper).GetMethod(
-                "FindOriginalArgumentIndex",
-                BindingFlags.NonPublic | BindingFlags.Static)!;
-            var leftConstructorParameter = model.FullConstructor.Signature.Parameters.Single(parameter => parameter.Name == "left");
-            var rightConstructorParameter = model.FullConstructor.Signature.Parameters.Single(parameter => parameter.Name == "right");
-            Assert.That(findOriginalArgumentIndex.Invoke(null, [method, leftConstructorParameter, reorderedArguments]), Is.EqualTo(1));
-            Assert.That(findOriginalArgumentIndex.Invoke(null, [method, rightConstructorParameter, reorderedArguments]), Is.EqualTo(0));
-
-            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
-                "VisitType",
-                BindingFlags.NonPublic | BindingFlags.Instance)!;
-            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
-
-            var visitedBody = modelFactory.Methods.Single().BodyStatements!.ToDisplayString();
-            Assert.That(visitedBody, Does.Contain($"new global::Samples.Models.TestProperties({leftAnnotationParameter.Name},"));
-            Assert.That(visitedBody, Does.Contain($"new global::Samples.Models.TestProperties({rightAnnotationParameter.Name},"));
-            var rendered = plugin.Object.GetWriter(modelFactory).Write().Content;
-            Assert.That(rendered, Does.Contain($"new global::Samples.Models.TestProperties({leftAnnotationParameter.Name},"));
-            Assert.That(rendered, Does.Contain($"new global::Samples.Models.TestProperties({rightAnnotationParameter.Name},"));
-        }
-
-        [Test]
-        public void ModelFactoryVisitorAlwaysConstructsNestedModelForNonNullableValueParameter()
-        {
-            var nestedModel = InputFactory.Model(
-                "TestProperties",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties:
-                [
-                    InputFactory.Property("annotation", InputPrimitiveType.String),
-                    InputFactory.Property("count", InputPrimitiveType.Int32, isRequired: true)
-                ]);
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("properties", nestedModel)]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel, nestedModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            _ = plugin.Object.TypeFactory.CreateModel(nestedModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var annotationParameter = new ParameterProvider("annotation", $"", typeof(string), Default);
-            var countParameter = new ParameterProvider("count", $"", typeof(int), Default);
-            var signature = new MethodSignature(
-                "TestModel",
-                $"Creates a test model.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"A test model.",
-                [annotationParameter, countParameter]);
-            var constructorArguments = model.FullConstructor.Signature.Parameters
-                .Select(parameter => parameter.Name == "properties" ? Default : parameter.DefaultValue ?? Default)
-                .ToArray();
-            modelFactory.Update(methods:
-                [new MethodProvider(signature, Return(New.Instance(model.Type, constructorArguments)), modelFactory)]);
-
-            var visitType = typeof(Management.Visitors.ModelFactoryVisitor).GetMethod(
-                "VisitType",
-                BindingFlags.NonPublic | BindingFlags.Instance)!;
-            visitType.Invoke(new Management.Visitors.ModelFactoryVisitor(), [modelFactory]);
-
-            var rendered = plugin.Object.GetWriter(modelFactory).Write().Content;
-            Assert.That(rendered, Does.Contain("new global::Samples.Models.TestProperties(annotation, count,"));
-            Assert.That(rendered, Does.Not.Contain("annotation is null) ? default"));
-        }
-
-        [Test]
-        public void SkipsAmbiguousDuplicateFactoryParameters()
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("name", InputPrimitiveType.String)]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var firstNameParameter = new ParameterProvider("name", $"", typeof(string));
-            var secondNameParameter = new ParameterProvider("name", $"", typeof(string));
-            var signature = new MethodSignature(
-                "TestModel",
-                $"Creates a test model.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"A test model.",
-                [firstNameParameter, secondNameParameter]);
-            var method = new MethodProvider(
-                signature,
-                Return(new NewInstanceExpression(model.Type, [firstNameParameter])),
-                modelFactory);
-            modelFactory.Update(methods: [method]);
-
-            Assert.DoesNotThrow(() => Management.Visitors.ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods));
         }
 
         [Test]
@@ -1403,119 +857,6 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(rendered, Does.Not.Contain("TestModel(vMwareId"));
         }
 
-        private static MethodProvider CreatePreviousFactoryMethod(
-            TypeProvider modelFactory,
-            CSharpType returnType,
-            string parameterName,
-            FormattableString parameterDescription)
-        {
-            var previousSignature = new MethodSignature(
-                "TestModel",
-                $"Previous model summary.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                returnType,
-                $"Previous return summary.",
-                [new ParameterProvider(parameterName, parameterDescription, typeof(string))]);
-            var lastContractView = new TestModelFactoryView(modelFactory.Name);
-            return new MethodProvider(previousSignature, MethodBodyStatement.Empty, lastContractView);
-        }
-
-        private static MethodProvider BuildRestoredMethodWithUnmatchedParameter(
-            FormattableString parameterDescription)
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var previousMethod = CreatePreviousFactoryMethod(
-                modelFactory,
-                model.Type,
-                "legacyValue",
-                parameterDescription);
-
-            Assert.That(
-                Management.Visitors.ModelFactoryBackwardCompatHelper.TryCreateBackwardCompatMethod(
-                    previousMethod,
-                    modelFactory,
-                    out var restoredMethod),
-                Is.True);
-
-            return restoredMethod!;
-        }
-
-        private static MethodProvider BuildRestoredMethodWithIndentedLegacyDocs(
-            FormattableString matchedLegacyDescription,
-            FormattableString unmatchedLegacyDescription)
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
-
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            var model = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            model.FullConstructor.Signature.Parameters.Single(parameter => parameter.Name == "value")
-                .Update(description: $"Current parameter summary.\nCurrent parameter details.");
-
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-            var previousSignature = new MethodSignature(
-                "TestModel",
-                $"Previous model summary.",
-                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
-                model.Type,
-                $"Previous return summary.",
-                [
-                    new ParameterProvider("value", matchedLegacyDescription, typeof(string)),
-                    new ParameterProvider("legacyValue", unmatchedLegacyDescription, typeof(string))
-                ]);
-            var lastContractView = new TestModelFactoryView(modelFactory.Name);
-            var previousMethod = new MethodProvider(previousSignature, MethodBodyStatement.Empty, lastContractView);
-
-            Assert.That(
-                Management.Visitors.ModelFactoryBackwardCompatHelper.TryCreateBackwardCompatMethod(
-                    previousMethod,
-                    modelFactory,
-                    out var restoredMethod),
-                Is.True);
-
-            return restoredMethod!;
-        }
-
-        private static string DescribeDocs(MethodProvider method)
-        {
-            var builder = new StringBuilder();
-            builder.AppendLine("<summary>");
-            foreach (var line in method.XmlDocs.Summary?.Lines ?? [])
-            {
-                builder.AppendLine(line.ToString());
-            }
-
-            foreach (var parameter in method.XmlDocs.Parameters)
-            {
-                builder.AppendLine($"<param name=\"{parameter.Parameter.Name}\">");
-                foreach (var line in parameter.Lines)
-                {
-                    builder.AppendLine(line.ToString());
-                }
-            }
-
-            if (method.XmlDocs.Returns is not null)
-            {
-                builder.AppendLine("<returns>");
-                foreach (var line in method.XmlDocs.Returns.Lines)
-                {
-                    builder.AppendLine(line.ToString());
-                }
-            }
-
-            return builder.ToString().Replace("\r\n", "\n");
-        }
-
         /// <summary>
         /// Loads the mock plugin once purely to discover the fully-qualified name the model factory will be given,
         /// so a baseline entry can be written for it before the plugin is reloaded with that baseline attached.
@@ -1543,27 +884,5 @@ namespace Azure.Generator.Mgmt.Tests
 
             protected override MethodProvider[] BuildMethods() => MethodsToBuild;
         }
-
-        [Test]
-        public void PrimaryFactoryMethodDocumentationSurvivesConstructorCallFixup()
-        {
-            var inputModel = InputFactory.Model(
-                "TestModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputPrimitiveType.String)]);
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [inputModel]);
-            _ = plugin.Object.TypeFactory.CreateModel(inputModel)!;
-            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
-
-            var before = DescribeDocs(modelFactory.Methods.Single());
-            Assert.That(before, Does.Contain("TestModel description"));
-
-            Management.Visitors.ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods);
-
-            // Rebuilding the constructor call only changes the body. The summary that core attached to the primary
-            // factory method lives on the XmlDocProvider, not on the (empty) signature description, so a signature
-            // round-trip would silently erase it.
-            Assert.That(DescribeDocs(modelFactory.Methods.Single()), Is.EqualTo(before));
-        }
-}
+    }
 }

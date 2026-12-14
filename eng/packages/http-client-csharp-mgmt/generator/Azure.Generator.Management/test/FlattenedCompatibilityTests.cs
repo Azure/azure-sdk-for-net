@@ -101,7 +101,11 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(factory.GetParameters().Select(p => p.Name), Is.EquivalentTo(new[] { "items", "status", "label", "count" }));
             var args = factory.GetParameters().Select(p => p.Name switch
             {
-                "items" => (object)new[] { "one" }, "label" => "caller", "count" => 7, "status" => "ready", _ => null
+                "items" => (object)new[] { "one" },
+                "label" => "caller",
+                "count" => 7,
+                "status" => "ready",
+                _ => null
             }).ToArray();
             var instance = factory.Invoke(null, args)!;
             Assert.That(type.GetProperty("Label")!.GetValue(instance), Is.EqualTo("caller"));
@@ -1143,12 +1147,6 @@ namespace Azure.Generator.Mgmt.Tests
             ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
             var linked = factory.Methods.Single(method => ModelFactoryVisitor.HasSameCSharpSignature(method.Signature, signature));
             var linkedBody = linked.BodyStatements;
-            if (!changedToArray)
-            {
-                ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(factory.Methods);
-                ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(factory.Methods);
-                Assert.That(linked.BodyStatements, Is.SameAs(linkedBody), "MPG must leave the complete upstream nested path body unchanged.");
-            }
             _ = plugin.Object.GetWriter(factory).Write();
 
             var messages = Encoding.UTF8.GetString(diagnostics.ToArray());
@@ -1541,6 +1539,9 @@ namespace Azure.Generator.Mgmt.Tests
         [TestCase("missing-selection")]
         [TestCase("alias")]
         [TestCase("unknown-expression")]
+        [TestCase("object-initializer")]
+        [TestCase("nested-unknown-expression")]
+        [TestCase("scoped-expression")]
         public void HistoricalFactoryValidationRespectsExemptionsAndUnknownEvidence(string resolution)
             => AssertHistoricalFactoryValue(true, true, resolution);
 
@@ -1697,6 +1698,24 @@ namespace Azure.Generator.Mgmt.Tests
             {
                 compatibility.Update(bodyStatements: Return(new TernaryConditionalExpression(True, Default, Default)));
             }
+            if (resolution == "object-initializer")
+            {
+                var legacy = compatibility.Signature.Parameters.Single(p => p.Name == "managedByResourceId");
+                compatibility.Update(bodyStatements: Return(new NewInstanceExpression(model.Type, [],
+                    new ObjectInitializerExpression(new Dictionary<ValueExpression, ValueExpression>
+                    {
+                        [new MemberExpression(null, "SizeGiB")] = compatibility.Signature.Parameters.Single(p => p.Name == "sizeGiB"),
+                        [new MemberExpression(null, "ManagedBy")] = new InvokeMethodExpression(null, "RestoreManagedBy", [legacy])
+                    }))));
+            }
+            if (resolution is "nested-unknown-expression" or "scoped-expression")
+            {
+                var legacy = compatibility.Signature.Parameters.Single(p => p.Name == "managedByResourceId");
+                ValueExpression argument = resolution == "nested-unknown-expression"
+                    ? new FormattableStringExpression("{0}", [legacy]) : legacy.As<string>();
+                compatibility.Update(bodyStatements: Return(new InvokeMethodExpression(null, "RestoreVolumePatch",
+                    [compatibility.Signature.Parameters.Single(p => p.Name == "sizeGiB"), argument])));
+            }
             var writtenFactory = plugin.Object.GetWriter(factory).Write().Content;
             var shouldSkip = historicallyConsumed && resolution is null or "safe-sibling" or "multiple-losses";
             Assert.That(factory.Methods.Contains(compatibility), Is.EqualTo(!shouldSkip),
@@ -1712,7 +1731,8 @@ namespace Azure.Generator.Mgmt.Tests
             }
             if (laterUnsafe is not null)
             {
-                Assert.That(factory.Methods, Does.Not.Contain(laterUnsafe), "The outer loop must continue past the first unsafe overload.");
+                Assert.That(factory.Methods, Does.Not.Contain(laterUnsafe),
+                    "The outer loop must continue past the first unsafe overload.");
                 Assert.That(writtenFactory, Does.Not.Contain("managedByTenantId"));
             }
             Assert.That(writtenFactory, shouldSkip ? Does.Not.Contain("managedByResourceId") : Does.Contain("managedByResourceId"));
@@ -1826,7 +1846,9 @@ namespace Azure.Generator.Mgmt.Tests
                 InputFactory.Property("count", InputPrimitiveType.Int64, isRequired: true),
                 InputFactory.Property("tags", InputFactory.Array(InputPrimitiveType.String))
             ]);
-            var input = InputFactory.Model("PolicyModel", properties: [InputFactory.Property("properties", properties)]);
+            var wrapper = InputFactory.Property("properties", properties);
+            Flatten(wrapper);
+            var input = InputFactory.Model("PolicyModel", properties: [wrapper]);
             var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, properties]);
             var model = plugin.Object.TypeFactory.CreateModel(input)!;
             var inner = plugin.Object.TypeFactory.CreateModel(properties)!;
@@ -1846,7 +1868,8 @@ namespace Azure.Generator.Mgmt.Tests
             using var diagnostics = CaptureDiagnostics(plugin);
             _ = plugin.Object.GetWriter(factory).Write();
             Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
-            var body = factory.Methods.Single(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod).BodyStatements!.ToDisplayString();
+            var body = factory.Methods.Single(method =>
+                method.Signature.Parameters.Any(parameter => parameter.Name == "legacyTimestamp")).BodyStatements!.ToDisplayString();
             Assert.That(body, Does.Contain("legacyTimestamp"));
             Assert.That(body, Does.Contain("count.GetValueOrDefault()"));
             Assert.That(body, Does.Contain("ToList()"));
