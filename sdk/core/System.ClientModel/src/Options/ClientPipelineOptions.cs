@@ -154,10 +154,12 @@ public class ClientPipelineOptions
     /// added to these options.
     /// </summary>
     /// <remarks>
-    /// Clients call this method once, when they're constructed, and use the returned options for every operation.
-    /// It returns <c>false</c> when no proxies were added, so a client without proxies can keep using shared options.
-    /// Each call returns a new instance with the proxies in the order they were added; proxies added to these options
-    /// afterward don't affect it.
+    /// A client calls this method once, when it's constructed, and uses the returned options for all of its operations.
+    /// The options can be shared by concurrent operations, so the client doesn't need to call this method again. When
+    /// proxies were added, it returns <c>true</c> and a new instance with the proxies in the order they were added;
+    /// proxies added to these options afterward don't affect that instance. When no proxies were added, it returns
+    /// <c>false</c>, and the client can keep using the static options it shares with other clients instead of creating
+    /// its own.
     /// </remarks>
     /// <param name="format">The format of the new options. Generated clients pass <c>"W"</c>, the wire format.</param>
     /// <param name="options">When this method returns <c>true</c>, the new options; otherwise, <c>null</c>.</param>

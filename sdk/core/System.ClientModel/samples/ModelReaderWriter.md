@@ -69,7 +69,7 @@ clientOptions.AddProxy(new OutputModelProxy());
 // Pass clientOptions to the generated client constructor.
 ```
 
-The client applies these proxies when it's constructed: it calls `TryCreateModelReaderWriterOptions` once and uses the returned options for every operation, including request bodies. When no proxies were added, the method returns `false`, so the client keeps its shared options:
+A client applies these proxies when it's constructed: it calls `TryCreateModelReaderWriterOptions` once and uses the returned options for all of its operations, including request bodies. Clients that don't call it, such as clients generated before it was added, ignore the proxies. When no proxies were added, the method returns `false`, and the client keeps using the static options it shares with other clients:
 
 ```C# Snippet:Readme_ClientOptions_TryCreate
 public class ModelProxyClient
@@ -88,10 +88,6 @@ public class ModelProxyClient
     public BinaryData Write(OutputModel model) => ModelReaderWriter.Write(model, _modelReaderWriterOptions);
 }
 ```
-
-Generated clients do this in their constructors; support in published generated clients requires the separate generator change. An Azure client that installs its own proxy internally needs no additional customer registration.
-
-The direct `ModelReaderWriterOptions` examples below are for standalone model serialization rather than client construction.
 
 ### Unconditional Proxy
 
