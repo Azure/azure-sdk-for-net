@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.AI.Discovery
 {
-    /// <summary> Paged collection of Conversation items. </summary>
-    public partial class PagedConversation
+    /// <summary> Paged collection of Operation items. </summary>
+    public partial class PagedWorkspaceOperation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedConversation"/>. </summary>
-        /// <param name="value"> The Conversation items on this page. </param>
-        internal PagedConversation(IEnumerable<DiscoveryConversation> value)
+        /// <summary> Initializes a new instance of <see cref="PagedWorkspaceOperation"/>. </summary>
+        /// <param name="value"> The Operation items on this page. </param>
+        internal PagedWorkspaceOperation(IEnumerable<WorkspaceOperation> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedConversation"/>. </summary>
-        /// <param name="value"> The Conversation items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedWorkspaceOperation"/>. </summary>
+        /// <param name="value"> The Operation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedConversation(IList<DiscoveryConversation> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedWorkspaceOperation(IList<WorkspaceOperation> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Conversation items on this page. </summary>
-        public IList<DiscoveryConversation> Value { get; }
+        /// <summary> The Operation items on this page. </summary>
+        public IList<WorkspaceOperation> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }
