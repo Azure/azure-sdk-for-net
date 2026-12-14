@@ -18,30 +18,30 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkFabricRefreshConfigurationContent"/>. </summary>
-        /// <param name="generateBaseConfiguration"> Indicates if base configuration needs to be generated afresh. </param>
+        /// <param name="baseConfigurationGenerationState"> Indicates if base configuration needs to be generated afresh. </param>
         /// <param name="configurationRegenerationType"> Type of configuration regeneration to be performed. </param>
-        public NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState generateBaseConfiguration, NetworkFabricConfigurationRegenerationType configurationRegenerationType)
+        public NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState baseConfigurationGenerationState, NetworkFabricConfigurationRegenerationType configurationRegenerationType)
         {
-            GenerateBaseConfiguration = generateBaseConfiguration;
+            BaseConfigurationGenerationState = baseConfigurationGenerationState;
             ConfigurationRegenerationType = configurationRegenerationType;
             DeviceTypes = new ChangeTrackingList<NetworkFabricRefreshDeviceType>();
         }
 
         /// <summary> Initializes a new instance of <see cref="NetworkFabricRefreshConfigurationContent"/>. </summary>
-        /// <param name="generateBaseConfiguration"> Indicates if base configuration needs to be generated afresh. </param>
+        /// <param name="baseConfigurationGenerationState"> Indicates if base configuration needs to be generated afresh. </param>
         /// <param name="configurationRegenerationType"> Type of configuration regeneration to be performed. </param>
         /// <param name="deviceTypes"> The types of devices for which the configuration needs to be refreshed. If not provided, configuration will be refreshed for all device types. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState generateBaseConfiguration, NetworkFabricConfigurationRegenerationType configurationRegenerationType, IList<NetworkFabricRefreshDeviceType> deviceTypes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState baseConfigurationGenerationState, NetworkFabricConfigurationRegenerationType configurationRegenerationType, IList<NetworkFabricRefreshDeviceType> deviceTypes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            GenerateBaseConfiguration = generateBaseConfiguration;
+            BaseConfigurationGenerationState = baseConfigurationGenerationState;
             ConfigurationRegenerationType = configurationRegenerationType;
             DeviceTypes = deviceTypes;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates if base configuration needs to be generated afresh. </summary>
-        public NetworkFabricBaseConfigurationGenerationState GenerateBaseConfiguration { get; }
+        public NetworkFabricBaseConfigurationGenerationState BaseConfigurationGenerationState { get; }
 
         /// <summary> Type of configuration regeneration to be performed. </summary>
         public NetworkFabricConfigurationRegenerationType ConfigurationRegenerationType { get; }

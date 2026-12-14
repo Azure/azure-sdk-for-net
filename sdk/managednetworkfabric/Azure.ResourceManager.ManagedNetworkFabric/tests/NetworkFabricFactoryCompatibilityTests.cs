@@ -86,19 +86,26 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Tests
         [Test]
         public void ReloadConfigurationOverloadsAreUnambiguous()
         {
+            // Compile-time guard: the single-argument GA call shapes fail with CS0121 if an optional-body overload is regenerated.
+            Func<NetworkFabricResource, WaitUntil, Task<ArmOperation<NetworkFabricOperationStatusResult>>> asyncGa =
+                (resource, waitUntil) => resource.ReloadConfigurationAsync(waitUntil);
             Func<NetworkFabricResource, WaitUntil, CancellationToken, Task<ArmOperation<NetworkFabricOperationStatusResult>>> asyncNoBody =
                 (resource, waitUntil, ct) => resource.ReloadConfigurationAsync(waitUntil, ct);
-            Func<NetworkFabricResource, WaitUntil, NetworkFabricRefreshConfigurationContent, CancellationToken, Task<ArmOperation<NetworkFabricOperationStatusResult>>> asyncWithBody =
+            Func<NetworkFabricResource, WaitUntil, NetworkFabricRefreshConfigurationContent, Task<ArmOperation<NetworkFabricOperationStatusResult>>> asyncWithBody =
+                (resource, waitUntil, content) => resource.ReloadConfigurationAsync(waitUntil, content);
+            Func<NetworkFabricResource, WaitUntil, NetworkFabricRefreshConfigurationContent, CancellationToken, Task<ArmOperation<NetworkFabricOperationStatusResult>>> asyncWithBodyAndToken =
                 (resource, waitUntil, content, ct) => resource.ReloadConfigurationAsync(waitUntil, content, ct);
+
+            Func<NetworkFabricResource, WaitUntil, ArmOperation<NetworkFabricOperationStatusResult>> syncGa =
+                (resource, waitUntil) => resource.ReloadConfiguration(waitUntil);
             Func<NetworkFabricResource, WaitUntil, CancellationToken, ArmOperation<NetworkFabricOperationStatusResult>> syncNoBody =
                 (resource, waitUntil, ct) => resource.ReloadConfiguration(waitUntil, ct);
-            Func<NetworkFabricResource, WaitUntil, NetworkFabricRefreshConfigurationContent, CancellationToken, ArmOperation<NetworkFabricOperationStatusResult>> syncWithBody =
+            Func<NetworkFabricResource, WaitUntil, NetworkFabricRefreshConfigurationContent, ArmOperation<NetworkFabricOperationStatusResult>> syncWithBody =
+                (resource, waitUntil, content) => resource.ReloadConfiguration(waitUntil, content);
+            Func<NetworkFabricResource, WaitUntil, NetworkFabricRefreshConfigurationContent, CancellationToken, ArmOperation<NetworkFabricOperationStatusResult>> syncWithBodyAndToken =
                 (resource, waitUntil, content, ct) => resource.ReloadConfiguration(waitUntil, content, ct);
 
-            Assert.That(asyncNoBody, Is.Not.Null);
-            Assert.That(asyncWithBody, Is.Not.Null);
-            Assert.That(syncNoBody, Is.Not.Null);
-            Assert.That(syncWithBody, Is.Not.Null);
+            _ = (asyncGa, asyncNoBody, asyncWithBody, asyncWithBodyAndToken, syncGa, syncNoBody, syncWithBody, syncWithBodyAndToken);
         }
     }
 }

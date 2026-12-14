@@ -3370,15 +3370,15 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Refresh configuration request properties. </summary>
-        /// <param name="generateBaseConfiguration"> Indicates if base configuration needs to be generated afresh. </param>
+        /// <param name="baseConfigurationGenerationState"> Indicates if base configuration needs to be generated afresh. </param>
         /// <param name="configurationRegenerationType"> Type of configuration regeneration to be performed. </param>
         /// <param name="deviceTypes"> The types of devices for which the configuration needs to be refreshed. If not provided, configuration will be refreshed for all device types. </param>
         /// <returns> A new <see cref="Models.NetworkFabricRefreshConfigurationContent"/> instance for mocking. </returns>
-        public static NetworkFabricRefreshConfigurationContent NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState generateBaseConfiguration = default, NetworkFabricConfigurationRegenerationType configurationRegenerationType = default, IEnumerable<NetworkFabricRefreshDeviceType> deviceTypes = default)
+        public static NetworkFabricRefreshConfigurationContent NetworkFabricRefreshConfigurationContent(NetworkFabricBaseConfigurationGenerationState baseConfigurationGenerationState = default, NetworkFabricConfigurationRegenerationType configurationRegenerationType = default, IEnumerable<NetworkFabricRefreshDeviceType> deviceTypes = default)
         {
             deviceTypes ??= new ChangeTrackingList<NetworkFabricRefreshDeviceType>();
 
-            return new NetworkFabricRefreshConfigurationContent(generateBaseConfiguration, configurationRegenerationType, (deviceTypes ?? new ChangeTrackingList<NetworkFabricRefreshDeviceType>()).ToList(), default);
+            return new NetworkFabricRefreshConfigurationContent(baseConfigurationGenerationState, configurationRegenerationType, (deviceTypes ?? new ChangeTrackingList<NetworkFabricRefreshDeviceType>()).ToList(), default);
         }
 
         /// <summary> Validation configuration properties. </summary>

@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 throw new FormatException($"The model {nameof(NetworkFabricRefreshConfigurationContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("generateBaseConfiguration"u8);
-            writer.WriteStringValue(GenerateBaseConfiguration.ToString());
+            writer.WriteStringValue(BaseConfigurationGenerationState.ToString());
             writer.WritePropertyName("configurationRegenerationType"u8);
             writer.WriteStringValue(ConfigurationRegenerationType.ToString());
             if (Optional.IsCollectionDefined(DeviceTypes))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 return null;
             }
-            NetworkFabricBaseConfigurationGenerationState generateBaseConfiguration = default;
+            NetworkFabricBaseConfigurationGenerationState baseConfigurationGenerationState = default;
             NetworkFabricConfigurationRegenerationType configurationRegenerationType = default;
             IList<NetworkFabricRefreshDeviceType> deviceTypes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             {
                 if (prop.NameEquals("generateBaseConfiguration"u8))
                 {
-                    generateBaseConfiguration = new NetworkFabricBaseConfigurationGenerationState(prop.Value.GetString());
+                    baseConfigurationGenerationState = new NetworkFabricBaseConfigurationGenerationState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("configurationRegenerationType"u8))
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetworkFabricRefreshConfigurationContent(generateBaseConfiguration, configurationRegenerationType, deviceTypes ?? new ChangeTrackingList<NetworkFabricRefreshDeviceType>(), additionalBinaryDataProperties);
+            return new NetworkFabricRefreshConfigurationContent(baseConfigurationGenerationState, configurationRegenerationType, deviceTypes ?? new ChangeTrackingList<NetworkFabricRefreshDeviceType>(), additionalBinaryDataProperties);
         }
     }
 }
