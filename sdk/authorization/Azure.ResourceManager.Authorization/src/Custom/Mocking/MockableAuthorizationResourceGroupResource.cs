@@ -109,9 +109,10 @@ namespace Azure.ResourceManager.Authorization.Mocking
         private string BuildResourceScope(string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName)
         {
             string trimmedParentPath = parentResourcePath.Trim('/');
+            // The generated request builder adds the separator before the scope.
             return string.IsNullOrEmpty(trimmedParentPath)
-                ? $"/subscriptions/{Uri.EscapeDataString(Id.SubscriptionId)}/resourceGroups/{Uri.EscapeDataString(Id.ResourceGroupName)}/providers/{resourceProviderNamespace}/{resourceType}/{Uri.EscapeDataString(resourceName)}"
-                : $"/subscriptions/{Uri.EscapeDataString(Id.SubscriptionId)}/resourceGroups/{Uri.EscapeDataString(Id.ResourceGroupName)}/providers/{resourceProviderNamespace}/{trimmedParentPath}/{resourceType}/{Uri.EscapeDataString(resourceName)}";
+                ? $"subscriptions/{Uri.EscapeDataString(Id.SubscriptionId)}/resourceGroups/{Uri.EscapeDataString(Id.ResourceGroupName)}/providers/{resourceProviderNamespace}/{resourceType}/{Uri.EscapeDataString(resourceName)}"
+                : $"subscriptions/{Uri.EscapeDataString(Id.SubscriptionId)}/resourceGroups/{Uri.EscapeDataString(Id.ResourceGroupName)}/providers/{resourceProviderNamespace}/{trimmedParentPath}/{resourceType}/{Uri.EscapeDataString(resourceName)}";
         }
     }
 }
