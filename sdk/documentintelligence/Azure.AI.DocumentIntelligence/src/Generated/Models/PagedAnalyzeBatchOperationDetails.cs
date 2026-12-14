@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.AI.DocumentIntelligence
 {
     /// <summary> Paged collection of AnalyzeBatchOperation items. </summary>
-    internal partial class PagedAnalyzeBatchOperation
+    internal partial class PagedAnalyzeBatchOperationDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeBatchOperation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeBatchOperationDetails"/>. </summary>
         /// <param name="value"> The AnalyzeBatchOperation items on this page. </param>
-        internal PagedAnalyzeBatchOperation(IEnumerable<AnalyzeBatchOperationDetails> value)
+        internal PagedAnalyzeBatchOperationDetails(IEnumerable<AnalyzeBatchOperationDetails> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeBatchOperation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeBatchOperationDetails"/>. </summary>
         /// <param name="value"> The AnalyzeBatchOperation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedAnalyzeBatchOperation(IList<AnalyzeBatchOperationDetails> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedAnalyzeBatchOperationDetails(IList<AnalyzeBatchOperationDetails> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

@@ -11,66 +11,66 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
 
-namespace Azure.AI.DocumentIntelligence
+namespace Azure.AI.Discovery
 {
-    /// <summary> Paged collection of AnalyzeBatchOperation items. </summary>
-    internal partial class PagedAnalyzeBatchOperation : IJsonModel<PagedAnalyzeBatchOperation>
+    /// <summary> Paged collection of Task items. </summary>
+    internal partial class PagedDiscoveryTask : IJsonModel<PagedDiscoveryTask>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeBatchOperation"/> for deserialization. </summary>
-        internal PagedAnalyzeBatchOperation()
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryTask"/> for deserialization. </summary>
+        internal PagedDiscoveryTask()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedAnalyzeBatchOperation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedDiscoveryTask PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeBatchOperation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedAnalyzeBatchOperation(document.RootElement, options);
+                        return DeserializePagedDiscoveryTask(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedAnalyzeBatchOperation)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDiscoveryTask)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeBatchOperation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureAIDocumentIntelligenceContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureAIDiscoveryContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedAnalyzeBatchOperation)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDiscoveryTask)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedAnalyzeBatchOperation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDiscoveryTask>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedAnalyzeBatchOperation IPersistableModel<PagedAnalyzeBatchOperation>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDiscoveryTask IPersistableModel<PagedDiscoveryTask>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedAnalyzeBatchOperation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedDiscoveryTask>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedAnalyzeBatchOperation"/> from. </param>
-        public static explicit operator PagedAnalyzeBatchOperation(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryTask"/> from. </param>
+        public static explicit operator PagedDiscoveryTask(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedAnalyzeBatchOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedDiscoveryTask(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedAnalyzeBatchOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedDiscoveryTask>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeBatchOperation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedAnalyzeBatchOperation)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDiscoveryTask)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (AnalyzeBatchOperationDetails item in Value)
+            foreach (DiscoveryTask item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedAnalyzeBatchOperation IJsonModel<PagedAnalyzeBatchOperation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDiscoveryTask IJsonModel<PagedDiscoveryTask>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedAnalyzeBatchOperation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedDiscoveryTask JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedAnalyzeBatchOperation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTask>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedAnalyzeBatchOperation)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDiscoveryTask)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedAnalyzeBatchOperation(document.RootElement, options);
+            return DeserializePagedDiscoveryTask(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedAnalyzeBatchOperation DeserializePagedAnalyzeBatchOperation(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedDiscoveryTask DeserializePagedDiscoveryTask(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<AnalyzeBatchOperationDetails> value = default;
+            IList<DiscoveryTask> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<AnalyzeBatchOperationDetails> array = new List<AnalyzeBatchOperationDetails>();
+                    List<DiscoveryTask> array = new List<DiscoveryTask>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeBatchOperationDetails.DeserializeAnalyzeBatchOperationDetails(item, options));
+                        array.Add(DiscoveryTask.DeserializeDiscoveryTask(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.AI.DocumentIntelligence
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedAnalyzeBatchOperation(value ?? new ChangeTrackingList<AnalyzeBatchOperationDetails>(), nextLink, additionalBinaryDataProperties);
+            return new PagedDiscoveryTask(value ?? new ChangeTrackingList<DiscoveryTask>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
