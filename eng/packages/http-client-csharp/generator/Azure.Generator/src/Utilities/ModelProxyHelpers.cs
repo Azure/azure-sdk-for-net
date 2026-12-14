@@ -22,22 +22,18 @@ namespace Azure.Generator.Utilities
         public static string FromResponseMethodName
             => $"From{AzureClientGenerator.Instance.TypeFactory.ClientResponseApi.ClientResponseType.Name}";
 
-        public static bool SupportsModelProxies
-            => AzureClientGenerator.Instance.TypeFactory.ClientPipelineApi.ClientPipelineOptionsSupportsModelProxies;
-
         /// <summary>
         /// Gets whether the model generates <c>FromResponse(Response, ModelReaderWriterOptions)</c>, which clients use instead
         /// of the explicit cast operator so the proxies configured on the client options apply.
         /// </summary>
         public static bool HasFromResponseWithOptions(TypeProvider? model)
-            => SupportsModelProxies
+            => AzureClientGenerator.Instance.TypeFactory.ClientPipelineApi.ClientPipelineOptionsSupportsModelProxies
                 && model is ModelProvider
                 && model.SerializationProviders.SelectMany(p => p.Methods).Any(IsFromResponseWithOptions);
 
         /// <inheritdoc cref="HasFromResponseWithOptions(TypeProvider?)"/>
         public static bool HasFromResponseWithOptions(CSharpType type)
-            => SupportsModelProxies
-                && AzureClientGenerator.Instance.TypeFactory.CSharpTypeMap.TryGetValue(type, out var provider)
+            => AzureClientGenerator.Instance.TypeFactory.CSharpTypeMap.TryGetValue(type, out var provider)
                 && HasFromResponseWithOptions(provider);
 
         // Model.FromResponse(response, options)

@@ -193,16 +193,10 @@ namespace Azure.Generator.Tests.Providers.ClientProviders
         {
             var clientProvider = new ClientProvider(_testClient);
 
-            // The field initializer keeps the shared wire options for the mocking constructor and custom constructors.
-            Assert.IsNotNull(clientProvider.ModelReaderWriterOptionsField);
-            Assert.AreEqual("_modelReaderWriterOptions", clientProvider.ModelReaderWriterOptionsField!.Name);
-
-            // The constructor that builds the pipeline creates the options from the proxies added to the client options.
-            var pipelineConstructor = clientProvider.Constructors
-                .Single(c => c.BodyStatements?.ToDisplayString().Contains("Pipeline = ") == true);
-            StringAssert.Contains(
-                "_modelReaderWriterOptions = options.ToWireOptions();",
-                pipelineConstructor.BodyStatements!.ToDisplayString());
+            // The field initializer keeps the shared wire options for the mocking constructor and custom constructors, and the
+            // constructor that builds the pipeline creates the options from the proxies added to the client options.
+            var file = new TypeProviderWriter(clientProvider).Write();
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
 
             // ToWireOptions extends Azure.Core's ClientOptions, which provides TryCreateModelReaderWriterOptions.
             var toWireOptions = new ModelSerializationExtensionsDefinition().Methods

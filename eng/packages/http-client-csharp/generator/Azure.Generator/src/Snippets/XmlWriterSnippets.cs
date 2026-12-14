@@ -27,5 +27,8 @@ namespace Azure.Generator.Snippets
 
         public static MethodBodyStatement WriteNode(this ScopedApi<XmlWriter> writer, ValueExpression reader, ValueExpression defattr)
             => writer.Invoke(nameof(XmlWriter.WriteNode), [reader, defattr]).Terminate();
+
+        public static ScopedApi<string> LookupPrefix(this ScopedApi<XmlWriter> writer, ValueExpression ns)
+            => writer.Invoke(nameof(XmlWriter.LookupPrefix), [ns]).As<string>();
     }
 }

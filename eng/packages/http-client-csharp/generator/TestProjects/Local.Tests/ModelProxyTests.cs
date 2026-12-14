@@ -5,9 +5,11 @@ using System;
 using System.Buffers;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -408,6 +410,35 @@ namespace TestProjects.Local.Tests
             var nested = XElement.Parse(handler.RequestBodies.Single()).Element("nestedModel");
             Assert.AreEqual("7", nested?.Attribute("nestedId")?.Value);
             Assert.IsTrue(nested?.IsEmpty);
+        }
+
+        // A nested model's namespace declarations are kept, so a prefix used only in an attribute value, such as the type in
+        // xsi:type="t:Special", still resolves in the parent's XML.
+        [Test]
+        public void NestedXmlProxiesKeepNamespacesUsedInAttributeValues()
+        {
+            var handler = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
+
+            CreateClient(handler, new TypedXmlNestedModelProxy()).UpdateXmlAdvancedModel(CreateXmlAdvancedModel());
+
+            var nested = XElement.Parse(handler.RequestBodies.Single()).Element("nestedModel");
+            Assert.AreEqual("t:Special", nested?.Attribute(XName.Get("type", "http://www.w3.org/2001/XMLSchema-instance"))?.Value);
+            Assert.AreEqual("urn:types", nested?.GetNamespaceOfPrefix("t")?.NamespaceName);
+        }
+
+        // Proxies added to options a caller creates, rather than to client options, apply to nested XML models too.
+        [Test]
+        public void CallerCreatedOptionsApplyProxiesToNestedXmlModels()
+        {
+            var proxy = new XmlNestedModelProxy();
+            var options = new ModelReaderWriterOptions("W");
+            options.AddProxy(proxy);
+
+            var data = ModelReaderWriter.Write(CreateXmlAdvancedModel(), options, BasicTypeSpecContext.Default);
+
+            var xml = XElement.Load(data.ToStream());
+            Assert.AreEqual("proxied:nested", xml.Element("nestedModel")?.Element("value")?.Value);
+            Assert.AreEqual(2, proxy.WriteCount);
         }
 
         // A model written with a name hint keeps its root element's prefix and namespace when the options carry proxies.
@@ -937,9 +968,11 @@ namespace TestProjects.Local.Tests
         private static string Describe(XmlNestedModel model) => $"{model.NestedId}/{model.Value}";
 
         // The XML that CreateNestedXmlAdvancedModel serializes to.
-        private const string NestedXmlAdvancedModelXml = """
-            <AdvancedXmlModel id="id" version="2" isActive="true" xml-id="identifier" ns1:label="label" xmlns:ns1="https://example.com/ns1"><name>root</name><age>30</age><enabled>true</enabled><score>1.5</score><optionalString>optional</optionalString><optionalInt>5</optionalInt><nullableString>nullable</nullableString><RenamedProperty>original</RenamedProperty><unwrappedStrings>a</unwrappedStrings><unwrappedStrings>b</unwrappedStrings><unwrappedCounts>1</unwrappedCounts><unwrappedCounts>2</unwrappedCounts><unwrappedItems itemId="id-unwrapped1"><itemName>unwrapped1</itemName><itemValue>1</itemValue></unwrappedItems><unwrappedItems itemId="id-unwrapped2"><itemName>unwrapped2</itemName><itemValue>2</itemValue></unwrappedItems><wrappedColors><string>red</string><string>blue</string></wrappedColors><ItemCollection><Item itemId="id-wrapped"><itemName>wrapped</itemName><itemValue>3</itemValue></Item></ItemCollection><nestedModel nestedId="7"><value>nested</value></nestedModel><optionalNestedModel nestedId="9"><value>optionalNested</value></optionalNestedModel><metadata><key>value</key></metadata><createdAt>2024-01-02T03:04:05.0000000Z</createdAt><duration>PT5M</duration><data>ZGF0YQ==</data><fixedEnum>2</fixedEnum><extensibleEnum>4</extensibleEnum><optionalFixedEnum>4</optionalFixedEnum><optionalExtensibleEnum>2</optionalExtensibleEnum><ns2:daysUsed xmlns:ns2="https://example.com/ns2">4</ns2:daysUsed><foo:fooItems xmlns:foo="http://www.contoso.com/anotherbook.dtd"><string>foo</string></foo:fooItems><bar:anotherModel nestedId="8" xmlns:bar="http://www.contoso.com/anothermodel.dtd"><value>another</value></bar:anotherModel><modelsWithNamespaces><ns1:XmlModelWithNamespace xmlns:ns1="http://www.example.com/namespace"><foo>wrappedNamespaced</foo></ns1:XmlModelWithNamespace></modelsWithNamespaces><unwrappedModelsWithNamespaces><foo>unwrappedNamespaced</foo></unwrappedModelsWithNamespaces><listOfListFoo><Array><XmlItem itemId="id-listOfList"><itemName>listOfList</itemName><itemValue>4</itemValue></XmlItem></Array></listOfListFoo><dictionaryFoo><entry itemId="id-dictionary"><itemName>dictionary</itemName><itemValue>5</itemValue></entry></dictionaryFoo><dictionaryOfDictionaryFoo><outer><inner itemId="id-dictionaryOfDictionary"><itemName>dictionaryOfDictionary</itemName><itemValue>6</itemValue></inner></outer></dictionaryOfDictionaryFoo><dictionaryListFoo><list><XmlItem itemId="id-dictionaryList"><itemName>dictionaryList</itemName><itemValue>7</itemValue></XmlItem></list></dictionaryListFoo><listOfDictionaryFoo><Record><entry itemId="id-listOfDictionary"><itemName>listOfDictionary</itemName><itemValue>8</itemValue></entry></Record></listOfDictionaryFoo>content</AdvancedXmlModel>
-            """;
+        private static string NestedXmlAdvancedModelXml => ReadTestData("NestedXmlAdvancedModel.xml");
+
+        // Reads a file from TestData/ModelProxyTests next to this source file.
+        private static string ReadTestData(string fileName, [CallerFilePath] string filePath = "")
+            => File.ReadAllText(Path.Combine(Path.GetDirectoryName(filePath)!, "TestData", nameof(ModelProxyTests), fileName)).TrimEnd();
 
         private static async IAsyncEnumerable<T> ToAsyncEnumerable<T>(params T[] items)
         {
@@ -1096,6 +1129,15 @@ namespace TestProjects.Local.Tests
             protected override XmlNestedModel Transform(XmlNestedModel model) => model;
 
             protected override string DescribeXml(XmlNestedModel model) => $"""<XmlNestedModel nestedId="{model.NestedId}" />""";
+        }
+
+        // Writes the nested model with an xsi:type whose prefix is declared only on the model's root element.
+        private sealed class TypedXmlNestedModelProxy : XmlTestProxy<XmlNestedModel>
+        {
+            protected override XmlNestedModel Transform(XmlNestedModel model) => model;
+
+            protected override string DescribeXml(XmlNestedModel model)
+                => $"""<XmlNestedModel xmlns:t="urn:types" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="t:Special" nestedId="{model.NestedId}"><value>{model.Value}</value></XmlNestedModel>""";
         }
 
         // XML proxies override the non-JSON members; reads transform the model's own XML deserialization and writes

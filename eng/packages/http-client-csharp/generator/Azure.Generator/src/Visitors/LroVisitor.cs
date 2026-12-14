@@ -65,7 +65,7 @@ namespace Azure.Generator.Visitors
 
             // With model proxies, the conversion takes the client's options so the proxies configured on the client options
             // apply to the result, as they do for the FromResponse conversion the base generator emits for other operations.
-            bool withOptions = ModelProxyHelpers.SupportsModelProxies;
+            bool withOptions = AzureClientGenerator.Instance.TypeFactory.ClientPipelineApi.ClientPipelineOptionsSupportsModelProxies;
 
             // Check if FromLroResponse method already exists with matching signature
             var existingMethod = serializationProvider.Methods

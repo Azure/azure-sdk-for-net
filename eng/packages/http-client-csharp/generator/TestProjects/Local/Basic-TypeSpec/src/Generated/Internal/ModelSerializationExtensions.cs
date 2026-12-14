@@ -363,7 +363,7 @@ namespace BasicTypeSpec
 
         public static bool ShouldWriteThroughProxy(this ModelReaderWriterOptions options)
         {
-            return options != null && options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
+            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
         }
 
         public static ModelReaderWriterOptions ToWireOptions(this ClientOptions clientOptions)
@@ -510,29 +510,37 @@ namespace BasicTypeSpec
 
         public static void WriteObjectValue<T>(this XmlWriter writer, T value, ModelReaderWriterOptions options = null, string nameHint = null)
         {
+            options ??= WireOptions;
             switch (value)
             {
                 case IXmlSerializable xmlSerializable when !options.ShouldWriteThroughProxy():
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, (options ?? WireOptions).ToXmlOptions(), BasicTypeSpecContext.Default);
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, persistableModel.GetFormatFromOptions(options) == "X" ? options : options.ToXmlOptions(), BasicTypeSpecContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
                         {
                             reader.MoveToContent();
                             bool isEmptyElement = reader.IsEmptyElement;
+                            string rootPrefix = reader.Prefix;
+                            string rootNamespace = reader.NamespaceURI;
                             if (nameHint != null)
                             {
-                                writer.WriteStartElement(reader.Prefix, nameHint, reader.NamespaceURI);
+                                writer.WriteStartElement(rootPrefix, nameHint, rootNamespace);
                             }
                             while (reader.MoveToNextAttribute())
                             {
-                                if (reader.NamespaceURI != XNamespace.Xmlns.NamespaceName)
+                                if (reader.NamespaceURI == XNamespace.Xmlns.NamespaceName)
                                 {
-                                    writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
+                                    string prefix = reader.Prefix == "xmlns" ? reader.LocalName : string.Empty;
+                                    if (prefix == rootPrefix && reader.Value == rootNamespace || writer.LookupPrefix(reader.Value) == prefix)
+                                    {
+                                        continue;
+                                    }
                                 }
+                                writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
                             }
                             reader.MoveToElement();
                             if (!isEmptyElement)
