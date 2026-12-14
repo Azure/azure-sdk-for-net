@@ -2409,7 +2409,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new TargetComputeSizeAsyncCollectionResultOfT(
+            return new TargetComputeSizes.GetTargetComputeSizesByReplicationProtectedItemsAsyncCollectionResultOfT(
                 _targetComputeSizesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2450,7 +2450,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new TargetComputeSizeCollectionResultOfT(
+            return new TargetComputeSizes.GetTargetComputeSizesByReplicationProtectedItemsCollectionResultOfT(
                 _targetComputeSizesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -111,50 +111,6 @@ namespace Azure.Security.ConfidentialLedger.Tests
         }
 
         [Test]
-        public async Task PostLedgerEntryWithWaitForCommitReturnsCompletedOperationWithoutPolling()
-        {
-            bool statusEndpointCalled = false;
-            bool waitForCommitQuerySent = false;
-
-            var client = InstrumentClient(
-                new ConfidentialLedgerClient(
-                    new("https://client.name"),
-                    new MockCredential(),
-                    ledgerOptions: new ConfidentialLedgerClientOptions
-                    {
-                        Retry = { Delay = TimeSpan.Zero, MaxRetries = 0 },
-                        Transport = new MockTransport(
-                            req =>
-                            {
-                                if (req.Uri.Path.Contains($"transactions/{transactionId}/status"))
-                                {
-                                    statusEndpointCalled = true;
-                                    var status = new MockResponse(200);
-                                    status.SetContent(@"{""state"":""Committed"",""transactionId"":""1234""}");
-                                    return status;
-                                }
-
-                                waitForCommitQuerySent = req.Uri.Query.Contains("waitForCommit=true");
-                                var committed = new MockResponse(200);
-                                committed.AddHeader("x-ms-ccf-transaction-id", transactionId);
-                                committed.SetContent(@"{""collectionId"":""subledger:0"",""state"":""Committed""}");
-                                return committed;
-                            }),
-                    },
-                    certificateClientOptions: CreateCertificateClientOptions()));
-
-            var operation = await client.PostLedgerEntryAsync(
-                WaitUntil.Completed,
-                RequestContent.Create(new { contents = "test" }),
-                waitForCommit: true);
-
-            Assert.IsTrue(waitForCommitQuerySent, "The waitForCommit=true query parameter should be sent to the service.");
-            Assert.IsFalse(statusEndpointCalled, "The transaction status endpoint should not be polled when waitForCommit is true.");
-            Assert.IsTrue(operation.HasCompleted, "The operation should be already completed when waitForCommit is true.");
-            Assert.AreEqual(transactionId, operation.Id);
-        }
-
-        [Test]
         public async Task PostLedgerEntryWithoutWaitForCommitPollsStatus()
         {
             bool statusEndpointCalled = false;
@@ -195,57 +151,12 @@ namespace Azure.Security.ConfidentialLedger.Tests
                 RequestContent.Create(new { contents = "test" }));
 
             Assert.IsFalse(waitForCommitQuerySent, "The waitForCommit query parameter should not be sent by default.");
-            Assert.IsTrue(statusEndpointCalled, "The transaction status endpoint should be polled when waitForCommit is not set.");
+            Assert.IsTrue(statusEndpointCalled, "The transaction status endpoint should be polled to track the write.");
             Assert.IsTrue(operation.HasCompleted);
         }
 
         [Test]
-        public async Task PostLedgerEntryWithWaitForCommitFallsBackToPollingWhenBodyNotCommitted()
-        {
-            // Simulates an API version or service build that does not honor waitForCommit: it ignores
-            // the query parameter and returns a normal local-commit 200 whose body does not report
-            // "state": "Committed". The client must not assume the transaction is globally committed;
-            // it must fall back to polling the transaction status endpoint.
-            bool statusEndpointCalled = false;
-
-            var client = InstrumentClient(
-                new ConfidentialLedgerClient(
-                    new("https://client.name"),
-                    new MockCredential(),
-                    ledgerOptions: new ConfidentialLedgerClientOptions
-                    {
-                        Retry = { Delay = TimeSpan.Zero, MaxRetries = 0 },
-                        Transport = new MockTransport(
-                            req =>
-                            {
-                                if (req.Uri.Path.Contains($"transactions/{transactionId}/status"))
-                                {
-                                    statusEndpointCalled = true;
-                                    var status = new MockResponse(200);
-                                    status.SetContent(@"{""state"":""Committed"",""transactionId"":""1234""}");
-                                    return status;
-                                }
-
-                                var accepted = new MockResponse(200);
-                                accepted.AddHeader("x-ms-ccf-transaction-id", transactionId);
-                                accepted.SetContent(@"{""collectionId"":""subledger:0"",""state"":""Pending""}");
-                                return accepted;
-                            }),
-                    },
-                    certificateClientOptions: CreateCertificateClientOptions()));
-
-            var operation = await client.PostLedgerEntryAsync(
-                WaitUntil.Completed,
-                RequestContent.Create(new { contents = "test" }),
-                waitForCommit: true);
-
-            Assert.IsTrue(statusEndpointCalled, "The status endpoint must be polled when the waitForCommit response body does not report a committed state.");
-            Assert.IsTrue(operation.HasCompleted);
-        }
-
-        [TestCase(true)]
-        [TestCase(false)]
-        public async Task TypedPostLedgerEntryReturnsWriteResultWithTransactionId(bool waitForCommit)
+        public async Task TypedPostLedgerEntryReturnsWriteResultWithTransactionId()
         {
             string requestBody = null;
             var client = CreateClient(req =>
@@ -262,23 +173,19 @@ namespace Azure.Security.ConfidentialLedger.Tests
                 var response = new MockResponse(200);
                 response.AddHeader("x-ms-ccf-transaction-id", transactionId);
                 // The service selects the collection when none is requested.
-                response.SetContent(waitForCommit
-                    ? @"{""collectionId"":""subledger:0"",""state"":""Committed""}"
-                    : @"{""collectionId"":""subledger:0""}");
+                response.SetContent(@"{""collectionId"":""subledger:0""}");
                 return response;
             });
 
             Operation<LedgerWriteResult> operation = await client.PostLedgerEntryAsync(
                 WaitUntil.Completed,
-                new LedgerEntry("hello"),
-                waitForCommit: waitForCommit);
+                new LedgerEntry("hello"));
 
             Assert.IsTrue(operation.HasCompleted);
             Assert.IsTrue(operation.HasValue);
             Assert.AreEqual(transactionId, operation.Id);
             Assert.AreEqual(transactionId, operation.Value.TransactionId);
             Assert.AreEqual("subledger:0", operation.Value.CollectionId);
-            Assert.AreEqual(TransactionState.Committed, operation.Value.State);
             Assert.AreEqual("hello", JsonDocument.Parse(requestBody).RootElement.GetProperty("contents").GetString());
         }
 

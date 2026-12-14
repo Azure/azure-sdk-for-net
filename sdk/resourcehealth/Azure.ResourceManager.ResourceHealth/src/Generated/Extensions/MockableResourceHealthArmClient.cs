@@ -236,7 +236,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatusAsync0CollectionResultOfT(
+            return new AvailabilityStatuses.GetAvailabilityStatusesAsyncCollectionResultOfT(
                 AvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatus0CollectionResultOfT(
+            return new AvailabilityStatuses.GetAvailabilityStatusesCollectionResultOfT(
                 AvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -416,7 +416,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatusAsync2CollectionResultOfT(
+            return new ChildAvailabilityStatuses.GetHistoricalAvailabilityStatusesOfChildResourceAsyncCollectionResultOfT(
                 ChildAvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -456,7 +456,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatus2CollectionResultOfT(
+            return new ChildAvailabilityStatuses.GetHistoricalAvailabilityStatusesOfChildResourceCollectionResultOfT(
                 ChildAvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -496,7 +496,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatusAsync3CollectionResultOfT(
+            return new ChildResources.GetAvailabilityStatusOfChildResourcesAsyncCollectionResultOfT(
                 ChildResourcesRestClient,
                 scope.ToString(),
                 filter,
@@ -536,7 +536,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatus3CollectionResultOfT(
+            return new ChildResources.GetAvailabilityStatusOfChildResourcesCollectionResultOfT(
                 ChildResourcesRestClient,
                 scope.ToString(),
                 filter,

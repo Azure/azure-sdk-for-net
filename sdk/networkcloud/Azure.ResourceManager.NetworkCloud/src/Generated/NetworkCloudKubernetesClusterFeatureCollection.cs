@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudKubernetesClusterFeatureData, NetworkCloudKubernetesClusterFeatureResource>(new NetworkCloudKubernetesClusterFeatureDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudKubernetesClusterFeatureData, NetworkCloudKubernetesClusterFeatureResource>(new KubernetesClusterFeatures.GetByKubernetesClusterAsyncCollectionResultOfT(
                 _kubernetesClusterFeaturesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudKubernetesClusterFeatureData, NetworkCloudKubernetesClusterFeatureResource>(new NetworkCloudKubernetesClusterFeatureDataCollectionResultOfT(
+            return new PageableWrapper<NetworkCloudKubernetesClusterFeatureData, NetworkCloudKubernetesClusterFeatureResource>(new KubernetesClusterFeatures.GetByKubernetesClusterCollectionResultOfT(
                 _kubernetesClusterFeaturesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

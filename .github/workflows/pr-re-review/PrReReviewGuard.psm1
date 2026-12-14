@@ -10,6 +10,11 @@ $script:CoverageTemplate = 'Coverage: <fetched>/<total> threads fetched, <verifi
 $script:CoveragePattern = '^coverage\s*:\s*(?<fetched>[0-9]{1,6})\s*/\s*(?<total>[0-9]{1,6})\s+threads\s+fetched\s*,\s*(?<verified>[0-9]{1,6})\s*/\s*(?<unresolved>[0-9]{1,6})\s+unresolved\s+threads\s+verified\s*,\s*(?<reviewed>[0-9]{1,6})\s*/\s*(?<changed>[0-9]{1,6})\s+changed\s+files\s+reviewed\s*\.?$'
 # The same output types that shared/agent-output-validation.md fails the run on.
 $script:IncompleteTypes = @('report_incomplete', 'missing_tool', 'missing_data')
+# pr-re-review.md asks for this exact first line on a comment that re-raises a resolved thread.
+$script:ReRaisePattern = '^Re-raising https://github\.com/(?<repository>[A-Za-z0-9._-]+/[A-Za-z0-9._-]+)/pull/(?<number>[0-9]+)#discussion_r(?<id>[0-9]+)$'
+# A finding can start with the word too, such as about an exception or a concern raised outside review threads, so only a
+# leading one that links a review thread is a re-raise.
+$script:ReRaiseAttemptPattern = '^re-?raising\b.*discussion_r[0-9]'
 $script:TotalsQuery = @'
 query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
   repository(owner: $owner, name: $repo) {
@@ -19,7 +24,7 @@ query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
       reviewThreads(first: 100, after: $cursor) {
         totalCount
         pageInfo { hasNextPage endCursor }
-        nodes { comments(first: 1) { nodes { publishedAt pullRequestReview { submittedAt } } } }
+        nodes { comments(first: 1) { nodes { databaseId body publishedAt pullRequestReview { submittedAt } } } }
       }
     }
   }
@@ -49,6 +54,7 @@ function Get-PrReReviewTotals {
     $owner, $name = $Repository -split '/', 2
     $cursor = $null
     $before = 0
+    $threadComments = [System.Collections.Generic.List[object]]::new()
     for ($page = 1; $page -le 100; $page++) {
         $body = ConvertTo-Json -Compress -Depth 5 -InputObject @{
             query = $script:TotalsQuery
@@ -68,6 +74,9 @@ function Get-PrReReviewTotals {
             # Threads opened after the run started may be missing from the agent's count, so only earlier ones set the floor.
             # A comment drafted in a pending review stays hidden until the review is submitted, so use the later timestamp.
             $first = @($thread.comments.nodes)[0]
+            if ($first) {
+                $threadComments.Add([pscustomobject]@{ Id = $first.databaseId; Body = [string]$first.body })
+            }
             $public = @($first.publishedAt, $first.pullRequestReview.submittedAt) |
                 Where-Object { $_ } |
                 ForEach-Object { [DateTimeOffset]::Parse($_, [Globalization.CultureInfo]::InvariantCulture) } |
@@ -84,6 +93,7 @@ function Get-PrReReviewTotals {
                 ChangedFiles = [int]$pullRequest.changedFiles
                 ThreadsBefore = $before
                 ThreadsNow = [int]$threads.totalCount
+                ThreadComments = $threadComments.ToArray()
             }
         }
         $cursor = $threads.pageInfo.endCursor
@@ -167,6 +177,75 @@ function Assert-PrReReviewOutput {
         }
     }
     return "Re-review coverage is complete: $line"
+}
+
+function Get-PrReReviewReRaiseLink {
+    param([AllowNull()][string]$Body)
+
+    $first = ([string]$Body -split '\r?\n', 2)[0].Trim()
+    $match = [regex]::Match($first, $script:ReRaisePattern)
+    if (!$match.Success) {
+        return $null
+    }
+    return [pscustomobject]@{ Repository = $match.Groups['repository'].Value; Number = [long]$match.Groups['number'].Value; Id = [long]$match.Groups['id'].Value }
+}
+
+# A concern dismissed without a fix is re-raised once; dismissed again, it is re-raised once more to ask the .NET SDK owners
+# to weigh in, and the resolution after that is final. Each re-raise starts a thread that links the one it repeats, so the
+# chain is in the threads.
+function Assert-PrReReviewReRaises {
+    param(
+        [Parameter(Mandatory)][System.Collections.IDictionary]$AgentOutput,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$ThreadComments,
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][AllowEmptyCollection()][string[]]$SdkOwners
+    )
+
+    $threads = [System.Collections.Generic.HashSet[long]]::new()
+    $parents = @{}
+    foreach ($comment in $ThreadComments) {
+        $id = [long]$comment.Id
+        [void]$threads.Add($id)
+        $link = Get-PrReReviewReRaiseLink $comment.Body
+        if ($link -and $link.Repository -ieq $Repository -and $link.Number -eq $Number) {
+            $parents[$id] = $link.Id
+        }
+    }
+    $reRaised = [System.Collections.Generic.HashSet[long]]::new([long[]]@($parents.Values))
+    $count = 0
+    foreach ($item in @($AgentOutput.items | Where-Object { $_.type -ceq 'create_pull_request_review_comment' })) {
+        $first = ([string]$item.body -split '\r?\n', 2)[0].Trim()
+        if (($first -replace '^[^\p{L}\p{N}]+', '') -notmatch $script:ReRaiseAttemptPattern) {
+            continue
+        }
+        $link = Get-PrReReviewReRaiseLink $item.body
+        if (!$link) {
+            throw "A re-raise's first line must be exactly 'Re-raising <link to the resolved thread's first comment>', but it is: $first"
+        }
+        if ($link.Repository -ine $Repository -or $link.Number -ne $Number -or !$threads.Contains($link.Id)) {
+            throw "A re-raise links $($first.Substring('Re-raising '.Length)), which is not a review thread on #$Number."
+        }
+        if (!$reRaised.Add($link.Id)) {
+            throw "Review thread discussion_r$($link.Id) is already re-raised; re-raise the latest thread in its chain instead."
+        }
+        $depth = 1
+        for ($id = $link.Id; $parents.ContainsKey($id) -and $depth -le $parents.Count; $id = $parents[$id]) {
+            $depth++
+        }
+        if ($depth -gt 2) {
+            throw "Review thread discussion_r$($link.Id) already asked the .NET SDK owners to weigh in, so its resolution is final."
+        }
+        # With no owners known, the second re-raise still goes inline, without mentions.
+        if ($depth -eq 2) {
+            $missing = @($SdkOwners | Where-Object { [string]$item.body -notmatch "(?i)(?<![A-Za-z0-9_-])@$([regex]::Escape($_))(?![A-Za-z0-9_-])" })
+            if ($missing.Count -gt 0) {
+                throw "Re-raising discussion_r$($link.Id) a second time must ask every .NET SDK owner to weigh in, but it does not mention $(($missing | ForEach-Object { "@$_" }) -join ', ')."
+            }
+        }
+        $count++
+    }
+    return "Re-raise limits hold for $count re-raise$(if ($count -ne 1) { 's' })."
 }
 
 # The Copilot CLI replaces token-like text in tool output, such as a bearer token in a test, with ******, so a part
@@ -546,10 +625,15 @@ function Get-PrReReviewReplayResult {
         ThreadsBefore = [int]$Replay.threads
         ThreadsNow = [int]$Replay.threads
     }
+    $threadComments = @(foreach ($comment in @($Replay.threadComments)) {
+        if ($comment -is [System.Collections.IDictionary]) { [pscustomobject]@{ Id = $comment.id; Body = [string]$comment.body } }
+    })
+    $sdkOwners = [string[]]@($Replay.sdkOwners | Where-Object { $_ })
     $checks = [ordered]@{}
     foreach ($check in @(
         @{ Name = 'coverage'; Script = { Assert-PrReReviewOutput -AgentOutput $AgentOutput -Expected $expected } }
         @{ Name = 'readCoverage'; Script = { Assert-PrReReviewReadCoverage -AgentOutput $AgentOutput -MarkersPath $MarkersPath -SessionLogPath $SessionLogPath } }
+        @{ Name = 'reRaises'; Script = { Assert-PrReReviewReRaises -AgentOutput $AgentOutput -ThreadComments $threadComments -Repository ([string]$Replay.repository) -Number ([int]$Replay.pullRequest) -SdkOwners $sdkOwners } }
     )) {
         try {
             $checks[$check.Name] = [ordered]@{ passed = $true; message = [string](& $check.Script) }
@@ -567,7 +651,7 @@ function Get-PrReReviewReplayResult {
     $types = @($items | ForEach-Object { $_.type })
     $incompleteTypes = $script:IncompleteTypes
     $outcome = if ($types -ccontains 'submit_pull_request_review') {
-        if ($checks.coverage.passed -and $checks.readCoverage.passed) { 'would-publish' } else { 'blocked' }
+        if (@($checks.Values | Where-Object { !$_.passed }).Count -eq 0) { 'would-publish' } else { 'blocked' }
     } elseif (@($types | Where-Object { $incompleteTypes -ccontains $_ }).Count -gt 0) {
         'incomplete'
     } else {
@@ -581,6 +665,7 @@ function Get-PrReReviewReplayResult {
         outcome = $outcome
         coverage = $checks.coverage
         readCoverage = $checks.readCoverage
+        reRaises = $checks.reRaises
         contaminated = $contamination.Count -gt 0
         contamination = $contamination
         items = $items
@@ -615,4 +700,4 @@ function Test-PrReReviewReplayStaged {
     return $publishSteps -gt 0 -and $stagedSteps -eq $publishSteps
 }
 
-Export-ModuleMember -Function ConvertFrom-PrReReviewJson, Get-PrReReviewCoverageTemplate, Get-PrReReviewTotals, Assert-PrReReviewOutput, Assert-PrReReviewReadCoverage, Find-PrReReviewReplayContamination, Get-PrReReviewReplayResult, Test-PrReReviewReplayStaged
+Export-ModuleMember -Function ConvertFrom-PrReReviewJson, Get-PrReReviewCoverageTemplate, Get-PrReReviewTotals, Assert-PrReReviewOutput, Assert-PrReReviewReRaises, Assert-PrReReviewReadCoverage, Find-PrReReviewReplayContamination, Get-PrReReviewReplayResult, Test-PrReReviewReplayStaged

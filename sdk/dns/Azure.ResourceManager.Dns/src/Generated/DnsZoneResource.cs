@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Dns
             {
                 CancellationToken = cancellationToken
             };
-            return new RecordSetsGetByTypeAsyncCollectionResultOfT(
+            return new RecordSets.GetByTypeAsyncCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.Dns
             {
                 CancellationToken = cancellationToken
             };
-            return new RecordSetsGetByTypeCollectionResultOfT(
+            return new RecordSets.GetByTypeCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -413,7 +413,7 @@ namespace Azure.ResourceManager.Dns
             {
                 CancellationToken = cancellationToken
             };
-            return new DnsRecordDataAsyncCollectionResultOfT(
+            return new RecordSets.GetByDnsZoneAsyncCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -455,7 +455,7 @@ namespace Azure.ResourceManager.Dns
             {
                 CancellationToken = cancellationToken
             };
-            return new DnsRecordDataCollectionResultOfT(
+            return new RecordSets.GetByDnsZoneCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

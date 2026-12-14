@@ -720,7 +720,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new ConnectedPartnerResourceInfoAsyncCollectionResultOfT(
+            return new ElasticMonitorResources.GetConnectedPartnerResourcesAsyncCollectionResultOfT(
                 _elasticMonitorResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -758,7 +758,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new ConnectedPartnerResourceInfoCollectionResultOfT(
+            return new ElasticMonitorResources.GetConnectedPartnerResourcesCollectionResultOfT(
                 _elasticMonitorResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1576,7 +1576,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitoredResourceInfoAsyncCollectionResultOfT(
+            return new ElasticMonitorResources.GetMonitoredResourcesAsyncCollectionResultOfT(
                 _elasticMonitorResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1614,7 +1614,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitoredResourceInfoCollectionResultOfT(
+            return new ElasticMonitorResources.GetMonitoredResourcesCollectionResultOfT(
                 _elasticMonitorResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2136,7 +2136,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticVmResourceInfoAsyncCollectionResultOfT(
+            return new ElasticMonitorResources.GetVmHostsAsyncCollectionResultOfT(
                 _elasticMonitorResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2174,7 +2174,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticVmResourceInfoCollectionResultOfT(
+            return new ElasticMonitorResources.GetVmHostsCollectionResultOfT(
                 _elasticMonitorResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

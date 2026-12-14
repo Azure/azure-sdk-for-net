@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AmlFileSystemExpansionJobData, AmlFileSystemExpansionJobResource>(new AmlFileSystemExpansionJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AmlFileSystemExpansionJobData, AmlFileSystemExpansionJobResource>(new ExpansionJobs.GetByAmlFilesystemAsyncCollectionResultOfT(
                 _expansionJobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AmlFileSystemExpansionJobData, AmlFileSystemExpansionJobResource>(new AmlFileSystemExpansionJobDataCollectionResultOfT(
+            return new PageableWrapper<AmlFileSystemExpansionJobData, AmlFileSystemExpansionJobResource>(new ExpansionJobs.GetByAmlFilesystemCollectionResultOfT(
                 _expansionJobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -296,7 +296,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkloadNetworksData, WorkloadNetworksResource>(new WorkloadNetworksDataAsyncCollectionResultOfT(_workloadNetworksOpsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WorkloadNetworksCollection.GetAll"), data => new WorkloadNetworksResource(Client, data));
+            return new AsyncPageableWrapper<WorkloadNetworksData, WorkloadNetworksResource>(new WorkloadNetworksOps.GetAllAsyncCollectionResultOfT(_workloadNetworksOpsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WorkloadNetworksCollection.GetAll"), data => new WorkloadNetworksResource(Client, data));
         }
 
         /// <summary>
@@ -324,7 +324,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadNetworksData, WorkloadNetworksResource>(new WorkloadNetworksDataCollectionResultOfT(_workloadNetworksOpsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WorkloadNetworksCollection.GetAll"), data => new WorkloadNetworksResource(Client, data));
+            return new PageableWrapper<WorkloadNetworksData, WorkloadNetworksResource>(new WorkloadNetworksOps.GetAllCollectionResultOfT(_workloadNetworksOpsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WorkloadNetworksCollection.GetAll"), data => new WorkloadNetworksResource(Client, data));
         }
 
         /// <summary>

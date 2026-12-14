@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabaseColumnData, SqlDatabaseColumnResource>(new DatabaseColumnDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatabaseColumnData, SqlDatabaseColumnResource>(new DatabaseColumns.GetByTableAsyncCollectionResultOfT(
                 _databaseColumnsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabaseColumnData, SqlDatabaseColumnResource>(new DatabaseColumnDataCollectionResultOfT(
+            return new PageableWrapper<DatabaseColumnData, SqlDatabaseColumnResource>(new DatabaseColumns.GetByTableCollectionResultOfT(
                 _databaseColumnsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

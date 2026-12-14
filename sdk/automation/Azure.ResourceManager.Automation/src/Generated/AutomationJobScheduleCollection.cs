@@ -277,7 +277,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutomationJobScheduleData, AutomationJobScheduleResource>(new AutomationJobScheduleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutomationJobScheduleData, AutomationJobScheduleResource>(new JobSchedule.GetByAutomationAccountAsyncCollectionResultOfT(
                 _jobScheduleRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -313,7 +313,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutomationJobScheduleData, AutomationJobScheduleResource>(new AutomationJobScheduleDataCollectionResultOfT(
+            return new PageableWrapper<AutomationJobScheduleData, AutomationJobScheduleResource>(new JobSchedule.GetByAutomationAccountCollectionResultOfT(
                 _jobScheduleRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

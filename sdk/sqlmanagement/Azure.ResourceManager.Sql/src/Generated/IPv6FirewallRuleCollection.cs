@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IPv6FirewallRuleData, IPv6FirewallRuleResource>(new IPv6FirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IPv6FirewallRuleData, IPv6FirewallRuleResource>(new IPv6FirewallRules.GetByServerAsyncCollectionResultOfT(
                 _ipv6FirewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IPv6FirewallRuleData, IPv6FirewallRuleResource>(new IPv6FirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<IPv6FirewallRuleData, IPv6FirewallRuleResource>(new IPv6FirewallRules.GetByServerCollectionResultOfT(
                 _ipv6FirewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -321,7 +321,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new FooResourceGetPropertiesAsyncCollectionResultOfT(
+            return new Foos.GetPropertiesAsyncCollectionResultOfT(
                 _foosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -364,7 +364,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new FooResourceGetPropertiesCollectionResultOfT(
+            return new Foos.GetPropertiesCollectionResultOfT(
                 _foosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -403,7 +403,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new FooResourceListPropertiesAsyncCollectionResultOfT(
+            return new Foos.ListPropertiesAsyncCollectionResultOfT(
                 _foosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -441,7 +441,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new FooResourceListPropertiesCollectionResultOfT(
+            return new Foos.ListPropertiesCollectionResultOfT(
                 _foosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementGatewayData, ApiManagementGatewayResource>(new ApiManagementGatewayDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementGatewayData, ApiManagementGatewayResource>(new Gateway.GetByServiceAsyncCollectionResultOfT(
                 _gatewayRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementGatewayData, ApiManagementGatewayResource>(new ApiManagementGatewayDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementGatewayData, ApiManagementGatewayResource>(new Gateway.GetByServiceCollectionResultOfT(
                 _gatewayRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

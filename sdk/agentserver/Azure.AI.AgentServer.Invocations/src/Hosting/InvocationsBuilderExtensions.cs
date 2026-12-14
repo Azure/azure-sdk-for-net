@@ -25,24 +25,22 @@ public static class InvocationsBuilderExtensions
     /// The <see cref="InvocationHandler"/> implementation to handle invocations.
     /// </typeparam>
     /// <param name="builder">The agent server builder.</param>
-    /// <param name="configure">Optional callback to configure <see cref="InvocationsServerOptions"/>.</param>
     /// <returns>The builder for chaining.</returns>
     /// <remarks>
     /// <see cref="VoiceHandler"/> implementations must be registered with
-    /// <see cref="VoiceHostingExtensions.AddVoice{THandler}(AgentHostBuilder, Action{InvocationsServerOptions}?)"/>
+    /// <see cref="VoiceHostingExtensions.AddVoice{THandler}(AgentHostBuilder)"/>
     /// so the host installs Voice-specific tracing.
     /// </remarks>
     /// <exception cref="InvalidOperationException">
     /// <typeparamref name="THandler"/> derives from <see cref="VoiceHandler"/>.
     /// </exception>
     public static AgentHostBuilder AddInvocations<THandler>(
-        this AgentHostBuilder builder,
-        Action<InvocationsServerOptions>? configure = null)
+        this AgentHostBuilder builder)
         where THandler : InvocationHandler
     {
         RejectVoiceHandlerType(typeof(THandler));
         RejectVoiceRegistration(builder.Services);
-        builder.Services.AddInvocationsServer(configure);
+        builder.Services.AddInvocationsServer();
         builder.Services.TryAddScoped<InvocationHandler, THandler>();
 
         builder.RegisterProtocol("Invocations", endpoints =>
@@ -58,25 +56,23 @@ public static class InvocationsBuilderExtensions
     /// </summary>
     /// <param name="builder">The agent server builder.</param>
     /// <param name="handler">The handler instance.</param>
-    /// <param name="configure">Optional callback to configure <see cref="InvocationsServerOptions"/>.</param>
     /// <returns>The builder for chaining.</returns>
     /// <remarks>
     /// <see cref="VoiceHandler"/> instances are not supported by this overload. Register a
-    /// concrete Voice handler type with <see cref="VoiceHostingExtensions.AddVoice{THandler}(AgentHostBuilder, Action{InvocationsServerOptions}?)"/>.
+    /// concrete Voice handler type with <see cref="VoiceHostingExtensions.AddVoice{THandler}(AgentHostBuilder)"/>.
     /// </remarks>
     /// <exception cref="InvalidOperationException">
     /// <paramref name="handler"/> is a <see cref="VoiceHandler"/>.
     /// </exception>
     public static AgentHostBuilder AddInvocations(
         this AgentHostBuilder builder,
-        InvocationHandler handler,
-        Action<InvocationsServerOptions>? configure = null)
+        InvocationHandler handler)
     {
         ArgumentNullException.ThrowIfNull(handler);
 
         RejectVoiceHandler(handler);
         RejectVoiceRegistration(builder.Services);
-        builder.Services.AddInvocationsServer(configure);
+        builder.Services.AddInvocationsServer();
         builder.Services.TryAddSingleton<InvocationHandler>(handler);
 
         builder.RegisterProtocol("Invocations", endpoints =>
@@ -94,11 +90,10 @@ public static class InvocationsBuilderExtensions
     /// </summary>
     /// <param name="builder">The agent server builder.</param>
     /// <param name="factory">A factory that receives the service provider and returns an <see cref="InvocationHandler"/>.</param>
-    /// <param name="configure">Optional callback to configure <see cref="InvocationsServerOptions"/>.</param>
     /// <returns>The builder for chaining.</returns>
     /// <remarks>
     /// The factory must not return a <see cref="VoiceHandler"/>. Register Voice handlers with
-    /// <see cref="VoiceHostingExtensions.AddVoice{THandler}(AgentHostBuilder, Action{InvocationsServerOptions}?)"/>
+    /// <see cref="VoiceHostingExtensions.AddVoice{THandler}(AgentHostBuilder)"/>
     /// so the host installs Voice-specific tracing.
     /// </remarks>
     /// <exception cref="InvalidOperationException">
@@ -107,13 +102,12 @@ public static class InvocationsBuilderExtensions
     /// </exception>
     public static AgentHostBuilder AddInvocations(
         this AgentHostBuilder builder,
-        Func<IServiceProvider, InvocationHandler> factory,
-        Action<InvocationsServerOptions>? configure = null)
+        Func<IServiceProvider, InvocationHandler> factory)
     {
         ArgumentNullException.ThrowIfNull(factory);
 
         RejectVoiceRegistration(builder.Services);
-        builder.Services.AddInvocationsServer(configure);
+        builder.Services.AddInvocationsServer();
         builder.Services.AddScoped<InvocationHandler>(factory);
 
         builder.RegisterProtocol("Invocations", endpoints =>

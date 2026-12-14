@@ -220,7 +220,6 @@ namespace Azure.Security.ConfidentialLedger.Tests
 
             Assert.AreEqual(TransactionId, result.Value.TransactionId);
             Assert.AreEqual(CollectionId, result.Value.CollectionId);
-            Assert.AreEqual(TransactionState.Committed, result.Value.State);
         }
 
         // W6: 202 with no header but with a body-level operationId is honored.

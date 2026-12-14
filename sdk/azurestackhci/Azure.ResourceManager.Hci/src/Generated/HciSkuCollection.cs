@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciSkuData, HciSkuResource>(new HciSkuDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HciSkuData, HciSkuResource>(new Skus.GetByOfferAsyncCollectionResultOfT(
                 _skusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciSkuData, HciSkuResource>(new HciSkuDataCollectionResultOfT(
+            return new PageableWrapper<HciSkuData, HciSkuResource>(new Skus.GetByOfferCollectionResultOfT(
                 _skusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
