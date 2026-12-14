@@ -2,7 +2,7 @@
 
 Azure Cosmos DB is a fully managed NoSQL and relational database for modern app development. This library is the next-generation .NET client for Azure Cosmos DB for NoSQL. Requests are executed by the Azure Cosmos DB Rust driver through a native interop layer, and only Gateway mode is supported.
 
-> This package is under active development and doesn't expose any public APIs yet. For production workloads, use [Microsoft.Azure.Cosmos](https://www.nuget.org/packages/Microsoft.Azure.Cosmos).
+> This package is under active development. The public APIs in this checkout are experimental and haven't been published to NuGet. For production workloads, use [Microsoft.Azure.Cosmos](https://www.nuget.org/packages/Microsoft.Azure.Cosmos).
 
 [Source code](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/src) | [Product documentation](https://learn.microsoft.com/azure/cosmos-db/)
 
@@ -19,11 +19,11 @@ The package isn't published to NuGet yet.
 
 ### Authenticate the client
 
-Authentication guidance will be added along with the client APIs.
+Pass a `TokenCredential` to `CosmosClient.CreateAsync`. The [runnable create and point-read example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/README.md) shows how to use a developer credential or a managed identity. In Azure, the example uses Azure Resource Manager to create the database and container, then the native data-plane client to create and read items.
 
 ## Key concepts
 
-Key concepts will be documented along with the client APIs.
+A point read addresses an item by its `id` and its complete partition key. Configure retry and timeout defaults in `CosmosClientOptions.Operation` and override individual settings on an item request with `CosmosItemOptions.Operation`.
 
 ### Thread safety
 
@@ -31,7 +31,7 @@ We guarantee that all client instance methods are thread-safe and independent of
 
 ## Examples
 
-Examples will be added along with the client APIs.
+- [Create a database and container, insert documents, and point-read them](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/README.md) — a runnable .NET 10 console example with Azure and local emulator modes. All application code is in [Example.cs](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/Example.cs).
 
 ## Troubleshooting
 
