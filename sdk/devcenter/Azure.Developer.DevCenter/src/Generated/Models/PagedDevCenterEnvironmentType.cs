@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.Developer.DevCenter.Models
 {
-    /// <summary> Paged collection of Schedule items. </summary>
-    internal partial class PagedSchedule
+    /// <summary> Paged collection of EnvironmentType items. </summary>
+    internal partial class PagedDevCenterEnvironmentType
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedSchedule"/>. </summary>
-        /// <param name="value"> The Schedule items on this page. </param>
-        internal PagedSchedule(IEnumerable<DevBoxSchedule> value)
+        /// <summary> Initializes a new instance of <see cref="PagedDevCenterEnvironmentType"/>. </summary>
+        /// <param name="value"> The EnvironmentType items on this page. </param>
+        internal PagedDevCenterEnvironmentType(IEnumerable<DevCenterEnvironmentType> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedSchedule"/>. </summary>
-        /// <param name="value"> The Schedule items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedDevCenterEnvironmentType"/>. </summary>
+        /// <param name="value"> The EnvironmentType items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedSchedule(IList<DevBoxSchedule> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedDevCenterEnvironmentType(IList<DevCenterEnvironmentType> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Schedule items on this page. </summary>
-        public IList<DevBoxSchedule> Value { get; }
+        /// <summary> The EnvironmentType items on this page. </summary>
+        public IList<DevCenterEnvironmentType> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }
