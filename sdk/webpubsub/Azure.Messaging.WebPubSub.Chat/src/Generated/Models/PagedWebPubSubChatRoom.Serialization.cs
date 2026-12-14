@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
-    /// <summary> Paged collection of ChatRole items. </summary>
-    internal partial class PagedChatRole : IJsonModel<PagedChatRole>
+    /// <summary> Paged collection of ChatRoom items. </summary>
+    internal partial class PagedWebPubSubChatRoom : IJsonModel<PagedWebPubSubChatRoom>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedChatRole"/> for deserialization. </summary>
-        internal PagedChatRole()
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRoom"/> for deserialization. </summary>
+        internal PagedWebPubSubChatRoom()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedChatRole PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedWebPubSubChatRoom PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedChatRole>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedWebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedChatRole(document.RootElement, options);
+                        return DeserializePagedWebPubSubChatRoom(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedChatRole)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedWebPubSubChatRoom)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedChatRole>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedWebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureMessagingWebPubSubChatContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedChatRole)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedWebPubSubChatRoom)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedChatRole>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedWebPubSubChatRoom>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedChatRole IPersistableModel<PagedChatRole>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedWebPubSubChatRoom IPersistableModel<PagedWebPubSubChatRoom>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedChatRole>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedWebPubSubChatRoom>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedChatRole"/> from. </param>
-        public static explicit operator PagedChatRole(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWebPubSubChatRoom"/> from. </param>
+        public static explicit operator PagedWebPubSubChatRoom(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedChatRole(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedWebPubSubChatRoom(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedChatRole>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedWebPubSubChatRoom>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedChatRole>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedWebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedChatRole)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedWebPubSubChatRoom)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (WebPubSubChatRole item in Value)
+            foreach (WebPubSubChatRoom item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedChatRole IJsonModel<PagedChatRole>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedWebPubSubChatRoom IJsonModel<PagedWebPubSubChatRoom>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedChatRole JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedWebPubSubChatRoom JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedChatRole>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedWebPubSubChatRoom>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedChatRole)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedWebPubSubChatRoom)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedChatRole(document.RootElement, options);
+            return DeserializePagedWebPubSubChatRoom(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedChatRole DeserializePagedChatRole(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedWebPubSubChatRoom DeserializePagedWebPubSubChatRoom(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<WebPubSubChatRole> value = default;
+            IList<WebPubSubChatRoom> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<WebPubSubChatRole> array = new List<WebPubSubChatRole>();
+                    List<WebPubSubChatRoom> array = new List<WebPubSubChatRoom>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebPubSubChatRole.DeserializeWebPubSubChatRole(item, options));
+                        array.Add(WebPubSubChatRoom.DeserializeWebPubSubChatRoom(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedChatRole(value ?? new ChangeTrackingList<WebPubSubChatRole>(), nextLink, additionalBinaryDataProperties);
+            return new PagedWebPubSubChatRoom(value ?? new ChangeTrackingList<WebPubSubChatRoom>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

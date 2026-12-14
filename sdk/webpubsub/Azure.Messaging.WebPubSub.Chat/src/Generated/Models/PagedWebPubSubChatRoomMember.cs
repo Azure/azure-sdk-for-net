@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
-    /// <summary> Paged collection of ChatRole items. </summary>
-    internal partial class PagedChatRole
+    /// <summary> Paged collection of ChatRoomMember items. </summary>
+    internal partial class PagedWebPubSubChatRoomMember
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedChatRole"/>. </summary>
-        /// <param name="value"> The ChatRole items on this page. </param>
-        internal PagedChatRole(IEnumerable<WebPubSubChatRole> value)
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRoomMember"/>. </summary>
+        /// <param name="value"> The ChatRoomMember items on this page. </param>
+        internal PagedWebPubSubChatRoomMember(IEnumerable<WebPubSubChatRoomMember> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedChatRole"/>. </summary>
-        /// <param name="value"> The ChatRole items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRoomMember"/>. </summary>
+        /// <param name="value"> The ChatRoomMember items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedChatRole(IList<WebPubSubChatRole> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedWebPubSubChatRoomMember(IList<WebPubSubChatRoomMember> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ChatRole items on this page. </summary>
-        public IList<WebPubSubChatRole> Value { get; }
+        /// <summary> The ChatRoomMember items on this page. </summary>
+        public IList<WebPubSubChatRoomMember> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

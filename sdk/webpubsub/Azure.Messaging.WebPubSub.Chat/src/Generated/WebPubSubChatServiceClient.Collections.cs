@@ -63,7 +63,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatMessage result = (PagedChatMessage)response;
+                    PagedWebPubSubChatMessage result = (PagedWebPubSubChatMessage)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -150,7 +150,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatMessage result = (PagedChatMessage)response;
+                    PagedWebPubSubChatMessage result = (PagedWebPubSubChatMessage)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -238,7 +238,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatMessage result = (PagedChatMessage)response;
+                    PagedWebPubSubChatMessage result = (PagedWebPubSubChatMessage)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatMessage>.FromValues((IReadOnlyList<WebPubSubChatMessage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -320,7 +320,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatMessage result = (PagedChatMessage)response;
+                    PagedWebPubSubChatMessage result = (PagedWebPubSubChatMessage)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatMessage>.FromValues((IReadOnlyList<WebPubSubChatMessage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -397,7 +397,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRole result = (PagedChatRole)response;
+                    PagedWebPubSubChatRole result = (PagedWebPubSubChatRole)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -478,7 +478,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRole result = (PagedChatRole)response;
+                    PagedWebPubSubChatRole result = (PagedWebPubSubChatRole)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -560,7 +560,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRole result = (PagedChatRole)response;
+                    PagedWebPubSubChatRole result = (PagedWebPubSubChatRole)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRole>.FromValues((IReadOnlyList<WebPubSubChatRole>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -636,7 +636,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRole result = (PagedChatRole)response;
+                    PagedWebPubSubChatRole result = (PagedWebPubSubChatRole)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRole>.FromValues((IReadOnlyList<WebPubSubChatRole>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -713,7 +713,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoom result = (PagedChatRoom)response;
+                    PagedWebPubSubChatRoom result = (PagedWebPubSubChatRoom)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -794,7 +794,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoom result = (PagedChatRoom)response;
+                    PagedWebPubSubChatRoom result = (PagedWebPubSubChatRoom)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -876,7 +876,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoom result = (PagedChatRoom)response;
+                    PagedWebPubSubChatRoom result = (PagedWebPubSubChatRoom)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -952,7 +952,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoom result = (PagedChatRoom)response;
+                    PagedWebPubSubChatRoom result = (PagedWebPubSubChatRoom)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1360,7 +1360,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoomMember result = (PagedChatRoomMember)response;
+                    PagedWebPubSubChatRoomMember result = (PagedWebPubSubChatRoomMember)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1444,7 +1444,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoomMember result = (PagedChatRoomMember)response;
+                    PagedWebPubSubChatRoomMember result = (PagedWebPubSubChatRoomMember)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1529,7 +1529,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoomMember result = (PagedChatRoomMember)response;
+                    PagedWebPubSubChatRoomMember result = (PagedWebPubSubChatRoomMember)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoomMember>.FromValues((IReadOnlyList<WebPubSubChatRoomMember>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1608,7 +1608,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatRoomMember result = (PagedChatRoomMember)response;
+                    PagedWebPubSubChatRoomMember result = (PagedWebPubSubChatRoomMember)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoomMember>.FromValues((IReadOnlyList<WebPubSubChatRoomMember>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1685,7 +1685,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatUser result = (PagedChatUser)response;
+                    PagedWebPubSubChatUser result = (PagedWebPubSubChatUser)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1766,7 +1766,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatUser result = (PagedChatUser)response;
+                    PagedWebPubSubChatUser result = (PagedWebPubSubChatUser)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1848,7 +1848,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatUser result = (PagedChatUser)response;
+                    PagedWebPubSubChatUser result = (PagedWebPubSubChatUser)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatUser>.FromValues((IReadOnlyList<WebPubSubChatUser>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1924,7 +1924,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatUser result = (PagedChatUser)response;
+                    PagedWebPubSubChatUser result = (PagedWebPubSubChatUser)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatUser>.FromValues((IReadOnlyList<WebPubSubChatUser>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

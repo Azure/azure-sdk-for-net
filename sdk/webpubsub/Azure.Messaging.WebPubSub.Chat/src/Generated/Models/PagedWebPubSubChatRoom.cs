@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> Paged collection of ChatRoom items. </summary>
-    internal partial class PagedChatRoom
+    internal partial class PagedWebPubSubChatRoom
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedChatRoom"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRoom"/>. </summary>
         /// <param name="value"> The ChatRoom items on this page. </param>
-        internal PagedChatRoom(IEnumerable<WebPubSubChatRoom> value)
+        internal PagedWebPubSubChatRoom(IEnumerable<WebPubSubChatRoom> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedChatRoom"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRoom"/>. </summary>
         /// <param name="value"> The ChatRoom items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedChatRoom(IList<WebPubSubChatRoom> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedWebPubSubChatRoom(IList<WebPubSubChatRoom> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
