@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.Developer.DevCenter.Models
 {
     /// <summary> Paged collection of Catalog items. </summary>
-    internal partial class PagedCatalog
+    internal partial class PagedDevCenterCatalog
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedCatalog"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedDevCenterCatalog"/>. </summary>
         /// <param name="value"> The Catalog items on this page. </param>
-        internal PagedCatalog(IEnumerable<DevCenterCatalog> value)
+        internal PagedDevCenterCatalog(IEnumerable<DevCenterCatalog> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedCatalog"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedDevCenterCatalog"/>. </summary>
         /// <param name="value"> The Catalog items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedCatalog(IList<DevCenterCatalog> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedDevCenterCatalog(IList<DevCenterCatalog> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

@@ -14,64 +14,64 @@ using Azure.Developer.DevCenter;
 
 namespace Azure.Developer.DevCenter.Models
 {
-    /// <summary> Paged collection of Catalog items. </summary>
-    internal partial class PagedCatalog : IJsonModel<PagedCatalog>
+    /// <summary> Paged collection of EnvironmentType items. </summary>
+    internal partial class PagedDevCenterEnvironmentType : IJsonModel<PagedDevCenterEnvironmentType>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedCatalog"/> for deserialization. </summary>
-        internal PagedCatalog()
+        /// <summary> Initializes a new instance of <see cref="PagedDevCenterEnvironmentType"/> for deserialization. </summary>
+        internal PagedDevCenterEnvironmentType()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedCatalog PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedDevCenterEnvironmentType PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedCatalog>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironmentType>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedCatalog(document.RootElement, options);
+                        return DeserializePagedDevCenterEnvironmentType(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedCatalog)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDevCenterEnvironmentType)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedCatalog>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironmentType>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedCatalog)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDevCenterEnvironmentType)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedCatalog>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDevCenterEnvironmentType>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedCatalog IPersistableModel<PagedCatalog>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDevCenterEnvironmentType IPersistableModel<PagedDevCenterEnvironmentType>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedCatalog>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedDevCenterEnvironmentType>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedCatalog"/> from. </param>
-        public static explicit operator PagedCatalog(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevCenterEnvironmentType"/> from. </param>
+        public static explicit operator PagedDevCenterEnvironmentType(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedCatalog(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedDevCenterEnvironmentType(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedCatalog>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedDevCenterEnvironmentType>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.Developer.DevCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedCatalog>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironmentType>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedCatalog)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDevCenterEnvironmentType)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevCenterCatalog item in Value)
+            foreach (DevCenterEnvironmentType item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedCatalog IJsonModel<PagedCatalog>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDevCenterEnvironmentType IJsonModel<PagedDevCenterEnvironmentType>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedCatalog JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedDevCenterEnvironmentType JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedCatalog>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironmentType>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedCatalog)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDevCenterEnvironmentType)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedCatalog(document.RootElement, options);
+            return DeserializePagedDevCenterEnvironmentType(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedCatalog DeserializePagedCatalog(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedDevCenterEnvironmentType DeserializePagedDevCenterEnvironmentType(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<DevCenterCatalog> value = default;
+            IList<DevCenterEnvironmentType> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterCatalog> array = new List<DevCenterCatalog>();
+                    List<DevCenterEnvironmentType> array = new List<DevCenterEnvironmentType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterCatalog.DeserializeDevCenterCatalog(item, options));
+                        array.Add(DevCenterEnvironmentType.DeserializeDevCenterEnvironmentType(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.Developer.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedCatalog(value ?? new ChangeTrackingList<DevCenterCatalog>(), nextLink, additionalBinaryDataProperties);
+            return new PagedDevCenterEnvironmentType(value ?? new ChangeTrackingList<DevCenterEnvironmentType>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

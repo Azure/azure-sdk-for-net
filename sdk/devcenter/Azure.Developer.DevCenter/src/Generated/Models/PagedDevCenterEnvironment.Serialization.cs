@@ -15,63 +15,63 @@ using Azure.Developer.DevCenter;
 namespace Azure.Developer.DevCenter.Models
 {
     /// <summary> Paged collection of Environment items. </summary>
-    internal partial class PagedEnvironment : IJsonModel<PagedEnvironment>
+    internal partial class PagedDevCenterEnvironment : IJsonModel<PagedDevCenterEnvironment>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedEnvironment"/> for deserialization. </summary>
-        internal PagedEnvironment()
+        /// <summary> Initializes a new instance of <see cref="PagedDevCenterEnvironment"/> for deserialization. </summary>
+        internal PagedDevCenterEnvironment()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedEnvironment PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedDevCenterEnvironment PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironment>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedEnvironment(document.RootElement, options);
+                        return DeserializePagedDevCenterEnvironment(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedEnvironment)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDevCenterEnvironment)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironment>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedEnvironment)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDevCenterEnvironment)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedEnvironment>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDevCenterEnvironment>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedEnvironment IPersistableModel<PagedEnvironment>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDevCenterEnvironment IPersistableModel<PagedDevCenterEnvironment>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedEnvironment>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedDevCenterEnvironment>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedEnvironment"/> from. </param>
-        public static explicit operator PagedEnvironment(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevCenterEnvironment"/> from. </param>
+        public static explicit operator PagedDevCenterEnvironment(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedEnvironment(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedDevCenterEnvironment(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedEnvironment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedDevCenterEnvironment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.Developer.DevCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironment>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedEnvironment)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDevCenterEnvironment)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedEnvironment IJsonModel<PagedEnvironment>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDevCenterEnvironment IJsonModel<PagedDevCenterEnvironment>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedEnvironment JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedDevCenterEnvironment JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevCenterEnvironment>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedEnvironment)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDevCenterEnvironment)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedEnvironment(document.RootElement, options);
+            return DeserializePagedDevCenterEnvironment(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedEnvironment DeserializePagedEnvironment(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedDevCenterEnvironment DeserializePagedDevCenterEnvironment(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.Developer.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedEnvironment(value ?? new ChangeTrackingList<DevCenterEnvironment>(), nextLink, additionalBinaryDataProperties);
+            return new PagedDevCenterEnvironment(value ?? new ChangeTrackingList<DevCenterEnvironment>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
