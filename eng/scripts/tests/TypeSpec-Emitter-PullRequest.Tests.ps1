@@ -1,6 +1,6 @@
 #Requires -Version 7.0
 <#
-Run with PowerShell 7 and Node.js:
+Run with PowerShell 7, Git, and Node.js:
 Invoke-Pester eng/scripts/tests/TypeSpec-Emitter-PullRequest.Tests.ps1
 #>
 
@@ -136,6 +136,75 @@ BeforeAll {
         $variables.RepoOwner | Should -BeExactly "Azure"
         $variables.RepoName | Should -BeExactly "azure-sdk-for-net"
         return $variables
+    }
+}
+
+Describe "TypeSpec emitter regeneration checkout" -Tag "UnitTest" {
+    It "preserves the full TypeSpec matrix without checking out unrelated SDK sources" {
+        $initialize = @(Find-PipelineNode $pipeline "job" "Initialize")
+        $initialize.Count | Should -Be 1
+        $checkout = $initialize[0].steps | Where-Object { $_ -is [System.Collections.IDictionary] -and $_["checkout"] -eq "self" }
+        $patterns = $checkout['${{ if eq(parameters.OnlyGenerateTypespec, true) }}'].sparseCheckoutPatterns
+        $mgmtCi = Get-Content (Join-Path $repoRoot "eng" "packages" "http-client-csharp-mgmt" "ci.yml") -Raw | ConvertFrom-Yaml
+        $callerPaths = $mgmtCi.extends.parameters.SparseCheckoutPaths
+        $patterns = $patterns.Replace('${{ join('' '', parameters.SparseCheckoutPaths) }}', ($callerPaths -join ' '))
+
+        $fixture = Join-Path $TestDrive "regeneration"
+        $requiredFiles = @(
+            "global.json"
+            ".config/guardian/.gdnbaselines"
+            "sdk/first/Azure.First/tsp-location.yaml"
+            "sdk/second/Azure.Second/tsp-location.yaml"
+            "sdk/core/Azure.Core/src/Shared/ClientDiagnostics.cs"
+        )
+        $excludedFiles = @(
+            "sdk/first/Azure.First/src/Client.cs"
+            "sdk/legacy/Azure.Legacy/src/autorest.md"
+            "sdk/core/Azure.Core/src/Azure.Core.csproj"
+            "doc/dev/Building.md"
+        )
+        foreach ($file in $requiredFiles + $excludedFiles) {
+            $path = Join-Path $fixture $file
+            New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+            Set-Content -LiteralPath $path -Value "fixture"
+        }
+        $commonDir = Join-Path $fixture "eng" "common"
+        $scriptsDir = Join-Path $fixture "eng" "scripts"
+        New-Item -ItemType Directory -Force $commonDir, (Join-Path $scriptsDir "docs") | Out-Null
+        Copy-Item (Join-Path $repoRoot "eng" "common" "scripts") $commonDir -Recurse
+        Copy-Item (Join-Path $repoRoot "eng" "scripts" "Language-Settings.ps1"), (Join-Path $repoRoot "eng" "scripts" "ProjectScopedEngFiles.ps1") $scriptsDir
+        Copy-Item (Join-Path $repoRoot "eng" "scripts" "docs" "Docs-ToC.ps1") (Join-Path $scriptsDir "docs")
+
+        function Invoke-FixtureGit([string[]]$Arguments) {
+            $output = git -C $fixture @Arguments 2>&1
+            if ($LASTEXITCODE -ne 0) { throw "git $($Arguments -join ' ') failed: $output" }
+        }
+
+        function Get-FixturePackages([string]$OutputName) {
+            $ErrorActionPreference = "Stop"
+            $outputDir = Join-Path $TestDrive $OutputName
+            & (Join-Path $commonDir "scripts" "New-RegenerateMatrix.ps1") -OutputDirectory $outputDir `
+                -OutputVariableName matrix -OnlyTypespec true -JobCount 2 -MinimumPerJob 1 | Out-Null
+            Get-ChildItem $outputDir -Filter "*.json" | ForEach-Object {
+                Get-Content $_.FullName -Raw | ConvertFrom-Json
+            } | Sort-Object
+        }
+
+        Invoke-FixtureGit @("init", "--quiet")
+        Invoke-FixtureGit @("add", "--all")
+        Invoke-FixtureGit @("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "Fixture")
+        $full = @(Get-FixturePackages "full-matrix")
+        ($full -join ",") | Should -BeExactly "first/Azure.First,second/Azure.Second"
+
+        Invoke-FixtureGit (@("sparse-checkout", "set", "--no-cone") + ($patterns.Trim() -split '\s+'))
+        foreach ($file in $requiredFiles) {
+            Test-Path -LiteralPath (Join-Path $fixture $file) | Should -BeTrue -Because "$file is needed by regeneration"
+        }
+        foreach ($file in $excludedFiles) {
+            Test-Path -LiteralPath (Join-Path $fixture $file) | Should -BeFalse -Because "$file is not needed to create the matrix"
+        }
+        $sparse = @(Get-FixturePackages "sparse-matrix")
+        ($sparse -join ",") | Should -BeExactly ($full -join ",")
     }
 }
 

@@ -75,7 +75,9 @@ extends:
         fetchFilter: tree:0
         fetchDepth: 1
         fetchTags: false
-        sparseCheckoutPatterns: '/* !/*/ /eng /.config /.github'
+        sparseCheckoutPatterns: >-
+          /* !/*/ /eng /.config /.github /doc/GeneratorVersions/Emitter_Version_Dashboard.ps1
+          /sdk/template/ci.yml
 
       - task: UseDotNet@2
         displayName: 'Use .NET SDK'

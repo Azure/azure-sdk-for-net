@@ -93,6 +93,7 @@ jobs:
             sparseCheckoutPatterns: "/* !/*/ /eng /.config /* !SessionRecords /sdk/${{ parameters.ServiceDirectory }}/**/SessionRecords/*"
           ${{ else }}:
             sparseCheckoutPatterns: '/* !/*/ /eng /.config /* !SessionRecords /sdk/*/**/SessionRecords/*'
+        - template: /eng/pipelines/templates/steps/pin-pr-checkout.yml
 
       - ${{ if ne(parameters.ProjectListOverrideFilePropertyName, '') }}:
         - task: DownloadPipelineArtifact@2

@@ -38,7 +38,7 @@ extends:
         - checkout: self
           fetchFilter: tree:0
           fetchTags: false
-          fetchDepth: 0
+          fetchDepth: 1
           sparseCheckoutPatterns: '/* !/*/ /eng /.config /sdk /common'
         - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
         - template: /eng/pipelines/templates/steps/install-dotnet.yml

@@ -66,13 +66,13 @@ If you're working on engineering system changes for the .NET repo within one of 
 
 Jobs that do not need all SDK sources use `sparseCheckoutPatterns` together with a partial fetch:
 
-* [Engineering-script CI](../../eng/scripts/ci.yml) checks out root files, `eng`, `.config`, and `.github`. The selected test categories use engineering fixtures; `.github` is needed by workflow regression tests.
-* [Release tagging](../../eng/pipelines/templates/stages/archetype-net-release.yml) checks out root files, `eng`, `.config`, and the selected service. Test pipelines also include `sdk/template`. Tag fetching is unchanged because test-pipeline version selection reads release tags.
-* [Emitter regeneration initialization](../../eng/pipelines/templates/archetype-typespec-emitter.yml) checks out root files, `eng`, `.config`, all `sdk/**/tsp-location.yaml` files, and caller-supplied `SparseCheckoutPaths` when `OnlyGenerateTypespec` is true. This preserves package discovery without downloading unrelated SDK sources. Other regeneration initialization runs retain the full tree.
+* Engineering-script CI (`eng/scripts/ci.yml`) includes root files, `eng`, and `.config`, plus `.github` for workflow tests, the emitter version dashboard script for the management approval check, and `sdk/template/ci.yml` for release-plan tests.
+* Release tagging (`eng/pipelines/templates/stages/archetype-net-release.yml`) includes root files, `eng`, `.config`, and the selected service. Test pipelines also include `sdk/template` and fetch tags because test-pipeline version selection reads release tags.
+* Emitter regeneration initialization (`eng/pipelines/templates/archetype-typespec-emitter.yml`) includes root files, `eng`, `.config`, all `sdk/**/tsp-location.yaml` files, and caller-supplied `SparseCheckoutPaths` when `OnlyGenerateTypespec` is true. This preserves package discovery without downloading unrelated SDK sources. Other regeneration initialization runs and the generation workers retain the full tree.
 
 Non-cone patterns are ordered: `/* !/*/` selects only root files, but adding another `/*` later includes every subtree again. Do not narrow jobs that validate repository-wide paths or discover packages without preserving their complete input set.
 
-Checkout regression tests apply the pipeline patterns to a Git fixture and exercise the regeneration matrix script:
+The emitter checkout regression test applies the YAML patterns to a Git fixture and compares the TypeSpec package matrix with a full checkout:
 
 ```powershell
 Invoke-Pester eng/scripts/tests/TypeSpec-Emitter-PullRequest.Tests.ps1
