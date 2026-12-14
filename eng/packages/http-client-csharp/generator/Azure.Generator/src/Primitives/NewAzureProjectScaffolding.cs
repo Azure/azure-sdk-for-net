@@ -50,16 +50,18 @@ namespace Azure.Generator.Primitives
         /// <inheritdoc/>
         protected override string GetTestProjectFileContent()
         {
-            string packageName = AzureClientGenerator.Instance.Configuration.PackageName;
-
-            return $"""
-                <Project Sdk="Microsoft.NET.Sdk">
+            var configuration = AzureClientGenerator.Instance.Configuration;
+            string packageName = configuration.PackageName;
+            string testProperties = InheritsSdkTestSettings(configuration.OutputDirectory, $"{packageName}.Tests") ? "" : """
                   <PropertyGroup>
                     <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
                     <IsTestProject>true</IsTestProject>
                   </PropertyGroup>
+                """ + "\n\n";
 
-                  <ItemGroup>
+            return $"""
+                <Project Sdk="Microsoft.NET.Sdk">
+                {testProperties}  <ItemGroup>
                     <ProjectReference Include="$(AzureCoreTestFramework)" />
                     <ProjectReference Include="..\src\{packageName}.csproj" />
                   </ItemGroup>
@@ -72,6 +74,29 @@ namespace Azure.Generator.Primitives
                   </ItemGroup>
                 </Project>
                 """ + "\n";
+        }
+
+        private static bool InheritsSdkTestSettings(string outputDir, string testProjectName)
+        {
+            // The repository's Directory.Build.props limits common settings to standard project names.
+            if (!testProjectName.StartsWith("Azure.", StringComparison.Ordinal) &&
+                (!testProjectName.StartsWith("Microsoft.", StringComparison.Ordinal) ||
+                    testProjectName.Contains(".Management.", StringComparison.Ordinal)))
+            {
+                return false;
+            }
+
+            for (var directory = new DirectoryInfo(outputDir); directory.Parent is { } parent; directory = parent)
+            {
+                if (directory.Name == "sdk" &&
+                    File.Exists(Path.Combine(parent.FullName, "Directory.Build.props")) &&
+                    File.Exists(Path.Combine(parent.FullName, "eng", "Directory.Build.Common.props")))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static readonly IReadOnlyList<string> _operationSharedFiles =
