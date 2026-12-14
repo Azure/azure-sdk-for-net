@@ -17,6 +17,12 @@
 
 ### Other Changes
 
+## 1.17.1 (2026-12-14)
+
+### Other Changes
+
+- Upgraded `System.Text.Json` package dependency to 10.0.16 for security fix ([#65582](https://github.com/Azure/azure-sdk-for-net/pull/65582)).
+
 ## 1.17.0 (2026-11-04)
 
 ### Features Added
