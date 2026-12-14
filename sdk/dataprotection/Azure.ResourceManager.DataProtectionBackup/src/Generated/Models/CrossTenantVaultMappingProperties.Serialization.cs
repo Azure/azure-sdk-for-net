@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             if (options.Format != "W" && Optional.IsDefined(SourceTenantId))
             {
                 writer.WritePropertyName("sourceTenantId"u8);
-                writer.WriteStringValue(SourceTenantId);
+                writer.WriteStringValue(SourceTenantId.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             }
             ResourceIdentifier sourceVaultId = default;
             IList<string> resourceGuardOperationRequests = default;
-            string sourceTenantId = default;
+            Guid? sourceTenantId = default;
             DataProtectionBackupProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -184,7 +184,11 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                 }
                 if (prop.NameEquals("sourceTenantId"u8))
                 {
-                    sourceTenantId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sourceTenantId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))

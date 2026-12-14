@@ -1992,7 +1992,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="sourceTenantId"> Tenant ID of the source vault in the cross-tenant vault mapping. </param>
         /// <param name="provisioningState"> Provisioning state of the cross-tenant vault mapping. </param>
         /// <returns> A new <see cref="Models.CrossTenantVaultMappingProperties"/> instance for mocking. </returns>
-        public static CrossTenantVaultMappingProperties CrossTenantVaultMappingProperties(ResourceIdentifier sourceVaultId = default, IEnumerable<string> resourceGuardOperationRequests = default, string sourceTenantId = default, DataProtectionBackupProvisioningState? provisioningState = default)
+        public static CrossTenantVaultMappingProperties CrossTenantVaultMappingProperties(ResourceIdentifier sourceVaultId = default, IEnumerable<string> resourceGuardOperationRequests = default, Guid? sourceTenantId = default, DataProtectionBackupProvisioningState? provisioningState = default)
         {
             resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
 

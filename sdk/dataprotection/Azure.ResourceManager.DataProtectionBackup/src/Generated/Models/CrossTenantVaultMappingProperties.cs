@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="sourceTenantId"> Tenant ID of the source vault in the cross-tenant vault mapping. </param>
         /// <param name="provisioningState"> Provisioning state of the cross-tenant vault mapping. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CrossTenantVaultMappingProperties(ResourceIdentifier sourceVaultId, IList<string> resourceGuardOperationRequests, string sourceTenantId, DataProtectionBackupProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CrossTenantVaultMappingProperties(ResourceIdentifier sourceVaultId, IList<string> resourceGuardOperationRequests, Guid? sourceTenantId, DataProtectionBackupProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceVaultId = sourceVaultId;
             ResourceGuardOperationRequests = resourceGuardOperationRequests;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         public IList<string> ResourceGuardOperationRequests { get; }
 
         /// <summary> Tenant ID of the source vault in the cross-tenant vault mapping. </summary>
-        public string SourceTenantId { get; }
+        public Guid? SourceTenantId { get; }
 
         /// <summary> Provisioning state of the cross-tenant vault mapping. </summary>
         public DataProtectionBackupProvisioningState? ProvisioningState { get; }

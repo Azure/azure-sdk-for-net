@@ -46,6 +46,28 @@ namespace Azure.ResourceManager.DataProtectionBackup.Tests.Unit
         }
 
         [Test]
+        public void CrossTenantVaultMappingPropertiesUsesGuidSourceTenantId()
+        {
+            Guid tenantId = Guid.Parse("72f988bf-86f1-41af-91ab-2d7cd011db47");
+            var fromFactory = ArmDataProtectionBackupModelFactory.CrossTenantVaultMappingProperties(
+                sourceVaultId: new ResourceIdentifier(SourceVaultId),
+                sourceTenantId: tenantId,
+                provisioningState: DataProtectionBackupProvisioningState.Succeeded);
+            Assert.AreEqual(tenantId, fromFactory.SourceTenantId);
+
+            string payload = $"{{\"sourceVaultId\":\"{SourceVaultId}\",\"sourceTenantId\":\"{tenantId}\",\"provisioningState\":\"Succeeded\"}}";
+            CrossTenantVaultMappingProperties deserialized = ModelReaderWriter.Read<CrossTenantVaultMappingProperties>(BinaryData.FromString(payload));
+            Assert.AreEqual(tenantId, deserialized.SourceTenantId);
+
+            using JsonDocument serialized = JsonDocument.Parse(ModelReaderWriter.Write(deserialized, new ModelReaderWriterOptions("J")));
+            Assert.AreEqual(tenantId.ToString(), serialized.RootElement.GetProperty("sourceTenantId").GetString());
+
+            string nullTenantPayload = $"{{\"sourceVaultId\":\"{SourceVaultId}\",\"sourceTenantId\":null}}";
+            CrossTenantVaultMappingProperties nullTenant = ModelReaderWriter.Read<CrossTenantVaultMappingProperties>(BinaryData.FromString(nullTenantPayload));
+            Assert.IsNull(nullTenant.SourceTenantId);
+        }
+
+        [Test]
         public async Task CrossTenantRestorePollingHandlesEmptyAcceptedResponses([Values] bool isAsync, [Values] bool validateRestore)
         {
             ResourceIdentifier instanceId = MappingId.AppendChildResource("backupInstances", "requested");
