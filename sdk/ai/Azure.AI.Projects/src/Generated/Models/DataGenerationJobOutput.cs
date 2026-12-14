@@ -33,6 +33,6 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The type of the output. </summary>
-        internal DataGenerationJobOutputType Type { get; set; }
+        public DataGenerationJobOutputType Type { get; internal set; }
     }
 }
