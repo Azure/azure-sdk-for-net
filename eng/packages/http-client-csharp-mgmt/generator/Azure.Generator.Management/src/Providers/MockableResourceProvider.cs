@@ -328,7 +328,10 @@ namespace Azure.Generator.Management.Providers
             }
         }
 
-        private static string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
+        private protected virtual bool HostsSingletonFactory(ResourceClientProvider resource) =>
+            resource.IsSingleton && _resources.Contains(resource);
+
+        private string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
         {
             // Explicit List client names override the synthesized plural extension method name.
             if (method.Kind == ResourceOperationKind.List &&
@@ -341,9 +344,9 @@ namespace Azure.Generator.Management.Providers
             var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync, pluralName);
 
             // When a singleton's List method is hosted on the same extension class as its factory method
-            // and the pluralized name collides with the factory name (e.g. "ChaosTargetMetadata"),
+            // and the pluralized name collides with the factory name (e.g. "DiagnosticSettings"),
             // fall back to "GetAll{ResourceName}" / "GetAll{ResourceName}Async" to avoid shadowing.
-            if (resource.IsSingleton && method.Kind == ResourceOperationKind.List && name is not null)
+            if (HostsSingletonFactory(resource) && method.Kind == ResourceOperationKind.List && name is not null)
             {
                 var syncName = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync: false, pluralName);
                 if (syncName == resource.FactoryMethodSignature.Name)

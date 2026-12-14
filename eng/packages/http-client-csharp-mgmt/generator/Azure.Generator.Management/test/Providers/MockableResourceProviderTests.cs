@@ -217,6 +217,25 @@ namespace Azure.Generator.Management.Tests.Providers
         }
 
         [Test]
+        public void CrossScopeUncountableSingletonListKeepsStandardName()
+        {
+            var (client, models) = InputResourceData.ClientWithResource(
+                resourceName: "DiagnosticSettings",
+                singletonResourceName: "default",
+                includeListBySubscription: true);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => models,
+                clients: () => [client]);
+
+            var subscriptionMockable = plugin.Object.OutputLibrary.TypeProviders
+                .OfType<MockableResourceProvider>()
+                .Single(p => p.ArmCoreType.Equals(typeof(SubscriptionResource)));
+            Assert.That(subscriptionMockable.Methods.Any(m => m.Signature.Name == "GetDiagnosticSettings"), Is.True);
+            Assert.That(subscriptionMockable.Methods.Any(m => m.Signature.Name == "GetDiagnosticSettingsAsync"), Is.True);
+            Assert.That(subscriptionMockable.Methods.Any(m => m.Signature.Name == "GetAllDiagnosticSettings"), Is.False);
+        }
+
+        [Test]
         public void ParentedSingletonResourceListIsNotMisroutedToAncestorExtension()
         {
             var parentId = new RequestPathPattern("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/parents/{parentName}");
