@@ -10,7 +10,7 @@ namespace Azure.Generator.Management.Tests.Common
 {
     internal static class InputResourceData
     {
-        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithResource(bool includeCheckExistence = false, string resourceName = "ResponseType", bool includeZonesList = false, bool isInputModel = false, bool isTagsReadOnly = false, bool includeGetQueryParameter = false, bool isDynamicModel = false, IReadOnlyList<InputModelProperty>? additionalProperties = null, InputModelType? baseModel = null, bool? resourceNameIsExplicit = null, string? singletonResourceName = null, bool includeCheckExistenceQueryParameter = false, bool headResourceGroupIsGuid = false, bool headResourceGroupSkipEncoding = false, bool headNameSkipEncoding = false, bool headIsInternal = false, string resourceModelName = "ResponseType")
+        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithResource(bool includeCheckExistence = false, string resourceName = "ResponseType", bool includeZonesList = false, bool isInputModel = false, bool isTagsReadOnly = false, bool includeGetQueryParameter = false, bool isDynamicModel = false, IReadOnlyList<InputModelProperty>? additionalProperties = null, InputModelType? baseModel = null, bool? resourceNameIsExplicit = null, string? singletonResourceName = null, bool includeCheckExistenceQueryParameter = false, bool headResourceGroupIsGuid = false, bool headResourceGroupSkipEncoding = false, bool headNameSkipEncoding = false, bool headIsInternal = false, string resourceModelName = "ResponseType", bool includeListByResourceGroup = false)
         {
             const string TestClientName = "TestClient";
             List<InputModelProperty> properties =
@@ -102,10 +102,40 @@ namespace Azure.Generator.Management.Tests.Common
                 new ResourceMethod(ResourceOperationKind.Update, updateMethod, new RequestPathPattern(updateMethod.Operation.Path), new ArmScopeInfo(ResourceScope.ResourceGroup, resourceIdPattern, null), null!)
             };
             var clientMethods = new List<InputServiceMethod> { getMethod, createMethod, updateMethod };
+            var models = new List<InputModelType> { responseModel };
+            if (baseModel is not null)
+            {
+                models.Add(baseModel);
+            }
             if (includeCheckExistence)
             {
                 resourceMethods.Add(new ResourceMethod(ResourceOperationKind.CheckExistence, checkExistenceMethod, new RequestPathPattern(checkExistenceMethod.Operation.Path), new ArmScopeInfo(ResourceScope.ResourceGroup, resourceIdPattern, null), null!));
                 clientMethods.Add(checkExistenceMethod);
+            }
+            if (includeListByResourceGroup)
+            {
+                var listResultModel = InputFactory.Model(
+                    $"{resourceModelName}ListResult",
+                    usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                    properties:
+                    [
+                        InputFactory.Property("value", InputFactory.Array(responseModel), isRequired: true),
+                        InputFactory.Property("nextLink", InputPrimitiveType.Url, isRequired: false),
+                    ]);
+                var listOperation = InputFactory.Operation(
+                    name: "listByResourceGroup",
+                    responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: listResultModel)],
+                    parameters: [subsIdOpParameter, rgOpParameter],
+                    path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests");
+                var listMethod = InputFactory.PagingServiceMethod(
+                    "listByResourceGroup",
+                    listOperation,
+                    parameters: [subscriptionIdParameter, resourceGroupParameter],
+                    pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+                var rgScopePattern = new RequestPathPattern("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}");
+                resourceMethods.Add(new ResourceMethod(ResourceOperationKind.List, listMethod, new RequestPathPattern(listMethod.Operation.Path), new ArmScopeInfo(ResourceScope.ResourceGroup, rgScopePattern, null), null!));
+                clientMethods.Add(listMethod);
+                models.Add(listResultModel);
             }
 
             var armProviderDecorator = BuildArmProviderSchema(responseModel, resourceMethods, resourceIdPattern, "Microsoft.Tests/tests", singletonResourceName, ResourceScope.ResourceGroup, resourceName, resourceNameIsExplicit);
@@ -116,7 +146,7 @@ namespace Azure.Generator.Management.Tests.Common
                 decorators: [armProviderDecorator],
                 crossLanguageDefinitionId: $"Test.{TestClientName}");
 
-            return (client, baseModel is null ? [responseModel] : [responseModel, baseModel]);
+            return (client, models);
         }
 
         /// <summary>

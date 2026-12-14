@@ -330,11 +330,29 @@ namespace Azure.Generator.Management.Providers
 
         private static string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
         {
-            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync,
-                resource.PreserveResourceNameCasing ? resource.PluralResourceName : null);
             // Explicit List client names override the synthesized plural extension method name.
-            return method.Kind == ResourceOperationKind.List &&
-                ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod) ? null : name;
+            if (method.Kind == ResourceOperationKind.List &&
+                ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod))
+            {
+                return null;
+            }
+
+            var pluralName = resource.PreserveResourceNameCasing ? resource.PluralResourceName : null;
+            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync, pluralName);
+
+            // When a singleton's List method is hosted on the same extension class as its factory method
+            // and the pluralized name collides with the factory name (e.g. "ChaosTargetMetadata"),
+            // fall back to "GetAll{ResourceName}" / "GetAll{ResourceName}Async" to avoid shadowing.
+            if (resource.IsSingleton && method.Kind == ResourceOperationKind.List && name is not null)
+            {
+                var syncName = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync: false, pluralName);
+                if (syncName == resource.FactoryMethodSignature.Name)
+                {
+                    return isAsync ? $"GetAll{resource.ResourceName}Async" : $"GetAll{resource.ResourceName}";
+                }
+            }
+
+            return name;
         }
 
         private protected MethodProvider BuildResourceServiceMethod(ResourceClientProvider resource, ResourceMethod resourceMethod, bool isAsync, OperationContext operationContext, ParameterProvider? scopeParameter = null)
