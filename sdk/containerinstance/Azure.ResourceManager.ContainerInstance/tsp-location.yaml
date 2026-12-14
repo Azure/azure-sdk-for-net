@@ -1,5 +1,5 @@
 directory: specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance
-commit: 754c09ee4df9e14afe6b17f53d8bb2aaec92ba3b
+commit: 88b503dc352c56ec8f765616b78f3f6f031a1317
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
