@@ -14,63 +14,63 @@ using Azure;
 namespace Azure.Communication.Messages
 {
     /// <summary> Paged collection of Conversation items. </summary>
-    internal partial class PagedConversation : IJsonModel<PagedConversation>
+    internal partial class PagedCommunicationConversation : IJsonModel<PagedCommunicationConversation>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedConversation"/> for deserialization. </summary>
-        internal PagedConversation()
+        /// <summary> Initializes a new instance of <see cref="PagedCommunicationConversation"/> for deserialization. </summary>
+        internal PagedCommunicationConversation()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedConversation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedCommunicationConversation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedConversation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedCommunicationConversation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedConversation(document.RootElement, options);
+                        return DeserializePagedCommunicationConversation(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedConversation)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedCommunicationConversation)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedConversation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedCommunicationConversation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureCommunicationMessagesContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedConversation)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedCommunicationConversation)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedConversation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedCommunicationConversation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedConversation IPersistableModel<PagedConversation>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedCommunicationConversation IPersistableModel<PagedCommunicationConversation>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedConversation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedCommunicationConversation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversation"/> from. </param>
-        public static explicit operator PagedConversation(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedCommunicationConversation"/> from. </param>
+        public static explicit operator PagedCommunicationConversation(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedConversation(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedCommunicationConversation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedConversation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedCommunicationConversation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,10 +81,10 @@ namespace Azure.Communication.Messages
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedConversation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedCommunicationConversation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedConversation)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedCommunicationConversation)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -117,24 +117,24 @@ namespace Azure.Communication.Messages
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedConversation IJsonModel<PagedConversation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedCommunicationConversation IJsonModel<PagedCommunicationConversation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedConversation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedCommunicationConversation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedConversation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedCommunicationConversation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedConversation)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedCommunicationConversation)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedConversation(document.RootElement, options);
+            return DeserializePagedCommunicationConversation(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedConversation DeserializePagedConversation(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedCommunicationConversation DeserializePagedCommunicationConversation(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.Communication.Messages
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedConversation(value ?? new ChangeTrackingList<CommunicationConversation>(), nextLink, clientRequestId, additionalBinaryDataProperties);
+            return new PagedCommunicationConversation(value ?? new ChangeTrackingList<CommunicationConversation>(), nextLink, clientRequestId, additionalBinaryDataProperties);
         }
     }
 }

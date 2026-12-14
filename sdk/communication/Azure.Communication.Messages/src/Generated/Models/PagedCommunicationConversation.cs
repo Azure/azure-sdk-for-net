@@ -12,24 +12,24 @@ using System.Linq;
 namespace Azure.Communication.Messages
 {
     /// <summary> Paged collection of Conversation items. </summary>
-    internal partial class PagedConversation
+    internal partial class PagedCommunicationConversation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedCommunicationConversation"/>. </summary>
         /// <param name="value"> The Conversation items on this page. </param>
-        internal PagedConversation(IEnumerable<CommunicationConversation> value)
+        internal PagedCommunicationConversation(IEnumerable<CommunicationConversation> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedConversation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedCommunicationConversation"/>. </summary>
         /// <param name="value"> The Conversation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="clientRequestId"> An opaque, globally-unique, client-generated string identifier for the request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedConversation(IList<CommunicationConversation> value, Uri nextLink, Guid? clientRequestId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedCommunicationConversation(IList<CommunicationConversation> value, Uri nextLink, Guid? clientRequestId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

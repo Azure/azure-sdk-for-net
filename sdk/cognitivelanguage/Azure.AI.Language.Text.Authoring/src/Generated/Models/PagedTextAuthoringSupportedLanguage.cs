@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.AI.Language.Text.Authoring
 {
     /// <summary> Paged collection of TextAnalysisAuthoringSupportedLanguage items. </summary>
-    internal partial class PagedTextAnalysisAuthoringSupportedLanguage
+    internal partial class PagedTextAuthoringSupportedLanguage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedTextAnalysisAuthoringSupportedLanguage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedTextAuthoringSupportedLanguage"/>. </summary>
         /// <param name="value"> The TextAnalysisAuthoringSupportedLanguage items on this page. </param>
-        internal PagedTextAnalysisAuthoringSupportedLanguage(IEnumerable<TextAuthoringSupportedLanguage> value)
+        internal PagedTextAuthoringSupportedLanguage(IEnumerable<TextAuthoringSupportedLanguage> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedTextAnalysisAuthoringSupportedLanguage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedTextAuthoringSupportedLanguage"/>. </summary>
         /// <param name="value"> The TextAnalysisAuthoringSupportedLanguage items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedTextAnalysisAuthoringSupportedLanguage(IList<TextAuthoringSupportedLanguage> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedTextAuthoringSupportedLanguage(IList<TextAuthoringSupportedLanguage> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

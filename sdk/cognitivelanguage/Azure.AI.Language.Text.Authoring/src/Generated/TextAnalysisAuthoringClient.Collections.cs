@@ -60,7 +60,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAuthoringProjectMetadata result = (PagedTextAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAuthoringProjectMetadata result = (PagedTextAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -229,7 +229,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAuthoringProjectMetadata result = (PagedTextAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringProjectMetadata>.FromValues((IReadOnlyList<TextAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -308,7 +308,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectMetadata result = (PagedTextAnalysisAuthoringProjectMetadata)response;
+                    PagedTextAuthoringProjectMetadata result = (PagedTextAuthoringProjectMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringProjectMetadata>.FromValues((IReadOnlyList<TextAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -391,7 +391,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAuthoringProjectDeployment result = (PagedTextAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -478,7 +478,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAuthoringProjectDeployment result = (PagedTextAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -566,7 +566,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAuthoringProjectDeployment result = (PagedTextAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringProjectDeployment>.FromValues((IReadOnlyList<TextAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -648,7 +648,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectDeployment result = (PagedTextAnalysisAuthoringProjectDeployment)response;
+                    PagedTextAuthoringProjectDeployment result = (PagedTextAuthoringProjectDeployment)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringProjectDeployment>.FromValues((IReadOnlyList<TextAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -731,7 +731,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAuthoringExportedTrainedModel result = (PagedTextAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -818,7 +818,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAuthoringExportedTrainedModel result = (PagedTextAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -906,7 +906,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAuthoringExportedTrainedModel result = (PagedTextAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<TextAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -988,7 +988,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringExportedTrainedModel result = (PagedTextAnalysisAuthoringExportedTrainedModel)response;
+                    PagedTextAuthoringExportedTrainedModel result = (PagedTextAuthoringExportedTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<TextAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1071,7 +1071,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAuthoringProjectTrainedModel result = (PagedTextAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1158,7 +1158,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAuthoringProjectTrainedModel result = (PagedTextAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1246,7 +1246,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAuthoringProjectTrainedModel result = (PagedTextAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<TextAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1328,7 +1328,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringProjectTrainedModel result = (PagedTextAnalysisAuthoringProjectTrainedModel)response;
+                    PagedTextAuthoringProjectTrainedModel result = (PagedTextAuthoringProjectTrainedModel)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<TextAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1411,7 +1411,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAuthoringAssignedDeploymentResource result = (PagedTextAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1498,7 +1498,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAuthoringAssignedDeploymentResource result = (PagedTextAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1586,7 +1586,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAuthoringAssignedDeploymentResource result = (PagedTextAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<TextAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1668,7 +1668,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedDeploymentResource result = (PagedTextAnalysisAuthoringAssignedDeploymentResource)response;
+                    PagedTextAuthoringAssignedDeploymentResource result = (PagedTextAuthoringAssignedDeploymentResource)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<TextAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1751,7 +1751,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAuthoringTrainingState result = (PagedTextAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1838,7 +1838,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAuthoringTrainingState result = (PagedTextAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1926,7 +1926,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAuthoringTrainingState result = (PagedTextAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringTrainingState>.FromValues((IReadOnlyList<TextAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2008,7 +2008,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingJobState result = (PagedTextAnalysisAuthoringTrainingJobState)response;
+                    PagedTextAuthoringTrainingState result = (PagedTextAuthoringTrainingState)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringTrainingState>.FromValues((IReadOnlyList<TextAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2088,7 +2088,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2172,7 +2172,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2257,7 +2257,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<TextAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2336,7 +2336,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAnalysisAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedTextAuthoringAssignedProjectDeploymentsMetadata result = (PagedTextAuthoringAssignedProjectDeploymentsMetadata)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<TextAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2419,7 +2419,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAuthoringSupportedLanguage result = (PagedTextAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2506,7 +2506,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAuthoringSupportedLanguage result = (PagedTextAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2594,7 +2594,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAuthoringSupportedLanguage result = (PagedTextAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringSupportedLanguage>.FromValues((IReadOnlyList<TextAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2676,7 +2676,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringSupportedLanguage result = (PagedTextAnalysisAuthoringSupportedLanguage)response;
+                    PagedTextAuthoringSupportedLanguage result = (PagedTextAuthoringSupportedLanguage)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringSupportedLanguage>.FromValues((IReadOnlyList<TextAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2747,7 +2747,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAuthoringPrebuiltEntity result = (PagedTextAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2821,7 +2821,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAuthoringPrebuiltEntity result = (PagedTextAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -2896,7 +2896,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAuthoringPrebuiltEntity result = (PagedTextAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<TextAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2965,7 +2965,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringPrebuiltEntity result = (PagedTextAnalysisAuthoringPrebuiltEntity)response;
+                    PagedTextAuthoringPrebuiltEntity result = (PagedTextAuthoringPrebuiltEntity)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<TextAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3047,7 +3047,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAuthoringTrainingConfigVersion result = (PagedTextAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -3134,7 +3134,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAuthoringTrainingConfigVersion result = (PagedTextAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -3222,7 +3222,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAuthoringTrainingConfigVersion result = (PagedTextAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<TextAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3304,7 +3304,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         yield break;
                     }
-                    PagedTextAnalysisAuthoringTrainingConfigVersion result = (PagedTextAnalysisAuthoringTrainingConfigVersion)response;
+                    PagedTextAuthoringTrainingConfigVersion result = (PagedTextAuthoringTrainingConfigVersion)response;
                     nextPage = result.NextLink;
                     yield return Page<TextAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<TextAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
