@@ -529,7 +529,7 @@ namespace BasicTypeSpec
                             }
                             while (reader.MoveToNextAttribute())
                             {
-                                if (reader.NamespaceURI != "http://www.w3.org/2000/xmlns/")
+                                if (reader.NamespaceURI != XNamespace.Xmlns.NamespaceName)
                                 {
                                     writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
                                 }

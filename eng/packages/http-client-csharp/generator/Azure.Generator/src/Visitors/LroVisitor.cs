@@ -7,12 +7,12 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Generator.Extensions;
 using Azure.Generator.Primitives;
 using Azure.Generator.Providers;
+using Azure.Generator.Snippets;
 using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
@@ -96,29 +96,29 @@ namespace Azure.Generator.Visitors
                 null,
                 optionsParameter != null ? [responseParameter, optionsParameter] : [responseParameter]);
 
-            // Build method body similar to explicit operator but with result path
-            var modelSerializationExtensions = Static(new ModelSerializationExtensionsDefinition().Type);
-            var parseDocument = UsingDeclare("document", typeof(JsonDocument),
-                Static<JsonDocument>().Invoke(nameof(JsonDocument.Parse),
-                    [responseParameter.Property("Content"),
-                     modelSerializationExtensions.Property("JsonDocumentOptions")]),
-                out var documentVariable);
-            var resultElement = documentVariable.Property("RootElement").Invoke("GetProperty", Literal(resultSegment));
+            // Build method body similar to explicit operator but with result path:
+            // using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            var parseDocument = UsingDeclare(
+                "document",
+                responseParameter.ToApi<HttpResponseApi>().Content().Parse(ModelSerializationExtensionsSnippets.JsonDocumentOptions),
+                out var document);
+            var resultElement = document.RootElement().GetProperty(resultSegment);
 
             MethodBodyStatement[] statements;
             if (optionsParameter != null)
             {
                 // if (options.ShouldReadThroughProxy<T>(Context.Default)) { return ModelReaderWriter.Read<T>(element.GetUtf8Bytes(), options, Context.Default); }
                 // return T.DeserializeT(element, options);
+                var options = optionsParameter.As<ModelReaderWriterOptions>();
                 statements =
                 [
                     parseDocument,
-                    Declare("element", typeof(JsonElement), resultElement, out var elementVariable),
-                    new IfStatement(ModelProxyHelpers.ShouldReadThroughProxy(optionsParameter, model.Type))
+                    Declare("element", resultElement, out var element),
+                    new IfStatement(options.ShouldReadThroughProxy(model.Type))
                     {
-                        Return(ModelProxyHelpers.ReadThroughProxy(model.Type, elementVariable, optionsParameter))
+                        Return(ModelReaderWriterSnippets.Read(model.Type, element.GetUtf8Bytes(), options))
                     },
-                    Return(Static(model.Type).Invoke($"Deserialize{model.Type.Name}", [elementVariable, optionsParameter]))
+                    Return(model.Type.Deserialize(element, null, options))
                 ];
             }
             else
@@ -126,12 +126,7 @@ namespace Azure.Generator.Visitors
                 statements =
                 [
                     parseDocument,
-                    Return(Static(model.Type).Invoke(
-                        $"Deserialize{model.Type.Name}",
-                        [
-                            resultElement,
-                            modelSerializationExtensions.Property("WireOptions")
-                        ]))
+                    Return(model.Type.Deserialize(resultElement, null, ModelSerializationExtensionsSnippets.Wire))
                 ];
             }
 

@@ -54,15 +54,10 @@ namespace Azure.Generator.Visitors
     {
         private const string IXmlSerializableWriteMethodName = nameof(IXmlSerializable.Write);
         private const string WriteMethodName = "WriteXml";
-        private const string WriteObjectValueMethodName = "WriteObjectValue";
+        private const string WriteObjectValueMethodName = ModelSerializationExtensionsSnippets.WriteObjectValueMethodName;
         private const string ToRequestContentMethodName = "ToRequestContent";
         private const string NameHintParameterName = "nameHint";
         private const string FromEnumerableMethodName = "FromEnumerable";
-        private const string ToXmlOptionsMethodName = "ToXmlOptions";
-        private const string ShouldReadThroughProxyMethodName = "ShouldReadThroughProxy";
-        private const string ShouldWriteThroughProxyMethodName = "ShouldWriteThroughProxy";
-        private const string XmlnsNamespaceUri = "http://www.w3.org/2000/xmlns/";
-        private const string XmlReaderSettingsFieldName = "XmlReaderSettings";
         private static readonly CSharpType IXmlSerializableType = typeof(IXmlSerializable);
         private static readonly CSharpType RequestContentType = typeof(RequestContent);
         private static readonly CSharpType ModelReaderWriterOptionsType = typeof(ModelReaderWriterOptions);
@@ -135,8 +130,8 @@ namespace Azure.Generator.Visitors
 
             // A model that also supports JSON resolves the wire options to JSON, so it writes its XML with the XML options.
             ValueExpression writeOptions = supportsJson
-                ? Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Xml))
-                : Static<ModelSerializationExtensionsDefinition>().Property("WireOptions");
+                ? ModelReaderWriterOptionsSnippets.Xml
+                : ModelSerializationExtensionsSnippets.Wire;
             var bodyExpression = This.Invoke(
                 WriteMethodName,
                 [writerParameter, writeOptions, nameHintParameter]);
@@ -190,7 +185,7 @@ namespace Azure.Generator.Visitors
                 // Options the client created from its registered proxies fall through to the IPersistableModel case, which writes
                 // the model through ModelReaderWriter so the proxies apply to it and to the models nested in it:
                 // case IXmlSerializable xmlSerializable when !options.ShouldWriteThroughProxy():
-                ixmlSerializableMatch = new SwitchCaseWhenExpression(caseMatch, Not(optionsParam!.Invoke(ShouldWriteThroughProxyMethodName).As<bool>()));
+                ixmlSerializableMatch = new SwitchCaseWhenExpression(caseMatch, Not(optionsParam!.As<ModelReaderWriterOptions>().ShouldWriteThroughProxy()));
             }
             var ixmlSerializableCase = new SwitchCaseStatement(
                 ixmlSerializableMatch,
@@ -244,14 +239,14 @@ namespace Azure.Generator.Visitors
         // }
         private static void AddShouldWriteThroughProxyMethod(ModelSerializationExtensionsDefinition type)
         {
-            if (type.Methods.Any(m => m.Signature.Name == ShouldWriteThroughProxyMethodName))
+            if (type.Methods.Any(m => m.Signature.Name == ModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName))
             {
                 return;
             }
 
             var optionsParameter = new ParameterProvider("options", $"", ModelReaderWriterOptionsType);
             var signature = new MethodSignature(
-                ShouldWriteThroughProxyMethodName,
+                ModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName,
                 null,
                 MethodSignatureModifiers.Public | MethodSignatureModifiers.Static | MethodSignatureModifiers.Extension,
                 typeof(bool),
@@ -259,14 +254,14 @@ namespace Azure.Generator.Visitors
                 [optionsParameter]);
             var options = optionsParameter.As<ModelReaderWriterOptions>();
             var mayHaveProxies = options.NotEqual(Null)
-                .And(options.NotEqual(ModelProxyHelpers.WireOptions))
-                .And(options.NotEqual(Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Json))))
-                .And(options.NotEqual(Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Xml))));
+                .And(options.NotEqual(ModelSerializationExtensionsSnippets.Wire))
+                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.Json))
+                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.Xml));
             var method = new MethodProvider(signature, Return(mayHaveProxies), type, XmlDocProvider.Empty);
 
             // Place it next to ShouldReadThroughProxy.
             var methods = type.Methods.ToList();
-            var shouldReadThroughProxyIndex = methods.FindIndex(m => m.Signature.Name == ShouldReadThroughProxyMethodName);
+            var shouldReadThroughProxyIndex = methods.FindIndex(m => m.Signature.Name == ModelSerializationExtensionsSnippets.ShouldReadThroughProxyMethodName);
             methods.Insert(shouldReadThroughProxyIndex >= 0 ? shouldReadThroughProxyIndex + 1 : methods.Count, method);
             type.Update(methods: methods);
         }
@@ -295,60 +290,46 @@ namespace Azure.Generator.Visitors
             var writer = writerParam.As<XmlWriter>();
             var hasNameHint = nameHintParam.NotEqual(Null);
             // BinaryData data = ModelReaderWriter.Write(persistableModel, (options ?? WireOptions).ToXmlOptions(), Context.Default);
-            var dataDeclaration = Declare(
-                "data",
-                typeof(BinaryData),
-                Static(typeof(ModelReaderWriter)).Invoke(
-                    nameof(ModelReaderWriter.Write),
-                    [
-                        persistableModel,
-                        optionsParam.NullCoalesce(ModelProxyHelpers.WireOptions).Invoke(ToXmlOptionsMethodName),
-                        ModelReaderWriterContextSnippets.Default
-                    ]),
-                out var data);
+            var writeOptions = optionsParam.NullCoalesce(ModelSerializationExtensionsSnippets.Wire).As<ModelReaderWriterOptions>();
+            var dataDeclaration = Declare("data", ModelReaderWriterSnippets.Write(persistableModel, writeOptions.ToXmlOptions()), out var data);
 
-            var streamScope = new UsingScopeStatement(typeof(Stream), "stream", data.Invoke(nameof(BinaryData.ToStream)), out var stream);
+            var streamScope = new UsingScopeStatement(typeof(Stream), "stream", data.ToStream(), out var stream);
             var readerScope = new UsingScopeStatement(
                 typeof(XmlReader),
                 "reader",
-                Static(typeof(XmlReader)).Invoke(nameof(XmlReader.Create), [stream, Static<ModelSerializationExtensionsDefinition>().Property(XmlReaderSettingsFieldName)]),
-                out var reader);
+                XmlReaderSnippets.Create(stream, ModelSerializationExtensionsSnippets.XmlReaderSettings),
+                out var readerVariable);
+            var reader = readerVariable.As<XmlReader>();
             readerScope.AddRange(
             [
-                reader.Invoke(nameof(XmlReader.MoveToContent)).Terminate(),
-                Declare("isEmptyElement", typeof(bool), reader.Property(nameof(XmlReader.IsEmptyElement)), out var isEmptyElement),
+                reader.MoveToContent(),
+                Declare("isEmptyElement", reader.IsEmptyElement(), out var isEmptyElement),
                 new IfStatement(hasNameHint)
                 {
-                    writer.Invoke(nameof(XmlWriter.WriteStartElement), [reader.Property(nameof(XmlReader.Prefix)), nameHintParam, reader.Property(nameof(XmlReader.NamespaceURI))]).Terminate()
+                    writer.WriteStartElement(reader.Prefix(), nameHintParam, reader.NamespaceURI())
                 },
-                // Copy the root's attributes but not its namespace declarations, which belong to the root element; like the
-                // IXmlSerializable serialization, the writer declares the namespaces the copied XML uses where it needs them.
-                new WhileStatement(reader.Invoke(nameof(XmlReader.MoveToNextAttribute)))
+                // Copy the root's attributes but not its namespace declarations (attributes in the xmlns namespace), which belong
+                // to the root element; like the IXmlSerializable serialization, the writer declares the namespaces the copied
+                // XML uses where it needs them.
+                new WhileStatement(reader.MoveToNextAttribute())
                 {
-                    new IfStatement(reader.Property(nameof(XmlReader.NamespaceURI)).NotEqual(Literal(XmlnsNamespaceUri)))
+                    new IfStatement(reader.NamespaceURI().NotEqual(XNamespaceSnippets.Xmlns.NamespaceName()))
                     {
-                        writer.Invoke(
-                            nameof(XmlWriter.WriteAttributeString),
-                            [
-                                reader.Property(nameof(XmlReader.Prefix)),
-                                reader.Property(nameof(XmlReader.LocalName)),
-                                reader.Property(nameof(XmlReader.NamespaceURI)),
-                                reader.Property(nameof(XmlReader.Value))
-                            ]).Terminate()
+                        writer.WriteAttributeString(reader.Prefix(), reader.LocalName(), reader.NamespaceURI(), reader.Value())
                     }
                 },
-                reader.Invoke(nameof(XmlReader.MoveToElement)).Terminate(),
-                new IfStatement(Not(isEmptyElement.As<bool>()))
+                reader.MoveToElement(),
+                new IfStatement(Not(isEmptyElement))
                 {
-                    reader.Invoke(nameof(XmlReader.ReadStartElement)).Terminate(),
-                    new WhileStatement(reader.Property(nameof(XmlReader.NodeType)).NotEqual(FrameworkEnumValue(XmlNodeType.EndElement)))
+                    reader.ReadStartElement(),
+                    new WhileStatement(reader.NodeType().NotEqual(FrameworkEnumValue(XmlNodeType.EndElement)))
                     {
-                        writer.Invoke(nameof(XmlWriter.WriteNode), [reader, True]).Terminate()
+                        writer.WriteNode(reader, True)
                     }
                 },
                 new IfStatement(hasNameHint)
                 {
-                    writer.Invoke(nameof(XmlWriter.WriteEndElement)).Terminate()
+                    writer.WriteEndElement()
                 }
             ]);
             streamScope.Add(readerScope);
@@ -382,21 +363,21 @@ namespace Azure.Generator.Visitors
             var optionsParameter = fromEnumerableMethod.Signature.Parameters.Count == 4
                 ? fromEnumerableMethod.Signature.Parameters[3]
                 : null;
-            ValueExpression writeOptions = optionsParameter != null ? optionsParameter : ModelProxyHelpers.WireOptions;
+            ValueExpression writeOptions = optionsParameter != null ? optionsParameter : ModelSerializationExtensionsSnippets.Wire;
 
             var body = new MethodBodyStatements(
             [
                 // options ??= ModelSerializationExtensions.WireOptions;
                 optionsParameter != null
-                    ? optionsParameter.Assign(ModelProxyHelpers.WireOptions, nullCoalesce: true).Terminate()
+                    ? optionsParameter.Assign(ModelSerializationExtensionsSnippets.Wire, nullCoalesce: true).Terminate()
                     : MethodBodyStatement.Empty,
                 Declare("content", typeof(XmlWriterContent), New.Instance(typeof(XmlWriterContent)), out var content),
-                content.As<XmlWriterContent>().XmlWriter().Invoke(nameof(XmlWriter.WriteStartElement), [rootNameHintParameter]).Terminate(),
+                content.As<XmlWriterContent>().XmlWriter().WriteStartElement(rootNameHintParameter),
                 new ForEachStatement("item", enumerableParameter.As(enumerableParameter.Type), out var itemVariable)
                 {
-                    content.As<XmlWriterContent>().XmlWriter().Invoke(WriteObjectValueMethodName, [itemVariable, writeOptions, childNameHintParameter]).Terminate()
+                    content.As<XmlWriterContent>().XmlWriter().WriteObjectValue(itemVariable, writeOptions, childNameHintParameter)
                 },
-                content.As<XmlWriterContent>().XmlWriter().Invoke(nameof(XmlWriter.WriteEndElement), []).Terminate(),
+                content.As<XmlWriterContent>().XmlWriter().WriteEndElement(),
                 Return(content)
             ]);
 
@@ -534,14 +515,11 @@ namespace Azure.Generator.Visitors
             // }
             var body = new MethodBodyStatements(
             [
-                new SwitchStatement(optionsParameter.As<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Format)),
+                new SwitchStatement(optionsParameter.As<ModelReaderWriterOptions>().Format(),
                 [
                     new SwitchCaseStatement(Literal("X"), new MethodBodyStatements(writeXmlContent)),
                     new SwitchCaseStatement(Literal("J"), new MethodBodyStatements(RequestContentProvider.Create(This, optionsParameter))),
-                    SwitchCaseStatement.Default(new MethodBodyStatements(
-                    [
-                        Return(Static(RequestContentType).Invoke(nameof(RequestContent.Create), [This, optionsParameter]))
-                    ]))
+                    SwitchCaseStatement.Default(new MethodBodyStatements(RequestContentProvider.Create(This, optionsParameter)))
                 ])
             ]);
 

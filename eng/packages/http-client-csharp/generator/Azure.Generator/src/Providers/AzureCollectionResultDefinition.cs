@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System;
-using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -12,6 +11,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Generator.Extensions;
 using Azure.Generator.Providers.Abstraction;
+using Azure.Generator.Snippets;
 using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
@@ -74,10 +74,12 @@ namespace Azure.Generator.Providers
         private string CreateRequestMethodName
             => Client.RestClient.GetCreateRequestMethod(_operation).Signature.Name;
 
+        // Protocol pages return each item as the service sent it, rebuilt by writing the item back with the shared JSON or XML
+        // options. The client's wire options can't be used: the wire format leaves out members such as read-only properties.
         private ValueExpression ProtocolSerializationOptions
             => _operation.Responses.First(r => !r.IsErrorResponse).SerializationOptions?.Xml != null
-                ? Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Xml))
-                : Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Json));
+                ? ModelReaderWriterOptionsSnippets.Xml
+                : ModelReaderWriterOptionsSnippets.Json;
 
         // We use "_diagnosticScope" rather than "_scope" to reduce collision risk with API parameters.
         // If a collision does occur, the framework's CodeWriter dedup renames declarations but not
@@ -251,8 +253,8 @@ namespace Azure.Generator.Providers
 
         // Pages, including their next link or continuation token, are read with the client's options so the model proxies
         // configured on the client options apply. The explicit cast operator can't take those options. Protocol pages keep
-        // the cast: their items are written back to BinaryData with the proxy-free JSON or XML options, so reading them through
-        // the proxies would change the raw item payloads.
+        // the cast: their items are written back to BinaryData without proxies (see ProtocolSerializationOptions), so reading
+        // the page through the proxies would hand those writes items the proxies changed instead of what the service sent.
         private ValueExpression ToResponseModel(ValueExpression response)
             => !_isProtocol && ModelReaderWriterOptionsField != null && ModelProxyHelpers.HasFromResponseWithOptions(ResponseModel)
                 ? ModelProxyHelpers.FromResponse(ResponseModelType, response, ModelReaderWriterOptionsField)
@@ -266,12 +268,7 @@ namespace Azure.Generator.Providers
                     New.Instance(new CSharpType(typeof(List<>), typeof(BinaryData))), out itemsVariable),
                 new ForEachStatement("item", BuildGetPropertyExpression(Paging.ItemPropertySegments, responseVariable).As<IEnumerable<object>>(), out var itemVariable)
                 {
-                    itemsVariable.Invoke("Add", Static(typeof(ModelReaderWriter)).Invoke(nameof(ModelReaderWriter.Write),
-                        [
-                            itemVariable,
-                            ProtocolSerializationOptions,
-                            Static<ModelReaderWriterContextDefinition>().Property("Default")
-                        ])).Terminate()
+                    itemsVariable.Invoke("Add", ModelReaderWriterSnippets.Write(itemVariable, ProtocolSerializationOptions)).Terminate()
                 }
             ];
         }

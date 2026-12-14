@@ -3,12 +3,9 @@
 
 using System.ClientModel.Primitives;
 using System.Linq;
-using Microsoft.TypeSpec.Generator.ClientModel.Providers;
-using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
-using Microsoft.TypeSpec.Generator.Snippets;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Utilities
@@ -18,10 +15,6 @@ namespace Azure.Generator.Utilities
     /// </summary>
     internal static class ModelProxyHelpers
     {
-        private const string ShouldReadThroughProxyMethodName = "ShouldReadThroughProxy";
-        private const string GetUtf8BytesMethodName = "GetUtf8Bytes";
-        private const string WireOptionsPropertyName = "WireOptions";
-
         /// <summary>
         /// The name of the conversion the base generator emits on root output models to read them with the client's
         /// options, for example <c>internal static Model FromResponse(Response response, ModelReaderWriterOptions options)</c>.
@@ -50,22 +43,6 @@ namespace Azure.Generator.Utilities
         // Model.FromResponse(response, options)
         public static ValueExpression FromResponse(CSharpType modelType, ValueExpression response, ValueExpression options)
             => Static(modelType.WithNullable(false)).Invoke(FromResponseMethodName, [response, options]);
-
-        // options.ShouldReadThroughProxy<T>(Context.Default)
-        public static ScopedApi<bool> ShouldReadThroughProxy(ValueExpression options, CSharpType modelType)
-            => options.Invoke(ShouldReadThroughProxyMethodName, [ModelReaderWriterContextSnippets.Default], [modelType], false).As<bool>();
-
-        // ModelReaderWriter.Read<T>(element.GetUtf8Bytes(), options, Context.Default)
-        public static ValueExpression ReadThroughProxy(CSharpType modelType, ValueExpression jsonElement, ValueExpression options)
-            => Static(typeof(ModelReaderWriter)).Invoke(
-                nameof(ModelReaderWriter.Read),
-                [jsonElement.Invoke(GetUtf8BytesMethodName), options, ModelReaderWriterContextSnippets.Default],
-                [modelType],
-                false);
-
-        // ModelSerializationExtensions.WireOptions
-        public static ValueExpression WireOptions
-            => Static<ModelSerializationExtensionsDefinition>().Property(WireOptionsPropertyName);
 
         private static bool IsFromResponseWithOptions(MethodProvider method)
             => method.Signature.Name == FromResponseMethodName
