@@ -58,13 +58,14 @@ internal sealed class InvocationEndpointHandler
 
         // Propagate baggage for downstream correlation (no invoke_agent span —
         // W3C context propagation is handled by ASP.NET Core automatically)
-        _activitySource.PropagateInvocationBaggage(context, request.Headers);
+        var baggage = _activitySource.PropagateInvocationBaggage(context, request.Headers);
+        var telemetrySessionId = baggage.SessionId ?? sessionId;
 
         // Structured log scope
         using var logScope = _logger.BeginScope(new Dictionary<string, object>
         {
             ["InvocationId"] = invocationId,
-            ["SessionId"] = sessionId,
+            ["SessionId"] = telemetrySessionId,
         });
 
         _logger.LogInformation(

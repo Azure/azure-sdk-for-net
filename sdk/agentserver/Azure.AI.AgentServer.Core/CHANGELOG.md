@@ -1,5 +1,13 @@
 # Release History
 
+## 1.0.1 (Unreleased)
+
+### Bugs Fixed
+
+- Promoted a valid `x-agent-session-id` request header into `azure.ai.agentserver.session_id` baggage (precedence: valid header → incoming baggage → existing fallback) and stamped `microsoft.session.id` onto the request span so pooled and header-only requests report the public session ID across spans, logs, and outbound baggage propagation.
+- Persisted the ambient telemetry session ID on durable task payloads under the reserved `telemetry_session_id` key when session baggage is present (additive key; refreshed on request-driven resumed turns). Recovered executions whose session differs from the dispatching activity's now report the task's session on span and log attributes and fill missing session baggage on their spans.
+- Handler-visible session IDs, response headers, task IDs, and conversation-chain IDs are unchanged.
+
 ## 1.0.0 (2026-11-24)
 
 ### Features Added

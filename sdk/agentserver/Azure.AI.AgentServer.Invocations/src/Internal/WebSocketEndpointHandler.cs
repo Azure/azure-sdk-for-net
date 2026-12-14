@@ -96,13 +96,14 @@ internal sealed class WebSocketEndpointHandler
         var correlationBaggage = _activitySource.PropagateInvocationBaggage(
             context,
             httpContext.Request.Headers);
+        var telemetrySessionId = correlationBaggage.SessionId ?? sessionId;
         var lifecycle = webSocketHandler.CreateEndpointLifecycle(
             httpContext,
             correlationBaggage);
 
         var logScopeState = new Dictionary<string, object>
         {
-            ["SessionId"] = sessionId,
+            ["SessionId"] = telemetrySessionId,
             ["InvocationId"] = invocationId,
         };
         using var logScope = lifecycle is null
@@ -135,7 +136,7 @@ internal sealed class WebSocketEndpointHandler
                 TryInvokeLogger(() => _logger.LogError(
                     acceptEx,
                     "WebSocket accept failed for session {SessionId}",
-                    sessionId));
+                    telemetrySessionId));
                 throw;
             }
 
@@ -180,7 +181,7 @@ internal sealed class WebSocketEndpointHandler
                 _logger.LogError(
                     ex,
                     "WebSocket handler raised for session {SessionId}",
-                    sessionId);
+                    telemetrySessionId);
                 closeCode = InvocationsWebSocketConstants.CloseInternalError;
                 errorCode = InvocationsWebSocketConstants.ErrorCodeInternalError;
             }
@@ -191,16 +192,16 @@ internal sealed class WebSocketEndpointHandler
             {
                 if (handlerOutcome is null)
                 {
-                    await CloseSocketAsync(webSocket, closeCode, sessionId);
+                    await CloseSocketAsync(webSocket, closeCode, telemetrySessionId);
                 }
                 else
                 {
-                    EmitHandlerOutcomeDiagnostics(handlerOutcome.Value, sessionId);
+                    EmitHandlerOutcomeDiagnostics(handlerOutcome.Value, telemetrySessionId);
                 }
             }
 
             void EmitCloseEvent(long durationMs) => TryInvokeLogger(() =>
-                EmitCloseEventLog(sessionId, closeCode, durationMs, errorCode));
+                EmitCloseEventLog(telemetrySessionId, closeCode, durationMs, errorCode));
 
             if (lifecycle is null)
             {
@@ -213,7 +214,7 @@ internal sealed class WebSocketEndpointHandler
                     FinalizeConnectionAsync,
                     EmitCloseEvent,
                     new WebSocketEndpointCompletion(
-                    sessionId,
+                    telemetrySessionId,
                     closeCode,
                     errorCode,
                     handlerOutcome,

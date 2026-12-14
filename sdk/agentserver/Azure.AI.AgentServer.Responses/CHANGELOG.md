@@ -118,8 +118,14 @@
   overwriting it with the request's conversation ID (or an empty value), so
   `gen_ai.conversation.id` stays correlated with the caller's conversation across agent
   handoffs ([#63636](https://github.com/Azure/azure-sdk-for-net/issues/63636)).
+- Propagate the platform public session ID (`x-agent-session-id` header, then incoming
+  `azure.ai.agentserver.session_id` baggage) into request spans, logs, outbound baggage
+  on header-only requests, and durable task payloads (additive `telemetry_session_id` key
+  when session baggage is present) via `Azure.AI.AgentServer.Core`; handler-visible
+  session IDs, response headers, task IDs, and conversation-chain IDs are unchanged.
 
 ### Other Changes
+- Updated the `Azure.AI.AgentServer.Core` dependency to `1.0.1`.
 - The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI`,
   because their types appear in its public API. Applications that pin an older `OpenAI` version
   must raise it.

@@ -8,8 +8,11 @@
 
 ### Bugs Fixed
 
+- Propagate the platform public session ID (`x-agent-session-id` header, then incoming `azure.ai.agentserver.session_id` baggage, then the resolved operational session ID) into Activity baggage, request span tags, and `invoke_agent` spans; handler-visible session IDs, response headers, task IDs, and conversation-chain IDs are unchanged, and durable task payloads gain an additive `telemetry_session_id` key when session baggage is present.
+
 ### Other Changes
 
+- Updated the `Azure.AI.AgentServer.Core` dependency to `1.0.1`.
 - Updated the `Microsoft.OpenTelemetry` dependency from `1.0.0-beta.1` to `1.0.4`. This fixes the `MissingMethodException` that hosted agents hit at startup when Agent365 export is enabled.
 
 ## 1.0.0-beta.1 (2026-11-04)
