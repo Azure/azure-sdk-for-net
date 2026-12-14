@@ -11,66 +11,66 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
 
-namespace Azure.AI.Language.QuestionAnswering.Authoring
+namespace Azure.AI.Language.Conversations.Authoring
 {
-    /// <summary> Paged collection of QuestionAnsweringProjectMetadata items. </summary>
-    internal partial class PagedQuestionAnsweringProjectMetadata : IJsonModel<PagedQuestionAnsweringProjectMetadata>
+    /// <summary> Paged collection of AnalyzeConversationAuthoringProjectResourceInfo items. </summary>
+    internal partial class PagedConversationAuthoringAssignedDeploymentResource : IJsonModel<PagedConversationAuthoringAssignedDeploymentResource>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedQuestionAnsweringProjectMetadata"/> for deserialization. </summary>
-        internal PagedQuestionAnsweringProjectMetadata()
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringAssignedDeploymentResource"/> for deserialization. </summary>
+        internal PagedConversationAuthoringAssignedDeploymentResource()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedQuestionAnsweringProjectMetadata PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedConversationAuthoringAssignedDeploymentResource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedQuestionAnsweringProjectMetadata>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedQuestionAnsweringProjectMetadata(document.RootElement, options);
+                        return DeserializePagedConversationAuthoringAssignedDeploymentResource(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedQuestionAnsweringProjectMetadata)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedConversationAuthoringAssignedDeploymentResource)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedQuestionAnsweringProjectMetadata>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureAILanguageConversationsAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedQuestionAnsweringProjectMetadata)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedConversationAuthoringAssignedDeploymentResource)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedQuestionAnsweringProjectMetadata>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedQuestionAnsweringProjectMetadata IPersistableModel<PagedQuestionAnsweringProjectMetadata>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedConversationAuthoringAssignedDeploymentResource IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedQuestionAnsweringProjectMetadata>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedQuestionAnsweringProjectMetadata"/> from. </param>
-        public static explicit operator PagedQuestionAnsweringProjectMetadata(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringAssignedDeploymentResource"/> from. </param>
+        public static explicit operator PagedConversationAuthoringAssignedDeploymentResource(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedQuestionAnsweringProjectMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedConversationAuthoringAssignedDeploymentResource(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedQuestionAnsweringProjectMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedConversationAuthoringAssignedDeploymentResource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedQuestionAnsweringProjectMetadata>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedQuestionAnsweringProjectMetadata)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedConversationAuthoringAssignedDeploymentResource)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (QuestionAnsweringProject item in Value)
+            foreach (ConversationAuthoringAssignedDeploymentResource item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedQuestionAnsweringProjectMetadata IJsonModel<PagedQuestionAnsweringProjectMetadata>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedConversationAuthoringAssignedDeploymentResource IJsonModel<PagedConversationAuthoringAssignedDeploymentResource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedQuestionAnsweringProjectMetadata JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedConversationAuthoringAssignedDeploymentResource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedQuestionAnsweringProjectMetadata>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedConversationAuthoringAssignedDeploymentResource>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedQuestionAnsweringProjectMetadata)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedConversationAuthoringAssignedDeploymentResource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedQuestionAnsweringProjectMetadata(document.RootElement, options);
+            return DeserializePagedConversationAuthoringAssignedDeploymentResource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedQuestionAnsweringProjectMetadata DeserializePagedQuestionAnsweringProjectMetadata(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedConversationAuthoringAssignedDeploymentResource DeserializePagedConversationAuthoringAssignedDeploymentResource(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<QuestionAnsweringProject> value = default;
+            IList<ConversationAuthoringAssignedDeploymentResource> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<QuestionAnsweringProject> array = new List<QuestionAnsweringProject>();
+                    List<ConversationAuthoringAssignedDeploymentResource> array = new List<ConversationAuthoringAssignedDeploymentResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QuestionAnsweringProject.DeserializeQuestionAnsweringProject(item, options));
+                        array.Add(ConversationAuthoringAssignedDeploymentResource.DeserializeConversationAuthoringAssignedDeploymentResource(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedQuestionAnsweringProjectMetadata(value ?? new ChangeTrackingList<QuestionAnsweringProject>(), nextLink, additionalBinaryDataProperties);
+            return new PagedConversationAuthoringAssignedDeploymentResource(value ?? new ChangeTrackingList<ConversationAuthoringAssignedDeploymentResource>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

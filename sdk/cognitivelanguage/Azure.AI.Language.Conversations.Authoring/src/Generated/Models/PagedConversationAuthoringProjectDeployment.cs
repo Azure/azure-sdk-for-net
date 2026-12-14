@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.AI.Language.Conversations.Authoring
 {
     /// <summary> Paged collection of AnalyzeConversationAuthoringProjectDeployment items. </summary>
-    internal partial class PagedAnalyzeConversationAuthoringProjectDeployment
+    internal partial class PagedConversationAuthoringProjectDeployment
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringProjectDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringProjectDeployment"/>. </summary>
         /// <param name="value"> The AnalyzeConversationAuthoringProjectDeployment items on this page. </param>
-        internal PagedAnalyzeConversationAuthoringProjectDeployment(IEnumerable<ConversationAuthoringProjectDeployment> value)
+        internal PagedConversationAuthoringProjectDeployment(IEnumerable<ConversationAuthoringProjectDeployment> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringProjectDeployment"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringProjectDeployment"/>. </summary>
         /// <param name="value"> The AnalyzeConversationAuthoringProjectDeployment items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedAnalyzeConversationAuthoringProjectDeployment(IList<ConversationAuthoringProjectDeployment> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedConversationAuthoringProjectDeployment(IList<ConversationAuthoringProjectDeployment> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
