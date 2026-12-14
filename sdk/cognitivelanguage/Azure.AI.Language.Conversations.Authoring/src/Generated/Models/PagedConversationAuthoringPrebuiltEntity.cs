@@ -12,23 +12,23 @@ using System.Linq;
 namespace Azure.AI.Language.Conversations.Authoring
 {
     /// <summary> Paged collection of AnalyzeConversationAuthoringPrebuiltEntity items. </summary>
-    internal partial class PagedAnalyzeConversationAuthoringPrebuiltEntity
+    internal partial class PagedConversationAuthoringPrebuiltEntity
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringPrebuiltEntity"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringPrebuiltEntity"/>. </summary>
         /// <param name="value"> The AnalyzeConversationAuthoringPrebuiltEntity items on this page. </param>
-        internal PagedAnalyzeConversationAuthoringPrebuiltEntity(IEnumerable<ConversationAuthoringPrebuiltEntity> value)
+        internal PagedConversationAuthoringPrebuiltEntity(IEnumerable<ConversationAuthoringPrebuiltEntity> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedAnalyzeConversationAuthoringPrebuiltEntity"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PagedConversationAuthoringPrebuiltEntity"/>. </summary>
         /// <param name="value"> The AnalyzeConversationAuthoringPrebuiltEntity items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedAnalyzeConversationAuthoringPrebuiltEntity(IList<ConversationAuthoringPrebuiltEntity> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedConversationAuthoringPrebuiltEntity(IList<ConversationAuthoringPrebuiltEntity> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
