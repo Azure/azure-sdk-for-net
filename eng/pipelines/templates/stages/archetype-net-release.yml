@@ -305,7 +305,7 @@ stages:
                     - checkout: self
                       fetchFilter: tree:0
                       fetchTags: false
-                      fetchDepth: 0
+                      fetchDepth: 1
                       sparseCheckoutPatterns: '/* !/*/ /eng /.config sdk/**/*.md .github/CODEOWNERS'
                     - download: current
                       displayName: Download ${{parameters.ArtifactName}}
@@ -337,7 +337,7 @@ stages:
                     - checkout: self
                       fetchFilter: tree:0
                       fetchTags: false
-                      fetchDepth: 0
+                      fetchDepth: 1
                       sparseCheckoutPatterns: '/* !/*/ /eng /.config'
                     - download: current
                       displayName: Download ${{parameters.ArtifactName}}
@@ -461,7 +461,7 @@ stages:
           - checkout: self
             fetchFilter: tree:0
             fetchTags: false
-            fetchDepth: 0
+            fetchDepth: 1
             sparseCheckoutPatterns: '/* !/*/ /eng /.config sdk/**/*.md .github/CODEOWNERS'
           - download: current
             displayName: Download ${{parameters.ArtifactName}}

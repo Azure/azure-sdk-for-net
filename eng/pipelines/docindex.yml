@@ -43,7 +43,7 @@ jobs:
       - checkout: self
         fetchFilter: tree:0
         fetchTags: false
-        fetchDepth: 0
+        fetchDepth: 1
         # This is for retrieving code owners for service level readme metadata
         sparseCheckoutPatterns: '/* !/*/ /eng /.config .github/CODEOWNERS'
 

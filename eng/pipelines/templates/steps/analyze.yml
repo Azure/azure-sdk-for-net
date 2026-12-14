@@ -20,7 +20,11 @@ steps:
     - checkout: self
       fetchFilter: tree:0
       fetchTags: false
-      fetchDepth: 0
+      # PR code checks use the merge base to skip unaffected generation.
+      ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
+        fetchDepth: 0
+      ${{ else }}:
+        fetchDepth: 1
       sparseCheckoutPatterns: '/* !/*/ /eng /.config /* !SessionRecords'
     - template: /eng/pipelines/templates/steps/pin-pr-checkout.yml
 

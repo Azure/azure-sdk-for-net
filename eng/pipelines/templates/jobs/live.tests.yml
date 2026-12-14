@@ -101,9 +101,8 @@ jobs:
         - checkout: self
           fetchFilter: tree:0
           fetchTags: false
-          fetchDepth: 0
+          fetchDepth: 1
           sparseCheckoutPatterns: '/* !/*/ /eng /.config /* !SessionRecords'
-        - template: /eng/pipelines/templates/steps/pin-pr-checkout.yml
 
       - ${{ parameters.PreSteps }}
 

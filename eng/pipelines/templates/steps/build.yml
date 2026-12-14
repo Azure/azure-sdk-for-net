@@ -19,8 +19,13 @@ steps:
   - ${{ if not(contains(variables['Build.DefinitionName'], '-pr - ')) }}:
     - checkout: self
       fetchFilter: tree:0
-      fetchTags: true
-      fetchDepth: 0
+      # PR API change detection needs the merge base; test-pipeline versioning reads tags.
+      ${{ if or(eq(variables['Build.Reason'], 'PullRequest'), parameters.TestPipeline) }}:
+        fetchTags: ${{ parameters.TestPipeline }}
+        fetchDepth: 0
+      ${{ else }}:
+        fetchTags: false
+        fetchDepth: 1
       sparseCheckoutPatterns: '/* !/*/ /eng /.config /* !SessionRecords'
     - template: /eng/pipelines/templates/steps/pin-pr-checkout.yml
   - template: /eng/pipelines/templates/steps/install-dotnet.yml
