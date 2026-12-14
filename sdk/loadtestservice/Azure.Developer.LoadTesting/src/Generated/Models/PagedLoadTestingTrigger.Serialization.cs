@@ -14,63 +14,63 @@ using Azure;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Paged collection of Trigger items. </summary>
-    internal partial class PagedTrigger : IJsonModel<PagedTrigger>
+    internal partial class PagedLoadTestingTrigger : IJsonModel<PagedLoadTestingTrigger>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedTrigger"/> for deserialization. </summary>
-        internal PagedTrigger()
+        /// <summary> Initializes a new instance of <see cref="PagedLoadTestingTrigger"/> for deserialization. </summary>
+        internal PagedLoadTestingTrigger()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTrigger PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedLoadTestingTrigger PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTrigger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestingTrigger>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedTrigger(document.RootElement, options);
+                        return DeserializePagedLoadTestingTrigger(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedTrigger)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedLoadTestingTrigger)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTrigger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestingTrigger>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperLoadTestingContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedTrigger)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedLoadTestingTrigger)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedTrigger>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedLoadTestingTrigger>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTrigger IPersistableModel<PagedTrigger>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedLoadTestingTrigger IPersistableModel<PagedLoadTestingTrigger>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedTrigger>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedLoadTestingTrigger>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTrigger"/> from. </param>
-        public static explicit operator PagedTrigger(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedLoadTestingTrigger"/> from. </param>
+        public static explicit operator PagedLoadTestingTrigger(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedTrigger(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedLoadTestingTrigger(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedTrigger>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedLoadTestingTrigger>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,10 +81,10 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTrigger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestingTrigger>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTrigger)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedLoadTestingTrigger)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -117,24 +117,24 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTrigger IJsonModel<PagedTrigger>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedLoadTestingTrigger IJsonModel<PagedLoadTestingTrigger>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTrigger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedLoadTestingTrigger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTrigger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestingTrigger>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTrigger)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedLoadTestingTrigger)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedTrigger(document.RootElement, options);
+            return DeserializePagedLoadTestingTrigger(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedTrigger DeserializePagedTrigger(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedLoadTestingTrigger DeserializePagedLoadTestingTrigger(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -169,7 +169,7 @@ namespace Azure.Developer.LoadTesting
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedTrigger(value ?? new ChangeTrackingList<LoadTestingTrigger>(), nextLink, additionalBinaryDataProperties);
+            return new PagedLoadTestingTrigger(value ?? new ChangeTrackingList<LoadTestingTrigger>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.Developer.LoadTesting
 {
-    /// <summary> Paged collection of TestRun items. </summary>
-    internal partial class PagedTestRun
+    /// <summary> Paged collection of Trigger items. </summary>
+    internal partial class PagedLoadTestingTrigger
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedTestRun"/>. </summary>
-        /// <param name="value"> The TestRun items on this page. </param>
-        internal PagedTestRun(IEnumerable<LoadTestRun> value)
+        /// <summary> Initializes a new instance of <see cref="PagedLoadTestingTrigger"/>. </summary>
+        /// <param name="value"> The Trigger items on this page. </param>
+        internal PagedLoadTestingTrigger(IEnumerable<LoadTestingTrigger> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedTestRun"/>. </summary>
-        /// <param name="value"> The TestRun items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedLoadTestingTrigger"/>. </summary>
+        /// <param name="value"> The Trigger items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedTestRun(IList<LoadTestRun> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedLoadTestingTrigger(IList<LoadTestingTrigger> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The TestRun items on this page. </summary>
-        public IList<LoadTestRun> Value { get; }
+        /// <summary> The Trigger items on this page. </summary>
+        public IList<LoadTestingTrigger> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

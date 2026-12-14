@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.Developer.LoadTesting
 {
-    /// <summary> Paged collection of Test items. </summary>
-    internal partial class PagedTest : IJsonModel<PagedTest>
+    /// <summary> Paged collection of TestRun items. </summary>
+    internal partial class PagedLoadTestRun : IJsonModel<PagedLoadTestRun>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedTest"/> for deserialization. </summary>
-        internal PagedTest()
+        /// <summary> Initializes a new instance of <see cref="PagedLoadTestRun"/> for deserialization. </summary>
+        internal PagedLoadTestRun()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedLoadTestRun PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedTest(document.RootElement, options);
+                        return DeserializePagedLoadTestRun(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedTest)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedLoadTestRun)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperLoadTestingContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedTest)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedLoadTestRun)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedTest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedLoadTestRun>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTest IPersistableModel<PagedTest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedLoadTestRun IPersistableModel<PagedLoadTestRun>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedTest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedLoadTestRun>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTest"/> from. </param>
-        public static explicit operator PagedTest(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedLoadTestRun"/> from. </param>
+        public static explicit operator PagedLoadTestRun(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedTest(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedLoadTestRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedTest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedLoadTestRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTest)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedLoadTestRun)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (LoadTest item in Value)
+            foreach (LoadTestRun item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTest IJsonModel<PagedTest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedLoadTestRun IJsonModel<PagedLoadTestRun>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedLoadTestRun JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedLoadTestRun>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTest)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedLoadTestRun)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedTest(document.RootElement, options);
+            return DeserializePagedLoadTestRun(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedTest DeserializePagedTest(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedLoadTestRun DeserializePagedLoadTestRun(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<LoadTest> value = default;
+            IList<LoadTestRun> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<LoadTest> array = new List<LoadTest>();
+                    List<LoadTestRun> array = new List<LoadTestRun>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LoadTest.DeserializeLoadTest(item, options));
+                        array.Add(LoadTestRun.DeserializeLoadTestRun(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.Developer.LoadTesting
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedTest(value ?? new ChangeTrackingList<LoadTest>(), nextLink, additionalBinaryDataProperties);
+            return new PagedLoadTestRun(value ?? new ChangeTrackingList<LoadTestRun>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
