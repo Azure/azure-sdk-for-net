@@ -1,5 +1,5 @@
 directory: specification/managednetworkfabric/resource-manager/Microsoft.ManagedNetworkFabric/ManagedNetworkFabric
-commit: 7202d07911aa974f745ec1950ccd0252aacf16e3
+commit: 1415d0ccbf3663e1d7f699ecce8783268b88e133
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
