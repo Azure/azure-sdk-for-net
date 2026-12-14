@@ -14,64 +14,64 @@ using Azure.Developer.DevCenter;
 
 namespace Azure.Developer.DevCenter.Models
 {
-    /// <summary> Paged collection of Schedule items. </summary>
-    internal partial class PagedSchedule : IJsonModel<PagedSchedule>
+    /// <summary> Paged collection of Pool items. </summary>
+    internal partial class PagedDevBoxPool : IJsonModel<PagedDevBoxPool>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedSchedule"/> for deserialization. </summary>
-        internal PagedSchedule()
+        /// <summary> Initializes a new instance of <see cref="PagedDevBoxPool"/> for deserialization. </summary>
+        internal PagedDevBoxPool()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedSchedule PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedDevBoxPool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevBoxPool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedSchedule(document.RootElement, options);
+                        return DeserializePagedDevBoxPool(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedSchedule)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDevBoxPool)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevBoxPool>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedSchedule)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDevBoxPool)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedSchedule>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDevBoxPool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedSchedule IPersistableModel<PagedSchedule>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDevBoxPool IPersistableModel<PagedDevBoxPool>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedSchedule>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedDevBoxPool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedSchedule"/> from. </param>
-        public static explicit operator PagedSchedule(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevBoxPool"/> from. </param>
+        public static explicit operator PagedDevBoxPool(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedSchedule(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedDevBoxPool(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedSchedule>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedDevBoxPool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.Developer.DevCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevBoxPool>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedSchedule)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDevBoxPool)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevBoxSchedule item in Value)
+            foreach (DevBoxPool item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedSchedule IJsonModel<PagedSchedule>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDevBoxPool IJsonModel<PagedDevBoxPool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedSchedule JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedDevBoxPool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedSchedule>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDevBoxPool>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedSchedule)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDevBoxPool)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedSchedule(document.RootElement, options);
+            return DeserializePagedDevBoxPool(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedSchedule DeserializePagedSchedule(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedDevBoxPool DeserializePagedDevBoxPool(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<DevBoxSchedule> value = default;
+            IList<DevBoxPool> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevBoxSchedule> array = new List<DevBoxSchedule>();
+                    List<DevBoxPool> array = new List<DevBoxPool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevBoxSchedule.DeserializeDevBoxSchedule(item, options));
+                        array.Add(DevBoxPool.DeserializeDevBoxPool(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.Developer.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedSchedule(value ?? new ChangeTrackingList<DevBoxSchedule>(), nextLink, additionalBinaryDataProperties);
+            return new PagedDevBoxPool(value ?? new ChangeTrackingList<DevBoxPool>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
