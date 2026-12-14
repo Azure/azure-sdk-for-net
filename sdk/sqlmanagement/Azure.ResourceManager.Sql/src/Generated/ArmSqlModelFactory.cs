@@ -835,7 +835,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
         /// <param name="status"> The status of the external administrator. </param>
         /// <returns> A new <see cref="Models.ServerExternalAdministrator"/> instance for mocking. </returns>
-        public static ServerExternalAdministrator ServerExternalAdministrator(SqlAdministratorType? administratorType = default, SqlServerPrincipalType? principalType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, ExternalAdminStatus? status = default)
+        public static ServerExternalAdministrator ServerExternalAdministrator(SqlAdministratorType? administratorType = default, SqlServerPrincipalType? principalType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, SqlExternalAdministratorStatus? status = default)
         {
             return new ServerExternalAdministrator(
                 administratorType,
@@ -3125,12 +3125,12 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the reader endpoint. </param>
-        /// <param name="readerEndpointPrimaryInfo"> Primary database and server of the reader endpoint. </param>
+        /// <param name="primaryInfo"> Primary database and server of the reader endpoint. </param>
         /// <param name="databases"> List of databases in the reader endpoint. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> Resource location inherited from the parent server. </param>
         /// <returns> A new <see cref="Sql.ReaderEndpointData"/> instance for mocking. </returns>
-        public static ReaderEndpointData ReaderEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReaderEndpointProvisioningState? provisioningState = default, ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo = default, IEnumerable<ResourceIdentifier> databases = default, IDictionary<string, string> tags = default, AzureLocation? location = default)
+        public static ReaderEndpointData ReaderEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReaderEndpointProvisioningState? provisioningState = default, ReaderEndpointPrimaryInfo primaryInfo = default, IEnumerable<ResourceIdentifier> databases = default, IDictionary<string, string> tags = default, AzureLocation? location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -3139,7 +3139,7 @@ namespace Azure.ResourceManager.Sql.Models
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && readerEndpointPrimaryInfo is null && databases is null ? default : new ReaderEndpointProperties(provisioningState, readerEndpointPrimaryInfo, (databases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default),
+                provisioningState is null && primaryInfo is null && databases is null ? default : new ReaderEndpointProperties(provisioningState, primaryInfo, (databases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default),
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 default);
@@ -3918,10 +3918,10 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
-        /// <returns> A new <see cref="Sql.RestorableDroppedManagedInstanceByLocationData"/> instance for mocking. </returns>
-        public static RestorableDroppedManagedInstanceByLocationData RestorableDroppedManagedInstanceByLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RestorableDroppedManagedInstanceProperties properties = default)
+        /// <returns> A new <see cref="Sql.RestorableDroppedManagedInstanceData"/> instance for mocking. </returns>
+        public static RestorableDroppedManagedInstanceData RestorableDroppedManagedInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RestorableDroppedManagedInstanceProperties properties = default)
         {
-            return new RestorableDroppedManagedInstanceByLocationData(
+            return new RestorableDroppedManagedInstanceData(
                 id,
                 name,
                 resourceType,
@@ -4707,7 +4707,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
         /// <param name="status"> The status of the external administrator. </param>
         /// <returns> A new <see cref="Sql.SqlServerAzureADAdministratorData"/> instance for mocking. </returns>
-        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, ExternalAdminStatus? status = default)
+        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, SqlExternalAdministratorStatus? status = default)
         {
             return new SqlServerAzureADAdministratorData(
                 id,

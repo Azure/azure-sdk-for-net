@@ -19,25 +19,25 @@ namespace Azure.ResourceManager.Sql.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReaderEndpointProperties"/>. </summary>
-        /// <param name="readerEndpointPrimaryInfo"> Primary database and server of the reader endpoint. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="readerEndpointPrimaryInfo"/> is null. </exception>
-        public ReaderEndpointProperties(ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo)
+        /// <param name="primaryInfo"> Primary database and server of the reader endpoint. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="primaryInfo"/> is null. </exception>
+        public ReaderEndpointProperties(ReaderEndpointPrimaryInfo primaryInfo)
         {
-            Argument.AssertNotNull(readerEndpointPrimaryInfo, nameof(readerEndpointPrimaryInfo));
+            Argument.AssertNotNull(primaryInfo, nameof(primaryInfo));
 
-            ReaderEndpointPrimaryInfo = readerEndpointPrimaryInfo;
+            PrimaryInfo = primaryInfo;
             Databases = new ChangeTrackingList<ResourceIdentifier>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ReaderEndpointProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning state of the reader endpoint. </param>
-        /// <param name="readerEndpointPrimaryInfo"> Primary database and server of the reader endpoint. </param>
+        /// <param name="primaryInfo"> Primary database and server of the reader endpoint. </param>
         /// <param name="databases"> List of databases in the reader endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReaderEndpointProperties(ReaderEndpointProvisioningState? provisioningState, ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo, IList<ResourceIdentifier> databases, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReaderEndpointProperties(ReaderEndpointProvisioningState? provisioningState, ReaderEndpointPrimaryInfo primaryInfo, IList<ResourceIdentifier> databases, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
-            ReaderEndpointPrimaryInfo = readerEndpointPrimaryInfo;
+            PrimaryInfo = primaryInfo;
             Databases = databases;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> Primary database and server of the reader endpoint. </summary>
         [WirePath("readerEndpointPrimaryInfo")]
-        public ReaderEndpointPrimaryInfo ReaderEndpointPrimaryInfo { get; set; }
+        public ReaderEndpointPrimaryInfo PrimaryInfo { get; set; }
 
         /// <summary> List of databases in the reader endpoint. </summary>
         [WirePath("databases")]

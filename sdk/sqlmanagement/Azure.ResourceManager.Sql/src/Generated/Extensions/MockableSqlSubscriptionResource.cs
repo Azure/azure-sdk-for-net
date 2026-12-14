@@ -312,12 +312,12 @@ namespace Azure.ResourceManager.Sql.Mocking
             return GetSubscriptionLongTermRetentionManagedInstanceBackups(locationName, managedInstanceName, databaseName).Get(backupName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of RestorableDroppedManagedInstanceByLocations in the <see cref="SubscriptionResource"/>. </summary>
+        /// <summary> Gets a collection of RestorableDroppedManagedInstances in the <see cref="SubscriptionResource"/>. </summary>
         /// <param name="locationName"> The locationName for the resource. </param>
-        /// <returns> An object representing collection of RestorableDroppedManagedInstanceByLocations and their operations over a RestorableDroppedManagedInstanceByLocationResource. </returns>
-        public virtual RestorableDroppedManagedInstanceByLocationCollection GetRestorableDroppedManagedInstanceByLocations(AzureLocation locationName)
+        /// <returns> An object representing collection of RestorableDroppedManagedInstances and their operations over a RestorableDroppedManagedInstanceResource. </returns>
+        public virtual RestorableDroppedManagedInstanceCollection GetRestorableDroppedManagedInstances(AzureLocation locationName)
         {
-            return new RestorableDroppedManagedInstanceByLocationCollection(Client, Id, locationName);
+            return new RestorableDroppedManagedInstanceCollection(Client, Id, locationName);
         }
 
         /// <summary>
@@ -346,11 +346,11 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<RestorableDroppedManagedInstanceByLocationResource>> GetRestorableDroppedManagedInstanceByLocationAsync(AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RestorableDroppedManagedInstanceResource>> GetRestorableDroppedManagedInstanceAsync(AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            return await GetRestorableDroppedManagedInstanceByLocations(locationName).GetAsync(restorableDroppedManagedInstanceId, cancellationToken).ConfigureAwait(false);
+            return await GetRestorableDroppedManagedInstances(locationName).GetAsync(restorableDroppedManagedInstanceId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -379,11 +379,11 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RestorableDroppedManagedInstanceByLocationResource> GetRestorableDroppedManagedInstanceByLocation(AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public virtual Response<RestorableDroppedManagedInstanceResource> GetRestorableDroppedManagedInstance(AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            return GetRestorableDroppedManagedInstanceByLocations(locationName).Get(restorableDroppedManagedInstanceId, cancellationToken);
+            return GetRestorableDroppedManagedInstances(locationName).Get(restorableDroppedManagedInstanceId, cancellationToken);
         }
 
         /// <summary> Gets a collection of SubscriptionUsages in the <see cref="SubscriptionResource"/>. </summary>

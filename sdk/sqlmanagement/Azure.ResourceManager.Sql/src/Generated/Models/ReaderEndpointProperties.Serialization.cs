@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.Sql.Models
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
             }
             writer.WritePropertyName("readerEndpointPrimaryInfo"u8);
-            writer.WriteObjectValue(ReaderEndpointPrimaryInfo, options);
+            writer.WriteObjectValue(PrimaryInfo, options);
             if (Optional.IsCollectionDefined(Databases))
             {
                 writer.WritePropertyName("databases"u8);
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.Sql.Models
                 return null;
             }
             ReaderEndpointProvisioningState? provisioningState = default;
-            ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo = default;
+            ReaderEndpointPrimaryInfo primaryInfo = default;
             IList<ResourceIdentifier> databases = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Sql.Models
                 }
                 if (prop.NameEquals("readerEndpointPrimaryInfo"u8))
                 {
-                    readerEndpointPrimaryInfo = ReaderEndpointPrimaryInfo.DeserializeReaderEndpointPrimaryInfo(prop.Value, options);
+                    primaryInfo = ReaderEndpointPrimaryInfo.DeserializeReaderEndpointPrimaryInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("databases"u8))
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Sql.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ReaderEndpointProperties(provisioningState, readerEndpointPrimaryInfo, databases ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
+            return new ReaderEndpointProperties(provisioningState, primaryInfo, databases ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
         }
     }
 }

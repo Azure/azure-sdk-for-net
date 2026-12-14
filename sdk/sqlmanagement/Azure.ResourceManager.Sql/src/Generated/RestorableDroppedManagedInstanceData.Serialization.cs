@@ -18,58 +18,58 @@ using Azure.ResourceManager.Sql.Models;
 namespace Azure.ResourceManager.Sql
 {
     /// <summary> A restorable dropped managed instance in a location. </summary>
-    public partial class RestorableDroppedManagedInstanceByLocationData : ResourceData, IJsonModel<RestorableDroppedManagedInstanceByLocationData>
+    public partial class RestorableDroppedManagedInstanceData : ResourceData, IJsonModel<RestorableDroppedManagedInstanceData>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceByLocationData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRestorableDroppedManagedInstanceByLocationData(document.RootElement, options);
+                        return DeserializeRestorableDroppedManagedInstanceData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceByLocationData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceByLocationData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerSqlContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceByLocationData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RestorableDroppedManagedInstanceByLocationData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RestorableDroppedManagedInstanceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RestorableDroppedManagedInstanceByLocationData IPersistableModel<RestorableDroppedManagedInstanceByLocationData>.Create(BinaryData data, ModelReaderWriterOptions options) => (RestorableDroppedManagedInstanceByLocationData)PersistableModelCreateCore(data, options);
+        RestorableDroppedManagedInstanceData IPersistableModel<RestorableDroppedManagedInstanceData>.Create(BinaryData data, ModelReaderWriterOptions options) => (RestorableDroppedManagedInstanceData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<RestorableDroppedManagedInstanceByLocationData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<RestorableDroppedManagedInstanceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RestorableDroppedManagedInstanceByLocationData"/> from. </param>
-        internal static RestorableDroppedManagedInstanceByLocationData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RestorableDroppedManagedInstanceData"/> from. </param>
+        internal static RestorableDroppedManagedInstanceData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRestorableDroppedManagedInstanceByLocationData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeRestorableDroppedManagedInstanceData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<RestorableDroppedManagedInstanceByLocationData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<RestorableDroppedManagedInstanceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.Sql
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceByLocationData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceByLocationData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -110,24 +110,24 @@ namespace Azure.ResourceManager.Sql
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RestorableDroppedManagedInstanceByLocationData IJsonModel<RestorableDroppedManagedInstanceByLocationData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (RestorableDroppedManagedInstanceByLocationData)JsonModelCreateCore(ref reader, options);
+        RestorableDroppedManagedInstanceData IJsonModel<RestorableDroppedManagedInstanceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (RestorableDroppedManagedInstanceData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceByLocationData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RestorableDroppedManagedInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceByLocationData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(RestorableDroppedManagedInstanceData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRestorableDroppedManagedInstanceByLocationData(document.RootElement, options);
+            return DeserializeRestorableDroppedManagedInstanceData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static RestorableDroppedManagedInstanceByLocationData DeserializeRestorableDroppedManagedInstanceByLocationData(JsonElement element, ModelReaderWriterOptions options)
+        internal static RestorableDroppedManagedInstanceData DeserializeRestorableDroppedManagedInstanceData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.Sql
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RestorableDroppedManagedInstanceByLocationData(
+            return new RestorableDroppedManagedInstanceData(
                 id,
                 name,
                 resourceType,

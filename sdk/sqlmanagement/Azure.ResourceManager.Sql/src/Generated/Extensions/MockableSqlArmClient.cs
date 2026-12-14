@@ -571,12 +571,12 @@ namespace Azure.ResourceManager.Sql.Mocking
             return new RestorableDroppedManagedDatabaseResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> object. </returns>
-        public virtual RestorableDroppedManagedInstanceByLocationResource GetRestorableDroppedManagedInstanceByLocationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RestorableDroppedManagedInstanceResource"/> object. </returns>
+        public virtual RestorableDroppedManagedInstanceResource GetRestorableDroppedManagedInstanceResource(ResourceIdentifier id)
         {
-            return new RestorableDroppedManagedInstanceByLocationResource(Client, id);
+            return new RestorableDroppedManagedInstanceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedDatabaseSecurityAlertPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>

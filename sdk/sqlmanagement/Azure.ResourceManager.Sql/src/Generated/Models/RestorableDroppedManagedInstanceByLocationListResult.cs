@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceByLocationListResult"/>. </summary>
         /// <param name="value"> The RestorableDroppedManagedInstanceByLocation items on this page. </param>
-        internal RestorableDroppedManagedInstanceByLocationListResult(IEnumerable<RestorableDroppedManagedInstanceByLocationData> value)
+        internal RestorableDroppedManagedInstanceByLocationListResult(IEnumerable<RestorableDroppedManagedInstanceData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="value"> The RestorableDroppedManagedInstanceByLocation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RestorableDroppedManagedInstanceByLocationListResult(IList<RestorableDroppedManagedInstanceByLocationData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RestorableDroppedManagedInstanceByLocationListResult(IList<RestorableDroppedManagedInstanceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> The RestorableDroppedManagedInstanceByLocation items on this page. </summary>
         [WirePath("value")]
-        public IList<RestorableDroppedManagedInstanceByLocationData> Value { get; }
+        public IList<RestorableDroppedManagedInstanceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

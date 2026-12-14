@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Sql
     /// <summary>
     /// A class representing a RestorableDroppedManagedDatabaseFromDroppedManagedInstance along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="RestorableDroppedManagedInstanceByLocationResource"/> using the GetRestorableDroppedManagedDatabaseFromDroppedManagedInstances method.
+    /// Otherwise you can get one from its parent resource <see cref="RestorableDroppedManagedInstanceResource"/> using the GetRestorableDroppedManagedDatabaseFromDroppedManagedInstances method.
     /// </summary>
     public partial class RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource : ArmResource
     {

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Sql.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (RestorableDroppedManagedInstanceByLocationData item in Value)
+            foreach (RestorableDroppedManagedInstanceData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Sql.Models
             {
                 return null;
             }
-            IList<RestorableDroppedManagedInstanceByLocationData> value = default;
+            IList<RestorableDroppedManagedInstanceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<RestorableDroppedManagedInstanceByLocationData> array = new List<RestorableDroppedManagedInstanceByLocationData>();
+                    List<RestorableDroppedManagedInstanceData> array = new List<RestorableDroppedManagedInstanceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RestorableDroppedManagedInstanceByLocationData.DeserializeRestorableDroppedManagedInstanceByLocationData(item, options));
+                        array.Add(RestorableDroppedManagedInstanceData.DeserializeRestorableDroppedManagedInstanceData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Sql.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RestorableDroppedManagedInstanceByLocationListResult(value ?? new ChangeTrackingList<RestorableDroppedManagedInstanceByLocationData>(), nextLink, additionalBinaryDataProperties);
+            return new RestorableDroppedManagedInstanceByLocationListResult(value ?? new ChangeTrackingList<RestorableDroppedManagedInstanceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

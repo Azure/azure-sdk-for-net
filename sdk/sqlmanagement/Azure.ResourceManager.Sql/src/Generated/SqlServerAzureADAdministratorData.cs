@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> The status of the external administrator. </summary>
         [WirePath("properties.status")]
-        public ExternalAdminStatus? Status
+        public SqlExternalAdministratorStatus? Status
         {
             get
             {

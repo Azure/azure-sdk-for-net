@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.Sql
 {
     /// <summary>
     /// A class representing a collection of <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> and their operations.
-    /// Each <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> in the collection will belong to the same instance of <see cref="RestorableDroppedManagedInstanceByLocationResource"/>.
-    /// To get a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceCollection"/> instance call the GetRestorableDroppedManagedDatabaseFromDroppedManagedInstances method from an instance of <see cref="RestorableDroppedManagedInstanceByLocationResource"/>.
+    /// Each <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> in the collection will belong to the same instance of <see cref="RestorableDroppedManagedInstanceResource"/>.
+    /// To get a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceCollection"/> instance call the GetRestorableDroppedManagedDatabaseFromDroppedManagedInstances method from an instance of <see cref="RestorableDroppedManagedInstanceResource"/>.
     /// </summary>
     public partial class RestorableDroppedManagedDatabaseFromDroppedManagedInstanceCollection : ArmCollection, IEnumerable<RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource>, IAsyncEnumerable<RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.Sql
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != RestorableDroppedManagedInstanceByLocationResource.ResourceType)
+            if (id.ResourceType != RestorableDroppedManagedInstanceResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, RestorableDroppedManagedInstanceByLocationResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, RestorableDroppedManagedInstanceResource.ResourceType), nameof(id));
             }
         }
 

@@ -116,5 +116,37 @@ namespace Azure.ResourceManager.Sql.Tests
             Assert.AreEqual(ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource.ResourceType, droppedId.ResourceType);
             Assert.AreNotEqual(liveId.ResourceType, droppedId.ResourceType);
         }
+
+        [Test]
+        public void ReaderEndpointPrimaryInfoUsesOriginalWireName()
+        {
+            var primaryDbId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Sql/servers/srv/databases/db");
+            var primaryServerId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Sql/servers/srv");
+            var data = new ReaderEndpointData
+            {
+                PrimaryInfo = new ReaderEndpointPrimaryInfo(primaryDbId, primaryServerId)
+            };
+
+            BinaryData serialized = ModelReaderWriter.Write(data, new ModelReaderWriterOptions("W"));
+            using JsonDocument document = JsonDocument.Parse(serialized);
+            JsonElement properties = document.RootElement.GetProperty("properties");
+            Assert.IsTrue(properties.TryGetProperty("readerEndpointPrimaryInfo", out JsonElement primaryInfoElement));
+            Assert.IsFalse(properties.TryGetProperty("primaryInfo", out _));
+            Assert.AreEqual(primaryDbId.ToString(), primaryInfoElement.GetProperty("primaryDatabaseId").GetString());
+            Assert.AreEqual(primaryServerId.ToString(), primaryInfoElement.GetProperty("primaryServerId").GetString());
+
+            ReaderEndpointData roundTripped = ModelReaderWriter.Read<ReaderEndpointData>(serialized, new ModelReaderWriterOptions("W"));
+            Assert.AreEqual(primaryDbId, roundTripped.PrimaryInfo.PrimaryDatabaseId);
+            Assert.AreEqual(primaryServerId, roundTripped.PrimaryInfo.PrimaryServerId);
+        }
+
+        [Test]
+        public void ExternalAdministratorStatusDeserializesWithRenamedType()
+        {
+            var json = BinaryData.FromString("{\"properties\":{\"administratorType\":\"ActiveDirectory\",\"status\":\"Enabled\"}}");
+            SqlServerAzureADAdministratorData data = ModelReaderWriter.Read<SqlServerAzureADAdministratorData>(json, new ModelReaderWriterOptions("W"));
+
+            Assert.AreEqual(SqlExternalAdministratorStatus.Enabled, data.Status);
+        }
     }
 }

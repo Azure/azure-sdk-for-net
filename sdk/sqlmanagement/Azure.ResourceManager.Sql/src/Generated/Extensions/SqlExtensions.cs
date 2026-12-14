@@ -1265,21 +1265,21 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="RestorableDroppedManagedInstanceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetRestorableDroppedManagedInstanceByLocationResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetRestorableDroppedManagedInstanceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> object. </returns>
-        public static RestorableDroppedManagedInstanceByLocationResource GetRestorableDroppedManagedInstanceByLocationResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RestorableDroppedManagedInstanceResource"/> object. </returns>
+        public static RestorableDroppedManagedInstanceResource GetRestorableDroppedManagedInstanceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableSqlArmClient(client).GetRestorableDroppedManagedInstanceByLocationResource(id);
+            return GetMockableSqlArmClient(client).GetRestorableDroppedManagedInstanceResource(id);
         }
 
         /// <summary>
@@ -3293,28 +3293,28 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Gets a collection of RestorableDroppedManagedInstanceByLocations in the <see cref="SubscriptionResource"/>
+        /// Gets a collection of RestorableDroppedManagedInstances in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceByLocations(AzureLocation)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstances(AzureLocation)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="locationName"> The locationName for the resource. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> An object representing collection of RestorableDroppedManagedInstanceByLocations and their operations over a RestorableDroppedManagedInstanceByLocationResource. </returns>
-        public static RestorableDroppedManagedInstanceByLocationCollection GetRestorableDroppedManagedInstanceByLocations(this SubscriptionResource subscriptionResource, AzureLocation locationName)
+        /// <returns> An object representing collection of RestorableDroppedManagedInstances and their operations over a RestorableDroppedManagedInstanceResource. </returns>
+        public static RestorableDroppedManagedInstanceCollection GetRestorableDroppedManagedInstances(this SubscriptionResource subscriptionResource, AzureLocation locationName)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceByLocations(locationName);
+            return GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstances(locationName);
         }
 
         /// <summary>
         /// Gets a restorable dropped managed instance in a location.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceByLocationAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -3326,18 +3326,18 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<RestorableDroppedManagedInstanceByLocationResource>> GetRestorableDroppedManagedInstanceByLocationAsync(this SubscriptionResource subscriptionResource, AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public static async Task<Response<RestorableDroppedManagedInstanceResource>> GetRestorableDroppedManagedInstanceAsync(this SubscriptionResource subscriptionResource, AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceByLocationAsync(locationName, restorableDroppedManagedInstanceId, cancellationToken).ConfigureAwait(false);
+            return await GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceAsync(locationName, restorableDroppedManagedInstanceId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets a restorable dropped managed instance in a location.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceByLocation(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstance(AzureLocation, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -3349,11 +3349,11 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<RestorableDroppedManagedInstanceByLocationResource> GetRestorableDroppedManagedInstanceByLocation(this SubscriptionResource subscriptionResource, AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public static Response<RestorableDroppedManagedInstanceResource> GetRestorableDroppedManagedInstance(this SubscriptionResource subscriptionResource, AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceByLocation(locationName, restorableDroppedManagedInstanceId, cancellationToken);
+            return GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstance(locationName, restorableDroppedManagedInstanceId, cancellationToken);
         }
 
         /// <summary>

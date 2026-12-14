@@ -12,7 +12,7 @@ using Azure.ResourceManager.Sql;
 namespace Azure.ResourceManager.Sql.Models
 {
     /// <summary> The status of the external administrator. </summary>
-    public readonly partial struct ExternalAdminStatus : IEquatable<ExternalAdminStatus>
+    public readonly partial struct SqlExternalAdministratorStatus : IEquatable<SqlExternalAdministratorStatus>
     {
         private readonly string _value;
         /// <summary> The external administrator is enabled. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> The external administrator is disabled. </summary>
         private const string DisabledValue = "Disabled";
 
-        /// <summary> Initializes a new instance of <see cref="ExternalAdminStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlExternalAdministratorStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ExternalAdminStatus(string value)
+        public SqlExternalAdministratorStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> The external administrator is enabled. </summary>
-        public static ExternalAdminStatus Enabled { get; } = new ExternalAdminStatus(EnabledValue);
+        public static SqlExternalAdministratorStatus Enabled { get; } = new SqlExternalAdministratorStatus(EnabledValue);
 
         /// <summary> The external administrator is disabled. </summary>
-        public static ExternalAdminStatus Disabled { get; } = new ExternalAdminStatus(DisabledValue);
+        public static SqlExternalAdministratorStatus Disabled { get; } = new SqlExternalAdministratorStatus(DisabledValue);
 
-        /// <summary> Determines if two <see cref="ExternalAdminStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlExternalAdministratorStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ExternalAdminStatus left, ExternalAdminStatus right) => left.Equals(right);
+        public static bool operator ==(SqlExternalAdministratorStatus left, SqlExternalAdministratorStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ExternalAdminStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlExternalAdministratorStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ExternalAdminStatus left, ExternalAdminStatus right) => !left.Equals(right);
+        public static bool operator !=(SqlExternalAdministratorStatus left, SqlExternalAdministratorStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ExternalAdminStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlExternalAdministratorStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExternalAdminStatus(string value) => new ExternalAdminStatus(value);
+        public static implicit operator SqlExternalAdministratorStatus(string value) => new SqlExternalAdministratorStatus(value);
 
-        /// <summary> Converts a string to a <see cref="ExternalAdminStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlExternalAdministratorStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExternalAdminStatus?(string value) => value == null ? (ExternalAdminStatus?)null : new ExternalAdminStatus(value);
+        public static implicit operator SqlExternalAdministratorStatus?(string value) => value == null ? (SqlExternalAdministratorStatus?)null : new SqlExternalAdministratorStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ExternalAdminStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlExternalAdministratorStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ExternalAdminStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlExternalAdministratorStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

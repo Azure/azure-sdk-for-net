@@ -6,9 +6,9 @@
 
 - Upgraded api-version to `2026-11-01-preview`.
 - Added server protection settings support for logical servers (`ServerProtectionSettingsResource`) and managed instances (`ManagedInstanceServerProtectionSettingsResource`).
-- Added recovery resources for restorable dropped managed instances (`RestorableDroppedManagedInstanceByLocationResource`), their databases (`RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource`), and dropped-instance backup short-term retention policies (`ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource`).
+- Added recovery resources for restorable dropped managed instances (`RestorableDroppedManagedInstanceResource`), their databases (`RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource`), and dropped-instance backup short-term retention policies (`ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource`).
 - Added reader endpoint management (`ReaderEndpointResource`) and database reader-endpoint listing (`SqlDatabaseResource.GetReaderEndpoints`/`GetReaderEndpointsAsync`).
-- Added enable and disable operations on `SqlServerAzureADAdministratorResource` along with administrator status reporting (`ExternalAdminStatus`).
+- Added enable and disable operations on `SqlServerAzureADAdministratorResource` along with administrator status reporting (`SqlExternalAdministratorStatus`).
 - Added database top-query, query-text, and query-statistics operations (`GetTopQueries`, `GetQueryTexts`, `GetQueryStatistics`) on `SqlDatabaseResource`, and distributed availability group database operation tracking (`DistributedAvailabilityGroupDatabaseOperationResource`).
 
 ### Other Changes

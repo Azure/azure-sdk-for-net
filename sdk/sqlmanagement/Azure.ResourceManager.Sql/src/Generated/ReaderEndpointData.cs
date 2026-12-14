@@ -66,11 +66,11 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Primary database and server of the reader endpoint. </summary>
         [WirePath("properties.readerEndpointPrimaryInfo")]
-        public ReaderEndpointPrimaryInfo ReaderEndpointPrimaryInfo
+        public ReaderEndpointPrimaryInfo PrimaryInfo
         {
             get
             {
-                return Properties is null ? default : Properties.ReaderEndpointPrimaryInfo;
+                return Properties is null ? default : Properties.PrimaryInfo;
             }
             set
             {
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Sql
                 {
                     Properties = new ReaderEndpointProperties();
                 }
-                Properties.ReaderEndpointPrimaryInfo = value;
+                Properties.PrimaryInfo = value;
             }
         }
 

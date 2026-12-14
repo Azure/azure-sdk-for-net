@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Sql.Models
             Guid sid = default;
             Guid? tenantId = default;
             bool? isAzureADOnlyAuthenticationEnabled = default;
-            ExternalAdminStatus? status = default;
+            SqlExternalAdministratorStatus? status = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Sql.Models
                     {
                         continue;
                     }
-                    status = new ExternalAdminStatus(prop.Value.GetString());
+                    status = new SqlExternalAdministratorStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

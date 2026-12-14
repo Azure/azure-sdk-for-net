@@ -18,40 +18,40 @@ using Azure.ResourceManager.Resources;
 namespace Azure.ResourceManager.Sql
 {
     /// <summary>
-    /// A class representing a RestorableDroppedManagedInstanceByLocation along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="SubscriptionResource"/> using the GetRestorableDroppedManagedInstanceByLocations method.
+    /// A class representing a RestorableDroppedManagedInstance along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="RestorableDroppedManagedInstanceResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="SubscriptionResource"/> using the GetRestorableDroppedManagedInstances method.
     /// </summary>
-    public partial class RestorableDroppedManagedInstanceByLocationResource : ArmResource
+    public partial class RestorableDroppedManagedInstanceResource : ArmResource
     {
         private readonly ClientDiagnostics _restorableDroppedManagedInstancesByLocationClientDiagnostics;
         private readonly RestorableDroppedManagedInstancesByLocation _restorableDroppedManagedInstancesByLocationRestClient;
-        private readonly RestorableDroppedManagedInstanceByLocationData _data;
+        private readonly RestorableDroppedManagedInstanceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Sql/locations/restorableDroppedManagedInstances";
 
-        /// <summary> Initializes a new instance of RestorableDroppedManagedInstanceByLocationResource for mocking. </summary>
-        protected RestorableDroppedManagedInstanceByLocationResource()
+        /// <summary> Initializes a new instance of RestorableDroppedManagedInstanceResource for mocking. </summary>
+        protected RestorableDroppedManagedInstanceResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceByLocationResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal RestorableDroppedManagedInstanceByLocationResource(ArmClient client, RestorableDroppedManagedInstanceByLocationData data) : this(client, data.Id)
+        internal RestorableDroppedManagedInstanceResource(ArmClient client, RestorableDroppedManagedInstanceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceByLocationResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal RestorableDroppedManagedInstanceByLocationResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal RestorableDroppedManagedInstanceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string restorableDroppedManagedInstanceByLocationApiVersion);
+            TryGetApiVersion(ResourceType, out string restorableDroppedManagedInstanceApiVersion);
             _restorableDroppedManagedInstancesByLocationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _restorableDroppedManagedInstancesByLocationRestClient = new RestorableDroppedManagedInstancesByLocation(_restorableDroppedManagedInstancesByLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, restorableDroppedManagedInstanceByLocationApiVersion ?? "2026-11-01-preview");
+            _restorableDroppedManagedInstancesByLocationRestClient = new RestorableDroppedManagedInstancesByLocation(_restorableDroppedManagedInstancesByLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, restorableDroppedManagedInstanceApiVersion ?? "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual RestorableDroppedManagedInstanceByLocationData Data
+        public virtual RestorableDroppedManagedInstanceData Data
         {
             get
             {
@@ -108,14 +108,14 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="RestorableDroppedManagedInstanceByLocationResource"/>. </description>
+        /// <description> <see cref="RestorableDroppedManagedInstanceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<RestorableDroppedManagedInstanceByLocationResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RestorableDroppedManagedInstanceResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationResource.Get");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceResource.Get");
             scope.Start();
             try
             {
@@ -125,12 +125,12 @@ namespace Azure.ResourceManager.Sql
                 };
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<RestorableDroppedManagedInstanceByLocationData> response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                Response<RestorableDroppedManagedInstanceData> response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new RestorableDroppedManagedInstanceByLocationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new RestorableDroppedManagedInstanceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -156,14 +156,14 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="RestorableDroppedManagedInstanceByLocationResource"/>. </description>
+        /// <description> <see cref="RestorableDroppedManagedInstanceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<RestorableDroppedManagedInstanceByLocationResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<RestorableDroppedManagedInstanceResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationResource.Get");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceResource.Get");
             scope.Start();
             try
             {
@@ -173,12 +173,12 @@ namespace Azure.ResourceManager.Sql
                 };
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<RestorableDroppedManagedInstanceByLocationData> response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                Response<RestorableDroppedManagedInstanceData> response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new RestorableDroppedManagedInstanceByLocationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new RestorableDroppedManagedInstanceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.Sql
             }
         }
 
-        /// <summary> Gets a collection of RestorableDroppedManagedDatabaseFromDroppedManagedInstances in the <see cref="RestorableDroppedManagedInstanceByLocationResource"/>. </summary>
+        /// <summary> Gets a collection of RestorableDroppedManagedDatabaseFromDroppedManagedInstances in the <see cref="RestorableDroppedManagedInstanceResource"/>. </summary>
         /// <returns> An object representing collection of RestorableDroppedManagedDatabaseFromDroppedManagedInstances and their operations over a RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource. </returns>
         public virtual RestorableDroppedManagedDatabaseFromDroppedManagedInstanceCollection GetRestorableDroppedManagedDatabaseFromDroppedManagedInstances()
         {

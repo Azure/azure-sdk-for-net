@@ -20,32 +20,32 @@ using Azure.ResourceManager.Resources;
 namespace Azure.ResourceManager.Sql
 {
     /// <summary>
-    /// A class representing a collection of <see cref="RestorableDroppedManagedInstanceByLocationResource"/> and their operations.
-    /// Each <see cref="RestorableDroppedManagedInstanceByLocationResource"/> in the collection will belong to the same instance of <see cref="SubscriptionResource"/>.
-    /// To get a <see cref="RestorableDroppedManagedInstanceByLocationCollection"/> instance call the GetRestorableDroppedManagedInstanceByLocations method from an instance of <see cref="SubscriptionResource"/>.
+    /// A class representing a collection of <see cref="RestorableDroppedManagedInstanceResource"/> and their operations.
+    /// Each <see cref="RestorableDroppedManagedInstanceResource"/> in the collection will belong to the same instance of <see cref="SubscriptionResource"/>.
+    /// To get a <see cref="RestorableDroppedManagedInstanceCollection"/> instance call the GetRestorableDroppedManagedInstances method from an instance of <see cref="SubscriptionResource"/>.
     /// </summary>
-    public partial class RestorableDroppedManagedInstanceByLocationCollection : ArmCollection, IEnumerable<RestorableDroppedManagedInstanceByLocationResource>, IAsyncEnumerable<RestorableDroppedManagedInstanceByLocationResource>
+    public partial class RestorableDroppedManagedInstanceCollection : ArmCollection, IEnumerable<RestorableDroppedManagedInstanceResource>, IAsyncEnumerable<RestorableDroppedManagedInstanceResource>
     {
         private readonly ClientDiagnostics _restorableDroppedManagedInstancesByLocationClientDiagnostics;
         private readonly RestorableDroppedManagedInstancesByLocation _restorableDroppedManagedInstancesByLocationRestClient;
         /// <summary> The locationName. </summary>
         private readonly AzureLocation _locationName;
 
-        /// <summary> Initializes a new instance of RestorableDroppedManagedInstanceByLocationCollection for mocking. </summary>
-        protected RestorableDroppedManagedInstanceByLocationCollection()
+        /// <summary> Initializes a new instance of RestorableDroppedManagedInstanceCollection for mocking. </summary>
+        protected RestorableDroppedManagedInstanceCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceByLocationCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="RestorableDroppedManagedInstanceCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         /// <param name="locationName"> The locationName for the resource. </param>
-        internal RestorableDroppedManagedInstanceByLocationCollection(ArmClient client, ResourceIdentifier id, AzureLocation locationName) : base(client, id)
+        internal RestorableDroppedManagedInstanceCollection(ArmClient client, ResourceIdentifier id, AzureLocation locationName) : base(client, id)
         {
-            TryGetApiVersion(RestorableDroppedManagedInstanceByLocationResource.ResourceType, out string restorableDroppedManagedInstanceByLocationApiVersion);
+            TryGetApiVersion(RestorableDroppedManagedInstanceResource.ResourceType, out string restorableDroppedManagedInstanceApiVersion);
             _locationName = locationName;
-            _restorableDroppedManagedInstancesByLocationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", RestorableDroppedManagedInstanceByLocationResource.ResourceType.Namespace, Diagnostics);
-            _restorableDroppedManagedInstancesByLocationRestClient = new RestorableDroppedManagedInstancesByLocation(_restorableDroppedManagedInstancesByLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, restorableDroppedManagedInstanceByLocationApiVersion ?? "2026-11-01-preview");
+            _restorableDroppedManagedInstancesByLocationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", RestorableDroppedManagedInstanceResource.ResourceType.Namespace, Diagnostics);
+            _restorableDroppedManagedInstancesByLocationRestClient = new RestorableDroppedManagedInstancesByLocation(_restorableDroppedManagedInstancesByLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, restorableDroppedManagedInstanceApiVersion ?? "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -83,11 +83,11 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<RestorableDroppedManagedInstanceByLocationResource>> GetAsync(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RestorableDroppedManagedInstanceResource>> GetAsync(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationCollection.Get");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceCollection.Get");
             scope.Start();
             try
             {
@@ -97,12 +97,12 @@ namespace Azure.ResourceManager.Sql
                 };
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _locationName, restorableDroppedManagedInstanceId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<RestorableDroppedManagedInstanceByLocationData> response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                Response<RestorableDroppedManagedInstanceData> response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new RestorableDroppedManagedInstanceByLocationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new RestorableDroppedManagedInstanceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -135,11 +135,11 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<RestorableDroppedManagedInstanceByLocationResource> Get(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public virtual Response<RestorableDroppedManagedInstanceResource> Get(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationCollection.Get");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceCollection.Get");
             scope.Start();
             try
             {
@@ -149,12 +149,12 @@ namespace Azure.ResourceManager.Sql
                 };
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _locationName, restorableDroppedManagedInstanceId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<RestorableDroppedManagedInstanceByLocationData> response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                Response<RestorableDroppedManagedInstanceData> response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new RestorableDroppedManagedInstanceByLocationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new RestorableDroppedManagedInstanceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -181,14 +181,14 @@ namespace Azure.ResourceManager.Sql
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="RestorableDroppedManagedInstanceByLocationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<RestorableDroppedManagedInstanceByLocationResource> GetAllAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="RestorableDroppedManagedInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<RestorableDroppedManagedInstanceResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RestorableDroppedManagedInstanceByLocationData, RestorableDroppedManagedInstanceByLocationResource>(new RestorableDroppedManagedInstancesByLocation.GetByLocationAsyncCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceByLocationCollection.GetAll"), data => new RestorableDroppedManagedInstanceByLocationResource(Client, data));
+            return new AsyncPageableWrapper<RestorableDroppedManagedInstanceData, RestorableDroppedManagedInstanceResource>(new RestorableDroppedManagedInstancesByLocation.GetByLocationAsyncCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceCollection.GetAll"), data => new RestorableDroppedManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -209,14 +209,14 @@ namespace Azure.ResourceManager.Sql
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="RestorableDroppedManagedInstanceByLocationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<RestorableDroppedManagedInstanceByLocationResource> GetAll(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="RestorableDroppedManagedInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<RestorableDroppedManagedInstanceResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RestorableDroppedManagedInstanceByLocationData, RestorableDroppedManagedInstanceByLocationResource>(new RestorableDroppedManagedInstancesByLocation.GetByLocationCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceByLocationCollection.GetAll"), data => new RestorableDroppedManagedInstanceByLocationResource(Client, data));
+            return new PageableWrapper<RestorableDroppedManagedInstanceData, RestorableDroppedManagedInstanceResource>(new RestorableDroppedManagedInstancesByLocation.GetByLocationCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceCollection.GetAll"), data => new RestorableDroppedManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.Sql
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationCollection.Exists");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceCollection.Exists");
             scope.Start();
             try
             {
@@ -258,14 +258,14 @@ namespace Azure.ResourceManager.Sql
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _locationName, restorableDroppedManagedInstanceId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<RestorableDroppedManagedInstanceByLocationData> response = default;
+                Response<RestorableDroppedManagedInstanceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                        response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((RestorableDroppedManagedInstanceByLocationData)null, result);
+                        response = Response.FromValue((RestorableDroppedManagedInstanceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -307,7 +307,7 @@ namespace Azure.ResourceManager.Sql
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationCollection.Exists");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceCollection.Exists");
             scope.Start();
             try
             {
@@ -318,14 +318,14 @@ namespace Azure.ResourceManager.Sql
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _locationName, restorableDroppedManagedInstanceId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<RestorableDroppedManagedInstanceByLocationData> response = default;
+                Response<RestorableDroppedManagedInstanceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                        response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((RestorableDroppedManagedInstanceByLocationData)null, result);
+                        response = Response.FromValue((RestorableDroppedManagedInstanceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -363,11 +363,11 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<RestorableDroppedManagedInstanceByLocationResource>> GetIfExistsAsync(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public virtual async Task<NullableResponse<RestorableDroppedManagedInstanceResource>> GetIfExistsAsync(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationCollection.GetIfExists");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -378,23 +378,23 @@ namespace Azure.ResourceManager.Sql
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _locationName, restorableDroppedManagedInstanceId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<RestorableDroppedManagedInstanceByLocationData> response = default;
+                Response<RestorableDroppedManagedInstanceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                        response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((RestorableDroppedManagedInstanceByLocationData)null, result);
+                        response = Response.FromValue((RestorableDroppedManagedInstanceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<RestorableDroppedManagedInstanceByLocationResource>(response.GetRawResponse());
+                    return new NoValueResponse<RestorableDroppedManagedInstanceResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new RestorableDroppedManagedInstanceByLocationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new RestorableDroppedManagedInstanceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -427,11 +427,11 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<RestorableDroppedManagedInstanceByLocationResource> GetIfExists(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        public virtual NullableResponse<RestorableDroppedManagedInstanceResource> GetIfExists(string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
 
-            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceByLocationCollection.GetIfExists");
+            using DiagnosticScope scope = _restorableDroppedManagedInstancesByLocationClientDiagnostics.CreateScope("RestorableDroppedManagedInstanceCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -442,23 +442,23 @@ namespace Azure.ResourceManager.Sql
                 HttpMessage message = _restorableDroppedManagedInstancesByLocationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _locationName, restorableDroppedManagedInstanceId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<RestorableDroppedManagedInstanceByLocationData> response = default;
+                Response<RestorableDroppedManagedInstanceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(RestorableDroppedManagedInstanceByLocationData.FromResponse(result), result);
+                        response = Response.FromValue(RestorableDroppedManagedInstanceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((RestorableDroppedManagedInstanceByLocationData)null, result);
+                        response = Response.FromValue((RestorableDroppedManagedInstanceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<RestorableDroppedManagedInstanceByLocationResource>(response.GetRawResponse());
+                    return new NoValueResponse<RestorableDroppedManagedInstanceResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new RestorableDroppedManagedInstanceByLocationResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new RestorableDroppedManagedInstanceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.Sql
             }
         }
 
-        IEnumerator<RestorableDroppedManagedInstanceByLocationResource> IEnumerable<RestorableDroppedManagedInstanceByLocationResource>.GetEnumerator()
+        IEnumerator<RestorableDroppedManagedInstanceResource> IEnumerable<RestorableDroppedManagedInstanceResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<RestorableDroppedManagedInstanceByLocationResource> IAsyncEnumerable<RestorableDroppedManagedInstanceByLocationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<RestorableDroppedManagedInstanceResource> IAsyncEnumerable<RestorableDroppedManagedInstanceResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }
