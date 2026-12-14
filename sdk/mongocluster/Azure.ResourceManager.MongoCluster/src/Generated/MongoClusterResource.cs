@@ -63,12 +63,12 @@ namespace Azure.ResourceManager.MongoCluster
                 Pipeline,
                 Diagnostics.ApplicationId,
                 Endpoint,
-                mongoClusterApiVersion ?? "2026-09-01",
+                mongoClusterApiVersion ?? "2026-10-15-preview",
                 resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _privateLinksClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.MongoCluster", ResourceType.Namespace, Diagnostics);
-            _privateLinksRestClient = new PrivateLinks(_privateLinksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, mongoClusterApiVersion ?? "2026-09-01");
+            _privateLinksRestClient = new PrivateLinks(_privateLinksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, mongoClusterApiVersion ?? "2026-10-15-preview");
             _replicasClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.MongoCluster", ResourceType.Namespace, Diagnostics);
-            _replicasRestClient = new Replicas(_replicasClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, mongoClusterApiVersion ?? "2026-09-01");
+            _replicasRestClient = new Replicas(_replicasClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, mongoClusterApiVersion ?? "2026-10-15-preview");
             ValidateResourceId(id);
         }
 
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -384,7 +384,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -582,7 +582,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -635,7 +635,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -651,7 +651,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new PrivateLinks.GetPrivateLinksAsyncCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -673,7 +673,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -689,7 +689,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterPrivateLinkResourceDataCollectionResultOfT(
+            return new PrivateLinks.GetPrivateLinksCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -711,7 +711,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -727,7 +727,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterReplicaAsyncCollectionResultOfT(
+            return new Replicas.GetReplicasByParentAsyncCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -749,7 +749,7 @@ namespace Azure.ResourceManager.MongoCluster
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -765,7 +765,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterReplicaCollectionResultOfT(
+            return new Replicas.GetReplicasByParentCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

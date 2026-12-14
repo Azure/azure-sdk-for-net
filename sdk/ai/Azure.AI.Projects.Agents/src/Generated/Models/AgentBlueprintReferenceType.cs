@@ -42,7 +42,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentBlueprintReferenceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentBlueprintReferenceType?(string value) => value == null ? null : new AgentBlueprintReferenceType(value);
+        public static implicit operator AgentBlueprintReferenceType?(string value) => value == null ? (AgentBlueprintReferenceType?)null : new AgentBlueprintReferenceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

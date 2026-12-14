@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.DataBox
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataBoxJobData, DataBoxJobResource>(new DataBoxJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataBoxJobData, DataBoxJobResource>(new JobResources.GetByResourceGroupAsyncCollectionResultOfT(
                 _jobResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.DataBox
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataBoxJobData, DataBoxJobResource>(new DataBoxJobDataCollectionResultOfT(
+            return new PageableWrapper<DataBoxJobData, DataBoxJobResource>(new JobResources.GetByResourceGroupCollectionResultOfT(
                 _jobResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

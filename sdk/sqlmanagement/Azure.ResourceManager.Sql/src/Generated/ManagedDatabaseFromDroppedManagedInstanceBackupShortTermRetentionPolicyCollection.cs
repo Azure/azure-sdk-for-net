@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource>(new ManagedBackupShortTermRetentionPolicyDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource>(new ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.GetByRestorableDroppedManagedDatabaseAsyncCollectionResultOfT(
                 _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Parent.Name,
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource>(new ManagedBackupShortTermRetentionPolicyData1CollectionResultOfT(
+            return new PageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource>(new ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.GetByRestorableDroppedManagedDatabaseCollectionResultOfT(
                 _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Parent.Name,

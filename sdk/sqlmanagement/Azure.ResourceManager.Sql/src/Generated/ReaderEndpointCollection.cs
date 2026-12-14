@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpoints.GetByServerAsyncCollectionResultOfT(
                 _readerEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointData0CollectionResultOfT(
+            return new PageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpoints.GetByServerCollectionResultOfT(
                 _readerEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkManagerConnectionData, ManagementGroupNetworkManagerConnectionResource>(new NetworkManagerConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkManagerConnectionData, ManagementGroupNetworkManagerConnectionResource>(new ManagementGroupNetworkManagerConnections.GetAllAsyncCollectionResultOfT(
                 _managementGroupNetworkManagerConnectionsRestClient,
                 Id.Name,
                 top,
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkManagerConnectionData, ManagementGroupNetworkManagerConnectionResource>(new NetworkManagerConnectionDataCollectionResultOfT(
+            return new PageableWrapper<NetworkManagerConnectionData, ManagementGroupNetworkManagerConnectionResource>(new ManagementGroupNetworkManagerConnections.GetAllCollectionResultOfT(
                 _managementGroupNetworkManagerConnectionsRestClient,
                 Id.Name,
                 top,

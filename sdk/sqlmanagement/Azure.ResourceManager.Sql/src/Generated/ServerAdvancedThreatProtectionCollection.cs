@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServerAdvancedThreatProtectionData, ServerAdvancedThreatProtectionResource>(new ServerAdvancedThreatProtectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServerAdvancedThreatProtectionData, ServerAdvancedThreatProtectionResource>(new ServerAdvancedThreatProtectionSettings.GetByServerAsyncCollectionResultOfT(
                 _serverAdvancedThreatProtectionSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServerAdvancedThreatProtectionData, ServerAdvancedThreatProtectionResource>(new ServerAdvancedThreatProtectionDataCollectionResultOfT(
+            return new PageableWrapper<ServerAdvancedThreatProtectionData, ServerAdvancedThreatProtectionResource>(new ServerAdvancedThreatProtectionSettings.GetByServerCollectionResultOfT(
                 _serverAdvancedThreatProtectionSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

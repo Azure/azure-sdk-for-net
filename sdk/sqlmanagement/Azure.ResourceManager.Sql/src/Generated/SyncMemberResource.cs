@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SyncFullSchemaPropertiesAsync0CollectionResultOfT(
+            return new SyncMembers.GetMemberSchemasAsyncCollectionResultOfT(
                 _syncMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -476,7 +476,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SyncFullSchemaProperties0CollectionResultOfT(
+            return new SyncMembers.GetMemberSchemasCollectionResultOfT(
                 _syncMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlDatabaseBlobAuditingPolicyData, SqlDatabaseBlobAuditingPolicyResource>(new SqlDatabaseBlobAuditingPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlDatabaseBlobAuditingPolicyData, SqlDatabaseBlobAuditingPolicyResource>(new DatabaseBlobAuditingPolicies.GetByDatabaseAsyncCollectionResultOfT(
                 _databaseBlobAuditingPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlDatabaseBlobAuditingPolicyData, SqlDatabaseBlobAuditingPolicyResource>(new SqlDatabaseBlobAuditingPolicyDataCollectionResultOfT(
+            return new PageableWrapper<SqlDatabaseBlobAuditingPolicyData, SqlDatabaseBlobAuditingPolicyResource>(new DatabaseBlobAuditingPolicies.GetByDatabaseCollectionResultOfT(
                 _databaseBlobAuditingPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

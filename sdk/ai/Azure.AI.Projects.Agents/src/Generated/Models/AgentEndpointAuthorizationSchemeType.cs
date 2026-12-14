@@ -54,7 +54,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentEndpointAuthorizationSchemeType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentEndpointAuthorizationSchemeType?(string value) => value == null ? null : new AgentEndpointAuthorizationSchemeType(value);
+        public static implicit operator AgentEndpointAuthorizationSchemeType?(string value) => value == null ? (AgentEndpointAuthorizationSchemeType?)null : new AgentEndpointAuthorizationSchemeType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentTurnDetectionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentTurnDetectionType?(string value) => value == null ? null : new VoiceAgentTurnDetectionType(value);
+        public static implicit operator VoiceAgentTurnDetectionType?(string value) => value == null ? (VoiceAgentTurnDetectionType?)null : new VoiceAgentTurnDetectionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

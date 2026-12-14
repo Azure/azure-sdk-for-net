@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CognitiveServicesManagedComputeDeploymentData, CognitiveServicesManagedComputeDeploymentResource>(new CognitiveServicesManagedComputeDeploymentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CognitiveServicesManagedComputeDeploymentData, CognitiveServicesManagedComputeDeploymentResource>(new ManagedComputeDeployments.GetAllAsyncCollectionResultOfT(
                 _managedComputeDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CognitiveServicesManagedComputeDeploymentData, CognitiveServicesManagedComputeDeploymentResource>(new CognitiveServicesManagedComputeDeploymentDataCollectionResultOfT(
+            return new PageableWrapper<CognitiveServicesManagedComputeDeploymentData, CognitiveServicesManagedComputeDeploymentResource>(new ManagedComputeDeployments.GetAllCollectionResultOfT(
                 _managedComputeDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

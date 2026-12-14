@@ -17,6 +17,7 @@ namespace Azure.ResourceManager.Chaos
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(ActionDependency))]
+    [ModelReaderWriterBuildable(typeof(ActionProperties))]
     [ModelReaderWriterBuildable(typeof(ActionPropertiesParametersSchema))]
     [ModelReaderWriterBuildable(typeof(CapabilityListResult))]
     [ModelReaderWriterBuildable(typeof(CapabilityProperties))]
@@ -96,6 +97,7 @@ namespace Azure.ResourceManager.Chaos
     [ModelReaderWriterBuildable(typeof(ExperimentExecutionProperties))]
     [ModelReaderWriterBuildable(typeof(ExperimentListResult))]
     [ModelReaderWriterBuildable(typeof(ExperimentProperties))]
+    [ModelReaderWriterBuildable(typeof(ExternalResource))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(OperationStatusResult))]
     [ModelReaderWriterBuildable(typeof(PermissionError))]
@@ -138,6 +140,7 @@ namespace Azure.ResourceManager.Chaos
     [ModelReaderWriterBuildable(typeof(ValidationProperties))]
     [ModelReaderWriterBuildable(typeof(WorkspaceCustomerManagedKeyEncryption))]
     [ModelReaderWriterBuildable(typeof(WorkspaceCustomerManagedKeyEncryptionPatch))]
+    [ModelReaderWriterBuildable(typeof(WorkspaceCustomerManagedKeyOnboarding))]
     [ModelReaderWriterBuildable(typeof(WorkspaceDiscoveryAccessWarning))]
     [ModelReaderWriterBuildable(typeof(WorkspaceDiscoveryCoverageSummary))]
     [ModelReaderWriterBuildable(typeof(WorkspaceDiscoveryData))]
@@ -149,9 +152,11 @@ namespace Azure.ResourceManager.Chaos
     [ModelReaderWriterBuildable(typeof(WorkspaceDiscoveryScopeCoverageSummary))]
     [ModelReaderWriterBuildable(typeof(WorkspaceDiscoveryWarning))]
     [ModelReaderWriterBuildable(typeof(WorkspaceEncryption))]
+    [ModelReaderWriterBuildable(typeof(WorkspaceEncryptionPatchMergePatchUpdateOrCreate))]
     [ModelReaderWriterBuildable(typeof(WorkspaceEncryptionStatus))]
     [ModelReaderWriterBuildable(typeof(WorkspaceEvaluationProperties))]
     [ModelReaderWriterBuildable(typeof(WorkspaceProperties))]
+    [ModelReaderWriterBuildable(typeof(WorkspaceUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ZoneResolutionInfo))]
     [ModelReaderWriterBuildable(typeof(ZoneResolutionMapping))]
     public partial class AzureResourceManagerChaosContext : ModelReaderWriterContext

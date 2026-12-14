@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedInstanceKeyData, ManagedInstanceKeyResource>(new ManagedInstanceKeyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedInstanceKeyData, ManagedInstanceKeyResource>(new ManagedInstanceKeys.GetByInstanceAsyncCollectionResultOfT(
                 _managedInstanceKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedInstanceKeyData, ManagedInstanceKeyResource>(new ManagedInstanceKeyDataCollectionResultOfT(
+            return new PageableWrapper<ManagedInstanceKeyData, ManagedInstanceKeyResource>(new ManagedInstanceKeys.GetByInstanceCollectionResultOfT(
                 _managedInstanceKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

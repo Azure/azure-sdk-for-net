@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SyncMemberData, SyncMemberResource>(new SyncMemberDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SyncMemberData, SyncMemberResource>(new SyncMembers.GetBySyncGroupAsyncCollectionResultOfT(
                 _syncMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SyncMemberData, SyncMemberResource>(new SyncMemberDataCollectionResultOfT(
+            return new PageableWrapper<SyncMemberData, SyncMemberResource>(new SyncMembers.GetBySyncGroupCollectionResultOfT(
                 _syncMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

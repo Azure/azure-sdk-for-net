@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerJobStepData, SqlServerJobStepResource>(new SqlServerJobStepDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerJobStepData, SqlServerJobStepResource>(new JobSteps.GetByJobAsyncCollectionResultOfT(
                 _jobStepsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerJobStepData, SqlServerJobStepResource>(new SqlServerJobStepDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerJobStepData, SqlServerJobStepResource>(new JobSteps.GetByJobCollectionResultOfT(
                 _jobStepsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

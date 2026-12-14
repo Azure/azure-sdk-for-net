@@ -416,7 +416,7 @@ namespace Azure.ResourceManager.ResourceHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthEventImpactedResourceDataAsync1CollectionResultOfT(
+            return new SecurityAdvisoryImpactedResources.GetSecurityAdvisoryImpactedResourcesBySubscriptionIdAndEventIdAsyncCollectionResultOfT(
                 _securityAdvisoryImpactedResourcesRestClient,
                 Id.SubscriptionId,
                 Id.Name,
@@ -455,7 +455,7 @@ namespace Azure.ResourceManager.ResourceHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthEventImpactedResourceData1CollectionResultOfT(
+            return new SecurityAdvisoryImpactedResources.GetSecurityAdvisoryImpactedResourcesBySubscriptionIdAndEventIdCollectionResultOfT(
                 _securityAdvisoryImpactedResourcesRestClient,
                 Id.SubscriptionId,
                 Id.Name,

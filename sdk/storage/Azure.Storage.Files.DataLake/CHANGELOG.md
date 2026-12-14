@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Redacted the `x-ms-rename-source` header from diagnostic logs by default to prevent exposing SAS credentials during file and directory renames.
+
 ### Other Changes
 
 ## 12.29.0-beta.2 (2026-11-19)

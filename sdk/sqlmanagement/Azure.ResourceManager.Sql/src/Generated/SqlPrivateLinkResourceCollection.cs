@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlPrivateLinkResourceData, SqlPrivateLinkResource>(new SqlPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlPrivateLinkResourceData, SqlPrivateLinkResource>(new PrivateLinkResources.GetByServerAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlPrivateLinkResourceData, SqlPrivateLinkResource>(new SqlPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<SqlPrivateLinkResourceData, SqlPrivateLinkResource>(new PrivateLinkResources.GetByServerCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

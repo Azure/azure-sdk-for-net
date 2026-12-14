@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MachineLearningModelContainerData, MachineLearningRegistryModelContainerResource>(new MachineLearningModelContainerDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<MachineLearningModelContainerData, MachineLearningRegistryModelContainerResource>(new RegistryModelContainers.GetAllAsyncCollectionResultOfT(
                 _registryModelContainersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -334,7 +334,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MachineLearningModelContainerData, MachineLearningRegistryModelContainerResource>(new MachineLearningModelContainerData0CollectionResultOfT(
+            return new PageableWrapper<MachineLearningModelContainerData, MachineLearningRegistryModelContainerResource>(new RegistryModelContainers.GetAllCollectionResultOfT(
                 _registryModelContainersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

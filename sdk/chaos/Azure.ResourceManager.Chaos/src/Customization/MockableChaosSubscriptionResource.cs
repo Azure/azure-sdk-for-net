@@ -120,7 +120,7 @@ namespace Azure.ResourceManager.Chaos.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosExperimentData, ChaosExperimentResource>(new ExperimentsListAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChaosExperimentData, ChaosExperimentResource>(new Experiments.ListAsyncCollectionResultOfT(
                 ExperimentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 null,
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Chaos.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosExperimentData, ChaosExperimentResource>(new ExperimentsListCollectionResultOfT(
+            return new PageableWrapper<ChaosExperimentData, ChaosExperimentResource>(new Experiments.ListCollectionResultOfT(
                 ExperimentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 null,

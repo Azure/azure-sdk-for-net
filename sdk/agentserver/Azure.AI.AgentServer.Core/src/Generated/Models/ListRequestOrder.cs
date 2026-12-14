@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using Azure.AI.AgentServer.Core;
 
 namespace Azure.AI.AgentServer.Core.Storage
 {

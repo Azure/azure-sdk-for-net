@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePoolDataAsyncCollectionResultOfT(_instancePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "InstancePoolCollection.GetAll"), data => new InstancePoolResource(Client, data));
+            return new AsyncPageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePools.GetByResourceGroupAsyncCollectionResultOfT(_instancePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "InstancePoolCollection.GetAll"), data => new InstancePoolResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePoolDataCollectionResultOfT(_instancePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "InstancePoolCollection.GetAll"), data => new InstancePoolResource(Client, data));
+            return new PageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePools.GetByResourceGroupCollectionResultOfT(_instancePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "InstancePoolCollection.GetAll"), data => new InstancePoolResource(Client, data));
         }
 
         /// <summary>

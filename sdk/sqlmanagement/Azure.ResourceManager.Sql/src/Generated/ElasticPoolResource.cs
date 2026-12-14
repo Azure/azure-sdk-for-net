@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticPoolOperationDataAsyncCollectionResultOfT(
+            return new ElasticPoolOperations.GetElasticPoolOperationsAsyncCollectionResultOfT(
                 _elasticPoolOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticPoolOperationDataCollectionResultOfT(
+            return new ElasticPoolOperations.GetElasticPoolOperationsCollectionResultOfT(
                 _elasticPoolOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -708,7 +708,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlDatabaseData, SqlDatabaseResource>(new SqlDatabaseDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<SqlDatabaseData, SqlDatabaseResource>(new Databases.GetDatabasesAsyncCollectionResultOfT(
                 _databasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -747,7 +747,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlDatabaseData, SqlDatabaseResource>(new SqlDatabaseData1CollectionResultOfT(
+            return new PageableWrapper<SqlDatabaseData, SqlDatabaseResource>(new Databases.GetDatabasesCollectionResultOfT(
                 _databasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

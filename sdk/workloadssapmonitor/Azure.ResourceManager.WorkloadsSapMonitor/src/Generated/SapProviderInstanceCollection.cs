@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapProviderInstanceData, SapProviderInstanceResource>(new SapProviderInstanceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SapProviderInstanceData, SapProviderInstanceResource>(new ProviderInstances.GetByMonitorAsyncCollectionResultOfT(
                 _providerInstancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapProviderInstanceData, SapProviderInstanceResource>(new SapProviderInstanceDataCollectionResultOfT(
+            return new PageableWrapper<SapProviderInstanceData, SapProviderInstanceResource>(new ProviderInstances.GetByMonitorCollectionResultOfT(
                 _providerInstancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

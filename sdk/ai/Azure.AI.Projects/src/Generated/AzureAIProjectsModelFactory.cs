@@ -1799,36 +1799,36 @@ namespace Azure.AI.Projects
         /// <summary> Cron based trigger. </summary>
         /// <param name="expression"> Cron expression that defines the schedule frequency. </param>
         /// <param name="timeZone"> Time zone for the cron schedule. Defaults to `UTC`. </param>
-        /// <param name="startTime"> Start time for the cron schedule in ISO 8601 format. </param>
-        /// <param name="endTime"> End time for the cron schedule in ISO 8601 format. </param>
+        /// <param name="startsAt"> Start time for the cron schedule in ISO 8601 format. </param>
+        /// <param name="endsAt"> End time for the cron schedule in ISO 8601 format. </param>
         /// <returns> A new <see cref="Evaluation.CronTrigger"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static CronTrigger CronTrigger(string expression = default, string timeZone = default, DateTimeOffset? startTime = default, DateTimeOffset? endTime = default)
+        public static CronTrigger CronTrigger(string expression = default, string timeZone = default, DateTimeOffset? startsAt = default, DateTimeOffset? endsAt = default)
         {
             return new CronTrigger(
                 TriggerType.Cron,
                 additionalBinaryDataProperties: null,
                 expression,
                 timeZone,
-                startTime,
-                endTime);
+                startsAt,
+                endsAt);
         }
 
         /// <summary> Recurrence based trigger. </summary>
-        /// <param name="startTime"> Start time for the recurrence schedule in ISO 8601 format. </param>
-        /// <param name="endTime"> End time for the recurrence schedule in ISO 8601 format. </param>
+        /// <param name="startsAt"> Start time for the recurrence schedule in ISO 8601 format. </param>
+        /// <param name="endsAt"> End time for the recurrence schedule in ISO 8601 format. </param>
         /// <param name="timeZone"> Time zone for the recurrence schedule. Defaults to `UTC`. </param>
         /// <param name="interval"> Interval for the recurrence schedule. </param>
         /// <param name="schedule"> Recurrence schedule for the recurrence trigger. </param>
         /// <returns> A new <see cref="Evaluation.RecurrenceTrigger"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static RecurrenceTrigger RecurrenceTrigger(DateTimeOffset? startTime = default, DateTimeOffset? endTime = default, string timeZone = default, int interval = default, RecurrenceSchedule schedule = default)
+        public static RecurrenceTrigger RecurrenceTrigger(DateTimeOffset? startsAt = default, DateTimeOffset? endsAt = default, string timeZone = default, int interval = default, RecurrenceSchedule schedule = default)
         {
             return new RecurrenceTrigger(
                 TriggerType.Recurrence,
                 additionalBinaryDataProperties: null,
-                startTime,
-                endTime,
+                startsAt,
+                endsAt,
                 timeZone,
                 interval,
                 schedule);
@@ -1941,12 +1941,12 @@ namespace Azure.AI.Projects
         /// <param name="runId"> Identifier of the schedule run. </param>
         /// <param name="scheduleId"> Identifier of the schedule. </param>
         /// <param name="success"> Trigger success status of the schedule run. </param>
-        /// <param name="triggerTime"> Trigger time of the schedule run. </param>
+        /// <param name="triggerAt"> Trigger time of the schedule run. </param>
         /// <param name="error"> Error information for the schedule run. </param>
         /// <param name="properties"> Properties of the schedule run. </param>
         /// <returns> A new <see cref="Evaluation.ScheduleRun"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static ScheduleRun ScheduleRun(string runId = default, string scheduleId = default, bool success = default, DateTimeOffset? triggerTime = default, string error = default, IReadOnlyDictionary<string, string> properties = default)
+        public static ScheduleRun ScheduleRun(string runId = default, string scheduleId = default, bool success = default, DateTimeOffset? triggerAt = default, string error = default, IReadOnlyDictionary<string, string> properties = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1954,7 +1954,7 @@ namespace Azure.AI.Projects
                 runId,
                 scheduleId,
                 success,
-                triggerTime,
+                triggerAt,
                 error,
                 properties,
                 additionalBinaryDataProperties: null);
@@ -2826,31 +2826,6 @@ namespace Azure.AI.Projects
         public static EvaluatorMetric EvaluatorMetric(EvaluatorMetricType? @type, EvaluatorMetricDirection? desirableDirection, float? minValue, float? maxValue, bool? isPrimary)
         {
             return EvaluatorMetric(@type: @type, desirableDirection: desirableDirection, minValue: minValue, maxValue: maxValue, threshold: default, isPrimary: isPrimary);
-        }
-
-        /// <summary> Code-based evaluator definition using python code. </summary>
-        /// <param name="initParameters"> The JSON schema (Draft 2020-12) for the evaluator's input parameters. This includes parameters like type, properties, required. </param>
-        /// <param name="dataSchema"> The JSON schema (Draft 2020-12) for the evaluator's input data. This includes parameters like type, properties, required. </param>
-        /// <param name="metrics"> List of output metrics produced by this evaluator. </param>
-        /// <param name="codeText"> Inline code text for the evaluator. </param>
-        /// <returns> A new <see cref="Evaluation.CodeBasedEvaluatorDefinition"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [Experimental("AAIP001")]
-        public static CodeBasedEvaluatorDefinition CodeBasedEvaluatorDefinition(BinaryData initParameters, BinaryData dataSchema, IDictionary<string, EvaluatorMetric> metrics, string codeText)
-        {
-            return CodeBasedEvaluatorDefinition(initParameters: initParameters, dataSchema: dataSchema, metrics: metrics, codeText: codeText, entryPoint: default, imageTag: default, blobUri: default);
-        }
-
-        /// <summary> Default memory store configurations. </summary>
-        /// <param name="isUserProfileEnabled"> Whether to enable user profile extraction and storage. Default is true. </param>
-        /// <param name="userProfileDetails"> Specific categories or types of user profile information to extract and store. </param>
-        /// <param name="isChatSummaryEnabled"> Whether to enable chat summary extraction and storage. Default is true. </param>
-        /// <returns> A new <see cref="Memory.MemoryStoreDefaultOptions"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [Experimental("AAIP001")]
-        public static MemoryStoreDefaultOptions MemoryStoreDefaultOptions(bool isUserProfileEnabled, string userProfileDetails, bool isChatSummaryEnabled)
-        {
-            return MemoryStoreDefaultOptions(isUserProfileEnabled: isUserProfileEnabled, userProfileDetails: userProfileDetails, isChatSummaryEnabled: isChatSummaryEnabled, isProceduralMemoryEnabled: default, defaultTtlSeconds: default);
         }
 
         /// <summary> Represents a request for a pending upload. </summary>

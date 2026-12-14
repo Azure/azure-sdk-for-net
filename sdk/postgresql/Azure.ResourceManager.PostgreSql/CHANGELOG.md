@@ -1,14 +1,17 @@
 # Release History
 
-## 1.5.0-beta.3 (Unreleased)
+## 1.5.0 (2026-12-04)
 
 ### Features Added
 
-### Breaking Changes
+- Upgraded API version to `2026-10-01`.
+- Added FIPS mode, immutable backups, and storage auto-grow threshold and increment settings.
 
 ### Bugs Fixed
 
-### Other Changes
+- Preserved PostgreSQL version types and JSON string serialization when upgrading the service API.
+- Restored optional arguments on the server data model factory for compatibility with existing mocking code.
+- Fixed an `ArgumentNullException` when converting null strings to nullable FIPS and immutable backup modes.
 
 ## 1.5.0-beta.2 (2026-06-28)
 
@@ -215,7 +218,7 @@ Polishing since last public beta release:
 - Prepended `PostgreSql` prefix to all single / simple model names.
 - Corrected the format of all `Guid` type properties / parameters.
 - Corrected the format of all `ResourceIdentifier` type properties / parameters.
-- Corrected the format of all `ResouceType` type properties / parameters.
+- Corrected the format of all `ResourceType` type properties / parameters.
 - Corrected the format of all `ETag` type properties / parameters.
 - Corrected the format of all `AzureLocation` type properties / parameters.
 - Corrected the format of all binary type properties / parameters.

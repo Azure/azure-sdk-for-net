@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new ProjectEvaluatorsGetVersionsCollectionResult(this, name, @type, limit, options);
+                return new GetVersionsCollectionResult(this, name, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -98,7 +98,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new ProjectEvaluatorsGetVersionsAsyncCollectionResult(this, name, @type, limit, options);
+                return new GetVersionsAsyncCollectionResult(this, name, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -119,7 +119,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new ProjectEvaluatorsGetVersionsCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetVersionsCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the available versions for the specified evaluator. </summary>
@@ -134,7 +134,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new ProjectEvaluatorsGetVersionsAsyncCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetVersionsAsyncCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new ProjectEvaluatorsGetLatestVersionsCollectionResult(this, @type, limit, options);
+                return new GetLatestVersionsCollectionResult(this, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -184,7 +184,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new ProjectEvaluatorsGetLatestVersionsAsyncCollectionResult(this, @type, limit, options);
+                return new GetLatestVersionsAsyncCollectionResult(this, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -200,7 +200,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluatorVersion> GetLatestVersions(ListVersionsRequestType? @type = default, int? limit = default, CancellationToken cancellationToken = default)
         {
-            return new ProjectEvaluatorsGetLatestVersionsCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetLatestVersionsCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Lists the latest version of each evaluator. </summary>
@@ -210,7 +210,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluatorVersion> GetLatestVersionsAsync(ListVersionsRequestType? @type = default, int? limit = default, CancellationToken cancellationToken = default)
         {
-            return new ProjectEvaluatorsGetLatestVersionsAsyncCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetLatestVersionsAsyncCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>

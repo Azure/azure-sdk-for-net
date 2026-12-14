@@ -1030,7 +1030,7 @@ namespace Azure.ResourceManager.Consumption.Models
 
         /// <summary>
         /// The properties of the reservation recommendation.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.LegacySharedScopeReservationRecommendationProperties"/> and <see cref="Models.LegacySingleScopeReservationRecommendationProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.LegacyManagementGroupScopeReservationRecommendationProperties"/>, <see cref="Models.LegacySharedScopeReservationRecommendationProperties"/>, and <see cref="Models.LegacySingleScopeReservationRecommendationProperties"/>.
         /// </summary>
         /// <param name="lookBackPeriod"> The number of days of usage to look back for recommendation. </param>
         /// <param name="instanceFlexibilityRatio"> The instance Flexibility Ratio. </param>
@@ -1172,6 +1172,53 @@ namespace Azure.ResourceManager.Consumption.Models
                 default);
         }
 
+        /// <summary> The properties of the legacy reservation recommendation for management group scope. </summary>
+        /// <param name="lookBackPeriod"> The number of days of usage to look back for recommendation. </param>
+        /// <param name="instanceFlexibilityRatio"> The instance Flexibility Ratio. </param>
+        /// <param name="instanceFlexibilityGroup"> The instance Flexibility Group. </param>
+        /// <param name="normalizedSize"> The normalized Size. </param>
+        /// <param name="recommendedQuantityNormalized"> The recommended Quantity Normalized. </param>
+        /// <param name="meterId"> The meter id (GUID). </param>
+        /// <param name="resourceType"> The azure resource type. </param>
+        /// <param name="term"> Term period of the reservation. ex: P1M, P1Y or P3Y. </param>
+        /// <param name="costWithNoReservedInstances"> The total amount of cost without reserved instances. </param>
+        /// <param name="recommendedQuantity"> Recommended quality for reserved instances. </param>
+        /// <param name="totalCostWithReservedInstances"> The total amount of cost with reserved instances. </param>
+        /// <param name="netSavings"> Total estimated savings with reserved instances. </param>
+        /// <param name="firstUsageOn"> The usage date for looking back. </param>
+        /// <param name="skuProperties"> List of sku properties. </param>
+        /// <param name="lastUsageOn"> The last usage date used for looking back for computing the recommendation. </param>
+        /// <param name="totalHours"> The total hours for which the cost is covered. </param>
+        /// <param name="managementGroupId"> Management group id associated with management group scoped recommendation. </param>
+        /// <param name="tenantId"> The tenant ID associated with the management group. </param>
+        /// <returns> A new <see cref="Models.LegacyManagementGroupScopeReservationRecommendationProperties"/> instance for mocking. </returns>
+        public static LegacyManagementGroupScopeReservationRecommendationProperties LegacyManagementGroupScopeReservationRecommendationProperties(string lookBackPeriod = default, float? instanceFlexibilityRatio = default, string instanceFlexibilityGroup = default, string normalizedSize = default, float? recommendedQuantityNormalized = default, Guid? meterId = default, string resourceType = default, string term = default, decimal? costWithNoReservedInstances = default, decimal? recommendedQuantity = default, decimal? totalCostWithReservedInstances = default, decimal? netSavings = default, DateTimeOffset? firstUsageOn = default, IEnumerable<ConsumptionSkuProperty> skuProperties = default, DateTimeOffset? lastUsageOn = default, int? totalHours = default, ResourceIdentifier managementGroupId = default, string tenantId = default)
+        {
+            skuProperties ??= new ChangeTrackingList<ConsumptionSkuProperty>();
+
+            return new LegacyManagementGroupScopeReservationRecommendationProperties(
+                lookBackPeriod,
+                instanceFlexibilityRatio,
+                instanceFlexibilityGroup,
+                normalizedSize,
+                recommendedQuantityNormalized,
+                meterId,
+                resourceType,
+                term,
+                costWithNoReservedInstances,
+                recommendedQuantity,
+                totalCostWithReservedInstances,
+                netSavings,
+                firstUsageOn,
+                "ManagementGroup",
+                (skuProperties ?? new ChangeTrackingList<ConsumptionSkuProperty>()).ToList(),
+                lastUsageOn,
+                totalHours,
+                default,
+                managementGroupId,
+                tenantId);
+        }
+
         /// <summary> The ConsumptionModernReservationRecommendation. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -1203,7 +1250,7 @@ namespace Azure.ResourceManager.Consumption.Models
 
         /// <summary>
         /// The properties of the reservation recommendation.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ModernSharedScopeReservationRecommendationProperties"/> and <see cref="Models.ModernSingleScopeReservationRecommendationProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ModernManagementGroupScopeReservationRecommendationProperties"/>, <see cref="Models.ModernSharedScopeReservationRecommendationProperties"/>, and <see cref="Models.ModernSingleScopeReservationRecommendationProperties"/>.
         /// </summary>
         /// <param name="location"> Resource Location. </param>
         /// <param name="lookBackPeriod"> The number of days of usage to look back for recommendation. </param>
@@ -1348,43 +1395,55 @@ namespace Azure.ResourceManager.Consumption.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> The properties of the modern reservation recommendation for management group scope. </summary>
         /// <param name="location"> Resource Location. </param>
-        /// <param name="sku"> Resource sku. </param>
-        /// <param name="currency"> An ISO 4217 currency code identifier for the costs and savings. </param>
-        /// <param name="properties"> Resource specific properties. </param>
-        /// <param name="resourceGroup"> Resource Group. </param>
-        /// <param name="savings"> Savings information for the recommendation. </param>
-        /// <param name="scope"> Scope of the reservation, ex: Single or Shared. </param>
-        /// <param name="usage"> Historical usage details used to calculate the estimated savings. </param>
-        /// <param name="etag"> The etag for the resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.ConsumptionReservationRecommendationDetails"/> instance for mocking. </returns>
-        public static ConsumptionReservationRecommendationDetails ConsumptionReservationRecommendationDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string sku = default, string currency = default, ConsumptionResourceProperties properties = default, string resourceGroup = default, ConsumptionSavingsProperties savings = default, string scope = default, ConsumptionUsageProperties usage = default, ETag? etag = default, IReadOnlyDictionary<string, string> tags = default)
+        /// <param name="lookBackPeriod"> The number of days of usage to look back for recommendation. </param>
+        /// <param name="instanceFlexibilityRatio"> The instance Flexibility Ratio. </param>
+        /// <param name="instanceFlexibilityGroup"> The instance Flexibility Group. </param>
+        /// <param name="normalizedSize"> The normalized Size. </param>
+        /// <param name="recommendedQuantityNormalized"> The recommended Quantity Normalized. </param>
+        /// <param name="meterId"> The meter id (GUID). </param>
+        /// <param name="term"> Term period of the reservation. ex: P1M, P1Y or P3Y. </param>
+        /// <param name="costWithNoReservedInstances"> The total amount of cost without reserved instances. </param>
+        /// <param name="recommendedQuantity"> Recommended quality for reserved instances. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="totalCostWithReservedInstances"> The total amount of cost with reserved instances. </param>
+        /// <param name="netSavings"> Total estimated savings with reserved instances. </param>
+        /// <param name="firstUsageOn"> The usage date for looking back. </param>
+        /// <param name="skuProperties"> List of sku properties. </param>
+        /// <param name="skuName"> This is the ARM Sku name. </param>
+        /// <param name="lastUsageOn"> The last usage date used for looking back for computing the recommendation. </param>
+        /// <param name="totalHours"> The total hours for which the cost is covered. </param>
+        /// <param name="managementGroupId"> Management group id associated with management group scoped recommendation. </param>
+        /// <param name="tenantId"> The tenant ID associated with the management group. </param>
+        /// <returns> A new <see cref="Models.ModernManagementGroupScopeReservationRecommendationProperties"/> instance for mocking. </returns>
+        public static ModernManagementGroupScopeReservationRecommendationProperties ModernManagementGroupScopeReservationRecommendationProperties(AzureLocation? location = default, int? lookBackPeriod = default, float? instanceFlexibilityRatio = default, string instanceFlexibilityGroup = default, string normalizedSize = default, float? recommendedQuantityNormalized = default, Guid? meterId = default, string term = default, ConsumptionAmount costWithNoReservedInstances = default, decimal? recommendedQuantity = default, string resourceType = default, ConsumptionAmount totalCostWithReservedInstances = default, ConsumptionAmount netSavings = default, DateTimeOffset? firstUsageOn = default, IEnumerable<ConsumptionSkuProperty> skuProperties = default, string skuName = default, DateTimeOffset? lastUsageOn = default, int? totalHours = default, ResourceIdentifier managementGroupId = default, string tenantId = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
+            skuProperties ??= new ChangeTrackingList<ConsumptionSkuProperty>();
 
-            return new ConsumptionReservationRecommendationDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
+            return new ModernManagementGroupScopeReservationRecommendationProperties(
                 location,
-                sku,
-                currency is null && properties is null && resourceGroup is null && savings is null && scope is null && usage is null ? default : new ReservationRecommendationDetailsProperties(
-                    currency,
-                    properties,
-                    resourceGroup,
-                    savings,
-                    scope,
-                    usage,
-                    default),
-                etag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+                lookBackPeriod,
+                instanceFlexibilityRatio,
+                instanceFlexibilityGroup,
+                normalizedSize,
+                recommendedQuantityNormalized,
+                meterId,
+                term,
+                costWithNoReservedInstances,
+                recommendedQuantity,
+                resourceType,
+                totalCostWithReservedInstances,
+                netSavings,
+                firstUsageOn,
+                "ManagementGroup",
+                (skuProperties ?? new ChangeTrackingList<ConsumptionSkuProperty>()).ToList(),
+                skuName,
+                lastUsageOn,
+                totalHours,
+                default,
+                managementGroupId,
+                tenantId);
         }
 
         /// <summary> Details of the resource. </summary>
@@ -1816,6 +1875,48 @@ namespace Azure.ResourceManager.Consumption.Models
                     default,
                     (newPurchasesDetails ?? new ChangeTrackingList<ConsumptionBalanceNewPurchasesDetail>()).ToList(),
                     (adjustmentDetails ?? new ChangeTrackingList<ConsumptionBalanceAdjustmentDetail>()).ToList(),
+                    default),
+                etag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <summary> Reservation recommendation details. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <param name="sku"> Resource sku. </param>
+        /// <param name="currency"> An ISO 4217 currency code identifier for the costs and savings. </param>
+        /// <param name="properties"> Resource specific properties. </param>
+        /// <param name="resourceGroup"> Resource Group. </param>
+        /// <param name="savings"> Savings information for the recommendation. </param>
+        /// <param name="scope"> Scope of the reservation, ex: Single or Shared. </param>
+        /// <param name="usage"> Historical usage details used to calculate the estimated savings. </param>
+        /// <param name="etag"> The etag for the resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.ConsumptionReservationRecommendationDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ConsumptionReservationRecommendationDetails ConsumptionReservationRecommendationDetails(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string sku, string currency, ConsumptionResourceProperties properties, string resourceGroup, ConsumptionSavingsProperties savings, string scope, ConsumptionUsageProperties usage, ETag? etag, IReadOnlyDictionary<string, string> tags)
+        {
+            return new ConsumptionReservationRecommendationDetails(
+                id,
+                name,
+                resourceType,
+                systemData,
+                location,
+                sku,
+                currency is null && properties is null && resourceGroup is null && savings is null && scope is null && usage is null ? default : new ReservationRecommendationDetailsProperties(
+                    currency,
+                    properties,
+                    resourceGroup,
+                    savings,
+                    scope,
+                    usage,
+                    default,
+                    default,
+                    default,
                     default),
                 etag,
                 tags ?? new ChangeTrackingDictionary<string, string>(),

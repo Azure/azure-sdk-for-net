@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerSecurityAlertPolicyData, SqlServerSecurityAlertPolicyResource>(new SqlServerSecurityAlertPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerSecurityAlertPolicyData, SqlServerSecurityAlertPolicyResource>(new ServerSecurityAlertPolicies.GetByServerAsyncCollectionResultOfT(
                 _serverSecurityAlertPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerSecurityAlertPolicyData, SqlServerSecurityAlertPolicyResource>(new SqlServerSecurityAlertPolicyDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerSecurityAlertPolicyData, SqlServerSecurityAlertPolicyResource>(new ServerSecurityAlertPolicies.GetByServerCollectionResultOfT(
                 _serverSecurityAlertPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

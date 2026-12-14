@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedInstanceServerConfigurationOptionData, ManagedInstanceServerConfigurationOptionResource>(new ManagedInstanceServerConfigurationOptionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedInstanceServerConfigurationOptionData, ManagedInstanceServerConfigurationOptionResource>(new ServerConfigurationOptions.GetByManagedInstanceAsyncCollectionResultOfT(
                 _serverConfigurationOptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedInstanceServerConfigurationOptionData, ManagedInstanceServerConfigurationOptionResource>(new ManagedInstanceServerConfigurationOptionDataCollectionResultOfT(
+            return new PageableWrapper<ManagedInstanceServerConfigurationOptionData, ManagedInstanceServerConfigurationOptionResource>(new ServerConfigurationOptions.GetByManagedInstanceCollectionResultOfT(
                 _serverConfigurationOptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

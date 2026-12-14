@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RestorableDroppedManagedInstanceByLocationData, RestorableDroppedManagedInstanceByLocationResource>(new RestorableDroppedManagedInstanceByLocationDataAsyncCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceByLocationCollection.GetAll"), data => new RestorableDroppedManagedInstanceByLocationResource(Client, data));
+            return new AsyncPageableWrapper<RestorableDroppedManagedInstanceByLocationData, RestorableDroppedManagedInstanceByLocationResource>(new RestorableDroppedManagedInstancesByLocation.GetByLocationAsyncCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceByLocationCollection.GetAll"), data => new RestorableDroppedManagedInstanceByLocationResource(Client, data));
         }
 
         /// <summary>
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RestorableDroppedManagedInstanceByLocationData, RestorableDroppedManagedInstanceByLocationResource>(new RestorableDroppedManagedInstanceByLocationDataCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceByLocationCollection.GetAll"), data => new RestorableDroppedManagedInstanceByLocationResource(Client, data));
+            return new PageableWrapper<RestorableDroppedManagedInstanceByLocationData, RestorableDroppedManagedInstanceByLocationResource>(new RestorableDroppedManagedInstancesByLocation.GetByLocationCollectionResultOfT(_restorableDroppedManagedInstancesByLocationRestClient, Guid.Parse(Id.SubscriptionId), _locationName, context, "RestorableDroppedManagedInstanceByLocationCollection.GetAll"), data => new RestorableDroppedManagedInstanceByLocationResource(Client, data));
         }
 
         /// <summary>

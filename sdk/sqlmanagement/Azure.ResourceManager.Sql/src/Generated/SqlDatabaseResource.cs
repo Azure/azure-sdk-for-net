@@ -699,7 +699,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseOperationDataAsyncCollectionResultOfT(
+            return new DatabaseOperations.GetDatabaseOperationsAsyncCollectionResultOfT(
                 _databaseOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -738,7 +738,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseOperationDataCollectionResultOfT(
+            return new DatabaseOperations.GetDatabaseOperationsCollectionResultOfT(
                 _databaseOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -777,7 +777,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseUsageAsyncCollectionResultOfT(
+            return new DatabaseUsages.GetDatabaseUsagesAsyncCollectionResultOfT(
                 _databaseUsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -816,7 +816,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseUsageCollectionResultOfT(
+            return new DatabaseUsages.GetDatabaseUsagesCollectionResultOfT(
                 _databaseUsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1893,7 +1893,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SqlSynapseLinkWorkspaceAsyncCollectionResultOfT(
+            return new SynapseLinkWorkspaces.GetSynapseLinkWorkspacesAsyncCollectionResultOfT(
                 _synapseLinkWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1932,7 +1932,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SqlSynapseLinkWorkspaceCollectionResultOfT(
+            return new SynapseLinkWorkspaces.GetSynapseLinkWorkspacesCollectionResultOfT(
                 _synapseLinkWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2193,7 +2193,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new ImportExportExtensionsOperationResultAsyncCollectionResultOfT(
+            return new DatabaseExtensions.GetDatabaseExtensionsAsyncCollectionResultOfT(
                 _databaseExtensionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2232,7 +2232,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new ImportExportExtensionsOperationResultCollectionResultOfT(
+            return new DatabaseExtensions.GetDatabaseExtensionsCollectionResultOfT(
                 _databaseExtensionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2271,7 +2271,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new TopQueriesDatabaseAsyncCollectionResultOfT(
+            return new TopQueries.GetTopQueriesAsyncCollectionResultOfT(
                 _topQueriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2310,7 +2310,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new TopQueriesDatabaseCollectionResultOfT(
+            return new TopQueries.GetTopQueriesCollectionResultOfT(
                 _topQueriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2349,7 +2349,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointsList.GetReaderEndpointsAsyncCollectionResultOfT(
                 _readerEndpointsListRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2388,7 +2388,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointDataCollectionResultOfT(
+            return new PageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointsList.GetReaderEndpointsCollectionResultOfT(
                 _readerEndpointsListRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2433,7 +2433,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new QueryTextDatabaseAsyncCollectionResultOfT(
+            return new TopQueriesQueryText.GetQueryTextsAsyncCollectionResultOfT(
                 _topQueriesQueryTextRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2480,7 +2480,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new QueryTextDatabaseCollectionResultOfT(
+            return new TopQueriesQueryText.GetQueryTextsCollectionResultOfT(
                 _topQueriesQueryTextRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2526,7 +2526,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new QueryStatisticsDatabaseAsyncCollectionResultOfT(
+            return new TopQueryStatistics.GetQueryStatisticsAsyncCollectionResultOfT(
                 _topQueryStatisticsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2571,7 +2571,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new QueryStatisticsDatabaseCollectionResultOfT(
+            return new TopQueryStatistics.GetQueryStatisticsCollectionResultOfT(
                 _topQueryStatisticsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

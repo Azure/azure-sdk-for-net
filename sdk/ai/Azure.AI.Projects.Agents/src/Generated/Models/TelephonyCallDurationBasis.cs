@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallDurationBasis"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallDurationBasis?(string value) => value == null ? null : new TelephonyCallDurationBasis(value);
+        public static implicit operator TelephonyCallDurationBasis?(string value) => value == null ? (TelephonyCallDurationBasis?)null : new TelephonyCallDurationBasis(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

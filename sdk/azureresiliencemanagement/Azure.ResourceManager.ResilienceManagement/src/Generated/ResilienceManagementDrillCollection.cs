@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResilienceManagementDrillData, ResilienceManagementDrillResource>(new ResilienceManagementDrillDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ResilienceManagementDrillData, ResilienceManagementDrillResource>(new Drills.GetAllAsyncCollectionResultOfT(
                 _drillsRestClient,
                 Id.Name,
                 skipToken,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResilienceManagementDrillData, ResilienceManagementDrillResource>(new ResilienceManagementDrillDataCollectionResultOfT(
+            return new PageableWrapper<ResilienceManagementDrillData, ResilienceManagementDrillResource>(new Drills.GetAllCollectionResultOfT(
                 _drillsRestClient,
                 Id.Name,
                 skipToken,

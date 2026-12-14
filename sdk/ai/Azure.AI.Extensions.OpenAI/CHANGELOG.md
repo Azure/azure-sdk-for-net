@@ -1,5 +1,16 @@
 # Release History
 
+## 3.1.0-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+- Removed the `Obsolete` attribute from experimental `BrowserAutomationPreviewTool`. The legacy tool remains deprecated; use `BrowserAutomationTool` instead.
+
+### Other Changes
+
 ## 3.0.0 (2026-11-12)
 
 ### Breaking Changes

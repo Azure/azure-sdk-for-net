@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeContextData, EdgeContextResource>(new EdgeContextDataAsyncCollectionResultOfT(_contextsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeContextCollection.GetAll"), data => new EdgeContextResource(Client, data));
+            return new AsyncPageableWrapper<EdgeContextData, EdgeContextResource>(new Contexts.GetByResourceGroupAsyncCollectionResultOfT(_contextsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeContextCollection.GetAll"), data => new EdgeContextResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeContextData, EdgeContextResource>(new EdgeContextDataCollectionResultOfT(_contextsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeContextCollection.GetAll"), data => new EdgeContextResource(Client, data));
+            return new PageableWrapper<EdgeContextData, EdgeContextResource>(new Contexts.GetByResourceGroupCollectionResultOfT(_contextsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeContextCollection.GetAll"), data => new EdgeContextResource(Client, data));
         }
 
         /// <summary>

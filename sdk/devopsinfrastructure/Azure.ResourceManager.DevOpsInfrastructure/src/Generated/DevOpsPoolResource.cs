@@ -539,7 +539,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
             {
                 CancellationToken = cancellationToken
             };
-            return new DevOpsResourceDetailsAsyncCollectionResultOfT(
+            return new ResourceDetails.GetResourceDetailsAsyncCollectionResultOfT(
                 _resourceDetailsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -577,7 +577,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
             {
                 CancellationToken = cancellationToken
             };
-            return new DevOpsResourceDetailsCollectionResultOfT(
+            return new ResourceDetails.GetResourceDetailsCollectionResultOfT(
                 _resourceDetailsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

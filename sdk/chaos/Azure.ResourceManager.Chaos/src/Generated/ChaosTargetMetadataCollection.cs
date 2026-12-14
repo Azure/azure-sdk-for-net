@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosTargetMetadataData, ChaosTargetMetadataResource>(new ChaosTargetMetadataDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChaosTargetMetadataData, ChaosTargetMetadataResource>(new TargetTypes.GetAllAsyncCollectionResultOfT(
                 _targetTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosTargetMetadataData, ChaosTargetMetadataResource>(new ChaosTargetMetadataDataCollectionResultOfT(
+            return new PageableWrapper<ChaosTargetMetadataData, ChaosTargetMetadataResource>(new TargetTypes.GetAllCollectionResultOfT(
                 _targetTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,

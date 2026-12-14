@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabArtifactSourceData, DevTestLabArtifactSourceResource>(new DevTestLabArtifactSourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevTestLabArtifactSourceData, DevTestLabArtifactSourceResource>(new ArtifactSources.GetAllAsyncCollectionResultOfT(
                 _artifactSourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabArtifactSourceData, DevTestLabArtifactSourceResource>(new DevTestLabArtifactSourceDataCollectionResultOfT(
+            return new PageableWrapper<DevTestLabArtifactSourceData, DevTestLabArtifactSourceResource>(new ArtifactSources.GetAllCollectionResultOfT(
                 _artifactSourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

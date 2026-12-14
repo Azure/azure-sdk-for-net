@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeviceProvisioningServicesPrivateLinkResourceData, DeviceProvisioningServicesPrivateLinkResource>(new DeviceProvisioningServicesPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DeviceProvisioningServicesPrivateLinkResourceData, DeviceProvisioningServicesPrivateLinkResource>(new GroupIdInformations.ListPrivateLinkResourcesAsyncCollectionResultOfT(
                 _groupIdInformationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeviceProvisioningServicesPrivateLinkResourceData, DeviceProvisioningServicesPrivateLinkResource>(new DeviceProvisioningServicesPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<DeviceProvisioningServicesPrivateLinkResourceData, DeviceProvisioningServicesPrivateLinkResource>(new GroupIdInformations.ListPrivateLinkResourcesCollectionResultOfT(
                 _groupIdInformationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

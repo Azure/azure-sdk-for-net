@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DistributedAvailabilityGroupDatabaseOperationData, DistributedAvailabilityGroupDatabaseOperationResource>(new DistributedAvailabilityGroupDatabaseOperationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DistributedAvailabilityGroupDatabaseOperationData, DistributedAvailabilityGroupDatabaseOperationResource>(new DistributedAvailabilityGroupsDatabaseOperations.GetByDistributedAvailabilityGroupAsyncCollectionResultOfT(
                 _distributedAvailabilityGroupsDatabaseOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DistributedAvailabilityGroupDatabaseOperationData, DistributedAvailabilityGroupDatabaseOperationResource>(new DistributedAvailabilityGroupDatabaseOperationDataCollectionResultOfT(
+            return new PageableWrapper<DistributedAvailabilityGroupDatabaseOperationData, DistributedAvailabilityGroupDatabaseOperationResource>(new DistributedAvailabilityGroupsDatabaseOperations.GetByDistributedAvailabilityGroupCollectionResultOfT(
                 _distributedAvailabilityGroupsDatabaseOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

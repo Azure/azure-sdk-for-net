@@ -447,7 +447,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SqlServerJobExecutionDataAsync0CollectionResultOfT(
+            return new JobExecutions.GetByAgentAsyncCollectionResultOfT(
                 _jobExecutionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -500,7 +500,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SqlServerJobExecutionData0CollectionResultOfT(
+            return new JobExecutions.GetByAgentCollectionResultOfT(
                 _jobExecutionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

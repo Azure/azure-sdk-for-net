@@ -25,6 +25,11 @@
   `Asc`/`Desc` member names, `switch` case labels, constants, or `Enum` APIs must be updated.
   The local fallback supports only the built-in sort orders and throws
   `NotSupportedException` for custom values.
+- The generated serialization context moved from
+  `Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageContext` to
+  `Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext`. Code that passes
+  `AzureAIAgentServerCoreStorageContext.Default` to `ModelReaderWriter` must use
+  `AzureAIAgentServerCoreContext.Default`.
 
 ### Bugs Fixed
 

@@ -362,9 +362,14 @@ public class Sample_ScheduledEvaluations : EvaluationSampleBase
         #endregion
         #region Snippet:Sample_AgentTaxonomy_ScheduledEvaluations_Async
         AzureAIAgentTarget agentTarget = GetAgentTarget(agentVersion);
-        AgentTaxonomyInput agentTaxonomyInput = new(target: agentTarget, riskCategories: [RiskCategory.ProhibitedActions]);
-        EvaluationTaxonomy evalTaxonomyInput = new(agentTaxonomyInput)
+        AgentTaxonomyInput agentTaxonomyInput = new()
         {
+            Target = agentTarget,
+            RiskCategories = { RiskCategory.ProhibitedActions }
+        };
+        EvaluationTaxonomy evalTaxonomyInput = new()
+        {
+            TaxonomyInput = agentTaxonomyInput,
             Description = "Taxonomy for red teaming evaluation"
         };
         EvaluationTaxonomy taxonomy = await projectClient.EvaluationTaxonomies.CreateAsync(agentVersion.Name, body: evalTaxonomyInput);
@@ -428,9 +433,14 @@ public class Sample_ScheduledEvaluations : EvaluationSampleBase
         #endregion
         #region Snippet:Sample_AgentTaxonomy_ScheduledEvaluations_Sync
         AzureAIAgentTarget agentTarget = GetAgentTarget(agentVersion);
-        AgentTaxonomyInput agentTaxonomyInput = new(target: agentTarget, riskCategories: [RiskCategory.ProhibitedActions]);
-        EvaluationTaxonomy evalTaxonomyInput = new(agentTaxonomyInput)
+        AgentTaxonomyInput agentTaxonomyInput = new()
         {
+            Target = agentTarget,
+            RiskCategories = { RiskCategory.ProhibitedActions }
+        };
+        EvaluationTaxonomy evalTaxonomyInput = new()
+        {
+            TaxonomyInput = agentTaxonomyInput,
             Description = "Taxonomy for red teaming evaluation"
         };
         EvaluationTaxonomy taxonomy = projectClient.EvaluationTaxonomies.Create(agentVersion.Name, body: evalTaxonomyInput);

@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="UserConversationSimulationAudioEffect"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator UserConversationSimulationAudioEffect?(string value) => value == null ? null : new UserConversationSimulationAudioEffect(value);
+        public static implicit operator UserConversationSimulationAudioEffect?(string value) => value == null ? (UserConversationSimulationAudioEffect?)null : new UserConversationSimulationAudioEffect(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
