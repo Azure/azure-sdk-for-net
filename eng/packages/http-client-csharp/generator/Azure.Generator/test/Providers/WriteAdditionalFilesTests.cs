@@ -5,7 +5,6 @@ using Azure.Generator.Primitives;
 using Azure.Generator.Tests.TestHelpers;
 using NUnit.Framework;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -62,48 +61,20 @@ namespace Azure.Generator.Tests.Providers
             Assert.IsFalse(content.Contains("an [Microsoft Azure subscription]"));
         }
 
-        [TestCase("sdk", "Azure.Test.Package", true)]
-        [TestCase("sdk", "Microsoft.Test.Package", true)]
-        [TestCase("sdk", "Samples", false)]
-        [TestCase("sdk", "Microsoft.Legacy.Management.Test", false)]
-        [TestCase("eng", "Azure.Test.Package", false)]
-        [TestCase("standalone/sdk", "Azure.Test.Package", false)]
-        public void GetTestProjectFileContentUsesAzureTemplate(string outputFolder, string packageName, bool inheritsTestSettings)
+        [TestCase("sdk", "SdkTestProject")]
+        [TestCase("eng", "NonSdkTestProject")]
+        public void GetTestProjectFileContentUsesAzureTemplate(string outputFolder, string testDataName)
         {
-            var repo = Directory.CreateTempSubdirectory();
-            try
-            {
-                File.WriteAllText(Path.Combine(repo.FullName, "Directory.Build.props"), "<Project />");
-                var eng = repo.CreateSubdirectory("eng");
-                File.WriteAllText(Path.Combine(eng.FullName, "Directory.Build.Common.props"), "<Project />");
-                MockHelpers.LoadMockGenerator(
-                    configurationJson: $$"""{ "package-name": "{{packageName}}" }""",
-                    outputDirectory: Path.Combine(repo.FullName, outputFolder, "service", packageName));
+            const string packageName = "Azure.Test.Package";
+            string testDirectory = TestContext.CurrentContext.TestDirectory;
+            MockHelpers.LoadMockGenerator(
+                configurationJson: $$"""{ "package-name": "{{packageName}}" }""",
+                outputDirectory: Path.Combine(Path.GetPathRoot(testDirectory)!, "repo", outputFolder, "service", packageName));
 
-                string content = new TestableNewAzureProjectScaffolding().TestGetTestProjectFileContent();
-                var project = XElement.Parse(content);
-                var properties = project.Element("PropertyGroup");
+            string expected = File.ReadAllText(Path.Combine(testDirectory, "Providers", "TestData", nameof(WriteAdditionalFilesTests), $"{testDataName}.csproj"));
+            string actual = new TestableNewAzureProjectScaffolding().TestGetTestProjectFileContent();
 
-                if (inheritsTestSettings)
-                {
-                    Assert.That(properties, Is.Null);
-                }
-                else
-                {
-                    Assert.That(properties?.Element("TargetFrameworks")?.Value, Is.EqualTo("$(RequiredTargetFrameworks)"));
-                    Assert.That(properties?.Element("IsTestProject")?.Value, Is.EqualTo("true"));
-                }
-
-                Assert.That(project.Descendants("ProjectReference").Select(reference => (string?)reference.Attribute("Include")),
-                    Is.EqualTo(new[] { "$(AzureCoreTestFramework)", $@"..\src\{packageName}.csproj" }));
-                Assert.That(project.Descendants("PackageReference").Select(reference => (string?)reference.Attribute("Include")),
-                    Is.EqualTo(new[] { "NUnit", "NUnit3TestAdapter", "Microsoft.NET.Test.Sdk", "Moq" }));
-                Assert.That(content, Does.Not.Contain("<NoWarn>").And.Not.Contain("SessionRecords").And.EndWith("\n"));
-            }
-            finally
-            {
-                repo.Delete(recursive: true);
-            }
+            Assert.That(actual.Replace("\r\n", "\n"), Is.EqualTo(expected.Replace("\r\n", "\n")));
         }
 
         [Test]

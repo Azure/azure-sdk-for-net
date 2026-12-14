@@ -27,7 +27,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="**\TestData\**\*.cs">
+    <None Include="**\TestData\**\*.cs;Providers\TestData\WriteAdditionalFilesTests\*.csproj">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
