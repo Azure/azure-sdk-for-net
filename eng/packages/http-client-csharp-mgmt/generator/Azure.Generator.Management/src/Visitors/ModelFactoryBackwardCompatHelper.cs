@@ -111,7 +111,7 @@ namespace Azure.Generator.Management.Visitors
                         }
                     }
                     || !method.Signature.Parameters.Any(parameter =>
-                        string.Equals(parameter.Name, variable.Declaration.RequestedName, StringComparison.Ordinal)))
+                        IsParameterReference(variable, parameter)))
                 {
                     return false;
                 }
@@ -124,17 +124,9 @@ namespace Azure.Generator.Management.Visitors
         // Unknown expressions cannot prove that a historical argument was discarded.
         private static bool? ReferencesParameter(ValueExpression expression, ParameterProvider parameter)
         {
-            if (ReferenceEquals(expression, parameter))
-            {
-                return true;
-            }
-
             return expression switch
             {
-                VariableExpression variable => string.Equals(
-                    variable.Declaration.RequestedName,
-                    parameter.Name,
-                    StringComparison.Ordinal),
+                VariableExpression variable => IsParameterReference(variable, parameter),
                 PositionalParameterReferenceExpression positional => ReferencesParameter(positional.ParameterValue, parameter),
                 MemberExpression { Inner: not null } member => ReferencesParameter(member.Inner, parameter),
                 ScopedApi scoped => ReferencesParameter(scoped.Original, parameter),
@@ -156,6 +148,12 @@ namespace Azure.Generator.Management.Visitors
                 KeywordExpression { Keyword: "default" or "null" or "true" or "false" } => false,
                 _ => null
             };
+        }
+
+        private static bool IsParameterReference(VariableExpression variable, ParameterProvider parameter)
+        {
+            VariableExpression expected = parameter;
+            return ReferenceEquals(variable.Declaration, expected.Declaration);
         }
 
         private static bool? ReferencesAny(IEnumerable<ValueExpression> expressions, ParameterProvider parameter)

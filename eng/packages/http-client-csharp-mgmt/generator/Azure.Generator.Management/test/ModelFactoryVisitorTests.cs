@@ -1,8 +1,11 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure;
+using Azure.Core;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
+using Microsoft.CodeAnalysis;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
@@ -12,13 +15,395 @@ using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.SourceInput;
 using Microsoft.TypeSpec.Generator.Statements;
 using NUnit.Framework;
+using System.ClientModel.Primitives;
+using System.ComponentModel;
 using System.Reflection;
+using System.Text.Json;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Mgmt.Tests
 {
     internal class ModelFactoryVisitorTests
     {
+        [NonParallelizable]
+        [TestCase(false)]
+        [TestCase(true)]
+        public void HistoricalOrderOnlyFactorySurvivesFullLifecycle(bool metadataOnly)
+        {
+            // ApiManagement 1.3.1 contains only the historical order. Do not insert a second
+            // factory into LastContractView: that masks the replacement of the natural primary.
+            var inputs = CreateApiManagementFactoryInputs();
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => inputs,
+                configurationJson: """{"package-name":"Samples"}""",
+                lastContractCompilation: () =>
+                {
+                    var source = Helpers.GetCompilationFromDirectory(method: nameof(HistoricalOrderOnlyFactorySurvivesFullLifecycle))
+                        .WithAssemblyName("Samples");
+                    // This callback precedes Configure, so its runtime references have not
+                    // been registered yet. Resolve the real ResourceData base in both views.
+                    var baselineReferences = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+                        .Split(Path.PathSeparator)
+                        .Append(typeof(ModelReaderWriter).Assembly.Location)
+                        .Append(typeof(BinaryData).Assembly.Location)
+                        .Except(source.References.OfType<PortableExecutableReference>().Select(reference => reference.FilePath!),
+                            StringComparer.OrdinalIgnoreCase);
+                    source = source.AddReferences(baselineReferences.Select(path => MetadataReference.CreateFromFile(path)));
+                    using var stream = new MemoryStream();
+                    var result = source.Emit(stream);
+                    Assert.That(result.Success, Is.True, string.Join(Environment.NewLine, result.Diagnostics));
+                    if (!metadataOnly)
+                    {
+                        return source;
+                    }
+                    var metadata = source.RemoveAllSyntaxTrees().WithAssemblyName("MetadataContract")
+                        .AddReferences(MetadataReference.CreateFromImage(stream.ToArray()));
+                    Assert.That(metadata.SyntaxTrees, Is.Empty);
+                    return metadata;
+                });
+            var output = plugin.Object.OutputLibrary;
+            var generatorAssembly = typeof(TypeProvider).Assembly;
+            const BindingFlags instanceFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            const BindingFlags staticFlags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+            var ensureBuilt = typeof(TypeProvider).GetMethod("EnsureBuilt", instanceFlags)!;
+            foreach (var type in output.TypeProviders)
+            {
+                ensureBuilt.Invoke(type, null);
+            }
+
+            var factory = output.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var currentOrders = new Dictionary<string, string[]>
+            {
+                ["ApiGatewayConfigConnectionData"] = ["id", "name", "resourceType", "systemData",
+                    "provisioningState", "sourceId", "defaultHostname", "hostnames", "eTag"],
+                ["PortalConfigContractData"] = ["id", "name", "resourceType", "systemData",
+                    "enableBasicAuth", "delegation", "csp", "require", "signupTermsOfService", "corsAllowedOrigins"]
+            };
+            var historicalOrders = new Dictionary<string, string[]>
+            {
+                ["ApiGatewayConfigConnectionData"] = ["id", "name", "resourceType", "systemData",
+                    "etag", "provisioningState", "sourceId", "defaultHostname", "hostnames"],
+                ["PortalConfigContractData"] = ["id", "name", "resourceType", "systemData",
+                    "enableBasicAuth", "require", "signupTermsOfService", "delegation", "corsAllowedOrigins", "csp"]
+            };
+            Assert.That(factory.LastContractView, Is.Not.Null);
+            Assert.That(factory.LastContractView!.Methods, Has.Count.EqualTo(2),
+                "The fixture must contain just one historical overload per model, not the current orders.");
+            var primaries = currentOrders.ToDictionary(pair => pair.Key, pair =>
+            {
+                var previous = factory.LastContractView.Methods.Single(candidate => candidate.Signature.Name == pair.Key);
+                Assert.That(previous.Signature.Parameters.Select(parameter => parameter.Name), Is.EqualTo(historicalOrders[pair.Key]));
+                Assert.That(previous.Signature.Parameters.Select(parameter => parameter.DefaultValue), Is.All.Not.Null);
+                var method = factory.Methods.Single(candidate => candidate.Signature.Name == pair.Key);
+                Assert.That(method.Signature.Parameters.Select(parameter => parameter.Name), Is.EqualTo(pair.Value));
+                Assert.That(method.Signature.Parameters.Select(parameter => parameter.DefaultValue?.ToDisplayString()), Is.All.EqualTo("default"));
+                Assert.That(method.Signature.Parameters.Any(parameter => parameter.Property is FlattenedPropertyProvider), Is.True);
+                return (Method: method, Body: method.BodyStatements, Text: method.BodyStatements!.ToDisplayString(),
+                    Parameters: method.Signature.Parameters.Select(parameter =>
+                        (parameter.Name, parameter.Type, Default: parameter.DefaultValue?.ToDisplayString())).ToArray());
+            });
+            Assert.That(primaries["ApiGatewayConfigConnectionData"].Text,
+                Does.Contain("provisioningState is null && sourceId is null && defaultHostname is null && hostnames is null ? default"));
+            Assert.That(primaries["ApiGatewayConfigConnectionData"].Text, Does.Not.Contain("hostnames ??="),
+                "Collection conversion must stay inside reconstruction, after the all-null wrapper guard.");
+            var gateway = output.TypeProviders.OfType<ModelProvider>().Single(type => type.Name == "ApiGatewayConfigConnectionData");
+            var portal = output.TypeProviders.OfType<ModelProvider>().Single(type => type.Name == "PortalConfigContractData");
+            Assert.That(gateway.Properties.Single(property => property.Name == "ETag").Type, Is.EqualTo(new CSharpType(typeof(ETag?))));
+            Assert.That(gateway.Properties.OfType<FlattenedPropertyProvider>().Select(property =>
+                string.Join(".", property.Path.Select(part => part.WireInfo!.SerializedName))), Is.EqualTo(new[]
+                { "properties.provisioningState", "properties.sourceId", "properties.defaultHostname", "properties.hostnames" }));
+            Assert.That(portal.Properties.OfType<FlattenedPropertyProvider>().Select(property =>
+                string.Join(".", property.Path.Select(part => part.WireInfo!.SerializedName))), Is.EqualTo(new[]
+                { "properties.enableBasicAuth", "properties.delegation", "properties.csp", "properties.signin.require",
+                    "properties.signup.termsOfService", "properties.cors.allowedOrigins" }));
+
+            // Mirror CSharpGen.ExecuteAsync, including its deferred customization filtering.
+            // A direct ModelFactoryVisitor.VisitType call misses the upstream reorder branch.
+            var visitLibrary = typeof(LibraryVisitor).GetMethod("VisitLibrary", instanceFlags)!;
+            var factoryRenamerVisited = false;
+            foreach (var visitor in plugin.Object.Visitors)
+            {
+                visitLibrary.Invoke(visitor, [output]);
+                if (visitor.GetType().Name == "ModelFactoryRenamerVisitor")
+                {
+                    // The Azure naming visitor deliberately resets the factory, even when
+                    // its name is unchanged. Check the rebuilt natural contract, then track
+                    // its identity across management visitors, back-compat and writing.
+                    factoryRenamerVisited = true;
+                    foreach (var name in currentOrders.Keys)
+                    {
+                        var snapshot = primaries[name];
+                        var primary = factory.Methods.Single(method => method.Signature.Name == name);
+                        Assert.That(primary.Signature.Parameters.Select(parameter =>
+                            (parameter.Name, parameter.Type, Default: parameter.DefaultValue?.ToDisplayString())), Is.EqualTo(snapshot.Parameters));
+                        Assert.That(primary.BodyStatements!.ToDisplayString(), Is.EqualTo(snapshot.Text));
+                        primaries[name] = (primary, primary.BodyStatements, snapshot.Text, snapshot.Parameters);
+                    }
+                }
+            }
+            Assert.That(factoryRenamerVisited, Is.True, "Include the real Azure factory naming/reset step.");
+            var filter = generatorAssembly.GetType("Microsoft.TypeSpec.Generator.CSharpGen")!
+                .GetMethod("FilterAllCustomizedMembers", staticFlags, null, [typeof(OutputLibrary)], null);
+            Assert.That(filter, Is.Not.Null, "Use the generator's actual post-visitor filtering, not a local approximation.");
+            filter!.Invoke(null, [output]);
+            foreach (var type in output.TypeProviders)
+            {
+                ManagementMockHelpers.ProcessTypeForBackCompatibility(type);
+            }
+
+            using var references = (IDisposable)generatorAssembly.GetType("Microsoft.TypeSpec.Generator.ProviderReferenceMapAnalyzer")!
+                .GetMethod("PrepareForGeneration", staticFlags)!.Invoke(null, [output.TypeProviders])!;
+            var shouldWrite = references.GetType().GetMethod("ShouldWriteProvider", instanceFlags)!;
+            foreach (var type in new TypeProvider[] { factory, gateway, portal })
+            {
+                Assert.That(shouldWrite.Invoke(references, [type]), Is.True, $"{type.Name} must survive reference analysis.");
+            }
+            string? factorySource = null;
+            var generatedDocuments = new List<(string Name, string Content)>();
+            foreach (var type in output.TypeProviders)
+            {
+                if (!(bool)shouldWrite.Invoke(references, [type])!)
+                {
+                    continue;
+                }
+                var written = plugin.Object.GetWriter(type).Write();
+                generatedDocuments.Add((written.Name, written.Content));
+                if (ReferenceEquals(type, factory))
+                {
+                    factorySource = written.Content;
+                }
+                foreach (var serialization in type.SerializationProviders)
+                {
+                    if ((bool)shouldWrite.Invoke(references, [serialization])!)
+                    {
+                        var serialized = plugin.Object.GetWriter(serialization).Write();
+                        generatedDocuments.Add((serialized.Name, serialized.Content));
+                    }
+                }
+            }
+            foreach (var (name, snapshot) in primaries)
+            {
+                var overloads = factory.Methods.Where(method => method.Signature.Name == name).ToArray();
+                Assert.That(overloads, Has.Length.EqualTo(2), factorySource);
+                Assert.That(overloads, Does.Contain(snapshot.Method), "Keep the natural primary instead of replacing its signature.");
+                Assert.That(snapshot.Method.Signature.Parameters.Select(parameter =>
+                    (parameter.Name, parameter.Type, Default: parameter.DefaultValue?.ToDisplayString())), Is.EqualTo(snapshot.Parameters));
+                Assert.That(snapshot.Method.Signature.Attributes, Is.Empty);
+                Assert.That(snapshot.Method.BodyStatements, Is.SameAs(snapshot.Body), "Downstream must not rebuild the primary body.");
+                Assert.That(snapshot.Method.BodyStatements!.ToDisplayString(), Is.EqualTo(snapshot.Text));
+                var historical = overloads.Single(method => !ReferenceEquals(method, snapshot.Method));
+                Assert.That(historical.Signature.Parameters.Select(parameter => parameter.Name), Is.EqualTo(historicalOrders[name]));
+                Assert.That(historical.Signature.Parameters.Select(parameter => parameter.DefaultValue), Is.All.Null);
+                Assert.That(historical.Signature.Attributes.Single().ToDisplayString(), Does.Contain("EditorBrowsableState.Never"));
+                var arguments = currentOrders[name].Select(parameter => parameter == "eTag" ? "etag" : parameter);
+                Assert.That(historical.BodyStatements!.ToDisplayString(), Is.EqualTo($"return {name}({string.Join(", ", arguments)});\n"),
+                    "The hidden shim must use positional arguments: all-named calls also bind the historical order.");
+            }
+
+            // Compile ordinary consumer calls, not MethodInfo.Invoke arguments, so overload
+            // resolution, omitted arguments and the named eTag call are actually checked.
+            // customizationSource only appends a compilation document; it does not customize providers.
+            var assembly = FlattenedCompatibilityTests.CompileGeneratedDocuments(generatedDocuments,
+                customizationSource: Helpers.GetExpectedFromFile(method: "HistoricalOrderOnlyFactoryConsumers"), includeSharedSources: true);
+            var compiledFactory = assembly.GetType("Samples.SamplesModelFactory")!;
+            var expectedTypes = new Dictionary<string, Type[]>
+            {
+                ["ApiGatewayConfigConnectionData"] = [typeof(ResourceIdentifier), typeof(string), typeof(ResourceType),
+                    typeof(Azure.ResourceManager.Models.SystemData), typeof(string), typeof(ResourceIdentifier), typeof(string),
+                    typeof(IEnumerable<string>), typeof(ETag?)],
+                ["PortalConfigContractData"] = [typeof(ResourceIdentifier), typeof(string), typeof(ResourceType),
+                    typeof(Azure.ResourceManager.Models.SystemData), typeof(bool?), assembly.GetType("Samples.Models.PortalConfigDelegationProperties")!,
+                    assembly.GetType("Samples.Models.PortalConfigCspProperties")!, typeof(bool?),
+                    assembly.GetType("Samples.Models.PortalConfigTermsOfServiceProperties")!, typeof(IEnumerable<string>)]
+            };
+            foreach (var (name, order) in currentOrders)
+            {
+                var compiledOverloads = compiledFactory.GetMethods().Where(method => method.Name == name).ToArray();
+                Assert.That(compiledOverloads, Has.Length.EqualTo(2));
+                var current = compiledOverloads.Single(method => method.GetParameters().Select(parameter => parameter.Name).SequenceEqual(order));
+                Assert.That(current.GetParameters().Select(parameter => parameter.ParameterType), Is.EqualTo(expectedTypes[name]));
+                Assert.That(current.GetParameters().All(parameter => parameter.HasDefaultValue), Is.True);
+                Assert.That(current.GetCustomAttribute<EditorBrowsableAttribute>(), Is.Null);
+                var historical = compiledOverloads.Single(method => !ReferenceEquals(method, current));
+                Assert.That(historical.GetParameters().Select(parameter => parameter.Name), Is.EqualTo(historicalOrders[name]));
+                var reorderedTypes = historicalOrders[name].Select(parameter =>
+                    expectedTypes[name][Array.IndexOf(order, parameter == "etag" ? "eTag" : parameter)]);
+                Assert.That(historical.GetParameters().Select(parameter => parameter.ParameterType), Is.EqualTo(reorderedTypes));
+                Assert.That(historical.GetParameters().All(parameter => !parameter.HasDefaultValue), Is.True);
+                Assert.That(historical.GetCustomAttribute<EditorBrowsableAttribute>()!.State, Is.EqualTo(EditorBrowsableState.Never));
+            }
+            var consumers = assembly.GetType("Samples.HistoricalOrderOnlyFactoryConsumers")!;
+            AssertGatewayFactoryResults((object[])consumers.GetMethod("Gateway")!.Invoke(null, null)!);
+            foreach (var enableBasicAuth in new[] { false, true })
+            {
+                AssertPortalFactoryResults((object[])consumers.GetMethod("Portal")!.Invoke(null, [enableBasicAuth, !enableBasicAuth])!,
+                    enableBasicAuth, !enableBasicAuth);
+            }
+            Assert.That(plugin.Object.GetWriter(factory).Write().Content, Is.EqualTo(factorySource), "Repeated writing must be stable.");
+            foreach (var snapshot in primaries.Values)
+            {
+                Assert.That(snapshot.Method.BodyStatements, Is.SameAs(snapshot.Body));
+                Assert.That(snapshot.Method.BodyStatements!.ToDisplayString(), Is.EqualTo(snapshot.Text));
+            }
+        }
+
+        private static InputModelType[] CreateApiManagementFactoryInputs()
+        {
+            var resourceId = InputFactory.Primitive.String("armResourceIdentifier", "Azure.Core.armResourceIdentifier");
+            var resourceType = InputFactory.Primitive.String("armResourceType", "Azure.Core.armResourceType");
+            var systemData = InputFactory.Model("SystemData", properties: []);
+            typeof(InputModelType).GetProperty(nameof(InputModelType.CrossLanguageDefinitionId))!
+                .SetValue(systemData, "Azure.ResourceManager.CommonTypes.SystemData");
+            var resource = InputFactory.Model("Resource", usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json, properties:
+            [
+                InputFactory.Property("id", resourceId, isReadOnly: true),
+                InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                InputFactory.Property("type", resourceType, isReadOnly: true),
+                InputFactory.Property("systemData", systemData, isReadOnly: true)
+            ]);
+            typeof(InputModelType).GetProperty(nameof(InputModelType.CrossLanguageDefinitionId))!
+                .SetValue(resource, "Azure.ResourceManager.CommonTypes.Resource");
+
+            // Keep the gateway's actual scalar/ResourceIdentifier/collection graph and its
+            // top-level ETag after properties. Moving ETag ahead is the historical signature.
+            var gatewayProperties = InputFactory.Model("GatewayConfigConnectionBaseProperties", properties:
+            [
+                InputFactory.Property("provisioningState", InputPrimitiveType.String, isReadOnly: true),
+                InputFactory.Property("sourceId", resourceId),
+                InputFactory.Property("defaultHostname", InputPrimitiveType.String, isReadOnly: true),
+                InputFactory.Property("hostnames", InputFactory.Array(InputPrimitiveType.String))
+            ]);
+            var gatewayWrapper = InputFactory.Property("properties", gatewayProperties);
+            typeof(InputModelProperty).GetProperty(nameof(InputModelProperty.Flatten))!.SetValue(gatewayWrapper, true);
+            var gateway = InputFactory.Model("ApiGatewayConfigConnectionData", baseModel: resource, properties:
+            [
+                gatewayWrapper,
+                InputFactory.Property("etag", InputFactory.Primitive.String("eTag", "Azure.Core.eTag"), isReadOnly: true)
+            ]);
+
+            // Retain the portal's three real nested wrappers. Safe flatten appends their
+            // leaves after the direct properties; GA interleaved them in wire declaration order.
+            var terms = InputFactory.Model("PortalConfigTermsOfServiceProperties", properties:
+                [InputFactory.Property("text", InputPrimitiveType.String), InputFactory.Property("requireConsent", InputPrimitiveType.Boolean)]);
+            var delegation = InputFactory.Model("PortalConfigDelegationProperties", properties:
+            [
+                InputFactory.Property("delegateRegistration", InputPrimitiveType.Boolean),
+                InputFactory.Property("delegateSubscription", InputPrimitiveType.Boolean),
+                InputFactory.Property("delegationUrl", InputPrimitiveType.Url),
+                InputFactory.Property("validationKey", InputPrimitiveType.String)
+            ]);
+            // The CSP mode enum is irrelevant to the reordered model-valued leaf; keep its two collections.
+            var csp = InputFactory.Model("PortalConfigCspProperties", properties:
+                [InputFactory.Property("reportUri", InputFactory.Array(InputPrimitiveType.Url)),
+                 InputFactory.Property("allowedSources", InputFactory.Array(InputPrimitiveType.String))]);
+            var signin = InputFactory.Model("PortalConfigPropertiesSignin", properties: [InputFactory.Property("require", InputPrimitiveType.Boolean)]);
+            var signup = InputFactory.Model("PortalConfigPropertiesSignup", properties: [InputFactory.Property("termsOfService", terms)]);
+            var cors = InputFactory.Model("PortalConfigCorsProperties", properties: [InputFactory.Property("allowedOrigins", InputFactory.Array(InputPrimitiveType.String))]);
+            var portalProperties = InputFactory.Model("PortalConfigProperties", properties:
+            [
+                InputFactory.Property("enableBasicAuth", InputPrimitiveType.Boolean),
+                InputFactory.Property("signin", signin),
+                InputFactory.Property("signup", signup),
+                InputFactory.Property("delegation", delegation),
+                InputFactory.Property("cors", cors),
+                InputFactory.Property("csp", csp)
+            ]);
+            var portalWrapper = InputFactory.Property("properties", portalProperties);
+            typeof(InputModelProperty).GetProperty(nameof(InputModelProperty.Flatten))!.SetValue(portalWrapper, true);
+            var portal = InputFactory.Model("PortalConfigContractData", baseModel: resource, properties: [portalWrapper]);
+            return [gateway, portal, gatewayProperties, portalProperties, signin, signup, cors, terms, delegation, csp, resource, systemData];
+        }
+
+        private static void AssertGatewayFactoryResults(object[] models)
+        {
+            Assert.That(models, Has.Length.EqualTo(7));
+            for (var index = 0; index < 2; index++)
+            {
+                var prefix = index == 0 ? "current" : "historical";
+                var model = models[index];
+                Assert.That(FactoryProperty(model, "Id")!.ToString(), Does.EndWith("/" + prefix));
+                Assert.That(FactoryProperty(model, "Name"), Is.EqualTo(prefix + "-gateway"));
+                Assert.That(FactoryProperty(model, "ResourceType"), Is.EqualTo(new ResourceType("Microsoft.ApiManagement/gateways/configConnections")));
+                Assert.That(FactoryProperty(model, "ProvisioningState"), Is.EqualTo(prefix + "-state"));
+                Assert.That(FactoryProperty(model, "SourceId")!.ToString(), Does.EndWith("/" + prefix + "-source"));
+                Assert.That(FactoryProperty(model, "DefaultHostname"), Is.EqualTo(prefix + "-default.example"));
+                Assert.That(FactoryProperty(model, "Hostnames"), Is.EqualTo(new[] { prefix + "-one.example", prefix + "-two.example" }));
+                Assert.That(FactoryProperty(model, "ETag"), Is.EqualTo(new ETag(prefix + "-etag")), "The historical etag must not be discarded.");
+                using var json = JsonDocument.Parse(ModelReaderWriter.Write(model, new ModelReaderWriterOptions("J")));
+                Assert.That(json.RootElement.GetProperty("etag").GetString(), Is.EqualTo(prefix + "-etag"));
+                Assert.That(json.RootElement.GetProperty("properties").GetProperty("hostnames")[1].GetString(), Is.EqualTo(prefix + "-two.example"));
+            }
+            for (var index = 2; index < models.Length; index++)
+            {
+                Assert.That(FactoryProperty(models[index], "Properties"), Is.Null,
+                    "Omitted and explicitly null flattened inputs must not materialize a wrapper, even with a top-level ETag.");
+                using var json = JsonDocument.Parse(ModelReaderWriter.Write(models[index], new ModelReaderWriterOptions("J")));
+                Assert.That(json.RootElement.TryGetProperty("properties", out _), Is.False);
+            }
+            Assert.That(FactoryProperty(models[3], "ETag"), Is.EqualTo(new ETag("named-etag")));
+            Assert.That(FactoryProperty(models[4], "ETag"), Is.EqualTo(new ETag("historical-etag-only")));
+        }
+
+        private static void AssertPortalFactoryResults(object[] models, bool enableBasicAuth, bool require)
+        {
+            Assert.That(models, Has.Length.EqualTo(6));
+            for (var index = 0; index < 2; index++)
+            {
+                var prefix = index == 0 ? "current" : "historical";
+                var model = models[index];
+                Assert.That(FactoryProperty(model, "Id")!.ToString(), Does.EndWith("/" + prefix));
+                Assert.That(FactoryProperty(model, "Name"), Is.EqualTo(prefix + "-portal"));
+                Assert.That(FactoryProperty(model, "ResourceType"), Is.EqualTo(new ResourceType("Microsoft.ApiManagement/service/portalconfigs")));
+                Assert.That(FactoryProperty(model, "EnableBasicAuth"), Is.EqualTo(enableBasicAuth));
+                Assert.That(FactoryProperty(model, "Require"), Is.EqualTo(require), "The two bool? inputs are independent.");
+                var terms = FactoryProperty(model, "SignupTermsOfService")!;
+                Assert.That(FactoryProperty(terms, "Text"), Is.EqualTo(prefix + "-terms"));
+                Assert.That(FactoryProperty(terms, "RequireConsent"), Is.EqualTo(index == 0));
+                var delegation = FactoryProperty(model, "Delegation")!;
+                Assert.That(FactoryProperty(delegation, "DelegateRegistration"), Is.EqualTo(index == 0));
+                Assert.That(FactoryProperty(delegation, "DelegateSubscription"), Is.EqualTo(index != 0));
+                Assert.That(FactoryProperty(delegation, "DelegationUri"), Is.EqualTo(new Uri("https://" + prefix + "-delegation.example/")));
+                Assert.That(FactoryProperty(delegation, "ValidationKey"), Is.EqualTo(prefix + "-key"));
+                var csp = FactoryProperty(model, "Csp")!;
+                Assert.That(FactoryProperty(csp, "AllowedSources"), Is.EqualTo(new[] { prefix + "-csp.example" }));
+                Assert.That(FactoryProperty(csp, "ReportUri"), Is.EqualTo(new[] { new Uri("https://" + prefix + "-report.example/") }));
+                Assert.That(FactoryProperty(model, "CorsAllowedOrigins"), Is.EqualTo(new[] { "https://" + prefix + "-origin.example/" }));
+                using var json = JsonDocument.Parse(ModelReaderWriter.Write(model, new ModelReaderWriterOptions("J")));
+                var properties = json.RootElement.GetProperty("properties");
+                Assert.That(properties.GetProperty("enableBasicAuth").GetBoolean(), Is.EqualTo(enableBasicAuth));
+                Assert.That(properties.GetProperty("signin").GetProperty("require").GetBoolean(), Is.EqualTo(require));
+                Assert.That(properties.GetProperty("signup").GetProperty("termsOfService").GetProperty("text").GetString(), Is.EqualTo(prefix + "-terms"));
+                Assert.That(properties.GetProperty("cors").GetProperty("allowedOrigins")[0].GetString(), Is.EqualTo("https://" + prefix + "-origin.example/"));
+            }
+            foreach (var index in new[] { 2, 4, 5 })
+            {
+                Assert.That(FactoryProperty(models[index], "Properties"), Is.Null);
+                using var json = JsonDocument.Parse(ModelReaderWriter.Write(models[index], new ModelReaderWriterOptions("J")));
+                Assert.That(json.RootElement.TryGetProperty("properties", out _), Is.False);
+            }
+            Assert.That(FactoryProperty(models[3], "EnableBasicAuth"), Is.EqualTo(enableBasicAuth));
+            Assert.That(FactoryProperty(models[3], "Require"), Is.EqualTo(require));
+            // A present bool (including false) creates only its own optional wrapper.
+            // Inspect storage before a flattened collection getter can materialize it.
+            var partial = FactoryProperty(models[3], "Properties")!;
+            Assert.That(FactoryProperty(partial, "Signin"), Is.Not.Null);
+            foreach (var name in new[] { "Signup", "Cors", "Delegation", "Csp" })
+            {
+                Assert.That(FactoryProperty(partial, name), Is.Null, $"The all-null {name} wrapper must remain absent.");
+            }
+            using var partialJson = JsonDocument.Parse(ModelReaderWriter.Write(models[3], new ModelReaderWriterOptions("J")));
+            var partialProperties = partialJson.RootElement.GetProperty("properties");
+            Assert.That(partialProperties.GetProperty("enableBasicAuth").GetBoolean(), Is.EqualTo(enableBasicAuth));
+            Assert.That(partialProperties.GetProperty("signin").GetProperty("require").GetBoolean(), Is.EqualTo(require));
+            foreach (var name in new[] { "signup", "cors", "delegation", "csp" })
+            {
+                Assert.That(partialProperties.TryGetProperty(name, out _), Is.False);
+            }
+        }
+
+        private static object? FactoryProperty(object model, string name)
+            => model.GetType().GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(model);
+
         [TestCase(false)]
         [TestCase(true)]
         public void ConstructorRepairPreservesFixedLiteralValues(bool repairViaWriter)
@@ -122,6 +507,32 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(afterWrite, Does.Contain(conversion));
             _ = plugin.Object.GetWriter(modelFactory).Write();
             Assert.That(method.BodyStatements!.ToDisplayString(), Is.EqualTo(afterWrite));
+        }
+
+        [Test]
+        public void FactoryPreservesDefaultEnumDiscriminator([Values] bool isExtensible, [Values] bool isNullable)
+        {
+            var discriminatorEnum = InputFactory.StringEnum("DiscriminatorKind", [("First", "First"), ("Known", "Known")], access: "internal",
+                isExtensible: isExtensible, clientNamespace: "Samples.Models");
+            var input = InputFactory.Model("DiscriminatorModel", properties:
+                [InputFactory.Property("kind", isNullable ? new InputNullableType(discriminatorEnum) : discriminatorEnum,
+                    isRequired: true, isDiscriminator: true)]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input], inputEnums: () => [discriminatorEnum],
+                configurationJson: """{"package-name":"Samples"}""");
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var method = factory.Methods.Single(candidate => candidate.Signature.Name == "DiscriminatorModel");
+            var body = method.BodyStatements;
+            Assert.That(body!.ToDisplayString(), Does.Contain("kind == null ?"), "MTG must preserve management's null-to-default discriminator contract.");
+
+            var assembly = FlattenedCompatibilityTests.Compile(plugin.Object, includeFactory: true,
+                customizationSource: Helpers.GetExpectedFromFile(method: "DefaultEnumDiscriminatorConsumers"));
+            var models = (object[])assembly.GetType("Samples.DefaultEnumDiscriminatorConsumers")!.GetMethod("Create")!.Invoke(null, null)!;
+            var kind = models[0].GetType().GetProperty("Kind", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var expected = kind.GetValue(models[3]);
+            Assert.That(kind.GetValue(models[0]), Is.EqualTo(expected), "Omitting the optional factory input must pass the destination default.");
+            Assert.That(kind.GetValue(models[1]), Is.EqualTo(expected), "An explicit null must have the same default semantics.");
+            Assert.That(kind.GetValue(models[2])!.ToString(), Is.EqualTo("Known"));
+            Assert.That(method.BodyStatements, Is.SameAs(body), "The management writer must not repair or rebuild this body.");
         }
 
         [TestCase("ExecutionIdentity", false)]

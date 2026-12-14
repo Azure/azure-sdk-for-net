@@ -9,6 +9,7 @@ using Azure.Generator.Management.Tests.TestHelpers;
 using Azure.Generator.Management.Visitors;
 using Azure.Core;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Simplification;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.EmitterRpc;
 using Microsoft.TypeSpec.Generator.Expressions;
@@ -1542,11 +1543,14 @@ namespace Azure.Generator.Mgmt.Tests
         [TestCase("object-initializer")]
         [TestCase("nested-unknown-expression")]
         [TestCase("scoped-expression")]
+        [TestCase("normalized-parameter")]
+        [TestCase("normalized-parameter-copy")]
         public void HistoricalFactoryValidationRespectsExemptionsAndUnknownEvidence(string resolution)
             => AssertHistoricalFactoryValue(true, true, resolution);
 
         private static void AssertHistoricalFactoryValue(bool historicallyConsumed, bool metadataOnly, string? resolution = null, bool includeFixedLiteral = false)
         {
+            var legacyName = resolution is "normalized-parameter" or "normalized-parameter-copy" ? "managed_by_resource_id" : "managedByResourceId";
             using var baselineProject = new FactoryBaselineProject(resolution switch
             {
                 "preview-selection" => "1.0.0-beta.1",
@@ -1575,11 +1579,11 @@ namespace Azure.Generator.Mgmt.Tests
                     public static partial class SamplesModelFactory
                     {
                         public static Samples.Models.VolumePatch VolumePatch(
-                            long? sizeGiB = default, string managedByResourceId = default{{(resolution == "multiple-losses" ? ", string managedByTenantId = default" : "")}})
+                            long? sizeGiB = default, string {{legacyName}} = default{{(resolution == "multiple-losses" ? ", string managedByTenantId = default" : "")}})
                             => new Samples.Models.VolumePatch
                             {
                                 SizeGiB = sizeGiB,
-                                ManagedByResourceId = {{(historicallyConsumed ? "managedByResourceId" : "default")}}
+                                ManagedByResourceId = {{(historicallyConsumed ? legacyName : "default")}}
                                 {{(resolution == "multiple-losses" ? ", ManagedByTenantId = managedByTenantId" : "")}}
                             };
                         {{(resolution is "safe-sibling" or "multiple-losses" ? "public static Samples.Models.VolumePatch VolumePatch(long sizeGiB) => new Samples.Models.VolumePatch { SizeGiB = sizeGiB };" : "")}}
@@ -1649,13 +1653,13 @@ namespace Azure.Generator.Mgmt.Tests
             var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
             Assert.That(factory.LastContractView, Is.Not.Null);
             Assert.That(factory.LastContractView!.Methods.Single(m => m.Signature.Name == "VolumePatch"
-                && m.Signature.Parameters.Any(parameter => parameter.Name == "managedByResourceId"))
+                && m.Signature.Parameters.Any(parameter => parameter.Name == legacyName))
                 .BodyStatements!.ToDisplayString(), Is.Empty,
                 "Contract providers retain signatures, not the old implementation's parameter usage.");
             ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
             var primaryMethods = factory.Methods.Where(method => !ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(method)).ToArray();
             var compatibility = factory.Methods.Single(method => ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(method)
-                && method.Signature.Parameters.Any(parameter => parameter.Name == "managedByResourceId"));
+                && method.Signature.Parameters.Any(parameter => parameter.Name == legacyName));
             var safeSibling = resolution is "safe-sibling" or "multiple-losses"
                 ? factory.Methods.Single(method => ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(method)
                     && method.Signature.Parameters.Count == 1 && method.Signature.Parameters[0].Name == "sizeGiB")
@@ -1716,6 +1720,21 @@ namespace Azure.Generator.Mgmt.Tests
                 compatibility.Update(bodyStatements: Return(new InvokeMethodExpression(null, "RestoreVolumePatch",
                     [compatibility.Signature.Parameters.Single(p => p.Name == "sizeGiB"), argument])));
             }
+            if (resolution is "normalized-parameter" or "normalized-parameter-copy")
+            {
+                var legacy = compatibility.Signature.Parameters.Single(p => p.Name == legacyName);
+                VariableExpression reference = legacy;
+                Assert.That(legacy.Name, Is.EqualTo("managed_by_resource_id"));
+                Assert.That(reference.Declaration.RequestedName, Is.EqualTo("managedByResourceId"));
+                var selectedVersion = HistoricalFactoryUsage.SelectedVersion(plugin.Object.Configuration.OutputDirectory, "Samples");
+                Assert.That(selectedVersion, Is.EqualTo("1.0.0"));
+                var selectedUsage = HistoricalFactoryUsage.Read(GetBaseline(), factory.Type, selectedVersion, "Samples");
+                Assert.That(selectedUsage[HistoricalFactoryUsage.Key(compatibility.Signature)], Is.EquivalentTo(new[] { "sizeGiB", legacyName }));
+                ValueExpression argument = resolution == "normalized-parameter-copy"
+                    ? new VariableExpression(legacy.Type, reference.Declaration) : reference;
+                compatibility.Update(bodyStatements: Return(new InvokeMethodExpression(null, "RestoreVolumePatch",
+                    [compatibility.Signature.Parameters.Single(p => p.Name == "sizeGiB"), argument])));
+            }
             var writtenFactory = plugin.Object.GetWriter(factory).Write().Content;
             var shouldSkip = historicallyConsumed && resolution is null or "safe-sibling" or "multiple-losses";
             Assert.That(factory.Methods.Contains(compatibility), Is.EqualTo(!shouldSkip),
@@ -1740,14 +1759,14 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(repeatedWrite, Is.EqualTo(writtenFactory), "Writing again must not restore the rejected overload.");
 
             Assert.That(compatibility.Signature.Parameters.Select(p => p.Name),
-                Does.Contain("managedByResourceId"));
+                Does.Contain(legacyName));
             var usage = HistoricalFactoryUsage.Read(GetBaseline(), factory.Type, "1.0.0", "Samples");
             var key = HistoricalFactoryUsage.Key(compatibility.Signature);
             Assert.That(usage.ContainsKey(key), Is.EqualTo(resolution != "preview"),
                 $"The stable baseline implementation must be understood. Key: {key}; known methods: {string.Join(", ", usage.Keys)}");
             if (resolution != "preview")
             {
-                Assert.That(usage[key].Contains("managedByResourceId"), Is.EqualTo(historicallyConsumed));
+                Assert.That(usage[key].Contains(legacyName), Is.EqualTo(historicallyConsumed));
                 if (laterUnsafe is not null)
                 {
                     Assert.That(usage[key], Does.Contain("managedByTenantId"), "Both lost values must have been preserved historically.");
@@ -1795,6 +1814,61 @@ namespace Azure.Generator.Mgmt.Tests
                     Assert.That(warnings[1], Does.Not.Contain("managedByResourceId"), "This warning must identify the later overload.");
                 }
             }
+        }
+
+        [Test]
+        public void HistoricalFactoryValidationDistinguishesNormalizedDeclarations()
+        {
+            using var baselineProject = new FactoryBaselineProject("1.0.0");
+            Compilation? baseline = null;
+            Compilation GetBaseline() => baseline ??= Helpers.BuildCompilation(
+            [
+                ("LastContract.cs", """
+                [assembly: System.Reflection.AssemblyInformationalVersion("1.0.0")]
+                namespace Samples.Models
+                {
+                    public class VolumePatch
+                    {
+                        public string First { get; set; }
+                        public string Second { get; set; }
+                    }
+                }
+                namespace Samples
+                {
+                    public static class SamplesModelFactory
+                    {
+                        public static Models.VolumePatch VolumePatch(string managed_by_resource_id = default, string managedByResourceId = default)
+                            => new Models.VolumePatch { First = managed_by_resource_id, Second = managedByResourceId };
+                    }
+                }
+                """)
+            ]).WithAssemblyName("Samples");
+            var input = InputFactory.Model("VolumePatch", properties:
+                [InputFactory.Property("values", InputFactory.Array(InputPrimitiveType.String))]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input],
+                configurationJson: """{"package-name":"Samples"}""", lastContractCompilation: GetBaseline,
+                outputDirectory: baselineProject.Path);
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
+            var historical = factory.Methods.Single(method => ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(method));
+            var first = historical.Signature.Parameters.Single(parameter => parameter.Name == "managed_by_resource_id");
+            var second = historical.Signature.Parameters.Single(parameter => parameter.Name == "managedByResourceId");
+            VariableExpression firstReference = first;
+            VariableExpression secondReference = second;
+            Assert.That(firstReference.Declaration.RequestedName, Is.EqualTo(secondReference.Declaration.RequestedName));
+            Assert.That(firstReference.Declaration, Is.Not.SameAs(secondReference.Declaration));
+            Assert.That(HistoricalFactoryUsage.Read(GetBaseline(), factory.Type, "1.0.0", "Samples")[HistoricalFactoryUsage.Key(historical.Signature)],
+                Is.EquivalentTo(new[] { first.Name, second.Name }));
+            historical.Update(bodyStatements: Return(new InvokeMethodExpression(null, "RestoreSecond", [second])));
+            using var diagnostics = CaptureDiagnostics(plugin);
+
+            _ = plugin.Object.GetWriter(factory).Write();
+
+            Assert.That(factory.Methods, Does.Not.Contain(historical), "Forwarding a distinct normalized-name sibling must not hide a lost GA argument.");
+            using var notification = JsonDocument.Parse(Encoding.UTF8.GetString(diagnostics.ToArray()).Trim());
+            var warnings = notification.RootElement.GetProperty("params").GetProperty("message").GetString();
+            Assert.That(warnings, Does.Contain("parameter 'managed_by_resource_id'"));
+            Assert.That(warnings, Does.Not.Contain("parameter 'managedByResourceId'"));
         }
 
         private sealed class FactoryBaselineProject : IDisposable
@@ -1937,7 +2011,14 @@ namespace Azure.Generator.Mgmt.Tests
                 || t.Name is "Argument" or "Optional" or "ChangeTrackingList" or "ChangeTrackingDictionary"
                     or "ModelSerializationExtensions" or "TypeFormatters" or "SerializationFormat" or "SamplesContext").ToArray();
             var documents = types.Concat(types.SelectMany(t => t.SerializationProviders))
-                .Select(t => (t.Name + ".cs", plugin.GetWriter(t).Write().Content))
+                .Select(t => (t.Name + ".cs", plugin.GetWriter(t).Write().Content));
+            return CompileGeneratedDocuments(documents, customizationSource, runtimeFixture);
+        }
+
+        internal static Assembly CompileGeneratedDocuments(IEnumerable<(string Name, string Content)> generatedDocuments,
+            string? customizationSource = null, string? runtimeFixture = null, bool includeSharedSources = false)
+        {
+            var documents = generatedDocuments
                 // Scalar JSON paths do not need the separately source-generated context type builders.
                 .Append(("Context.cs", """
                     namespace Samples
@@ -1951,10 +2032,35 @@ namespace Azure.Generator.Mgmt.Tests
                 .Concat(customizationSource is null ? [] : new[] { ("Customization.cs", customizationSource) })
                 .Concat(runtimeFixture is null ? [] : new[] { (runtimeFixture + ".cs", File.ReadAllText(
                     Path.Combine(AppContext.BaseDirectory, "TestData", "FlattenPropertyVisitorTests", runtimeFixture + ".cs"))) });
+            if (includeSharedSources)
+            {
+                // GeneratedCodeWorkspace adds these exact shared documents before reducing
+                // generated syntax. Full-library tests must use the same compilation inputs.
+                documents = documents.Concat(ManagementClientGenerator.Instance.SharedSourceDirectories
+                    .SelectMany(directory => Directory.EnumerateFiles(directory, "*.cs", SearchOption.AllDirectories))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Select(path => (path, File.ReadAllText(path))));
+            }
             var compilation = Helpers.BuildCompilation(documents)
                 .WithAssemblyName("FlattenedCompatibility" + Guid.NewGuid().ToString("N"))
                 .AddReferences(((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
                     .Select(path => MetadataReference.CreateFromFile(path)));
+            if (includeSharedSources)
+            {
+                using var workspace = new AdhocWorkspace();
+                var project = workspace.AddProject(compilation.AssemblyName!, LanguageNames.CSharp)
+                    .WithCompilationOptions(compilation.Options)
+                    .AddMetadataReferences(compilation.References);
+                foreach (var tree in compilation.SyntaxTrees)
+                {
+                    project = project.AddDocument(tree.FilePath, tree.GetRoot().WithAdditionalAnnotations(Simplifier.Annotation)).Project;
+                }
+                foreach (var id in project.DocumentIds)
+                {
+                    project = Simplifier.ReduceAsync(project.GetDocument(id)!).GetAwaiter().GetResult().Project;
+                }
+                compilation = project.GetCompilationAsync().GetAwaiter().GetResult()!;
+            }
             using var stream = new MemoryStream();
             var result = compilation.Emit(stream);
             Assert.That(result.Success, Is.True, string.Join(Environment.NewLine, result.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error)));
