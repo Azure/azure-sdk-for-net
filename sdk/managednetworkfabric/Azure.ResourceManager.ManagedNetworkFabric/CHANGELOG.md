@@ -1,15 +1,11 @@
 # Release History
 
-## 1.3.0-beta.1 (Unreleased)
+## 1.3.0-beta.1 (2026-12-14)
 
 ### Features Added
 
 - Upgraded the Managed Network Fabric management plane API version to `2026-01-15-preview`.
 - Added support for newly introduced `2026-01-15-preview` resources, models, and operations, including `PhysicalNetworkFabric` resources, device upgrade and post-upgrade profiles, operational states, and refresh configuration options.
-
-### Breaking Changes
-
-### Bugs Fixed
 
 ### Other Changes
 
