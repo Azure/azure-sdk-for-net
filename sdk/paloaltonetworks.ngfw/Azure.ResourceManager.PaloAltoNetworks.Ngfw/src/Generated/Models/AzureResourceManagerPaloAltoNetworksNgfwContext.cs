@@ -18,12 +18,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AdvancedSecurityObject))]
     [ModelReaderWriterBuildable(typeof(AdvancedSecurityObjectListResult))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayConfiguration))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayConfigurationPatch))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayLogSettingsData))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayLogSettingsProperties))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayLogSettingsResource))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayLogStorageAccount))]
     [ModelReaderWriterBuildable(typeof(AppSeenInfo))]
     [ModelReaderWriterBuildable(typeof(AppSeenInfoList))]
     [ModelReaderWriterBuildable(typeof(CertificateObject))]

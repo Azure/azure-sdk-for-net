@@ -122,11 +122,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("firewallMode"u8);
                 writer.WriteStringValue(FirewallMode.Value.ToString());
             }
-            if (Optional.IsDefined(AIGatewayConfiguration))
-            {
-                writer.WritePropertyName("aigwConfig"u8);
-                writer.WriteObjectValue(AIGatewayConfiguration, options);
-            }
             if (Optional.IsDefined(AssociatedRulestack))
             {
                 writer.WritePropertyName("associatedRulestack"u8);
@@ -204,7 +199,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FirewallPanoramaConfiguration panoramaConfig = default;
             StrataCloudManagerConfiguration strataCloudManagerConfiguration = default;
             FirewallMode? firewallMode = default;
-            AIGatewayConfiguration aiGatewayConfiguration = default;
             RulestackDetails associatedRulestack = default;
             FirewallDnsSettings dnsSettings = default;
             IList<FirewallFrontendSetting> frontEndSettings = default;
@@ -287,15 +281,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     firewallMode = new FirewallMode(prop.Value.GetString());
                     continue;
                 }
-                if (prop.NameEquals("aigwConfig"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    aiGatewayConfiguration = AIGatewayConfiguration.DeserializeAIGatewayConfiguration(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("associatedRulestack"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -358,7 +343,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 panoramaConfig,
                 strataCloudManagerConfiguration,
                 firewallMode,
-                aiGatewayConfiguration,
                 associatedRulestack,
                 dnsSettings,
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),

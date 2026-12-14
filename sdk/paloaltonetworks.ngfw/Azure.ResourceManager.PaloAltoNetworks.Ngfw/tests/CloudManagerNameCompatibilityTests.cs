@@ -246,23 +246,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Tests
             StrataCloudManagerLinkCodeContent linkCodeContent = new StrataCloudManagerLinkCodeContent("code-abc");
             string linkCodeJson = ModelReaderWriter.Write(linkCodeContent, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();
             StringAssert.Contains("\"scmLinkCode\":\"code-abc\"", linkCodeJson);
-
-            ResourceIdentifier storageId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/sa");
-            AIGatewayLogStorageAccount storageAccount = new AIGatewayLogStorageAccount(storageId, "logs");
-            Assert.AreEqual(storageId, storageAccount.Id);
-            string storageJson = ModelReaderWriter.Write(storageAccount, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();
-            StringAssert.Contains("\"armId\":", storageJson);
-
-            FirewallUpdateProperties update = new FirewallUpdateProperties
-            {
-                AIGatewayConfiguration = new AIGatewayConfigurationPatch
-                {
-                    Name = "gw",
-                    Port = 443
-                }
-            };
-            string updateJson = ModelReaderWriter.Write(update, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();
-            StringAssert.Contains("\"aigwConfig\":", updateJson);
         }
     }
 }

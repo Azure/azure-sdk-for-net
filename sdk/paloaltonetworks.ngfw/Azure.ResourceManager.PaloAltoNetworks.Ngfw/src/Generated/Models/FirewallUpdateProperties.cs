@@ -36,9 +36,8 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
         /// <param name="planData"> Billing plan information. </param>
         /// <param name="marketplaceDetails"> Marketplace details. </param>
-        /// <param name="aiGatewayConfiguration"> AI Gateway configuration updates for an AIRSM firewall. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirewallUpdateProperties(ETag? panETag, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, StrataCloudManagerConfiguration strataCloudManagerConfiguration, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IList<FirewallFrontendSetting> frontEndSettings, FirewallBillingPlanInfo planData, PanFirewallMarketplaceDetails marketplaceDetails, AIGatewayConfigurationPatch aiGatewayConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirewallUpdateProperties(ETag? panETag, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, StrataCloudManagerConfiguration strataCloudManagerConfiguration, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IList<FirewallFrontendSetting> frontEndSettings, FirewallBillingPlanInfo planData, PanFirewallMarketplaceDetails marketplaceDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PanETag = panETag;
             NetworkProfile = networkProfile;
@@ -51,7 +50,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FrontEndSettings = frontEndSettings;
             PlanData = planData;
             MarketplaceDetails = marketplaceDetails;
-            AIGatewayConfiguration = aiGatewayConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -87,8 +85,5 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <summary> Marketplace details. </summary>
         public PanFirewallMarketplaceDetails MarketplaceDetails { get; set; }
-
-        /// <summary> AI Gateway configuration updates for an AIRSM firewall. </summary>
-        public AIGatewayConfigurationPatch AIGatewayConfiguration { get; set; }
     }
 }

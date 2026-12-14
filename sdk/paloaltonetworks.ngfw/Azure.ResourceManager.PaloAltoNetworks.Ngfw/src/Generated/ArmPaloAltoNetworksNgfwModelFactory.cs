@@ -185,42 +185,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             return new PaloAltoNetworksMonitorDcrLog(dcrId, logIngestionEndpoint, dcrImmutableId, streamName, default);
         }
 
-        /// <summary> AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to apply the settings; failures are returned as an error response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Ngfw.AIGatewayLogSettingsData"/> instance for mocking. </returns>
-        public static AIGatewayLogSettingsData AIGatewayLogSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AIGatewayLogSettingsProperties properties = default)
-        {
-            return new AIGatewayLogSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
-        }
-
-        /// <summary> AI Gateway log settings for an AIRSM firewall. </summary>
-        /// <param name="targetType"> Log destination type. </param>
-        /// <param name="storageAccount"> Storage account destination for the logs. </param>
-        /// <returns> A new <see cref="Models.AIGatewayLogSettingsProperties"/> instance for mocking. </returns>
-        public static AIGatewayLogSettingsProperties AIGatewayLogSettingsProperties(AIGatewayLogTargetType targetType = default, AIGatewayLogStorageAccount storageAccount = default)
-        {
-            return new AIGatewayLogSettingsProperties(targetType, storageAccount, default);
-        }
-
-        /// <summary> Storage account destination for AI Gateway logs. </summary>
-        /// <param name="id"> Resource ID of the storage account. </param>
-        /// <param name="containerName"> Name of the blob container the logs are written to. </param>
-        /// <returns> A new <see cref="Models.AIGatewayLogStorageAccount"/> instance for mocking. </returns>
-        public static AIGatewayLogStorageAccount AIGatewayLogStorageAccount(ResourceIdentifier id = default, string containerName = default)
-        {
-            return new AIGatewayLogStorageAccount(id, containerName, default);
-        }
-
         /// <summary> The Strata Cloud Manager link code to resolve. </summary>
         /// <param name="linkCode"> The Strata Cloud Manager link code supplied by the customer. </param>
         /// <returns> A new <see cref="Models.StrataCloudManagerLinkCodeContent"/> instance for mocking. </returns>
@@ -896,20 +860,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             return new StrataCloudManagerConfiguration(cloudManagerName, linkCode, default);
         }
 
-        /// <summary>
-        /// AI Gateway configuration for an AIRSM firewall. If the port is omitted
-        /// from a create or replace request, the service uses its default.
-        /// </summary>
-        /// <param name="name"> AI Gateway name. </param>
-        /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
-        /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
-        /// <param name="port"> Port the AI Gateway listens on. </param>
-        /// <returns> A new <see cref="Models.AIGatewayConfiguration"/> instance for mocking. </returns>
-        public static AIGatewayConfiguration AIGatewayConfiguration(string name = default, string fqdnPrefix = default, IPAddressInfo publicIP = default, int? port = default)
-        {
-            return new AIGatewayConfiguration(name, fqdnPrefix, publicIP, port, default);
-        }
-
         /// <summary> Associated rulestack details. </summary>
         /// <param name="resourceId"> Resource Id. </param>
         /// <param name="rulestackId"> Associated rulestack Id. </param>
@@ -995,17 +945,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new PaloAltoNetworksFirewallPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
-        }
-
-        /// <summary> AI Gateway configuration properties to update. </summary>
-        /// <param name="name"> AI Gateway name. </param>
-        /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
-        /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
-        /// <param name="port"> Port the AI Gateway listens on. </param>
-        /// <returns> A new <see cref="Models.AIGatewayConfigurationPatch"/> instance for mocking. </returns>
-        public static AIGatewayConfigurationPatch AIGatewayConfigurationPatch(string name = default, string fqdnPrefix = default, IPAddressInfo publicIP = default, int? port = default)
-        {
-            return new AIGatewayConfigurationPatch(name, fqdnPrefix, publicIP, port, default);
         }
 
         /// <summary> PAN Rulestack Describe Object. </summary>
@@ -1468,7 +1407,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     panoramaConfig,
                     cloudManagerName is null ? default : new StrataCloudManagerConfiguration(cloudManagerName, default, default),
                     default,
-                    default,
                     associatedRulestack,
                     dnsSettings,
                     (frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>()).ToList(),
@@ -1555,7 +1493,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 (frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>()).ToList(),
                 planData,
                 marketplaceDetails,
-                default,
                 default);
         }
     }

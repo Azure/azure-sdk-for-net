@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         {
             TryGetApiVersion(ResourceType, out string paloAltoNetworksMarketplaceOfferApiVersion);
             _marketplaceOffersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw", ResourceType.Namespace, Diagnostics);
-            _marketplaceOffersRestClient = new MarketplaceOffers(_marketplaceOffersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, paloAltoNetworksMarketplaceOfferApiVersion ?? "2026-11-27-preview");
+            _marketplaceOffersRestClient = new MarketplaceOffers(_marketplaceOffersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, paloAltoNetworksMarketplaceOfferApiVersion ?? "2026-09-25-preview");
             ValidateResourceId(id);
         }
 
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-27-preview. </description>
+        /// <description> 2026-09-25-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-27-preview. </description>
+        /// <description> 2026-09-25-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
