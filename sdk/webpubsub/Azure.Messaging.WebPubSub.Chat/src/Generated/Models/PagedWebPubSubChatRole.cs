@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
-    /// <summary> Paged collection of ChatUser items. </summary>
-    internal partial class PagedChatUser
+    /// <summary> Paged collection of ChatRole items. </summary>
+    internal partial class PagedWebPubSubChatRole
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedChatUser"/>. </summary>
-        /// <param name="value"> The ChatUser items on this page. </param>
-        internal PagedChatUser(IEnumerable<WebPubSubChatUser> value)
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRole"/>. </summary>
+        /// <param name="value"> The ChatRole items on this page. </param>
+        internal PagedWebPubSubChatRole(IEnumerable<WebPubSubChatRole> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedChatUser"/>. </summary>
-        /// <param name="value"> The ChatUser items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedWebPubSubChatRole"/>. </summary>
+        /// <param name="value"> The ChatRole items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedChatUser(IList<WebPubSubChatUser> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedWebPubSubChatRole(IList<WebPubSubChatRole> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ChatUser items on this page. </summary>
-        public IList<WebPubSubChatUser> Value { get; }
+        /// <summary> The ChatRole items on this page. </summary>
+        public IList<WebPubSubChatRole> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }
