@@ -11,25 +11,25 @@ using System.Linq;
 
 namespace Azure.Analytics.Defender.Easm
 {
-    /// <summary> Paged collection of Policy items. </summary>
-    internal partial class PagedPolicy
+    /// <summary> Paged collection of Task items. </summary>
+    internal partial class PagedTaskResource
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedPolicy"/>. </summary>
-        /// <param name="value"> The Policy items on this page. </param>
-        internal PagedPolicy(IEnumerable<EasmPolicy> value)
+        /// <summary> Initializes a new instance of <see cref="PagedTaskResource"/>. </summary>
+        /// <param name="value"> The Task items on this page. </param>
+        internal PagedTaskResource(IEnumerable<TaskResource> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedPolicy"/>. </summary>
-        /// <param name="value"> The Policy items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedTaskResource"/>. </summary>
+        /// <param name="value"> The Task items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="totalElements"> The total number of items available in the full result set. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedPolicy(IList<EasmPolicy> value, Uri nextLink, long? totalElements, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedTaskResource(IList<TaskResource> value, Uri nextLink, long? totalElements, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,8 +37,8 @@ namespace Azure.Analytics.Defender.Easm
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Policy items on this page. </summary>
-        public IList<EasmPolicy> Value { get; }
+        /// <summary> The Task items on this page. </summary>
+        public IList<TaskResource> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

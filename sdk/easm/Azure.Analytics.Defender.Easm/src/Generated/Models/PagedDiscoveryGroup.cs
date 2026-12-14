@@ -11,25 +11,25 @@ using System.Linq;
 
 namespace Azure.Analytics.Defender.Easm
 {
-    /// <summary> Paged collection of Task items. </summary>
-    internal partial class PagedTask
+    /// <summary> Paged collection of DiscoGroup items. </summary>
+    internal partial class PagedDiscoveryGroup
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedTask"/>. </summary>
-        /// <param name="value"> The Task items on this page. </param>
-        internal PagedTask(IEnumerable<TaskResource> value)
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryGroup"/>. </summary>
+        /// <param name="value"> The DiscoGroup items on this page. </param>
+        internal PagedDiscoveryGroup(IEnumerable<DiscoveryGroup> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedTask"/>. </summary>
-        /// <param name="value"> The Task items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryGroup"/>. </summary>
+        /// <param name="value"> The DiscoGroup items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="totalElements"> The total number of items available in the full result set. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedTask(IList<TaskResource> value, Uri nextLink, long? totalElements, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedDiscoveryGroup(IList<DiscoveryGroup> value, Uri nextLink, long? totalElements, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,8 +37,8 @@ namespace Azure.Analytics.Defender.Easm
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Task items on this page. </summary>
-        public IList<TaskResource> Value { get; }
+        /// <summary> The DiscoGroup items on this page. </summary>
+        public IList<DiscoveryGroup> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

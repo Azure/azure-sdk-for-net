@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.Analytics.Defender.Easm
 {
-    /// <summary> Paged collection of Policy items. </summary>
-    internal partial class PagedPolicy : IJsonModel<PagedPolicy>
+    /// <summary> Paged collection of DiscoTemplate items. </summary>
+    internal partial class PagedDiscoveryTemplate : IJsonModel<PagedDiscoveryTemplate>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedPolicy"/> for deserialization. </summary>
-        internal PagedPolicy()
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryTemplate"/> for deserialization. </summary>
+        internal PagedDiscoveryTemplate()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedPolicy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedDiscoveryTemplate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTemplate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedPolicy(document.RootElement, options);
+                        return DeserializePagedDiscoveryTemplate(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedPolicy)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDiscoveryTemplate)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTemplate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsDefenderEasmContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedPolicy)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDiscoveryTemplate)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedPolicy>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDiscoveryTemplate>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedPolicy IPersistableModel<PagedPolicy>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDiscoveryTemplate IPersistableModel<PagedDiscoveryTemplate>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedPolicy>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedDiscoveryTemplate>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedPolicy"/> from. </param>
-        public static explicit operator PagedPolicy(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryTemplate"/> from. </param>
+        public static explicit operator PagedDiscoveryTemplate(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedDiscoveryTemplate(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedDiscoveryTemplate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTemplate>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedPolicy)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDiscoveryTemplate)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (EasmPolicy item in Value)
+            foreach (DiscoveryTemplate item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -122,30 +122,30 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedPolicy IJsonModel<PagedPolicy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDiscoveryTemplate IJsonModel<PagedDiscoveryTemplate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedPolicy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedDiscoveryTemplate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedPolicy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryTemplate>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedPolicy)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDiscoveryTemplate)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedPolicy(document.RootElement, options);
+            return DeserializePagedDiscoveryTemplate(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedPolicy DeserializePagedPolicy(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedDiscoveryTemplate DeserializePagedDiscoveryTemplate(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<EasmPolicy> value = default;
+            IList<DiscoveryTemplate> value = default;
             Uri nextLink = default;
             long? totalElements = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -153,10 +153,10 @@ namespace Azure.Analytics.Defender.Easm
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<EasmPolicy> array = new List<EasmPolicy>();
+                    List<DiscoveryTemplate> array = new List<DiscoveryTemplate>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EasmPolicy.DeserializeEasmPolicy(item, options));
+                        array.Add(DiscoveryTemplate.DeserializeDiscoveryTemplate(item, options));
                     }
                     value = array;
                     continue;
@@ -184,7 +184,7 @@ namespace Azure.Analytics.Defender.Easm
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedPolicy(value ?? new ChangeTrackingList<EasmPolicy>(), nextLink, totalElements, additionalBinaryDataProperties);
+            return new PagedDiscoveryTemplate(value ?? new ChangeTrackingList<DiscoveryTemplate>(), nextLink, totalElements, additionalBinaryDataProperties);
         }
     }
 }
