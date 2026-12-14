@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -84,6 +85,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 writer.WriteEndArray();
             }
+            if (Optional.IsDefined(NetworkApiVersion))
+            {
+                writer.WritePropertyName("networkApiVersion"u8);
+                writer.WriteStringValue(NetworkApiVersion.Value.ToString());
+            }
             if (Optional.IsCollectionDefined(NetworkInterfaceConfigurations))
             {
                 writer.WritePropertyName("networkInterfaceConfigurations"u8);
@@ -137,6 +143,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             IList<NetworkInterfaceReference> networkInterfaces = default;
+            NetworkApiVersion? networkApiVersion = default;
             IList<BulkActionsVirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -153,6 +160,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         array.Add(NetworkInterfaceReference.DeserializeNetworkInterfaceReference(item, options));
                     }
                     networkInterfaces = array;
+                    continue;
+                }
+                if (prop.NameEquals("networkApiVersion"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    networkApiVersion = new NetworkApiVersion(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkInterfaceConfigurations"u8))
@@ -174,7 +190,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetworkProfile(networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>(), networkInterfaceConfigurations ?? new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceConfiguration>(), additionalBinaryDataProperties);
+            return new NetworkProfile(networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>(), networkApiVersion, networkInterfaceConfigurations ?? new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceConfiguration>(), additionalBinaryDataProperties);
         }
     }
 }

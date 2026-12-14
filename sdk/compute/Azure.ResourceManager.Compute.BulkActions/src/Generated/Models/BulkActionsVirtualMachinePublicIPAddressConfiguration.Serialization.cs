@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -86,6 +87,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("properties"u8);
                 writer.WriteObjectValue(Properties, options);
             }
+            if (Optional.IsDefined(Sku))
+            {
+                writer.WritePropertyName("sku"u8);
+                writer.WriteObjectValue(Sku, options);
+            }
             if (Optional.IsCollectionDefined(Tags))
             {
                 writer.WritePropertyName("tags"u8);
@@ -146,6 +152,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             string name = default;
             VirtualMachinePublicIPAddressConfigurationProperties properties = default;
+            ComputePublicIPAddressSku sku = default;
             IDictionary<string, string> tags = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -162,6 +169,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     properties = VirtualMachinePublicIPAddressConfigurationProperties.DeserializeVirtualMachinePublicIPAddressConfigurationProperties(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("sku"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sku = ModelReaderWriter.Read<ComputePublicIPAddressSku>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -190,7 +206,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BulkActionsVirtualMachinePublicIPAddressConfiguration(name, properties, tags ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
+            return new BulkActionsVirtualMachinePublicIPAddressConfiguration(name, properties, sku, tags ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
         }
     }
 }

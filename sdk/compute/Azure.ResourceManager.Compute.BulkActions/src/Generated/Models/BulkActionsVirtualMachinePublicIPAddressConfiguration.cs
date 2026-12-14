@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -31,12 +32,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="BulkActionsVirtualMachinePublicIPAddressConfiguration"/>. </summary>
         /// <param name="name"> The publicIP address configuration name. </param>
         /// <param name="properties"> Describes a virtual machines IP Configuration's PublicIPAddress configuration. </param>
+        /// <param name="sku"> Describes the public IP Sku. It can only be set with OrchestrationMode as Flexible. </param>
         /// <param name="tags"> Resource tags applied to the publicIP address created by this PublicIPAddressConfiguration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionsVirtualMachinePublicIPAddressConfiguration(string name, VirtualMachinePublicIPAddressConfigurationProperties properties, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionsVirtualMachinePublicIPAddressConfiguration(string name, VirtualMachinePublicIPAddressConfigurationProperties properties, ComputePublicIPAddressSku sku, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Properties = properties;
+            Sku = sku;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -46,6 +49,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Describes a virtual machines IP Configuration's PublicIPAddress configuration. </summary>
         public VirtualMachinePublicIPAddressConfigurationProperties Properties { get; set; }
+
+        /// <summary> Describes the public IP Sku. It can only be set with OrchestrationMode as Flexible. </summary>
+        public ComputePublicIPAddressSku Sku { get; set; }
 
         /// <summary> Resource tags applied to the publicIP address created by this PublicIPAddressConfiguration. </summary>
         public IDictionary<string, string> Tags { get; }

@@ -10,11 +10,12 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the boot diagnostic settings state. Minimum compute api-version: 2015-06-15. </summary>
-    public partial class DiagnosticsProfile : IJsonModel<DiagnosticsProfile>
+    internal partial class DiagnosticsProfile : IJsonModel<DiagnosticsProfile>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,6 +75,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(DiagnosticsProfile)} does not support writing '{format}' format.");
             }
+            if (Optional.IsDefined(BootDiagnostics))
+            {
+                writer.WritePropertyName("bootDiagnostics"u8);
+                writer.WriteObjectValue(BootDiagnostics, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -116,15 +122,25 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
+            BootDiagnostics bootDiagnostics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("bootDiagnostics"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    bootDiagnostics = ModelReaderWriter.Read<BootDiagnostics>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DiagnosticsProfile(additionalBinaryDataProperties);
+            return new DiagnosticsProfile(bootDiagnostics, additionalBinaryDataProperties);
         }
     }
 }

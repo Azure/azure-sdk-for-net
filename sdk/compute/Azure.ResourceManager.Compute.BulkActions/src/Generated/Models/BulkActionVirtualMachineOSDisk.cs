@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -25,6 +26,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Initializes a new instance of <see cref="BulkActionVirtualMachineOSDisk"/>. </summary>
         /// <param name="osType"> This property allows you to specify the type of the OS that is included in the disk if creating a VM from user-image or a specialized VHD. Possible values are: Windows, Linux. </param>
+        /// <param name="encryptionSettings"> Specifies the encryption settings for the OS Disk. Minimum compute api-version: 2015-06-15. </param>
         /// <param name="name"> The disk name. </param>
         /// <param name="vhd"> The virtual hard disk. </param>
         /// <param name="image"> The source user image virtual hard disk. The virtual hard disk will be copied before being attached to the virtual machine. If SourceImage is provided, the destination virtual hard drive must not exist. </param>
@@ -36,9 +38,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="managedDisk"> The managed disk parameters. </param>
         /// <param name="deleteOption"> Specifies whether OS Disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. For an ephemeral OS Disk, the default value is set to Delete. The user cannot change the delete option for an ephemeral OS Disk. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType, string name, BulkActionsVirtualHardDisk vhd, BulkActionsVirtualHardDisk image, BulkActionsCachingType? caching, bool? isWriteAcceleratorEnabled, BulkActionsDiffDiskSettings diffDiskSettings, BulkActionsDiskCreateOptionType createOption, int? diskSizeGB, BulkActionVirtualMachineManagedDisk managedDisk, BulkActionsDiskDeleteOptionType? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType, DiskEncryptionSettings encryptionSettings, string name, BulkActionsVirtualHardDisk vhd, BulkActionsVirtualHardDisk image, BulkActionsCachingType? caching, bool? isWriteAcceleratorEnabled, BulkActionsDiffDiskSettings diffDiskSettings, BulkActionsDiskCreateOptionType createOption, int? diskSizeGB, BulkActionVirtualMachineManagedDisk managedDisk, BulkActionsDiskDeleteOptionType? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OSType = osType;
+            EncryptionSettings = encryptionSettings;
             Name = name;
             Vhd = vhd;
             Image = image;
@@ -54,6 +57,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> This property allows you to specify the type of the OS that is included in the disk if creating a VM from user-image or a specialized VHD. Possible values are: Windows, Linux. </summary>
         public BulkActionsOperatingSystemType? OSType { get; set; }
+
+        /// <summary> Specifies the encryption settings for the OS Disk. Minimum compute api-version: 2015-06-15. </summary>
+        public DiskEncryptionSettings EncryptionSettings { get; set; }
 
         /// <summary> The disk name. </summary>
         public string Name { get; set; }

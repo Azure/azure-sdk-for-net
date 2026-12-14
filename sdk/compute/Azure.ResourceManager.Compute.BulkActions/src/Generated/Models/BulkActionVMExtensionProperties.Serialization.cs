@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -155,6 +156,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("suppressFailures"u8);
                 writer.WriteBooleanValue(IsSuppressFailures.Value);
             }
+            if (Optional.IsDefined(ProtectedSettingsFromKeyVault))
+            {
+                writer.WritePropertyName("protectedSettingsFromKeyVault"u8);
+                writer.WriteObjectValue(ProtectedSettingsFromKeyVault, options);
+            }
             if (Optional.IsCollectionDefined(ProvisionAfterExtensions))
             {
                 writer.WritePropertyName("provisionAfterExtensions"u8);
@@ -221,6 +227,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             IDictionary<string, BinaryData> settings = default;
             IDictionary<string, BinaryData> protectedSettings = default;
             bool? isSuppressFailures = default;
+            KeyVaultSecretReference protectedSettingsFromKeyVault = default;
             IList<string> provisionAfterExtensions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -314,6 +321,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     isSuppressFailures = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("protectedSettingsFromKeyVault"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    protectedSettingsFromKeyVault = ModelReaderWriter.Read<KeyVaultSecretReference>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (prop.NameEquals("provisionAfterExtensions"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -350,6 +366,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 protectedSettings ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 isSuppressFailures,
+                protectedSettingsFromKeyVault,
                 provisionAfterExtensions ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }

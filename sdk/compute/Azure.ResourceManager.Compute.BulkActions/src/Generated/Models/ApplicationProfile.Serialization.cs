@@ -10,11 +10,12 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Contains the list of gallery applications that should be made available to the VM. </summary>
-    public partial class ApplicationProfile : IJsonModel<ApplicationProfile>
+    internal partial class ApplicationProfile : IJsonModel<ApplicationProfile>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,6 +75,21 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(ApplicationProfile)} does not support writing '{format}' format.");
             }
+            if (Optional.IsCollectionDefined(GalleryApplications))
+            {
+                writer.WritePropertyName("galleryApplications"u8);
+                writer.WriteStartArray();
+                foreach (VirtualMachineGalleryApplication item in GalleryApplications)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -116,15 +132,37 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
+            IList<VirtualMachineGalleryApplication> galleryApplications = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("galleryApplications"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<VirtualMachineGalleryApplication> array = new List<VirtualMachineGalleryApplication>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<VirtualMachineGalleryApplication>(item.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default));
+                        }
+                    }
+                    galleryApplications = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ApplicationProfile(additionalBinaryDataProperties);
+            return new ApplicationProfile(galleryApplications ?? new ChangeTrackingList<VirtualMachineGalleryApplication>(), additionalBinaryDataProperties);
         }
     }
 }

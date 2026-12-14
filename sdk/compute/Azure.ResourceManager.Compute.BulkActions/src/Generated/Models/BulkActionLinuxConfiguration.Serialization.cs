@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -89,6 +90,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("provisionVMAgent"u8);
                 writer.WriteBooleanValue(IsProvisionVMAgent.Value);
             }
+            if (Optional.IsDefined(PatchSettings))
+            {
+                writer.WritePropertyName("patchSettings"u8);
+                writer.WriteObjectValue(PatchSettings, options);
+            }
             if (Optional.IsDefined(EnableVMAgentPlatformUpdates))
             {
                 writer.WritePropertyName("enableVMAgentPlatformUpdates"u8);
@@ -139,6 +145,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             bool? disablePasswordAuthentication = default;
             SshConfiguration ssh = default;
             bool? isProvisionVMAgent = default;
+            LinuxPatchSettings patchSettings = default;
             bool? enableVMAgentPlatformUpdates = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -170,6 +177,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     isProvisionVMAgent = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("patchSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    patchSettings = ModelReaderWriter.Read<LinuxPatchSettings>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (prop.NameEquals("enableVMAgentPlatformUpdates"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -184,7 +200,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BulkActionLinuxConfiguration(disablePasswordAuthentication, ssh, isProvisionVMAgent, enableVMAgentPlatformUpdates, additionalBinaryDataProperties);
+            return new BulkActionLinuxConfiguration(
+                disablePasswordAuthentication,
+                ssh,
+                isProvisionVMAgent,
+                patchSettings,
+                enableVMAgentPlatformUpdates,
+                additionalBinaryDataProperties);
         }
     }
 }

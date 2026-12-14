@@ -29,23 +29,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Describes a network interface reference properties. </summary>
-        internal NetworkInterfaceReferenceProperties Properties { get; set; }
-
-        /// <summary> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </summary>
-        public bool? IsPrimary
-        {
-            get
-            {
-                return Properties is null ? default : Properties.IsPrimary;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfaceReferenceProperties();
-                }
-                Properties.IsPrimary = value;
-            }
-        }
+        public NetworkInterfaceReferenceProperties Properties { get; set; }
     }
 }

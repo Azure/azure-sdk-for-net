@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -74,6 +75,16 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(ScheduledEventsProfile)} does not support writing '{format}' format.");
             }
+            if (Optional.IsDefined(TerminateNotificationProfile))
+            {
+                writer.WritePropertyName("terminateNotificationProfile"u8);
+                writer.WriteObjectValue(TerminateNotificationProfile, options);
+            }
+            if (Optional.IsDefined(OSImageNotificationProfile))
+            {
+                writer.WritePropertyName("osImageNotificationProfile"u8);
+                writer.WriteObjectValue(OSImageNotificationProfile, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -116,15 +127,35 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
+            TerminateNotificationProfile terminateNotificationProfile = default;
+            OSImageNotificationProfile osImageNotificationProfile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("terminateNotificationProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    terminateNotificationProfile = ModelReaderWriter.Read<TerminateNotificationProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
+                if (prop.NameEquals("osImageNotificationProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    osImageNotificationProfile = ModelReaderWriter.Read<OSImageNotificationProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ScheduledEventsProfile(additionalBinaryDataProperties);
+            return new ScheduledEventsProfile(terminateNotificationProfile, osImageNotificationProfile, additionalBinaryDataProperties);
         }
     }
 }

@@ -10,11 +10,12 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> SSH configuration for Linux based VMs running on Azure. </summary>
-    public partial class SshConfiguration : IJsonModel<SshConfiguration>
+    internal partial class SshConfiguration : IJsonModel<SshConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,6 +75,21 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(SshConfiguration)} does not support writing '{format}' format.");
             }
+            if (Optional.IsCollectionDefined(PublicKeys))
+            {
+                writer.WritePropertyName("publicKeys"u8);
+                writer.WriteStartArray();
+                foreach (SshPublicKeyConfiguration item in PublicKeys)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -116,15 +132,37 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
+            IList<SshPublicKeyConfiguration> publicKeys = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("publicKeys"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<SshPublicKeyConfiguration> array = new List<SshPublicKeyConfiguration>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<SshPublicKeyConfiguration>(item.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default));
+                        }
+                    }
+                    publicKeys = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SshConfiguration(additionalBinaryDataProperties);
+            return new SshConfiguration(publicKeys ?? new ChangeTrackingList<SshPublicKeyConfiguration>(), additionalBinaryDataProperties);
         }
     }
 }

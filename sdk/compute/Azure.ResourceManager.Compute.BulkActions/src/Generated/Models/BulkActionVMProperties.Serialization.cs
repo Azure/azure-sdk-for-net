@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -74,10 +75,20 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(BulkActionVMProperties)} does not support writing '{format}' format.");
             }
+            if (Optional.IsDefined(ScheduledEventsPolicy))
+            {
+                writer.WritePropertyName("scheduledEventsPolicy"u8);
+                writer.WriteObjectValue(ScheduledEventsPolicy, options);
+            }
             if (Optional.IsDefined(StorageProfile))
             {
                 writer.WritePropertyName("storageProfile"u8);
                 writer.WriteObjectValue(StorageProfile, options);
+            }
+            if (Optional.IsDefined(HardwareProfile))
+            {
+                writer.WritePropertyName("hardwareProfile"u8);
+                writer.WriteObjectValue(HardwareProfile, options);
             }
             if (Optional.IsDefined(AdditionalCapabilities))
             {
@@ -201,7 +212,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
+            ScheduledEventsPolicy scheduledEventsPolicy = default;
             BulkActionsVirtualMachineStorageProfile storageProfile = default;
+            VirtualMachineHardwareProfile hardwareProfile = default;
             BulkActionsAdditionalCapabilities additionalCapabilities = default;
             OSProfile osProfile = default;
             NetworkProfile networkProfile = default;
@@ -220,6 +233,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("scheduledEventsPolicy"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    scheduledEventsPolicy = ModelReaderWriter.Read<ScheduledEventsPolicy>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (prop.NameEquals("storageProfile"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -227,6 +249,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     storageProfile = BulkActionsVirtualMachineStorageProfile.DeserializeBulkActionsVirtualMachineStorageProfile(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("hardwareProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    hardwareProfile = ModelReaderWriter.Read<VirtualMachineHardwareProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("additionalCapabilities"u8))
@@ -363,7 +394,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
             }
             return new BulkActionVMProperties(
+                scheduledEventsPolicy,
                 storageProfile,
+                hardwareProfile,
                 additionalCapabilities,
                 osProfile,
                 networkProfile,

@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -99,6 +100,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 writer.WriteEndArray();
             }
+            if (Optional.IsDefined(PatchSettings))
+            {
+                writer.WritePropertyName("patchSettings"u8);
+                writer.WriteObjectValue(PatchSettings, options);
+            }
             if (Optional.IsDefined(WinRM))
             {
                 writer.WritePropertyName("winRM"u8);
@@ -150,6 +156,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             bool? enableAutomaticUpdates = default;
             string timeZone = default;
             IList<BulkActionsAdditionalUnattendContent> additionalUnattendContent = default;
+            PatchSettings patchSettings = default;
             WinRMConfiguration winRM = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -191,6 +198,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalUnattendContent = array;
                     continue;
                 }
+                if (prop.NameEquals("patchSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    patchSettings = ModelReaderWriter.Read<PatchSettings>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (prop.NameEquals("winRM"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -210,6 +226,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 enableAutomaticUpdates,
                 timeZone,
                 additionalUnattendContent ?? new ChangeTrackingList<BulkActionsAdditionalUnattendContent>(),
+                patchSettings,
                 winRM,
                 additionalBinaryDataProperties);
         }

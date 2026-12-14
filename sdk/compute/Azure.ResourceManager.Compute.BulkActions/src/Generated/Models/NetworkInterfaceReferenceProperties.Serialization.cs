@@ -10,11 +10,12 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Describes a network interface reference properties. </summary>
-    internal partial class NetworkInterfaceReferenceProperties : IJsonModel<NetworkInterfaceReferenceProperties>
+    public partial class NetworkInterfaceReferenceProperties : IJsonModel<NetworkInterfaceReferenceProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -79,6 +80,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("primary"u8);
                 writer.WriteBooleanValue(IsPrimary.Value);
             }
+            if (Optional.IsDefined(DeleteOption))
+            {
+                writer.WritePropertyName("deleteOption"u8);
+                writer.WriteStringValue(DeleteOption.Value.ToString());
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -122,6 +128,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             bool? isPrimary = default;
+            ComputeDeleteOption? deleteOption = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -134,12 +141,21 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     isPrimary = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("deleteOption"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    deleteOption = new ComputeDeleteOption(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetworkInterfaceReferenceProperties(isPrimary, additionalBinaryDataProperties);
+            return new NetworkInterfaceReferenceProperties(isPrimary, deleteOption, additionalBinaryDataProperties);
         }
     }
 }

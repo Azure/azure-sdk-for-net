@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -104,6 +105,21 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("linuxConfiguration"u8);
                 writer.WriteObjectValue(LinuxConfiguration, options);
             }
+            if (Optional.IsCollectionDefined(Secrets))
+            {
+                writer.WritePropertyName("secrets"u8);
+                writer.WriteStartArray();
+                foreach (VaultSecretGroup item in Secrets)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (Optional.IsDefined(AllowExtensionOperations))
             {
                 writer.WritePropertyName("allowExtensionOperations"u8);
@@ -162,6 +178,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             string customData = default;
             BulkActionWindowsConfiguration windowsConfiguration = default;
             BulkActionLinuxConfiguration linuxConfiguration = default;
+            IList<VaultSecretGroup> secrets = default;
             bool? allowExtensionOperations = default;
             bool? doesRequireGuestProvisionSignal = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -205,6 +222,27 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     linuxConfiguration = BulkActionLinuxConfiguration.DeserializeBulkActionLinuxConfiguration(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("secrets"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<VaultSecretGroup> array = new List<VaultSecretGroup>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<VaultSecretGroup>(item.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default));
+                        }
+                    }
+                    secrets = array;
+                    continue;
+                }
                 if (prop.NameEquals("allowExtensionOperations"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -235,6 +273,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 customData,
                 windowsConfiguration,
                 linuxConfiguration,
+                secrets ?? new ChangeTrackingList<VaultSecretGroup>(),
                 allowExtensionOperations,
                 doesRequireGuestProvisionSignal,
                 additionalBinaryDataProperties);

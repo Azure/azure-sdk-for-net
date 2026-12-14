@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -79,6 +80,16 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("idleTimeoutInMinutes"u8);
                 writer.WriteNumberValue(IdleTimeoutInMinutes.Value);
             }
+            if (Optional.IsDefined(DeleteOption))
+            {
+                writer.WritePropertyName("deleteOption"u8);
+                writer.WriteStringValue(DeleteOption.Value.ToString());
+            }
+            if (Optional.IsDefined(DnsSettings))
+            {
+                writer.WritePropertyName("dnsSettings"u8);
+                writer.WriteObjectValue(DnsSettings, options);
+            }
             if (Optional.IsCollectionDefined(IPTags))
             {
                 writer.WritePropertyName("ipTags"u8);
@@ -93,6 +104,16 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("publicIPPrefix"u8);
                 writer.WriteObjectValue(PublicIPPrefix, options);
+            }
+            if (Optional.IsDefined(PublicIPAddressVersion))
+            {
+                writer.WritePropertyName("publicIPAddressVersion"u8);
+                writer.WriteStringValue(PublicIPAddressVersion.Value.ToString());
+            }
+            if (Optional.IsDefined(PublicIPAllocationMethod))
+            {
+                writer.WritePropertyName("publicIPAllocationMethod"u8);
+                writer.WriteStringValue(PublicIPAllocationMethod.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -137,8 +158,12 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             int? idleTimeoutInMinutes = default;
+            ComputeDeleteOption? deleteOption = default;
+            VirtualMachinePublicIPAddressDnsSettingsConfiguration dnsSettings = default;
             IList<BulkActionsVirtualMachineIPTag> ipTags = default;
             ComputeBulkActionsSubResourceInfo publicIPPrefix = default;
+            IPVersion? publicIPAddressVersion = default;
+            PublicIPAllocationMethod? publicIPAllocationMethod = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,6 +174,24 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     idleTimeoutInMinutes = prop.Value.GetInt32();
+                    continue;
+                }
+                if (prop.NameEquals("deleteOption"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    deleteOption = new ComputeDeleteOption(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("dnsSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    dnsSettings = ModelReaderWriter.Read<VirtualMachinePublicIPAddressDnsSettingsConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("ipTags"u8))
@@ -174,12 +217,38 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     publicIPPrefix = ComputeBulkActionsSubResourceInfo.DeserializeComputeBulkActionsSubResourceInfo(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("publicIPAddressVersion"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    publicIPAddressVersion = new IPVersion(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("publicIPAllocationMethod"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    publicIPAllocationMethod = new PublicIPAllocationMethod(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VirtualMachinePublicIPAddressConfigurationProperties(idleTimeoutInMinutes, ipTags ?? new ChangeTrackingList<BulkActionsVirtualMachineIPTag>(), publicIPPrefix, additionalBinaryDataProperties);
+            return new VirtualMachinePublicIPAddressConfigurationProperties(
+                idleTimeoutInMinutes,
+                deleteOption,
+                dnsSettings,
+                ipTags ?? new ChangeTrackingList<BulkActionsVirtualMachineIPTag>(),
+                publicIPPrefix,
+                publicIPAddressVersion,
+                publicIPAllocationMethod,
+                additionalBinaryDataProperties);
         }
     }
 }

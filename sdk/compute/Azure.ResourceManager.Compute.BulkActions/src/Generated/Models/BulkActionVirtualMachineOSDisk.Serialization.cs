@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -83,6 +84,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("osType"u8);
                 writer.WriteStringValue(OSType.Value.ToString());
+            }
+            if (Optional.IsDefined(EncryptionSettings))
+            {
+                writer.WritePropertyName("encryptionSettings"u8);
+                writer.WriteObjectValue(EncryptionSettings, options);
             }
             if (Optional.IsDefined(Name))
             {
@@ -174,6 +180,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             BulkActionsOperatingSystemType? osType = default;
+            DiskEncryptionSettings encryptionSettings = default;
             string name = default;
             BulkActionsVirtualHardDisk vhd = default;
             BulkActionsVirtualHardDisk image = default;
@@ -194,6 +201,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     osType = new BulkActionsOperatingSystemType(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("encryptionSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    encryptionSettings = ModelReaderWriter.Read<DiskEncryptionSettings>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -285,6 +301,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             return new BulkActionVirtualMachineOSDisk(
                 osType,
+                encryptionSettings,
                 name,
                 vhd,
                 image,

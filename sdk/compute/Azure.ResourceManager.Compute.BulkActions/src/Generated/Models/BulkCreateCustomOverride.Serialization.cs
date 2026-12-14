@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
 
@@ -91,6 +92,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("extendedLocation"u8);
                 ((IJsonModel<ExtendedLocation>)ExtendedLocation).Write(writer, options);
+            }
+            if (Optional.IsDefined(Placement))
+            {
+                writer.WritePropertyName("placement"u8);
+                writer.WriteObjectValue(Placement, options);
             }
             if (Optional.IsDefined(VirtualMachineProfile))
             {
@@ -178,6 +184,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             string virtualMachineName = default;
             string zone = default;
             ExtendedLocation extendedLocation = default;
+            VirtualMachinePlacement placement = default;
             BulkActionVMProperties virtualMachineProfile = default;
             IDictionary<string, string> tags = default;
             ManagedServiceIdentity identity = default;
@@ -203,6 +210,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     extendedLocation = ModelReaderWriter.Read<ExtendedLocation>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
+                if (prop.NameEquals("placement"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    placement = ModelReaderWriter.Read<VirtualMachinePlacement>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("virtualMachineProfile"u8))
@@ -276,6 +292,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 virtualMachineName,
                 zone,
                 extendedLocation,
+                placement,
                 virtualMachineProfile,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 identity,

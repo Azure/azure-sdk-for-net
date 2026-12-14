@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
@@ -90,6 +91,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("publicIPAddressConfiguration"u8);
                 writer.WriteObjectValue(PublicIPAddressConfiguration, options);
+            }
+            if (Optional.IsDefined(PrivateIPAddressVersion))
+            {
+                writer.WritePropertyName("privateIPAddressVersion"u8);
+                writer.WriteStringValue(PrivateIPAddressVersion.Value.ToString());
             }
             if (Optional.IsCollectionDefined(ApplicationSecurityGroups))
             {
@@ -181,6 +187,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             ComputeBulkActionsSubResourceInfo subnet = default;
             bool? isPrimary = default;
             BulkActionsVirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default;
+            IPVersion? privateIPAddressVersion = default;
             IList<WritableSubResource> applicationSecurityGroups = default;
             IList<WritableSubResource> applicationGatewayBackendAddressPools = default;
             IList<WritableSubResource> loadBalancerBackendAddressPools = default;
@@ -212,6 +219,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     publicIPAddressConfiguration = BulkActionsVirtualMachinePublicIPAddressConfiguration.DeserializeBulkActionsVirtualMachinePublicIPAddressConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("privateIPAddressVersion"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    privateIPAddressVersion = new IPVersion(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("applicationSecurityGroups"u8))
@@ -286,6 +302,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 subnet,
                 isPrimary,
                 publicIPAddressConfiguration,
+                privateIPAddressVersion,
                 applicationSecurityGroups ?? new ChangeTrackingList<WritableSubResource>(),
                 applicationGatewayBackendAddressPools ?? new ChangeTrackingList<WritableSubResource>(),
                 loadBalancerBackendAddressPools ?? new ChangeTrackingList<WritableSubResource>(),

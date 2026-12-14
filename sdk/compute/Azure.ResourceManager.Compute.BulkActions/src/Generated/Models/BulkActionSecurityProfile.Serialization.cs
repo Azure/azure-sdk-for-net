@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -74,6 +75,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(BulkActionSecurityProfile)} does not support writing '{format}' format.");
             }
+            if (Optional.IsDefined(UefiSettings))
+            {
+                writer.WritePropertyName("uefiSettings"u8);
+                writer.WriteObjectValue(UefiSettings, options);
+            }
             if (Optional.IsDefined(IsEncryptionAtHost))
             {
                 writer.WritePropertyName("encryptionAtHost"u8);
@@ -88,6 +94,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("encryptionIdentity"u8);
                 writer.WriteObjectValue(EncryptionIdentity, options);
+            }
+            if (Optional.IsDefined(ProxyAgentSettings))
+            {
+                writer.WritePropertyName("proxyAgentSettings"u8);
+                writer.WriteObjectValue(ProxyAgentSettings, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -131,12 +142,23 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
+            UefiSettings uefiSettings = default;
             bool? isEncryptionAtHost = default;
             BulkActionsSecurityType? securityType = default;
             EncryptionIdentity encryptionIdentity = default;
+            ProxyAgentSettings proxyAgentSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("uefiSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    uefiSettings = ModelReaderWriter.Read<UefiSettings>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (prop.NameEquals("encryptionAtHost"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -164,12 +186,27 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     encryptionIdentity = EncryptionIdentity.DeserializeEncryptionIdentity(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("proxyAgentSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    proxyAgentSettings = ModelReaderWriter.Read<ProxyAgentSettings>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BulkActionSecurityProfile(isEncryptionAtHost, securityType, encryptionIdentity, additionalBinaryDataProperties);
+            return new BulkActionSecurityProfile(
+                uefiSettings,
+                isEncryptionAtHost,
+                securityType,
+                encryptionIdentity,
+                proxyAgentSettings,
+                additionalBinaryDataProperties);
         }
     }
 }

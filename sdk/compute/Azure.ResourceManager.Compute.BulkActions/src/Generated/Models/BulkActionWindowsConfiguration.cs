@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -28,14 +29,16 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="enableAutomaticUpdates"> Indicates whether Automatic Updates is enabled for the Windows virtual machine. Default value is true. For virtual machine scale sets, this property can be updated and updates will take effect on OS reprovisioning. </param>
         /// <param name="timeZone"> Specifies the time zone of the virtual machine. e.g. "Pacific Standard Time". Possible values can be [TimeZoneInfo.Id](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.id?#System_TimeZoneInfo_Id) value from time zones returned by [TimeZoneInfo.GetSystemTimeZones](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.getsystemtimezones). </param>
         /// <param name="additionalUnattendContent"> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </param>
+        /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </param>
         /// <param name="winRM"> Specifies the Windows Remote Management listeners. This enables remote Windows PowerShell. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionWindowsConfiguration(bool? isProvisionVMAgent, bool? enableAutomaticUpdates, string timeZone, IList<BulkActionsAdditionalUnattendContent> additionalUnattendContent, WinRMConfiguration winRM, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionWindowsConfiguration(bool? isProvisionVMAgent, bool? enableAutomaticUpdates, string timeZone, IList<BulkActionsAdditionalUnattendContent> additionalUnattendContent, PatchSettings patchSettings, WinRMConfiguration winRM, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsProvisionVMAgent = isProvisionVMAgent;
             EnableAutomaticUpdates = enableAutomaticUpdates;
             TimeZone = timeZone;
             AdditionalUnattendContent = additionalUnattendContent;
+            PatchSettings = patchSettings;
             WinRM = winRM;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -51,6 +54,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </summary>
         public IList<BulkActionsAdditionalUnattendContent> AdditionalUnattendContent { get; }
+
+        /// <summary> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </summary>
+        public PatchSettings PatchSettings { get; set; }
 
         /// <summary> Specifies the Windows Remote Management listeners. This enables remote Windows PowerShell. </summary>
         internal WinRMConfiguration WinRM { get; set; }
