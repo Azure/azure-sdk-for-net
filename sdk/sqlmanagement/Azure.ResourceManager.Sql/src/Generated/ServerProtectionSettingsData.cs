@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.Sql
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServerProtectionSettingsData"/>. </summary>
-        /// <param name="serverProtectionBlockDropWhenImmutablePitrBackupInRetention">
+        /// <param name="blockDropWhenImmutablePitrBackupInRetention">
         /// Block server deletion while any live or dropped user database has immutable
         /// point-in-time restore backups within retention.
         /// </param>
-        public ServerProtectionSettingsData(BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention)
+        public ServerProtectionSettingsData(BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention)
         {
 
-            Properties = new ServerProtectionSettingsProperties(serverProtectionBlockDropWhenImmutablePitrBackupInRetention);
+            Properties = new ServerProtectionSettingsProperties(blockDropWhenImmutablePitrBackupInRetention);
         }
 
         /// <summary> Initializes a new instance of <see cref="ServerProtectionSettingsData"/>. </summary>
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Sql
         /// point-in-time restore backups within retention.
         /// </summary>
         [WirePath("properties.blockDropWhenImmutablePitrBackupInRetention")]
-        public BlockDropWhenImmutablePitrBackupInRetention ServerProtectionBlockDropWhenImmutablePitrBackupInRetention
+        public BlockDropWhenImmutablePitrBackupInRetention BlockDropWhenImmutablePitrBackupInRetention
         {
             get
             {
@@ -60,7 +60,11 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
-                Properties = new ServerProtectionSettingsProperties(value);
+                if (Properties is null)
+                {
+                    Properties = new ServerProtectionSettingsProperties();
+                }
+                Properties.BlockDropWhenImmutablePitrBackupInRetention = value;
             }
         }
     }

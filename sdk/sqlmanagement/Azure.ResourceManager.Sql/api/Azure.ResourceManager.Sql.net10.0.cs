@@ -2814,8 +2814,8 @@ namespace Azure.ResourceManager.Sql
     }
     public partial class ManagedInstanceServerProtectionSettingsData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.ManagedInstanceServerProtectionSettingsData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.ManagedInstanceServerProtectionSettingsData>
     {
-        public ManagedInstanceServerProtectionSettingsData(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention) { }
-        public Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention ServerProtectionBlockDropWhenImmutablePitrBackupInRetention { get { throw null; } set { } }
+        public ManagedInstanceServerProtectionSettingsData(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention) { }
+        public Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention BlockDropWhenImmutablePitrBackupInRetention { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3915,8 +3915,8 @@ namespace Azure.ResourceManager.Sql
     }
     public partial class ServerProtectionSettingsData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.ServerProtectionSettingsData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.ServerProtectionSettingsData>
     {
-        public ServerProtectionSettingsData(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention) { }
-        public Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention ServerProtectionBlockDropWhenImmutablePitrBackupInRetention { get { throw null; } set { } }
+        public ServerProtectionSettingsData(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention) { }
+        public Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention BlockDropWhenImmutablePitrBackupInRetention { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -8473,7 +8473,7 @@ namespace Azure.ResourceManager.Sql.Models
         public static Azure.ResourceManager.Sql.Models.ManagedInstanceQuery ManagedInstanceQuery(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string queryText = null) { throw null; }
         public static Azure.ResourceManager.Sql.ManagedInstanceQueryData ManagedInstanceQueryData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string queryText = null) { throw null; }
         public static Azure.ResourceManager.Sql.ManagedInstanceServerConfigurationOptionData ManagedInstanceServerConfigurationOptionData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, int? serverConfigurationOptionValue = default(int?), Azure.ResourceManager.Sql.Models.JobExecutionProvisioningState? provisioningState = default(Azure.ResourceManager.Sql.Models.JobExecutionProvisioningState?)) { throw null; }
-        public static Azure.ResourceManager.Sql.ManagedInstanceServerProtectionSettingsData ManagedInstanceServerProtectionSettingsData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention = default(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention)) { throw null; }
+        public static Azure.ResourceManager.Sql.ManagedInstanceServerProtectionSettingsData ManagedInstanceServerProtectionSettingsData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention = default(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention)) { throw null; }
         public static Azure.ResourceManager.Sql.ManagedInstanceStartStopScheduleData ManagedInstanceStartStopScheduleData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string description = null, string timeZoneId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.SqlScheduleItem> scheduleList = null, string nextRunAction = null, string nextExecutionTime = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.ManagedInstanceUpdateDnsServersOperationData ManagedInstanceUpdateDnsServersOperationData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.DnsRefreshConfigurationPropertiesStatus? status = default(Azure.ResourceManager.Sql.Models.DnsRefreshConfigurationPropertiesStatus?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.ManagedInstanceValidateAzureKeyVaultEncryptionKeyContent ManagedInstanceValidateAzureKeyVaultEncryptionKeyContent(System.Uri tdeKeyUri = null) { throw null; }
@@ -8490,7 +8490,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static Azure.ResourceManager.Sql.Models.MaxLimitRangeCapability MaxLimitRangeCapability(long? minValue = default(long?), long? maxValue = default(long?), long? scaleSize = default(long?), Azure.ResourceManager.Sql.Models.SqlCapabilityStatus? status = default(Azure.ResourceManager.Sql.Models.SqlCapabilityStatus?), string reason = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.MaxSizeCapability MaxSizeCapability(int? limit = default(int?), Azure.ResourceManager.Sql.Models.MaxSizeUnit? unit = default(Azure.ResourceManager.Sql.Models.MaxSizeUnit?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.MaxSizeRangeCapability MaxSizeRangeCapability(Azure.ResourceManager.Sql.Models.MaxSizeCapability minValue = null, Azure.ResourceManager.Sql.Models.MaxSizeCapability maxValue = null, Azure.ResourceManager.Sql.Models.MaxSizeCapability scaleSize = null, Azure.ResourceManager.Sql.Models.LogSizeCapability logSize = null, Azure.ResourceManager.Sql.Models.SqlCapabilityStatus? status = default(Azure.ResourceManager.Sql.Models.SqlCapabilityStatus?), string reason = null) { throw null; }
-        public static Azure.ResourceManager.Sql.Models.MetricQuery MetricQuery(string name = null, string displayName = null, Azure.ResourceManager.Sql.Models.QueryMetricUnitType? unit = default(Azure.ResourceManager.Sql.Models.QueryMetricUnitType?), double? min = default(double?), double? max = default(double?), double? avg = default(double?), double? sum = default(double?), double? stdev = default(double?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.MinCapacityCapability MinCapacityCapability(double? value = default(double?), Azure.ResourceManager.Sql.Models.SqlCapabilityStatus? status = default(Azure.ResourceManager.Sql.Models.SqlCapabilityStatus?), string reason = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.NetworkIsolationSettings NetworkIsolationSettings(Azure.Core.ResourceIdentifier storageAccountResourceId = null, Azure.Core.ResourceIdentifier sqlServerResourceId = null) { throw null; }
         public static Azure.ResourceManager.Sql.OutboundFirewallRuleData OutboundFirewallRuleData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string provisioningState = null) { throw null; }
@@ -8506,7 +8505,8 @@ namespace Azure.ResourceManager.Sql.Models
         public static Azure.ResourceManager.Sql.Models.QueryMetricProperties QueryMetricProperties(string name = null, string displayName = null, Azure.ResourceManager.Sql.Models.QueryMetricUnitType? unit = default(Azure.ResourceManager.Sql.Models.QueryMetricUnitType?), double? value = default(double?), double? min = default(double?), double? max = default(double?), double? avg = default(double?), double? sum = default(double?), double? stdev = default(double?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.QueryMetrics QueryMetrics(long? queryId = default(long?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryMetricIntervalDetails> intervals = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.QueryStatistics QueryStatistics(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string databaseName = null, string queryId = null, string startTime = null, string endTime = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryMetricInterval> intervals = null) { throw null; }
-        public static Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase QueryStatisticsDatabase(Azure.ResourceManager.Sql.Models.QueryTimeGrainType? intervalType = default(Azure.ResourceManager.Sql.Models.QueryTimeGrainType?), System.DateTimeOffset? intervalStartsOn = default(System.DateTimeOffset?), int? executionCount = default(int?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.MetricQuery> metrics = null) { throw null; }
+        public static Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase QueryStatisticsDatabase(Azure.ResourceManager.Sql.Models.QueryTimeGrainType? intervalType = default(Azure.ResourceManager.Sql.Models.QueryTimeGrainType?), System.DateTimeOffset? intervalStartsOn = default(System.DateTimeOffset?), int? executionCount = default(int?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric> metrics = null) { throw null; }
+        public static Azure.ResourceManager.Sql.Models.QueryStatisticsMetric QueryStatisticsMetric(string name = null, string displayName = null, Azure.ResourceManager.Sql.Models.QueryMetricUnitType? unit = default(Azure.ResourceManager.Sql.Models.QueryMetricUnitType?), double? min = default(double?), double? max = default(double?), double? avg = default(double?), double? sum = default(double?), double? stdev = default(double?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.QueryStatisticsProperties QueryStatisticsProperties(string databaseName = null, string queryId = null, string startTime = null, string endTime = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryMetricInterval> intervals = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.QueryTextDatabase QueryTextDatabase(Azure.Core.ResourceType? type = default(Azure.Core.ResourceType?), string name = null, string queryText = null) { throw null; }
         public static Azure.ResourceManager.Sql.ReaderEndpointData ReaderEndpointData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.ReaderEndpointProvisioningState? provisioningState = default(Azure.ResourceManager.Sql.Models.ReaderEndpointProvisioningState?), Azure.ResourceManager.Sql.Models.ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> databases = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation? location = default(Azure.Core.AzureLocation?)) { throw null; }
@@ -8533,7 +8533,7 @@ namespace Azure.ResourceManager.Sql.Models
         public static Azure.ResourceManager.Sql.RestorableDroppedManagedDatabaseFromDroppedManagedInstanceData RestorableDroppedManagedDatabaseFromDroppedManagedInstanceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.RestorableDroppedManagedDatabaseProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.RestorableDroppedManagedDatabaseProperties RestorableDroppedManagedDatabaseProperties(string databaseName = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? deletedOn = default(System.DateTimeOffset?), System.DateTimeOffset? earliestRestoreOn = default(System.DateTimeOffset?), string resourceGroupName = null) { throw null; }
         public static Azure.ResourceManager.Sql.RestorableDroppedManagedInstanceByLocationData RestorableDroppedManagedInstanceByLocationData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.RestorableDroppedManagedInstanceProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Sql.Models.RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? deletedOn = default(System.DateTimeOffset?), string serviceLevelObjective = null, int? reservedStorageSizeGb = default(int?), string resourceGroupName = null, string edition = null, int? vCores = default(int?), string dnsZone = null, bool? isZoneRedundant = default(bool?), string backupStorageAccountType = null, string versionEdition = null, string state = null) { throw null; }
+        public static Azure.ResourceManager.Sql.Models.RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? deletedOn = default(System.DateTimeOffset?), string serviceLevelObjective = null, int? reservedStorageSizeGB = default(int?), string resourceGroupName = null, string edition = null, int? vCores = default(int?), string dnsZone = null, bool? isZoneRedundant = default(bool?), string backupStorageAccountType = null, string versionEdition = null, string state = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.SecurityEvent SecurityEvent(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.DateTimeOffset? eventOn = default(System.DateTimeOffset?), Azure.ResourceManager.Sql.Models.SecurityEventType? securityEventType = default(Azure.ResourceManager.Sql.Models.SecurityEventType?), string subscription = null, string server = null, string database = null, System.Net.IPAddress clientIP = null, string applicationName = null, string principalName = null, Azure.ResourceManager.Sql.Models.SecurityEventSqlInjectionAdditionalProperties securityEventSqlInjectionAdditionalProperties = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.SecurityEventSqlInjectionAdditionalProperties SecurityEventSqlInjectionAdditionalProperties(string threatId = null, string statement = null, int? statementHighlightOffset = default(int?), int? statementHighlightLength = default(int?), int? errorCode = default(int?), int? errorSeverity = default(int?), string errorMessage = null) { throw null; }
         public static Azure.ResourceManager.Sql.SensitivityLabelData SensitivityLabelData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string schemaName = null, string tableName = null, string columnName = null, string labelName = null, string labelId = null, string informationType = null, string informationTypeId = null, bool? isDisabled = default(bool?), Azure.ResourceManager.Sql.Models.SensitivityLabelRank? rank = default(Azure.ResourceManager.Sql.Models.SensitivityLabelRank?), Azure.ResourceManager.Sql.Models.ClientClassificationSource? clientClassificationSource = default(Azure.ResourceManager.Sql.Models.ClientClassificationSource?), string managedBy = null) { throw null; }
@@ -8545,7 +8545,7 @@ namespace Azure.ResourceManager.Sql.Models
         public static Azure.ResourceManager.Sql.Models.ServerExternalAdministrator ServerExternalAdministrator(Azure.ResourceManager.Sql.Models.SqlAdministratorType? administratorType = default(Azure.ResourceManager.Sql.Models.SqlAdministratorType?), Azure.ResourceManager.Sql.Models.SqlServerPrincipalType? principalType = default(Azure.ResourceManager.Sql.Models.SqlServerPrincipalType?), string login = null, System.Guid? sid = default(System.Guid?), System.Guid? tenantId = default(System.Guid?), bool? isAzureADOnlyAuthenticationEnabled = default(bool?), Azure.ResourceManager.Sql.Models.ExternalAdminStatus? status = default(Azure.ResourceManager.Sql.Models.ExternalAdminStatus?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.ServerOperationData ServerOperationData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string operation = null, string operationFriendlyName = null, int? percentComplete = default(int?), string serverName = null, System.DateTimeOffset? startOn = default(System.DateTimeOffset?), Azure.ResourceManager.Sql.Models.ManagementOperationState? state = default(Azure.ResourceManager.Sql.Models.ManagementOperationState?), int? errorCode = default(int?), string errorDescription = null, int? errorSeverity = default(int?), bool? isUserError = default(bool?), System.DateTimeOffset? estimatedCompleteOn = default(System.DateTimeOffset?), string description = null, bool? isCancellable = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.ServerPrivateEndpointConnectionProperties ServerPrivateEndpointConnectionProperties(Azure.Core.ResourceIdentifier privateEndpointId = null, System.Collections.Generic.IEnumerable<string> groupIds = null, Azure.ResourceManager.Sql.Models.SqlPrivateLinkServiceConnectionStateProperty connectionState = null, Azure.ResourceManager.Sql.Models.SqlPrivateEndpointProvisioningState? provisioningState = default(Azure.ResourceManager.Sql.Models.SqlPrivateEndpointProvisioningState?)) { throw null; }
-        public static Azure.ResourceManager.Sql.ServerProtectionSettingsData ServerProtectionSettingsData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention = default(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention)) { throw null; }
+        public static Azure.ResourceManager.Sql.ServerProtectionSettingsData ServerProtectionSettingsData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention = default(Azure.ResourceManager.Sql.Models.BlockDropWhenImmutablePitrBackupInRetention)) { throw null; }
         public static Azure.ResourceManager.Sql.ServerTrustCertificateData ServerTrustCertificateData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string publicBlob = null, string thumbprint = null, string certificateName = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.ServerTrustGroupServerInfo ServerTrustGroupServerInfo(Azure.Core.ResourceIdentifier serverId = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.ServiceObjectiveCapability ServiceObjectiveCapability(System.Guid? id = default(System.Guid?), string name = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.MaxSizeRangeCapability> supportedMaxSizes = null, Azure.ResourceManager.Sql.Models.PerformanceLevelCapability performanceLevel = null, Azure.ResourceManager.Sql.Models.SqlSku sku = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.LicenseTypeCapability> supportedLicenseTypes = null, Azure.ResourceManager.Sql.Models.MaxSizeCapability includedMaxSize = null, bool? isZoneRedundant = default(bool?), Azure.ResourceManager.Sql.Models.AutoPauseDelayTimeRange supportedAutoPauseDelay = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.MinCapacityCapability> supportedMinCapacities = null, string computeModel = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.MaintenanceConfigurationCapability> supportedMaintenanceConfigurations = null, bool? zonePinning = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.ZonePinningCapability> supportedZones = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.FreeLimitExhaustionBehaviorCapability> supportedFreeLimitExhaustionBehaviors = null, Azure.ResourceManager.Sql.Models.SqlCapabilityStatus? status = default(Azure.ResourceManager.Sql.Models.SqlCapabilityStatus?), string reason = null) { throw null; }
@@ -8669,7 +8669,7 @@ namespace Azure.ResourceManager.Sql.Models
         public static Azure.ResourceManager.Sql.Models.TdeCertificate TdeCertificate(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string privateBlob = null, string certPassword = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.TdeCertificateProperties TdeCertificateProperties(string privateBlob = null, string certPassword = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.TopQueries TopQueries(int? numberOfQueries = default(int?), string aggregationFunction = null, string observationMetric = null, Azure.ResourceManager.Sql.Models.QueryTimeGrainType? intervalType = default(Azure.ResourceManager.Sql.Models.QueryTimeGrainType?), string startTime = null, string endTime = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryStatisticsProperties> queries = null) { throw null; }
-        public static Azure.ResourceManager.Sql.Models.TopQueriesDatabase TopQueriesDatabase(Azure.Core.ResourceType? type = default(Azure.Core.ResourceType?), int? numberOfTopQueries = default(int?), Azure.ResourceManager.Sql.Models.AggregationFunctionType? aggregationFunction = default(Azure.ResourceManager.Sql.Models.AggregationFunctionType?), Azure.ResourceManager.Sql.Models.ExecutionType? executionType = default(Azure.ResourceManager.Sql.Models.ExecutionType?), Azure.ResourceManager.Sql.Models.SqlMetricType? observedMetric = default(Azure.ResourceManager.Sql.Models.SqlMetricType?), Azure.ResourceManager.Sql.Models.QueryTimeGrainType? intervalType = default(Azure.ResourceManager.Sql.Models.QueryTimeGrainType?), System.DateTimeOffset? observationStartsOn = default(System.DateTimeOffset?), System.DateTimeOffset? observationEndsOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryMetrics> queries = null) { throw null; }
+        public static Azure.ResourceManager.Sql.Models.TopQueriesDatabase TopQueriesDatabase(Azure.Core.ResourceType? type = default(Azure.Core.ResourceType?), int? numberOfTopQueries = default(int?), Azure.ResourceManager.Sql.Models.AggregationFunctionType? aggregationFunction = default(Azure.ResourceManager.Sql.Models.AggregationFunctionType?), Azure.ResourceManager.Sql.Models.QueryExecutionType? executionType = default(Azure.ResourceManager.Sql.Models.QueryExecutionType?), Azure.ResourceManager.Sql.Models.SqlMetricType? observedMetric = default(Azure.ResourceManager.Sql.Models.SqlMetricType?), Azure.ResourceManager.Sql.Models.QueryTimeGrainType? intervalType = default(Azure.ResourceManager.Sql.Models.QueryTimeGrainType?), System.DateTimeOffset? observationStartsOn = default(System.DateTimeOffset?), System.DateTimeOffset? observationEndsOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Sql.Models.QueryMetrics> queries = null) { throw null; }
         public static Azure.ResourceManager.Sql.Models.UpdateLongTermRetentionBackupContent UpdateLongTermRetentionBackupContent(Azure.ResourceManager.Sql.Models.SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default(Azure.ResourceManager.Sql.Models.SqlBackupStorageRedundancy?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.UpsertManagedServerOperationParameters UpsertManagedServerOperationParameters(string family = null, string tier = null, int? vCores = default(int?), int? storageSizeInGB = default(int?)) { throw null; }
         public static Azure.ResourceManager.Sql.Models.UpsertManagedServerOperationStep UpsertManagedServerOperationStep(System.DateTimeOffset? stepStartOn = default(System.DateTimeOffset?), System.DateTimeOffset? stepEndOn = default(System.DateTimeOffset?), string timeElapsed = null, int? order = default(int?), string name = null, Azure.ResourceManager.Sql.Models.UpsertManagedServerOperationStepStatus? status = default(Azure.ResourceManager.Sql.Models.UpsertManagedServerOperationStepStatus?)) { throw null; }
@@ -9861,26 +9861,6 @@ namespace Azure.ResourceManager.Sql.Models
         Azure.ResourceManager.Sql.Models.EndpointTrustedRootCertificateInfo System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.EndpointTrustedRootCertificateInfo>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.EndpointTrustedRootCertificateInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.EndpointTrustedRootCertificateInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ExecutionType : System.IEquatable<Azure.ResourceManager.Sql.Models.ExecutionType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ExecutionType(string value) { throw null; }
-        public static Azure.ResourceManager.Sql.Models.ExecutionType Aborted { get { throw null; } }
-        public static Azure.ResourceManager.Sql.Models.ExecutionType Any { get { throw null; } }
-        public static Azure.ResourceManager.Sql.Models.ExecutionType Exception { get { throw null; } }
-        public static Azure.ResourceManager.Sql.Models.ExecutionType Irregular { get { throw null; } }
-        public static Azure.ResourceManager.Sql.Models.ExecutionType Regular { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Sql.Models.ExecutionType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Sql.Models.ExecutionType left, Azure.ResourceManager.Sql.Models.ExecutionType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Sql.Models.ExecutionType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Sql.Models.ExecutionType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Sql.Models.ExecutionType left, Azure.ResourceManager.Sql.Models.ExecutionType right) { throw null; }
-        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ExternalAdminStatus : System.IEquatable<Azure.ResourceManager.Sql.Models.ExternalAdminStatus>
@@ -11789,27 +11769,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static bool operator !=(Azure.ResourceManager.Sql.Models.MaxSizeUnit left, Azure.ResourceManager.Sql.Models.MaxSizeUnit right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class MetricQuery : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.MetricQuery>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.MetricQuery>
-    {
-        internal MetricQuery() { }
-        public double? Avg { get { throw null; } }
-        public string DisplayName { get { throw null; } }
-        public double? Max { get { throw null; } }
-        public double? Min { get { throw null; } }
-        public string Name { get { throw null; } }
-        public double? Stdev { get { throw null; } }
-        public double? Sum { get { throw null; } }
-        public Azure.ResourceManager.Sql.Models.QueryMetricUnitType? Unit { get { throw null; } }
-        protected virtual Azure.ResourceManager.Sql.Models.MetricQuery JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Sql.Models.MetricQuery PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Sql.Models.MetricQuery System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.MetricQuery>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.MetricQuery>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Sql.Models.MetricQuery System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.MetricQuery>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.MetricQuery>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.MetricQuery>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class MinCapacityCapability : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.MinCapacityCapability>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.MinCapacityCapability>
     {
         internal MinCapacityCapability() { }
@@ -11968,6 +11927,26 @@ namespace Azure.ResourceManager.Sql.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.ProxyResourceWithWritableName>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.ProxyResourceWithWritableName>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct QueryExecutionType : System.IEquatable<Azure.ResourceManager.Sql.Models.QueryExecutionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public QueryExecutionType(string value) { throw null; }
+        public static Azure.ResourceManager.Sql.Models.QueryExecutionType Aborted { get { throw null; } }
+        public static Azure.ResourceManager.Sql.Models.QueryExecutionType Any { get { throw null; } }
+        public static Azure.ResourceManager.Sql.Models.QueryExecutionType Exception { get { throw null; } }
+        public static Azure.ResourceManager.Sql.Models.QueryExecutionType Irregular { get { throw null; } }
+        public static Azure.ResourceManager.Sql.Models.QueryExecutionType Regular { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Sql.Models.QueryExecutionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Sql.Models.QueryExecutionType left, Azure.ResourceManager.Sql.Models.QueryExecutionType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Sql.Models.QueryExecutionType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Sql.Models.QueryExecutionType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Sql.Models.QueryExecutionType left, Azure.ResourceManager.Sql.Models.QueryExecutionType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class QueryMetric : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.QueryMetric>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryMetric>
     {
         internal QueryMetric() { }
@@ -12007,7 +11986,7 @@ namespace Azure.ResourceManager.Sql.Models
         internal QueryMetricIntervalDetails() { }
         public int? ExecutionCount { get { throw null; } }
         public System.DateTimeOffset? IntervalStartsOn { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Sql.Models.QueryMetric> Metrics { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Sql.Models.QueryMetric> Metrics { get { throw null; } }
         protected virtual Azure.ResourceManager.Sql.Models.QueryMetricIntervalDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Sql.Models.QueryMetricIntervalDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -12043,7 +12022,7 @@ namespace Azure.ResourceManager.Sql.Models
     public partial class QueryMetrics : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.QueryMetrics>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryMetrics>
     {
         internal QueryMetrics() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Sql.Models.QueryMetricIntervalDetails> Intervals { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Sql.Models.QueryMetricIntervalDetails> Intervals { get { throw null; } }
         public long? QueryId { get { throw null; } }
         protected virtual Azure.ResourceManager.Sql.Models.QueryMetrics JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -12098,7 +12077,7 @@ namespace Azure.ResourceManager.Sql.Models
         public int? ExecutionCount { get { throw null; } }
         public System.DateTimeOffset? IntervalStartsOn { get { throw null; } }
         public Azure.ResourceManager.Sql.Models.QueryTimeGrainType? IntervalType { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Sql.Models.MetricQuery> Metrics { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric> Metrics { get { throw null; } }
         protected virtual Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -12108,6 +12087,27 @@ namespace Azure.ResourceManager.Sql.Models
         Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsDatabase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class QueryStatisticsMetric : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>
+    {
+        internal QueryStatisticsMetric() { }
+        public double? Avg { get { throw null; } }
+        public string DisplayName { get { throw null; } }
+        public double? Max { get { throw null; } }
+        public double? Min { get { throw null; } }
+        public string Name { get { throw null; } }
+        public double? Stdev { get { throw null; } }
+        public double? Sum { get { throw null; } }
+        public Azure.ResourceManager.Sql.Models.QueryMetricUnitType? Unit { get { throw null; } }
+        protected virtual Azure.ResourceManager.Sql.Models.QueryStatisticsMetric JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Sql.Models.QueryStatisticsMetric PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Sql.Models.QueryStatisticsMetric System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Sql.Models.QueryStatisticsMetric System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsMetric>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class QueryStatisticsProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Sql.Models.QueryStatisticsProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Sql.Models.QueryStatisticsProperties>
     {
@@ -12543,7 +12543,7 @@ namespace Azure.ResourceManager.Sql.Models
         public string Edition { get { throw null; } }
         public bool? IsZoneRedundant { get { throw null; } }
         public string ManagedInstanceName { get { throw null; } }
-        public int? ReservedStorageSizeGb { get { throw null; } }
+        public int? ReservedStorageSizeGB { get { throw null; } }
         public string ResourceGroupName { get { throw null; } }
         public string ServiceLevelObjective { get { throw null; } }
         public string State { get { throw null; } }
@@ -15203,7 +15203,7 @@ namespace Azure.ResourceManager.Sql.Models
     {
         internal TopQueriesDatabase() { }
         public Azure.ResourceManager.Sql.Models.AggregationFunctionType? AggregationFunction { get { throw null; } }
-        public Azure.ResourceManager.Sql.Models.ExecutionType? ExecutionType { get { throw null; } }
+        public Azure.ResourceManager.Sql.Models.QueryExecutionType? ExecutionType { get { throw null; } }
         public Azure.ResourceManager.Sql.Models.QueryTimeGrainType? IntervalType { get { throw null; } }
         public int? NumberOfTopQueries { get { throw null; } }
         public System.DateTimeOffset? ObservationEndsOn { get { throw null; } }

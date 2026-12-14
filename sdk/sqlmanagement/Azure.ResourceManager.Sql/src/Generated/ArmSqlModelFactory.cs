@@ -602,11 +602,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="executionCount"> Execution count of a query in this interval. </param>
         /// <param name="metrics"> List of metric objects for one interval. </param>
         /// <returns> A new <see cref="Models.QueryStatisticsDatabase"/> instance for mocking. </returns>
-        public static QueryStatisticsDatabase QueryStatisticsDatabase(QueryTimeGrainType? intervalType = default, DateTimeOffset? intervalStartsOn = default, int? executionCount = default, IEnumerable<MetricQuery> metrics = default)
+        public static QueryStatisticsDatabase QueryStatisticsDatabase(QueryTimeGrainType? intervalType = default, DateTimeOffset? intervalStartsOn = default, int? executionCount = default, IEnumerable<QueryStatisticsMetric> metrics = default)
         {
-            metrics ??= new ChangeTrackingList<MetricQuery>();
+            metrics ??= new ChangeTrackingList<QueryStatisticsMetric>();
 
-            return new QueryStatisticsDatabase(intervalType, intervalStartsOn, executionCount, (metrics ?? new ChangeTrackingList<MetricQuery>()).ToList(), default);
+            return new QueryStatisticsDatabase(intervalType, intervalStartsOn, executionCount, (metrics ?? new ChangeTrackingList<QueryStatisticsMetric>()).ToList(), default);
         }
 
         /// <summary> A query metric. </summary>
@@ -618,10 +618,10 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="avg"> Metric value when avg() aggregate function is used over the interval. </param>
         /// <param name="sum"> Metric value when sum() aggregate function is used over the interval. </param>
         /// <param name="stdev"> Metric value when stdev aggregate function is used over the interval. </param>
-        /// <returns> A new <see cref="Models.MetricQuery"/> instance for mocking. </returns>
-        public static MetricQuery MetricQuery(string name = default, string displayName = default, QueryMetricUnitType? unit = default, double? min = default, double? max = default, double? avg = default, double? sum = default, double? stdev = default)
+        /// <returns> A new <see cref="Models.QueryStatisticsMetric"/> instance for mocking. </returns>
+        public static QueryStatisticsMetric QueryStatisticsMetric(string name = default, string displayName = default, QueryMetricUnitType? unit = default, double? min = default, double? max = default, double? avg = default, double? sum = default, double? stdev = default)
         {
-            return new MetricQuery(
+            return new QueryStatisticsMetric(
                 name,
                 displayName,
                 unit,
@@ -3935,7 +3935,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="createdOn"> The creation time of the managed instance (ISO8601 format). </param>
         /// <param name="deletedOn"> The deletion time of the managed instance (ISO8601 format). </param>
         /// <param name="serviceLevelObjective"> The SLO of the managed instance. </param>
-        /// <param name="reservedStorageSizeGb"> The reserved storage size of the managed instance in gigabytes. </param>
+        /// <param name="reservedStorageSizeGB"> The reserved storage size of the managed instance in gigabytes. </param>
         /// <param name="resourceGroupName"> The name of the resource group that contained the managed instance. </param>
         /// <param name="edition"> The edition of the managed instance. </param>
         /// <param name="vCores"> The number of virtual cores provisioned for the managed instance. </param>
@@ -3945,14 +3945,14 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="versionEdition"> The SQL engine version edition of the managed instance. </param>
         /// <param name="state"> The customer-visible state of the dropped managed instance. </param>
         /// <returns> A new <see cref="Models.RestorableDroppedManagedInstanceProperties"/> instance for mocking. </returns>
-        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeGb = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? isZoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
+        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeGB = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? isZoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
         {
             return new RestorableDroppedManagedInstanceProperties(
                 managedInstanceName,
                 createdOn,
                 deletedOn,
                 serviceLevelObjective,
-                reservedStorageSizeGb,
+                reservedStorageSizeGB,
                 resourceGroupName,
                 edition,
                 vCores,
@@ -4309,19 +4309,19 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="serverProtectionBlockDropWhenImmutablePitrBackupInRetention">
+        /// <param name="blockDropWhenImmutablePitrBackupInRetention">
         /// Block server deletion while any live or dropped user database has immutable
         /// point-in-time restore backups within retention.
         /// </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceServerProtectionSettingsData"/> instance for mocking. </returns>
-        public static ManagedInstanceServerProtectionSettingsData ManagedInstanceServerProtectionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention = default)
+        public static ManagedInstanceServerProtectionSettingsData ManagedInstanceServerProtectionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention = default)
         {
             return new ManagedInstanceServerProtectionSettingsData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                new ServerProtectionSettingsProperties(serverProtectionBlockDropWhenImmutablePitrBackupInRetention, default),
+                new ServerProtectionSettingsProperties(blockDropWhenImmutablePitrBackupInRetention, default),
                 default);
         }
 
@@ -4888,19 +4888,19 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="serverProtectionBlockDropWhenImmutablePitrBackupInRetention">
+        /// <param name="blockDropWhenImmutablePitrBackupInRetention">
         /// Block server deletion while any live or dropped user database has immutable
         /// point-in-time restore backups within retention.
         /// </param>
         /// <returns> A new <see cref="Sql.ServerProtectionSettingsData"/> instance for mocking. </returns>
-        public static ServerProtectionSettingsData ServerProtectionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention = default)
+        public static ServerProtectionSettingsData ServerProtectionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BlockDropWhenImmutablePitrBackupInRetention blockDropWhenImmutablePitrBackupInRetention = default)
         {
             return new ServerProtectionSettingsData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                new ServerProtectionSettingsProperties(serverProtectionBlockDropWhenImmutablePitrBackupInRetention, default),
+                new ServerProtectionSettingsProperties(blockDropWhenImmutablePitrBackupInRetention, default),
                 default);
         }
 
@@ -5590,7 +5590,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="observationEndsOn"> The end time for the metric. </param>
         /// <param name="queries"> List of top resource consuming queries with appropriate metric data. </param>
         /// <returns> A new <see cref="Models.TopQueriesDatabase"/> instance for mocking. </returns>
-        public static TopQueriesDatabase TopQueriesDatabase(ResourceType? @type = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, ExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
+        public static TopQueriesDatabase TopQueriesDatabase(ResourceType? @type = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, QueryExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
         {
             queries ??= new ChangeTrackingList<QueryMetrics>();
 

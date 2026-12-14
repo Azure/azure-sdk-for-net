@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.Sql.Models
             {
                 writer.WritePropertyName("metrics"u8);
                 writer.WriteStartArray();
-                foreach (MetricQuery item in Metrics)
+                foreach (QueryStatisticsMetric item in Metrics)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.Sql.Models
             QueryTimeGrainType? intervalType = default;
             DateTimeOffset? intervalStartsOn = default;
             int? executionCount = default;
-            IList<MetricQuery> metrics = default;
+            IReadOnlyList<QueryStatisticsMetric> metrics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -181,10 +181,10 @@ namespace Azure.ResourceManager.Sql.Models
                     {
                         continue;
                     }
-                    List<MetricQuery> array = new List<MetricQuery>();
+                    List<QueryStatisticsMetric> array = new List<QueryStatisticsMetric>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricQuery.DeserializeMetricQuery(item, options));
+                        array.Add(QueryStatisticsMetric.DeserializeQueryStatisticsMetric(item, options));
                     }
                     metrics = array;
                     continue;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.Sql.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new QueryStatisticsDatabase(intervalType, intervalStartsOn, executionCount, metrics ?? new ChangeTrackingList<MetricQuery>(), additionalBinaryDataProperties);
+            return new QueryStatisticsDatabase(intervalType, intervalStartsOn, executionCount, metrics ?? new ChangeTrackingList<QueryStatisticsMetric>(), additionalBinaryDataProperties);
         }
     }
 }

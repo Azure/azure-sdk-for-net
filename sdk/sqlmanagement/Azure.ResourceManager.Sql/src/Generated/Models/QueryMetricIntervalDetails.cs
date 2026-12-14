@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="executionCount"> Execution count of a query in this interval. </param>
         /// <param name="metrics"> List of metric objects for this interval. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryMetricIntervalDetails(DateTimeOffset? intervalStartsOn, int? executionCount, IList<QueryMetric> metrics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryMetricIntervalDetails(DateTimeOffset? intervalStartsOn, int? executionCount, IReadOnlyList<QueryMetric> metrics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IntervalStartsOn = intervalStartsOn;
             ExecutionCount = executionCount;
@@ -43,9 +43,5 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> Execution count of a query in this interval. </summary>
         [WirePath("executionCount")]
         public int? ExecutionCount { get; }
-
-        /// <summary> List of metric objects for this interval. </summary>
-        [WirePath("metrics")]
-        public IList<QueryMetric> Metrics { get; }
     }
 }

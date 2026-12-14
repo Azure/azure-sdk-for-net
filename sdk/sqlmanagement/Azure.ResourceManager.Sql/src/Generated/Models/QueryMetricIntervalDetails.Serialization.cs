@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.Sql.Models
             }
             DateTimeOffset? intervalStartsOn = default;
             int? executionCount = default;
-            IList<QueryMetric> metrics = default;
+            IReadOnlyList<QueryMetric> metrics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="queryId"> Unique query id. </param>
         /// <param name="intervals"> List of intervals with appropriate metric data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryMetrics(long? queryId, IList<QueryMetricIntervalDetails> intervals, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryMetrics(long? queryId, IReadOnlyList<QueryMetricIntervalDetails> intervals, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             QueryId = queryId;
             Intervals = intervals;
@@ -37,9 +37,5 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> Unique query id. </summary>
         [WirePath("queryId")]
         public long? QueryId { get; }
-
-        /// <summary> List of intervals with appropriate metric data. </summary>
-        [WirePath("intervals")]
-        public IList<QueryMetricIntervalDetails> Intervals { get; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Sql;
 namespace Azure.ResourceManager.Sql.Models
 {
     /// <summary> Requested execution type of top queries. </summary>
-    public readonly partial struct ExecutionType : IEquatable<ExecutionType>
+    public readonly partial struct QueryExecutionType : IEquatable<QueryExecutionType>
     {
         private readonly string _value;
         /// <summary> Any execution type. </summary>
@@ -26,10 +26,10 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> Exception execution type. </summary>
         private const string ExceptionValue = "exception";
 
-        /// <summary> Initializes a new instance of <see cref="ExecutionType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="QueryExecutionType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ExecutionType(string value)
+        public QueryExecutionType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -37,44 +37,44 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> Any execution type. </summary>
-        public static ExecutionType Any { get; } = new ExecutionType(AnyValue);
+        public static QueryExecutionType Any { get; } = new QueryExecutionType(AnyValue);
 
         /// <summary> Regular execution type. </summary>
-        public static ExecutionType Regular { get; } = new ExecutionType(RegularValue);
+        public static QueryExecutionType Regular { get; } = new QueryExecutionType(RegularValue);
 
         /// <summary> Irregular execution type. </summary>
-        public static ExecutionType Irregular { get; } = new ExecutionType(IrregularValue);
+        public static QueryExecutionType Irregular { get; } = new QueryExecutionType(IrregularValue);
 
         /// <summary> Aborted execution type. </summary>
-        public static ExecutionType Aborted { get; } = new ExecutionType(AbortedValue);
+        public static QueryExecutionType Aborted { get; } = new QueryExecutionType(AbortedValue);
 
         /// <summary> Exception execution type. </summary>
-        public static ExecutionType Exception { get; } = new ExecutionType(ExceptionValue);
+        public static QueryExecutionType Exception { get; } = new QueryExecutionType(ExceptionValue);
 
-        /// <summary> Determines if two <see cref="ExecutionType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="QueryExecutionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ExecutionType left, ExecutionType right) => left.Equals(right);
+        public static bool operator ==(QueryExecutionType left, QueryExecutionType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ExecutionType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="QueryExecutionType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ExecutionType left, ExecutionType right) => !left.Equals(right);
+        public static bool operator !=(QueryExecutionType left, QueryExecutionType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ExecutionType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="QueryExecutionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExecutionType(string value) => new ExecutionType(value);
+        public static implicit operator QueryExecutionType(string value) => new QueryExecutionType(value);
 
-        /// <summary> Converts a string to a <see cref="ExecutionType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="QueryExecutionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExecutionType?(string value) => value == null ? (ExecutionType?)null : new ExecutionType(value);
+        public static implicit operator QueryExecutionType?(string value) => value == null ? (QueryExecutionType?)null : new QueryExecutionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ExecutionType other && Equals(other);
+        public override bool Equals(object obj) => obj is QueryExecutionType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ExecutionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(QueryExecutionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

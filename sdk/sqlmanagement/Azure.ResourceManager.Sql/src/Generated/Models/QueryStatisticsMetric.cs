@@ -12,17 +12,17 @@ using Azure.ResourceManager.Sql;
 namespace Azure.ResourceManager.Sql.Models
 {
     /// <summary> A query metric. </summary>
-    public partial class MetricQuery
+    public partial class QueryStatisticsMetric
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MetricQuery"/>. </summary>
-        internal MetricQuery()
+        /// <summary> Initializes a new instance of <see cref="QueryStatisticsMetric"/>. </summary>
+        internal QueryStatisticsMetric()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="MetricQuery"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="QueryStatisticsMetric"/>. </summary>
         /// <param name="name"> The name information for the metric. </param>
         /// <param name="displayName"> The UI appropriate name for the metric. </param>
         /// <param name="unit"> The unit of the metric. </param>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="sum"> Metric value when sum() aggregate function is used over the interval. </param>
         /// <param name="stdev"> Metric value when stdev aggregate function is used over the interval. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MetricQuery(string name, string displayName, QueryMetricUnitType? unit, double? min, double? max, double? avg, double? sum, double? stdev, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryStatisticsMetric(string name, string displayName, QueryMetricUnitType? unit, double? min, double? max, double? avg, double? sum, double? stdev, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             DisplayName = displayName;

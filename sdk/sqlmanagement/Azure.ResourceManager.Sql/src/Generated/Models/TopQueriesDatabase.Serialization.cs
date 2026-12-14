@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Sql.Models
             ResourceType? @type = default;
             int? numberOfTopQueries = default;
             AggregationFunctionType? aggregationFunction = default;
-            ExecutionType? executionType = default;
+            QueryExecutionType? executionType = default;
             SqlMetricType? observedMetric = default;
             QueryTimeGrainType? intervalType = default;
             DateTimeOffset? observationStartsOn = default;
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Sql.Models
                     {
                         continue;
                     }
-                    executionType = new ExecutionType(prop.Value.GetString());
+                    executionType = new QueryExecutionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("observedMetric"u8))

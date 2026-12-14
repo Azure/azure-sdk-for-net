@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Sql.Models
                 return null;
             }
             long? queryId = default;
-            IList<QueryMetricIntervalDetails> intervals = default;
+            IReadOnlyList<QueryMetricIntervalDetails> intervals = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {

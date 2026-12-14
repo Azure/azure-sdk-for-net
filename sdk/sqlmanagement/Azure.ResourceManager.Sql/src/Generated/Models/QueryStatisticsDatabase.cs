@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> Initializes a new instance of <see cref="QueryStatisticsDatabase"/>. </summary>
         internal QueryStatisticsDatabase()
         {
-            Metrics = new ChangeTrackingList<MetricQuery>();
+            Metrics = new ChangeTrackingList<QueryStatisticsMetric>();
         }
 
         /// <summary> Initializes a new instance of <see cref="QueryStatisticsDatabase"/>. </summary>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="executionCount"> Execution count of a query in this interval. </param>
         /// <param name="metrics"> List of metric objects for one interval. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryStatisticsDatabase(QueryTimeGrainType? intervalType, DateTimeOffset? intervalStartsOn, int? executionCount, IList<MetricQuery> metrics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryStatisticsDatabase(QueryTimeGrainType? intervalType, DateTimeOffset? intervalStartsOn, int? executionCount, IReadOnlyList<QueryStatisticsMetric> metrics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IntervalType = intervalType;
             IntervalStartsOn = intervalStartsOn;
@@ -49,9 +49,5 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> Execution count of a query in this interval. </summary>
         [WirePath("executionCount")]
         public int? ExecutionCount { get; }
-
-        /// <summary> List of metric objects for one interval. </summary>
-        [WirePath("metrics")]
-        public IList<MetricQuery> Metrics { get; }
     }
 }

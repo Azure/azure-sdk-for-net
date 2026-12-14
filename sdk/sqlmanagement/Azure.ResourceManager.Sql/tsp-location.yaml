@@ -1,5 +1,5 @@
 directory: specification/sql/resource-manager/Microsoft.Sql/SQL
-commit: 8de33028ed04b1c545105345813521297d167562
+commit: 8795f64f80ed6f10f6eeddf183c731a851594e58
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
