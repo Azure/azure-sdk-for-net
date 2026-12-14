@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.Analytics.Defender.Easm
 {
-    /// <summary> Paged collection of DiscoGroup items. </summary>
-    internal partial class PagedDiscoGroup : IJsonModel<PagedDiscoGroup>
+    /// <summary> Paged collection of Policy items. </summary>
+    internal partial class PagedEasmPolicy : IJsonModel<PagedEasmPolicy>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedDiscoGroup"/> for deserialization. </summary>
-        internal PagedDiscoGroup()
+        /// <summary> Initializes a new instance of <see cref="PagedEasmPolicy"/> for deserialization. </summary>
+        internal PagedEasmPolicy()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedDiscoGroup PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedEasmPolicy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoGroup>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedEasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedDiscoGroup(document.RootElement, options);
+                        return DeserializePagedEasmPolicy(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedDiscoGroup)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedEasmPolicy)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoGroup>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedEasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAnalyticsDefenderEasmContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedDiscoGroup)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedEasmPolicy)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedDiscoGroup>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedEasmPolicy>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDiscoGroup IPersistableModel<PagedDiscoGroup>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedEasmPolicy IPersistableModel<PagedEasmPolicy>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedDiscoGroup>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedEasmPolicy>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoGroup"/> from. </param>
-        public static explicit operator PagedDiscoGroup(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedEasmPolicy"/> from. </param>
+        public static explicit operator PagedEasmPolicy(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedDiscoGroup(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedEasmPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedDiscoGroup>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedEasmPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoGroup>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedEasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedDiscoGroup)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedEasmPolicy)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DiscoveryGroup item in Value)
+            foreach (EasmPolicy item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -122,30 +122,30 @@ namespace Azure.Analytics.Defender.Easm
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDiscoGroup IJsonModel<PagedDiscoGroup>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedEasmPolicy IJsonModel<PagedEasmPolicy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedDiscoGroup JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedEasmPolicy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoGroup>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedEasmPolicy>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedDiscoGroup)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedEasmPolicy)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedDiscoGroup(document.RootElement, options);
+            return DeserializePagedEasmPolicy(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedDiscoGroup DeserializePagedDiscoGroup(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedEasmPolicy DeserializePagedEasmPolicy(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<DiscoveryGroup> value = default;
+            IList<EasmPolicy> value = default;
             Uri nextLink = default;
             long? totalElements = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -153,10 +153,10 @@ namespace Azure.Analytics.Defender.Easm
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DiscoveryGroup> array = new List<DiscoveryGroup>();
+                    List<EasmPolicy> array = new List<EasmPolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryGroup.DeserializeDiscoveryGroup(item, options));
+                        array.Add(EasmPolicy.DeserializeEasmPolicy(item, options));
                     }
                     value = array;
                     continue;
@@ -184,7 +184,7 @@ namespace Azure.Analytics.Defender.Easm
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedDiscoGroup(value ?? new ChangeTrackingList<DiscoveryGroup>(), nextLink, totalElements, additionalBinaryDataProperties);
+            return new PagedEasmPolicy(value ?? new ChangeTrackingList<EasmPolicy>(), nextLink, totalElements, additionalBinaryDataProperties);
         }
     }
 }
