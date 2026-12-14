@@ -1,7 +1,9 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.ClientModel.Primitives;
 using System.Linq;
+using System.Text.Json;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using NUnit.Framework;
@@ -87,8 +89,54 @@ namespace Azure.Search.Documents.Tests
             Assert.AreEqual(PermissionFilter.GroupIds, field.PermissionFilter);
         }
 
+        [Test]
+        public void SimpleFieldWithoutPermissionFilterDoesNotSerializeIt()
+        {
+            SearchField simple = new SimpleField("simple", SearchFieldDataType.String);
+            SearchField searchable = new SearchableField("searchable");
+
+            Assert.IsFalse(Serialize(simple).RootElement.TryGetProperty("permissionFilter", out _));
+            Assert.IsFalse(Serialize(searchable).RootElement.TryGetProperty("permissionFilter", out _));
+        }
+
+        [Test]
+        public void SimpleFieldWithPermissionFilterSerializesIt()
+        {
+            SearchField field = new SimpleField("myField", SearchFieldDataType.String)
+            {
+                PermissionFilter = PermissionFilter.UserIds
+            };
+
+            Assert.AreEqual("userIds", Serialize(field).RootElement.GetProperty("permissionFilter").GetString());
+        }
+
+        [Test]
+        public void FieldBuilderDoesNotSerializePermissionFilterWhenNotSet()
+        {
+            var fields = new FieldBuilder().Build(typeof(MixedPermissionDocument)).ToDictionary(field => field.Name);
+
+            Assert.IsFalse(Serialize(fields["Id"]).RootElement.TryGetProperty("permissionFilter", out _));
+            Assert.IsFalse(Serialize(fields["Title"]).RootElement.TryGetProperty("permissionFilter", out _));
+            Assert.AreEqual("groupIds", Serialize(fields["GroupIds"]).RootElement.GetProperty("permissionFilter").GetString());
+        }
+
+        private static JsonDocument Serialize(SearchField field) =>
+            JsonDocument.Parse(ModelReaderWriter.Write(field, new ModelReaderWriterOptions("W")));
+
         private class PermissionFilteredDocument
         {
+            [SimpleField(PermissionFilter = "groupIds")]
+            public string GroupIds { get; set; }
+        }
+
+        private class MixedPermissionDocument
+        {
+            [SimpleField(IsKey = true)]
+            public string Id { get; set; }
+
+            [SearchableField]
+            public string Title { get; set; }
+
             [SimpleField(PermissionFilter = "groupIds")]
             public string GroupIds { get; set; }
         }
