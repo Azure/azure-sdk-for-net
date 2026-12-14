@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
-using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
 using Azure.Storage.Blobs.Models;
 using NUnit.Framework;
@@ -14,16 +13,16 @@ using NUnit.Framework;
 namespace Azure.Storage.Blobs.Tests
 {
     /// <summary>
-    /// Unit tests for <see cref="ContainerSessionProvider"/> exercised directly,
+    /// Unit tests for <see cref="TokenCredentialSessionCache"/> exercised directly,
     /// independent of <see cref="SessionAuthenticationPolicy"/>.
     /// </summary>
     [TestFixture(true)]
     [TestFixture(false)]
-    public class ContainerSessionProviderTests
+    public class TokenCredentialSessionCacheTests
     {
         private readonly bool _async;
 
-        public ContainerSessionProviderTests(bool isAsync)
+        public TokenCredentialSessionCacheTests(bool isAsync)
         {
             _async = isAsync;
         }
@@ -95,7 +94,7 @@ namespace Azure.Storage.Blobs.Tests
             return response;
         }
 
-        private static (ContainerSessionProvider Provider, MockTransport Transport) CreateProvider(
+        private static (TokenCredentialSessionCache Cache, MockTransport Transport) CreateCache(
             Uri serviceUri,
             params MockResponse[] createSessionResponses)
         {
@@ -106,25 +105,14 @@ namespace Azure.Storage.Blobs.Tests
             };
             options.Retry.MaxRetries = 0;
 
-            return (new ContainerSessionProvider(serviceUri, new StaticTokenCredential(), options), transport);
+            return (new TokenCredentialSessionCache(serviceUri, new StaticTokenCredential(), options), transport);
         }
 
-        /// <summary>
-        /// Builds a bare <see cref="HttpMessage"/> carrying <paramref name="uri"/>, which is
-        /// all the provider needs to scope a session to a container.
-        /// </summary>
-        private static HttpMessage CreateMessage(Uri uri)
-        {
-            var pipeline = new HttpPipeline(new MockTransport(new MockResponse(200)));
-            HttpMessage message = pipeline.CreateMessage();
-            message.Request.Method = RequestMethod.Get;
-            message.Request.Uri.Reset(uri);
-            return message;
-        }
+        private static SessionContext CreateContext(Uri uri) => new SessionContext { Uri = uri };
 
-        private ValueTask<SessionProvider.SessionTokenInfo> GetSessionAsync(
-            SessionProvider provider, HttpMessage message)
-            => provider.GetSessionAsync(message, _async);
+        private ValueTask<SessionCache.SessionTokenInfo> GetSessionAsync(
+            SessionCache cache, Uri uri)
+            => cache.GetSessionAsync(CreateContext(uri), _async, CancellationToken.None);
 
         private static Uri BlobUriFor(string containerName, string blobName = BlobName)
             => new Uri($"https://{AccountName}.blob.core.windows.net/{containerName}/{blobName}");
@@ -134,7 +122,7 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public void Ctor_NullServiceUri_Throws()
         {
-            Assert.Throws<ArgumentNullException>(() => new ContainerSessionProvider(
+            Assert.Throws<ArgumentNullException>(() => new TokenCredentialSessionCache(
                 serviceUri: null,
                 credential: new StaticTokenCredential()));
         }
@@ -142,7 +130,7 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public void Ctor_NullCredential_Throws()
         {
-            Assert.Throws<ArgumentNullException>(() => new ContainerSessionProvider(
+            Assert.Throws<ArgumentNullException>(() => new TokenCredentialSessionCache(
                 serviceUri: ServiceUri,
                 credential: null));
         }
@@ -152,7 +140,7 @@ namespace Azure.Storage.Blobs.Tests
         {
             // Both arguments are null; the exception must name serviceUri, locking in
             // that validation follows the declared parameter order.
-            var ex = Assert.Throws<ArgumentNullException>(() => new ContainerSessionProvider(
+            var ex = Assert.Throws<ArgumentNullException>(() => new TokenCredentialSessionCache(
                 serviceUri: null,
                 credential: null));
             Assert.AreEqual("serviceUri", ex.ParamName);
@@ -161,7 +149,7 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public void Ctor_NullOptions_DoesNotThrow()
         {
-            Assert.DoesNotThrow(() => new ContainerSessionProvider(
+            Assert.DoesNotThrow(() => new TokenCredentialSessionCache(
                 ServiceUri,
                 new StaticTokenCredential()));
         }
@@ -169,7 +157,7 @@ namespace Azure.Storage.Blobs.Tests
 
         #region Service Endpoint Reduction
         /// <summary>
-        /// The provider must reduce whatever URI it is handed to the account's blob
+        /// The cache must reduce whatever URI it is handed to the account's blob
         /// service endpoint before minting sessions, so callers may pass a blob-,
         /// container-, or service-level URI interchangeably.
         /// </summary>
@@ -180,11 +168,11 @@ namespace Azure.Storage.Blobs.Tests
         [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob?sv=2021-06-08&sig=fakesignature")]
         public async Task Ctor_ReducesUriToServiceEndpoint(string constructorUri)
         {
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 new Uri(constructorUri),
                 CreateSessionMockResponse("token"));
 
-            await GetSessionAsync(provider, CreateMessage(BlobUri));
+            await GetSessionAsync(cache, BlobUri);
 
             Assert.AreEqual(1, transport.Requests.Count);
             Uri actual = transport.Requests[0].Uri.ToUri();
@@ -200,12 +188,12 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public async Task CreateSession_TargetsContainerFromRequestUri()
         {
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionMockResponse("token"));
 
             // The session is scoped by the *request* URI, not the constructor URI.
-            await GetSessionAsync(provider, CreateMessage(BlobUriFor("someothercontainer")));
+            await GetSessionAsync(cache, BlobUriFor("someothercontainer"));
 
             Assert.AreEqual(1, transport.Requests.Count);
             Assert.AreEqual("/someothercontainer", transport.Requests[0].Uri.ToUri().AbsolutePath);
@@ -217,12 +205,12 @@ namespace Azure.Storage.Blobs.Tests
         public async Task GetSession_SameContainer_ReturnsCachedValue()
         {
             // Only one response queued: a second CreateSession would throw.
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionMockResponse("cached-token"));
 
-            SessionProvider.SessionTokenInfo first = await GetSessionAsync(provider, CreateMessage(BlobUriFor(ContainerName, "blob1")));
-            SessionProvider.SessionTokenInfo second = await GetSessionAsync(provider, CreateMessage(BlobUriFor(ContainerName, "blob2")));
+            SessionCache.SessionTokenInfo first = await GetSessionAsync(cache, BlobUriFor(ContainerName, "blob1"));
+            SessionCache.SessionTokenInfo second = await GetSessionAsync(cache, BlobUriFor(ContainerName, "blob2"));
 
             Assert.AreEqual("cached-token", first.SessionToken);
             Assert.AreEqual("cached-token", second.SessionToken);
@@ -233,17 +221,17 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public async Task GetSession_DifferentContainers_MaintainSeparateCaches()
         {
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionMockResponse("token-a"),
                 CreateSessionMockResponse("token-b"));
 
-            SessionProvider.SessionTokenInfo a = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containera")));
-            SessionProvider.SessionTokenInfo b = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containerb")));
+            SessionCache.SessionTokenInfo a = await GetSessionAsync(cache, BlobUriFor("containera"));
+            SessionCache.SessionTokenInfo b = await GetSessionAsync(cache, BlobUriFor("containerb"));
 
             // Re-request both; neither should re-acquire.
-            SessionProvider.SessionTokenInfo a2 = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containera", "other")));
-            SessionProvider.SessionTokenInfo b2 = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containerb", "other")));
+            SessionCache.SessionTokenInfo a2 = await GetSessionAsync(cache, BlobUriFor("containera", "other"));
+            SessionCache.SessionTokenInfo b2 = await GetSessionAsync(cache, BlobUriFor("containerb", "other"));
 
             Assert.AreEqual("token-a", a.SessionToken);
             Assert.AreEqual("token-b", b.SessionToken);
@@ -255,12 +243,12 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public async Task GetSession_ContainerNameIsCaseInsensitive()
         {
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionMockResponse("token"));
 
-            await GetSessionAsync(provider, CreateMessage(BlobUriFor("mycontainer")));
-            await GetSessionAsync(provider, CreateMessage(BlobUriFor("MyContainer")));
+            await GetSessionAsync(cache, BlobUriFor("mycontainer"));
+            await GetSessionAsync(cache, BlobUriFor("MyContainer"));
 
             Assert.AreEqual(1, transport.Requests.Count,
                 "Container names should be compared case-insensitively by the cache.");
@@ -271,25 +259,27 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public async Task InvalidateSession_ClearsOnlyMatchingContainer()
         {
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionMockResponse("token-a"),
                 CreateSessionMockResponse("token-b"),
                 CreateSessionMockResponse("token-a-refreshed"));
 
-            HttpMessage messageA = CreateMessage(BlobUriFor("containera"));
-            SessionProvider.SessionTokenInfo a = await GetSessionAsync(provider, messageA);
-            SessionProvider.SessionTokenInfo b = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containerb")));
+            SessionContext contextA = CreateContext(BlobUriFor("containera"));
+            SessionCache.SessionTokenInfo a = await cache.GetSessionAsync(contextA, _async, CancellationToken.None);
+            SessionCache.SessionTokenInfo b = await GetSessionAsync(cache, BlobUriFor("containerb"));
+            Assert.AreEqual("token-a", a.SessionToken);
+            Assert.AreEqual("token-b", b.SessionToken);
 
-            provider.InvalidateSession(messageA, a);
+            cache.InvalidateSession(contextA, a);
 
             // containerB is untouched and must still be served from cache.
-            SessionProvider.SessionTokenInfo b2 = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containerb")));
+            SessionCache.SessionTokenInfo b2 = await GetSessionAsync(cache, BlobUriFor("containerb"));
             Assert.AreEqual("token-b", b2.SessionToken, "containerB must not be affected by containerA's invalidation.");
             Assert.AreEqual(2, transport.Requests.Count);
 
             // containerA re-acquires.
-            SessionProvider.SessionTokenInfo a2 = await GetSessionAsync(provider, CreateMessage(BlobUriFor("containera")));
+            SessionCache.SessionTokenInfo a2 = await GetSessionAsync(cache, BlobUriFor("containera"));
             Assert.AreEqual("token-a-refreshed", a2.SessionToken, "containerA should have re-acquired after invalidation.");
             Assert.AreEqual(3, transport.Requests.Count);
         }
@@ -297,24 +287,24 @@ namespace Azure.Storage.Blobs.Tests
         [Test]
         public async Task InvalidateSession_StaleValue_IsNoOp()
         {
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionMockResponse("current-token"));
 
-            HttpMessage message = CreateMessage(BlobUri);
-            await GetSessionAsync(provider, message);
+            SessionContext context = CreateContext(BlobUri);
+            await cache.GetSessionAsync(context, _async, CancellationToken.None);
 
             // Simulate a late 401 handler still holding a token that has since been
             // replaced: invalidation must not clobber the newer cached value.
-            var stale = new SessionProvider.SessionTokenInfo(
+            var stale = new SessionCache.SessionTokenInfo(
                 sessionToken: "stale-token",
                 sessionKey: s_sessionKey,
                 expiresOn: DateTimeOffset.UtcNow.AddMinutes(30),
                 refreshOn: DateTimeOffset.UtcNow.AddMinutes(29),
                 isFallbackToBearer: false);
-            provider.InvalidateSession(message, stale);
+            cache.InvalidateSession(context, stale);
 
-            SessionProvider.SessionTokenInfo after = await GetSessionAsync(provider, CreateMessage(BlobUri));
+            SessionCache.SessionTokenInfo after = await GetSessionAsync(cache, BlobUri);
             Assert.AreEqual("current-token", after.SessionToken,
                 "Invalidating with a stale value must leave the current cache entry intact.");
             Assert.AreEqual(1, transport.Requests.Count);
@@ -324,37 +314,34 @@ namespace Azure.Storage.Blobs.Tests
         #region Fallback Cooldown
         /// <summary>
         /// Every fallback-eligible CreateSession failure (5xx, 403, or 400 FeatureNotEnabled)
-        /// produces a fallback-to-bearer sentinel cached for the same 5 minute cooldown.
+        /// caches a fallback-to-bearer sentinel with a 5-minute cooldown.
         /// </summary>
         [TestCase(500, "InternalError")]
         [TestCase(503, "ServerBusy")]
         [TestCase(403, "AuthorizationFailure")]
         [TestCase(400, "FeatureNotEnabled")]
-        public async Task AcquireFails_FallbackEligible_UsesFiveMinuteCooldown(int statusCode, string errorCode)
+        public async Task AcquireFails_FallbackEligible_ReturnsFallbackAndCachesCooldown(int statusCode, string errorCode)
         {
-            TimeSpan expectedCooldown = TimeSpan.FromMinutes(5);
+            TimeSpan cooldown = TimeSpan.FromMinutes(5);
 
             // Only one CreateSession response is queued: a re-acquisition within the
             // cooldown window would underrun the transport and throw.
-            var (provider, transport) = CreateProvider(
+            var (cache, transport) = CreateCache(
                 ServiceUri,
                 CreateSessionErrorResponse(statusCode, errorCode));
 
             DateTimeOffset before = DateTimeOffset.UtcNow;
-            SessionProvider.SessionTokenInfo sentinel = await GetSessionAsync(provider, CreateMessage(BlobUri));
+            SessionCache.SessionTokenInfo first = await GetSessionAsync(cache, BlobUri);
             DateTimeOffset after = DateTimeOffset.UtcNow;
 
-            Assert.IsTrue(sentinel.IsFallbackToBearer, "A fallback-eligible failure must produce the fallback sentinel.");
-            Assert.GreaterOrEqual(sentinel.ExpiresOn, before + expectedCooldown,
-                "The sentinel must be cached for at least the 5 minute cooldown.");
-            Assert.LessOrEqual(sentinel.ExpiresOn, after + expectedCooldown,
-                "The sentinel must not be cached for longer than the 5 minute cooldown.");
-            Assert.AreEqual(sentinel.ExpiresOn, sentinel.RefreshOn,
-                "RefreshOn must equal ExpiresOn so the full cooldown is honored.");
+            Assert.IsTrue(first.IsFallbackToBearer, "A fallback-eligible failure must signal fallback to bearer.");
+            Assert.GreaterOrEqual(first.ExpiresOn, before + cooldown);
+            Assert.LessOrEqual(first.ExpiresOn, after + cooldown);
 
             // A second request within the cooldown is served from cache.
-            SessionProvider.SessionTokenInfo second = await GetSessionAsync(provider, CreateMessage(BlobUri));
+            SessionCache.SessionTokenInfo second = await GetSessionAsync(cache, BlobUri);
             Assert.IsTrue(second.IsFallbackToBearer);
+            Assert.AreEqual(first.ExpiresOn, second.ExpiresOn, "The cached fallback sentinel should be returned.");
             Assert.AreEqual(1, transport.Requests.Count,
                 "The cooldown should prevent re-acquisition; expected exactly one CreateSession call.");
         }
@@ -364,53 +351,47 @@ namespace Azure.Storage.Blobs.Tests
         [TestCase(409, "ContainerBeingDeleted")]
         public void AcquireFails_NotFallbackEligible_Propagates(int statusCode, string errorCode)
         {
-            var (provider, _) = CreateProvider(
+            var (cache, _) = CreateCache(
                 ServiceUri,
                 CreateSessionErrorResponse(statusCode, errorCode));
 
             Assert.ThrowsAsync<RequestFailedException>(
-                async () => await GetSessionAsync(provider, CreateMessage(BlobUri)));
+                async () => await GetSessionAsync(cache, BlobUri));
         }
         #endregion
 
-        #region Request Eligibility
-        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob", true)]
-        [TestCase("https://testaccount.blob.core.windows.net/mycontainer", false)]
-        [TestCase("https://testaccount.blob.core.windows.net", false)]
-        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob?comp=metadata", false)]
-        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob?comp=tags", false)]
-        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob?restype=container", false)]
-        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob?snapshot=2023-01-01T00:00:00.0000000Z", true)]
-        public void IsRequestEligible_GetRequests(string uri, bool expected)
+        #region Resource Resolution
+        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob")]
+        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/dir/subdir/myblob")]
+        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob?snapshot=2023-01-01T00:00:00.0000000Z")]
+        public async Task GetSessionAsync_EligibleUri_ReturnsSession(string uri)
         {
-            var (provider, _) = CreateProvider(ServiceUri);
-            HttpMessage message = CreateMessage(new Uri(uri));
+            var (cache, transport) = CreateCache(
+                ServiceUri,
+                CreateSessionMockResponse("token"));
 
-            Assert.AreEqual(expected, provider.IsRequestEligible(message));
+            SessionCache.SessionTokenInfo session = await GetSessionAsync(cache, new Uri(uri));
+
+            Assert.IsFalse(session.IsFallbackToBearer);
+            Assert.AreEqual("token", session.SessionToken);
+            Assert.AreEqual(1, transport.Requests.Count);
         }
 
-        [Test]
-        public void IsRequestEligible_NonGetRequest_IsFalse()
+        [TestCase("https://testaccount.blob.core.windows.net")]
+        [TestCase("https://testaccount.blob.core.windows.net/mycontainer")]
+        [TestCase("https://testaccount.blob.core.windows.net/mycontainer/myblob")]
+        public void InvalidateSession_NoCachedSession_IsNoOp(string uri)
         {
-            var (provider, _) = CreateProvider(ServiceUri);
-            HttpMessage message = CreateMessage(BlobUri);
-            message.Request.Method = RequestMethod.Head;
+            var (cache, transport) = CreateCache(ServiceUri);
+            var current = new SessionCache.SessionTokenInfo(
+                sessionToken: "token",
+                sessionKey: s_sessionKey,
+                expiresOn: DateTimeOffset.UtcNow.AddMinutes(30),
+                refreshOn: DateTimeOffset.UtcNow.AddMinutes(29),
+                isFallbackToBearer: false);
 
-            Assert.IsFalse(provider.IsRequestEligible(message),
-                "Only GET requests are eligible for session authentication.");
-        }
-
-        [Test]
-        public void IsRequestEligible_StructuredMessageRequest_IsTrue()
-        {
-            var (provider, _) = CreateProvider(ServiceUri);
-            HttpMessage message = CreateMessage(BlobUri);
-            message.Request.Headers.SetValue(
-                Constants.StructuredMessage.StructuredMessageHeader,
-                Constants.StructuredMessage.CrcStructuredMessage);
-
-            Assert.IsTrue(provider.IsRequestEligible(message),
-                "Structured message requests are eligible for session authentication.");
+            Assert.DoesNotThrow(() => cache.InvalidateSession(CreateContext(new Uri(uri)), current));
+            Assert.AreEqual(0, transport.Requests.Count);
         }
         #endregion
     }

@@ -13,9 +13,9 @@ using Azure.Storage;
 namespace Azure.Storage.Blobs.Models
 {
     /// <summary>
-    /// A <see cref="SessionProvider"/> that mints session tokens using a
-    /// <see cref="TokenCredential"/> (OAuth/bearer) and caches them per container.
-    /// This provider is for <see cref="TokenCredential"/> authentication only; clients
+    /// A <see cref="SessionCache"/> that acquires session tokens using a
+    /// <see cref="TokenCredential"/> and stores them per container.
+    /// This cache is for <see cref="TokenCredential"/> authentication only; clients
     /// using shared key or SAS credentials do not use it.
     /// <para>
     /// The service URI passed to the constructor is expected to be a
@@ -23,7 +23,7 @@ namespace Azure.Storage.Blobs.Models
     /// session creation uses the blob Create Session API.
     /// </para>
     /// </summary>
-    public class ContainerSessionProvider : SessionProvider
+    public class TokenCredentialSessionCache : SessionCache
     {
         /// <summary>
         /// Buffer before the session's expiry at which a proactive background refresh is initiated.
@@ -51,25 +51,25 @@ namespace Azure.Storage.Blobs.Models
             = new ConcurrentDictionary<string, AutoRefreshingCache<SessionTokenInfo>>(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
-        /// The single, session-free <see cref="BlobServiceClient"/> used to mint sessions.
-        /// Built once (thread-safe) on first use and reused for the provider's lifetime.
+        /// The single, session-free <see cref="BlobServiceClient"/> used to acquire sessions.
+        /// Built once (thread-safe) on first use and reused for the cache's lifetime.
         /// </summary>
         private readonly Lazy<BlobServiceClient> _serviceClient;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ContainerSessionProvider"/> class.
+        /// Initializes a new instance of the <see cref="TokenCredentialSessionCache"/> class.
         /// </summary>
         /// <param name="serviceUri">
         /// A <see cref="Uri"/> belonging to the target storage account.
         /// The URI is reduced to the account's blob service endpoint, following
         /// this format: <c>https://{account}.blob.core.windows.net</c>.
         /// </param>
-        /// <param name="credential">The token credential used to mint sessions.</param>
+        /// <param name="credential">The token credential used to acquire sessions.</param>
         /// <param name="options">
         /// Optional client options applied to the internal <see cref="BlobServiceClient"/>
         /// used to issue Create Session requests. When null, default options are used.
         /// </param>
-        public ContainerSessionProvider(Uri serviceUri, TokenCredential credential, BlobClientOptions options = null)
+        public TokenCredentialSessionCache(Uri serviceUri, TokenCredential credential, BlobClientOptions options = null)
         {
             if (serviceUri == null)
             {
@@ -87,14 +87,14 @@ namespace Azure.Storage.Blobs.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ContainerSessionProvider"/> class
+        /// Initializes a new instance of the <see cref="TokenCredentialSessionCache"/> class
         /// around an already-configured <see cref="BlobServiceClient"/>.
         /// <para>
         /// Used by callers that have already built a pipeline carrying their policies,
         /// transport, and retry settings, so Create Session requests honor the same configurations.
         /// </para>
         /// </summary>
-        internal ContainerSessionProvider(Func<BlobServiceClient> serviceClientFactory)
+        internal TokenCredentialSessionCache(Func<BlobServiceClient> serviceClientFactory)
         {
             if (serviceClientFactory == null)
             {
@@ -107,48 +107,21 @@ namespace Azure.Storage.Blobs.Models
         }
 
         /// <inheritdoc />
-        internal override ValueTask<SessionTokenInfo> GetSessionAsync(HttpMessage message, bool async)
-            => GetOrCreateCache(GetContainerName(message)).GetAsync(async, message.CancellationToken);
-
-        /// <inheritdoc />
-        internal override void InvalidateSession(HttpMessage message, SessionTokenInfo current)
-            => GetOrCreateCache(GetContainerName(message)).InvalidateIfCurrent(current);
-
-        /// <inheritdoc />
-        internal override bool IsRequestEligible(HttpMessage message)
+        internal override ValueTask<SessionTokenInfo> GetSessionAsync(
+            SessionContext context, bool async, CancellationToken cancellationToken)
         {
-            // Only GET blob requests are eligible for session tokens.
-            if (message.Request.Method != RequestMethod.Get)
+            string containerName = new BlobUriBuilder(context.Uri).BlobContainerName;
+            return GetOrCreateCache(containerName).GetAsync(async, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        internal override void InvalidateSession(SessionContext context, SessionTokenInfo current)
+        {
+            string containerName = new BlobUriBuilder(context.Uri).BlobContainerName;
+            if (_sessionCaches.TryGetValue(containerName, out AutoRefreshingCache<SessionTokenInfo> cache))
             {
-                return false;
+                cache.InvalidateIfCurrent(current);
             }
-
-            BlobUriBuilder uriBuilder = new BlobUriBuilder(message.Request.Uri.ToUri());
-
-            // Service-level request (no container in path).
-            if (string.IsNullOrEmpty(uriBuilder.BlobContainerName))
-            {
-                return false;
-            }
-
-            // Container-level request (no blob in path).
-            if (string.IsNullOrEmpty(uriBuilder.BlobName))
-            {
-                return false;
-            }
-
-            // Request with a "comp" or "restype" query parameter.
-            if (!string.IsNullOrEmpty(uriBuilder.Query))
-            {
-                UriQueryParamsCollection query = new UriQueryParamsCollection(uriBuilder.Query);
-                if (query.ContainsKey(Constants.UriQueryParameters.Comp)
-                    || query.ContainsKey(Constants.UriQueryParameters.ResType))
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
 
         /// <summary>
@@ -167,15 +140,9 @@ namespace Azure.Storage.Blobs.Models
             }.ToUri();
 
         /// <summary>
-        /// Parses the container name that scopes the session cache from the request URI.
-        /// </summary>
-        private static string GetContainerName(HttpMessage message)
-            => new BlobUriBuilder(message.Request.Uri.ToUri()).BlobContainerName;
-
-        /// <summary>
         /// Returns the per-container cache, creating it on first access. The acquire
         /// delegate captures <paramref name="containerName"/> so each cache only
-        /// mints sessions for its own container. The value factory is intentionally
+        /// acquires sessions for its own container. The value factory is intentionally
         /// side-effect-free (it does not itself call CreateSession), so a benign race
         /// that constructs an extra cache object never causes a duplicate CreateSession.
         /// </summary>
