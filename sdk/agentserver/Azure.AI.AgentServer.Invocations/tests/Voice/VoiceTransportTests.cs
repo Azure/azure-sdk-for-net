@@ -10,6 +10,8 @@ using Azure.AI.AgentServer.Invocations.Voice;
 using Microsoft.Extensions.Primitives;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 namespace Azure.AI.AgentServer.Invocations.Tests.Voice;
 
 public class VoiceTransportTests

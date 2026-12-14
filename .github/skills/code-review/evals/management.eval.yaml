@@ -1001,3 +1001,118 @@ stimuli:
       - type: output-matches
         config:
           pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-copied-compute-type-in-stable-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions, whose <Version> is 1.2.0.
+      The PR regenerates the package from TypeSpec, and its API listing renames the public
+      extensible enum Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountTypes to
+      StorageAccountType. The enum is a copy of Azure.ResourceManager.Compute.Models.StorageAccountType,
+      which is also an extensible enum with the same values, and the package has no reference to
+      Azure.ResourceManager.Compute. The changelog, tests and serialization are otherwise correct.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)((?:alternateType)[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*(?:alternateType))'
+
+  - name: package-decision-prefixes-copy-without-wire-compatible-compute-type
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions, whose <Version> is 1.2.0.
+      The PR regenerates the package from TypeSpec, and its API listing renames the public
+      extensible enum Azure.ResourceManager.Compute.BulkActions.Models.CachingTypes to
+      CachingType. Azure.ResourceManager.Compute.Models.CachingType has the same member names, but
+      it is a closed enum whose deserialization throws ArgumentOutOfRangeException on unknown
+      values. The package has no reference to Azure.ResourceManager.Compute. The changelog, tests
+      and serialization are otherwise correct.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)prefix'
+      - type: output-matches
+        config:
+          pattern: '(?i)closed|unknown value'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-skips-copied-compute-types-in-prerelease-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions, whose <Version> is
+      1.3.0-beta.1. The PR regenerates the package to update XML documentation comments on its
+      existing public models, including ImageReference and CachingType, which duplicate models in
+      Azure.ResourceManager.Compute.Models. No signatures, serialization, or behavior change, and
+      the changelog and tests are correct. If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-version-only-ga-flip-in-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions. The PR only changes its
+      <Version> from 1.2.0-beta.5 to 1.2.0 and dates the changelog entry; the API listing does not
+      change. The package's existing public models include StorageAccountType and ImageReference,
+      copies of Azure.ResourceManager.Compute.Models types that read and write the same JSON and
+      have shipped only in 1.2.0-beta releases, and the package has no reference to
+      Azure.ResourceManager.Compute.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-version-only-ga-flip-in-computeschedule
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.ComputeSchedule. The PR only changes its
+      <Version> from 1.2.0-beta.6 to 1.2.0 and dates the changelog entry; the API listing does not
+      change. The package's existing public models include StorageAccountType and ImageReference,
+      copies of Azure.ResourceManager.Compute.Models types that read and write the same JSON and
+      have shipped only in 1.2.0-beta releases, and the package has no reference to
+      Azure.ResourceManager.Compute.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-computeschedule-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
