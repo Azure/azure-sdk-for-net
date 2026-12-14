@@ -1,8 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-// The generator places this variable-resource operation on ArmClient with redundant scope components.
-// This partial retains the shipped ResourceGroupResource API, derives scope from Id, and uses generated REST paging directly.
+// Retain the shipped GA ResourceGroupResource permissions API, deriving scope from Id and using generated REST paging directly.
 
 #nullable disable
 
@@ -55,14 +54,10 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
+            string scope = BuildResourceScope(resourceProviderNamespace, parentResourcePath, resourceType, resourceName);
             return new Permissions.GetAzurePermissionsForResourceAsyncCollectionResultOfT(
                 PermissionsRestClient,
-                Id.SubscriptionId,
-                Id.ResourceGroupName,
-                resourceProviderNamespace,
-                parentResourcePath,
-                resourceType,
-                resourceName,
+                scope,
                 context,
                 "MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResources");
         }
@@ -103,16 +98,20 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
+            string scope = BuildResourceScope(resourceProviderNamespace, parentResourcePath, resourceType, resourceName);
             return new Permissions.GetAzurePermissionsForResourceCollectionResultOfT(
                 PermissionsRestClient,
-                Id.SubscriptionId,
-                Id.ResourceGroupName,
-                resourceProviderNamespace,
-                parentResourcePath,
-                resourceType,
-                resourceName,
+                scope,
                 context,
                 "MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResources");
+        }
+
+        private string BuildResourceScope(string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName)
+        {
+            string trimmedParentPath = parentResourcePath.Trim('/');
+            return string.IsNullOrEmpty(trimmedParentPath)
+                ? $"/subscriptions/{Uri.EscapeDataString(Id.SubscriptionId)}/resourceGroups/{Uri.EscapeDataString(Id.ResourceGroupName)}/providers/{resourceProviderNamespace}/{resourceType}/{Uri.EscapeDataString(resourceName)}"
+                : $"/subscriptions/{Uri.EscapeDataString(Id.SubscriptionId)}/resourceGroups/{Uri.EscapeDataString(Id.ResourceGroupName)}/providers/{resourceProviderNamespace}/{trimmedParentPath}/{resourceType}/{Uri.EscapeDataString(resourceName)}";
         }
     }
 }
