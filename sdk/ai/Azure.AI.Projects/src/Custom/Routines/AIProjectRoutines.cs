@@ -33,7 +33,7 @@ public partial class AIProjectRoutines
     {
         Argument.AssertNotNullOrEmpty(routineName, nameof(routineName));
 
-        return new AIProjectRoutinesGetRoutineRunsCollectionResultOfT(
+        return new GetRoutineRunsCollectionResultOfT(
             client: this,
             routineName: routineName,
             foundryFeatures: default,
@@ -61,7 +61,7 @@ public partial class AIProjectRoutines
     {
         Argument.AssertNotNullOrEmpty(routineName, nameof(routineName));
 
-        return new AIProjectRoutinesGetRoutineRunsAsyncCollectionResultOfT(
+        return new GetRoutineRunsAsyncCollectionResultOfT(
             client: this,
             routineName: routineName,
             foundryFeatures: default,
@@ -83,7 +83,7 @@ public partial class AIProjectRoutines
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     public virtual CollectionResult<ProjectsRoutine> GetRoutines(int? limit = default, string after = default, MemoryStoreListOrder? order = default, CancellationToken cancellationToken = default)
     {
-        return new AIProjectRoutinesGetRoutinesCollectionResultOfT(
+        return new GetRoutinesCollectionResultOfT(
                 client: this,
                 foundryFeatures: default,
                 limit: limit,
@@ -103,7 +103,7 @@ public partial class AIProjectRoutines
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     public virtual AsyncCollectionResult<ProjectsRoutine> GetRoutinesAsync(int? limit = default, string after = default, MemoryStoreListOrder? order = default, CancellationToken cancellationToken = default)
     {
-        return new AIProjectRoutinesGetRoutinesAsyncCollectionResultOfT(
+        return new GetRoutinesAsyncCollectionResultOfT(
                 client: this,
                 foundryFeatures: default,
                 limit: limit,

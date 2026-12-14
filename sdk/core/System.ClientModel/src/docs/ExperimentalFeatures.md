@@ -36,16 +36,19 @@ Or in your project file:
 
 ### Description
 
-The Microsoft.Extensions.Configuration and Microsoft.Extensions.DependencyInjection integration APIs are experimental features for configuring SDK clients using .NET configuration patterns. These APIs are subject to change or removal in future updates as we gather feedback and refine the implementation.
+The credential resolver APIs, which plug custom credential sources into the configuration pipeline or override the credential section handed to a resolver chain, remain experimental. A small number of configuration members also remain experimental. These APIs are subject to change or removal in future updates as we gather feedback and refine the implementation.
 
 ### Affected APIs
 
-- `System.ClientModel.Primitives.ClientSettings`
-- `System.ClientModel.Primitives.IClientBuilder`
-- `System.ClientModel.Primitives.ConfigurationExtensions`
-- `System.ClientModel.Primitives.CredentialSettings`
-- `System.ClientModel.Primitives.AuthenticationPolicy.Create` method
-- `System.ClientModel.Primitives.ClientPipelineOptions` constructor that accepts `IConfigurationSection`
+- `System.ClientModel.Primitives.CredentialResolver`
+- `System.ClientModel.ConfigurationExtensions.AddCredentialResolver<T>` methods
+- `System.ClientModel.ConfigurationExtensions.GetClientSettings<T>` overloads that accept a `CredentialResolver` chain
+- `System.ClientModel.ConfigurationExtensions.GetCredentialSettings` methods
+- `System.ClientModel.Primitives.IClientBuilder.ConfigureCredential` method
+- `System.ClientModel.Primitives.ClientSettings.PostConfigure` method
+- `System.ClientModel.Primitives.ClientSettings.CredentialProvider` property
+- `System.ClientModel.Primitives.CredentialSettings.TokenProvider` property
+- `System.ClientModel.Primitives.CredentialSettings.AdditionalProperties` property
 
 ### Example Usage
 

@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAvatarType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAvatarType?(string value) => value == null ? null : new VoiceAgentAvatarType(value);
+        public static implicit operator VoiceAgentAvatarType?(string value) => value == null ? (VoiceAgentAvatarType?)null : new VoiceAgentAvatarType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

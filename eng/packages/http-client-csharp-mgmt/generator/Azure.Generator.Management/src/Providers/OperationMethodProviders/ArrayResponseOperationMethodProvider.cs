@@ -155,7 +155,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
                 modifiers,
                 returnType,
                 returnDescription,
-                OperationMethodParameterHelper.GetOperationMethodParameters(_serviceMethod, _convenienceMethod, _parameterMapping, _enclosingType, shouldApplyLroHandling: _serviceMethod.IsLongRunningOperation(), scopeParameter: _scopeParameter),
+                OperationMethodParameterHelper.GetOperationMethodParameters(_serviceMethod, _convenienceMethod, _parameterMapping, _enclosingType, shouldApplyLroHandling: _serviceMethod.IsLongRunningOperation(), scopeParameter: _scopeParameter, methodName: _methodName),
                 _convenienceMethod.Signature.Attributes,
                 _convenienceMethod.Signature.GenericArguments,
                 _convenienceMethod.Signature.GenericParameterConstraints,
@@ -210,17 +210,12 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
                 .Where(p => p.Name != "context" && p.Name != "cancellationToken")  // Exclude context-related params
                 .ToArray();
 
-            var collectionResult = new ArrayResponseCollectionResultDefinition(
+            return ManagementClientGenerator.Instance.OutputLibrary.GetOrCreateArrayResponseCollectionResultDefinition(
                 _restClient,
                 _serviceMethod,
                 _itemType,
                 _isAsync,
-                constructorParams,
-                _enclosingType,
-                _methodName,  // Pass the actual method name for proper class naming
-                _enclosingType.Name);  // Pass the enclosing type name (e.g., "FooResource")
-
-            return collectionResult;
+                constructorParams);
         }
 
         private MethodBodyStatement BuildResourceDataConversionStatement(CSharpType sourcePageable, CSharpType typeOfResource, List<ValueExpression> arguments)

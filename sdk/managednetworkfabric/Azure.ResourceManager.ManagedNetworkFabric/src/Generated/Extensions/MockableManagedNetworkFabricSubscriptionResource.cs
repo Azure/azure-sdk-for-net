@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricAccessControlListData, NetworkFabricAccessControlListResource>(new NetworkFabricAccessControlListDataAsync0CollectionResultOfT(AccessControlListsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricAccessControlLists"), data => new NetworkFabricAccessControlListResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricAccessControlListData, NetworkFabricAccessControlListResource>(new AccessControlLists.GetBySubscriptionAsyncCollectionResultOfT(AccessControlListsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricAccessControlLists"), data => new NetworkFabricAccessControlListResource(Client, data));
         }
 
         /// <summary>
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricAccessControlListData, NetworkFabricAccessControlListResource>(new NetworkFabricAccessControlListData0CollectionResultOfT(AccessControlListsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricAccessControlLists"), data => new NetworkFabricAccessControlListResource(Client, data));
+            return new PageableWrapper<NetworkFabricAccessControlListData, NetworkFabricAccessControlListResource>(new AccessControlLists.GetBySubscriptionCollectionResultOfT(AccessControlListsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricAccessControlLists"), data => new NetworkFabricAccessControlListResource(Client, data));
         }
 
         /// <summary>
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new NetworkFabricInternetGatewayRuleDataAsync0CollectionResultOfT(InternetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGatewayRules"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new InternetGatewayRules.GetBySubscriptionAsyncCollectionResultOfT(InternetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGatewayRules"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
         }
 
         /// <summary>
@@ -398,7 +398,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new NetworkFabricInternetGatewayRuleData0CollectionResultOfT(InternetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGatewayRules"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
+            return new PageableWrapper<NetworkFabricInternetGatewayRuleData, NetworkFabricInternetGatewayRuleResource>(new InternetGatewayRules.GetBySubscriptionCollectionResultOfT(InternetGatewayRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGatewayRules"), data => new NetworkFabricInternetGatewayRuleResource(Client, data));
         }
 
         /// <summary>
@@ -426,7 +426,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricInternetGatewayData, NetworkFabricInternetGatewayResource>(new NetworkFabricInternetGatewayDataAsync0CollectionResultOfT(InternetGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGateways"), data => new NetworkFabricInternetGatewayResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricInternetGatewayData, NetworkFabricInternetGatewayResource>(new InternetGateways.GetBySubscriptionAsyncCollectionResultOfT(InternetGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGateways"), data => new NetworkFabricInternetGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -454,7 +454,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricInternetGatewayData, NetworkFabricInternetGatewayResource>(new NetworkFabricInternetGatewayData0CollectionResultOfT(InternetGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGateways"), data => new NetworkFabricInternetGatewayResource(Client, data));
+            return new PageableWrapper<NetworkFabricInternetGatewayData, NetworkFabricInternetGatewayResource>(new InternetGateways.GetBySubscriptionCollectionResultOfT(InternetGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricInternetGateways"), data => new NetworkFabricInternetGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -482,7 +482,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricIPCommunityData, NetworkFabricIPCommunityResource>(new NetworkFabricIPCommunityDataAsync0CollectionResultOfT(IPCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPCommunities"), data => new NetworkFabricIPCommunityResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricIPCommunityData, NetworkFabricIPCommunityResource>(new IPCommunities.GetBySubscriptionAsyncCollectionResultOfT(IPCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPCommunities"), data => new NetworkFabricIPCommunityResource(Client, data));
         }
 
         /// <summary>
@@ -510,7 +510,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricIPCommunityData, NetworkFabricIPCommunityResource>(new NetworkFabricIPCommunityData0CollectionResultOfT(IPCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPCommunities"), data => new NetworkFabricIPCommunityResource(Client, data));
+            return new PageableWrapper<NetworkFabricIPCommunityData, NetworkFabricIPCommunityResource>(new IPCommunities.GetBySubscriptionCollectionResultOfT(IPCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPCommunities"), data => new NetworkFabricIPCommunityResource(Client, data));
         }
 
         /// <summary>
@@ -538,7 +538,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricIPExtendedCommunityData, NetworkFabricIPExtendedCommunityResource>(new NetworkFabricIPExtendedCommunityDataAsync0CollectionResultOfT(IPExtendedCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPExtendedCommunities"), data => new NetworkFabricIPExtendedCommunityResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricIPExtendedCommunityData, NetworkFabricIPExtendedCommunityResource>(new IPExtendedCommunities.GetBySubscriptionAsyncCollectionResultOfT(IPExtendedCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPExtendedCommunities"), data => new NetworkFabricIPExtendedCommunityResource(Client, data));
         }
 
         /// <summary>
@@ -566,7 +566,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricIPExtendedCommunityData, NetworkFabricIPExtendedCommunityResource>(new NetworkFabricIPExtendedCommunityData0CollectionResultOfT(IPExtendedCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPExtendedCommunities"), data => new NetworkFabricIPExtendedCommunityResource(Client, data));
+            return new PageableWrapper<NetworkFabricIPExtendedCommunityData, NetworkFabricIPExtendedCommunityResource>(new IPExtendedCommunities.GetBySubscriptionCollectionResultOfT(IPExtendedCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPExtendedCommunities"), data => new NetworkFabricIPExtendedCommunityResource(Client, data));
         }
 
         /// <summary>
@@ -594,7 +594,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricIPPrefixData, NetworkFabricIPPrefixResource>(new NetworkFabricIPPrefixDataAsync0CollectionResultOfT(IPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPPrefixes"), data => new NetworkFabricIPPrefixResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricIPPrefixData, NetworkFabricIPPrefixResource>(new IPPrefixes.GetBySubscriptionAsyncCollectionResultOfT(IPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPPrefixes"), data => new NetworkFabricIPPrefixResource(Client, data));
         }
 
         /// <summary>
@@ -622,7 +622,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricIPPrefixData, NetworkFabricIPPrefixResource>(new NetworkFabricIPPrefixData0CollectionResultOfT(IPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPPrefixes"), data => new NetworkFabricIPPrefixResource(Client, data));
+            return new PageableWrapper<NetworkFabricIPPrefixData, NetworkFabricIPPrefixResource>(new IPPrefixes.GetBySubscriptionCollectionResultOfT(IPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricIPPrefixes"), data => new NetworkFabricIPPrefixResource(Client, data));
         }
 
         /// <summary>
@@ -650,7 +650,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricL2IsolationDomainData, NetworkFabricL2IsolationDomainResource>(new NetworkFabricL2IsolationDomainDataAsync0CollectionResultOfT(L2IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL2IsolationDomains"), data => new NetworkFabricL2IsolationDomainResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricL2IsolationDomainData, NetworkFabricL2IsolationDomainResource>(new L2IsolationDomains.GetBySubscriptionAsyncCollectionResultOfT(L2IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL2IsolationDomains"), data => new NetworkFabricL2IsolationDomainResource(Client, data));
         }
 
         /// <summary>
@@ -678,7 +678,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricL2IsolationDomainData, NetworkFabricL2IsolationDomainResource>(new NetworkFabricL2IsolationDomainData0CollectionResultOfT(L2IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL2IsolationDomains"), data => new NetworkFabricL2IsolationDomainResource(Client, data));
+            return new PageableWrapper<NetworkFabricL2IsolationDomainData, NetworkFabricL2IsolationDomainResource>(new L2IsolationDomains.GetBySubscriptionCollectionResultOfT(L2IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL2IsolationDomains"), data => new NetworkFabricL2IsolationDomainResource(Client, data));
         }
 
         /// <summary>
@@ -706,7 +706,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricL3IsolationDomainData, NetworkFabricL3IsolationDomainResource>(new NetworkFabricL3IsolationDomainDataAsync0CollectionResultOfT(L3IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL3IsolationDomains"), data => new NetworkFabricL3IsolationDomainResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricL3IsolationDomainData, NetworkFabricL3IsolationDomainResource>(new L3IsolationDomains.GetBySubscriptionAsyncCollectionResultOfT(L3IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL3IsolationDomains"), data => new NetworkFabricL3IsolationDomainResource(Client, data));
         }
 
         /// <summary>
@@ -734,7 +734,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricL3IsolationDomainData, NetworkFabricL3IsolationDomainResource>(new NetworkFabricL3IsolationDomainData0CollectionResultOfT(L3IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL3IsolationDomains"), data => new NetworkFabricL3IsolationDomainResource(Client, data));
+            return new PageableWrapper<NetworkFabricL3IsolationDomainData, NetworkFabricL3IsolationDomainResource>(new L3IsolationDomains.GetBySubscriptionCollectionResultOfT(L3IsolationDomainsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricL3IsolationDomains"), data => new NetworkFabricL3IsolationDomainResource(Client, data));
         }
 
         /// <summary>
@@ -762,7 +762,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricNeighborGroupData, NetworkFabricNeighborGroupResource>(new NetworkFabricNeighborGroupDataAsync0CollectionResultOfT(NeighborGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricNeighborGroups"), data => new NetworkFabricNeighborGroupResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricNeighborGroupData, NetworkFabricNeighborGroupResource>(new NeighborGroups.GetBySubscriptionAsyncCollectionResultOfT(NeighborGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricNeighborGroups"), data => new NetworkFabricNeighborGroupResource(Client, data));
         }
 
         /// <summary>
@@ -790,7 +790,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricNeighborGroupData, NetworkFabricNeighborGroupResource>(new NetworkFabricNeighborGroupData0CollectionResultOfT(NeighborGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricNeighborGroups"), data => new NetworkFabricNeighborGroupResource(Client, data));
+            return new PageableWrapper<NetworkFabricNeighborGroupData, NetworkFabricNeighborGroupResource>(new NeighborGroups.GetBySubscriptionCollectionResultOfT(NeighborGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricNeighborGroups"), data => new NetworkFabricNeighborGroupResource(Client, data));
         }
 
         /// <summary>
@@ -818,7 +818,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDeviceDataAsync0CollectionResultOfT(NetworkDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkDevices"), data => new NetworkDeviceResource(Client, data));
+            return new AsyncPageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDevices.GetBySubscriptionAsyncCollectionResultOfT(NetworkDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkDevices"), data => new NetworkDeviceResource(Client, data));
         }
 
         /// <summary>
@@ -846,7 +846,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDeviceData0CollectionResultOfT(NetworkDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkDevices"), data => new NetworkDeviceResource(Client, data));
+            return new PageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDevices.GetBySubscriptionCollectionResultOfT(NetworkDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkDevices"), data => new NetworkDeviceResource(Client, data));
         }
 
         /// <summary>
@@ -874,7 +874,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricControllerData, NetworkFabricControllerResource>(new NetworkFabricControllerDataAsync0CollectionResultOfT(NetworkFabricControllersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricControllers"), data => new NetworkFabricControllerResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricControllerData, NetworkFabricControllerResource>(new NetworkFabricControllers.GetBySubscriptionAsyncCollectionResultOfT(NetworkFabricControllersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricControllers"), data => new NetworkFabricControllerResource(Client, data));
         }
 
         /// <summary>
@@ -902,7 +902,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricControllerData, NetworkFabricControllerResource>(new NetworkFabricControllerData0CollectionResultOfT(NetworkFabricControllersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricControllers"), data => new NetworkFabricControllerResource(Client, data));
+            return new PageableWrapper<NetworkFabricControllerData, NetworkFabricControllerResource>(new NetworkFabricControllers.GetBySubscriptionCollectionResultOfT(NetworkFabricControllersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricControllers"), data => new NetworkFabricControllerResource(Client, data));
         }
 
         /// <summary>
@@ -930,7 +930,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabricDataAsync0CollectionResultOfT(NetworkFabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabrics"), data => new NetworkFabricResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabrics.GetBySubscriptionAsyncCollectionResultOfT(NetworkFabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabrics"), data => new NetworkFabricResource(Client, data));
         }
 
         /// <summary>
@@ -958,7 +958,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabricData0CollectionResultOfT(NetworkFabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabrics"), data => new NetworkFabricResource(Client, data));
+            return new PageableWrapper<NetworkFabricData, NetworkFabricResource>(new NetworkFabrics.GetBySubscriptionCollectionResultOfT(NetworkFabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabrics"), data => new NetworkFabricResource(Client, data));
         }
 
         /// <summary>
@@ -986,7 +986,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokerDataAsync0CollectionResultOfT(NetworkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkPacketBrokers"), data => new NetworkPacketBrokerResource(Client, data));
+            return new AsyncPageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokers.GetBySubscriptionAsyncCollectionResultOfT(NetworkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkPacketBrokers"), data => new NetworkPacketBrokerResource(Client, data));
         }
 
         /// <summary>
@@ -1014,7 +1014,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokerData0CollectionResultOfT(NetworkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkPacketBrokers"), data => new NetworkPacketBrokerResource(Client, data));
+            return new PageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokers.GetBySubscriptionCollectionResultOfT(NetworkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkPacketBrokers"), data => new NetworkPacketBrokerResource(Client, data));
         }
 
         /// <summary>
@@ -1042,7 +1042,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkRackData, NetworkRackResource>(new NetworkRackDataAsync0CollectionResultOfT(NetworkRacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkRacks"), data => new NetworkRackResource(Client, data));
+            return new AsyncPageableWrapper<NetworkRackData, NetworkRackResource>(new NetworkRacks.GetBySubscriptionAsyncCollectionResultOfT(NetworkRacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkRacks"), data => new NetworkRackResource(Client, data));
         }
 
         /// <summary>
@@ -1070,7 +1070,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkRackData, NetworkRackResource>(new NetworkRackData0CollectionResultOfT(NetworkRacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkRacks"), data => new NetworkRackResource(Client, data));
+            return new PageableWrapper<NetworkRackData, NetworkRackResource>(new NetworkRacks.GetBySubscriptionCollectionResultOfT(NetworkRacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkRacks"), data => new NetworkRackResource(Client, data));
         }
 
         /// <summary>
@@ -1098,7 +1098,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkTapRuleData, NetworkTapRuleResource>(new NetworkTapRuleDataAsync0CollectionResultOfT(NetworkTapRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTapRules"), data => new NetworkTapRuleResource(Client, data));
+            return new AsyncPageableWrapper<NetworkTapRuleData, NetworkTapRuleResource>(new NetworkTapRules.GetBySubscriptionAsyncCollectionResultOfT(NetworkTapRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTapRules"), data => new NetworkTapRuleResource(Client, data));
         }
 
         /// <summary>
@@ -1126,7 +1126,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkTapRuleData, NetworkTapRuleResource>(new NetworkTapRuleData0CollectionResultOfT(NetworkTapRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTapRules"), data => new NetworkTapRuleResource(Client, data));
+            return new PageableWrapper<NetworkTapRuleData, NetworkTapRuleResource>(new NetworkTapRules.GetBySubscriptionCollectionResultOfT(NetworkTapRulesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTapRules"), data => new NetworkTapRuleResource(Client, data));
         }
 
         /// <summary>
@@ -1154,7 +1154,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkTapData, NetworkTapResource>(new NetworkTapDataAsync0CollectionResultOfT(NetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTaps"), data => new NetworkTapResource(Client, data));
+            return new AsyncPageableWrapper<NetworkTapData, NetworkTapResource>(new NetworkTaps.GetBySubscriptionAsyncCollectionResultOfT(NetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTaps"), data => new NetworkTapResource(Client, data));
         }
 
         /// <summary>
@@ -1182,7 +1182,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkTapData, NetworkTapResource>(new NetworkTapData0CollectionResultOfT(NetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTaps"), data => new NetworkTapResource(Client, data));
+            return new PageableWrapper<NetworkTapData, NetworkTapResource>(new NetworkTaps.GetBySubscriptionCollectionResultOfT(NetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkTaps"), data => new NetworkTapResource(Client, data));
         }
 
         /// <summary>
@@ -1210,7 +1210,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricRoutePolicyData, NetworkFabricRoutePolicyResource>(new NetworkFabricRoutePolicyDataAsync0CollectionResultOfT(RoutePoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricRoutePolicies"), data => new NetworkFabricRoutePolicyResource(Client, data));
+            return new AsyncPageableWrapper<NetworkFabricRoutePolicyData, NetworkFabricRoutePolicyResource>(new RoutePolicies.GetBySubscriptionAsyncCollectionResultOfT(RoutePoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricRoutePolicies"), data => new NetworkFabricRoutePolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1238,7 +1238,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricRoutePolicyData, NetworkFabricRoutePolicyResource>(new NetworkFabricRoutePolicyData0CollectionResultOfT(RoutePoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricRoutePolicies"), data => new NetworkFabricRoutePolicyResource(Client, data));
+            return new PageableWrapper<NetworkFabricRoutePolicyData, NetworkFabricRoutePolicyResource>(new RoutePolicies.GetBySubscriptionCollectionResultOfT(RoutePoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkFabricRoutePolicies"), data => new NetworkFabricRoutePolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1266,7 +1266,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkMonitorData, NetworkMonitorResource>(new NetworkMonitorDataAsync0CollectionResultOfT(NetworkMonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkMonitors"), data => new NetworkMonitorResource(Client, data));
+            return new AsyncPageableWrapper<NetworkMonitorData, NetworkMonitorResource>(new NetworkMonitors.GetBySubscriptionAsyncCollectionResultOfT(NetworkMonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkMonitors"), data => new NetworkMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -1294,7 +1294,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkMonitorData, NetworkMonitorResource>(new NetworkMonitorData0CollectionResultOfT(NetworkMonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkMonitors"), data => new NetworkMonitorResource(Client, data));
+            return new PageableWrapper<NetworkMonitorData, NetworkMonitorResource>(new NetworkMonitors.GetBySubscriptionCollectionResultOfT(NetworkMonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkMonitors"), data => new NetworkMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -1322,7 +1322,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkBootstrapDeviceData, NetworkBootstrapDeviceResource>(new NetworkBootstrapDeviceDataAsync0CollectionResultOfT(NetworkBootstrapDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkBootstrapDevices"), data => new NetworkBootstrapDeviceResource(Client, data));
+            return new AsyncPageableWrapper<NetworkBootstrapDeviceData, NetworkBootstrapDeviceResource>(new NetworkBootstrapDevices.GetBySubscriptionAsyncCollectionResultOfT(NetworkBootstrapDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkBootstrapDevices"), data => new NetworkBootstrapDeviceResource(Client, data));
         }
 
         /// <summary>
@@ -1350,7 +1350,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkBootstrapDeviceData, NetworkBootstrapDeviceResource>(new NetworkBootstrapDeviceData0CollectionResultOfT(NetworkBootstrapDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkBootstrapDevices"), data => new NetworkBootstrapDeviceResource(Client, data));
+            return new PageableWrapper<NetworkBootstrapDeviceData, NetworkBootstrapDeviceResource>(new NetworkBootstrapDevices.GetBySubscriptionCollectionResultOfT(NetworkBootstrapDevicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedNetworkFabricSubscriptionResource.GetNetworkBootstrapDevices"), data => new NetworkBootstrapDeviceResource(Client, data));
         }
 
         /// <summary>

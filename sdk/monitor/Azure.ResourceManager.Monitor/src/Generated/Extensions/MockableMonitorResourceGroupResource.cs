@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2022-10-01. </description>
+        /// <description> 2025-09-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2022-10-01. </description>
+        /// <description> 2025-09-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -692,7 +692,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorIncidentAsyncCollectionResultOfT(
+            return new AlertRuleIncidents.GetByAlertRuleAsyncCollectionResultOfT(
                 AlertRuleIncidentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -731,7 +731,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorIncidentCollectionResultOfT(
+            return new AlertRuleIncidents.GetByAlertRuleCollectionResultOfT(
                 AlertRuleIncidentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

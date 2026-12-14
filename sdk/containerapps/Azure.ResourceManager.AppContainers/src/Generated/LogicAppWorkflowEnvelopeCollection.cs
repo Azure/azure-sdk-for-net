@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LogicAppWorkflowEnvelopeData, LogicAppWorkflowEnvelopeResource>(new LogicAppWorkflowEnvelopeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LogicAppWorkflowEnvelopeData, LogicAppWorkflowEnvelopeResource>(new LogicApps.GetWorkflowsAsyncCollectionResultOfT(
                 _logicAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LogicAppWorkflowEnvelopeData, LogicAppWorkflowEnvelopeResource>(new LogicAppWorkflowEnvelopeDataCollectionResultOfT(
+            return new PageableWrapper<LogicAppWorkflowEnvelopeData, LogicAppWorkflowEnvelopeResource>(new LogicApps.GetWorkflowsCollectionResultOfT(
                 _logicAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

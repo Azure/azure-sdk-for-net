@@ -9,7 +9,6 @@ namespace System.ClientModel.Primitives;
 /// <summary>
 /// Holds the credential settings used to configure authentication for a client that can be loaded from an <see cref="IConfigurationSection"/>.
 /// </summary>
-[Experimental("SCME0002")]
 public sealed class CredentialSettings
 {
     private readonly IConfigurationSection? _section;
@@ -28,7 +27,9 @@ public sealed class CredentialSettings
         _section = section;
         CredentialSource = section["CredentialSource"];
         Key = section["Key"];
+#pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         AdditionalProperties = section.GetSection("AdditionalProperties");
+#pragma warning restore SCME0002
     }
 
     /// <summary>
@@ -72,10 +73,12 @@ public sealed class CredentialSettings
     /// <summary>
     /// Gets or sets additional properties for the credential.
     /// </summary>
+    [Experimental("SCME0002")]
     public IConfigurationSection? AdditionalProperties { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="AuthenticationTokenProvider"/> for this credential.
     /// </summary>
+    [Experimental("SCME0002")]
     public AuthenticationTokenProvider? TokenProvider { get; set; }
 }

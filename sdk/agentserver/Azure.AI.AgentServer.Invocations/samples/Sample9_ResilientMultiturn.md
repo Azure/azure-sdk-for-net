@@ -14,7 +14,7 @@ This sample demonstrates a **multi-turn conversational agent** backed by a durab
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## The durable, steerable producer task
@@ -22,6 +22,12 @@ dotnet add package Azure.AI.AgentServer.Invocations --prerelease
 Each turn runs this producer. It persists the turn count in durable `Metadata` and, while
 running, observes `ctx.PendingInputCount` so a newly-arrived (steering) message can wrap up
 the in-flight turn early:
+
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
 
 ```C# Snippet:ResilientMultiturn_ProducerTask
 /// <summary>

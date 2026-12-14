@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkFabricExternalNetworkData, NetworkFabricExternalNetworkResource>(new NetworkFabricExternalNetworkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkFabricExternalNetworkData, NetworkFabricExternalNetworkResource>(new ExternalNetworks.GetByL3IsolationDomainAsyncCollectionResultOfT(
                 _externalNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkFabricExternalNetworkData, NetworkFabricExternalNetworkResource>(new NetworkFabricExternalNetworkDataCollectionResultOfT(
+            return new PageableWrapper<NetworkFabricExternalNetworkData, NetworkFabricExternalNetworkResource>(new ExternalNetworks.GetByL3IsolationDomainCollectionResultOfT(
                 _externalNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

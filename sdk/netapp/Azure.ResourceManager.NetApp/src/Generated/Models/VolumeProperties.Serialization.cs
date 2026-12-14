@@ -14,7 +14,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> Volume properties. </summary>
     internal partial class VolumeProperties : IJsonModel<VolumeProperties>
     {
         /// <summary> Initializes a new instance of <see cref="VolumeProperties"/> for deserialization. </summary>
@@ -233,6 +232,11 @@ namespace Azure.ResourceManager.NetApp.Models
                 writer.WritePropertyName("smbContinuouslyAvailable"u8);
                 writer.WriteBooleanValue(IsSmbContinuouslyAvailable.Value);
             }
+            if (Optional.IsDefined(SmbOplocks))
+            {
+                writer.WritePropertyName("smbOplocks"u8);
+                writer.WriteStringValue(SmbOplocks.Value.ToString());
+            }
             if (Optional.IsDefined(ThroughputMibps, _throughputMibpsIsDefined))
             {
                 if (ThroughputMibps != null)
@@ -344,6 +348,11 @@ namespace Azure.ResourceManager.NetApp.Models
                 writer.WritePropertyName("isDefaultQuotaEnabled"u8);
                 writer.WriteBooleanValue(IsDefaultQuotaEnabled.Value);
             }
+            if (Optional.IsDefined(AsyncDirectoryDelete))
+            {
+                writer.WritePropertyName("asyncDirectoryDelete"u8);
+                writer.WriteObjectValue(AsyncDirectoryDelete, options);
+            }
             if (Optional.IsDefined(DefaultUserQuotaInKiBs))
             {
                 writer.WritePropertyName("defaultUserQuotaInKiBs"u8);
@@ -399,11 +408,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(EnableSubvolumes))
-            {
-                writer.WritePropertyName("enableSubvolumes"u8);
-                writer.WriteStringValue(EnableSubvolumes.Value.ToString());
-            }
             if (options.Format != "W" && Optional.IsDefined(ProvisionedAvailabilityZone, _provisionedAvailabilityZoneIsDefined))
             {
                 if (ProvisionedAvailabilityZone != null)
@@ -452,6 +456,21 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 writer.WritePropertyName("breakthroughMode"u8);
                 writer.WriteStringValue(BreakthroughMode.Value.ToString());
+            }
+            if (Optional.IsDefined(GeoNamespaceProperties))
+            {
+                writer.WritePropertyName("geoNamespaceProperties"u8);
+                writer.WriteObjectValue(GeoNamespaceProperties, options);
+            }
+            if (Optional.IsDefined(WorkloadApplicationType))
+            {
+                writer.WritePropertyName("workloadApplicationType"u8);
+                writer.WriteStringValue(WorkloadApplicationType.Value.ToString());
+            }
+            if (Optional.IsDefined(EnableSubvolumes))
+            {
+                writer.WritePropertyName("enableSubvolumes"u8);
+                WriteEnableSubvolumes(writer, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -524,6 +543,7 @@ namespace Azure.ResourceManager.NetApp.Models
             SmbAccessBasedEnumeration? smbAccessBasedEnumeration = default;
             SmbNonBrowsable? smbNonBrowsable = default;
             bool? isSmbContinuouslyAvailable = default;
+            SmbOplocks? smbOplocks = default;
             bool throughputMibpsIsDefined = false;
             float? throughputMibps = default;
             float? actualThroughputMibps = default;
@@ -543,6 +563,7 @@ namespace Azure.ResourceManager.NetApp.Models
             NetAppAvsDataStore? avsDataStore = default;
             IReadOnlyList<ResourceIdentifier> dataStoreResourceId = default;
             bool? isDefaultQuotaEnabled = default;
+            AsyncDirectoryDelete asyncDirectoryDelete = default;
             long? defaultUserQuotaInKiBs = default;
             long? defaultGroupQuotaInKiBs = default;
             long? maximumNumberOfFiles = default;
@@ -553,7 +574,6 @@ namespace Azure.ResourceManager.NetApp.Models
             string volumeSpecName = default;
             bool? isEncrypted = default;
             IList<NetAppVolumePlacementRule> placementRules = default;
-            EnableNetAppSubvolume? enableSubvolumes = default;
             bool provisionedAvailabilityZoneIsDefined = false;
             string provisionedAvailabilityZone = default;
             bool? isLargeVolume = default;
@@ -563,6 +583,9 @@ namespace Azure.ResourceManager.NetApp.Models
             long? inheritedSizeInBytes = default;
             NetAppVolumeLanguage? language = default;
             BreakthroughMode? breakthroughMode = default;
+            VolumeNamespaceProperties geoNamespaceProperties = default;
+            NetAppVolumeWorkloadApplicationType? workloadApplicationType = default;
+            SubvolumeEnablement? enableSubvolumes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -805,6 +828,15 @@ namespace Azure.ResourceManager.NetApp.Models
                     isSmbContinuouslyAvailable = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("smbOplocks"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    smbOplocks = new SmbOplocks(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("throughputMibps"u8))
                 {
                     throughputMibpsIsDefined = true;
@@ -967,6 +999,15 @@ namespace Azure.ResourceManager.NetApp.Models
                     isDefaultQuotaEnabled = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("asyncDirectoryDelete"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    asyncDirectoryDelete = AsyncDirectoryDelete.DeserializeAsyncDirectoryDelete(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("defaultUserQuotaInKiBs"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -1050,15 +1091,6 @@ namespace Azure.ResourceManager.NetApp.Models
                     placementRules = array;
                     continue;
                 }
-                if (prop.NameEquals("enableSubvolumes"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    enableSubvolumes = new EnableNetAppSubvolume(prop.Value.GetString());
-                    continue;
-                }
                 if (prop.NameEquals("provisionedAvailabilityZone"u8))
                 {
                     provisionedAvailabilityZoneIsDefined = true;
@@ -1126,6 +1158,29 @@ namespace Azure.ResourceManager.NetApp.Models
                     breakthroughMode = new BreakthroughMode(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("geoNamespaceProperties"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    geoNamespaceProperties = VolumeNamespaceProperties.DeserializeVolumeNamespaceProperties(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("workloadApplicationType"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    workloadApplicationType = new NetAppVolumeWorkloadApplicationType(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("enableSubvolumes"u8))
+                {
+                    ReadEnableSubvolumes(prop, ref enableSubvolumes);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -1160,6 +1215,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 smbAccessBasedEnumeration,
                 smbNonBrowsable,
                 isSmbContinuouslyAvailable,
+                smbOplocks,
                 throughputMibps,
                 actualThroughputMibps,
                 encryptionKeySource,
@@ -1176,6 +1232,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 avsDataStore,
                 dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>(),
                 isDefaultQuotaEnabled,
+                asyncDirectoryDelete,
                 defaultUserQuotaInKiBs,
                 defaultGroupQuotaInKiBs,
                 maximumNumberOfFiles,
@@ -1186,7 +1243,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 volumeSpecName,
                 isEncrypted,
                 placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>(),
-                enableSubvolumes,
                 provisionedAvailabilityZone,
                 isLargeVolume,
                 largeVolumeType,
@@ -1194,6 +1250,9 @@ namespace Azure.ResourceManager.NetApp.Models
                 inheritedSizeInBytes,
                 language,
                 breakthroughMode,
+                geoNamespaceProperties,
+                workloadApplicationType,
+                enableSubvolumes,
                 additionalBinaryDataProperties)
             {
                 _smbAccessBasedEnumerationIsDefined = smbAccessBasedEnumerationIsDefined,

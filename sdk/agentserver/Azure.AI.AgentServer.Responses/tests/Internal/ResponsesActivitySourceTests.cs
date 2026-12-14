@@ -82,7 +82,7 @@ public sealed class ResponsesActivitySourceTests : IDisposable
         Assert.That(parent, Is.Not.Null);
 
         var source = new ResponsesActivitySource();
-        var request = new CreateResponse { Model = "gpt-4o", Stream = true };
+        var request = new CreateResponse { Model = "gpt-4o", StreamingEnabled = true };
 
         source.PropagateResponseBaggage(request, "caresp_123", EmptyHeaders());
 
@@ -115,12 +115,52 @@ public sealed class ResponsesActivitySourceTests : IDisposable
         var request = new CreateResponse
         {
             Model = "test",
-            Conversation = BinaryData.FromString("\"conv_xyz\"")
+            ConversationOptions = new ResponseConversationOptions("conv_xyz")
         };
 
         source.PropagateResponseBaggage(request, "caresp_789", EmptyHeaders());
 
         Assert.That(parent!.GetBaggageItem(ResponsesTracingConstants.Baggage.ConversationId), Is.EqualTo("conv_xyz"));
+    }
+
+    [TestCase("conv_request")]
+    [TestCase(null)]
+    public void PropagateResponseBaggage_PreservesInboundConversationId(string? requestConversationId)
+    {
+        using var parent = _testSource.StartActivity("test-parent");
+        Assert.That(parent, Is.Not.Null);
+        parent!.SetBaggage(ResponsesTracingConstants.Baggage.ConversationId, "conv_workflow");
+
+        var source = new ResponsesActivitySource();
+        var request = new CreateResponse
+        {
+            Model = "test",
+            ConversationOptions = requestConversationId is null ? null : new ResponseConversationOptions(requestConversationId)
+        };
+
+        source.PropagateResponseBaggage(request, "caresp_inbound", EmptyHeaders());
+
+        Assert.That(parent.GetBaggageItem(ResponsesTracingConstants.Baggage.ConversationId), Is.EqualTo("conv_workflow"));
+        Assert.That(parent.Baggage.Count(b => b.Key == ResponsesTracingConstants.Baggage.ConversationId), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void PropagateResponseBaggage_EmptyInboundConversationId_UsesRequestConversationId()
+    {
+        using var parent = _testSource.StartActivity("test-parent");
+        Assert.That(parent, Is.Not.Null);
+        parent!.SetBaggage(ResponsesTracingConstants.Baggage.ConversationId, string.Empty);
+
+        var source = new ResponsesActivitySource();
+        var request = new CreateResponse
+        {
+            Model = "test",
+            ConversationOptions = new ResponseConversationOptions("conv_request")
+        };
+
+        source.PropagateResponseBaggage(request, "caresp_empty", EmptyHeaders());
+
+        Assert.That(parent.GetBaggageItem(ResponsesTracingConstants.Baggage.ConversationId), Is.EqualTo("conv_request"));
     }
 
     [Test]
@@ -208,8 +248,8 @@ public sealed class ResponsesActivitySourceTests : IDisposable
         var request = new CreateResponse
         {
             Model = "test",
-            Stream = true,
-            Conversation = BinaryData.FromString("\"conv_xyz\"")
+            StreamingEnabled = true,
+            ConversationOptions = new ResponseConversationOptions("conv_xyz")
         };
         var headers = new HeaderDictionary { ["X-Request-Id"] = "req-999" };
 

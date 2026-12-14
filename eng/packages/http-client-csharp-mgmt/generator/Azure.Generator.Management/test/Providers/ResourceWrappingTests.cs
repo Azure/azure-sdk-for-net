@@ -6,6 +6,7 @@ using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Azure.ResourceManager;
+using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
@@ -131,8 +132,13 @@ namespace Azure.Generator.Management.Tests.Providers
         public void ArrayResponseAsPagesForwardsEnumerationToken([Values(false, true)] bool isAsync)
         {
             SetupScenario(ResourceOperationKind.Action, isPaging: false, sharedDataType: false, out var plugin, isArrayResponse: true);
-            var provider = plugin.Object.OutputLibrary.TypeProviders.OfType<ArrayResponseCollectionResultDefinition>()
+            Assert.That(plugin.Object.OutputLibrary.TypeProviders.OfType<ArrayResponseCollectionResultDefinition>(), Is.Empty);
+            var collectionsProvider = plugin.Object.OutputLibrary.TypeProviders.OfType<ClientCollectionsProvider>().Single();
+            var provider = collectionsProvider.NestedTypes
+                .OfType<ArrayResponseCollectionResultDefinition>()
                 .Single(p => p.Name.Contains("Async") == isAsync);
+            Assert.That(provider.DeclaringTypeProvider, Is.SameAs(collectionsProvider.Client));
+            Assert.That(provider.RelativeFilePath, Is.EqualTo(collectionsProvider.RelativeFilePath));
             var method = provider.Methods.Single(m => m.Signature.Name == "AsPages");
             Assert.That(method.Signature.Parameters.Count, Is.EqualTo(2));
             Assert.That(method.Signature.Modifiers, Is.EqualTo(MethodSignatureModifiers.Public | MethodSignatureModifiers.Override));

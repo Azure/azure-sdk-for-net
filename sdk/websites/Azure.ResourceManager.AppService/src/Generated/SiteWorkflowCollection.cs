@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkflowEnvelopeData, SiteWorkflowResource>(new WorkflowEnvelopeDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<WorkflowEnvelopeData, SiteWorkflowResource>(new WorkflowEnvelopeOperationGroup.GetWorkflowsAsyncCollectionResultOfT(
                 _workflowEnvelopeOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkflowEnvelopeData, SiteWorkflowResource>(new WorkflowEnvelopeData0CollectionResultOfT(
+            return new PageableWrapper<WorkflowEnvelopeData, SiteWorkflowResource>(new WorkflowEnvelopeOperationGroup.GetWorkflowsCollectionResultOfT(
                 _workflowEnvelopeOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

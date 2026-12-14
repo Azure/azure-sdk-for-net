@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StaticSiteCustomDomainOverviewData, StaticSiteCustomDomainOverviewResource>(new StaticSiteCustomDomainOverviewDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StaticSiteCustomDomainOverviewData, StaticSiteCustomDomainOverviewResource>(new StaticSiteCustomDomainOverviewARMResources.GetStaticSiteCustomDomainsAsyncCollectionResultOfT(
                 _staticSiteCustomDomainOverviewARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StaticSiteCustomDomainOverviewData, StaticSiteCustomDomainOverviewResource>(new StaticSiteCustomDomainOverviewDataCollectionResultOfT(
+            return new PageableWrapper<StaticSiteCustomDomainOverviewData, StaticSiteCustomDomainOverviewResource>(new StaticSiteCustomDomainOverviewARMResources.GetStaticSiteCustomDomainsCollectionResultOfT(
                 _staticSiteCustomDomainOverviewARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

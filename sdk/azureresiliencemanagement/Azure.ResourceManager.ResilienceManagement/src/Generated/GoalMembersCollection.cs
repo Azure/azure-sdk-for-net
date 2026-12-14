@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ResilienceManagement
     /// <summary>
     /// A class representing a collection of <see cref="GoalMembersResource"/> and their operations.
     /// Each <see cref="GoalMembersResource"/> in the collection will belong to the same instance of <see cref="GoalAssignmentResource"/>.
-    /// To get a <see cref="GoalMembersCollection"/> instance call the GetGoalMembers method from an instance of <see cref="GoalAssignmentResource"/>.
+    /// To get a <see cref="GoalMembersCollection"/> instance call the GetAllGoalMembers method from an instance of <see cref="GoalAssignmentResource"/>.
     /// </summary>
     public partial class GoalMembersCollection : ArmCollection, IEnumerable<GoalMembersResource>, IAsyncEnumerable<GoalMembersResource>
     {
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GoalMembersData, GoalMembersResource>(new GoalMembersDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GoalMembersData, GoalMembersResource>(new GoalResources.GetAllAsyncCollectionResultOfT(
                 _goalResourcesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GoalMembersData, GoalMembersResource>(new GoalMembersDataCollectionResultOfT(
+            return new PageableWrapper<GoalMembersData, GoalMembersResource>(new GoalResources.GetAllCollectionResultOfT(
                 _goalResourcesRestClient,
                 Id.Parent.Name,
                 Id.Name,

@@ -18,12 +18,12 @@ namespace Azure.Provisioning.FrontDoor
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private RulesEngineProperties _properties;
-        private ResourceReference<FrontDoorResource> _parent;
+        private ProvisioningResourceReference<FrontDoorResource> _parent;
 
         /// <summary> Creates a new FrontDoorRulesEngine. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public FrontDoorRulesEngine(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/frontDoors/rulesEngines", resourceVersion ?? "2025-11-01")
+        public FrontDoorRulesEngine(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/frontDoors/rulesEngines", resourceVersion ?? "2026-04-01")
         {
         }
 
@@ -119,7 +119,7 @@ namespace Azure.Provisioning.FrontDoor
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _properties = DefineModelProperty<RulesEngineProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = DefineResource<FrontDoorResource>(nameof(Parent), new string[] { "parent" }, isRequired: true);
+            _parent = new ProvisioningResourceReference<FrontDoorResource>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
@@ -144,6 +144,8 @@ namespace Azure.Provisioning.FrontDoor
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-04-01". </summary>
+            public static readonly string V2026_04_01 = "2026-04-01";
             /// <summary> API version "2025-11-01". </summary>
             public static readonly string V2025_11_01 = "2025-11-01";
             /// <summary> API version "2025-10-01". </summary>
