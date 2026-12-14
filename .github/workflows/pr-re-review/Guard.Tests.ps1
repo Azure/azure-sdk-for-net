@@ -240,7 +240,6 @@ Describe 'Assert-PrReReviewOutput' {
     ) {
         $output = New-AgentOutput @(
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }
-            @{ type = 'resolve_pull_request_review_thread'; thread_id = 'PRRT_1' }
             @{ type = $Type; reason = 'Ran out of time after 40 of 64 threads.' }
         )
         { Assert-PrReReviewOutput $output } | Should -Not -Throw
@@ -248,7 +247,7 @@ Describe 'Assert-PrReReviewOutput' {
 
     It 'rejects output with <Label>' -ForEach @(
         @{ Label = 'only a noop'; Types = @('noop') }
-        @{ Label = 'only replies and resolutions'; Types = @('reply_to_pull_request_review_comment', 'resolve_pull_request_review_thread') }
+        @{ Label = 'only replies'; Types = @('reply_to_pull_request_review_comment') }
         @{ Label = 'only inline review comments'; Types = @('create_pull_request_review_comment') }
         @{ Label = 'no items'; Types = @() }
         @{ Label = 'two reviews'; Types = @('submit_pull_request_review', 'submit_pull_request_review') }
@@ -257,11 +256,10 @@ Describe 'Assert-PrReReviewOutput' {
         { Assert-PrReReviewOutput (New-AgentOutput $items) } | Should -Throw -ExpectedMessage '*exactly one submit_pull_request_review*'
     }
 
-    It 'accepts a complete review alongside inline comments and thread actions' {
+    It 'accepts a complete review alongside inline comments and thread replies' {
         $output = New-AgentOutput @(
             @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = 'Finding.' }
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }
-            @{ type = 'resolve_pull_request_review_thread'; thread_id = 'PRRT_1' }
             (New-Review "Re-review of head abc1234.`n`n$script:Complete")
         )
         { Assert-PrReReviewOutput $output } | Should -Not -Throw
@@ -1059,6 +1057,19 @@ Describe 'Re-review prompt' {
     It 'reads GitHub through the MCP tools, not the unauthenticated gh CLI' {
         $script:PromptBody | Should -Not -Match '\bgh\s+(?:pr\s+(?:diff|view)|api\s+graphql)\b'
         $script:PromptBody | Should -Match '\bpull_request_read\b'
+    }
+
+    It 'gives the agent no tool to resolve review threads, because its token cannot resolve them' {
+        $script:Frontmatter | Should -Not -Match '(?m)^\s*resolve-pull-request-review-thread:'
+        $script:PromptBody | Should -Not -Match 'resolve_pull_request_review_thread'
+        [IO.File]::ReadAllText((Join-Path $script:GuardDirectory '..' 'pr-re-review.lock.yml')) | Should -Not -Match 'resolve_pull_request_review_thread'
+    }
+
+    It 'asks the author to resolve a thread it confirms is fixed, without repeating itself' {
+        $step2 = [regex]::Match($script:PromptBody, '(?ms)^## Step 2\b.*?(?=^## |\z)').Value
+        $step2 | Should -Match "(?i)\bask the pull request's author to resolve the thread\b"
+        $step2 | Should -Match "(?i)\byou can't resolve threads\b"
+        $step2 | Should -Match "(?i)\balready confirmed it\b.*\bdon't reply again\b"
     }
 
     It 'points the agent at the patches the export step writes instead of get_files' {

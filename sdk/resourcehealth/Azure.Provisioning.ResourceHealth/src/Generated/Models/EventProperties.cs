@@ -16,6 +16,7 @@ namespace Azure.Provisioning.ResourceHealth
     {
         private BicepValue<ResourceHealthEventTypeValue> _eventType;
         private BicepValue<EventSubTypeValue> _eventSubType;
+        private ResourceHealthEventOperationLink _advisorRecommendations;
         private BicepValue<ResourceHealthEventSourceValue> _eventSource;
         private BicepValue<ResourceHealthEventStatusValue> _status;
         private BicepValue<string> _title;
@@ -72,6 +73,16 @@ namespace Azure.Provisioning.ResourceHealth
             {
                 Initialize();
                 return _eventSubType;
+            }
+        }
+
+        /// <summary> Gets the AdvisorRecommendations. </summary>
+        public ResourceHealthEventOperationLink AdvisorRecommendations
+        {
+            get
+            {
+                Initialize();
+                return _advisorRecommendations;
             }
         }
 
@@ -420,6 +431,7 @@ namespace Azure.Provisioning.ResourceHealth
             base.DefineProvisionableProperties();
             _eventType = DefineProperty<ResourceHealthEventTypeValue>(nameof(EventType), new string[] { "eventType" });
             _eventSubType = DefineProperty<EventSubTypeValue>(nameof(EventSubType), new string[] { "eventSubType" });
+            _advisorRecommendations = DefineModelProperty<ResourceHealthEventOperationLink>(nameof(AdvisorRecommendations), new string[] { "advisorRecommendations" }, isOutput: true);
             _eventSource = DefineProperty<ResourceHealthEventSourceValue>(nameof(EventSource), new string[] { "eventSource" });
             _status = DefineProperty<ResourceHealthEventStatusValue>(nameof(Status), new string[] { "status" });
             _title = DefineProperty<string>(nameof(Title), new string[] { "title" });

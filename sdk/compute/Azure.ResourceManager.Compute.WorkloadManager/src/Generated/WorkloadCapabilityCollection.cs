@@ -287,6 +287,40 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="WorkloadCapabilityResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<WorkloadCapabilityResource> GetAllAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<WorkloadCapabilityData, WorkloadCapabilityResource>(new Capabilities.GetByWorkloadSpaceAsyncCollectionResultOfT(
+                _capabilitiesRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Name,
+                context,
+                "WorkloadCapabilityCollection.GetAll"), data => new WorkloadCapabilityResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists capabilities in a workload space.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/workloadSpaces/{spaceName}/capabilities. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Capabilities_ListByWorkloadSpace. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="WorkloadCapabilityResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<WorkloadCapabilityResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
