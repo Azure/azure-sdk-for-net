@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.AI.Language.Text.Authoring
 {
-    /// <summary> Paged collection of TextAnalysisAuthoringProjectDeployment items. </summary>
-    internal partial class PagedTextAnalysisAuthoringProjectDeployment : IJsonModel<PagedTextAnalysisAuthoringProjectDeployment>
+    /// <summary> Paged collection of TextAnalysisAuthoringExportedTrainedModel items. </summary>
+    internal partial class PagedTextAuthoringExportedTrainedModel : IJsonModel<PagedTextAuthoringExportedTrainedModel>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedTextAnalysisAuthoringProjectDeployment"/> for deserialization. </summary>
-        internal PagedTextAnalysisAuthoringProjectDeployment()
+        /// <summary> Initializes a new instance of <see cref="PagedTextAuthoringExportedTrainedModel"/> for deserialization. </summary>
+        internal PagedTextAuthoringExportedTrainedModel()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTextAnalysisAuthoringProjectDeployment PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedTextAuthoringExportedTrainedModel PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedTextAnalysisAuthoringProjectDeployment(document.RootElement, options);
+                        return DeserializePagedTextAuthoringExportedTrainedModel(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedTextAnalysisAuthoringProjectDeployment)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedTextAuthoringExportedTrainedModel)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAILanguageTextAuthoringContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedTextAnalysisAuthoringProjectDeployment)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedTextAuthoringExportedTrainedModel)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedTextAuthoringExportedTrainedModel>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTextAnalysisAuthoringProjectDeployment IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedTextAuthoringExportedTrainedModel IPersistableModel<PagedTextAuthoringExportedTrainedModel>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedTextAuthoringExportedTrainedModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAnalysisAuthoringProjectDeployment"/> from. </param>
-        public static explicit operator PagedTextAnalysisAuthoringProjectDeployment(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAuthoringExportedTrainedModel"/> from. </param>
+        public static explicit operator PagedTextAuthoringExportedTrainedModel(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedTextAnalysisAuthoringProjectDeployment(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedTextAuthoringExportedTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedTextAnalysisAuthoringProjectDeployment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedTextAuthoringExportedTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTextAnalysisAuthoringProjectDeployment)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedTextAuthoringExportedTrainedModel)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (TextAuthoringProjectDeployment item in Value)
+            foreach (TextAuthoringExportedTrainedModel item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTextAnalysisAuthoringProjectDeployment IJsonModel<PagedTextAnalysisAuthoringProjectDeployment>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedTextAuthoringExportedTrainedModel IJsonModel<PagedTextAuthoringExportedTrainedModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTextAnalysisAuthoringProjectDeployment JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedTextAuthoringExportedTrainedModel JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAnalysisAuthoringProjectDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedTextAuthoringExportedTrainedModel>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTextAnalysisAuthoringProjectDeployment)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedTextAuthoringExportedTrainedModel)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedTextAnalysisAuthoringProjectDeployment(document.RootElement, options);
+            return DeserializePagedTextAuthoringExportedTrainedModel(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedTextAnalysisAuthoringProjectDeployment DeserializePagedTextAnalysisAuthoringProjectDeployment(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedTextAuthoringExportedTrainedModel DeserializePagedTextAuthoringExportedTrainedModel(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<TextAuthoringProjectDeployment> value = default;
+            IList<TextAuthoringExportedTrainedModel> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<TextAuthoringProjectDeployment> array = new List<TextAuthoringProjectDeployment>();
+                    List<TextAuthoringExportedTrainedModel> array = new List<TextAuthoringExportedTrainedModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringProjectDeployment.DeserializeTextAuthoringProjectDeployment(item, options));
+                        array.Add(TextAuthoringExportedTrainedModel.DeserializeTextAuthoringExportedTrainedModel(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.AI.Language.Text.Authoring
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedTextAnalysisAuthoringProjectDeployment(value ?? new ChangeTrackingList<TextAuthoringProjectDeployment>(), nextLink, additionalBinaryDataProperties);
+            return new PagedTextAuthoringExportedTrainedModel(value ?? new ChangeTrackingList<TextAuthoringExportedTrainedModel>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
