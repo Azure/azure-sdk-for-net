@@ -22,16 +22,16 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <summary> Initializes a new instance of <see cref="ServerMigrationSpecificProperties"/>. </summary>
         /// <param name="instanceType"> Discriminator for migration specific properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="drApplianceInventoryId"></param>
+        /// <param name="dataReplicationApplianceInventoryId"></param>
         /// <param name="currentJobId"></param>
-        internal ServerMigrationSpecificProperties(MigrationSpecificPropertiesInstanceType instanceType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier drApplianceInventoryId, ResourceIdentifier currentJobId) : base(instanceType, additionalBinaryDataProperties)
+        internal ServerMigrationSpecificProperties(MigrationSpecificPropertiesInstanceType instanceType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier dataReplicationApplianceInventoryId, ResourceIdentifier currentJobId) : base(instanceType, additionalBinaryDataProperties)
         {
-            DrApplianceInventoryId = drApplianceInventoryId;
+            DataReplicationApplianceInventoryId = dataReplicationApplianceInventoryId;
             CurrentJobId = currentJobId;
         }
 
-        /// <summary> Gets or sets the DrApplianceInventoryId. </summary>
-        public ResourceIdentifier DrApplianceInventoryId { get; set; }
+        /// <summary> Gets or sets the DataReplicationApplianceInventoryId. </summary>
+        public ResourceIdentifier DataReplicationApplianceInventoryId { get; set; }
 
         /// <summary> Gets or sets the CurrentJobId. </summary>
         public ResourceIdentifier CurrentJobId { get; set; }

@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.Migrate.Models
             writer.WritePropertyName("displayName"u8);
             writer.WriteStringValue(DisplayName);
             writer.WritePropertyName("arg"u8);
-            writer.WriteObjectValue(Arg, options);
+            writer.WriteObjectValue(ResourceGraph, options);
             if (options.Format != "W" && Optional.IsDefined(Status))
             {
                 writer.WritePropertyName("status"u8);
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.Migrate.Models
             MigrateProvisioningState? provisioningState = default;
             string description = default;
             string displayName = default;
-            Arg arg = default;
+            Arg resourceGraph = default;
             string status = default;
             DateTimeOffset plannedStartsOn = default;
             DateTimeOffset? plannedCompletedOn = default;
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 }
                 if (prop.NameEquals("arg"u8))
                 {
-                    arg = Arg.DeserializeArg(prop.Value, options);
+                    resourceGraph = Arg.DeserializeArg(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 provisioningState,
                 description,
                 displayName,
-                arg,
+                resourceGraph,
                 status,
                 plannedStartsOn,
                 plannedCompletedOn,

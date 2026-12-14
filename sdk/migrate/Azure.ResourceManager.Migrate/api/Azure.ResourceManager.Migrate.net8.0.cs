@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public static Azure.ResourceManager.Migrate.Models.MigrateWavePlanSasUriContent MigrateWavePlanSasUriContent(Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null, string sasVersionId = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Models.MigrateWavePlanSasUriResult MigrateWavePlanSasUriResult(System.Uri sasUri = null, System.DateTimeOffset expiresOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.Migrate.Models.MigrateWavePlanSummary MigrateWavePlanSummary(int numberOfWaves = 0, string risk = null, string confidence = null) { throw null; }
-        public static Azure.ResourceManager.Migrate.Models.MigrateWaveProperties MigrateWaveProperties(Azure.ResourceManager.Migrate.Models.MigrateProvisioningState? provisioningState = default(Azure.ResourceManager.Migrate.Models.MigrateProvisioningState?), string description = null, string displayName = null, string argQuery = null, string status = null, System.DateTimeOffset plannedStartsOn = default(System.DateTimeOffset), System.DateTimeOffset? plannedCompletedOn = default(System.DateTimeOffset?), System.DateTimeOffset? actualStartedOn = default(System.DateTimeOffset?), string stage = null) { throw null; }
+        public static Azure.ResourceManager.Migrate.Models.MigrateWaveProperties MigrateWaveProperties(Azure.ResourceManager.Migrate.Models.MigrateProvisioningState? provisioningState = default(Azure.ResourceManager.Migrate.Models.MigrateProvisioningState?), string description = null, string displayName = null, string resourceGraphQuery = null, string status = null, System.DateTimeOffset plannedStartsOn = default(System.DateTimeOffset), System.DateTimeOffset? plannedCompletedOn = default(System.DateTimeOffset?), System.DateTimeOffset? actualStartedOn = default(System.DateTimeOffset?), string stage = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Models.MigrateWaveSelectionItem MigrateWaveSelectionItem(string waveName = null, string waveDisplayName = null) { throw null; }
         public static Azure.ResourceManager.Migrate.MigrationEntityData MigrationEntityData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Migrate.Models.MigrationEntityProperties properties = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
         public static Azure.ResourceManager.Migrate.MigrationEntityGroupData MigrationEntityGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Migrate.Models.MigrationEntityGroupProperties properties = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public static Azure.ResourceManager.Migrate.Models.MigrationSpecificProperties MigrationSpecificProperties(string instanceType = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Models.RefreshMigrationEntitiesContent RefreshMigrationEntitiesContent(System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> migrationEntityIds = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> migrationEntityGroupIds = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Models.RefreshMigrationEntitiesResult RefreshMigrationEntitiesResult(System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> migrationEntityIds = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> migrationEntityGroupIds = null) { throw null; }
-        public static Azure.ResourceManager.Migrate.Models.ServerMigrationSpecificProperties ServerMigrationSpecificProperties(Azure.Core.ResourceIdentifier drApplianceInventoryId = null, Azure.Core.ResourceIdentifier currentJobId = null) { throw null; }
+        public static Azure.ResourceManager.Migrate.Models.ServerMigrationSpecificProperties ServerMigrationSpecificProperties(Azure.Core.ResourceIdentifier dataReplicationApplianceInventoryId = null, Azure.Core.ResourceIdentifier currentJobId = null) { throw null; }
     }
     public partial class CreateWavesFromPlanContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Migrate.Models.CreateWavesFromPlanContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Migrate.Models.CreateWavesFromPlanContent>
     {
@@ -697,14 +697,14 @@ namespace Azure.ResourceManager.Migrate.Models
     }
     public partial class MigrateWaveProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Migrate.Models.MigrateWaveProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Migrate.Models.MigrateWaveProperties>
     {
-        public MigrateWaveProperties(string displayName, string argQuery, System.DateTimeOffset plannedStartsOn) { }
+        public MigrateWaveProperties(string displayName, string resourceGraphQuery, System.DateTimeOffset plannedStartsOn) { }
         public System.DateTimeOffset? ActualStartedOn { get { throw null; } }
-        public string ArgQuery { get { throw null; } set { } }
         public string Description { get { throw null; } set { } }
         public string DisplayName { get { throw null; } set { } }
         public System.DateTimeOffset? PlannedCompletedOn { get { throw null; } set { } }
         public System.DateTimeOffset PlannedStartsOn { get { throw null; } set { } }
         public Azure.ResourceManager.Migrate.Models.MigrateProvisioningState? ProvisioningState { get { throw null; } }
+        public string ResourceGraphQuery { get { throw null; } set { } }
         public string Stage { get { throw null; } }
         public string Status { get { throw null; } }
         protected virtual Azure.ResourceManager.Migrate.Models.MigrateWaveProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -855,7 +855,7 @@ namespace Azure.ResourceManager.Migrate.Models
     {
         public ServerMigrationSpecificProperties() { }
         public Azure.Core.ResourceIdentifier CurrentJobId { get { throw null; } set { } }
-        public Azure.Core.ResourceIdentifier DrApplianceInventoryId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier DataReplicationApplianceInventoryId { get { throw null; } set { } }
         protected override Azure.ResourceManager.Migrate.Models.MigrationSpecificProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected override Azure.ResourceManager.Migrate.Models.MigrationSpecificProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

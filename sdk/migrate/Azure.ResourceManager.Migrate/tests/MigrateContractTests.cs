@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.Migrate.Tests
         }
 
         [Test]
-        public void MigrateWaveProperties_ProjectsArgQueryAndRoundTripsWireFormat()
+        public void MigrateWaveProperties_ProjectsResourceGraphQueryAndRoundTripsWireFormat()
         {
             DateTimeOffset plannedStart = DateTimeOffset.Parse("2026-07-01T00:00:00Z");
             DateTimeOffset plannedComplete = DateTimeOffset.Parse("2026-07-15T00:00:00Z");
@@ -220,10 +220,10 @@ namespace Azure.ResourceManager.Migrate.Tests
                 PlannedCompletedOn = plannedComplete,
             };
 
-            Assert.That(properties.ArgQuery, Is.EqualTo("resources | where type =~ 'microsoft.compute/virtualmachines'"));
+            Assert.That(properties.ResourceGraphQuery, Is.EqualTo("resources | where type =~ 'microsoft.compute/virtualmachines'"));
 
-            properties.ArgQuery = "resources | where resourceGroup == 'app-rg'";
-            Assert.That(properties.ArgQuery, Is.EqualTo("resources | where resourceGroup == 'app-rg'"));
+            properties.ResourceGraphQuery = "resources | where resourceGroup == 'app-rg'";
+            Assert.That(properties.ResourceGraphQuery, Is.EqualTo("resources | where resourceGroup == 'app-rg'"));
 
             BinaryData wire = ModelReaderWriter.Write(
                 properties,
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.Migrate.Tests
                 AzureResourceManagerMigrateContext.Default);
 
             Assert.That(deserialized.ProvisioningState, Is.EqualTo(MigrateProvisioningState.Succeeded));
-            Assert.That(deserialized.ArgQuery, Is.EqualTo("resources | where resourceGroup == 'app-rg'"));
+            Assert.That(deserialized.ResourceGraphQuery, Is.EqualTo("resources | where resourceGroup == 'app-rg'"));
             Assert.That(deserialized.Status, Is.EqualTo("InProgress"));
             Assert.That(deserialized.Stage, Is.EqualTo("Replicate"));
             Assert.That(deserialized.PlannedStartsOn, Is.EqualTo(plannedStart));
@@ -273,14 +273,14 @@ namespace Azure.ResourceManager.Migrate.Tests
                 provisioningState: MigrateProvisioningState.Succeeded,
                 description: "Factory wave",
                 displayName: "Wave F",
-                argQuery: "resources | take 1",
+                resourceGraphQuery: "resources | take 1",
                 status: "Ready",
                 plannedStartsOn: plannedStart,
                 plannedCompletedOn: plannedComplete,
                 actualStartedOn: null,
                 stage: "Plan");
 
-            Assert.That(factoryWave.ArgQuery, Is.EqualTo("resources | take 1"));
+            Assert.That(factoryWave.ResourceGraphQuery, Is.EqualTo("resources | take 1"));
             Assert.That(factoryWave.PlannedCompletedOn, Is.EqualTo(plannedComplete));
             Assert.That(factoryWave.ActualStartedOn, Is.Null);
         }
@@ -363,8 +363,14 @@ namespace Azure.ResourceManager.Migrate.Tests
             Assert.That(factoryGroup.ExecutionStartedOn, Is.EqualTo(executionStarted));
 
             ServerMigrationSpecificProperties serverProps = (ServerMigrationSpecificProperties)entity.Properties.MigrationSpecificProperties;
-            Assert.That(serverProps.DrApplianceInventoryId, Is.EqualTo(applianceId));
+            Assert.That(serverProps.DataReplicationApplianceInventoryId, Is.EqualTo(applianceId));
             Assert.That(serverProps.CurrentJobId, Is.EqualTo(jobId));
+
+            ServerMigrationSpecificProperties factoryServerProps = ArmMigrateModelFactory.ServerMigrationSpecificProperties(
+                dataReplicationApplianceInventoryId: applianceId,
+                currentJobId: jobId);
+            Assert.That(factoryServerProps.DataReplicationApplianceInventoryId, Is.EqualTo(applianceId));
+            Assert.That(factoryServerProps.CurrentJobId, Is.EqualTo(jobId));
 
             string unknownDiscriminatorJson = """
                 {
@@ -484,13 +490,13 @@ namespace Azure.ResourceManager.Migrate.Tests
             Assert.That(wave.Data.Id, Is.EqualTo(WaveId));
             Assert.That(wave.Data.ETag, Is.EqualTo(new ETag("\"wave-etag-1\"")));
             Assert.That(wave.Data.Properties.ProvisioningState, Is.EqualTo(MigrateProvisioningState.Succeeded));
-            Assert.That(wave.Data.Properties.ArgQuery, Is.EqualTo("resources | limit 10"));
+            Assert.That(wave.Data.Properties.ResourceGraphQuery, Is.EqualTo("resources | limit 10"));
 
             Response<MigrateWaveProperties> refreshed = isAsync
                 ? await wave.TriggerRefreshAsync()
                 : wave.TriggerRefresh();
             Assert.That(refreshed.Value.Status, Is.EqualTo("Refreshed"));
-            Assert.That(refreshed.Value.ArgQuery, Is.EqualTo("resources | limit 10"));
+            Assert.That(refreshed.Value.ResourceGraphQuery, Is.EqualTo("resources | limit 10"));
 
             ArmOperation deleteOp = isAsync
                 ? await wave.DeleteAsync(WaitUntil.Completed)

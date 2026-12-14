@@ -247,20 +247,20 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="description"> Description of the wave. </param>
         /// <param name="displayName"> Display Name of the wave. </param>
-        /// <param name="argQuery"> The query to create workloads within the wave. </param>
+        /// <param name="resourceGraphQuery"> The query to create workloads within the wave. </param>
         /// <param name="status"> The status of the wave. </param>
         /// <param name="plannedStartsOn"> Planned start date of the wave. </param>
         /// <param name="plannedCompletedOn"> Planned completion date of the wave. </param>
         /// <param name="actualStartedOn"> Actual start date of the wave. </param>
         /// <param name="stage"> The current stage of the wave. </param>
         /// <returns> A new <see cref="Models.MigrateWaveProperties"/> instance for mocking. </returns>
-        public static MigrateWaveProperties MigrateWaveProperties(MigrateProvisioningState? provisioningState = default, string description = default, string displayName = default, string argQuery = default, string status = default, DateTimeOffset plannedStartsOn = default, DateTimeOffset? plannedCompletedOn = default, DateTimeOffset? actualStartedOn = default, string stage = default)
+        public static MigrateWaveProperties MigrateWaveProperties(MigrateProvisioningState? provisioningState = default, string description = default, string displayName = default, string resourceGraphQuery = default, string status = default, DateTimeOffset plannedStartsOn = default, DateTimeOffset? plannedCompletedOn = default, DateTimeOffset? actualStartedOn = default, string stage = default)
         {
             return new MigrateWaveProperties(
                 provisioningState,
                 description,
                 displayName,
-                argQuery is null ? default : new Arg(argQuery, default),
+                resourceGraphQuery is null ? default : new Arg(resourceGraphQuery, default),
                 status,
                 plannedStartsOn,
                 plannedCompletedOn,
@@ -347,12 +347,12 @@ namespace Azure.ResourceManager.Migrate.Models
         }
 
         /// <summary> Represents a Server Migration Specific properties base model. </summary>
-        /// <param name="drApplianceInventoryId"></param>
+        /// <param name="dataReplicationApplianceInventoryId"></param>
         /// <param name="currentJobId"></param>
         /// <returns> A new <see cref="Models.ServerMigrationSpecificProperties"/> instance for mocking. </returns>
-        public static ServerMigrationSpecificProperties ServerMigrationSpecificProperties(ResourceIdentifier drApplianceInventoryId = default, ResourceIdentifier currentJobId = default)
+        public static ServerMigrationSpecificProperties ServerMigrationSpecificProperties(ResourceIdentifier dataReplicationApplianceInventoryId = default, ResourceIdentifier currentJobId = default)
         {
-            return new ServerMigrationSpecificProperties(MigrationSpecificPropertiesInstanceType.ServerMigration, default, drApplianceInventoryId, currentJobId);
+            return new ServerMigrationSpecificProperties(MigrationSpecificPropertiesInstanceType.ServerMigration, default, dataReplicationApplianceInventoryId, currentJobId);
         }
 
         /// <summary> Migration Entity Group resource. </summary>

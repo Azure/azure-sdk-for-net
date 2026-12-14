@@ -19,16 +19,16 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Initializes a new instance of <see cref="MigrateWaveProperties"/>. </summary>
         /// <param name="displayName"> Display Name of the wave. </param>
-        /// <param name="argQuery"> The query to create workloads within the wave. </param>
+        /// <param name="resourceGraphQuery"> The query to create workloads within the wave. </param>
         /// <param name="plannedStartsOn"> Planned start date of the wave. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="displayName"/> or <paramref name="argQuery"/> is null. </exception>
-        public MigrateWaveProperties(string displayName, string argQuery, DateTimeOffset plannedStartsOn)
+        /// <exception cref="ArgumentNullException"> <paramref name="displayName"/> or <paramref name="resourceGraphQuery"/> is null. </exception>
+        public MigrateWaveProperties(string displayName, string resourceGraphQuery, DateTimeOffset plannedStartsOn)
         {
             Argument.AssertNotNull(displayName, nameof(displayName));
-            Argument.AssertNotNull(argQuery, nameof(argQuery));
+            Argument.AssertNotNull(resourceGraphQuery, nameof(resourceGraphQuery));
 
             DisplayName = displayName;
-            Arg = new Arg(argQuery);
+            ResourceGraph = new Arg(resourceGraphQuery);
             PlannedStartsOn = plannedStartsOn;
         }
 
@@ -36,19 +36,19 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="description"> Description of the wave. </param>
         /// <param name="displayName"> Display Name of the wave. </param>
-        /// <param name="arg"> ARG query and other details to create workloads within a wave. </param>
+        /// <param name="resourceGraph"> ARG query and other details to create workloads within a wave. </param>
         /// <param name="status"> The status of the wave. </param>
         /// <param name="plannedStartsOn"> Planned start date of the wave. </param>
         /// <param name="plannedCompletedOn"> Planned completion date of the wave. </param>
         /// <param name="actualStartedOn"> Actual start date of the wave. </param>
         /// <param name="stage"> The current stage of the wave. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrateWaveProperties(MigrateProvisioningState? provisioningState, string description, string displayName, Arg arg, string status, DateTimeOffset plannedStartsOn, DateTimeOffset? plannedCompletedOn, DateTimeOffset? actualStartedOn, string stage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrateWaveProperties(MigrateProvisioningState? provisioningState, string description, string displayName, Arg resourceGraph, string status, DateTimeOffset plannedStartsOn, DateTimeOffset? plannedCompletedOn, DateTimeOffset? actualStartedOn, string stage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Description = description;
             DisplayName = displayName;
-            Arg = arg;
+            ResourceGraph = resourceGraph;
             Status = status;
             PlannedStartsOn = plannedStartsOn;
             PlannedCompletedOn = plannedCompletedOn;
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public string DisplayName { get; set; }
 
         /// <summary> ARG query and other details to create workloads within a wave. </summary>
-        internal Arg Arg { get; set; }
+        internal Arg ResourceGraph { get; set; }
 
         /// <summary> The status of the wave. </summary>
         public string Status { get; }
@@ -85,15 +85,15 @@ namespace Azure.ResourceManager.Migrate.Models
         public string Stage { get; }
 
         /// <summary> The query to create workloads within the wave. </summary>
-        public string ArgQuery
+        public string ResourceGraphQuery
         {
             get
             {
-                return Arg is null ? default : Arg.Query;
+                return ResourceGraph is null ? default : ResourceGraph.Query;
             }
             set
             {
-                Arg = new Arg(value);
+                ResourceGraph = new Arg(value);
             }
         }
     }

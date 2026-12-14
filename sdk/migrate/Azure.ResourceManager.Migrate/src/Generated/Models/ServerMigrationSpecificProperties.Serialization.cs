@@ -76,10 +76,10 @@ namespace Azure.ResourceManager.Migrate.Models
                 throw new FormatException($"The model {nameof(ServerMigrationSpecificProperties)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(DrApplianceInventoryId))
+            if (Optional.IsDefined(DataReplicationApplianceInventoryId))
             {
                 writer.WritePropertyName("drApplianceInventoryId"u8);
-                writer.WriteStringValue(DrApplianceInventoryId);
+                writer.WriteStringValue(DataReplicationApplianceInventoryId);
             }
             if (Optional.IsDefined(CurrentJobId))
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.Migrate.Models
             }
             MigrationSpecificPropertiesInstanceType instanceType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            ResourceIdentifier drApplianceInventoryId = default;
+            ResourceIdentifier dataReplicationApplianceInventoryId = default;
             ResourceIdentifier currentJobId = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    drApplianceInventoryId = new ResourceIdentifier(prop.Value.GetString());
+                    dataReplicationApplianceInventoryId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("currentJobId"u8))
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServerMigrationSpecificProperties(instanceType, additionalBinaryDataProperties, drApplianceInventoryId, currentJobId);
+            return new ServerMigrationSpecificProperties(instanceType, additionalBinaryDataProperties, dataReplicationApplianceInventoryId, currentJobId);
         }
     }
 }
