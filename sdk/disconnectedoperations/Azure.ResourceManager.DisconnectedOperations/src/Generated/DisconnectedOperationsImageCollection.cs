@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DisconnectedOperationsImageData, DisconnectedOperationsImageResource>(new DisconnectedOperationsImageDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DisconnectedOperationsImageData, DisconnectedOperationsImageResource>(new Images.GetByDisconnectedOperationAsyncCollectionResultOfT(
                 _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DisconnectedOperationsImageData, DisconnectedOperationsImageResource>(new DisconnectedOperationsImageDataCollectionResultOfT(
+            return new PageableWrapper<DisconnectedOperationsImageData, DisconnectedOperationsImageResource>(new Images.GetByDisconnectedOperationCollectionResultOfT(
                 _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

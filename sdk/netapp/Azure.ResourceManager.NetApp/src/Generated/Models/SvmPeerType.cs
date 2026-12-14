@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Converts a string to a <see cref="SvmPeerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SvmPeerType?(string value) => value == null ? null : new SvmPeerType(value);
+        public static implicit operator SvmPeerType?(string value) => value == null ? (SvmPeerType?)null : new SvmPeerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -860,26 +860,6 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
-        /// <summary>
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </summary>
-        public EnableNetAppSubvolume? EnableSubvolumes
-        {
-            get
-            {
-                return Properties is null ? default : Properties.EnableSubvolumes;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new VolumeProperties();
-                }
-                Properties.EnableSubvolumes = value;
-            }
-        }
-
         /// <summary> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </summary>
         public string ProvisionedAvailabilityZone
         {
@@ -906,6 +886,27 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        /// <summary>
+        /// Specifies the type of the Large Volume. When set to 'LargeVolume', the large volume is created with standard configuration.
+        /// If it is set to 'ExtraLargeVolume7Dot2PiB', the extra large volume is created with higher capacity limit 7.2PiB with cool access enabled,
+        /// delivering higher capacity limit with lower costs.
+        /// </summary>
+        public LargeVolumeType? LargeVolumeType
+        {
+            get
+            {
+                return Properties is null ? default : Properties.LargeVolumeType;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new VolumeProperties();
+                }
+                Properties.LargeVolumeType = value;
+            }
+        }
+
         /// <summary> Id of the snapshot or backup that the volume is restored from. </summary>
         public ResourceIdentifier OriginatingResourceId
         {
@@ -921,6 +922,40 @@ namespace Azure.ResourceManager.NetApp
             get
             {
                 return Properties is null ? default : Properties.InheritedSizeInBytes;
+            }
+        }
+
+        /// <summary> Language supported for volume. </summary>
+        public NetAppVolumeLanguage? Language
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Language;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new VolumeProperties();
+                }
+                Properties.Language = value;
+            }
+        }
+
+        /// <summary> Specifies the workload application type. </summary>
+        public NetAppVolumeWorkloadApplicationType? WorkloadApplicationType
+        {
+            get
+            {
+                return Properties is null ? default : Properties.WorkloadApplicationType;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new VolumeProperties();
+                }
+                Properties.WorkloadApplicationType = value;
             }
         }
 

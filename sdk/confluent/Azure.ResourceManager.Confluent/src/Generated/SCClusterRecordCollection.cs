@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SCClusterRecordData, SCClusterRecordResource>(new SCClusterRecordDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SCClusterRecordData, SCClusterRecordResource>(new SCClusterRecords.GetClustersAsyncCollectionResultOfT(
                 _scClusterRecordsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SCClusterRecordData, SCClusterRecordResource>(new SCClusterRecordDataCollectionResultOfT(
+            return new PageableWrapper<SCClusterRecordData, SCClusterRecordResource>(new SCClusterRecords.GetClustersCollectionResultOfT(
                 _scClusterRecordsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

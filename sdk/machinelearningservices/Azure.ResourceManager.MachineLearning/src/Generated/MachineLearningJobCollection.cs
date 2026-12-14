@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MachineLearningJobData, MachineLearningJobResource>(new MachineLearningJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MachineLearningJobData, MachineLearningJobResource>(new Jobs.GetAllAsyncCollectionResultOfT(
                 _jobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MachineLearningJobData, MachineLearningJobResource>(new MachineLearningJobDataCollectionResultOfT(
+            return new PageableWrapper<MachineLearningJobData, MachineLearningJobResource>(new Jobs.GetAllCollectionResultOfT(
                 _jobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

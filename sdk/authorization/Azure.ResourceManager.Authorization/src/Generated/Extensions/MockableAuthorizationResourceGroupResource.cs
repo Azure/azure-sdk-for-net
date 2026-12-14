@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentDataAsync2CollectionResultOfT(
+            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceGroupAsyncCollectionResultOfT(
                 DenyAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentData2CollectionResultOfT(
+            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceGroupCollectionResultOfT(
                 DenyAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForResourceGroupAsyncCollectionResultOfT(
                 RoleAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentData1CollectionResultOfT(
+            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForResourceGroupCollectionResultOfT(
                 RoleAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new RoleDefinitionPermissionAsyncCollectionResultOfT(PermissionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResourceGroups");
+            return new Permissions.GetAzurePermissionsForResourceGroupsAsyncCollectionResultOfT(PermissionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResourceGroups");
         }
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new RoleDefinitionPermissionCollectionResultOfT(PermissionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResourceGroups");
+            return new Permissions.GetAzurePermissionsForResourceGroupsCollectionResultOfT(PermissionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResourceGroups");
         }
     }
 }

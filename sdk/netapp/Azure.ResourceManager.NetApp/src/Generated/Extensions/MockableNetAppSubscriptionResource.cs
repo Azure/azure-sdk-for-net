@@ -50,31 +50,31 @@ namespace Azure.ResourceManager.NetApp.Mocking
 
         private ClientDiagnostics ElasticAccountsClientDiagnostics => _elasticAccountsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ElasticAccounts ElasticAccountsRestClient => _elasticAccountsRestClient ??= new ElasticAccounts(ElasticAccountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/elasticAccounts", out string apiVersion) ? apiVersion : "2026-08-15-preview");
+        private ElasticAccounts ElasticAccountsRestClient => _elasticAccountsRestClient ??= new ElasticAccounts(ElasticAccountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/elasticAccounts", out string apiVersion) ? apiVersion : "2026-09-15-preview");
 
         private ClientDiagnostics ActiveDirectoryConfigsClientDiagnostics => _activeDirectoryConfigsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ActiveDirectoryConfigs ActiveDirectoryConfigsRestClient => _activeDirectoryConfigsRestClient ??= new ActiveDirectoryConfigs(ActiveDirectoryConfigsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/activeDirectoryConfigs", out string apiVersion0) ? apiVersion0 : "2026-08-15-preview");
+        private ActiveDirectoryConfigs ActiveDirectoryConfigsRestClient => _activeDirectoryConfigsRestClient ??= new ActiveDirectoryConfigs(ActiveDirectoryConfigsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/activeDirectoryConfigs", out string apiVersion0) ? apiVersion0 : "2026-09-15-preview");
 
         private ClientDiagnostics ExternalClustersClientDiagnostics => _externalClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ExternalClusters ExternalClustersRestClient => _externalClustersRestClient ??= new ExternalClusters(ExternalClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/externalClusters", out string apiVersion1) ? apiVersion1 : "2026-08-15-preview");
+        private ExternalClusters ExternalClustersRestClient => _externalClustersRestClient ??= new ExternalClusters(ExternalClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/externalClusters", out string apiVersion1) ? apiVersion1 : "2026-09-15-preview");
 
         private ClientDiagnostics ExternalCacheConnectionsClientDiagnostics => _externalCacheConnectionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ExternalCacheConnections ExternalCacheConnectionsRestClient => _externalCacheConnectionsRestClient ??= new ExternalCacheConnections(ExternalCacheConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/externalCacheConnections", out string apiVersion2) ? apiVersion2 : "2026-08-15-preview");
+        private ExternalCacheConnections ExternalCacheConnectionsRestClient => _externalCacheConnectionsRestClient ??= new ExternalCacheConnections(ExternalCacheConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/externalCacheConnections", out string apiVersion2) ? apiVersion2 : "2026-09-15-preview");
 
         private ClientDiagnostics AccountsClientDiagnostics => _accountsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Accounts AccountsRestClient => _accountsRestClient ??= new Accounts(AccountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/netAppAccounts", out string apiVersion3) ? apiVersion3 : "2026-08-15-preview");
+        private Accounts AccountsRestClient => _accountsRestClient ??= new Accounts(AccountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/netAppAccounts", out string apiVersion3) ? apiVersion3 : "2026-09-15-preview");
 
         private ClientDiagnostics NetAppResourceClientDiagnostics => _netAppResourceClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NetAppResource NetAppResourceRestClient => _netAppResourceRestClient ??= new NetAppResource(NetAppResourceClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-15-preview");
+        private NetAppResource NetAppResourceRestClient => _netAppResourceRestClient ??= new NetAppResource(NetAppResourceClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-15-preview");
 
         private ClientDiagnostics NetAppResourceUsagesClientDiagnostics => _netAppResourceUsagesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NetAppResourceUsages NetAppResourceUsagesRestClient => _netAppResourceUsagesRestClient ??= new NetAppResourceUsages(NetAppResourceUsagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-15-preview");
+        private NetAppResourceUsages NetAppResourceUsagesRestClient => _netAppResourceUsagesRestClient ??= new NetAppResourceUsages(NetAppResourceUsagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-15-preview");
 
         /// <summary> Gets a collection of NetAppSubscriptionQuotaItems in the <see cref="SubscriptionResource"/>. </summary>
         /// <param name="location"> The location for the resource. </param>
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -184,19 +184,19 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ExternalClusterResource> GetExternalClustersAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NetAppExternalClusterResource> GetNetAppExternalClustersAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExternalClusterData, ExternalClusterResource>(new ExternalClusterDataAsync0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalClusters"), data => new ExternalClusterResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetBySubscriptionAsyncCollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -212,19 +212,19 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ExternalClusterResource> GetExternalClusters(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NetAppExternalClusterResource> GetNetAppExternalClusters(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExternalClusterData, ExternalClusterResource>(new ExternalClusterData0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalClusters"), data => new ExternalClusterResource(Client, data));
+            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetBySubscriptionCollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -240,19 +240,19 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ExternalCacheConnectionResource> GetExternalCacheConnectionsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnectionsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExternalCacheConnectionData, ExternalCacheConnectionResource>(new ExternalCacheConnectionDataAsync0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalCacheConnections"), data => new ExternalCacheConnectionResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new ExternalCacheConnections.GetBySubscriptionAsyncCollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -268,19 +268,19 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ExternalCacheConnectionResource> GetExternalCacheConnections(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnections(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExternalCacheConnectionData, ExternalCacheConnectionResource>(new ExternalCacheConnectionData0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalCacheConnections"), data => new ExternalCacheConnectionResource(Client, data));
+            return new PageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new ExternalCacheConnections.GetBySubscriptionCollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppAccountData, NetAppAccountResource>(new NetAppAccountDataAsync0CollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
+            return new AsyncPageableWrapper<NetAppAccountData, NetAppAccountResource>(new Accounts.GetBySubscriptionAsyncCollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
         }
 
         /// <summary>
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppAccountData, NetAppAccountResource>(new NetAppAccountData0CollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
+            return new PageableWrapper<NetAppAccountData, NetAppAccountResource>(new Accounts.GetBySubscriptionCollectionResultOfT(AccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppAccounts"), data => new NetAppAccountResource(Client, data));
         }
 
         /// <summary>
@@ -352,7 +352,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -401,7 +401,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -450,7 +450,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -499,7 +499,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -548,7 +548,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -597,7 +597,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -646,7 +646,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -691,7 +691,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -736,7 +736,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -785,7 +785,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -834,7 +834,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -890,7 +890,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -946,7 +946,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -959,7 +959,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppUsageResultAsyncCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
+            return new NetAppResourceUsages.GetNetAppResourceUsagesAsyncCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
         }
 
         /// <summary>
@@ -975,7 +975,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -988,7 +988,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppUsageResultCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
+            return new NetAppResourceUsages.GetNetAppResourceUsagesCollectionResultOfT(NetAppResourceUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetNetAppResourceUsages");
         }
 
         /// <summary>
@@ -1004,7 +1004,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1054,7 +1054,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

@@ -28,14 +28,14 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="expression"> Cron expression that defines the schedule frequency. </param>
         /// <param name="timeZone"> Time zone for the cron schedule. Defaults to `UTC`. </param>
-        /// <param name="startTime"> Start time for the cron schedule in ISO 8601 format. </param>
-        /// <param name="endTime"> End time for the cron schedule in ISO 8601 format. </param>
-        internal CronTrigger(TriggerType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string expression, string timeZone, DateTimeOffset? startTime, DateTimeOffset? endTime) : base(@type, additionalBinaryDataProperties)
+        /// <param name="startsAt"> Start time for the cron schedule in ISO 8601 format. </param>
+        /// <param name="endsAt"> End time for the cron schedule in ISO 8601 format. </param>
+        internal CronTrigger(TriggerType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string expression, string timeZone, DateTimeOffset? startsAt, DateTimeOffset? endsAt) : base(@type, additionalBinaryDataProperties)
         {
             Expression = expression;
             TimeZone = timeZone;
-            StartTime = startTime;
-            EndTime = endTime;
+            StartsAt = startsAt;
+            EndsAt = endsAt;
         }
 
         /// <summary> Cron expression that defines the schedule frequency. </summary>
@@ -45,9 +45,9 @@ namespace Azure.AI.Projects.Evaluation
         public string TimeZone { get; set; }
 
         /// <summary> Start time for the cron schedule in ISO 8601 format. </summary>
-        public DateTimeOffset? StartTime { get; set; }
+        public DateTimeOffset? StartsAt { get; set; }
 
         /// <summary> End time for the cron schedule in ISO 8601 format. </summary>
-        public DateTimeOffset? EndTime { get; set; }
+        public DateTimeOffset? EndsAt { get; set; }
     }
 }

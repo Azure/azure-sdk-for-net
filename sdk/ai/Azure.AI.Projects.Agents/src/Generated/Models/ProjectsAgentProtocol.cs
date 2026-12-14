@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="ProjectsAgentProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProjectsAgentProtocol?(string value) => value == null ? null : new ProjectsAgentProtocol(value);
+        public static implicit operator ProjectsAgentProtocol?(string value) => value == null ? (ProjectsAgentProtocol?)null : new ProjectsAgentProtocol(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridSubscriptionData, PartnerTopicEventSubscriptionResource>(new EventGridSubscriptionDataAsync9CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridSubscriptionData, PartnerTopicEventSubscriptionResource>(new PartnerTopicEventSubscriptions.GetByPartnerTopicAsyncCollectionResultOfT(
                 _partnerTopicEventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridSubscriptionData, PartnerTopicEventSubscriptionResource>(new EventGridSubscriptionData9CollectionResultOfT(
+            return new PageableWrapper<EventGridSubscriptionData, PartnerTopicEventSubscriptionResource>(new PartnerTopicEventSubscriptions.GetByPartnerTopicCollectionResultOfT(
                 _partnerTopicEventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

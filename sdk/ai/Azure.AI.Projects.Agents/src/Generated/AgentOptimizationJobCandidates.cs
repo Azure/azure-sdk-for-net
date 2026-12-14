@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                return new AgentOptimizationJobCandidatesGetCandidatesCollectionResult(
+                return new GetCandidatesCollectionResult(
                     this,
                     jobId,
                     expand,
@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                return new AgentOptimizationJobCandidatesGetCandidatesAsyncCollectionResult(
+                return new GetCandidatesAsyncCollectionResult(
                     this,
                     jobId,
                     expand,
@@ -153,7 +153,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new AgentOptimizationJobCandidatesGetCandidatesCollectionResultOfT(
+            return new GetCandidatesCollectionResultOfT(
                 this,
                 jobId,
                 expand,
@@ -182,7 +182,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new AgentOptimizationJobCandidatesGetCandidatesAsyncCollectionResultOfT(
+            return new GetCandidatesAsyncCollectionResultOfT(
                 this,
                 jobId,
                 expand,

@@ -9,8 +9,7 @@ using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents
 {
-    /// <summary> The AzureFunctionDefinitionFunction. </summary>
-    public partial class AzureFunctionDefinitionFunction : IJsonModel<AzureFunctionDefinitionFunction>
+    internal partial class AzureFunctionDefinitionFunction : IJsonModel<AzureFunctionDefinitionFunction>
     {
         /// <summary> Initializes a new instance of <see cref="AzureFunctionDefinitionFunction"/> for deserialization. </summary>
         internal AzureFunctionDefinitionFunction()
@@ -83,14 +82,25 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStringValue(Description);
             }
             writer.WritePropertyName("parameters"u8);
-#if NET6_0_OR_GREATER
-            writer.WriteRawValue(Parameters);
-#else
-            using (JsonDocument document = JsonDocument.Parse(Parameters))
+            writer.WriteStartObject();
+            foreach (var item in Parameters)
             {
-                JsonSerializer.Serialize(writer, document.RootElement);
-            }
+                writer.WritePropertyName(item.Key);
+                if (item.Value == null)
+                {
+                    writer.WriteNullValue();
+                    continue;
+                }
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(item.Value);
+#else
+                using (JsonDocument document = JsonDocument.Parse(item.Value))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
 #endif
+            }
+            writer.WriteEndObject();
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -135,7 +145,7 @@ namespace Azure.AI.Projects.Agents
             }
             string name = default;
             string description = default;
-            BinaryData parameters = default;
+            IDictionary<string, BinaryData> parameters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -151,7 +161,19 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("parameters"u8))
                 {
-                    parameters = prop.Value.GetUtf8Bytes();
+                    Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetUtf8Bytes());
+                        }
+                    }
+                    parameters = dictionary;
                     continue;
                 }
                 if (options.Format != "W")
@@ -159,7 +181,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AzureFunctionDefinitionFunction(name, description, parameters, additionalBinaryDataProperties);
+            return new AzureFunctionDefinitionFunction(name, description, parameters ?? new ChangeTrackingDictionary<string, BinaryData>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -505,6 +505,12 @@ namespace Azure.Core.Amqp.Shared
                     amqpPropertyValue = propertyValue;
                     break;
 
+#if AZURE_CORE_AMQP
+                case AmqpType.Unknown when propertyValue is AmqpUtf8String:
+                    amqpPropertyValue = propertyValue;
+                    break;
+#endif
+
                 case AmqpType.Stream:
                 case AmqpType.Unknown when propertyValue is Stream:
                     amqpPropertyValue = ReadStreamToArraySegment((Stream)propertyValue);

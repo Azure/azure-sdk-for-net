@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Mocking
 
         private ClientDiagnostics FleetsClientDiagnostics => _fleetsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ContainerServiceFleet.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Fleets FleetsRestClient => _fleetsRestClient ??= new Fleets(FleetsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ContainerService/fleets", out string apiVersion) ? apiVersion : "2026-06-02-preview");
+        private Fleets FleetsRestClient => _fleetsRestClient ??= new Fleets(FleetsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ContainerService/fleets", out string apiVersion) ? apiVersion : "2026-11-02-preview");
 
         /// <summary>
         /// Lists fleets in the specified subscription.
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-02-preview. </description>
+        /// <description> 2026-11-02-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceFleetData, ContainerServiceFleetResource>(new ContainerServiceFleetDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceFleetData, ContainerServiceFleetResource>(new Fleets.GetBySubscriptionAsyncCollectionResultOfT(
                 FleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 maxCount,
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-02-preview. </description>
+        /// <description> 2026-11-02-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceFleetData, ContainerServiceFleetResource>(new ContainerServiceFleetData0CollectionResultOfT(
+            return new PageableWrapper<ContainerServiceFleetData, ContainerServiceFleetResource>(new Fleets.GetBySubscriptionCollectionResultOfT(
                 FleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 maxCount,

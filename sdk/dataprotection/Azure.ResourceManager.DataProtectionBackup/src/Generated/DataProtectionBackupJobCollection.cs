@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new DataProtectionBackupJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new AzureBackupJobResources.GetAllAsyncCollectionResultOfT(
                 _azureBackupJobResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new DataProtectionBackupJobDataCollectionResultOfT(
+            return new PageableWrapper<DataProtectionBackupJobData, DataProtectionBackupJobResource>(new AzureBackupJobResources.GetAllCollectionResultOfT(
                 _azureBackupJobResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

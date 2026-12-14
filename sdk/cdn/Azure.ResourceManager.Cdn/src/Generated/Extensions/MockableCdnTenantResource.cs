@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EdgeNodeAsyncCollectionResultOfT(EdgeNodesRestClient, context, "MockableCdnTenantResource.GetEdgeNodes");
+            return new EdgeNodes.GetEdgeNodesAsyncCollectionResultOfT(EdgeNodesRestClient, context, "MockableCdnTenantResource.GetEdgeNodes");
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.Cdn.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EdgeNodeCollectionResultOfT(EdgeNodesRestClient, context, "MockableCdnTenantResource.GetEdgeNodes");
+            return new EdgeNodes.GetEdgeNodesCollectionResultOfT(EdgeNodesRestClient, context, "MockableCdnTenantResource.GetEdgeNodes");
         }
     }
 }

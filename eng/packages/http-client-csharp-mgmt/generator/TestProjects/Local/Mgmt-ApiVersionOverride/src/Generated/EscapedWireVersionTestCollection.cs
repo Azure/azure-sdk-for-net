@@ -87,7 +87,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
+                HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<EscapedWireVersionTestData> response = Response.FromValue(EscapedWireVersionTestData.FromResponse(result), result);
                 if (response.Value == null)
@@ -136,7 +136,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
+                HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<EscapedWireVersionTestData> response = Response.FromValue(EscapedWireVersionTestData.FromResponse(result), result);
                 if (response.Value == null)
@@ -177,7 +177,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionTestDataAsync0CollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
+            return new AsyncPageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionReads.GetByResourceGroupAsyncCollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionTestData0CollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
+            return new PageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionReads.GetByResourceGroupCollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -241,7 +241,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
+                HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<EscapedWireVersionTestData> response = default;
@@ -298,7 +298,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
+                HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<EscapedWireVersionTestData> response = default;
@@ -355,7 +355,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
+                HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<EscapedWireVersionTestData> response = default;
@@ -416,7 +416,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
+                HttpMessage message = _escapedWireVersionReadsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, escapedWireVersionTestName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<EscapedWireVersionTestData> response = default;

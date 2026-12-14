@@ -540,7 +540,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningSkuDetailAsyncCollectionResultOfT(
+            return new OnlineDeployments.GetSkusAsyncCollectionResultOfT(
                 _onlineDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningSkuDetailCollectionResultOfT(
+            return new OnlineDeployments.GetSkusCollectionResultOfT(
                 _onlineDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

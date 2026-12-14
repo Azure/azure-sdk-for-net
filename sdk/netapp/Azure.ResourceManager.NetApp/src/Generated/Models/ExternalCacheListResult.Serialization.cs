@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ExternalCacheData item in Value)
+            foreach (NetAppExternalCacheData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 return null;
             }
-            IList<ExternalCacheData> value = default;
+            IList<NetAppExternalCacheData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ExternalCacheData> array = new List<ExternalCacheData>();
+                    List<NetAppExternalCacheData> array = new List<NetAppExternalCacheData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExternalCacheData.DeserializeExternalCacheData(item, options));
+                        array.Add(NetAppExternalCacheData.DeserializeNetAppExternalCacheData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExternalCacheListResult(value ?? new ChangeTrackingList<ExternalCacheData>(), nextLink, additionalBinaryDataProperties);
+            return new ExternalCacheListResult(value ?? new ChangeTrackingList<NetAppExternalCacheData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

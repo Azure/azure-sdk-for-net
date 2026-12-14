@@ -172,8 +172,10 @@ class PackageProps {
             if ($ciArtifactResult -and $null -ne $ciArtifactResult.ArtifactConfig) {
                 $this.ArtifactDetails = [Hashtable]$ciArtifactResult.ArtifactConfig
 
-                $repoRoot = Resolve-Path (Join-Path $PSScriptRoot ".." ".." "..")
-                $ciYamlPath = (Resolve-Path -Path $ciArtifactResult.Location -Relative -RelativeBasePath $repoRoot).TrimStart(".").Replace("`\", "/")
+                $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot ".." ".." "..")).ProviderPath
+                $ciYamlPath = [System.IO.Path]::GetRelativePath($repoRoot, $ciArtifactResult.Location)
+                $ciYamlPath = [System.IO.Path]::TrimEndingDirectorySeparator($ciYamlPath).Replace("`\", "/")
+                $ciYamlPath = "/$ciYamlPath"
                 $relRoot = [System.IO.Path]::GetDirectoryName($ciYamlPath).Replace("`\", "/")
 
                 if (-not $this.ArtifactDetails["triggeringPaths"]) {
@@ -196,12 +198,13 @@ class PackageProps {
                     if (!$currentPath.StartsWith("/")) {
                         $newPath = Join-Path $repoRoot $relRoot $currentPath
                     }
-                    # it is a possibility that users may have a triggerPath dependency on a file that no longer exists.
-                    # before we resolve it to get rid of possible relative references, we should check if the file exists
-                    # if it doesn't, we should just leave it as is. Otherwise we would _crash_ here when a user accidentally
-                    # left a triggeringPath on a file that had been deleted
+                    # Ignore paths that no longer exist.
                     if (Test-Path $newPath) {
-                        $adjustedPaths += (Resolve-Path -Path $newPath -Relative -RelativeBasePath $repoRoot).TrimStart(".").Replace("`\", "/")
+                        foreach ($resolvedPath in (Resolve-Path -Path $newPath)) {
+                            $relativePath = [System.IO.Path]::GetRelativePath($repoRoot, $resolvedPath.ProviderPath)
+                            $relativePath = [System.IO.Path]::TrimEndingDirectorySeparator($relativePath).Replace("`\", "/")
+                            $adjustedPaths += "/$relativePath"
+                        }
                     }
                 }
                 $this.ArtifactDetails["triggeringPaths"] = $adjustedPaths
@@ -467,7 +470,7 @@ function Get-PrPkgProperties([string]$InputDiffJson) {
                         $soleCIYml = $directoryIndex[$directory]
                     }
                     else {
-                        $soleCIYml = (Get-ChildItem -Path $directory -Filter "ci*.yml" -File).Count -eq 1
+                        $soleCIYml = @(Get-ChildItem -Path $directory -Filter "ci*.yml" -File).Count -eq 1
                         $directoryIndex[$directory] = $soleCIYml
                     }
 

@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DatabaseMigrationsMongoToCosmosDbvCoreMongoResource"/> object. </returns>
         public virtual DatabaseMigrationsMongoToCosmosDbvCoreMongoResource GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResource(ResourceIdentifier id)
         {
-            DatabaseMigrationsMongoToCosmosDbvCoreMongoResource.ValidateResourceId(id);
             return new DatabaseMigrationsMongoToCosmosDbvCoreMongoResource(Client, id);
         }
 
@@ -80,7 +79,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="MigrationServiceResource"/> object. </returns>
         public virtual MigrationServiceResource GetMigrationServiceResource(ResourceIdentifier id)
         {
-            MigrationServiceResource.ValidateResourceId(id);
             return new MigrationServiceResource(Client, id);
         }
 
@@ -89,7 +87,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="SqlMigrationServiceResource"/> object. </returns>
         public virtual SqlMigrationServiceResource GetSqlMigrationServiceResource(ResourceIdentifier id)
         {
-            SqlMigrationServiceResource.ValidateResourceId(id);
             return new SqlMigrationServiceResource(Client, id);
         }
 
@@ -98,7 +95,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="ServiceServiceTaskResource"/> object. </returns>
         public virtual ServiceServiceTaskResource GetServiceServiceTaskResource(ResourceIdentifier id)
         {
-            ServiceServiceTaskResource.ValidateResourceId(id);
             return new ServiceServiceTaskResource(Client, id);
         }
 
@@ -107,39 +103,23 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DataMigrationProjectResource"/> object. </returns>
         public virtual DataMigrationProjectResource GetDataMigrationProjectResource(ResourceIdentifier id)
         {
-            DataMigrationProjectResource.ValidateResourceId(id);
             return new DataMigrationProjectResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DatabaseMigrationsMongoToCosmosDbRUMongoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DatabaseMigrationsMongoToCosmosDBRUMongoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DatabaseMigrationsMongoToCosmosDbRUMongoResource"/> object. </returns>
-        public virtual DatabaseMigrationsMongoToCosmosDbRUMongoResource GetDatabaseMigrationsMongoToCosmosDbRUMongoResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DatabaseMigrationsMongoToCosmosDBRUMongoResource"/> object. </returns>
+        public virtual DatabaseMigrationsMongoToCosmosDBRUMongoResource GetDatabaseMigrationsMongoToCosmosDBRUMongoResource(ResourceIdentifier id)
         {
-            DatabaseMigrationsMongoToCosmosDbRUMongoResource.ValidateResourceId(id);
-            return new DatabaseMigrationsMongoToCosmosDbRUMongoResource(Client, id);
+            return new DatabaseMigrationsMongoToCosmosDBRUMongoResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="DatabaseMigrationsMongoToCosmosDbRUMongoCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="DatabaseMigrationsMongoToCosmosDBRUMongoCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="DatabaseMigrationsMongoToCosmosDbRUMongoResource"/> objects. </returns>
-        public virtual DatabaseMigrationsMongoToCosmosDbRUMongoCollection GetDatabaseMigrationsMongoToCosmosDbRUMongos(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="DatabaseMigrationsMongoToCosmosDBRUMongoResource"/> objects. </returns>
+        public virtual DatabaseMigrationsMongoToCosmosDBRUMongoCollection GetDatabaseMigrationsMongoToCosmosDBRUMongos(ResourceIdentifier scope)
         {
-            return new DatabaseMigrationsMongoToCosmosDbRUMongoCollection(Client, scope);
-        }
-
-        /// <summary> Get Database Migration resource. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="migrationName"> Name of the migration. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="migrationName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="migrationName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<DatabaseMigrationsMongoToCosmosDbRUMongoResource> GetDatabaseMigrationsMongoToCosmosDbRUMongo(ResourceIdentifier scope, string migrationName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(migrationName, nameof(migrationName));
-
-            return GetDatabaseMigrationsMongoToCosmosDbRUMongos(scope).Get(migrationName, cancellationToken);
+            return new DatabaseMigrationsMongoToCosmosDBRUMongoCollection(Client, scope);
         }
 
         /// <summary> Get Database Migration resource. </summary>
@@ -149,11 +129,25 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="migrationName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="migrationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DatabaseMigrationsMongoToCosmosDbRUMongoResource>> GetDatabaseMigrationsMongoToCosmosDbRUMongoAsync(ResourceIdentifier scope, string migrationName, CancellationToken cancellationToken = default)
+        public virtual Response<DatabaseMigrationsMongoToCosmosDBRUMongoResource> GetDatabaseMigrationsMongoToCosmosDBRUMongo(ResourceIdentifier scope, string migrationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(migrationName, nameof(migrationName));
 
-            return await GetDatabaseMigrationsMongoToCosmosDbRUMongos(scope).GetAsync(migrationName, cancellationToken).ConfigureAwait(false);
+            return GetDatabaseMigrationsMongoToCosmosDBRUMongos(scope).Get(migrationName, cancellationToken);
+        }
+
+        /// <summary> Get Database Migration resource. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="migrationName"> Name of the migration. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="migrationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="migrationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<DatabaseMigrationsMongoToCosmosDBRUMongoResource>> GetDatabaseMigrationsMongoToCosmosDBRUMongoAsync(ResourceIdentifier scope, string migrationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(migrationName, nameof(migrationName));
+
+            return await GetDatabaseMigrationsMongoToCosmosDBRUMongos(scope).GetAsync(migrationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="DatabaseMigrationSqlDBResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -161,7 +155,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DatabaseMigrationSqlDBResource"/> object. </returns>
         public virtual DatabaseMigrationSqlDBResource GetDatabaseMigrationSqlDBResource(ResourceIdentifier id)
         {
-            DatabaseMigrationSqlDBResource.ValidateResourceId(id);
             return new DatabaseMigrationSqlDBResource(Client, id);
         }
 
@@ -210,7 +203,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DatabaseMigrationSqlMIResource"/> object. </returns>
         public virtual DatabaseMigrationSqlMIResource GetDatabaseMigrationSqlMIResource(ResourceIdentifier id)
         {
-            DatabaseMigrationSqlMIResource.ValidateResourceId(id);
             return new DatabaseMigrationSqlMIResource(Client, id);
         }
 
@@ -259,7 +251,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DatabaseMigrationSqlVmResource"/> object. </returns>
         public virtual DatabaseMigrationSqlVmResource GetDatabaseMigrationSqlVmResource(ResourceIdentifier id)
         {
-            DatabaseMigrationSqlVmResource.ValidateResourceId(id);
             return new DatabaseMigrationSqlVmResource(Client, id);
         }
 
@@ -308,7 +299,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DataMigrationServiceResource"/> object. </returns>
         public virtual DataMigrationServiceResource GetDataMigrationServiceResource(ResourceIdentifier id)
         {
-            DataMigrationServiceResource.ValidateResourceId(id);
             return new DataMigrationServiceResource(Client, id);
         }
 
@@ -317,7 +307,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DataMigrationServiceTaskResource"/> object. </returns>
         public virtual DataMigrationServiceTaskResource GetDataMigrationServiceTaskResource(ResourceIdentifier id)
         {
-            DataMigrationServiceTaskResource.ValidateResourceId(id);
             return new DataMigrationServiceTaskResource(Client, id);
         }
 
@@ -326,7 +315,6 @@ namespace Azure.ResourceManager.DataMigration.Mocking
         /// <returns> Returns a <see cref="DataMigrationProjectFileResource"/> object. </returns>
         public virtual DataMigrationProjectFileResource GetDataMigrationProjectFileResource(ResourceIdentifier id)
         {
-            DataMigrationProjectFileResource.ValidateResourceId(id);
             return new DataMigrationProjectFileResource(Client, id);
         }
     }

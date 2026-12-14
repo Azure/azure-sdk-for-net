@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.NetApp
 {
     /// <summary>
     /// A class representing a collection of <see cref="SvmPeerResource"/> and their operations.
-    /// Each <see cref="SvmPeerResource"/> in the collection will belong to the same instance of <see cref="ClusterPeerResource"/>.
-    /// To get a <see cref="SvmPeerCollection"/> instance call the GetSvmPeers method from an instance of <see cref="ClusterPeerResource"/>.
+    /// Each <see cref="SvmPeerResource"/> in the collection will belong to the same instance of <see cref="NetAppClusterPeerResource"/>.
+    /// To get a <see cref="SvmPeerCollection"/> instance call the GetSvmPeers method from an instance of <see cref="NetAppClusterPeerResource"/>.
     /// </summary>
     public partial class SvmPeerCollection : ArmCollection, IEnumerable<SvmPeerResource>, IAsyncEnumerable<SvmPeerResource>
     {
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetApp
         {
             TryGetApiVersion(SvmPeerResource.ResourceType, out string svmPeerApiVersion);
             _svmPeersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", SvmPeerResource.ResourceType.Namespace, Diagnostics);
-            _svmPeersRestClient = new SvmPeers(_svmPeersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, svmPeerApiVersion ?? "2026-08-15-preview");
+            _svmPeersRestClient = new SvmPeers(_svmPeersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, svmPeerApiVersion ?? "2026-09-15-preview");
             ValidateResourceId(id);
         }
 
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.NetApp
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ClusterPeerResource.ResourceType)
+            if (id.ResourceType != NetAppClusterPeerResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ClusterPeerResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, NetAppClusterPeerResource.ResourceType), nameof(id));
             }
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeers.GetByParentAsyncCollectionResultOfT(
                 _svmPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeerDataCollectionResultOfT(
+            return new PageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeers.GetByParentCollectionResultOfT(
                 _svmPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-15-preview. </description>
+        /// <description> 2026-09-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

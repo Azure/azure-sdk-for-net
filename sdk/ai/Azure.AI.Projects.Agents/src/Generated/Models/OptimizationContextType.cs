@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="OptimizationContextType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OptimizationContextType?(string value) => value == null ? null : new OptimizationContextType(value);
+        public static implicit operator OptimizationContextType?(string value) => value == null ? (OptimizationContextType?)null : new OptimizationContextType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

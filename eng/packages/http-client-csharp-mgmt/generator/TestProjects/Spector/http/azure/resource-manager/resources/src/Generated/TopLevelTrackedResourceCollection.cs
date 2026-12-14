@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateCreateOrReplaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, TopLevelTrackedResourceData.ToRequestContent(data), context);
+                HttpMessage message = _topLevelRestClient.CreateCreateOrReplaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, TopLevelTrackedResourceData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ResourcesArmOperation<TopLevelTrackedResource> operation = new ResourcesArmOperation<TopLevelTrackedResource>(
                     new TopLevelTrackedResourceOperationSource(Client),
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateCreateOrReplaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, TopLevelTrackedResourceData.ToRequestContent(data), context);
+                HttpMessage message = _topLevelRestClient.CreateCreateOrReplaceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, TopLevelTrackedResourceData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ResourcesArmOperation<TopLevelTrackedResource> operation = new ResourcesArmOperation<TopLevelTrackedResource>(
                     new TopLevelTrackedResourceOperationSource(Client),
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
+                HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<TopLevelTrackedResourceData> response = Response.FromValue(TopLevelTrackedResourceData.FromResponse(result), result);
                 if (response.Value == null)
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
+                HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<TopLevelTrackedResourceData> response = Response.FromValue(TopLevelTrackedResourceData.FromResponse(result), result);
                 if (response.Value == null)
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceDataAsyncCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
+            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetByResourceGroupAsyncCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceDataCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
+            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetByResourceGroupCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
         }
 
         /// <summary>
@@ -356,7 +356,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
+                HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<TopLevelTrackedResourceData> response = default;
@@ -413,7 +413,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
+                HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<TopLevelTrackedResourceData> response = default;
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
+                HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<TopLevelTrackedResourceData> response = default;
@@ -531,7 +531,7 @@ namespace Azure.ResourceManager.Resources
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
+                HttpMessage message = _topLevelRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, topLevelTrackedResourceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<TopLevelTrackedResourceData> response = default;

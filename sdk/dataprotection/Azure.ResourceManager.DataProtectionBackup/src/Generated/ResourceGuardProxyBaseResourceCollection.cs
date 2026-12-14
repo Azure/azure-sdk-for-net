@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResourceGuardProxyBaseResourceData, ResourceGuardProxyBaseResource>(new ResourceGuardProxyBaseResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ResourceGuardProxyBaseResourceData, ResourceGuardProxyBaseResource>(new ResourceGuardProxyBaseResources.GetAllAsyncCollectionResultOfT(
                 _resourceGuardProxyBaseResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResourceGuardProxyBaseResourceData, ResourceGuardProxyBaseResource>(new ResourceGuardProxyBaseResourceDataCollectionResultOfT(
+            return new PageableWrapper<ResourceGuardProxyBaseResourceData, ResourceGuardProxyBaseResource>(new ResourceGuardProxyBaseResources.GetAllCollectionResultOfT(
                 _resourceGuardProxyBaseResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

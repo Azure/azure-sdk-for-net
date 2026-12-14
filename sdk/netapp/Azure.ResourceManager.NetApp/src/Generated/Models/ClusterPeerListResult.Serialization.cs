@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ClusterPeerData item in Value)
+            foreach (NetAppClusterPeerData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 return null;
             }
-            IList<ClusterPeerData> value = default;
+            IList<NetAppClusterPeerData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ClusterPeerData> array = new List<ClusterPeerData>();
+                    List<NetAppClusterPeerData> array = new List<NetAppClusterPeerData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ClusterPeerData.DeserializeClusterPeerData(item, options));
+                        array.Add(NetAppClusterPeerData.DeserializeNetAppClusterPeerData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ClusterPeerListResult(value ?? new ChangeTrackingList<ClusterPeerData>(), nextLink, additionalBinaryDataProperties);
+            return new ClusterPeerListResult(value ?? new ChangeTrackingList<NetAppClusterPeerData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

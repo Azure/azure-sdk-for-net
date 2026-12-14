@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AkriServiceData, AkriServiceResource>(new AkriServiceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AkriServiceData, AkriServiceResource>(new AkriService.GetByInstanceResourceAsyncCollectionResultOfT(
                 _akriServiceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AkriServiceData, AkriServiceResource>(new AkriServiceDataCollectionResultOfT(
+            return new PageableWrapper<AkriServiceData, AkriServiceResource>(new AkriService.GetByInstanceResourceCollectionResultOfT(
                 _akriServiceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

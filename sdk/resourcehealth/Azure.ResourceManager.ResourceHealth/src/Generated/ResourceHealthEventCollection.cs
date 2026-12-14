@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.ResourceHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResourceHealthEventData, ResourceHealthEventResource>(new ResourceHealthEventDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ResourceHealthEventData, ResourceHealthEventResource>(new Events.GetBySubscriptionIdAsyncCollectionResultOfT(
                 _eventsRestClient,
                 Id.SubscriptionId,
                 filter,
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.ResourceHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResourceHealthEventData, ResourceHealthEventResource>(new ResourceHealthEventDataCollectionResultOfT(
+            return new PageableWrapper<ResourceHealthEventData, ResourceHealthEventResource>(new Events.GetBySubscriptionIdCollectionResultOfT(
                 _eventsRestClient,
                 Id.SubscriptionId,
                 filter,

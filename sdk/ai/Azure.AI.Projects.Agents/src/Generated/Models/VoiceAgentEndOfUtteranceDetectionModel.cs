@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentEndOfUtteranceDetectionModel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentEndOfUtteranceDetectionModel?(string value) => value == null ? null : new VoiceAgentEndOfUtteranceDetectionModel(value);
+        public static implicit operator VoiceAgentEndOfUtteranceDetectionModel?(string value) => value == null ? (VoiceAgentEndOfUtteranceDetectionModel?)null : new VoiceAgentEndOfUtteranceDetectionModel(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

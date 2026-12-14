@@ -31,6 +31,3 @@ namespace Azure.AI.Projects.Memory;
 [CodeGenType("UnknownMemoryStoreDefinition")] internal partial class UnknownMemoryStoreDefinition { }
 [CodeGenType("UpdateMemoryStoreRequest")] internal partial class UpdateMemoryStoreRequest { }
 [CodeGenType("UserProfileMemoryItem")] public partial class UserProfileMemoryItem { }
-// Internal experimental classes
-[CodeGenType("AIProjectMemoryStoresGetMemoriesAsyncCollectionResult")][Experimental("AAIP001")] internal partial class AIProjectMemoryStoresGetMemoriesAsyncCollectionResult { }
-[CodeGenType("AIProjectMemoryStoresGetMemoriesCollectionResult")][Experimental("AAIP001")] internal partial class AIProjectMemoryStoresGetMemoriesCollectionResult { }

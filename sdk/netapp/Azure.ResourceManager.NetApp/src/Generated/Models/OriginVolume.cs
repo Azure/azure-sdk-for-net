@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Converts a string to a <see cref="OriginVolume"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OriginVolume?(string value) => value == null ? null : new OriginVolume(value);
+        public static implicit operator OriginVolume?(string value) => value == null ? (OriginVolume?)null : new OriginVolume(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Compute.Recommender;
@@ -26,22 +27,49 @@ namespace Azure.ResourceManager.Compute.Recommender.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="ComputeSkuMixPlacementResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ComputeSkuMixPlacementResource"/> object. </returns>
-        public virtual ComputeSkuMixPlacementResource GetComputeSkuMixPlacementResource(ResourceIdentifier id)
-        {
-            ComputeSkuMixPlacementResource.ValidateResourceId(id);
-            return new ComputeSkuMixPlacementResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="ComputeRecommenderDiagnosticResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ComputeRecommenderDiagnosticResource"/> object. </returns>
         public virtual ComputeRecommenderDiagnosticResource GetComputeRecommenderDiagnosticResource(ResourceIdentifier id)
         {
-            ComputeRecommenderDiagnosticResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ComputeRecommenderDiagnosticResource.ResourceType && !string.Equals(id.Name, "spot", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "spot"), nameof(id));
+            }
             return new ComputeRecommenderDiagnosticResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ComputePlacementScoresResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="ComputePlacementScoresResource"/> object. </returns>
+        public virtual ComputePlacementScoresResource GetComputePlacementScoresResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ComputePlacementScoresResource.ResourceType && !string.Equals(id.Name, "regular", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "regular"), nameof(id));
+            }
+            return new ComputePlacementScoresResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ComputeSkuMixPlacementResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="ComputeSkuMixPlacementResource"/> object. </returns>
+        public virtual ComputeSkuMixPlacementResource GetComputeSkuMixPlacementResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ComputeSkuMixPlacementResource.ResourceType && !string.Equals(id.Name, "recommendations", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "recommendations"), nameof(id));
+            }
+            return new ComputeSkuMixPlacementResource(Client, id);
         }
     }
 }

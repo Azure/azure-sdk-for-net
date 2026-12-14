@@ -88,7 +88,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
+                HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<IPAddressData> response = Response.FromValue(IPAddressData.FromResponse(result), result);
                 if (response.Value == null)
@@ -137,7 +137,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
+                HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<IPAddressData> response = Response.FromValue(IPAddressData.FromResponse(result), result);
                 if (response.Value == null)
@@ -178,7 +178,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IPAddressData, IPAddressResource>(new IPAddressDataAsyncCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
+            return new AsyncPageableWrapper<IPAddressData, IPAddressResource>(new IPAddresses.GetByResourceGroupAsyncCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IPAddressData, IPAddressResource>(new IPAddressDataCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
+            return new PageableWrapper<IPAddressData, IPAddressResource>(new IPAddresses.GetByResourceGroupCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -242,7 +242,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
+                HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<IPAddressData> response = default;
@@ -299,7 +299,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
+                HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<IPAddressData> response = default;
@@ -356,7 +356,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
+                HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<IPAddressData> response = default;
@@ -417,7 +417,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                 {
                     CancellationToken = cancellationToken
                 };
-                using HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
+                HttpMessage message = _ipAddressesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, ipAddressName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<IPAddressData> response = default;
