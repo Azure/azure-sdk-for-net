@@ -66,10 +66,10 @@ namespace Azure.AI.Projects.Agents
         /// </param>
         /// <param name="audio"> The audio configuration used for the response, including the voice and audio format used for output. </param>
         /// <param name="temperature"> The sampling temperature used for the response. </param>
-        /// <param name="createdOn"> The Unix timestamp (in seconds) for when the response was created. </param>
-        /// <param name="completedOn"> The Unix timestamp (in seconds) for when the response completed. </param>
+        /// <param name="createdAt"> The Unix timestamp (in seconds) for when the response was created. </param>
+        /// <param name="completedAt"> The Unix timestamp (in seconds) for when the response completed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceResult(string id, VoiceResponseObject? @object, RealtimeResponseStatus? status, RealtimeResponseStatusDetails statusDetails, IList<RealtimeItem> output, IDictionary<string, BinaryData> metadata, RealtimeResponseUsage usage, string conversationId, IList<RealtimeOutputModality> outputModalities, BinaryData maxOutputTokens, VoiceResponseAudio audio, float? temperature, DateTimeOffset? createdOn, DateTimeOffset? completedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceResult(string id, VoiceResponseObject? @object, RealtimeResponseStatus? status, RealtimeResponseStatusDetails statusDetails, IList<RealtimeItem> output, IDictionary<string, BinaryData> metadata, RealtimeResponseUsage usage, string conversationId, IList<RealtimeOutputModality> outputModalities, BinaryData maxOutputTokens, VoiceResponseAudio audio, float? temperature, DateTimeOffset? createdAt, DateTimeOffset? completedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Object = @object;
@@ -83,8 +83,8 @@ namespace Azure.AI.Projects.Agents
             MaxOutputTokens = maxOutputTokens;
             Audio = audio;
             Temperature = temperature;
-            CreatedOn = createdOn;
-            CompletedOn = completedOn;
+            CreatedAt = createdAt;
+            CompletedAt = completedAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -208,9 +208,9 @@ namespace Azure.AI.Projects.Agents
         public float? Temperature { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the response was created. </summary>
-        public DateTimeOffset? CreatedOn { get; }
+        public DateTimeOffset? CreatedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the response completed. </summary>
-        public DateTimeOffset? CompletedOn { get; }
+        public DateTimeOffset? CompletedAt { get; }
     }
 }

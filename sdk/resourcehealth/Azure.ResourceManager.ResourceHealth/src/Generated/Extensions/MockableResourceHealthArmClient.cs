@@ -43,26 +43,25 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
 
         private ClientDiagnostics EventsClientDiagnostics => _eventsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ResourceHealth.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Events EventsRestClient => _eventsRestClient ??= new Events(EventsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ResourceHealth/events", out string apiVersion) ? apiVersion : "2025-05-01");
+        private Events EventsRestClient => _eventsRestClient ??= new Events(EventsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ResourceHealth/events", out string apiVersion) ? apiVersion : "2026-07-01");
 
         private ClientDiagnostics AvailabilityStatusesClientDiagnostics => _availabilityStatusesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ResourceHealth.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AvailabilityStatuses AvailabilityStatusesRestClient => _availabilityStatusesRestClient ??= new AvailabilityStatuses(AvailabilityStatusesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-05-01");
+        private AvailabilityStatuses AvailabilityStatusesRestClient => _availabilityStatusesRestClient ??= new AvailabilityStatuses(AvailabilityStatusesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
 
         private ClientDiagnostics ChildAvailabilityStatusesClientDiagnostics => _childAvailabilityStatusesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ResourceHealth.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ChildAvailabilityStatuses ChildAvailabilityStatusesRestClient => _childAvailabilityStatusesRestClient ??= new ChildAvailabilityStatuses(ChildAvailabilityStatusesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-05-01");
+        private ChildAvailabilityStatuses ChildAvailabilityStatusesRestClient => _childAvailabilityStatusesRestClient ??= new ChildAvailabilityStatuses(ChildAvailabilityStatusesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
 
         private ClientDiagnostics ChildResourcesClientDiagnostics => _childResourcesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ResourceHealth.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ChildResources ChildResourcesRestClient => _childResourcesRestClient ??= new ChildResources(ChildResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-05-01");
+        private ChildResources ChildResourcesRestClient => _childResourcesRestClient ??= new ChildResources(ChildResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
 
         /// <summary> Gets an object representing a <see cref="TenantResourceHealthEventImpactedResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="TenantResourceHealthEventImpactedResource"/> object. </returns>
         public virtual TenantResourceHealthEventImpactedResource GetTenantResourceHealthEventImpactedResource(ResourceIdentifier id)
         {
-            TenantResourceHealthEventImpactedResource.ValidateResourceId(id);
             return new TenantResourceHealthEventImpactedResource(Client, id);
         }
 
@@ -71,7 +70,6 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// <returns> Returns a <see cref="ResourceHealthEventImpactedResource"/> object. </returns>
         public virtual ResourceHealthEventImpactedResource GetResourceHealthEventImpactedResource(ResourceIdentifier id)
         {
-            ResourceHealthEventImpactedResource.ValidateResourceId(id);
             return new ResourceHealthEventImpactedResource(Client, id);
         }
 
@@ -80,7 +78,6 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// <returns> Returns a <see cref="ResourceHealthMetadataEntityResource"/> object. </returns>
         public virtual ResourceHealthMetadataEntityResource GetResourceHealthMetadataEntityResource(ResourceIdentifier id)
         {
-            ResourceHealthMetadataEntityResource.ValidateResourceId(id);
             return new ResourceHealthMetadataEntityResource(Client, id);
         }
 
@@ -89,7 +86,6 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// <returns> Returns a <see cref="ResourceHealthEventResource"/> object. </returns>
         public virtual ResourceHealthEventResource GetResourceHealthEventResource(ResourceIdentifier id)
         {
-            ResourceHealthEventResource.ValidateResourceId(id);
             return new ResourceHealthEventResource(Client, id);
         }
 
@@ -98,7 +94,6 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// <returns> Returns a <see cref="TenantResourceHealthEventResource"/> object. </returns>
         public virtual TenantResourceHealthEventResource GetTenantResourceHealthEventResource(ResourceIdentifier id)
         {
-            TenantResourceHealthEventResource.ValidateResourceId(id);
             return new TenantResourceHealthEventResource(Client, id);
         }
 
@@ -107,7 +102,6 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// <returns> Returns a <see cref="ServiceEmergingIssueResource"/> object. </returns>
         public virtual ServiceEmergingIssueResource GetServiceEmergingIssueResource(ResourceIdentifier id)
         {
-            ServiceEmergingIssueResource.ValidateResourceId(id);
             return new ServiceEmergingIssueResource(Client, id);
         }
 
@@ -124,7 +118,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -174,7 +168,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -224,7 +218,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -242,7 +236,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatusAsync0CollectionResultOfT(
+            return new AvailabilityStatuses.GetAvailabilityStatusesAsyncCollectionResultOfT(
                 AvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -264,7 +258,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -282,7 +276,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatus0CollectionResultOfT(
+            return new AvailabilityStatuses.GetAvailabilityStatusesCollectionResultOfT(
                 AvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -304,7 +298,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -354,7 +348,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -404,7 +398,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -422,7 +416,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatusAsync2CollectionResultOfT(
+            return new ChildAvailabilityStatuses.GetHistoricalAvailabilityStatusesOfChildResourceAsyncCollectionResultOfT(
                 ChildAvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -444,7 +438,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -462,7 +456,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatus2CollectionResultOfT(
+            return new ChildAvailabilityStatuses.GetHistoricalAvailabilityStatusesOfChildResourceCollectionResultOfT(
                 ChildAvailabilityStatusesRestClient,
                 scope.ToString(),
                 filter,
@@ -484,7 +478,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -502,7 +496,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatusAsync3CollectionResultOfT(
+            return new ChildResources.GetAvailabilityStatusOfChildResourcesAsyncCollectionResultOfT(
                 ChildResourcesRestClient,
                 scope.ToString(),
                 filter,
@@ -524,7 +518,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -542,7 +536,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthAvailabilityStatus3CollectionResultOfT(
+            return new ChildResources.GetAvailabilityStatusOfChildResourcesCollectionResultOfT(
                 ChildResourcesRestClient,
                 scope.ToString(),
                 filter,

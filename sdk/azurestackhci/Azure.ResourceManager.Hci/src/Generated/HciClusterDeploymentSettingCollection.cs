@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciClusterDeploymentSettingData, HciClusterDeploymentSettingResource>(new HciClusterDeploymentSettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HciClusterDeploymentSettingData, HciClusterDeploymentSettingResource>(new DeploymentSettings.GetByClustersAsyncCollectionResultOfT(
                 _deploymentSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciClusterDeploymentSettingData, HciClusterDeploymentSettingResource>(new HciClusterDeploymentSettingDataCollectionResultOfT(
+            return new PageableWrapper<HciClusterDeploymentSettingData, HciClusterDeploymentSettingResource>(new DeploymentSettings.GetByClustersCollectionResultOfT(
                 _deploymentSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure;
+using Azure.AI.AgentServer.Core;
 
 namespace Azure.AI.AgentServer.Core.Storage
 {

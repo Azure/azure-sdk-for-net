@@ -62,7 +62,7 @@ namespace Azure.AI.Discovery.Tests
             DiscoveryConversationsClient client = CreateConversationsClient();
             DiscoveryConversation created = await CreateConversationAsync(client, "Conversation for list test");
 
-            PagedConversation page = await client.GetAllAsync(projectName: TestEnvironment.ProjectName);
+            PagedDiscoveryConversation page = await client.GetAllAsync(projectName: TestEnvironment.ProjectName);
 
             Assert.That(page.Value, Is.Not.Null);
             Assert.That(page.Value.Count, Is.GreaterThan(0));

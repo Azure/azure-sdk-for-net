@@ -4,9 +4,11 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Azure.Core;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Namespaces
+using Azure.Identity;
+using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -17,7 +19,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_08_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_11_01_Preview)]
     public partial class KnowledgeSourceWorkIqPreview : SearchTestBase
     {
         public KnowledgeSourceWorkIqPreview(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -33,9 +35,7 @@ namespace Azure.Search.Documents.Tests.Samples
             await using SearchResources resources = SearchResources.CreateWithNoIndexes(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("OPENAI_ENDPOINT", TestEnvironment.OpenAIEndpoint);
-            Environment.SetEnvironmentVariable("OPENAI_KEY", TestEnvironment.OpenAIKey);
 
             string testSourceName = Recording.Random.GetName();
             string testBaseName = Recording.Random.GetName();
@@ -45,8 +45,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Create
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 #if !SNIPPET
@@ -127,7 +129,6 @@ namespace Azure.Search.Documents.Tests.Samples
                 };
 
                 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-                string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
 #if !SNIPPET
                 if (!string.IsNullOrEmpty(openAIEndpoint))
                 {
@@ -137,7 +138,6 @@ namespace Azure.Search.Documents.Tests.Samples
                             new AzureOpenAIVectorizerParameters
                             {
                                 ResourceUri = new Uri(openAIEndpoint),
-                                ApiKey = openAIKey,
                                 DeploymentName = "gpt-5.4-mini",
                                 ModelName = AzureOpenAIModelName.Gpt54Mini
                             }));
@@ -154,11 +154,16 @@ namespace Azure.Search.Documents.Tests.Samples
                 #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Retrieve
                 // Retrieve from the knowledge base — Work IQ queries M365 data.
                 // Note: Work IQ may take 40-60 seconds, so set a generous maxRuntimeInSeconds.
+                // The Work IQ user assertion authenticates on behalf of the user to Work IQ.
+                // Do not reuse a Search access token here.
+                string queryWorkIQSourceAuthorization = Environment.GetEnvironmentVariable("WORK_IQ_USER_ASSERTION");
+                SearchClientOptions retrievalOptions = new SearchClientOptions();
+                retrievalOptions.AddPolicy(new WorkIQAuthorizationPolicy(queryWorkIQSourceAuthorization), HttpPipelinePosition.PerCall);
                 KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(
-                    endpoint, knowledgeBaseName, credential);
+                    endpoint, knowledgeBaseName, credential, retrievalOptions);
 #if !SNIPPET
                 retrievalClient = InstrumentClient(new KnowledgeBaseRetrievalClient(
-                    endpoint, testBaseName, credential, InstrumentClientOptions(new SearchClientOptions())));
+                    endpoint, testBaseName, credential, InstrumentClientOptions(retrievalOptions)));
 #endif
 
                 KnowledgeBaseRetrievalRequest request = new KnowledgeBaseRetrievalRequest
@@ -180,14 +185,9 @@ namespace Azure.Search.Documents.Tests.Samples
                 // It is separate from the Work IQ user assertion.
                 string querySourceAuthorization = Environment.GetEnvironmentVariable("SEARCH_QUERY_SOURCE_AUTH");
 
-                // The Work IQ user assertion represents the user for on-behalf-of
-                // authentication to Work IQ. Do not reuse a Search access token here.
-                string queryWorkIQSourceAuthorization = Environment.GetEnvironmentVariable("WORK_IQ_USER_ASSERTION");
-
                 Response<KnowledgeBaseRetrievalResponse> response = await retrievalClient.RetrieveAsync(
                     request,
-                    querySourceAuthorization: querySourceAuthorization,
-                    queryWorkIQSourceAuthorization: queryWorkIQSourceAuthorization);
+                    querySourceAuthorization: querySourceAuthorization);
                 KnowledgeBaseRetrievalResponse retrievalResponse = response.Value;
 
                 foreach (KnowledgeBaseMessage message in retrievalResponse.Response)
@@ -205,7 +205,6 @@ namespace Azure.Search.Documents.Tests.Samples
                 foreach (KnowledgeBaseReference reference in retrievalResponse.References)
                 {
                     Console.WriteLine($"Reference ID: {reference.Id}");
-
                     if (reference is KnowledgeBaseWorkIQReference workIqRef)
                     {
                         Console.WriteLine($"  Work IQ reference data:");
@@ -232,5 +231,18 @@ namespace Azure.Search.Documents.Tests.Samples
                 }
             }
         }
+
+        #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_AuthorizationPolicy
+        internal sealed class WorkIQAuthorizationPolicy(string userAssertion) : HttpPipelineSynchronousPolicy
+        {
+            public override void OnSendingRequest(HttpMessage message)
+            {
+                if (!string.IsNullOrEmpty(userAssertion))
+                {
+                    message.Request.Headers.SetValue("x-ms-query-work-iq-source-authorization", userAssertion);
+                }
+            }
+        }
+        #endregion Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_AuthorizationPolicy
     }
 }

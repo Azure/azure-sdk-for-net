@@ -27,6 +27,9 @@ model BarProperties {
 
   /** double value */
   doubleValue?: float64;
+
+  /** Common ARM types used as properties must use framework deserialization. */
+  trackedResource?: Azure.ResourceManager.CommonTypes.TrackedResource;
 }
 
 @armResourceOperations

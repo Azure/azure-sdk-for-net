@@ -138,8 +138,15 @@ namespace Azure.ResourceManager.NetApp.Tests
                 else if (snapshot.Id.Name.Equals(snapshotName2))
                     snapshotResource4 = snapshot;
             }
-            snapshotResource3.Should().BeEquivalentTo(snapshotGetResource1, options => options.IncludingAllDeclaredProperties());
-            snapshotResource4.Should().BeEquivalentTo(snapshotGetResource2, options => options.IncludingAllDeclaredProperties());
+            // Background snapshot processing can update modification metadata between GET and LIST.
+            snapshotResource3.Should().BeEquivalentTo(snapshotGetResource1, options => options.IncludingAllDeclaredProperties()
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedBy)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedByType)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedOn));
+            snapshotResource4.Should().BeEquivalentTo(snapshotGetResource2, options => options.IncludingAllDeclaredProperties()
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedBy)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedByType)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedOn));
             await LiveDelay(20000);
             //Check deletion
             await snapshotResource2.DeleteAsync(WaitUntil.Completed);

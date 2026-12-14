@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RuntimeBindingData, RuntimeBindingResource>(new RuntimeBindingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RuntimeBindingData, RuntimeBindingResource>(new RuntimeBindings.GetByWorkloadSpaceAsyncCollectionResultOfT(
                 _runtimeBindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RuntimeBindingData, RuntimeBindingResource>(new RuntimeBindingDataCollectionResultOfT(
+            return new PageableWrapper<RuntimeBindingData, RuntimeBindingResource>(new RuntimeBindings.GetByWorkloadSpaceCollectionResultOfT(
                 _runtimeBindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

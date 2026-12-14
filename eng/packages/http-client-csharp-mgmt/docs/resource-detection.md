@@ -1,5 +1,11 @@
 # Resource Detection — Design
 
+> **Note:** This document describes the **legacy** resource detection path
+> (`use-legacy-resource-detection: true`, implemented in `resource-detection.ts`).
+> For the `resolveArmResources`-based resource resolution pipeline
+> (`use-legacy-resource-detection: false`), see
+> [resolveArmResources API Integration](./resolve-arm-resources-integration.md).
+
 This document defines, at a design level, the rules for turning a TypeSpec
 ARM specification into a resource graph: which TypeSpec models are ARM
 resources, how each operation is classified, which resource an operation
@@ -216,6 +222,20 @@ After Step 2, the resource set is fixed: a list of resources each with
 `{ model, instance path, type, name, apiVersion, scope,
 Read [, Create] [, CheckExistence] [, Update] [, Delete] }`, where `type`
 is fully constant. `parent` is filled in by Step 3.
+
+#### Collection existence checks
+
+The generated collection's `Exists` and `ExistsAsync` methods use the
+`CheckExistence` operation when one is available; otherwise they use `Read`
+(GET). Their parameters come from the selected operation. `GetIfExists` and
+`GetIfExistsAsync` always use `Read` because they return the resource.
+
+If a later service version adds a HEAD operation, regenerating the library
+switches `Exists` and `ExistsAsync` from GET to HEAD. HEAD may have different
+parameters from GET, so this can change the public method signatures as well
+as the request sent. Review generated API and behavior changes against the
+library's released compatibility baseline, and use customizations where needed
+to preserve the existing contract.
 
 ### Step 3 — Resolve parent relationships
 

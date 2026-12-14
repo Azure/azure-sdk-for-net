@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Hci
     /// <summary>
     /// A class representing a collection of <see cref="EdgeMachineSecuritySettingsResource"/> and their operations.
     /// Each <see cref="EdgeMachineSecuritySettingsResource"/> in the collection will belong to the same instance of <see cref="EdgeMachineResource"/>.
-    /// To get a <see cref="EdgeMachineSecuritySettingsCollection"/> instance call the GetEdgeMachineSecuritySettings method from an instance of <see cref="EdgeMachineResource"/>.
+    /// To get a <see cref="EdgeMachineSecuritySettingsCollection"/> instance call the GetAllEdgeMachineSecuritySettings method from an instance of <see cref="EdgeMachineResource"/>.
     /// </summary>
     public partial class EdgeMachineSecuritySettingsCollection : ArmCollection, IEnumerable<EdgeMachineSecuritySettingsResource>, IAsyncEnumerable<EdgeMachineSecuritySettingsResource>
     {
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsOperations.GetByEdgeMachineAsyncCollectionResultOfT(
                 _edgeMachineSecuritySettingsOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsDataCollectionResultOfT(
+            return new PageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsOperations.GetByEdgeMachineCollectionResultOfT(
                 _edgeMachineSecuritySettingsOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

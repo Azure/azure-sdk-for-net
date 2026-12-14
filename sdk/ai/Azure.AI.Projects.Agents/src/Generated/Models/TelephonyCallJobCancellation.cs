@@ -18,27 +18,27 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="TelephonyCallJobCancellation"/>. </summary>
         /// <param name="requestedBy"> The authenticated principal that requested cancellation. </param>
         /// <param name="mode"> The cancellation mode applied to the call job. </param>
-        /// <param name="requestedOn"> The Unix timestamp in seconds when cancellation was requested. </param>
+        /// <param name="requestedAt"> The Unix timestamp in seconds when cancellation was requested. </param>
         /// <param name="revision"> The call-job revision at which cancellation was recorded. </param>
-        internal TelephonyCallJobCancellation(string requestedBy, string mode, DateTimeOffset requestedOn, long revision)
+        internal TelephonyCallJobCancellation(string requestedBy, string mode, DateTimeOffset requestedAt, long revision)
         {
             RequestedBy = requestedBy;
             Mode = mode;
-            RequestedOn = requestedOn;
+            RequestedAt = requestedAt;
             Revision = revision;
         }
 
         /// <summary> Initializes a new instance of <see cref="TelephonyCallJobCancellation"/>. </summary>
         /// <param name="requestedBy"> The authenticated principal that requested cancellation. </param>
         /// <param name="mode"> The cancellation mode applied to the call job. </param>
-        /// <param name="requestedOn"> The Unix timestamp in seconds when cancellation was requested. </param>
+        /// <param name="requestedAt"> The Unix timestamp in seconds when cancellation was requested. </param>
         /// <param name="revision"> The call-job revision at which cancellation was recorded. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCallJobCancellation(string requestedBy, string mode, DateTimeOffset requestedOn, long revision, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCallJobCancellation(string requestedBy, string mode, DateTimeOffset requestedAt, long revision, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RequestedBy = requestedBy;
             Mode = mode;
-            RequestedOn = requestedOn;
+            RequestedAt = requestedAt;
             Revision = revision;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Agents
         public string Mode { get; }
 
         /// <summary> The Unix timestamp in seconds when cancellation was requested. </summary>
-        public DateTimeOffset RequestedOn { get; }
+        public DateTimeOffset RequestedAt { get; }
 
         /// <summary> The call-job revision at which cancellation was recorded. </summary>
         public long Revision { get; }

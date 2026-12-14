@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HostNameBindingData, SiteSlotHostNameBindingResource>(new HostNameBindingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HostNameBindingData, SiteSlotHostNameBindingResource>(new HostNameBindingOperationGroup.GetHostNameBindingsSlotAsyncCollectionResultOfT(
                 _hostNameBindingOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HostNameBindingData, SiteSlotHostNameBindingResource>(new HostNameBindingDataCollectionResultOfT(
+            return new PageableWrapper<HostNameBindingData, SiteSlotHostNameBindingResource>(new HostNameBindingOperationGroup.GetHostNameBindingsSlotCollectionResultOfT(
                 _hostNameBindingOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

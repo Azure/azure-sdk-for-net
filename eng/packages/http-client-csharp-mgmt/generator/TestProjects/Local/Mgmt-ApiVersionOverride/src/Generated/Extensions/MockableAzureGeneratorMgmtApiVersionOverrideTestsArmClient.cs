@@ -26,12 +26,19 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
         {
         }
 
+        /// <summary> Gets an object representing a <see cref="FilteredExistenceTestResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="FilteredExistenceTestResource"/> object. </returns>
+        public virtual FilteredExistenceTestResource GetFilteredExistenceTestResource(ResourceIdentifier id)
+        {
+            return new FilteredExistenceTestResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="EscapedWireVersionTestResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="EscapedWireVersionTestResource"/> object. </returns>
         public virtual EscapedWireVersionTestResource GetEscapedWireVersionTestResource(ResourceIdentifier id)
         {
-            EscapedWireVersionTestResource.ValidateResourceId(id);
             return new EscapedWireVersionTestResource(Client, id);
         }
 
@@ -40,7 +47,6 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
         /// <returns> Returns a <see cref="WireVersionTestResource"/> object. </returns>
         public virtual WireVersionTestResource GetWireVersionTestResource(ResourceIdentifier id)
         {
-            WireVersionTestResource.ValidateResourceId(id);
             return new WireVersionTestResource(Client, id);
         }
 
@@ -49,7 +55,6 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
         /// <returns> Returns a <see cref="OrdinaryWireVersionTestResource"/> object. </returns>
         public virtual OrdinaryWireVersionTestResource GetOrdinaryWireVersionTestResource(ResourceIdentifier id)
         {
-            OrdinaryWireVersionTestResource.ValidateResourceId(id);
             return new OrdinaryWireVersionTestResource(Client, id);
         }
     }

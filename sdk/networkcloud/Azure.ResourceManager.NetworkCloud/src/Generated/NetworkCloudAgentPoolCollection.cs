@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudAgentPoolData, NetworkCloudAgentPoolResource>(new NetworkCloudAgentPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudAgentPoolData, NetworkCloudAgentPoolResource>(new AgentPools.GetByKubernetesClusterAsyncCollectionResultOfT(
                 _agentPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudAgentPoolData, NetworkCloudAgentPoolResource>(new NetworkCloudAgentPoolDataCollectionResultOfT(
+            return new PageableWrapper<NetworkCloudAgentPoolData, NetworkCloudAgentPoolResource>(new AgentPools.GetByKubernetesClusterCollectionResultOfT(
                 _agentPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

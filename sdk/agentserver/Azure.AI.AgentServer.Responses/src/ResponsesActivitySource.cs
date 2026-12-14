@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using Azure.AI.AgentServer.Responses.Models;
 using Microsoft.AspNetCore.Http;
 
@@ -17,6 +18,7 @@ namespace Azure.AI.AgentServer.Responses;
 /// conversation_id, streaming, x-request-id) so downstream spans inherit them.
 /// </para>
 /// </summary>
+[Experimental("OPENAI001")]
 internal class ResponsesActivitySource
 {
     /// <summary>
@@ -76,11 +78,16 @@ internal class ResponsesActivitySource
         }
 
         var conversationId = request.GetConversationId() ?? string.Empty;
-        var isStreaming = request.Stream == true;
+        var isStreaming = request.StreamingEnabled == true;
 
         // Namespaced baggage items for downstream correlation
         activity.AddBaggage(ResponsesTracingConstants.Baggage.ResponseId, responseId);
-        activity.AddBaggage(ResponsesTracingConstants.Baggage.ConversationId, conversationId);
+        // Preserve a conversation ID propagated by the caller (for example, the workflow
+        // conversation of a multi-agent handoff) so downstream spans stay correlated with it.
+        if (string.IsNullOrEmpty(activity.GetBaggageItem(ResponsesTracingConstants.Baggage.ConversationId)))
+        {
+            activity.SetBaggage(ResponsesTracingConstants.Baggage.ConversationId, conversationId);
+        }
         activity.AddBaggage(ResponsesTracingConstants.Baggage.Streaming, isStreaming.ToString());
 
         // x-request-id propagation

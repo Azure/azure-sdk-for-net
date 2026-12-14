@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudBmcKeySetData, NetworkCloudBmcKeySetResource>(new NetworkCloudBmcKeySetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudBmcKeySetData, NetworkCloudBmcKeySetResource>(new BmcKeySets.GetByClusterAsyncCollectionResultOfT(
                 _bmcKeySetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudBmcKeySetData, NetworkCloudBmcKeySetResource>(new NetworkCloudBmcKeySetDataCollectionResultOfT(
+            return new PageableWrapper<NetworkCloudBmcKeySetData, NetworkCloudBmcKeySetResource>(new BmcKeySets.GetByClusterCollectionResultOfT(
                 _bmcKeySetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

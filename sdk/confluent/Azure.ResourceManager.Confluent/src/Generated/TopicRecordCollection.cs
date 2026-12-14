@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TopicRecordData, TopicRecordResource>(new TopicRecordDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TopicRecordData, TopicRecordResource>(new TopicRecords.GetAllAsyncCollectionResultOfT(
                 _topicRecordsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TopicRecordData, TopicRecordResource>(new TopicRecordDataCollectionResultOfT(
+            return new PageableWrapper<TopicRecordData, TopicRecordResource>(new TopicRecords.GetAllCollectionResultOfT(
                 _topicRecordsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

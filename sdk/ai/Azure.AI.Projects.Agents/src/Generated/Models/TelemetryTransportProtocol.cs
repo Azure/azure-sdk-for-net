@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelemetryTransportProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelemetryTransportProtocol?(string value) => value == null ? null : new TelemetryTransportProtocol(value);
+        public static implicit operator TelemetryTransportProtocol?(string value) => value == null ? (TelemetryTransportProtocol?)null : new TelemetryTransportProtocol(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

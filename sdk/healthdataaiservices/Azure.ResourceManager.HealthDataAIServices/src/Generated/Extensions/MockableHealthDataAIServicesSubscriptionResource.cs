@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.HealthDataAIServices.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeidServiceData, DeidServiceResource>(new DeidServiceDataAsync0CollectionResultOfT(DeidServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHealthDataAIServicesSubscriptionResource.GetDeidServices"), data => new DeidServiceResource(Client, data));
+            return new AsyncPageableWrapper<DeidServiceData, DeidServiceResource>(new DeidServices.GetBySubscriptionAsyncCollectionResultOfT(DeidServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHealthDataAIServicesSubscriptionResource.GetDeidServices"), data => new DeidServiceResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.HealthDataAIServices.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeidServiceData, DeidServiceResource>(new DeidServiceData0CollectionResultOfT(DeidServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHealthDataAIServicesSubscriptionResource.GetDeidServices"), data => new DeidServiceResource(Client, data));
+            return new PageableWrapper<DeidServiceData, DeidServiceResource>(new DeidServices.GetBySubscriptionCollectionResultOfT(DeidServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHealthDataAIServicesSubscriptionResource.GetDeidServices"), data => new DeidServiceResource(Client, data));
         }
     }
 }

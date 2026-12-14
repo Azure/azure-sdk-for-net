@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotOperationsInstanceData, IotOperationsInstanceResource>(new IotOperationsInstanceDataAsyncCollectionResultOfT(_instanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IotOperationsInstanceCollection.GetAll"), data => new IotOperationsInstanceResource(Client, data));
+            return new AsyncPageableWrapper<IotOperationsInstanceData, IotOperationsInstanceResource>(new Instance.GetByResourceGroupAsyncCollectionResultOfT(_instanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IotOperationsInstanceCollection.GetAll"), data => new IotOperationsInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotOperationsInstanceData, IotOperationsInstanceResource>(new IotOperationsInstanceDataCollectionResultOfT(_instanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IotOperationsInstanceCollection.GetAll"), data => new IotOperationsInstanceResource(Client, data));
+            return new PageableWrapper<IotOperationsInstanceData, IotOperationsInstanceResource>(new Instance.GetByResourceGroupCollectionResultOfT(_instanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IotOperationsInstanceCollection.GetAll"), data => new IotOperationsInstanceResource(Client, data));
         }
 
         /// <summary>

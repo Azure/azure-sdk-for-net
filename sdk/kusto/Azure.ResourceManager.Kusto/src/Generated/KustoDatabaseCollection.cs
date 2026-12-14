@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KustoDatabaseData, KustoDatabaseResource>(new KustoDatabaseDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KustoDatabaseData, KustoDatabaseResource>(new Databases.GetByClusterAsyncCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KustoDatabaseData, KustoDatabaseResource>(new KustoDatabaseDataCollectionResultOfT(
+            return new PageableWrapper<KustoDatabaseData, KustoDatabaseResource>(new Databases.GetByClusterCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

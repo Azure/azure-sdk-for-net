@@ -42,7 +42,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VersionSelectorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VersionSelectorType?(string value) => value == null ? null : new VersionSelectorType(value);
+        public static implicit operator VersionSelectorType?(string value) => value == null ? (VersionSelectorType?)null : new VersionSelectorType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

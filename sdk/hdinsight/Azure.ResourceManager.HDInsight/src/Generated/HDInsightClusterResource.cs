@@ -3134,7 +3134,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new RuntimeScriptActionDetailAsyncCollectionResultOfT(
+            return new ScriptActions.GetScriptActionsAsyncCollectionResultOfT(
                 _scriptActionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -3172,7 +3172,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new RuntimeScriptActionDetailCollectionResultOfT(
+            return new ScriptActions.GetScriptActionsCollectionResultOfT(
                 _scriptActionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -3210,7 +3210,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new RuntimeScriptActionDetailAsync0CollectionResultOfT(
+            return new ScriptExecutionHistory.GetScriptExecutionHistoriesAsyncCollectionResultOfT(
                 _scriptExecutionHistoryRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -3248,7 +3248,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new RuntimeScriptActionDetail0CollectionResultOfT(
+            return new ScriptExecutionHistory.GetScriptExecutionHistoriesCollectionResultOfT(
                 _scriptExecutionHistoryRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -3488,7 +3488,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new HDInsightClusterResourceGetVirtualMachineHostsAsyncCollectionResultOfT(
+            return new VirtualMachines.GetVirtualMachineHostsAsyncCollectionResultOfT(
                 _virtualMachinesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -3526,7 +3526,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new HDInsightClusterResourceGetVirtualMachineHostsCollectionResultOfT(
+            return new VirtualMachines.GetVirtualMachineHostsCollectionResultOfT(
                 _virtualMachinesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

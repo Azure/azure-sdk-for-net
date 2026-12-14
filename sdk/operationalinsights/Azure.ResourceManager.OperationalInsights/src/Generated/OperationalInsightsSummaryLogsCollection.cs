@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.OperationalInsights
     /// <summary>
     /// A class representing a collection of <see cref="OperationalInsightsSummaryLogsResource"/> and their operations.
     /// Each <see cref="OperationalInsightsSummaryLogsResource"/> in the collection will belong to the same instance of <see cref="OperationalInsightsWorkspaceResource"/>.
-    /// To get a <see cref="OperationalInsightsSummaryLogsCollection"/> instance call the GetOperationalInsightsSummaryLogs method from an instance of <see cref="OperationalInsightsWorkspaceResource"/>.
+    /// To get a <see cref="OperationalInsightsSummaryLogsCollection"/> instance call the GetAllOperationalInsightsSummaryLogs method from an instance of <see cref="OperationalInsightsWorkspaceResource"/>.
     /// </summary>
     public partial class OperationalInsightsSummaryLogsCollection : ArmCollection, IEnumerable<OperationalInsightsSummaryLogsResource>, IAsyncEnumerable<OperationalInsightsSummaryLogsResource>
     {
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperationalInsightsSummaryLogsData, OperationalInsightsSummaryLogsResource>(new OperationalInsightsSummaryLogsDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OperationalInsightsSummaryLogsData, OperationalInsightsSummaryLogsResource>(new SummaryLogs.GetByWorkspaceAsyncCollectionResultOfT(
                 _summaryLogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperationalInsightsSummaryLogsData, OperationalInsightsSummaryLogsResource>(new OperationalInsightsSummaryLogsDataCollectionResultOfT(
+            return new PageableWrapper<OperationalInsightsSummaryLogsData, OperationalInsightsSummaryLogsResource>(new SummaryLogs.GetByWorkspaceCollectionResultOfT(
                 _summaryLogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

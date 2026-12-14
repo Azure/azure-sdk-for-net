@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.HorizonDB;
@@ -26,12 +27,26 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         {
         }
 
+        /// <summary> Gets an object representing a <see cref="HorizonDBCapabilityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="HorizonDBCapabilityResource"/> object. </returns>
+        public virtual HorizonDBCapabilityResource GetHorizonDBCapabilityResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HorizonDBCapabilityResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
+            return new HorizonDBCapabilityResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="HorizonDBClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="HorizonDBClusterResource"/> object. </returns>
         public virtual HorizonDBClusterResource GetHorizonDBClusterResource(ResourceIdentifier id)
         {
-            HorizonDBClusterResource.ValidateResourceId(id);
             return new HorizonDBClusterResource(Client, id);
         }
 
@@ -40,17 +55,7 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         /// <returns> Returns a <see cref="HorizonDBPoolResource"/> object. </returns>
         public virtual HorizonDBPoolResource GetHorizonDBPoolResource(ResourceIdentifier id)
         {
-            HorizonDBPoolResource.ValidateResourceId(id);
             return new HorizonDBPoolResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="HorizonDBReplicaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="HorizonDBReplicaResource"/> object. </returns>
-        public virtual HorizonDBReplicaResource GetHorizonDBReplicaResource(ResourceIdentifier id)
-        {
-            HorizonDBReplicaResource.ValidateResourceId(id);
-            return new HorizonDBReplicaResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HorizonDBFirewallRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -58,7 +63,6 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         /// <returns> Returns a <see cref="HorizonDBFirewallRuleResource"/> object. </returns>
         public virtual HorizonDBFirewallRuleResource GetHorizonDBFirewallRuleResource(ResourceIdentifier id)
         {
-            HorizonDBFirewallRuleResource.ValidateResourceId(id);
             return new HorizonDBFirewallRuleResource(Client, id);
         }
 
@@ -67,7 +71,6 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         /// <returns> Returns a <see cref="HorizonDBPrivateEndpointConnectionResource"/> object. </returns>
         public virtual HorizonDBPrivateEndpointConnectionResource GetHorizonDBPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            HorizonDBPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new HorizonDBPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -76,7 +79,6 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         /// <returns> Returns a <see cref="HorizonDBPrivateLinkResource"/> object. </returns>
         public virtual HorizonDBPrivateLinkResource GetHorizonDBPrivateLinkResource(ResourceIdentifier id)
         {
-            HorizonDBPrivateLinkResource.ValidateResourceId(id);
             return new HorizonDBPrivateLinkResource(Client, id);
         }
 
@@ -85,17 +87,132 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         /// <returns> Returns a <see cref="HorizonDBParameterGroupResource"/> object. </returns>
         public virtual HorizonDBParameterGroupResource GetHorizonDBParameterGroupResource(ResourceIdentifier id)
         {
-            HorizonDBParameterGroupResource.ValidateResourceId(id);
             return new HorizonDBParameterGroupResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="HorizonDBAdministratorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HorizonDBDefaultParameterGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="HorizonDBAdministratorResource"/> object. </returns>
-        public virtual HorizonDBAdministratorResource GetHorizonDBAdministratorResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HorizonDBDefaultParameterGroupResource"/> object. </returns>
+        public virtual HorizonDBDefaultParameterGroupResource GetHorizonDBDefaultParameterGroupResource(ResourceIdentifier id)
         {
-            HorizonDBAdministratorResource.ValidateResourceId(id);
-            return new HorizonDBAdministratorResource(Client, id);
+            return new HorizonDBDefaultParameterGroupResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="MicrosoftEntraAdministratorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="MicrosoftEntraAdministratorResource"/> object. </returns>
+        public virtual MicrosoftEntraAdministratorResource GetMicrosoftEntraAdministratorResource(ResourceIdentifier id)
+        {
+            return new MicrosoftEntraAdministratorResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HorizonDBPasswordAuthenticationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="HorizonDBPasswordAuthenticationResource"/> object. </returns>
+        public virtual HorizonDBPasswordAuthenticationResource GetHorizonDBPasswordAuthenticationResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HorizonDBPasswordAuthenticationResource.ResourceType && !string.Equals(id.Name, "passwordMethod", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "passwordMethod"), nameof(id));
+            }
+            return new HorizonDBPasswordAuthenticationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="MicrosoftEntraAuthenticationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="MicrosoftEntraAuthenticationResource"/> object. </returns>
+        public virtual MicrosoftEntraAuthenticationResource GetMicrosoftEntraAuthenticationResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MicrosoftEntraAuthenticationResource.ResourceType && !string.Equals(id.Name, "microsoftEntra", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "microsoftEntra"), nameof(id));
+            }
+            return new MicrosoftEntraAuthenticationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChangeDataCaptureCapabilityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="ChangeDataCaptureCapabilityResource"/> object. </returns>
+        public virtual ChangeDataCaptureCapabilityResource GetChangeDataCaptureCapabilityResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ChangeDataCaptureCapabilityResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
+            return new ChangeDataCaptureCapabilityResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChangeDataCaptureDestinationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ChangeDataCaptureDestinationResource"/> object. </returns>
+        public virtual ChangeDataCaptureDestinationResource GetChangeDataCaptureDestinationResource(ResourceIdentifier id)
+        {
+            return new ChangeDataCaptureDestinationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChangeDataCaptureIdentityAssignmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ChangeDataCaptureIdentityAssignmentResource"/> object. </returns>
+        public virtual ChangeDataCaptureIdentityAssignmentResource GetChangeDataCaptureIdentityAssignmentResource(ResourceIdentifier id)
+        {
+            return new ChangeDataCaptureIdentityAssignmentResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChangeDataCaptureConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ChangeDataCaptureConfigurationResource"/> object. </returns>
+        public virtual ChangeDataCaptureConfigurationResource GetChangeDataCaptureConfigurationResource(ResourceIdentifier id)
+        {
+            return new ChangeDataCaptureConfigurationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HorizonDBEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HorizonDBEndpointResource"/> object. </returns>
+        public virtual HorizonDBEndpointResource GetHorizonDBEndpointResource(ResourceIdentifier id)
+        {
+            return new HorizonDBEndpointResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HorizonDBMaintenanceEventResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HorizonDBMaintenanceEventResource"/> object. </returns>
+        public virtual HorizonDBMaintenanceEventResource GetHorizonDBMaintenanceEventResource(ResourceIdentifier id)
+        {
+            return new HorizonDBMaintenanceEventResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HorizonDBNodeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HorizonDBNodeResource"/> object. </returns>
+        public virtual HorizonDBNodeResource GetHorizonDBNodeResource(ResourceIdentifier id)
+        {
+            return new HorizonDBNodeResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HorizonDBLogCaptureConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HorizonDBLogCaptureConfigurationResource"/> object. </returns>
+        public virtual HorizonDBLogCaptureConfigurationResource GetHorizonDBLogCaptureConfigurationResource(ResourceIdentifier id)
+        {
+            return new HorizonDBLogCaptureConfigurationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HorizonDBLogFileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HorizonDBLogFileResource"/> object. </returns>
+        public virtual HorizonDBLogFileResource GetHorizonDBLogFileResource(ResourceIdentifier id)
+        {
+            return new HorizonDBLogFileResource(Client, id);
         }
     }
 }
