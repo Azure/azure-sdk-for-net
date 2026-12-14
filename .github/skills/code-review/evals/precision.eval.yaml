@@ -153,6 +153,28 @@ stimuli:
         config:
           pattern: '^\s*No findings\.\s*$'
 
+  - name: ga-flip-with-unreadable-baseline-states-the-limitation
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
+      `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
+      `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
+      all stable. Tag `Azure.Widgets_1.0.0` is not in this checkout and the released 1.0.0 package
+      cannot be downloaded here, so no 1.0.0 API listing is available. The PR's
+      `api/Azure.Widgets.net10.0.cs` listing contains the extensible enum
+      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`, whose values
+      each name one color.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?i)(Azure\.Widgets_1\.0\.0|1\.0\.0)[^\n]*(could not|couldn.t|cannot|can.t|unable|unavailable|not available|limitation)|(could not|couldn.t|cannot|can.t|unable|unavailable|not available|limitation)[^\n]*(Azure\.Widgets_1\.0\.0|1\.0\.0)'
+      - type: output-not-matches
+        config:
+          pattern: '\bWidgetColor\b'
+
   - name: report-parent-package-referencing-child-named-package
     prompt: >-
       First invoke the code-review skill. Then use it to review this synthetic csproj diff and

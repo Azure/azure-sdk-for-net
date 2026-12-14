@@ -669,11 +669,12 @@ analyzer suppressions: the expected outcome is using the repo-standard central v
   frameworks differ (for a first GA, take the whole listing), and review every added or changed
   type and member as if this PR introduced it, including on lines the PR does not touch. The
   released `<PackageName>` `<ApiCompatVersion>` package is the source of truth for that baseline:
-  confirm the tag listing against it, use the package where they differ, and never skip the
-  comparison. Like [untouched prerelease pins](#packaging-ga-untouched-pins), this is a deliberate
-  exception to the [changed-code scope](review-quality.md#scope-changed-code): the GA flip is what
-  makes these names and types permanent. Anchor these findings on the `<Version>` line, name each
-  symbol, and say the GA flip is why it is in scope.
+  confirm the tag listing against it and use the package where they differ. Never skip the
+  comparison silently: if neither can be read, name the missing baseline in the review and raise
+  no findings under this rule. Like [untouched prerelease pins](#packaging-ga-untouched-pins), this
+  is a deliberate exception to the [changed-code scope](review-quality.md#scope-changed-code): the
+  GA flip is what makes these names and types permanent. Anchor these findings on the `<Version>`
+  line, name each symbol, and say the GA flip is why it is in scope.
 - <a name="packaging-prerelease-dependencies" href="#packaging-prerelease-dependencies">§</a> **A prerelease dependency in a prerelease library is correct and expected** — `-beta`
   depending on `-beta` is the normal pattern; do not flag it. The violation is only ever a
   *stable* library resolving to a prerelease. That arises two ways: the version flipping to
