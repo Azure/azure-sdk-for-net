@@ -13,64 +13,64 @@ using Azure;
 
 namespace Azure.AI.Discovery
 {
-    /// <summary> Paged collection of Task items. </summary>
-    internal partial class PagedTask : IJsonModel<PagedTask>
+    /// <summary> Paged collection of Investigation items. </summary>
+    public partial class PagedDiscoveryInvestigation : IJsonModel<PagedDiscoveryInvestigation>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedTask"/> for deserialization. </summary>
-        internal PagedTask()
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryInvestigation"/> for deserialization. </summary>
+        internal PagedDiscoveryInvestigation()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTask PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedDiscoveryInvestigation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTask>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryInvestigation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedTask(document.RootElement, options);
+                        return DeserializePagedDiscoveryInvestigation(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedTask)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDiscoveryInvestigation)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTask>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryInvestigation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIDiscoveryContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedTask)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedDiscoveryInvestigation)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedTask>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedDiscoveryInvestigation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTask IPersistableModel<PagedTask>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedDiscoveryInvestigation IPersistableModel<PagedDiscoveryInvestigation>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedTask>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedDiscoveryInvestigation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTask"/> from. </param>
-        public static explicit operator PagedTask(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryInvestigation"/> from. </param>
+        public static explicit operator PagedDiscoveryInvestigation(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedTask(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedDiscoveryInvestigation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedTask>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedDiscoveryInvestigation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -81,14 +81,14 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTask>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryInvestigation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTask)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDiscoveryInvestigation)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DiscoveryTask item in Value)
+            foreach (DiscoveryInvestigation item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -117,40 +117,40 @@ namespace Azure.AI.Discovery
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedTask IJsonModel<PagedTask>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedDiscoveryInvestigation IJsonModel<PagedDiscoveryInvestigation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedTask JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedDiscoveryInvestigation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedTask>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedDiscoveryInvestigation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedTask)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedDiscoveryInvestigation)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedTask(document.RootElement, options);
+            return DeserializePagedDiscoveryInvestigation(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedTask DeserializePagedTask(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedDiscoveryInvestigation DeserializePagedDiscoveryInvestigation(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<DiscoveryTask> value = default;
+            IList<DiscoveryInvestigation> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DiscoveryTask> array = new List<DiscoveryTask>();
+                    List<DiscoveryInvestigation> array = new List<DiscoveryInvestigation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryTask.DeserializeDiscoveryTask(item, options));
+                        array.Add(DiscoveryInvestigation.DeserializeDiscoveryInvestigation(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.AI.Discovery
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedTask(value ?? new ChangeTrackingList<DiscoveryTask>(), nextLink, additionalBinaryDataProperties);
+            return new PagedDiscoveryInvestigation(value ?? new ChangeTrackingList<DiscoveryInvestigation>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

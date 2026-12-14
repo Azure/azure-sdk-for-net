@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.AI.Discovery
 {
-    /// <summary> Paged collection of Task items. </summary>
-    internal partial class PagedTask
+    /// <summary> Paged collection of Conversation items. </summary>
+    public partial class PagedDiscoveryConversation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedTask"/>. </summary>
-        /// <param name="value"> The Task items on this page. </param>
-        internal PagedTask(IEnumerable<DiscoveryTask> value)
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryConversation"/>. </summary>
+        /// <param name="value"> The Conversation items on this page. </param>
+        internal PagedDiscoveryConversation(IEnumerable<DiscoveryConversation> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedTask"/>. </summary>
-        /// <param name="value"> The Task items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryConversation"/>. </summary>
+        /// <param name="value"> The Conversation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedTask(IList<DiscoveryTask> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedDiscoveryConversation(IList<DiscoveryConversation> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Task items on this page. </summary>
-        public IList<DiscoveryTask> Value { get; }
+        /// <summary> The Conversation items on this page. </summary>
+        public IList<DiscoveryConversation> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

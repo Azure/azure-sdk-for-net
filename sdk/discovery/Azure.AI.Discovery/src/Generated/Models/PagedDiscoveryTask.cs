@@ -11,32 +11,32 @@ using System.Linq;
 
 namespace Azure.AI.Discovery
 {
-    /// <summary> Paged collection of Operation items. </summary>
-    public partial class PagedOperation
+    /// <summary> Paged collection of Task items. </summary>
+    internal partial class PagedDiscoveryTask
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedOperation"/>. </summary>
-        /// <param name="value"> The Operation items on this page. </param>
-        internal PagedOperation(IEnumerable<WorkspaceOperation> value)
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryTask"/>. </summary>
+        /// <param name="value"> The Task items on this page. </param>
+        internal PagedDiscoveryTask(IEnumerable<DiscoveryTask> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedOperation"/>. </summary>
-        /// <param name="value"> The Operation items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedDiscoveryTask"/>. </summary>
+        /// <param name="value"> The Task items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedOperation(IList<WorkspaceOperation> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedDiscoveryTask(IList<DiscoveryTask> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Operation items on this page. </summary>
-        public IList<WorkspaceOperation> Value { get; }
+        /// <summary> The Task items on this page. </summary>
+        public IList<DiscoveryTask> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }
