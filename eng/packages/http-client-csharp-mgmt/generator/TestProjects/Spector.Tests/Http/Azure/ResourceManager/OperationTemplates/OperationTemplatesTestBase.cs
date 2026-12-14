@@ -23,7 +23,7 @@ namespace TestProjects.Spector.Tests.Http.Azure.ResourceManager.OperationTemplat
         protected const string ProviderPath = $"/subscriptions/{SubscriptionId}/providers/Azure.ResourceManager.OperationTemplates";
         protected const string ResourceGroupProviderPath = $"/subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Azure.ResourceManager.OperationTemplates";
 
-        protected static ArmClient GetClient(Uri host, RequestRecorder recorder)
+        protected static ArmClient GetClient(Uri host, RequestRecorder recorder, bool configureOperationsApiVersion = false)
         {
             ArmClientOptions options = new()
             {
@@ -31,6 +31,10 @@ namespace TestProjects.Spector.Tests.Http.Azure.ResourceManager.OperationTemplat
                 Transport = new InsecureTransport(recorder)
             };
             options.AddPolicy(new SecureLoopbackPolicy(host), HttpPipelinePosition.PerCall);
+            if (configureOperationsApiVersion)
+            {
+                options.SetApiVersion(new ResourceType("Azure.ResourceManager.OperationTemplates/operations"), "2023-12-01-preview");
+            }
             return new ArmClient(new TestCredential(), SubscriptionId, options);
         }
 
