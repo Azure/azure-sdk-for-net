@@ -66,6 +66,45 @@ function update-metadata-table($readmeFolder, $readmeName, $serviceName, $msServ
   Set-Content -Path $readmePath -Value "$metadataString$restContent" -NoNewline
 }
 
+# Packages hosted outside the language repo record their source repository URL in RepoPath.
+# Returns that URL only if it is a well-formed https://github.com link in an allowed org; otherwise $null.
+function Get-ExternalGithubRepoLink([string]$repoPath) {
+  $allowedOrgs = @('Azure', 'Microsoft')
+  $githubPrefix = 'https://github.com/'
+  if ([string]::IsNullOrWhiteSpace($repoPath)) {
+    return $null
+  }
+
+  $uri = $null
+  if (![System.Uri]::TryCreate($repoPath, [System.UriKind]::Absolute, [ref]$uri)) {
+    return $null
+  }
+  if ($uri.Scheme -ne 'https' -or $uri.Host -ne 'github.com' -or !$uri.IsDefaultPort `
+    -or $uri.UserInfo -or $uri.Query -or $uri.Fragment) {
+    return $null
+  }
+
+  # Validate the raw segments because System.Uri normalizes dot-segments
+  if (!$repoPath.StartsWith($githubPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+    return $null
+  }
+  $segments = @($repoPath.Substring($githubPrefix.Length).TrimEnd('/') -split '/')
+  # Accept only org/repo or org/repo/tree/<ref>[/path...]
+  if (!($segments.Count -eq 2 -or ($segments.Count -ge 4 -and $segments[2] -ceq 'tree'))) {
+    return $null
+  }
+  foreach ($segment in $segments) {
+    if ($segment -notmatch '\A[A-Za-z0-9._+@-]+\z' -or $segment -in @('.', '..')) {
+      return $null
+    }
+  }
+  if ($segments[0] -notin $allowedOrgs) {
+    return $null
+  }
+
+  return "$githubPrefix$($segments -join '/')"
+}
+
 function generate-markdown-table($readmeFolder, $readmeName, $packageInfos, $moniker) {
   $tableHeader = "| Reference | Package | Source |`r`n|---|---|---|`r`n"
   $tableContent = ""
@@ -86,7 +125,16 @@ function generate-markdown-table($readmeFolder, $readmeName, $packageInfos, $mon
       $referenceLink = $pkg.DisplayName
     }
     $githubLink = $GithubUri
-    if ($pkg.PSObject.Members.Name -contains "DirectoryPath") {
+    $hasDirectoryPath = $pkg.PSObject.Members.Name -contains "DirectoryPath"
+    $externalRepoLink = $null
+    # Packages in the language repo keep their DirectoryPath link; RepoPath is only used for packages without one
+    if (($pkg.PSObject.Members.Name -contains "RepoPath") -and (!$hasDirectoryPath -or [string]::IsNullOrWhiteSpace($pkg.DirectoryPath))) {
+      $externalRepoLink = Get-ExternalGithubRepoLink -repoPath $pkg.RepoPath
+    }
+    if ($externalRepoLink) {
+      $githubLink = $externalRepoLink
+    }
+    elseif ($hasDirectoryPath) {
       $githubLink = "$GithubUri/blob/main/$($pkg.DirectoryPath)"
     }
     $line = "|$referenceLink|[$($pkg.Package)]($repositoryLink)|[GitHub]($githubLink)|`r`n"

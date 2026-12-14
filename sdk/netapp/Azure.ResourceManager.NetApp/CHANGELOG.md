@@ -1,6 +1,6 @@
 # Release History
 
-## 1.21.0-beta.2 (Unreleased)
+## 1.22.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,12 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.21.0 (2026-12-24)
+
+### Features Added
+
+- Upgraded to Microsoft.NetApp API version 2026-10-01.
 
 ## 1.21.0-beta.1 (2026-11-30)
 
