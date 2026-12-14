@@ -10,10 +10,6 @@
 
 - Some positional-prefix calls to `ArmResourceHealthModelFactory.ResourceHealthEventData` from version `1.1.0` require named arguments because `advisorRecommendations` now precedes `eventSource`.
 
-### Bugs Fixed
-
-### Other Changes
-
 ## 1.1.0 (2026-06-28)
 
 ### Features Added
