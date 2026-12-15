@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Core;
 using Azure.Generator.Tests.Common;
 using Azure.Generator.Tests.TestHelpers;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
@@ -201,7 +202,7 @@ namespace Azure.Generator.Tests.Providers.ClientProviders
             // ToWireOptions extends Azure.Core's ClientOptions, which provides TryCreateModelReaderWriterOptions.
             var toWireOptions = new ModelSerializationExtensionsDefinition().Methods
                 .Single(m => m.Signature.Name == "ToWireOptions");
-            Assert.AreEqual(typeof(global::Azure.Core.ClientOptions), toWireOptions.Signature.Parameters.Single().Type.FrameworkType);
+            Assert.AreEqual(typeof(ClientOptions), toWireOptions.Signature.Parameters.Single().Type.FrameworkType);
         }
 
         private static (InputClient Client, InputModelType Item, InputModelType Page, InputPagingServiceMethod Method)

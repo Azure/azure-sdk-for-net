@@ -172,22 +172,21 @@ namespace Azure.Generator.Visitors
                 xmlSerializableVar.Invoke(IXmlSerializableWriteMethodName, [writerParam, nameHintParam]).Terminate(),
                 Break
             ]);
-            var optionsParam = writeObjectValueMethod.Signature.Parameters.FirstOrDefault(p => p.Type.WithNullable(false).Equals(ModelReaderWriterOptionsType));
-            bool writesThroughProxies = AzureClientGenerator.Instance.TypeFactory.ClientPipelineApi.ClientPipelineOptionsSupportsModelProxies && optionsParam is not null;
-            ValueExpression ixmlSerializableMatch = caseMatch;
-            if (writesThroughProxies)
-            {
-                ixmlSerializableMatch = new SwitchCaseWhenExpression(caseMatch, Not(optionsParam!.As<ModelReaderWriterOptions>().ShouldWriteThroughProxy()));
-            }
+            ParameterProvider? optionsParam = AzureClientGenerator.Instance.TypeFactory.ClientPipelineApi.ClientPipelineOptionsSupportsModelProxies
+                ? writeObjectValueMethod.Signature.Parameters.FirstOrDefault(p => p.Type.WithNullable(false).Equals(ModelReaderWriterOptionsType))
+                : null;
+            ValueExpression ixmlSerializableMatch = optionsParam is null
+                ? caseMatch
+                : new SwitchCaseWhenExpression(caseMatch, Not(optionsParam.As<ModelReaderWriterOptions>().ShouldWriteThroughProxy()));
             var ixmlSerializableCase = new SwitchCaseStatement(
                 ixmlSerializableMatch,
                 caseBody);
 
             // Callers can omit the options; like ShouldReadThroughProxy, ShouldWriteThroughProxy takes the options to use:
             // options ??= ModelSerializationExtensions.WireOptions;
-            List<MethodBodyStatement> newBodyStatements = writesThroughProxies
-                ? [optionsParam!.Assign(ModelSerializationExtensionsSnippets.Wire, nullCoalesce: true).Terminate()]
-                : [];
+            List<MethodBodyStatement> newBodyStatements = optionsParam is null
+                ? []
+                : [optionsParam.Assign(ModelSerializationExtensionsSnippets.Wire, nullCoalesce: true).Terminate()];
             bool caseAdded = false;
 
             // Handle different body statement structures
@@ -214,7 +213,7 @@ namespace Azure.Generator.Visitors
             if (caseAdded)
             {
                 writeObjectValueMethod.Update(bodyStatements: newBodyStatements);
-                if (writesThroughProxies)
+                if (optionsParam is not null)
                 {
                     AddShouldWriteThroughProxyMethod(type);
                 }
