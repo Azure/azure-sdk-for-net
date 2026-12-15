@@ -95,8 +95,8 @@ namespace Azure.Search.Documents.Tests
             SearchField simple = new SimpleField("simple", SearchFieldDataType.String);
             SearchField searchable = new SearchableField("searchable");
 
-            Assert.IsFalse(Serialize(simple).RootElement.TryGetProperty("permissionFilter", out _));
-            Assert.IsFalse(Serialize(searchable).RootElement.TryGetProperty("permissionFilter", out _));
+            Assert.IsFalse(Serialize(simple).TryGetProperty("permissionFilter", out _));
+            Assert.IsFalse(Serialize(searchable).TryGetProperty("permissionFilter", out _));
         }
 
         [Test]
@@ -107,7 +107,7 @@ namespace Azure.Search.Documents.Tests
                 PermissionFilter = PermissionFilter.UserIds
             };
 
-            Assert.AreEqual("userIds", Serialize(field).RootElement.GetProperty("permissionFilter").GetString());
+            Assert.AreEqual("userIds", Serialize(field).GetProperty("permissionFilter").GetString());
         }
 
         [Test]
@@ -115,13 +115,16 @@ namespace Azure.Search.Documents.Tests
         {
             var fields = new FieldBuilder().Build(typeof(MixedPermissionDocument)).ToDictionary(field => field.Name);
 
-            Assert.IsFalse(Serialize(fields["Id"]).RootElement.TryGetProperty("permissionFilter", out _));
-            Assert.IsFalse(Serialize(fields["Title"]).RootElement.TryGetProperty("permissionFilter", out _));
-            Assert.AreEqual("groupIds", Serialize(fields["GroupIds"]).RootElement.GetProperty("permissionFilter").GetString());
+            Assert.IsFalse(Serialize(fields["Id"]).TryGetProperty("permissionFilter", out _));
+            Assert.IsFalse(Serialize(fields["Title"]).TryGetProperty("permissionFilter", out _));
+            Assert.AreEqual("groupIds", Serialize(fields["GroupIds"]).GetProperty("permissionFilter").GetString());
         }
 
-        private static JsonDocument Serialize(SearchField field) =>
-            JsonDocument.Parse(ModelReaderWriter.Write(field, new ModelReaderWriterOptions("W")));
+        private static JsonElement Serialize(SearchField field)
+        {
+            using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(field, new ModelReaderWriterOptions("W")));
+            return document.RootElement.Clone();
+        }
 
         private class PermissionFilteredDocument
         {
