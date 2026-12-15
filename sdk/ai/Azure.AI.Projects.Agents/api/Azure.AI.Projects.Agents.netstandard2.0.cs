@@ -8567,7 +8567,7 @@ namespace Azure.AI.Projects.Agents
         public bool? ParallelToolCalls { get { throw null; } set { } }
         public Azure.AI.Projects.Agents.VoiceAgentPostCallConfiguration PostCall { get { throw null; } set { } }
         public Azure.AI.Projects.Agents.VoiceAgentSoundscapeConfiguration Soundscape { get { throw null; } set { } }
-        public Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration SubagentConfig { get { throw null; } set { } }
+        public Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration SubagentConfiguration { get { throw null; } set { } }
         public Azure.AI.Projects.Agents.ToolChoiceOption ToolChoice { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.AI.Projects.Agents.VoiceAgentTool> Tools { get { throw null; } }
         protected override Azure.AI.Projects.Agents.ProjectsAgentDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

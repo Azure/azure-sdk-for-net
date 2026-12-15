@@ -187,10 +187,10 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("parallel_tool_calls"u8);
                 writer.WriteBooleanValue(ParallelToolCalls.Value);
             }
-            if (Optional.IsDefined(SubagentConfig))
+            if (Optional.IsDefined(SubagentConfiguration))
             {
                 writer.WritePropertyName("subagent_config"u8);
-                writer.WriteObjectValue(SubagentConfig, options);
+                writer.WriteObjectValue(SubagentConfiguration, options);
             }
             if (Optional.IsDefined(PostCall))
             {
@@ -251,7 +251,7 @@ namespace Azure.AI.Projects.Agents
             IList<VoiceAgentTool> tools = default;
             BinaryData internalToolChoice = default;
             bool? parallelToolCalls = default;
-            VoiceAgentSubagentConfiguration subagentConfig = default;
+            VoiceAgentSubagentConfiguration subagentConfiguration = default;
             VoiceAgentPostCallConfiguration postCall = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -445,7 +445,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    subagentConfig = VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
+                    subagentConfiguration = VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("post_call"u8))
@@ -484,7 +484,7 @@ namespace Azure.AI.Projects.Agents
                 tools ?? new ChangeTrackingList<VoiceAgentTool>(),
                 internalToolChoice,
                 parallelToolCalls,
-                subagentConfig,
+                subagentConfiguration,
                 postCall);
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.

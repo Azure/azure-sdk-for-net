@@ -319,6 +319,14 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentDefinition.get_SubagentConfig</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentDefinition.set_SubagentConfig(Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.#ctor(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceAgentSubagent})</Target>
   </Suppression>
   <Suppression>

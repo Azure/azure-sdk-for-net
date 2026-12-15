@@ -32,7 +32,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
     [
         "contentFilterConfiguration", "modelType", "model", "conversationEngine", "instructions", "greeting", "audio",
         "outputModalities", "internalMaxOutputTokens", "include", "interimResponse", "avatar", "tools", "internalToolChoice",
-        "parallelToolCalls", "structuredInputs", "subagentConfig", "store"
+        "parallelToolCalls", "structuredInputs", "subagentConfiguration", "store"
     ];
     private static readonly string[] AudioOutputFactoryParameters =
     [

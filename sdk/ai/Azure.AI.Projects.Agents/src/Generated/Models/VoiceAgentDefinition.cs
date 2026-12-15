@@ -61,10 +61,10 @@ namespace Azure.AI.Projects.Agents
         /// Defaults to `auto`.
         /// </param>
         /// <param name="parallelToolCalls"> Whether the model may call multiple tools in parallel. </param>
-        /// <param name="subagentConfig"> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </param>
+        /// <param name="subagentConfiguration"> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </param>
         /// <param name="postCall"> Optional post-call delivery configuration. After each session ends, the service notifies the configured destinations. Post-call delivery is in preview and requires `VoiceAgents=V1Preview`. </param>
         [Experimental("AAIP001")]
-        internal VoiceAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType? modelType, string model, VoiceConversationEngine conversationEngine, VoiceAgentGreetingConfiguration greeting, VoiceAgentAudioConfiguration audio, VoiceAgentSoundscapeConfiguration soundscape, IList<VoiceOutputModality> outputModalities, BinaryData internalMaxOutputTokens, IList<VoiceAgentSessionIncludeOption> include, VoiceAgentInterimResponseConfiguration interimResponse, VoiceAgentAvatarConfiguration avatar, IList<VoiceAgentTool> tools, BinaryData internalToolChoice, bool? parallelToolCalls, VoiceAgentSubagentConfiguration subagentConfig, VoiceAgentPostCallConfiguration postCall) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store)
+        internal VoiceAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType? modelType, string model, VoiceConversationEngine conversationEngine, VoiceAgentGreetingConfiguration greeting, VoiceAgentAudioConfiguration audio, VoiceAgentSoundscapeConfiguration soundscape, IList<VoiceOutputModality> outputModalities, BinaryData internalMaxOutputTokens, IList<VoiceAgentSessionIncludeOption> include, VoiceAgentInterimResponseConfiguration interimResponse, VoiceAgentAvatarConfiguration avatar, IList<VoiceAgentTool> tools, BinaryData internalToolChoice, bool? parallelToolCalls, VoiceAgentSubagentConfiguration subagentConfiguration, VoiceAgentPostCallConfiguration postCall) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store)
         {
             ModelType = modelType;
             Model = model;
@@ -80,7 +80,7 @@ namespace Azure.AI.Projects.Agents
             Tools = tools;
             InternalToolChoice = internalToolChoice;
             ParallelToolCalls = parallelToolCalls;
-            SubagentConfig = subagentConfig;
+            SubagentConfiguration = subagentConfiguration;
             PostCall = postCall;
         }
 
@@ -120,9 +120,9 @@ namespace Azure.AI.Projects.Agents
         /// Defaults to `auto`.
         /// </param>
         /// <param name="parallelToolCalls"> Whether the model may call multiple tools in parallel. </param>
-        /// <param name="subagentConfig"> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </param>
+        /// <param name="subagentConfiguration"> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
-        internal VoiceAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType? modelType, string model, VoiceConversationEngine conversationEngine, VoiceAgentGreetingConfiguration greeting, VoiceAgentAudioConfiguration audio, VoiceAgentSoundscapeConfiguration soundscape, IList<VoiceOutputModality> outputModalities, BinaryData internalMaxOutputTokens, IList<VoiceAgentSessionIncludeOption> include, VoiceAgentInterimResponseConfiguration interimResponse, VoiceAgentAvatarConfiguration avatar, IList<VoiceAgentTool> tools, BinaryData internalToolChoice, bool? parallelToolCalls, VoiceAgentSubagentConfiguration subagentConfig) : this(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store, modelType, model, conversationEngine, greeting, audio, soundscape, outputModalities, internalMaxOutputTokens, include, interimResponse, avatar, tools, internalToolChoice, parallelToolCalls, subagentConfig, null)
+        internal VoiceAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType? modelType, string model, VoiceConversationEngine conversationEngine, VoiceAgentGreetingConfiguration greeting, VoiceAgentAudioConfiguration audio, VoiceAgentSoundscapeConfiguration soundscape, IList<VoiceOutputModality> outputModalities, BinaryData internalMaxOutputTokens, IList<VoiceAgentSessionIncludeOption> include, VoiceAgentInterimResponseConfiguration interimResponse, VoiceAgentAvatarConfiguration avatar, IList<VoiceAgentTool> tools, BinaryData internalToolChoice, bool? parallelToolCalls, VoiceAgentSubagentConfiguration subagentConfiguration) : this(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store, modelType, model, conversationEngine, greeting, audio, soundscape, outputModalities, internalMaxOutputTokens, include, interimResponse, avatar, tools, internalToolChoice, parallelToolCalls, subagentConfiguration, null)
         {
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
@@ -174,7 +174,7 @@ namespace Azure.AI.Projects.Agents
         public bool? ParallelToolCalls { get; set; }
 
         /// <summary> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </summary>
-        public VoiceAgentSubagentConfiguration SubagentConfig { get; set; }
+        public VoiceAgentSubagentConfiguration SubagentConfiguration { get; set; }
 
         /// <summary> Optional post-call delivery configuration. After each session ends, the service notifies the configured destinations. Post-call delivery is in preview and requires `VoiceAgents=V1Preview`. </summary>
         [Experimental("AAIP001")]
