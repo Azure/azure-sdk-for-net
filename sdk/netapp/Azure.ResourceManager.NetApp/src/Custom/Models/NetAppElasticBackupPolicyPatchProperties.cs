@@ -13,5 +13,25 @@ namespace Azure.ResourceManager.NetApp.Models
     // no TypeSpec declaration to target with @@clientName, use CodeGenType to keep the
     // shorter v1.15-compatible SDK name.
     [CodeGenType("ElasticBackupPolicyUpdateProperties")]
-    public partial class NetAppElasticBackupPolicyPatchProperties { }
+    [CodeGenSuppress("NetAppElasticBackupPolicyPatchProperties", typeof(int?), typeof(int?), typeof(int?), typeof(ElasticBackupPolicyState?))]
+    public partial class NetAppElasticBackupPolicyPatchProperties
+    {
+        // Preserve 1.21.0 GA optional parameter defaults omitted by the generated backward-compatibility constructor.
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticBackupPolicyPatchProperties"/>. </summary>
+        /// <param name="dailyBackupsToKeep"> Daily backups count to keep. </param>
+        /// <param name="weeklyBackupsToKeep"> Weekly backups count to keep. </param>
+        /// <param name="monthlyBackupsToKeep"> Monthly backups count to keep. </param>
+        /// <param name="policyState"> The property to identify whether Backup Policy is enabled or not. </param>
+        public NetAppElasticBackupPolicyPatchProperties(
+            int? dailyBackupsToKeep = default,
+            int? weeklyBackupsToKeep = default,
+            int? monthlyBackupsToKeep = default,
+            ElasticBackupPolicyState? policyState = default)
+        {
+            DailyBackupsToKeep = dailyBackupsToKeep;
+            WeeklyBackupsToKeep = weeklyBackupsToKeep;
+            MonthlyBackupsToKeep = monthlyBackupsToKeep;
+            PolicyState = policyState;
+        }
+    }
 }

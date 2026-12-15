@@ -2101,7 +2101,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.NetAppExternalClusterPatch"/> instance for mocking. </returns>
-        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NetAppExternalClusterUpdateProperties properties = default)
+        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NetAppExternalClusterPatchProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2111,12 +2111,12 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> The updatable properties of the ExternalCluster. </summary>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
-        /// <returns> A new <see cref="Models.NetAppExternalClusterUpdateProperties"/> instance for mocking. </returns>
-        public static NetAppExternalClusterUpdateProperties NetAppExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterPatchProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterPatchProperties NetAppExternalClusterPatchProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
         {
             interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
 
-            return new NetAppExternalClusterUpdateProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+            return new NetAppExternalClusterPatchProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
         }
 
         /// <summary> Key Vault authentication properties for PATCH operations. </summary>

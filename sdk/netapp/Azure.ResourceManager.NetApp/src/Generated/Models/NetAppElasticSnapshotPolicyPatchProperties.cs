@@ -38,21 +38,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetAppElasticSnapshotPolicyPatchProperties"/>. </summary>
-        /// <param name="hourlySchedule"> Schedule for hourly snapshots. </param>
-        /// <param name="dailySchedule"> Schedule for daily snapshots. </param>
-        /// <param name="weeklySchedule"> Schedule for weekly snapshots. </param>
-        /// <param name="monthlySchedule"> Schedule for monthly snapshots. </param>
-        /// <param name="policyStatus"> Configures if the snapshot policy is enabled on the volumes connected to the policy. </param>
-        public NetAppElasticSnapshotPolicyPatchProperties(ElasticSnapshotPolicyHourlySchedule hourlySchedule, ElasticSnapshotPolicyDailySchedule dailySchedule, ElasticSnapshotPolicyWeeklySchedule weeklySchedule, ElasticSnapshotPolicyMonthlySchedule monthlySchedule, ElasticSnapshotPolicyStatus? policyStatus) : this()
-        {
-            HourlySchedule = hourlySchedule;
-            DailySchedule = dailySchedule;
-            WeeklySchedule = weeklySchedule;
-            MonthlySchedule = monthlySchedule;
-            PolicyStatus = policyStatus;
-        }
-
         /// <summary> Schedule for hourly snapshots. </summary>
         public ElasticSnapshotPolicyHourlySchedule HourlySchedule { get; set; }
 

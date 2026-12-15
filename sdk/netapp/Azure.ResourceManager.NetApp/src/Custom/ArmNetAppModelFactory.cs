@@ -703,6 +703,7 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppBackupData(id, name, resourceType, systemData, properties, additionalBinaryDataProperties: null);
         }
 
+        // Preserve the 1.21.0 GA model factory overload for NetAppElasticBackupVaultData using the flattened provisioning state.
         /// <summary> Initializes a new instance of <see cref="NetApp.NetAppElasticBackupVaultData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -729,6 +730,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 additionalBinaryDataProperties: null);
         }
 
+        // Preserve the 1.21.0 GA model factory overload for NetAppElasticSnapshotData using the flattened provisioning state.
         /// <summary> Initializes a new instance of <see cref="NetApp.NetAppElasticSnapshotData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>

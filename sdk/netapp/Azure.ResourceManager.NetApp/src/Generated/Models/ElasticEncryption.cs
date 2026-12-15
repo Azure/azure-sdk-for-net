@@ -34,17 +34,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticEncryption"/>. </summary>
-        /// <param name="keySource"> The encryption keySource (provider). Possible values (case-insensitive): Microsoft.NetApp, Microsoft.KeyVault. </param>
-        /// <param name="keyVaultProperties"> Properties provided by KeyVault. Applicable if keySource is 'Microsoft.KeyVault'. </param>
-        /// <param name="identity"> Identity used to authenticate to KeyVault. Applicable if keySource is 'Microsoft.KeyVault'. </param>
-        public ElasticEncryption(NetAppKeySource? keySource, ElasticKeyVaultProperties keyVaultProperties, ElasticEncryptionIdentity identity) : this()
-        {
-            KeySource = keySource;
-            KeyVaultProperties = keyVaultProperties;
-            Identity = identity;
-        }
-
         /// <summary> The encryption keySource (provider). Possible values (case-insensitive): Microsoft.NetApp, Microsoft.KeyVault. </summary>
         public NetAppKeySource? KeySource { get; set; }
 

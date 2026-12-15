@@ -35,17 +35,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetAppElasticCapacityPoolPatchProperties"/>. </summary>
-        /// <param name="size"> Provisioned size of the pool (in bytes). For zoneRedundant service level pool, value must be in the range 1TiB to 16TiB or 1TiB to 128TiB for supported region. Values expressed in bytes as multiples of 1TiB till 16TiB and in multiples of 8TiB from 24TiB to 128TiB. Pool size can't be shrunk once it is created. </param>
-        /// <param name="encryption"> Encryption settings. </param>
-        /// <param name="activeDirectoryConfigResourceId"> The Azure Resource URI for an Active Directory configuration. This is used by all the SMB volumes within the pool. </param>
-        public NetAppElasticCapacityPoolPatchProperties(long? size, ElasticEncryptionConfiguration encryption, ResourceIdentifier activeDirectoryConfigResourceId) : this()
-        {
-            Size = size;
-            Encryption = encryption;
-            ActiveDirectoryConfigResourceId = activeDirectoryConfigResourceId;
-        }
-
         /// <summary> Provisioned size of the pool (in bytes). For zoneRedundant service level pool, value must be in the range 1TiB to 16TiB or 1TiB to 128TiB for supported region. Values expressed in bytes as multiples of 1TiB till 16TiB and in multiples of 8TiB from 24TiB to 128TiB. Pool size can't be shrunk once it is created. </summary>
         public long? Size { get; set; }
 

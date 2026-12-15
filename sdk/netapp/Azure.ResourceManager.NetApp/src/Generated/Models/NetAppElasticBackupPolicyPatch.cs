@@ -34,15 +34,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetAppElasticBackupPolicyPatch"/>. </summary>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="properties"> The resource-specific properties for this resource. </param>
-        public NetAppElasticBackupPolicyPatch(IDictionary<string, string> tags, NetAppElasticBackupPolicyPatchProperties properties) : this()
-        {
-            Tags = tags;
-            Properties = properties;
-        }
-
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
 

@@ -57,26 +57,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticCapacityPoolProperties"/>. </summary>
-        /// <param name="size"> Provisioned size of the pool (in bytes). For zoneRedundant service level pool, value must be in the range 1TiB to 16TiB or 1TiB to 128TiB for supported region. Values expressed in bytes as multiples of 1TiB till 16TiB and in multiples of 8TiB from 24TiB to 128TiB. Pool size can't be shrunk once it is created. </param>
-        /// <param name="serviceLevel"> The service level of the elastic capacity pool. </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="encryption"> Encryption settings. </param>
-        /// <param name="totalThroughputMibps"> Total throughput of the pool in MiB/s. </param>
-        /// <param name="subnetResourceId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/elasticVolumes, this is used by all the volumes within the pool. </param>
-        /// <param name="currentZone"> Indicates the current zone of the pool. This can be changed for zoneRedundant service level pool with the changeZone action. </param>
-        /// <param name="availabilityStatus"> Current availability status of the resource. </param>
-        /// <param name="activeDirectoryConfigResourceId"> The Azure Resource URI for an Active Directory configuration. This is used by all the SMB volumes within the pool. </param>
-        public ElasticCapacityPoolProperties(long size, ElasticServiceLevel serviceLevel, NetAppProvisioningState? provisioningState, ElasticEncryptionConfiguration encryption, double? totalThroughputMibps, ResourceIdentifier subnetResourceId, string currentZone, ElasticResourceAvailabilityStatus? availabilityStatus, ResourceIdentifier activeDirectoryConfigResourceId) : this(size, serviceLevel, subnetResourceId)
-        {
-            ProvisioningState = provisioningState;
-            Encryption = encryption;
-            TotalThroughputMibps = totalThroughputMibps;
-            CurrentZone = currentZone;
-            AvailabilityStatus = availabilityStatus;
-            ActiveDirectoryConfigResourceId = activeDirectoryConfigResourceId;
-        }
-
         /// <summary> Provisioned size of the pool (in bytes). For zoneRedundant service level pool, value must be in the range 1TiB to 16TiB or 1TiB to 128TiB for supported region. Values expressed in bytes as multiples of 1TiB till 16TiB and in multiples of 8TiB from 24TiB to 128TiB. Pool size can't be shrunk once it is created. </summary>
         public long Size { get; set; }
 

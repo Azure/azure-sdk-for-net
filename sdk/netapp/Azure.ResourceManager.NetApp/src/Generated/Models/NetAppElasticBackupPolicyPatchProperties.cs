@@ -36,19 +36,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetAppElasticBackupPolicyPatchProperties"/>. </summary>
-        /// <param name="dailyBackupsToKeep"> Daily backups count to keep. </param>
-        /// <param name="weeklyBackupsToKeep"> Weekly backups count to keep. </param>
-        /// <param name="monthlyBackupsToKeep"> Monthly backups count to keep. </param>
-        /// <param name="policyState"> The property to identify whether Backup Policy is enabled or not. </param>
-        public NetAppElasticBackupPolicyPatchProperties(int? dailyBackupsToKeep, int? weeklyBackupsToKeep, int? monthlyBackupsToKeep, ElasticBackupPolicyState? policyState) : this()
-        {
-            DailyBackupsToKeep = dailyBackupsToKeep;
-            WeeklyBackupsToKeep = weeklyBackupsToKeep;
-            MonthlyBackupsToKeep = monthlyBackupsToKeep;
-            PolicyState = policyState;
-        }
-
         /// <summary> Daily backups count to keep. </summary>
         public int? DailyBackupsToKeep { get; set; }
 

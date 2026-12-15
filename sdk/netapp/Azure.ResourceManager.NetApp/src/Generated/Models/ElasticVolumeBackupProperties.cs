@@ -35,17 +35,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticVolumeBackupProperties"/>. </summary>
-        /// <param name="elasticBackupPolicyResourceId"> ResourceId used to identify Elastic Backup Policy. </param>
-        /// <param name="policyEnforcement"> The property to decide policy is enforced or not on the volume. </param>
-        /// <param name="elasticBackupVaultResourceId"> ResourceId used to identify Elastic Backup Vault. </param>
-        public ElasticVolumeBackupProperties(ResourceIdentifier elasticBackupPolicyResourceId, ElasticVolumePolicyEnforcement? policyEnforcement, ResourceIdentifier elasticBackupVaultResourceId) : this()
-        {
-            ElasticBackupPolicyResourceId = elasticBackupPolicyResourceId;
-            PolicyEnforcement = policyEnforcement;
-            ElasticBackupVaultResourceId = elasticBackupVaultResourceId;
-        }
-
         /// <summary> ResourceId used to identify Elastic Backup Policy. </summary>
         public ResourceIdentifier ElasticBackupPolicyResourceId { get; set; }
 

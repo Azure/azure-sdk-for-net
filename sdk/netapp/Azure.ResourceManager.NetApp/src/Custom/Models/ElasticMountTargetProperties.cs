@@ -8,8 +8,10 @@ using System.Net;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
+    // Preserve 1.21.0 GA public constructor and mutable property setters on output model ElasticMountTargetProperties.
     public partial class ElasticMountTargetProperties
     {
+        // Preserve 1.21.0 GA public constructor with optional defaults.
         /// <summary> Initializes a new instance of <see cref="ElasticMountTargetProperties"/>. </summary>
         /// <param name="ipAddress"> The mount target's IPv4 address, used to mount the volume. </param>
         /// <param name="smbServerFqdn"> The SMB server's Fully Qualified Domain Name, FQDN. </param>

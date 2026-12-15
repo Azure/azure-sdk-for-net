@@ -32,15 +32,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticAccountProperties"/>. </summary>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="encryption"> Encryption settings. </param>
-        public ElasticAccountProperties(NetAppProvisioningState? provisioningState, ElasticEncryption encryption) : this()
-        {
-            ProvisioningState = provisioningState;
-            Encryption = encryption;
-        }
-
         /// <summary> Encryption settings. </summary>
         public ElasticEncryption Encryption { get; set; }
     }

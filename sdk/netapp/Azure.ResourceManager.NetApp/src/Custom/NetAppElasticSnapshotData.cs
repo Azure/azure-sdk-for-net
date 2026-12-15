@@ -9,6 +9,7 @@ namespace Azure.ResourceManager.NetApp
 {
     public partial class NetAppElasticSnapshotData
     {
+        // Preserve the 1.21.0 GA mutable setter on ElasticSnapshotProvisioningState (generated property is read-only).
         /// <summary> Azure lifecycle management. </summary>
         public NetAppProvisioningState? ElasticSnapshotProvisioningState
         {

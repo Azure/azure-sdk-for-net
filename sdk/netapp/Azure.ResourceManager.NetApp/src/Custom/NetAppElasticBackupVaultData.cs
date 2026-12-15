@@ -9,6 +9,7 @@ namespace Azure.ResourceManager.NetApp
 {
     public partial class NetAppElasticBackupVaultData
     {
+        // Preserve the 1.21.0 GA mutable setter on ElasticBackupVaultProvisioningState (generated property is read-only).
         /// <summary> Azure lifecycle management. </summary>
         public NetAppProvisioningState? ElasticBackupVaultProvisioningState
         {

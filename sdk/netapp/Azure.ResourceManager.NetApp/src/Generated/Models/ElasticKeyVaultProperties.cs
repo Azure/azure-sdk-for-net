@@ -37,19 +37,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticKeyVaultProperties"/>. </summary>
-        /// <param name="keyVaultUri"> The Uri of KeyVault. </param>
-        /// <param name="keyName"> The name of KeyVault key. </param>
-        /// <param name="keyVaultResourceId"> The resource ID of KeyVault. </param>
-        /// <param name="status"> Status of the KeyVault connection. </param>
-        public ElasticKeyVaultProperties(Uri keyVaultUri, string keyName, ResourceIdentifier keyVaultResourceId, ElasticKeyVaultStatus? status) : this()
-        {
-            KeyVaultUri = keyVaultUri;
-            KeyName = keyName;
-            KeyVaultResourceId = keyVaultResourceId;
-            Status = status;
-        }
-
         /// <summary> The Uri of KeyVault. </summary>
         public Uri KeyVaultUri { get; set; }
 

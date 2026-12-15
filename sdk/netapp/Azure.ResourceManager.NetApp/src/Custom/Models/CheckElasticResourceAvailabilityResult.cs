@@ -7,8 +7,10 @@ using System.ComponentModel;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
+    // Preserve 1.21.0 GA public constructor and mutable property setters on output model CheckElasticResourceAvailabilityResult.
     public partial class CheckElasticResourceAvailabilityResult
     {
+        // Preserve 1.21.0 GA public constructor with optional defaults.
         /// <summary> Initializes a new instance of <see cref="CheckElasticResourceAvailabilityResult"/>. </summary>
         /// <param name="isAvailable"> True indicates name is valid and available. False indicates the name is invalid, unavailable, or both. </param>
         /// <param name="reason"> Invalid indicates the name provided does not match Azure NetApp Files naming requirements. AlreadyExists indicates that the name is already in use and is therefore unavailable. </param>

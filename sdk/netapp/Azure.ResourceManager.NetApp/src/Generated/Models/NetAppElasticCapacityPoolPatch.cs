@@ -34,15 +34,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetAppElasticCapacityPoolPatch"/>. </summary>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="properties"> The resource-specific properties for this resource. </param>
-        public NetAppElasticCapacityPoolPatch(IDictionary<string, string> tags, NetAppElasticCapacityPoolPatchProperties properties) : this()
-        {
-            Tags = tags;
-            Properties = properties;
-        }
-
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
 

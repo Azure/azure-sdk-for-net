@@ -11,10 +11,12 @@ namespace Azure.ResourceManager.NetApp
 {
     public partial class NetAppElasticBackupPolicyCollection
     {
+        // Preserve 1.21.0 GA direct GetEnumerator signature alongside generated explicit interface implementation.
         /// <summary> Returns an enumerator that iterates through the collection. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual IEnumerator<NetAppElasticBackupPolicyResource> GetEnumerator() => GetAll().GetEnumerator();
 
+        // Preserve 1.21.0 GA direct GetAsyncEnumerator signature alongside generated explicit interface implementation.
         /// <summary> Returns an enumerator that iterates asynchronously through the collection. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual IAsyncEnumerator<NetAppElasticBackupPolicyResource> GetAsyncEnumerator(CancellationToken cancellationToken = default) => GetAllAsync(cancellationToken).GetAsyncEnumerator(cancellationToken);

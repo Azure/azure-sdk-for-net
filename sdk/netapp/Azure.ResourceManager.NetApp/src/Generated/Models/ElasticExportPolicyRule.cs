@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
@@ -41,23 +40,6 @@ namespace Azure.ResourceManager.NetApp.Models
             AllowedClients = allowedClients;
             RootAccess = rootAccess;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
-        /// <summary> Initializes a new instance of <see cref="ElasticExportPolicyRule"/>. </summary>
-        /// <param name="ruleIndex"> Controls the priority of the export policy rule. When connecting to the volume the rule with the lowest index that applies to the connecting client is used. </param>
-        /// <param name="unixAccessRule"> Specifies the Unix file access level for the volume. It encompasses both read-only and read-write permissions. Additionally, NoAccess can be set to block all access to the volume. </param>
-        /// <param name="nfsv3"> Allows clients to access the volume with the NFSv3 protocol. Enable only for NFSv3 type volumes. </param>
-        /// <param name="nfsv4"> Allows clients to access the volume with at least NFSv4.1 protocol. </param>
-        /// <param name="allowedClients"> Client ingress specification for the export policy as list of IPv4 CIDRs, IPv4 host addresses and host names. </param>
-        /// <param name="rootAccess"> Indicates whether root access to the volume is granted to clients affected by this rule. </param>
-        public ElasticExportPolicyRule(int? ruleIndex, ElasticUnixAccessRule? unixAccessRule, ElasticNfsv3Access? nfsv3, ElasticNfsv4Access? nfsv4, IEnumerable<string> allowedClients, ElasticRootAccess? rootAccess) : this()
-        {
-            RuleIndex = ruleIndex;
-            UnixAccessRule = unixAccessRule;
-            Nfsv3 = nfsv3;
-            Nfsv4 = nfsv4;
-            AllowedClients = allowedClients.ToList();
-            RootAccess = rootAccess;
         }
 
         /// <summary> Controls the priority of the export policy rule. When connecting to the volume the rule with the lowest index that applies to the connecting client is used. </summary>

@@ -32,15 +32,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticSnapshotPolicyHourlySchedule"/>. </summary>
-        /// <param name="snapshotsToKeep"> Hourly snapshot count to keep. </param>
-        /// <param name="minute"> Indicates which minute snapshot should be taken. </param>
-        public ElasticSnapshotPolicyHourlySchedule(int? snapshotsToKeep, int? minute) : this()
-        {
-            SnapshotsToKeep = snapshotsToKeep;
-            Minute = minute;
-        }
-
         /// <summary> Hourly snapshot count to keep. </summary>
         public int? SnapshotsToKeep { get; set; }
 

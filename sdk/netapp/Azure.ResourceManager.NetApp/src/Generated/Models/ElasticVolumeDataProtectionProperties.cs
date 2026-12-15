@@ -33,15 +33,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticVolumeDataProtectionProperties"/>. </summary>
-        /// <param name="snapshotPolicyResourceId"> Snapshot Policy ResourceId. </param>
-        /// <param name="backup"> Used to configure backups on an elastic volume. </param>
-        public ElasticVolumeDataProtectionProperties(ResourceIdentifier snapshotPolicyResourceId, ElasticVolumeBackupProperties backup) : this()
-        {
-            SnapshotPolicyResourceId = snapshotPolicyResourceId;
-            Backup = backup;
-        }
-
         /// <summary> Used to apply a snapshot policy to a volume. </summary>
         internal ElasticVolumeSnapshotProperties Snapshot { get; set; }
 

@@ -37,17 +37,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetAppElasticAccountPatch"/>. </summary>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="elasticAccountUpdateEncryption"> Encryption settings. </param>
-        public NetAppElasticAccountPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ElasticEncryption elasticAccountUpdateEncryption) : this()
-        {
-            Identity = identity;
-            Tags = tags;
-            ElasticAccountUpdateEncryption = elasticAccountUpdateEncryption;
-        }
-
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
 

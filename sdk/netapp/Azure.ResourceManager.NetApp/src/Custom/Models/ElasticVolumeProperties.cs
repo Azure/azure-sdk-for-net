@@ -10,8 +10,10 @@ using Azure.Core;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
+    // Preserve 1.21.0 GA constructors and mutable read-only-in-spec property setters on ElasticVolumeProperties.
     public partial class ElasticVolumeProperties
     {
+        // Preserve 1.21.0 GA parameterless constructor.
         /// <summary> Initializes a new instance of <see cref="ElasticVolumeProperties"/>. </summary>
         public ElasticVolumeProperties()
         {
@@ -19,6 +21,7 @@ namespace Azure.ResourceManager.NetApp.Models
             MountTargets = new ChangeTrackingList<ElasticMountTargetProperties>();
         }
 
+        // Preserve 1.21.0 GA all-optional compatibility constructor with null-safe collection initialization.
         /// <summary> Initializes a new instance of <see cref="ElasticVolumeProperties"/>. </summary>
         /// <param name="filePath"> A unique file path for the volume. Used when creating mount targets. This needs to be unique within the elastic capacity pool. </param>
         /// <param name="size"> Maximum size allowed for a volume in bytes. Valid values are in the range 1GiB to 16TiB. Values expressed in bytes as multiples of 1 GiB. </param>

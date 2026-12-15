@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         [TestCase("J")]
         public void SerializeRenamedPropertiesPreservesWireNames(string format)
         {
-            var properties = new NetAppExternalClusterUpdateProperties
+            var properties = new NetAppExternalClusterPatchProperties
             {
                 ClusterPeerPassphraseKeyVault = new NetAppKeyVaultClusterPeerPassphrasePatchProperties
                 {

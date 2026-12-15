@@ -5,7 +5,7 @@
 ### Features Added
 
 - Upgraded the default service API version from `2026-10-01` to `2026-10-15-preview`.
-- Added `NetAppExternalClusterResource`, `NetAppExternalSvmResource`, `NetAppClusterPeerResource`, `NetAppSvmPeerResource`, `NetAppExternalCacheResource`, and `NetAppExternalCacheConnectionResource`, along with their collections and supporting models (including `NetAppExternalCacheConnectionSetupInformation`, `NetAppExternalClusterUpdateProperties`, `NetAppKeyVaultClusterPeerPassphraseProperties`, and `NetAppKeyVaultClusterPeerPassphrasePatchProperties`), for external ONTAP clusters, storage virtual machines, peering, and external caching.
+- Added `NetAppExternalClusterResource`, `NetAppExternalSvmResource`, `NetAppClusterPeerResource`, `NetAppSvmPeerResource`, `NetAppExternalCacheResource`, and `NetAppExternalCacheConnectionResource`, along with their collections and supporting models (including `NetAppExternalCacheConnectionSetupInformation`, `NetAppExternalClusterPatchProperties`, `NetAppKeyVaultClusterPeerPassphraseProperties`, and `NetAppKeyVaultClusterPeerPassphrasePatchProperties`), for external ONTAP clusters, storage virtual machines, peering, and external caching.
 - Added `NetAppApplicationType.Custom` and `WorkloadApplicationType` (`NetAppVolumeWorkloadApplicationType`) to `NetAppVolumeData` and `NetAppVolumeGroupVolume`.
 - Added `GeoNamespaceOriginVolume` (`NetAppOriginVolumeState`) and `AsyncDirectoryDelete` (`AsyncDirectoryDeleteStatus`) to `NetAppVolumeData`, `NetAppVolumePatch`, and `NetAppVolumeGroupVolume`.
 - Added `UserAssignedIdentity` to `CertificateKeyVaultDetails` and `CredentialsKeyVaultDetails` for user-assigned managed identity access to Key Vault-backed bucket certificates and credentials.

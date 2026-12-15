@@ -2525,9 +2525,9 @@ namespace Azure.ResourceManager.NetApp.Models
         public static Azure.ResourceManager.NetApp.NetAppExternalCacheData NetAppExternalCacheData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.NetApp.Models.NetAppExternalCacheProperties properties = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.NetAppExternalCacheProperties NetAppExternalCacheProperties(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?), string externalCacheName = null, Azure.Core.ResourceIdentifier originVolumeResourceId = null, string originVolumeName = null, string originSvmName = null, long? sizeInBytes = default(long?), Azure.ResourceManager.NetApp.Models.NetAppExternalCacheState? state = default(Azure.ResourceManager.NetApp.Models.NetAppExternalCacheState?), string createCommand = null, Azure.ResourceManager.NetApp.Models.NetAppExternalCacheConnectionStatus? connectionStatus = default(Azure.ResourceManager.NetApp.Models.NetAppExternalCacheConnectionStatus?)) { throw null; }
         public static Azure.ResourceManager.NetApp.NetAppExternalClusterData NetAppExternalClusterData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
-        public static Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch NetAppExternalClusterPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch NetAppExternalClusterPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties NetAppExternalClusterPatchProperties(System.Collections.Generic.IEnumerable<System.Net.IPAddress> interclusterLifsIPAddresses = null, Azure.ResourceManager.NetApp.Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties NetAppExternalClusterProperties(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?), System.Collections.Generic.IEnumerable<System.Net.IPAddress> interclusterLifsIPAddresses = null, Azure.ResourceManager.NetApp.Models.NetAppKeyVaultClusterPeerPassphraseProperties clusterPeerPassphraseKeyVault = null) { throw null; }
-        public static Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties NetAppExternalClusterUpdateProperties(System.Collections.Generic.IEnumerable<System.Net.IPAddress> interclusterLifsIPAddresses = null, Azure.ResourceManager.NetApp.Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.NetAppExternalNetworkInterface NetAppExternalNetworkInterface(Azure.Core.ResourceIdentifier networkInterfaceResourceId = null, System.Net.IPAddress peerIPAddress = null) { throw null; }
         public static Azure.ResourceManager.NetApp.NetAppExternalSvmData NetAppExternalSvmData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.NetApp.Models.NetAppExternalSvmProperties properties = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.NetAppExternalSvmPatch NetAppExternalSvmPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
@@ -2879,7 +2879,7 @@ namespace Azure.ResourceManager.NetApp.Models
     }
     public partial class ChangeZoneContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ChangeZoneContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ChangeZoneContent>
     {
-        public ChangeZoneContent(string newZone) { }
+        public ChangeZoneContent(string newZone = null) { }
         public string NewZone { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ChangeZoneContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -2943,7 +2943,7 @@ namespace Azure.ResourceManager.NetApp.Models
     }
     public partial class CheckElasticVolumeFilePathAvailabilityContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.CheckElasticVolumeFilePathAvailabilityContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.CheckElasticVolumeFilePathAvailabilityContent>
     {
-        public CheckElasticVolumeFilePathAvailabilityContent(string filePath) { }
+        public CheckElasticVolumeFilePathAvailabilityContent(string filePath = null) { }
         public string FilePath { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.CheckElasticVolumeFilePathAvailabilityContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -3079,7 +3079,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticAccountProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticAccountProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticAccountProperties>
     {
         public ElasticAccountProperties() { }
-        public ElasticAccountProperties(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState, Azure.ResourceManager.NetApp.Models.ElasticEncryption encryption) { }
+        public ElasticAccountProperties(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?), Azure.ResourceManager.NetApp.Models.ElasticEncryption encryption = null) { }
         public Azure.ResourceManager.NetApp.Models.ElasticEncryption Encryption { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? ProvisioningState { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ElasticAccountProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3095,7 +3095,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticBackupPolicyProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyProperties>
     {
         public ElasticBackupPolicyProperties() { }
-        public ElasticBackupPolicyProperties(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState, int? dailyBackupsToKeep, int? weeklyBackupsToKeep, int? monthlyBackupsToKeep, int? assignedVolumesCount, Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState? policyState) { }
+        public ElasticBackupPolicyProperties(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?), int? dailyBackupsToKeep = default(int?), int? weeklyBackupsToKeep = default(int?), int? monthlyBackupsToKeep = default(int?), int? assignedVolumesCount = default(int?), Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState? policyState = default(Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState?)) { }
         public int? AssignedVolumesCount { get { throw null; } set { } }
         public int? DailyBackupsToKeep { get { throw null; } set { } }
         public int? MonthlyBackupsToKeep { get { throw null; } set { } }
@@ -3132,7 +3132,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticBackupProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticBackupProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticBackupProperties>
     {
         public ElasticBackupProperties(Azure.Core.ResourceIdentifier elasticVolumeResourceId) { }
-        public ElasticBackupProperties(System.DateTimeOffset? createdOn, System.DateTimeOffset? snapshotCreationOn, System.DateTimeOffset? completionOn, Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState, long? size, string label, Azure.ResourceManager.NetApp.Models.ElasticBackupType? backupType, string failureReason, Azure.Core.ResourceIdentifier elasticVolumeResourceId, Azure.ResourceManager.NetApp.Models.ElasticBackupSnapshotUsage? snapshotUsage, Azure.Core.ResourceIdentifier elasticSnapshotResourceId, Azure.Core.ResourceIdentifier elasticBackupPolicyResourceId, Azure.ResourceManager.NetApp.Models.ElasticBackupVolumeSize? volumeSize) { }
+        public ElasticBackupProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? snapshotCreationOn = default(System.DateTimeOffset?), System.DateTimeOffset? completionOn = default(System.DateTimeOffset?), Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?), long? size = default(long?), string label = null, Azure.ResourceManager.NetApp.Models.ElasticBackupType? backupType = default(Azure.ResourceManager.NetApp.Models.ElasticBackupType?), string failureReason = null, Azure.Core.ResourceIdentifier elasticVolumeResourceId = null, Azure.ResourceManager.NetApp.Models.ElasticBackupSnapshotUsage? snapshotUsage = default(Azure.ResourceManager.NetApp.Models.ElasticBackupSnapshotUsage?), Azure.Core.ResourceIdentifier elasticSnapshotResourceId = null, Azure.Core.ResourceIdentifier elasticBackupPolicyResourceId = null, Azure.ResourceManager.NetApp.Models.ElasticBackupVolumeSize? volumeSize = default(Azure.ResourceManager.NetApp.Models.ElasticBackupVolumeSize?)) { }
         public Azure.ResourceManager.NetApp.Models.ElasticBackupType? BackupType { get { throw null; } set { } }
         public System.DateTimeOffset? CompletionOn { get { throw null; } set { } }
         public System.DateTimeOffset? CreatedOn { get { throw null; } set { } }
@@ -3210,7 +3210,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticCapacityPoolProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticCapacityPoolProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticCapacityPoolProperties>
     {
         public ElasticCapacityPoolProperties(long size, Azure.ResourceManager.NetApp.Models.ElasticServiceLevel serviceLevel, Azure.Core.ResourceIdentifier subnetResourceId) { }
-        public ElasticCapacityPoolProperties(long size, Azure.ResourceManager.NetApp.Models.ElasticServiceLevel serviceLevel, Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState, Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration encryption, double? totalThroughputMibps, Azure.Core.ResourceIdentifier subnetResourceId, string currentZone, Azure.ResourceManager.NetApp.Models.ElasticResourceAvailabilityStatus? availabilityStatus, Azure.Core.ResourceIdentifier activeDirectoryConfigResourceId) { }
+        public ElasticCapacityPoolProperties(long size = (long)0, Azure.ResourceManager.NetApp.Models.ElasticServiceLevel serviceLevel = default(Azure.ResourceManager.NetApp.Models.ElasticServiceLevel), Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?), Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration encryption = null, double? totalThroughputMibps = default(double?), Azure.Core.ResourceIdentifier subnetResourceId = null, string currentZone = null, Azure.ResourceManager.NetApp.Models.ElasticResourceAvailabilityStatus? availabilityStatus = default(Azure.ResourceManager.NetApp.Models.ElasticResourceAvailabilityStatus?), Azure.Core.ResourceIdentifier activeDirectoryConfigResourceId = null) { }
         public Azure.Core.ResourceIdentifier ActiveDirectoryConfigResourceId { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticResourceAvailabilityStatus? AvailabilityStatus { get { throw null; } set { } }
         public string CurrentZone { get { throw null; } set { } }
@@ -3233,7 +3233,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticEncryption : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticEncryption>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticEncryption>
     {
         public ElasticEncryption() { }
-        public ElasticEncryption(Azure.ResourceManager.NetApp.Models.NetAppKeySource? keySource, Azure.ResourceManager.NetApp.Models.ElasticKeyVaultProperties keyVaultProperties, Azure.ResourceManager.NetApp.Models.ElasticEncryptionIdentity identity) { }
+        public ElasticEncryption(Azure.ResourceManager.NetApp.Models.NetAppKeySource? keySource = default(Azure.ResourceManager.NetApp.Models.NetAppKeySource?), Azure.ResourceManager.NetApp.Models.ElasticKeyVaultProperties keyVaultProperties = null, Azure.ResourceManager.NetApp.Models.ElasticEncryptionIdentity identity = null) { }
         public Azure.ResourceManager.NetApp.Models.ElasticEncryptionIdentity Identity { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.NetAppKeySource? KeySource { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticKeyVaultProperties KeyVaultProperties { get { throw null; } set { } }
@@ -3249,7 +3249,7 @@ namespace Azure.ResourceManager.NetApp.Models
     }
     public partial class ElasticEncryptionConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration>
     {
-        public ElasticEncryptionConfiguration(Azure.ResourceManager.NetApp.Models.ElasticPoolEncryptionKeySource elasticPoolEncryptionKeySource, Azure.Core.ResourceIdentifier keyVaultPrivateEndpointResourceId) { }
+        public ElasticEncryptionConfiguration(Azure.ResourceManager.NetApp.Models.ElasticPoolEncryptionKeySource elasticPoolEncryptionKeySource = default(Azure.ResourceManager.NetApp.Models.ElasticPoolEncryptionKeySource), Azure.Core.ResourceIdentifier keyVaultPrivateEndpointResourceId = null) { }
         public Azure.ResourceManager.NetApp.Models.ElasticPoolEncryptionKeySource ElasticPoolEncryptionKeySource { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier KeyVaultPrivateEndpointResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3265,7 +3265,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticEncryptionIdentity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticEncryptionIdentity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticEncryptionIdentity>
     {
         public ElasticEncryptionIdentity() { }
-        public ElasticEncryptionIdentity(string principalId, Azure.Core.ResourceIdentifier userAssignedIdentity, string federatedClientId) { }
+        public ElasticEncryptionIdentity(string principalId = null, Azure.Core.ResourceIdentifier userAssignedIdentity = null, string federatedClientId = null) { }
         public string FederatedClientId { get { throw null; } set { } }
         public string PrincipalId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier UserAssignedIdentity { get { throw null; } set { } }
@@ -3282,7 +3282,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticExportPolicyRule : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticExportPolicyRule>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticExportPolicyRule>
     {
         public ElasticExportPolicyRule() { }
-        public ElasticExportPolicyRule(int? ruleIndex, Azure.ResourceManager.NetApp.Models.ElasticUnixAccessRule? unixAccessRule, Azure.ResourceManager.NetApp.Models.ElasticNfsv3Access? nfsv3, Azure.ResourceManager.NetApp.Models.ElasticNfsv4Access? nfsv4, System.Collections.Generic.IEnumerable<string> allowedClients, Azure.ResourceManager.NetApp.Models.ElasticRootAccess? rootAccess) { }
+        public ElasticExportPolicyRule(int? ruleIndex = default(int?), Azure.ResourceManager.NetApp.Models.ElasticUnixAccessRule? unixAccessRule = default(Azure.ResourceManager.NetApp.Models.ElasticUnixAccessRule?), Azure.ResourceManager.NetApp.Models.ElasticNfsv3Access? nfsv3 = default(Azure.ResourceManager.NetApp.Models.ElasticNfsv3Access?), Azure.ResourceManager.NetApp.Models.ElasticNfsv4Access? nfsv4 = default(Azure.ResourceManager.NetApp.Models.ElasticNfsv4Access?), System.Collections.Generic.IEnumerable<string> allowedClients = null, Azure.ResourceManager.NetApp.Models.ElasticRootAccess? rootAccess = default(Azure.ResourceManager.NetApp.Models.ElasticRootAccess?)) { }
         public System.Collections.Generic.IList<string> AllowedClients { get { throw null; } }
         public Azure.ResourceManager.NetApp.Models.ElasticNfsv3Access? Nfsv3 { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticNfsv4Access? Nfsv4 { get { throw null; } set { } }
@@ -3302,7 +3302,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticKeyVaultProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticKeyVaultProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticKeyVaultProperties>
     {
         public ElasticKeyVaultProperties() { }
-        public ElasticKeyVaultProperties(System.Uri keyVaultUri, string keyName, Azure.Core.ResourceIdentifier keyVaultResourceId, Azure.ResourceManager.NetApp.Models.ElasticKeyVaultStatus? status) { }
+        public ElasticKeyVaultProperties(System.Uri keyVaultUri = null, string keyName = null, Azure.Core.ResourceIdentifier keyVaultResourceId = null, Azure.ResourceManager.NetApp.Models.ElasticKeyVaultStatus? status = default(Azure.ResourceManager.NetApp.Models.ElasticKeyVaultStatus?)) { }
         public string KeyName { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier KeyVaultResourceId { get { throw null; } set { } }
         public System.Uri KeyVaultUri { get { throw null; } set { } }
@@ -3491,7 +3491,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticSnapshotPolicyDailySchedule : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule>
     {
         public ElasticSnapshotPolicyDailySchedule() { }
-        public ElasticSnapshotPolicyDailySchedule(int? snapshotsToKeep, int? hour, int? minute) { }
+        public ElasticSnapshotPolicyDailySchedule(int? snapshotsToKeep = default(int?), int? hour = default(int?), int? minute = default(int?)) { }
         public int? Hour { get { throw null; } set { } }
         public int? Minute { get { throw null; } set { } }
         public int? SnapshotsToKeep { get { throw null; } set { } }
@@ -3508,7 +3508,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticSnapshotPolicyHourlySchedule : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule>
     {
         public ElasticSnapshotPolicyHourlySchedule() { }
-        public ElasticSnapshotPolicyHourlySchedule(int? snapshotsToKeep, int? minute) { }
+        public ElasticSnapshotPolicyHourlySchedule(int? snapshotsToKeep = default(int?), int? minute = default(int?)) { }
         public int? Minute { get { throw null; } set { } }
         public int? SnapshotsToKeep { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3524,7 +3524,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticSnapshotPolicyMonthlySchedule : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule>
     {
         public ElasticSnapshotPolicyMonthlySchedule() { }
-        public ElasticSnapshotPolicyMonthlySchedule(int? snapshotsToKeep, System.Collections.Generic.IEnumerable<int> daysOfMonth, int? hour, int? minute) { }
+        public ElasticSnapshotPolicyMonthlySchedule(int? snapshotsToKeep = default(int?), System.Collections.Generic.IEnumerable<int> daysOfMonth = null, int? hour = default(int?), int? minute = default(int?)) { }
         public System.Collections.Generic.IList<int> DaysOfMonth { get { throw null; } }
         public int? Hour { get { throw null; } set { } }
         public int? Minute { get { throw null; } set { } }
@@ -3542,7 +3542,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticSnapshotPolicyProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyProperties>
     {
         public ElasticSnapshotPolicyProperties() { }
-        public ElasticSnapshotPolicyProperties(Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule hourlySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule dailySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyWeeklySchedule weeklySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule monthlySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyStatus? policyStatus, Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState) { }
+        public ElasticSnapshotPolicyProperties(Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule hourlySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule dailySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyWeeklySchedule weeklySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule monthlySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyStatus? policyStatus = default(Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyStatus?), Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?)) { }
         public Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule DailySchedule { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule HourlySchedule { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule MonthlySchedule { get { throw null; } set { } }
@@ -3579,7 +3579,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticSnapshotPolicyWeeklySchedule : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyWeeklySchedule>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyWeeklySchedule>
     {
         public ElasticSnapshotPolicyWeeklySchedule() { }
-        public ElasticSnapshotPolicyWeeklySchedule(int? snapshotsToKeep, System.Collections.Generic.IEnumerable<Azure.ResourceManager.NetApp.Models.DayOfWeek> days, int? hour, int? minute) { }
+        public ElasticSnapshotPolicyWeeklySchedule(int? snapshotsToKeep = default(int?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.NetApp.Models.DayOfWeek> days = null, int? hour = default(int?), int? minute = default(int?)) { }
         public System.Collections.Generic.IList<Azure.ResourceManager.NetApp.Models.DayOfWeek> Days { get { throw null; } }
         public int? Hour { get { throw null; } set { } }
         public int? Minute { get { throw null; } set { } }
@@ -3615,7 +3615,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticVolumeBackupProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties>
     {
         public ElasticVolumeBackupProperties() { }
-        public ElasticVolumeBackupProperties(Azure.Core.ResourceIdentifier elasticBackupPolicyResourceId, Azure.ResourceManager.NetApp.Models.ElasticVolumePolicyEnforcement? policyEnforcement, Azure.Core.ResourceIdentifier elasticBackupVaultResourceId) { }
+        public ElasticVolumeBackupProperties(Azure.Core.ResourceIdentifier elasticBackupPolicyResourceId = null, Azure.ResourceManager.NetApp.Models.ElasticVolumePolicyEnforcement? policyEnforcement = default(Azure.ResourceManager.NetApp.Models.ElasticVolumePolicyEnforcement?), Azure.Core.ResourceIdentifier elasticBackupVaultResourceId = null) { }
         public Azure.Core.ResourceIdentifier ElasticBackupPolicyResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier ElasticBackupVaultResourceId { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticVolumePolicyEnforcement? PolicyEnforcement { get { throw null; } set { } }
@@ -3632,7 +3632,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticVolumeDataProtectionPatchProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeDataProtectionPatchProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeDataProtectionPatchProperties>
     {
         public ElasticVolumeDataProtectionPatchProperties() { }
-        public ElasticVolumeDataProtectionPatchProperties(Azure.Core.ResourceIdentifier snapshotPolicyResourceId, Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties backup) { }
+        public ElasticVolumeDataProtectionPatchProperties(Azure.Core.ResourceIdentifier snapshotPolicyResourceId = null, Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties backup = null) { }
         public Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties Backup { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SnapshotPolicyResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ElasticVolumeDataProtectionPatchProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3648,7 +3648,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticVolumeDataProtectionProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeDataProtectionProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeDataProtectionProperties>
     {
         public ElasticVolumeDataProtectionProperties() { }
-        public ElasticVolumeDataProtectionProperties(Azure.Core.ResourceIdentifier snapshotPolicyResourceId, Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties backup) { }
+        public ElasticVolumeDataProtectionProperties(Azure.Core.ResourceIdentifier snapshotPolicyResourceId = null, Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties backup = null) { }
         public Azure.ResourceManager.NetApp.Models.ElasticVolumeBackupProperties Backup { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SnapshotPolicyResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ElasticVolumeDataProtectionProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3727,7 +3727,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class ElasticVolumeRevert : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeRevert>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.ElasticVolumeRevert>
     {
         public ElasticVolumeRevert() { }
-        public ElasticVolumeRevert(Azure.Core.ResourceIdentifier snapshotResourceId) { }
+        public ElasticVolumeRevert(Azure.Core.ResourceIdentifier snapshotResourceId = null) { }
         public Azure.Core.ResourceIdentifier SnapshotResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.NetApp.Models.ElasticVolumeRevert JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -4644,7 +4644,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticAccountPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticAccountPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticAccountPatch>
     {
         public NetAppElasticAccountPatch() { }
-        public NetAppElasticAccountPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity, System.Collections.Generic.IDictionary<string, string> tags, Azure.ResourceManager.NetApp.Models.ElasticEncryption elasticAccountUpdateEncryption) { }
+        public NetAppElasticAccountPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.ElasticEncryption elasticAccountUpdateEncryption = null) { }
         public Azure.ResourceManager.NetApp.Models.ElasticEncryption ElasticAccountUpdateEncryption { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
@@ -4661,7 +4661,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticBackupPolicyPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatch>
     {
         public NetAppElasticBackupPolicyPatch() { }
-        public NetAppElasticBackupPolicyPatch(System.Collections.Generic.IDictionary<string, string> tags, Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatchProperties properties) { }
+        public NetAppElasticBackupPolicyPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatchProperties properties = null) { }
         public Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatchProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4677,7 +4677,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticBackupPolicyPatchProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatchProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticBackupPolicyPatchProperties>
     {
         public NetAppElasticBackupPolicyPatchProperties() { }
-        public NetAppElasticBackupPolicyPatchProperties(int? dailyBackupsToKeep, int? weeklyBackupsToKeep, int? monthlyBackupsToKeep, Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState? policyState) { }
+        public NetAppElasticBackupPolicyPatchProperties(int? dailyBackupsToKeep = default(int?), int? weeklyBackupsToKeep = default(int?), int? monthlyBackupsToKeep = default(int?), Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState? policyState = default(Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState?)) { }
         public int? DailyBackupsToKeep { get { throw null; } set { } }
         public int? MonthlyBackupsToKeep { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticBackupPolicyState? PolicyState { get { throw null; } set { } }
@@ -4695,7 +4695,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticBackupVaultPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticBackupVaultPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticBackupVaultPatch>
     {
         public NetAppElasticBackupVaultPatch() { }
-        public NetAppElasticBackupVaultPatch(System.Collections.Generic.IDictionary<string, string> tags) { }
+        public NetAppElasticBackupVaultPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NetAppElasticBackupVaultPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -4710,7 +4710,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticCapacityPoolPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatch>
     {
         public NetAppElasticCapacityPoolPatch() { }
-        public NetAppElasticCapacityPoolPatch(System.Collections.Generic.IDictionary<string, string> tags, Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatchProperties properties) { }
+        public NetAppElasticCapacityPoolPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatchProperties properties = null) { }
         public Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatchProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4726,7 +4726,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticCapacityPoolPatchProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatchProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticCapacityPoolPatchProperties>
     {
         public NetAppElasticCapacityPoolPatchProperties() { }
-        public NetAppElasticCapacityPoolPatchProperties(long? size, Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration encryption, Azure.Core.ResourceIdentifier activeDirectoryConfigResourceId) { }
+        public NetAppElasticCapacityPoolPatchProperties(long? size = default(long?), Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration encryption = null, Azure.Core.ResourceIdentifier activeDirectoryConfigResourceId = null) { }
         public Azure.Core.ResourceIdentifier ActiveDirectoryConfigResourceId { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticEncryptionConfiguration Encryption { get { throw null; } set { } }
         public long? Size { get { throw null; } set { } }
@@ -4743,7 +4743,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticSnapshotPolicyPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatch>
     {
         public NetAppElasticSnapshotPolicyPatch() { }
-        public NetAppElasticSnapshotPolicyPatch(System.Collections.Generic.IDictionary<string, string> tags, Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatchProperties properties) { }
+        public NetAppElasticSnapshotPolicyPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatchProperties properties = null) { }
         public Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatchProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4759,7 +4759,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticSnapshotPolicyPatchProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatchProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticSnapshotPolicyPatchProperties>
     {
         public NetAppElasticSnapshotPolicyPatchProperties() { }
-        public NetAppElasticSnapshotPolicyPatchProperties(Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule hourlySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule dailySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyWeeklySchedule weeklySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule monthlySchedule, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyStatus? policyStatus) { }
+        public NetAppElasticSnapshotPolicyPatchProperties(Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule hourlySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule dailySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyWeeklySchedule weeklySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule monthlySchedule = null, Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyStatus? policyStatus = default(Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyStatus?)) { }
         public Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyDailySchedule DailySchedule { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyHourlySchedule HourlySchedule { get { throw null; } set { } }
         public Azure.ResourceManager.NetApp.Models.ElasticSnapshotPolicyMonthlySchedule MonthlySchedule { get { throw null; } set { } }
@@ -4778,7 +4778,7 @@ namespace Azure.ResourceManager.NetApp.Models
     public partial class NetAppElasticVolumePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppElasticVolumePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppElasticVolumePatch>
     {
         public NetAppElasticVolumePatch() { }
-        public NetAppElasticVolumePatch(System.Collections.Generic.IDictionary<string, string> tags, Azure.ResourceManager.NetApp.Models.NetAppElasticVolumePatchProperties properties) { }
+        public NetAppElasticVolumePatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.NetApp.Models.NetAppElasticVolumePatchProperties properties = null) { }
         public Azure.ResourceManager.NetApp.Models.NetAppElasticVolumePatchProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NetAppElasticVolumePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -5045,7 +5045,7 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         public NetAppExternalClusterPatch() { }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
-        public Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties Properties { get { throw null; } set { } }
+        public Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -5056,6 +5056,21 @@ namespace Azure.ResourceManager.NetApp.Models
         Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class NetAppExternalClusterPatchProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>
+    {
+        public NetAppExternalClusterPatchProperties() { }
+        public Azure.ResourceManager.NetApp.Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties ClusterPeerPassphraseKeyVault { get { throw null; } set { } }
+        public System.Collections.Generic.IList<System.Net.IPAddress> InterclusterLifsIPAddresses { get { throw null; } }
+        protected virtual Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterPatchProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class NetAppExternalClusterProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties>
     {
@@ -5072,21 +5087,6 @@ namespace Azure.ResourceManager.NetApp.Models
         Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class NetAppExternalClusterUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>
-    {
-        public NetAppExternalClusterUpdateProperties() { }
-        public Azure.ResourceManager.NetApp.Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties ClusterPeerPassphraseKeyVault { get { throw null; } set { } }
-        public System.Collections.Generic.IList<System.Net.IPAddress> InterclusterLifsIPAddresses { get { throw null; } }
-        protected virtual Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalClusterUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class NetAppExternalNetworkInterface : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.NetAppExternalNetworkInterface>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.NetAppExternalNetworkInterface>
     {

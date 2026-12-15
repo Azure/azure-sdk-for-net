@@ -31,13 +31,6 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticVolumeRevert"/>. </summary>
-        /// <param name="snapshotResourceId"> Resource identifier used to identify the Elastic Snapshot. </param>
-        public ElasticVolumeRevert(ResourceIdentifier snapshotResourceId) : this()
-        {
-            SnapshotResourceId = snapshotResourceId;
-        }
-
         /// <summary> Resource identifier used to identify the Elastic Snapshot. </summary>
         public ResourceIdentifier SnapshotResourceId { get; set; }
     }
