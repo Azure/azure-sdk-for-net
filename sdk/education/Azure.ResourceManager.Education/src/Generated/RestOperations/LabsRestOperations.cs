@@ -55,10 +55,7 @@ namespace Azure.ResourceManager.Education
             uri.AppendPath("/invoiceSections/", false);
             uri.AppendPath(invoiceSectionName, true);
             uri.AppendPath("/providers/Microsoft.Education/labs/default", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2021-12-01-preview", true);
             if (includeBudget != null)
             {
                 uri.AppendQuery("includeBudget", TypeFormatters.ConvertToString(includeBudget), true);
@@ -83,10 +80,7 @@ namespace Azure.ResourceManager.Education
             uri.AppendPath("/invoiceSections/", false);
             uri.AppendPath(invoiceSectionName, true);
             uri.AppendPath("/providers/Microsoft.Education/labs/default", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2021-12-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -109,10 +103,7 @@ namespace Azure.ResourceManager.Education
             uri.AppendPath("/invoiceSections/", false);
             uri.AppendPath(invoiceSectionName, true);
             uri.AppendPath("/providers/Microsoft.Education/labs/default", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2021-12-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -132,10 +123,7 @@ namespace Azure.ResourceManager.Education
             uri.AppendPath("/invoiceSections/", false);
             uri.AppendPath(invoiceSectionName, true);
             uri.AppendPath("/providers/Microsoft.Education/labs", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2021-12-01-preview", true);
             if (includeBudget != null)
             {
                 uri.AppendQuery("includeBudget", TypeFormatters.ConvertToString(includeBudget), true);
@@ -160,10 +148,7 @@ namespace Azure.ResourceManager.Education
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
-            {
-                uri.UpdateQuery("api-version", _apiVersion);
-            }
+            uri.UpdateQuery("api-version", _apiVersion ?? "2021-12-01-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -182,10 +167,7 @@ namespace Azure.ResourceManager.Education
             uri.AppendPath("/billingProfiles/", false);
             uri.AppendPath(billingProfileName, true);
             uri.AppendPath("/providers/Microsoft.Education/labs", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2021-12-01-preview", true);
             if (includeBudget != null)
             {
                 uri.AppendQuery("includeBudget", TypeFormatters.ConvertToString(includeBudget), true);
@@ -214,10 +196,7 @@ namespace Azure.ResourceManager.Education
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
-            {
-                uri.UpdateQuery("api-version", _apiVersion);
-            }
+            uri.UpdateQuery("api-version", _apiVersion ?? "2021-12-01-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -238,10 +217,7 @@ namespace Azure.ResourceManager.Education
             uri.AppendPath("/invoiceSections/", false);
             uri.AppendPath(invoiceSectionName, true);
             uri.AppendPath("/providers/Microsoft.Education/labs/default/generateInviteCode", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2021-12-01-preview", true);
             if (onlyUpdateStudentCountParameter != null)
             {
                 uri.AppendQuery("onlyUpdateStudentCountParameter", TypeFormatters.ConvertToString(onlyUpdateStudentCountParameter), true);
