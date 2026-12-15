@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.IotOperations
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The billing SKU for the AIO Instance. Defaults to Standard. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IotOperationsInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, IotOperationsInstanceProperties properties, IotOperationsExtendedLocation extendedLocation, ManagedServiceIdentity identity, InstanceSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal IotOperationsInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, IotOperationsInstanceProperties properties, IotOperationsExtendedLocation extendedLocation, ManagedServiceIdentity identity, IotOperationsInstanceSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             ExtendedLocation = extendedLocation;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.IotOperations
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The billing SKU for the AIO Instance. Defaults to Standard. </summary>
-        internal InstanceSku Sku { get; set; }
+        internal IotOperationsInstanceSku Sku { get; set; }
 
         /// <summary> The name of the SKU. Determines the billing meter applied to this instance. </summary>
         public IotOperationsInstanceSkuName? SkuName
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.IotOperations
             }
             set
             {
-                Sku = value.HasValue ? new InstanceSku(value.Value) : default;
+                Sku = value.HasValue ? new IotOperationsInstanceSku(value.Value) : default;
             }
         }
     }

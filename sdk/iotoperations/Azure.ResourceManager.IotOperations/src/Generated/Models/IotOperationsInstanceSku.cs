@@ -11,22 +11,22 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> The billing SKU for an AIO Instance. </summary>
-    internal partial class InstanceSku
+    internal partial class IotOperationsInstanceSku
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="InstanceSku"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="IotOperationsInstanceSku"/>. </summary>
         /// <param name="name"> The name of the SKU. Determines the billing meter applied to this instance. </param>
-        public InstanceSku(IotOperationsInstanceSkuName name)
+        public IotOperationsInstanceSku(IotOperationsInstanceSkuName name)
         {
             Name = name;
         }
 
-        /// <summary> Initializes a new instance of <see cref="InstanceSku"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="IotOperationsInstanceSku"/>. </summary>
         /// <param name="name"> The name of the SKU. Determines the billing meter applied to this instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal InstanceSku(IotOperationsInstanceSkuName name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal IotOperationsInstanceSku(IotOperationsInstanceSkuName name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

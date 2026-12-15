@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.IotOperations
             IotOperationsInstanceProperties properties = default;
             IotOperationsExtendedLocation extendedLocation = default;
             ManagedServiceIdentity identity = default;
-            InstanceSku sku = default;
+            IotOperationsInstanceSku sku = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         continue;
                     }
-                    sku = InstanceSku.DeserializeInstanceSku(prop.Value, options);
+                    sku = IotOperationsInstanceSku.DeserializeIotOperationsInstanceSku(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

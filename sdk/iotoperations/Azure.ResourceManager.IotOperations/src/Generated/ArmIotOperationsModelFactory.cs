@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.IotOperations.Models
                 properties,
                 extendedLocation,
                 identity,
-                skuName is null ? default : new InstanceSku(skuName.GetValueOrDefault(), default),
+                skuName is null ? default : new IotOperationsInstanceSku(skuName.GetValueOrDefault(), default),
                 default);
         }
 
