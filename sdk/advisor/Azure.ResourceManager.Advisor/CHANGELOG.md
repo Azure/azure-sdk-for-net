@@ -8,7 +8,7 @@
 - Added service group recommendation operations (`AdvisorServiceGroupRecommendationResource`, `AdvisorServiceGroupRecommendationCollection`, `RecommendationListMode`, and `ArmClient` extension methods `GetAdvisorServiceGroupRecommendations`, `GetAdvisorServiceGroupRecommendation`, `GetAdvisorServiceGroupRecommendationAsync`, and `GetAdvisorServiceGroupRecommendationResource`).
 - Added subscription-scoped recommendation operations (`SubscriptionResource.GetAdvisorRecommendations`, `GetAdvisorRecommendationsAsync`, `UpdateAdvisorRecommendation`, and `UpdateAdvisorRecommendationAsync`), including `RecommendationListMode` support when listing subscription recommendations.
 - Added an optional `filter` parameter to `AdvisorMetadataEntityCollection.GetAll` and `GetAllAsync`.
-- Added new properties on `AdvisorRecommendationData` (`Criticality`, `CriticalityScore`, `ScoreChangedOn`, `ServiceGroupId`, `Savings`, `RecommendationStatus`, `CompletionType`, `RecommendationDismissReason`, `PostponedUntilOn`, `LastRefreshedOn`, `CreatedOn`, `TrackedPriority`, and `SuppressionId`) and supporting models (`ResourceRecommendationSavings`, `ResourceRecommendationSavingsDetails`, `RecommendationStatus`, `RecommendationCompletionType`, and `RecommendationDismissReason`).
+- Added new properties on `AdvisorRecommendationData` (`Criticality`, `CriticalityScore`, `ScoreChangedOn`, `ServiceGroupId`, `Savings`, `RecommendationStatus`, `CompletionType`, `RecommendationDismissReason`, `PostponedUntilOn`, `LastRefreshedOn`, `CreatedOn`, `TrackedPriority`, and `SuppressionId`) and supporting models (`ResourceRecommendationSavings`, `ResourceRecommendationSavingsDetails`, `RecommendationStatus`, and `RecommendationDismissReason`).
 
 ### Breaking Changes
 

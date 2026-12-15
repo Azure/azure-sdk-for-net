@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The type of recommendation completion, which is either MarkedByUser or SystemVerified. </summary>
-        public RecommendationCompletionType? CompletionType
+        public string CompletionType
         {
             get
             {

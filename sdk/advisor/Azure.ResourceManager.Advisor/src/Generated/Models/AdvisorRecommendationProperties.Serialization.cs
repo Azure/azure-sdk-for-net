@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.Advisor.Models
             if (Optional.IsDefined(CompletionType))
             {
                 writer.WritePropertyName("completionType"u8);
-                writer.WriteStringValue(CompletionType.Value.ToString());
+                writer.WriteStringValue(CompletionType);
             }
             if (Optional.IsDefined(RecommendationDismissReason))
             {
@@ -401,7 +401,7 @@ namespace Azure.ResourceManager.Advisor.Models
             ResourceIdentifier serviceGroupId = default;
             ResourceRecommendationSavings savings = default;
             RecommendationStatus? recommendationStatus = default;
-            RecommendationCompletionType? completionType = default;
+            string completionType = default;
             RecommendationDismissReason? recommendationDismissReason = default;
             DateTimeOffset? postponedUntilOn = default;
             DateTimeOffset? lastRefreshedOn = default;
@@ -514,11 +514,7 @@ namespace Azure.ResourceManager.Advisor.Models
                 }
                 if (prop.NameEquals("completionType"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    completionType = new RecommendationCompletionType(prop.Value.GetString());
+                    completionType = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("recommendationDismissReason"u8))
