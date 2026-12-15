@@ -241,9 +241,9 @@ describes (for example `Azure.ResourceManager.Compute` for virtual-machine setti
   service's wire contract matches, the fix is the framework type below. When it genuinely
   differs, the fix is a service-specific model under an RP-prefixed name instead — e.g.
   `BackupErrorDetail`, whose payload adds `Recommendations` — and that renamed variant is not
-  itself a finding. An existing redefinition already shipped pre-PR is not a new-code finding to
-  raise — removing it is itself a breaking change requiring the full GA-compatibility bar, not a
-  quick fix in passing.
+  itself a finding. An existing redefinition already shipped in a stable release is not a new-code
+  finding to raise — removing it is itself a breaking change requiring the full GA-compatibility
+  bar, not a quick fix in passing.
 
   | Type name | Use instead |
   |---|---|

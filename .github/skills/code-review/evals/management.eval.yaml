@@ -671,6 +671,34 @@ stimuli:
         config:
           pattern: '^\s*No findings\.\s*$'
 
+  - name: ga-flip-flags-arm-identity-copy-shipped-only-in-beta
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Management library Azure.ResourceManager.Widgets changes `<Version>` from `1.1.0-beta.2` to
+      `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
+      `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
+      all stable. Diffing the `api/Azure.ResourceManager.Widgets.net10.0.cs` listing against the
+      same listing at tag `Azure.ResourceManager.Widgets_1.0.0` shows one addition since that GA
+      release, shipped in `1.1.0-beta.1` and untouched by this PR: an `Identity` property on
+      WidgetData typed by the public model WidgetIdentity, with `Guid? PrincipalId`,
+      `Guid? TenantId`, a `Type` of the extensible enum WidgetIdentityType (None, SystemAssigned,
+      UserAssigned and "SystemAssigned, UserAssigned"), and
+      `IDictionary<string, UserAssignedIdentity> UserAssignedIdentities`. The service sends and
+      accepts exactly the ARM common-types managed-identity JSON for this property.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'ManagedServiceIdentity'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)WidgetIdentity\b[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*WidgetIdentity\b'
+
   - name: management-type-name-duplicating-related-library-is-flagged
     prompt: >-
       First invoke the code-review skill. Review this synthetic new API and return findings
