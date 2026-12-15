@@ -6,7 +6,10 @@ using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Linq;
+using System.Xml;
+using System.Xml.Linq;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Provisioning.Utilities
@@ -16,8 +19,62 @@ namespace Azure.Generator.Provisioning.Utilities
         internal static bool IsPreviewApiVersion(string version)
             => version.Contains("preview", StringComparison.OrdinalIgnoreCase);
 
+        internal static bool IsStablePackage(string outputDirectory, string packageName)
+        {
+            if (string.IsNullOrWhiteSpace(outputDirectory) || string.IsNullOrWhiteSpace(packageName))
+            {
+                return false;
+            }
+
+            try
+            {
+                var path = Path.Combine(outputDirectory, "src", $"{packageName}.csproj");
+                if (!File.Exists(path))
+                {
+                    return false;
+                }
+
+                var versions = XDocument.Load(path).Root?.Elements()
+                    .Where(element => element.Name.LocalName == "PropertyGroup")
+                    .Elements()
+                    .Where(element => element.Name.LocalName == "Version")
+                    .ToArray();
+                return versions is { Length: 1 } && IsStablePackageVersion(versions[0].Value);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or XmlException)
+            {
+                return false;
+            }
+        }
+
+        internal static bool IsStablePackageVersion(string? version)
+        {
+            if (string.IsNullOrWhiteSpace(version))
+            {
+                return false;
+            }
+
+            var trimmed = version.Trim();
+            var plusIndex = trimmed.IndexOf('+');
+            if (plusIndex >= 0)
+            {
+                if (plusIndex == trimmed.Length - 1)
+                {
+                    return false;
+                }
+
+                trimmed = trimmed[..plusIndex];
+            }
+
+            return !trimmed.Contains('-')
+                && trimmed.All(c => c is >= '0' and <= '9' or '.')
+                && Version.TryParse(trimmed, out _);
+        }
+
         internal static IReadOnlyList<AttributeStatement> BuildExperimentalAttributes(IReadOnlyList<string> apiVersions)
-            => apiVersions.Count > 0 && apiVersions.All(IsPreviewApiVersion)
+            => ProvisioningGenerator.Instance.IsStablePackage
+                && apiVersions.Count > 0
+                && apiVersions.All(IsPreviewApiVersion)
                 ? [new AttributeStatement(typeof(ExperimentalAttribute), [Literal("AZPROVISION001")])]
                 : [];
 

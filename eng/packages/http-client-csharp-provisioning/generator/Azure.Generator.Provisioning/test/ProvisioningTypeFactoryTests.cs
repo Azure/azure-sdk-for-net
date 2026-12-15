@@ -952,6 +952,19 @@ namespace Azure.Generator.Provisioning.Tests
             Assert.That(provider.Attributes.Any(attribute => attribute.Type.Name == "ExperimentalAttribute"), Is.False);
         }
 
+        [Test]
+        public void PrereleasePackageSuppressesExperimentalAttributeOnPreviewOnlyEnum()
+        {
+            var input = CreateStringEnum(apiVersions: ["2024-03-01-preview"]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputEnums: () => [input],
+                isStablePackage: false);
+
+            var provider = new ProvisioningEnumProvider(input);
+
+            Assert.That(provider.Attributes.Any(attribute => attribute.Type.Name == "ExperimentalAttribute"), Is.False);
+        }
+
         private static InputEnumType CreateStringEnum(string name = "TestEnum", string? access = "public", IReadOnlyList<string>? apiVersions = null)
         {
             var values = new List<InputEnumTypeValue>();

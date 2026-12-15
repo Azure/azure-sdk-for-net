@@ -14,7 +14,9 @@ using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Statements;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
@@ -275,6 +277,116 @@ namespace Azure.Generator.Provisioning.Tests
             Assert.That(provider.Attributes, Is.Empty);
             AssertExperimental(properties["PreviewValue"].Attributes);
             Assert.That(properties["StableValue"].Attributes, Is.Empty);
+        }
+
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>1.0.0</Version></PropertyGroup></Project>", true)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>1.2.3</Version><ApiCompatVersion>1.1.0</ApiCompatVersion></PropertyGroup></Project>", true)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version> 1.2.3 </Version></PropertyGroup></Project>", true)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>1.0.0-beta.1</Version></PropertyGroup></Project>", false)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>1.2.0-beta.3</Version><ApiCompatVersion>1.1.0</ApiCompatVersion></PropertyGroup></Project>", false)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>1.0.0-alpha.20261210.1</Version></PropertyGroup></Project>", false)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>$(Version)</Version></PropertyGroup></Project>", false)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup></PropertyGroup><ItemGroup><PackageReference Include=\"Azure.Provisioning\"><Version>1.0.0</Version></PackageReference></ItemGroup></Project>", false)]
+        [TestCase("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><Version>1.0.0", false)]
+        [TestCase(null, false)]
+        public void IsStablePackageReflectsCsprojVersion(string? csprojContent, bool expected)
+        {
+            const string packageName = "Azure.Provisioning.Sample";
+            var tempRoot = Path.Combine(Path.GetTempPath(), $"provisioning-stable-test-{Guid.NewGuid():N}");
+            try
+            {
+                if (csprojContent is not null)
+                {
+                    var srcDir = Path.Combine(tempRoot, "src");
+                    Directory.CreateDirectory(srcDir);
+                    File.WriteAllText(Path.Combine(srcDir, $"{packageName}.csproj"), csprojContent);
+                }
+
+                Assert.That(ApiVersionHelpers.IsStablePackage(tempRoot, packageName), Is.EqualTo(expected));
+            }
+            finally
+            {
+                if (Directory.Exists(tempRoot))
+                {
+                    Directory.Delete(tempRoot, recursive: true);
+                }
+            }
+        }
+
+        [Test]
+        public void StablePackageMarksPreviewResourceVersionExperimental()
+        {
+            var model = CreateModel("StableWidget");
+            var resource = CreateMetadata(
+                model,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01", "2024-03-01-preview"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(inputModels: () => [model], isStablePackage: true);
+
+            var provider = CreateResourceProvider(resource);
+            var resourceVersions = provider.NestedTypes.Single(nested => nested.Name == "ResourceVersions");
+            var fields = resourceVersions.Fields.ToDictionary(field => field.Name);
+
+            Assert.That(provider.Attributes, Is.Empty);
+            AssertExperimental(fields["V2024_03_01_PREVIEW"].Attributes);
+            Assert.That(fields["V2024_01_01"].Attributes, Is.Empty);
+        }
+
+        [Test]
+        public void PrereleasePackageSuppressesExperimentalAttributesOnResourceAndResourceVersions()
+        {
+            var previewModel = CreateModel("PreviewWidget");
+            var previewResource = CreateMetadata(
+                previewModel,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/previewWidgets/{widgetName}",
+                "Microsoft.Test/previewWidgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01-preview"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            var mixedModel = CreateModel("MixedWidget");
+            var mixedResource = CreateMetadata(
+                mixedModel,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/mixedWidgets/{widgetName}",
+                "Microsoft.Test/mixedWidgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01", "2024-03-01-preview"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [previewModel, mixedModel],
+                isStablePackage: false);
+
+            var providers = CreateAndRegisterResourceProviders(previewResource, mixedResource);
+            var previewVersions = providers[0].NestedTypes.Single(nested => nested.Name == "ResourceVersions");
+            var mixedVersions = providers[1].NestedTypes.Single(nested => nested.Name == "ResourceVersions");
+
+            Assert.That(providers[0].Attributes, Is.Empty);
+            Assert.That(previewVersions.Fields.Single(field => field.Name == "V2024_01_01_PREVIEW").Attributes, Is.Empty);
+            Assert.That(providers[1].Attributes, Is.Empty);
+            Assert.That(mixedVersions.Fields.SelectMany(field => field.Attributes), Is.Empty);
+        }
+
+        [Test]
+        public void PrereleasePackageSuppressesExperimentalAttributesOnModelAndProperty()
+        {
+            var previewProperty = CreateProperty(
+                "PreviewValue",
+                apiVersions: ["2024-01-01-preview"]);
+            var model = CreateModel(
+                "PreviewModel",
+                [previewProperty],
+                apiVersions: ["2024-01-01-preview"]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [model],
+                armProviderSchema: () => new ArmProviderSchema([], []),
+                isStablePackage: false);
+
+            var provider = new ProvisioningModelProvider(model);
+
+            Assert.That(provider.Attributes, Is.Empty);
+            Assert.That(provider.Properties.Single().Attributes, Is.Empty);
         }
 
         [Test]

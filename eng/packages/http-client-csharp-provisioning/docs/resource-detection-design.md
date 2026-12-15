@@ -445,12 +445,17 @@ The default version should follow the provisioning library's version policy,
 including preview filtering when a stable default is available.
 
 Resources, models, enum types, and properties available only in preview API
-versions receive `[Experimental("AZPROVISION001")]`. Availability is evaluated through the selected
+versions receive `[Experimental("AZPROVISION001")]` when the target package's
+`.csproj` `<Version>` is a stable (non-prerelease) version. Availability is evaluated through the selected
 generation API version: a type or property introduced in preview remains
 experimental in that preview's output even if a later stable API retains it.
 Generating that later stable API removes the attribute. An API available in any
 stable version through the selected version is not experimental. Individual
-preview `ResourceVersions` fields remain experimental.
+preview `ResourceVersions` fields follow the same stable-package gate: they
+receive `[Experimental("AZPROVISION001")]` only in stable packages. Prerelease
+packages (such as `1.0.0-beta.1` or `1.2.0-beta.3`, or projects with a missing
+or unexpanded `<Version>`) emit no inferred `[Experimental("AZPROVISION001")]`
+attributes.
 
 Custom partial types with an existing `Experimental` annotation retain their
 diagnostic ID; the generator does not add a second inferred annotation.

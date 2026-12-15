@@ -24,6 +24,7 @@ namespace Azure.Generator.Provisioning
         private ProvisioningOutputLibrary? _outputLibrary;
         private EnumValueCustomizationResolver? _enumValueCustomizationResolver;
         private ProvisioningInputLibrary? _inputLibrary;
+        private bool? _isStablePackage;
 
         /// <summary>
         /// Gets the singleton instance of the provisioning generator.
@@ -52,6 +53,12 @@ namespace Azure.Generator.Provisioning
         public override ProvisioningTypeFactory TypeFactory { get; }
 
         internal EnumValueCustomizationResolver EnumValueCustomizationResolver => _enumValueCustomizationResolver ??= new();
+
+        internal bool IsStablePackage
+        {
+            get => _isStablePackage ??= ApiVersionHelpers.IsStablePackage(Configuration.OutputDirectory, Configuration.PackageName);
+            set => _isStablePackage = value;
+        }
 
         /// <inheritdoc/>
         protected override void Configure()

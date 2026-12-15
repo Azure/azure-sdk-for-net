@@ -18,7 +18,6 @@ using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
@@ -973,11 +972,8 @@ namespace Azure.Generator.Provisioning.Providers
                 {
                     var fieldName = "V" + version.Replace('.', '_').Replace('-', '_').ToUpperInvariant();
 
-                    // Preview API versions are marked with [Experimental] to signal they may change or be removed.
-                    var isPreview = ApiVersionHelpers.IsPreviewApiVersion(version);
-                    var attributes = isPreview
-                        ? [new AttributeStatement(typeof(ExperimentalAttribute), [Literal("AZPROVISION001")])]
-                        : Array.Empty<AttributeStatement>();
+                    // Preview API versions are marked with [Experimental] in stable packages to signal they may change or be removed.
+                    var attributes = ApiVersionHelpers.BuildExperimentalAttributes([version]);
 
                     fields.Add(new FieldProvider(
                         FieldModifiers.Public | FieldModifiers.Static | FieldModifiers.ReadOnly,
