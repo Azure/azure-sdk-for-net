@@ -6,7 +6,10 @@
 #nullable disable
 
 using System;
+using System.Threading;
+using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Hci.Vm;
 
@@ -15,6 +18,9 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableHciVmArmClient : ArmResource
     {
+        private ClientDiagnostics _virtualMachineInstancesClientDiagnostics;
+        private VirtualMachineInstances _virtualMachineInstancesRestClient;
+
         /// <summary> Initializes a new instance of MockableHciVmArmClient for mocking. </summary>
         protected MockableHciVmArmClient()
         {
@@ -26,6 +32,10 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         internal MockableHciVmArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics VirtualMachineInstancesClientDiagnostics => _virtualMachineInstancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private VirtualMachineInstances VirtualMachineInstancesRestClient => _virtualMachineInstancesRestClient ??= new VirtualMachineInstances(VirtualMachineInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/virtualMachineInstances", out string apiVersion) ? apiVersion : "2026-07-01-preview");
 
         /// <summary> Gets an object representing a <see cref="HciVmGalleryImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -237,6 +247,70 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         public virtual HciVmLoadBalancerResource GetHciVmLoadBalancerResource(ResourceIdentifier id)
         {
             return new HciVmLoadBalancerResource(Client, id);
+        }
+
+        /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.AzureStackHCI/virtualMachineInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineInstances_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-07-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="HciVmInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HciVmInstanceResource> GetHciVmInstancesAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<HciVmInstanceData, HciVmInstanceResource>(new VirtualMachineInstances.GetAllAsyncCollectionResultOfT(VirtualMachineInstancesRestClient, scope.ToString(), context, "MockableHciVmArmClient.GetHciVmInstances"), data => new HciVmInstanceResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.AzureStackHCI/virtualMachineInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineInstances_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-07-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="HciVmInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HciVmInstanceResource> GetHciVmInstances(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<HciVmInstanceData, HciVmInstanceResource>(new VirtualMachineInstances.GetAllCollectionResultOfT(VirtualMachineInstancesRestClient, scope.ToString(), context, "MockableHciVmArmClient.GetHciVmInstances"), data => new HciVmInstanceResource(Client, data));
         }
     }
 }
