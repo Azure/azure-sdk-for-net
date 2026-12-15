@@ -31,6 +31,9 @@ namespace Azure.Provisioning.KeyVault
         private BicepValue<KeyVaultProvisioningState> _provisioningState;
         private BicepList<KeyVaultPrivateEndpointConnectionItemData> _privateEndpointConnections;
         private BicepValue<string> _publicNetworkAccess;
+        private TokenBindingConfiguration _tokenBindingConfiguration;
+        private BicepValue<bool> _enableCrossTenantAccessProtection;
+        private WrappingKeyConfiguration _protectionKeysWrappingKey;
 
         /// <summary> Creates a new KeyVaultProperties. </summary>
         public KeyVaultProperties()
@@ -282,6 +285,51 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
+        /// <summary> Gets or sets the TokenBindingConfiguration. </summary>
+        public TokenBindingConfiguration TokenBindingConfiguration
+        {
+            get
+            {
+                Initialize();
+                return _tokenBindingConfiguration;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _tokenBindingConfiguration, value);
+            }
+        }
+
+        /// <summary> Gets or sets the EnableCrossTenantAccessProtection. </summary>
+        public BicepValue<bool> EnableCrossTenantAccessProtection
+        {
+            get
+            {
+                Initialize();
+                return _enableCrossTenantAccessProtection;
+            }
+            set
+            {
+                Initialize();
+                _enableCrossTenantAccessProtection.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the ProtectionKeysWrappingKey. </summary>
+        public WrappingKeyConfiguration ProtectionKeysWrappingKey
+        {
+            get
+            {
+                Initialize();
+                return _protectionKeysWrappingKey;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _protectionKeysWrappingKey, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for KeyVaultProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -303,6 +351,9 @@ namespace Azure.Provisioning.KeyVault
             _provisioningState = DefineProperty<KeyVaultProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" });
             _privateEndpointConnections = DefineListProperty<KeyVaultPrivateEndpointConnectionItemData>(nameof(PrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
             _publicNetworkAccess = DefineProperty<string>(nameof(PublicNetworkAccess), new string[] { "publicNetworkAccess" });
+            _tokenBindingConfiguration = DefineModelProperty<TokenBindingConfiguration>(nameof(TokenBindingConfiguration), new string[] { "tokenBindingParameters" });
+            _enableCrossTenantAccessProtection = DefineProperty<bool>(nameof(EnableCrossTenantAccessProtection), new string[] { "enableCrossTenantAccessProtection" });
+            _protectionKeysWrappingKey = DefineModelProperty<WrappingKeyConfiguration>(nameof(ProtectionKeysWrappingKey), new string[] { "protectionKeysWrappingKey" });
             DefineAdditionalProperties();
         }
 

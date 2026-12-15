@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Authorization;
@@ -26,11 +27,12 @@ namespace Azure.Provisioning.KeyVault
         private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
         private KeyVaultProperties _properties;
+        private ManagedServiceIdentity _identity;
 
         /// <summary> Creates a new KeyVaultService. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public KeyVaultService(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.KeyVault/vaults", resourceVersion ?? "2025-05-01")
+        public KeyVaultService(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.KeyVault/vaults", resourceVersion ?? "2026-10-01-preview")
         {
         }
 
@@ -114,6 +116,21 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
+        /// <summary> Gets or sets the Identity. </summary>
+        public ManagedServiceIdentity Identity
+        {
+            get
+            {
+                Initialize();
+                return _identity;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _identity, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for KeyVaultService. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -124,6 +141,7 @@ namespace Azure.Provisioning.KeyVault
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _properties = DefineModelProperty<KeyVaultProperties>(nameof(Properties), new string[] { "properties" }, isRequired: true);
+            _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" });
             DefineAdditionalProperties();
         }
 
@@ -183,6 +201,13 @@ namespace Azure.Provisioning.KeyVault
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-10-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW = "2026-10-01-preview";
+            /// <summary> API version "2026-05-15". </summary>
+            public static readonly string V2026_05_15 = "2026-05-15";
+            /// <summary> API version "2026-02-01". </summary>
+            public static readonly string V2026_02_01 = "2026-02-01";
             /// <summary> API version "2025-05-01". </summary>
             public static readonly string V2025_05_01 = "2025-05-01";
         }
