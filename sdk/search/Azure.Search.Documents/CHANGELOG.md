@@ -3,7 +3,9 @@
 ## 12.2.0-beta.2 (Unreleased)
 
 ### Features Added
-- Exposed public discriminator properties and their extensible enum types for vector queries and thresholds, vector search compression, knowledge base models, references, and messages, knowledge source boosts, MCP server authentication and output parsing, and reasoning effort.
+
+- Exposed `KnowledgeBaseModel.Kind` (`KnowledgeBaseModelKind`), `KnowledgeSource.Kind` (`KnowledgeSourceKind`), `KnowledgeSourceVectorizer.Kind` and `VectorSearchVectorizer.Kind` (`VectorSearchVectorizerKind`), `KnowledgeBaseActivityRecord.Type` (`KnowledgeBaseActivityRecordType`), `KnowledgeBaseMessageContent.Type` (`KnowledgeBaseMessageContentType`), `KnowledgeBaseReference.Type` (`KnowledgeBaseReferenceType`), and `KnowledgeRetrievalReasoningEffort.Kind` (`KnowledgeRetrievalReasoningEffortKind`).
+- Exposed `McpServerAuthentication.Kind` (`McpServerAuthenticationKind`), `McpServerOutputParsing.Kind` (`McpServerOutputParsingKind`), `SearchIndexKnowledgeSourceBoost.Kind` (`SearchIndexKnowledgeSourceBoostKind`), `VectorSearchAlgorithmConfiguration.Kind` (`VectorSearchAlgorithmKind`), `VectorSearchCompression.Kind` (`VectorSearchCompressionKind`), `VectorSearchVectorizer.Kind` (`VectorSearchVectorizerKind`), `VectorQuery.Kind` (`VectorQueryKind`), `VectorQueryTopicGraph.Kind` (`VectorSearchTopicGraphKind`), and `VectorThreshold.Kind` (`VectorThresholdKind`).
 
 ### Breaking Changes
 

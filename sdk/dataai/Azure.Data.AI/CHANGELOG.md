@@ -3,7 +3,8 @@
 ## 1.1.0-beta.2 (Unreleased)
 
 ### Features Added
-- Exposed public discriminator properties and their extensible enum types for embedding data and usage.
+
+- Exposed `EmbeddingItem.Kind` (`EmbeddingDataKind`) and `EmbeddingUsage.Kind` (`EmbeddingUsageKind`).
 
 ### Breaking Changes
 

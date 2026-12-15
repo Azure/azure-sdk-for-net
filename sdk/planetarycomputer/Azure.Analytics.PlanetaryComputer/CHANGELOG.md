@@ -3,7 +3,8 @@
 ## 1.1.0-beta.1 (Unreleased)
 
 ### Features Added
-- Exposed public discriminator properties and their enum types for GeoJSON geometries and STAC models, as well as the ingestion source kind.
+
+- Exposed `GeoJsonGeometry.Type` (`GeometryKind`), `IngestionSource.Kind` (`IngestionSourceKind`), and `StacItemOrStacItemCollection.Kind` (`StacModelKind`).
 
 ### Breaking Changes
 

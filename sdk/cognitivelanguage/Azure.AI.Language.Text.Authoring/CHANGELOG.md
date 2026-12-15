@@ -5,7 +5,7 @@
 ### Features Added
 
 - Added `TextAnalysisAuthoringClientSettings` to support creating a `TextAnalysisAuthoringClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
-- Exposed the `ProjectKind` discriminator properties on evaluation summary and document evaluation result models.
+- Exposed `TextAuthoringDocumentEvalResult.ProjectKind` and `TextAuthoringEvalSummary.ProjectKind`, both typed as `TextAuthoringProjectKind`.
 
 ### Breaking Changes
 

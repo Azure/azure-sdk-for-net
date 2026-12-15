@@ -3,7 +3,8 @@
 ## 1.3.0-beta.3 (Unreleased)
 
 ### Features Added
-- Exposed public discriminator properties and their extensible enum types for communication messages, channels, participants, platforms, template bindings, and template values.
+
+- Exposed `ConversationContact.Kind` (`MessagePlatformKind`), `ConversationMessageContent.Kind` (`CommunicationMessageKind`), `ConversationParticipant.Kind` (`ParticipantKind`), `MessageTemplateBindings.Kind` (`MessageTemplateBindingsKind`), `MessageTemplateItem.Kind` (`CommunicationMessagesChannel`), and `MessageTemplateValue.Kind` (`MessageTemplateValueKind`).
 
 ### Breaking Changes
 

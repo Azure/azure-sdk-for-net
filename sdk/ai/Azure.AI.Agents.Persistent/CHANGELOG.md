@@ -3,7 +3,8 @@
 ## 1.2.0-beta.11 (Unreleased)
 
 ### Features Added
-- Exposed public discriminator properties and their extensible enum types on polymorphic output models, including OpenAPI authentication and vector store chunking strategy models.
+
+- Exposed `OpenApiAuthDetails.Type` (`OpenApiAuthType`) and `VectorStoreChunkingStrategyResponse.Type` (`VectorStoreChunkingStrategyResponseType`).
 
 ### Breaking Changes
 

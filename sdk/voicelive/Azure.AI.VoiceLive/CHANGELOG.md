@@ -3,7 +3,9 @@
 ## 1.3.0-beta.1 (Unreleased)
 
 ### Features Added
-- Exposed public discriminator properties and their extensible enum types for Azure voices, content parts, conversation items, turn detection, interim response configuration, server events, and tools.
+
+- Exposed `AzureVoice.Type` (`AzureVoiceType`), `ConversationRequestItem.Type` / `SessionResponseItem.Type` (`ItemType`), `EouDetection.Model` (`EouDetectionModel`), `InterimResponseConfigBase.Type` (`InterimResponseConfigType`), `MessageContentPart.Type` / `VoiceLiveContentPart.Type` (`ContentPartType`), and `ResponseStatusDetails.Type` (`SessionResponseStatus`).
+- Exposed `MessageItem.Role` (`ResponseMessageRole`), `SessionUpdate.Type` (`ServerEventType`), `TurnDetection.Type` (`TurnDetectionType`), and `VoiceLiveToolDefinition.Type` (`ToolType`).
 
 ### Breaking Changes
 

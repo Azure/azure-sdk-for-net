@@ -5,7 +5,7 @@
 ### Features Added
 
 - Added `TextAnalysisClientSettings` to support creating a `TextAnalysisClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
-- Exposed public discriminator properties and their extensible enum types for text analysis results, operation results, and metadata.
+- Exposed `AnalyzeTextOperationResult.Kind` (`AnalyzeTextOperationResultsKind`), `AnalyzeTextResult.Kind` (`AnalyzeTextResultsKind`), and `BaseMetadata.MetadataKind` (`MetadataKind`).
 
 ### Breaking Changes
 
