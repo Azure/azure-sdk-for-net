@@ -44,25 +44,25 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
 
         private ClientDiagnostics FirewallsClientDiagnostics => _firewallsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Firewalls FirewallsRestClient => _firewallsRestClient ??= new Firewalls(FirewallsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PaloAltoNetworks.Cloudngfw/firewalls", out string apiVersion) ? apiVersion : "2026-09-25-preview");
+        private Firewalls FirewallsRestClient => _firewallsRestClient ??= new Firewalls(FirewallsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PaloAltoNetworks.Cloudngfw/firewalls", out string apiVersion) ? apiVersion : "2026-11-27-preview");
 
         private ClientDiagnostics LocalRulestacksClientDiagnostics => _localRulestacksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private LocalRulestacks LocalRulestacksRestClient => _localRulestacksRestClient ??= new LocalRulestacks(LocalRulestacksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PaloAltoNetworks.Cloudngfw/localRulestacks", out string apiVersion0) ? apiVersion0 : "2026-09-25-preview");
+        private LocalRulestacks LocalRulestacksRestClient => _localRulestacksRestClient ??= new LocalRulestacks(LocalRulestacksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PaloAltoNetworks.Cloudngfw/localRulestacks", out string apiVersion0) ? apiVersion0 : "2026-11-27-preview");
 
         private ClientDiagnostics PaloAltoNetworksCloudngfwOperationsOperationGroupClientDiagnostics => _paloAltoNetworksCloudngfwOperationsOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PaloAltoNetworksCloudngfwOperationsOperationGroup PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient => _paloAltoNetworksCloudngfwOperationsOperationGroupRestClient ??= new PaloAltoNetworksCloudngfwOperationsOperationGroup(PaloAltoNetworksCloudngfwOperationsOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-25-preview");
+        private PaloAltoNetworksCloudngfwOperationsOperationGroup PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient => _paloAltoNetworksCloudngfwOperationsOperationGroupRestClient ??= new PaloAltoNetworksCloudngfwOperationsOperationGroup(PaloAltoNetworksCloudngfwOperationsOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-27-preview");
 
         private ClientDiagnostics PaloAltoNetworksCloudngfwOperationsClientDiagnostics => _paloAltoNetworksCloudngfwOperationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PaloAltoNetworksCloudngfwOperations PaloAltoNetworksCloudngfwOperationsRestClient => _paloAltoNetworksCloudngfwOperationsRestClient ??= new PaloAltoNetworksCloudngfwOperations(PaloAltoNetworksCloudngfwOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-25-preview");
+        private PaloAltoNetworksCloudngfwOperations PaloAltoNetworksCloudngfwOperationsRestClient => _paloAltoNetworksCloudngfwOperationsRestClient ??= new PaloAltoNetworksCloudngfwOperations(PaloAltoNetworksCloudngfwOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-27-preview");
 
-        /// <summary> Gets a collection of PaloAltoNetworksMarketplaceOffers in the <see cref="SubscriptionResource"/>. </summary>
-        /// <returns> An object representing collection of PaloAltoNetworksMarketplaceOffers and their operations over a PaloAltoNetworksMarketplaceOfferResource. </returns>
-        public virtual PaloAltoNetworksMarketplaceOfferCollection GetPaloAltoNetworksMarketplaceOffers()
+        /// <summary> Gets a collection of OfferPlanGroups in the <see cref="SubscriptionResource"/>. </summary>
+        /// <returns> An object representing collection of OfferPlanGroups and their operations over a OfferPlanGroupResource. </returns>
+        public virtual OfferPlanGroupCollection GetOfferPlanGroups()
         {
-            return GetCachedClient(client => new PaloAltoNetworksMarketplaceOfferCollection(client, Id));
+            return GetCachedClient(client => new OfferPlanGroupCollection(client, Id));
         }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -87,11 +87,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PaloAltoNetworksMarketplaceOfferResource>> GetPaloAltoNetworksMarketplaceOfferAsync(string offerName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OfferPlanGroupResource>> GetOfferPlanGroupAsync(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            return await GetPaloAltoNetworksMarketplaceOffers().GetAsync(offerName, cancellationToken).ConfigureAwait(false);
+            return await GetOfferPlanGroups().GetAsync(offerName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -116,11 +116,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<PaloAltoNetworksMarketplaceOfferResource> GetPaloAltoNetworksMarketplaceOffer(string offerName, CancellationToken cancellationToken = default)
+        public virtual Response<OfferPlanGroupResource> GetOfferPlanGroup(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            return GetPaloAltoNetworksMarketplaceOffers().Get(offerName, cancellationToken);
+            return GetOfferPlanGroups().Get(offerName, cancellationToken);
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -249,14 +249,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<StrataCloudManagerInstance>> ResolveStrataCloudManagerAsync(StrataCloudManagerLinkCodeContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StrataCloudManagerInstance>> ResolveStrataCloudManagerAsync(ScmLinkCodeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -268,7 +268,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, StrataCloudManagerLinkCodeContent.ToRequestContent(content), context);
+                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, ScmLinkCodeContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<StrataCloudManagerInstance> response = Response.FromValue(StrataCloudManagerInstance.FromResponse(result), result);
                 if (response.Value == null)
@@ -298,14 +298,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<StrataCloudManagerInstance> ResolveStrataCloudManager(StrataCloudManagerLinkCodeContent content, CancellationToken cancellationToken = default)
+        public virtual Response<StrataCloudManagerInstance> ResolveStrataCloudManager(ScmLinkCodeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, StrataCloudManagerLinkCodeContent.ToRequestContent(content), context);
+                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, ScmLinkCodeContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<StrataCloudManagerInstance> response = Response.FromValue(StrataCloudManagerInstance.FromResponse(result), result);
                 if (response.Value == null)
@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -390,7 +390,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -566,7 +566,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -610,7 +610,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -654,7 +654,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-25-preview. </description>
+        /// <description> 2026-11-27-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

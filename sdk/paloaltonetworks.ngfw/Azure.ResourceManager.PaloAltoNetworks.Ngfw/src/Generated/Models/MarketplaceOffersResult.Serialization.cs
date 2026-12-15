@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (PaloAltoNetworksMarketplaceOfferData item in Value)
+            foreach (OfferPlanGroupData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             {
                 return null;
             }
-            IList<PaloAltoNetworksMarketplaceOfferData> value = default;
+            IList<OfferPlanGroupData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<PaloAltoNetworksMarketplaceOfferData> array = new List<PaloAltoNetworksMarketplaceOfferData>();
+                    List<OfferPlanGroupData> array = new List<OfferPlanGroupData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PaloAltoNetworksMarketplaceOfferData.DeserializePaloAltoNetworksMarketplaceOfferData(item, options));
+                        array.Add(OfferPlanGroupData.DeserializeOfferPlanGroupData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MarketplaceOffersResult(value ?? new ChangeTrackingList<PaloAltoNetworksMarketplaceOfferData>(), nextLink, additionalBinaryDataProperties);
+            return new MarketplaceOffersResult(value ?? new ChangeTrackingList<OfferPlanGroupData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

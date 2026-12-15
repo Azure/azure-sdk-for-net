@@ -100,10 +100,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("panoramaConfig"u8);
                 writer.WriteObjectValue(PanoramaConfig, options);
             }
-            if (Optional.IsDefined(StrataCloudManagerConfiguration))
+            if (Optional.IsDefined(StrataCloudManagerConfig))
             {
                 writer.WritePropertyName("strataCloudManagerConfig"u8);
-                writer.WriteObjectValue(StrataCloudManagerConfiguration, options);
+                writer.WriteObjectValue(StrataCloudManagerConfig, options);
             }
             if (Optional.IsDefined(AssociatedRulestack))
             {
@@ -134,6 +134,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             {
                 writer.WritePropertyName("marketplaceDetails"u8);
                 writer.WriteObjectValue(MarketplaceDetails, options);
+            }
+            if (Optional.IsDefined(AigwConfig))
+            {
+                writer.WritePropertyName("aigwConfig"u8);
+                writer.WriteObjectValue(AigwConfig, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -182,12 +187,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FirewallBooleanType? isPanoramaManaged = default;
             FirewallBooleanType? isStrataCloudManaged = default;
             FirewallPanoramaConfiguration panoramaConfig = default;
-            StrataCloudManagerConfiguration strataCloudManagerConfiguration = default;
+            StrataCloudManagerConfig strataCloudManagerConfig = default;
             RulestackDetails associatedRulestack = default;
             FirewallDnsSettings dnsSettings = default;
             IList<FirewallFrontendSetting> frontEndSettings = default;
             FirewallBillingPlanInfo planData = default;
             PanFirewallMarketplaceDetails marketplaceDetails = default;
+            AiGatewayConfigUpdate aigwConfig = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -242,7 +248,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     {
                         continue;
                     }
-                    strataCloudManagerConfiguration = StrataCloudManagerConfiguration.DeserializeStrataCloudManagerConfiguration(prop.Value, options);
+                    strataCloudManagerConfig = StrataCloudManagerConfig.DeserializeStrataCloudManagerConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("associatedRulestack"u8))
@@ -295,6 +301,15 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     marketplaceDetails = PanFirewallMarketplaceDetails.DeserializePanFirewallMarketplaceDetails(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("aigwConfig"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    aigwConfig = AiGatewayConfigUpdate.DeserializeAiGatewayConfigUpdate(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -306,12 +321,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 isPanoramaManaged,
                 isStrataCloudManaged,
                 panoramaConfig,
-                strataCloudManagerConfiguration,
+                strataCloudManagerConfig,
                 associatedRulestack,
                 dnsSettings,
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),
                 planData,
                 marketplaceDetails,
+                aigwConfig,
                 additionalBinaryDataProperties);
         }
     }

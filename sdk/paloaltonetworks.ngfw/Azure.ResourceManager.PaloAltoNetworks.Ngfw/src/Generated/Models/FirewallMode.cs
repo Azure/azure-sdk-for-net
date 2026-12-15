@@ -19,9 +19,9 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
     {
         private readonly string _value;
         /// <summary> Cloud Next-Generation Firewall. </summary>
-        private const string CngfwValue = "CNGFW";
+        private const string CNGFWValue = "CNGFW";
         /// <summary> Managed AI Runtime Security. </summary>
-        private const string AirsmValue = "AIRSM";
+        private const string AIRSMValue = "AIRSM";
 
         /// <summary> Initializes a new instance of <see cref="FirewallMode"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,10 +34,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         }
 
         /// <summary> Cloud Next-Generation Firewall. </summary>
-        public static FirewallMode Cngfw { get; } = new FirewallMode(CngfwValue);
+        public static FirewallMode CNGFW { get; } = new FirewallMode(CNGFWValue);
 
         /// <summary> Managed AI Runtime Security. </summary>
-        public static FirewallMode Airsm { get; } = new FirewallMode(AirsmValue);
+        public static FirewallMode AIRSM { get; } = new FirewallMode(AIRSMValue);
 
         /// <summary> Determines if two <see cref="FirewallMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

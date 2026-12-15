@@ -12,28 +12,28 @@ using System.Linq;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> The plans belonging to a single Marketplace offer. </summary>
-    public partial class PaloAltoNetworksMarketplaceOfferProperties
+    public partial class OfferPlanGroupProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplaceOfferProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OfferPlanGroupProperties"/>. </summary>
         /// <param name="publisherId"> The Marketplace publisher identifier. </param>
         /// <param name="offerId"> The Marketplace offer identifier. </param>
         /// <param name="plans"> The plans visible to the caller for this offer. The list may be empty. </param>
-        internal PaloAltoNetworksMarketplaceOfferProperties(string publisherId, string offerId, IEnumerable<PaloAltoNetworksMarketplacePlan> plans)
+        internal OfferPlanGroupProperties(string publisherId, string offerId, IEnumerable<MarketplacePlanInfo> plans)
         {
             PublisherId = publisherId;
             OfferId = offerId;
             Plans = plans.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplaceOfferProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="OfferPlanGroupProperties"/>. </summary>
         /// <param name="publisherId"> The Marketplace publisher identifier. </param>
         /// <param name="offerId"> The Marketplace offer identifier. </param>
         /// <param name="plans"> The plans visible to the caller for this offer. The list may be empty. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PaloAltoNetworksMarketplaceOfferProperties(string publisherId, string offerId, IList<PaloAltoNetworksMarketplacePlan> plans, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OfferPlanGroupProperties(string publisherId, string offerId, IList<MarketplacePlanInfo> plans, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PublisherId = publisherId;
             OfferId = offerId;
@@ -48,6 +48,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         public string OfferId { get; }
 
         /// <summary> The plans visible to the caller for this offer. The list may be empty. </summary>
-        public IList<PaloAltoNetworksMarketplacePlan> Plans { get; }
+        public IList<MarketplacePlanInfo> Plans { get; }
     }
 }

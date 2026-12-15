@@ -17,62 +17,74 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models;
 
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 {
-    /// <summary>
-    /// A single Marketplace offer and the plans it exposes to the caller. The entry carries the standard
-    /// Azure Resource Manager proxy-resource identity.
-    /// </summary>
-    public partial class PaloAltoNetworksMarketplaceOfferData : ResourceData, IJsonModel<PaloAltoNetworksMarketplaceOfferData>
+    /// <summary> AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to apply the settings; failures are returned as an error response. </summary>
+    public partial class AiGatewayLogSettingsData : ResourceData, IJsonModel<AiGatewayLogSettingsData>
     {
+        /// <summary> Initializes a new instance of <see cref="AiGatewayLogSettingsData"/> for deserialization. </summary>
+        internal AiGatewayLogSettingsData()
+        {
+        }
+
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePaloAltoNetworksMarketplaceOfferData(document.RootElement, options);
+                        return DeserializeAiGatewayLogSettingsData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AiGatewayLogSettingsData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AiGatewayLogSettingsData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PaloAltoNetworksMarketplaceOfferData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AiGatewayLogSettingsData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PaloAltoNetworksMarketplaceOfferData IPersistableModel<PaloAltoNetworksMarketplaceOfferData>.Create(BinaryData data, ModelReaderWriterOptions options) => (PaloAltoNetworksMarketplaceOfferData)PersistableModelCreateCore(data, options);
+        AiGatewayLogSettingsData IPersistableModel<AiGatewayLogSettingsData>.Create(BinaryData data, ModelReaderWriterOptions options) => (AiGatewayLogSettingsData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PaloAltoNetworksMarketplaceOfferData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<AiGatewayLogSettingsData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PaloAltoNetworksMarketplaceOfferData"/> from. </param>
-        internal static PaloAltoNetworksMarketplaceOfferData FromResponse(Response response)
+        /// <param name="aiGatewayLogSettingsData"> The <see cref="AiGatewayLogSettingsData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(AiGatewayLogSettingsData aiGatewayLogSettingsData)
+        {
+            if (aiGatewayLogSettingsData == null)
+            {
+                return null;
+            }
+            return RequestContent.Create(aiGatewayLogSettingsData, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AiGatewayLogSettingsData"/> from. </param>
+        internal static AiGatewayLogSettingsData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePaloAltoNetworksMarketplaceOfferData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeAiGatewayLogSettingsData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PaloAltoNetworksMarketplaceOfferData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AiGatewayLogSettingsData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -83,17 +95,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AiGatewayLogSettingsData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(Properties))
-            {
-                writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
-            }
+            writer.WritePropertyName("properties"u8);
+            writer.WriteObjectValue(Properties, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -113,24 +122,24 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PaloAltoNetworksMarketplaceOfferData IJsonModel<PaloAltoNetworksMarketplaceOfferData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (PaloAltoNetworksMarketplaceOfferData)JsonModelCreateCore(ref reader, options);
+        AiGatewayLogSettingsData IJsonModel<AiGatewayLogSettingsData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AiGatewayLogSettingsData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AiGatewayLogSettingsData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePaloAltoNetworksMarketplaceOfferData(document.RootElement, options);
+            return DeserializeAiGatewayLogSettingsData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PaloAltoNetworksMarketplaceOfferData DeserializePaloAltoNetworksMarketplaceOfferData(JsonElement element, ModelReaderWriterOptions options)
+        internal static AiGatewayLogSettingsData DeserializeAiGatewayLogSettingsData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -140,7 +149,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            PaloAltoNetworksMarketplaceOfferProperties properties = default;
+            AiGatewayLogSettingsProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -178,11 +187,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    properties = PaloAltoNetworksMarketplaceOfferProperties.DeserializePaloAltoNetworksMarketplaceOfferProperties(prop.Value, options);
+                    properties = AiGatewayLogSettingsProperties.DeserializeAiGatewayLogSettingsProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -190,7 +195,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PaloAltoNetworksMarketplaceOfferData(
+            return new AiGatewayLogSettingsData(
                 id,
                 name,
                 resourceType,

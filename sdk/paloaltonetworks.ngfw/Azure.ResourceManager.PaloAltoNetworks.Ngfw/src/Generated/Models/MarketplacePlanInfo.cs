@@ -11,19 +11,19 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> A single Marketplace plan, enriched with the firewall mode it provisions. </summary>
-    public partial class PaloAltoNetworksMarketplacePlan
+    public partial class MarketplacePlanInfo
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplacePlan"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="MarketplacePlanInfo"/>. </summary>
         /// <param name="planId"> The Marketplace plan identifier. </param>
-        internal PaloAltoNetworksMarketplacePlan(string planId)
+        internal MarketplacePlanInfo(string planId)
         {
             PlanId = planId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplacePlan"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="MarketplacePlanInfo"/>. </summary>
         /// <param name="planId"> The Marketplace plan identifier. </param>
         /// <param name="displayName">
         /// The plan display name shown to the customer. The property is omitted when the Marketplace
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// classified into exactly one mode, in which case the mode is left out rather than guessed.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PaloAltoNetworksMarketplacePlan(string planId, string displayName, string description, FirewallMode? firewallMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MarketplacePlanInfo(string planId, string displayName, string description, FirewallMode? firewallMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PlanId = planId;
             DisplayName = displayName;
