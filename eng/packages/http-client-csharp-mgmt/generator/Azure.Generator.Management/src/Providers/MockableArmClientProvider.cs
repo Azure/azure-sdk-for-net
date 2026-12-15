@@ -68,6 +68,7 @@ namespace Azure.Generator.Management.Providers
             // Build methods for extension-scoped resource operations.
             foreach (var (resource, resourceMethods) in _resourceMethods)
             {
+                var resolvedSyncNames = ResolveResourceMethodSyncNames(resource, resourceMethods);
                 foreach (var resourceMethod in resourceMethods)
                 {
                     var scopeParameter = new ParameterProvider(
@@ -78,8 +79,8 @@ namespace Azure.Generator.Management.Providers
                         validation: ParameterValidationType.AssertNotNull);
                     var scopeContext = OperationContext.Create(resourceMethod.Scope.ScopeIdPattern);
 
-                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, true, scopeContext, scopeParameter));
-                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, false, scopeContext, scopeParameter));
+                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, true, scopeContext, resolvedSyncNames[resourceMethod], scopeParameter));
+                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, false, scopeContext, resolvedSyncNames[resourceMethod], scopeParameter));
                 }
             }
 

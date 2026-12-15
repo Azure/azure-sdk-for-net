@@ -288,5 +288,22 @@ namespace Azure.Generator.Management.Tests.Providers
             Assert.That(extensionProvider.Methods.Count(m => m.Signature.Name == "GetEducationLabsByBillingProfile"), Is.EqualTo(1));
             Assert.That(extensionProvider.Methods.Count(m => m.Signature.Name == "GetEducationLabsByBillingProfileAsync"), Is.EqualTo(1));
         }
+
+        [Test]
+        public void SameScopeMultiListDisambiguatesByPathSegment()
+        {
+            var (client, models) = InputResourceData.ClientWithSameScopeMultiPathSingletonList();
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => models,
+                clients: () => [client]);
+
+            var subscriptionMockable = plugin.Object.OutputLibrary.TypeProviders
+                .OfType<MockableResourceProvider>()
+                .Single(p => p.ArmCoreType.Equals(typeof(SubscriptionResource)));
+            Assert.That(subscriptionMockable.Methods.Count(m => m.Signature.Name == "GetWidgets"), Is.EqualTo(1));
+            Assert.That(subscriptionMockable.Methods.Count(m => m.Signature.Name == "GetWidgetsAsync"), Is.EqualTo(1));
+            Assert.That(subscriptionMockable.Methods.Count(m => m.Signature.Name == "GetWidgetsByLocation"), Is.EqualTo(1));
+            Assert.That(subscriptionMockable.Methods.Count(m => m.Signature.Name == "GetWidgetsByLocationAsync"), Is.EqualTo(1));
+        }
     }
 }
