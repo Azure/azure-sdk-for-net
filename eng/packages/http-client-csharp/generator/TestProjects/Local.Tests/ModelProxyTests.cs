@@ -606,6 +606,9 @@ namespace TestProjects.Local.Tests
 
             Assert.AreSame(ModelSerializationExtensions.WireOptions, options);
             Assert.AreSame(ModelReaderWriterOptions.Xml, options.ToXmlOptions());
+            // The shared options keep XML writes on the IXmlSerializable fast path.
+            Assert.IsFalse(options.ShouldWriteThroughProxy());
+            Assert.IsFalse(options.ToXmlOptions().ShouldWriteThroughProxy());
         }
 
         // Multipart bodies write their model parts with the client's options.
