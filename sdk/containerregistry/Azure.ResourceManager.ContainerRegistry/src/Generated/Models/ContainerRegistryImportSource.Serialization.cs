@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             if (Optional.IsDefined(RegistryUri))
             {
                 writer.WritePropertyName("registryUri"u8);
-                writer.WriteStringValue(RegistryUri.AbsoluteUri);
+                WriteRegistryUri(writer, options);
             }
             if (Optional.IsDefined(Credentials))
             {

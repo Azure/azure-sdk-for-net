@@ -3,6 +3,7 @@
 
 #nullable disable
 
+using System;
 using System.Collections.Generic;
 
 // NOTE: The following customization is intentionally retained for backward compatibility.
@@ -10,13 +11,15 @@ namespace Azure.ResourceManager.ContainerRegistry
 {
     public partial class ContainerRegistryPrivateLinkResourceData
     {
+        // Preserve the GA 1.4.0 IReadOnlyList<string> property type and return an empty list
+        // when Properties is null (e.g., default model factory calls or payloads omitting "properties").
         /// <summary> The private link resource private link DNS zone name. </summary>
         [WirePath("properties.requiredZoneNames")]
         public IReadOnlyList<string> RequiredZoneNames
         {
             get
             {
-                return (IReadOnlyList<string>)Properties.RequiredZoneNames;
+                return (IReadOnlyList<string>)Properties?.RequiredZoneNames ?? Array.Empty<string>();
             }
         }
     }

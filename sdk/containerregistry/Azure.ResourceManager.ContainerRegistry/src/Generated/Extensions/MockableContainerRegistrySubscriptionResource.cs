@@ -38,14 +38,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Mocking
 
         private ClientDiagnostics RegistriesClientDiagnostics => _registriesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ContainerRegistry.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Registries RegistriesRestClient => _registriesRestClient ??= new Registries(
-            RegistriesClientDiagnostics,
-            Pipeline,
-            Diagnostics.ApplicationId,
-            Endpoint,
-            "2026-11-01",
-            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
-
         /// <summary>
         /// Lists all the container registries under the specified subscription.
         /// <list type="bullet">

@@ -44,6 +44,48 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
             Assert.That(json.RootElement.TryGetProperty("registryAddress", out _), Is.False);
         }
 
+        [TestCase("mcr.microsoft.com")]
+        [TestCase("registry.hub.docker.com")]
+        public void ImportSourceSerializesBareHostnameRegistryAddress(string address)
+        {
+            var options = new ModelReaderWriterOptions("W");
+            var source = new ContainerRegistryImportSource("library/hello-world:latest")
+            {
+                RegistryAddress = address
+            };
+
+            BinaryData serialized = ModelReaderWriter.Write(source, options);
+            using var json = JsonDocument.Parse(serialized);
+            Assert.That(json.RootElement.GetProperty("registryUri").GetString(), Is.EqualTo(address));
+            Assert.That(json.RootElement.TryGetProperty("registryAddress", out _), Is.False);
+
+            var roundTrip = ModelReaderWriter.Read<ContainerRegistryImportSource>(serialized, options);
+            Assert.That(roundTrip.RegistryAddress, Is.EqualTo(address));
+            Assert.That(roundTrip.SourceImage, Is.EqualTo("library/hello-world:latest"));
+
+            var fromFactory = ArmContainerRegistryModelFactory.ContainerRegistryImportSource(
+                registryAddress: address,
+                sourceImage: "library/hello-world:latest");
+            using var factoryJson = JsonDocument.Parse(ModelReaderWriter.Write(fromFactory, options));
+            Assert.That(factoryJson.RootElement.GetProperty("registryUri").GetString(), Is.EqualTo(address));
+        }
+
+        [Test]
+        public void PrivateLinkResourceRequiredZoneNamesHandlesNullProperties()
+        {
+            var empty = ArmContainerRegistryModelFactory.ContainerRegistryPrivateLinkResourceData();
+            Assert.That(empty.RequiredZoneNames, Is.Not.Null.And.Empty);
+
+            var omittedProperties = ModelReaderWriter.Read<ContainerRegistryPrivateLinkResourceData>(
+                BinaryData.FromString("{}"),
+                new ModelReaderWriterOptions("W"));
+            Assert.That(omittedProperties.RequiredZoneNames, Is.Not.Null.And.Empty);
+
+            var populated = ArmContainerRegistryModelFactory.ContainerRegistryPrivateLinkResourceData(
+                requiredZoneNames: new[] { "privatelink.azurecr.io" });
+            Assert.That(populated.RequiredZoneNames, Is.EqualTo(new[] { "privatelink.azurecr.io" }));
+        }
+
         [Test]
         public void LegacyImportSourceFactoryRetainsOptionalArguments()
         {
