@@ -328,13 +328,111 @@ namespace Azure.Generator.Management.Providers
             }
         }
 
-        private static string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
+        private protected virtual bool HostsSingletonFactory(ResourceClientProvider resource) =>
+            resource.IsSingleton && _resources.Contains(resource);
+
+        private string? GetBaseResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
         {
-            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync,
-                resource.PreserveResourceNameCasing ? resource.PluralResourceName : null);
             // Explicit List client names override the synthesized plural extension method name.
-            return method.Kind == ResourceOperationKind.List &&
-                ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod) ? null : name;
+            if (method.Kind == ResourceOperationKind.List &&
+                ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod))
+            {
+                return null;
+            }
+
+            var pluralName = resource.PreserveResourceNameCasing ? resource.PluralResourceName : null;
+            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync, pluralName);
+
+            // When a singleton's List method is hosted on the same extension class as its factory method
+            // and the pluralized name collides with the factory name (e.g. "DiagnosticSettings"),
+            // fall back to "GetAll{ResourceName}" / "GetAll{ResourceName}Async" to avoid shadowing.
+            if (HostsSingletonFactory(resource) && method.Kind == ResourceOperationKind.List && name is not null)
+            {
+                var syncName = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync: false, pluralName);
+                if (syncName == resource.FactoryMethodSignature.Name)
+                {
+                    return isAsync ? $"GetAll{resource.ResourceName}Async" : $"GetAll{resource.ResourceName}";
+                }
+            }
+
+            return name;
+        }
+
+        private string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
+        {
+            var name = GetBaseResourceMethodNameOverride(resource, method, isAsync);
+            if (method.Kind != ResourceOperationKind.List ||
+                name is null ||
+                !_resourceMethods.TryGetValue(resource, out var siblingMethods) ||
+                siblingMethods.Count <= 1)
+            {
+                return name;
+            }
+
+            var syncName = GetBaseResourceMethodNameOverride(resource, method, isAsync: false);
+            if (syncName is null)
+            {
+                return name;
+            }
+
+            var colliding = siblingMethods
+                .Where(m => m.Kind == ResourceOperationKind.List && GetBaseResourceMethodNameOverride(resource, m, isAsync: false) == syncName)
+                .ToList();
+            if (colliding.Count <= 1)
+            {
+                return name;
+            }
+
+            // Keep the unsuffixed name when exactly one colliding List method matches the resource's own scope;
+            // disambiguate other colliding scopes with "By{ScopeSegment}".
+            var ownScopeMatches = colliding
+                .Where(m => m.Scope.ScopeIdPattern.Equals(resource.ResourceScopeIdPattern))
+                .ToList();
+            var primaryMethod = ownScopeMatches.Count == 1 ? ownScopeMatches[0] : null;
+
+            var candidateNames = new Dictionary<ResourceMethod, string?>(colliding.Count);
+            foreach (var m in colliding)
+            {
+                if (ReferenceEquals(m, primaryMethod))
+                {
+                    candidateNames[m] = syncName;
+                }
+                else if (TryGetScopeSuffix(m.Scope.ScopeIdPattern) is { Length: > 0 } scopeSuffix)
+                {
+                    candidateNames[m] = $"{syncName}By{scopeSuffix}";
+                }
+                else
+                {
+                    candidateNames[m] = null;
+                }
+            }
+
+            var candidateSyncName = candidateNames[method];
+            if (candidateSyncName is not null && candidateNames.Values.Count(c => c == candidateSyncName) == 1)
+            {
+                return isAsync ? $"{candidateSyncName}Async" : candidateSyncName;
+            }
+
+            return null;
+        }
+
+        private static string? TryGetScopeSuffix(RequestPathPattern scopeIdPattern)
+        {
+            if (scopeIdPattern.ResourceType.Count > 1 && scopeIdPattern.ResourceType[^1].IsConstant)
+            {
+                return scopeIdPattern.ResourceType[^1].Value.SingularizeLastWord();
+            }
+
+            for (int i = scopeIdPattern.Count - 1; i >= 0; i--)
+            {
+                var segment = scopeIdPattern[i];
+                if (segment.IsConstant && !segment.IsProvidersSegment)
+                {
+                    return segment.Value.SingularizeLastWord();
+                }
+            }
+
+            return null;
         }
 
         private protected MethodProvider BuildResourceServiceMethod(ResourceClientProvider resource, ResourceMethod resourceMethod, bool isAsync, OperationContext operationContext, ParameterProvider? scopeParameter = null)
