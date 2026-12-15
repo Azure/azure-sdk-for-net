@@ -1706,7 +1706,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithHeaderNextLink(RequestContext context)
         {
-            return new GetWithHeaderNextLinkCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
+            return new GetWithHeaderNextLinkCollectionResult(this, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
         }
 
         /// <summary>
@@ -1722,7 +1722,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithHeaderNextLinkAsync(RequestContext context)
         {
-            return new GetWithHeaderNextLinkAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
+            return new GetWithHeaderNextLinkAsyncCollectionResult(this, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1755,7 +1755,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithHeaderNextLinkWithMaxPage(int numElements, RequestContext context)
         {
-            return new GetWithHeaderNextLinkWithMaxPageCollectionResult(this, _modelReaderWriterOptions, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
+            return new GetWithHeaderNextLinkWithMaxPageCollectionResult(this, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
         }
 
         /// <summary>
@@ -1772,7 +1772,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithHeaderNextLinkWithMaxPageAsync(int numElements, RequestContext context)
         {
-            return new GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult(this, _modelReaderWriterOptions, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
+            return new GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult(this, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1939,7 +1939,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithContinuationTokenHeaderResponse(string token, RequestContext context)
         {
-            return new GetWithContinuationTokenHeaderResponseCollectionResult(this, _modelReaderWriterOptions, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
+            return new GetWithContinuationTokenHeaderResponseCollectionResult(this, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
         }
 
         /// <summary>
@@ -1956,7 +1956,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithContinuationTokenHeaderResponseAsync(string token, RequestContext context)
         {
-            return new GetWithContinuationTokenHeaderResponseAsyncCollectionResult(this, _modelReaderWriterOptions, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
+            return new GetWithContinuationTokenHeaderResponseAsyncCollectionResult(this, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
         }
 
         /// <summary> List things with continuation token header response. </summary>
@@ -1990,7 +1990,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithPaging(RequestContext context)
         {
-            return new GetWithPagingCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithPaging");
+            return new GetWithPagingCollectionResult(this, context, "BasicTypeSpecClient.GetWithPaging");
         }
 
         /// <summary>
@@ -2006,7 +2006,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithPagingAsync(RequestContext context)
         {
-            return new GetWithPagingAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithPaging");
+            return new GetWithPagingAsyncCollectionResult(this, context, "BasicTypeSpecClient.GetWithPaging");
         }
 
         /// <summary> List things with paging. </summary>

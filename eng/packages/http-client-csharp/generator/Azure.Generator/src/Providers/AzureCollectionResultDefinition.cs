@@ -11,9 +11,9 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Generator.Extensions;
 using Azure.Generator.Providers.Abstraction;
-using Azure.Generator.Snippets;
 using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
@@ -78,8 +78,8 @@ namespace Azure.Generator.Providers
         // options. The client's wire options can't be used: the wire format leaves out members such as read-only properties.
         private ValueExpression ProtocolSerializationOptions
             => _operation.Responses.First(r => !r.IsErrorResponse).SerializationOptions?.Xml != null
-                ? ModelReaderWriterOptionsSnippets.Xml
-                : ModelReaderWriterOptionsSnippets.Json;
+                ? ModelReaderWriterOptionsSnippets.XmlFormatProperty
+                : ModelReaderWriterOptionsSnippets.JsonFormatProperty;
 
         // We use "_diagnosticScope" rather than "_scope" to reduce collision risk with API parameters.
         // If a collision does occur, the framework's CodeWriter dedup renames declarations but not

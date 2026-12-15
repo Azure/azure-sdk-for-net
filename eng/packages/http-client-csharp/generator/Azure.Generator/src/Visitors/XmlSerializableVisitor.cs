@@ -6,6 +6,7 @@ using Azure.Generator.Providers;
 using Azure.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
@@ -50,7 +51,7 @@ namespace Azure.Generator.Visitors
     {
         private const string IXmlSerializableWriteMethodName = nameof(IXmlSerializable.Write);
         private const string WriteMethodName = "WriteXml";
-        private const string WriteObjectValueMethodName = ModelSerializationExtensionsSnippets.WriteObjectValueMethodName;
+        private const string WriteObjectValueMethodName = AzureModelSerializationExtensionsSnippets.WriteObjectValueMethodName;
         private const string ToRequestContentMethodName = "ToRequestContent";
         private const string NameHintParameterName = "nameHint";
         private const string FromEnumerableMethodName = "FromEnumerable";
@@ -126,7 +127,7 @@ namespace Azure.Generator.Visitors
 
             // A model that also supports JSON resolves the wire options to JSON, so it writes its XML with the XML options.
             ValueExpression writeOptions = supportsJson
-                ? ModelReaderWriterOptionsSnippets.Xml
+                ? ModelReaderWriterOptionsSnippets.XmlFormatProperty
                 : ModelSerializationExtensionsSnippets.Wire;
             var bodyExpression = This.Invoke(
                 WriteMethodName,
@@ -232,7 +233,7 @@ namespace Azure.Generator.Visitors
         {
             var optionsParameter = new ParameterProvider("options", $"", ModelReaderWriterOptionsType);
             var signature = new MethodSignature(
-                ModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName,
+                AzureModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName,
                 null,
                 MethodSignatureModifiers.Public | MethodSignatureModifiers.Static | MethodSignatureModifiers.Extension,
                 typeof(bool),
@@ -240,8 +241,8 @@ namespace Azure.Generator.Visitors
                 [optionsParameter]);
             var options = optionsParameter.As<ModelReaderWriterOptions>();
             var mayHaveProxies = options.NotEqual(ModelSerializationExtensionsSnippets.Wire)
-                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.Json))
-                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.Xml));
+                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.JsonFormatProperty))
+                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.XmlFormatProperty));
             var shouldWriteThroughProxy = new MethodProvider(signature, Return(mayHaveProxies), type, XmlDocProvider.Empty);
 
             // Place it next to ShouldReadThroughProxy.
@@ -249,13 +250,13 @@ namespace Azure.Generator.Visitors
             bool added = false;
             foreach (var method in type.Methods)
             {
-                if (method.Signature.Name == ModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName)
+                if (method.Signature.Name == AzureModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName)
                 {
                     return;
                 }
 
                 methods.Add(method);
-                if (!added && method.Signature.Name == ModelSerializationExtensionsSnippets.ShouldReadThroughProxyMethodName)
+                if (!added && method.Signature.Name == AzureModelSerializationExtensionsSnippets.ShouldReadThroughProxyMethodName)
                 {
                     methods.Add(shouldWriteThroughProxy);
                     added = true;

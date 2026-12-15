@@ -12,7 +12,6 @@ using Azure.Core;
 using Azure.Generator.Extensions;
 using Azure.Generator.Primitives;
 using Azure.Generator.Providers;
-using Azure.Generator.Snippets;
 using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
