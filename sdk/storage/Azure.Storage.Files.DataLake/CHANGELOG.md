@@ -6,6 +6,7 @@
 
 ### Breaking Changes
 - `DataLakeSasBuilder.ToSasQueryParameters(StorageSharedKeyCredential)` and the `GenerateSasUri(DataLakeSasBuilder)` methods on `DataLakeFileSystemClient`, `DataLakePathClient`, and `DataLakeDirectoryClient` now throw an `InvalidOperationException` when `DataLakeSasBuilder.RequestHeaders` or `DataLakeSasBuilder.RequestQueryParameters` contains entries. These properties are only supported for User Delegation SAS and were previously silently ignored when signing with a shared key.
+- `DataLakeSasBuilder.ToSasQueryParameters` and the `GenerateSasUri`/`GenerateUserDelegationSasUri` methods now throw an `ArgumentException` when a string value included in the SAS string-to-sign contains a newline (`\n`) character. This includes the file system name and path, the account name, raw permissions, `Identifier`, `EncryptionScope`, the response header overrides (`CacheControl`, `ContentDisposition`, `ContentEncoding`, `ContentLanguage`, `ContentType`), the identity fields (`PreauthorizedAgentObjectId`, `AgentObjectId`, `CorrelationId`, `DelegatedUserObjectId`), the `UserDelegationKey` signed fields, and the names and values of `RequestHeaders` and `RequestQueryParameters`. Newlines are the string-to-sign field separator, so such values previously produced a malformed SAS.
 
 ### Bugs Fixed
 
