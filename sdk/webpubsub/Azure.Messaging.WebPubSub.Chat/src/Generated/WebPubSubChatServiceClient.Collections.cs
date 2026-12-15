@@ -1032,7 +1032,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatTopic result = (PagedChatTopic)response;
+                    PagedWebPubSubChatTopic result = (PagedWebPubSubChatTopic)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1116,7 +1116,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatTopic result = (PagedChatTopic)response;
+                    PagedWebPubSubChatTopic result = (PagedWebPubSubChatTopic)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1201,7 +1201,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatTopic result = (PagedChatTopic)response;
+                    PagedWebPubSubChatTopic result = (PagedWebPubSubChatTopic)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatTopic>.FromValues((IReadOnlyList<WebPubSubChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1280,7 +1280,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatTopic result = (PagedChatTopic)response;
+                    PagedWebPubSubChatTopic result = (PagedWebPubSubChatTopic)response;
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatTopic>.FromValues((IReadOnlyList<WebPubSubChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

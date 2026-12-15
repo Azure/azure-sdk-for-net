@@ -55,7 +55,16 @@
           "type": "object",
           "properties": {
             "Version": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "V7_2",
+                "V7_3",
+                "V7_4",
+                "7.5",
+                "7.6",
+                "2025-07-01",
+                "2026-01-01-preview"
+              ]
             },
             "DisableChallengeResourceVerification": {
               "type": "boolean"

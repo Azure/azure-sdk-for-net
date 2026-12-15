@@ -40,6 +40,16 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "V2022_05_13",
+                "V2024_01_26_Preview",
+                "V2024_08_22_Preview",
+                "V2024_12_09_Preview",
+                "2026-02-23"
+              ]
+            },
             "CertificateEndpoint": {
               "type": "string",
               "format": "uri"

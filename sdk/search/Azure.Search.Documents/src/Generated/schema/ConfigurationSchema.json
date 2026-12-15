@@ -95,7 +95,16 @@
           "type": "object",
           "properties": {
             "Version": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "V2020_06_30",
+                "V2023_11_01",
+                "V2024_07_01",
+                "V2025_09_01",
+                "2026-04-01",
+                "2026-10-01",
+                "2026-11-01-preview"
+              ]
             },
             "Serializer": {
               "type": "object"

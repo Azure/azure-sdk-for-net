@@ -40,6 +40,16 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "V1_0",
+                "V2023_10_01",
+                "2023-11-01",
+                "2024-09-01",
+                "2026-04-01"
+              ]
+            },
             "Audience": {
               "type": "string"
             }
