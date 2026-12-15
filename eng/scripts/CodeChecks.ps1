@@ -162,8 +162,7 @@ try {
 
         Write-Host "Re-generating listings"
         Invoke-Block {
-            # Keep validating the existing layout until the checked-in listings are migrated.
-            & $PSScriptRoot\Export-API.ps1 -ServiceDirectory $ServiceDirectory -SDKType $SDKType -SpellCheckPublicApiSurface:$SpellCheckPublicApiSurface -ProjectListOverrideFile $scopedOverrideFile -AllTargetFrameworks
+            & $PSScriptRoot\Export-API.ps1 -ServiceDirectory $ServiceDirectory -SDKType $SDKType -SpellCheckPublicApiSurface:$SpellCheckPublicApiSurface -ProjectListOverrideFile $scopedOverrideFile
         }
     }
     elseif ($ServiceDirectory -eq "tools") {

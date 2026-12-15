@@ -5,7 +5,6 @@ param (
 
     [string] $SDKType = "all",
     [switch] $SpellCheckPublicApiSurface,
-    [switch] $AllTargetFrameworks,
 
     [Parameter(Mandatory=$true, ParameterSetName='PackagePath')]
     [string] $PackagePath,
@@ -43,12 +42,11 @@ if ($ProjectListOverrideFile) {
     $projectListOverrideArgument = "/p:ProjectListOverrideFile=`"$ProjectListOverrideFile`""
 }
 
-$exportArguments = if (!$AllTargetFrameworks) { '/p:ExportCanonicalApi=true /p:SkipDevBuildNumber=true' } else { '' }
-Invoke-LoggedMsbuildCommand "dotnet build /t:ExportApi /p:RunApiCompat=false /p:InheritDocEnabled=false /p:GeneratePackageOnBuild=false /p:Configuration=Release /p:IncludeSamples=false /p:IncludePerf=false /p:IncludeStress=false /p:IncludeTests=false /p:Scope=`"$relativePackagePath`" /p:SDKType=$SDKType $projectListOverrideArgument $exportArguments /restore $servicesProj $diagnosticArguments"
+Invoke-LoggedMsbuildCommand "dotnet build /t:ExportApi /p:RunApiCompat=false /p:InheritDocEnabled=false /p:GeneratePackageOnBuild=false /p:Configuration=Release /p:IncludeSamples=false /p:IncludePerf=false /p:IncludeStress=false /p:IncludeTests=false /p:Scope=`"$relativePackagePath`" /p:SDKType=$SDKType $projectListOverrideArgument /restore $servicesProj $diagnosticArguments"
 
 # Normalize line endings to LF in generated API listing files
 Write-Host "Normalizing line endings in API listing files"
-$apiListingFiles = Get-ChildItem -Path $apiListingFilesFilter -Exclude 'api.cs' -ErrorAction SilentlyContinue
+$apiListingFiles = Get-ChildItem -Path $apiListingFilesFilter -ErrorAction SilentlyContinue
 foreach ($file in $apiListingFiles) {
     $content = Get-Content -Path $file.FullName -Raw
     if ($content) {
@@ -73,7 +71,7 @@ foreach ($file in $apiListingFiles) {
 # as transitive dependencies during other service directory exports. GenAPI's --follow-type-forwards
 # flag (used only by Azure.Identity) emits [Microsoft.Cci.DummyTypeReference] on netstandard2.0
 # async methods when resolving forwarded types.
-$identityApiFiles = Get-ChildItem -Path "$PSScriptRoot/../../sdk/identity/Azure.Identity/api/*.cs" -Exclude 'api.cs' -ErrorAction SilentlyContinue
+$identityApiFiles = Get-ChildItem -Path "$PSScriptRoot/../../sdk/identity/Azure.Identity/api/*.cs" -ErrorAction SilentlyContinue
 foreach ($file in $identityApiFiles) {
     $content = Get-Content -Path $file.FullName -Raw
     if ($content -and $content -match 'Microsoft\.Cci\.DummyTypeReference') {

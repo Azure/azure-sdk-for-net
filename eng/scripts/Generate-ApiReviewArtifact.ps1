@@ -6,12 +6,12 @@
 param(
     [Parameter(Mandatory)][string]$RepositoryRoot,
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_.-]*$')][string]$PackageName,
-    [Parameter(Mandatory)][string]$OutputDirectory,
-    [Parameter(Mandatory)][ValidateSet('base', 'target')][string]$Kind
+    [Parameter(Mandatory)][string]$OutputDirectory
 )
 
 Set-StrictMode -Version 4
 $ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $false
 
 $root = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
@@ -28,16 +28,9 @@ if ($packages.Count -ne 1) {
 
 $packagePath = $packages[0]
 $apiDirectory = Join-Path $packagePath 'api'
-if ($Kind -eq 'target') {
-    $requiredFiles = 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml'
-    $missing = @($requiredFiles | Where-Object { !(Test-Path -LiteralPath (Join-Path $apiDirectory $_) -PathType Leaf) })
-    if ($missing.Count) {
-        throw "Checked-in API review bundle for '$PackageName' is missing: $($missing -join ', '). Run Export-API.ps1 and commit the files."
-    }
-}
-
 $items = @(Get-ChildItem -LiteralPath $apiDirectory -Force)
 $legacyListing = $null
+$framework = $null
 $listings = @{}
 if (!(Test-Path -LiteralPath (Join-Path $apiDirectory 'api.cs') -PathType Leaf)) {
     $listingPattern = '^.+?\.(net(?:standard|coreapp)?\d+(?:\.\d+)?(?:-[A-Za-z0-9.]+)?)\.cs$'
@@ -56,7 +49,7 @@ if (!(Test-Path -LiteralPath (Join-Path $apiDirectory 'api.cs') -PathType Leaf))
     $framework = & (Join-Path $PSScriptRoot 'Select-ApiTargetFramework.ps1') -TargetFrameworks ($listings.Keys -join ';')
     $legacyListing = $listings[$framework]
 }
-if (!$PSCmdlet.ShouldProcess($output, "Copy checked-in $PackageName API review bundle")) {
+if (!$PSCmdlet.ShouldProcess($output, "Prepare $PackageName API review bundle")) {
     return
 }
 
@@ -69,3 +62,50 @@ foreach ($item in $items) {
 if ($legacyListing) {
     Copy-Item -LiteralPath $legacyListing -Destination (Join-Path $output 'api.cs') -Force
 }
+
+$generateDependencies = !(Test-Path -LiteralPath (Join-Path $output 'metadata.md') -PathType Leaf)
+if (!$legacyListing -and !$generateDependencies -and
+    (Test-Path -LiteralPath (Join-Path $output 'version.md') -PathType Leaf) -and
+    (Test-Path -LiteralPath (Join-Path $output 'api.metadata.yml') -PathType Leaf)) {
+    return
+}
+
+$project = Join-Path $packagePath 'src' "$PackageName.csproj"
+if (!(Test-Path -LiteralPath $project -PathType Leaf)) {
+    throw "SDK project not found: $project"
+}
+
+$assetsFile = $null
+Push-Location -LiteralPath $root
+try {
+    if (!$framework -and $generateDependencies) {
+        $json = & dotnet msbuild $project -nologo '-p:Configuration=Release' '-p:SkipDevBuildNumber=true' '-getProperty:TargetFrameworks,TargetFramework'
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not evaluate target frameworks for '$PackageName': $($json -join "`n")"
+        }
+        $properties = ($json | ConvertFrom-Json -AsHashtable).Properties
+        $frameworks = $properties.TargetFrameworks ? $properties.TargetFrameworks : $properties.TargetFramework
+        $framework = & (Join-Path $PSScriptRoot 'Select-ApiTargetFramework.ps1') -TargetFrameworks $frameworks
+    }
+
+    $frameworkArgument = @(if ($framework) { "-p:TargetFramework=$framework" })
+    $json = & dotnet msbuild $project -nologo @frameworkArgument '-p:Configuration=Release' '-p:SkipDevBuildNumber=true' '-getProperty:Version,ProjectAssetsFile'
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not evaluate project properties for '$PackageName': $($json -join "`n")"
+    }
+    $properties = ($json | ConvertFrom-Json -AsHashtable).Properties
+    if ($generateDependencies) {
+        & dotnet restore $project '-p:Configuration=Release' '-p:SkipDevBuildNumber=true' --verbosity quiet
+        if ($LASTEXITCODE -ne 0) {
+            throw "Dependency restore failed for '$PackageName' ($framework)."
+        }
+        $assetsFile = $properties.ProjectAssetsFile
+    }
+}
+finally {
+    Pop-Location
+}
+
+& (Join-Path $PSScriptRoot 'Write-ApiReviewMetadata.ps1') -RepositoryRoot $root -PackagePath $packagePath `
+    -PackageName $PackageName -PackageVersion $properties.Version -TargetFramework $framework `
+    -AssetsFile $assetsFile -OutputDirectory $output -ApiListingCopied:([bool]$legacyListing)
