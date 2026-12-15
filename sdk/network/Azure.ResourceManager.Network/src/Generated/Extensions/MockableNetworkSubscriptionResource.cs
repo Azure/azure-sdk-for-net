@@ -3379,13 +3379,13 @@ namespace Azure.ResourceManager.Network.Mocking
         /// <param name="location"> The location for which the WAF dynamic manifest is requested. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ApplicationGatewayWafDynamicManifestResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ApplicationGatewayWafDynamicManifestResource> GetAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ApplicationGatewayWafDynamicManifestResource> GetAllApplicationGatewayWafDynamicManifestsAsync(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationGatewayWafDynamicManifestData, ApplicationGatewayWafDynamicManifestResource>(new ApplicationGatewayWafDynamicManifests.GetAsyncCollectionResultOfT(ApplicationGatewayWafDynamicManifestsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.Get"), data => new ApplicationGatewayWafDynamicManifestResource(Client, data));
+            return new AsyncPageableWrapper<ApplicationGatewayWafDynamicManifestData, ApplicationGatewayWafDynamicManifestResource>(new ApplicationGatewayWafDynamicManifests.GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT(ApplicationGatewayWafDynamicManifestsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAllApplicationGatewayWafDynamicManifests"), data => new ApplicationGatewayWafDynamicManifestResource(Client, data));
         }
 
         /// <summary>
@@ -3408,13 +3408,13 @@ namespace Azure.ResourceManager.Network.Mocking
         /// <param name="location"> The location for which the WAF dynamic manifest is requested. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ApplicationGatewayWafDynamicManifestResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ApplicationGatewayWafDynamicManifestResource> Get(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual Pageable<ApplicationGatewayWafDynamicManifestResource> GetAllApplicationGatewayWafDynamicManifests(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationGatewayWafDynamicManifestData, ApplicationGatewayWafDynamicManifestResource>(new ApplicationGatewayWafDynamicManifests.GetCollectionResultOfT(ApplicationGatewayWafDynamicManifestsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.Get"), data => new ApplicationGatewayWafDynamicManifestResource(Client, data));
+            return new PageableWrapper<ApplicationGatewayWafDynamicManifestData, ApplicationGatewayWafDynamicManifestResource>(new ApplicationGatewayWafDynamicManifests.GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT(ApplicationGatewayWafDynamicManifestsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAllApplicationGatewayWafDynamicManifests"), data => new ApplicationGatewayWafDynamicManifestResource(Client, data));
         }
 
         /// <summary>

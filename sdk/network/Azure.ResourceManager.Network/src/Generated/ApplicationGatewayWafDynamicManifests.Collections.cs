@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Network
 {
     internal partial class ApplicationGatewayWafDynamicManifests
     {
-        internal partial class GetCollectionResultOfT : Pageable<ApplicationGatewayWafDynamicManifestData>
+        internal partial class GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT : Pageable<ApplicationGatewayWafDynamicManifestData>
         {
             private readonly ApplicationGatewayWafDynamicManifests _client;
             private readonly Guid _subscriptionId;
@@ -27,13 +27,13 @@ namespace Azure.ResourceManager.Network
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ApplicationGatewayWafDynamicManifests client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="location"> The location for which the WAF dynamic manifest is requested. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCollectionResultOfT(ApplicationGatewayWafDynamicManifests client, Guid subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT(ApplicationGatewayWafDynamicManifests client, Guid subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -42,10 +42,10 @@ namespace Azure.ResourceManager.Network
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ApplicationGatewayWafDynamicManifestData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Network
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetRequest(_subscriptionId, _location, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllApplicationGatewayWafDynamicManifestsRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetAllApplicationGatewayWafDynamicManifestsRequest(_subscriptionId, _location, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.Network
             }
         }
 
-        internal partial class GetAsyncCollectionResultOfT : AsyncPageable<ApplicationGatewayWafDynamicManifestData>
+        internal partial class GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT : AsyncPageable<ApplicationGatewayWafDynamicManifestData>
         {
             private readonly ApplicationGatewayWafDynamicManifests _client;
             private readonly Guid _subscriptionId;
@@ -94,13 +94,13 @@ namespace Azure.ResourceManager.Network
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ApplicationGatewayWafDynamicManifests client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="location"> The location for which the WAF dynamic manifest is requested. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAsyncCollectionResultOfT(ApplicationGatewayWafDynamicManifests client, Guid subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT(ApplicationGatewayWafDynamicManifests client, Guid subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -109,10 +109,10 @@ namespace Azure.ResourceManager.Network
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ApplicationGatewayWafDynamicManifestData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Network
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetRequest(_subscriptionId, _location, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllApplicationGatewayWafDynamicManifestsRequest(nextLink, _subscriptionId, _location, _context) : _client.CreateGetAllApplicationGatewayWafDynamicManifestsRequest(_subscriptionId, _location, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
