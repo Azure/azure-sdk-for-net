@@ -1,4 +1,4 @@
 directory: specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid
 repo: Azure/azure-rest-api-specs
-commit: b4d226ea21a0529cc7402f60d4d622424199d0d5
+commit: 037ccb5cf391877fcfae8f1959cf0394061a1f82
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

@@ -27,8 +27,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// Indicates whether auto-scaling is enabled for the namespace. When enabled, the namespace will automatically scale
         /// between minimumThroughputUnits and maximumThroughputUnits based on usage patterns.
         /// </param>
-        /// <param name="minimumThroughputUnits"> Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </param>
-        /// <param name="maximumThroughputUnits"> Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </param>
+        /// <param name="minimumThroughputUnits"> Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </param>
+        /// <param name="maximumThroughputUnits"> Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal EventGridNamespaceAutoScaleConfiguration(bool? isAutoScaleEnabled, int? minimumThroughputUnits, int? maximumThroughputUnits, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
@@ -45,11 +45,11 @@ namespace Azure.ResourceManager.EventGrid.Models
         [WirePath("enableAutoScale")]
         public bool? IsAutoScaleEnabled { get; set; }
 
-        /// <summary> Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </summary>
+        /// <summary> Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </summary>
         [WirePath("minimumThroughputUnits")]
         public int? MinimumThroughputUnits { get; set; }
 
-        /// <summary> Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true. </summary>
+        /// <summary> Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled. </summary>
         [WirePath("maximumThroughputUnits")]
         public int? MaximumThroughputUnits { get; set; }
     }

@@ -13,7 +13,7 @@ using Azure.ResourceManager.EventGrid;
 
 namespace Azure.ResourceManager.EventGrid.Models
 {
-    /// <summary> UpdateAutoScaleConfiguration definition. </summary>
+    /// <summary> Auto-scale settings to update on the namespace resource. </summary>
     public partial class EventGridNamespaceAutoScalePatch : IJsonModel<EventGridNamespaceAutoScalePatch>
     {
         /// <param name="data"> The data to parse. </param>
