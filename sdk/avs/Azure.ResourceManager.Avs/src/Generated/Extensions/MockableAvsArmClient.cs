@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Avs;
@@ -92,9 +93,16 @@ namespace Azure.ResourceManager.Avs.Mocking
 
         /// <summary> Gets an object representing a <see cref="IscsiPathResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="IscsiPathResource"/> object. </returns>
         public virtual IscsiPathResource GetIscsiPathResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == IscsiPathResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new IscsiPathResource(Client, id);
         }
 
@@ -180,9 +188,16 @@ namespace Azure.ResourceManager.Avs.Mocking
 
         /// <summary> Gets an object representing a <see cref="WorkloadNetworkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WorkloadNetworkResource"/> object. </returns>
         public virtual WorkloadNetworkResource GetWorkloadNetworkResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WorkloadNetworkResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new WorkloadNetworkResource(Client, id);
         }
 

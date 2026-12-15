@@ -756,7 +756,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulationAsync0CollectionResultOfT(
+            return new NodeTypes.ListFaultSimulationAsyncCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -795,7 +795,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulation0CollectionResultOfT(
+            return new NodeTypes.ListFaultSimulationCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1600,7 +1600,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypeAvailableSkuAsyncCollectionResultOfT(
+            return new NodeTypeSkus.GetAvailableSkusAsyncCollectionResultOfT(
                 _nodeTypeSkusRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1639,7 +1639,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypeAvailableSkuCollectionResultOfT(
+            return new NodeTypeSkus.GetAvailableSkusCollectionResultOfT(
                 _nodeTypeSkusRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

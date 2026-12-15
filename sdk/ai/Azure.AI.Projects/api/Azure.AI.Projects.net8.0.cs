@@ -722,6 +722,7 @@ namespace Azure.AI.Projects
     public abstract partial class AIProjectConnectionBaseCredential : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.AIProjectConnectionBaseCredential>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.AIProjectConnectionBaseCredential>
     {
         internal AIProjectConnectionBaseCredential() { }
+        public Azure.AI.Projects.CredentialType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.AIProjectConnectionBaseCredential JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.AIProjectConnectionBaseCredential PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -827,6 +828,7 @@ namespace Azure.AI.Projects
         public bool? IsReference { get { throw null; } }
         public string Name { get { throw null; } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        public Azure.AI.Projects.DatasetType Type { get { throw null; } }
         public string Version { get { throw null; } }
         protected virtual Azure.AI.Projects.AIProjectDataset JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -878,6 +880,7 @@ namespace Azure.AI.Projects
     {
         internal AIProjectDeployment() { }
         public string Name { get { throw null; } }
+        public Azure.AI.Projects.AIProjectDeploymentType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.AIProjectDeployment JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.AI.Projects.AIProjectDeployment (System.ClientModel.ClientResult result) { throw null; }
@@ -941,6 +944,7 @@ namespace Azure.AI.Projects
         public string Id { get { throw null; } }
         public string Name { get { throw null; } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        public Azure.AI.Projects.IndexType Type { get { throw null; } }
         public string Version { get { throw null; } }
         protected virtual Azure.AI.Projects.AIProjectIndex JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1171,14 +1175,12 @@ namespace Azure.AI.Projects
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Evaluation.ClusterTokenUsage ClusterTokenUsage(int inputTokenUsage = 0, int outputTokenUsage = 0, int totalTokenUsage = 0) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
-        public static Azure.AI.Projects.Evaluation.CodeBasedEvaluatorDefinition CodeBasedEvaluatorDefinition(System.BinaryData initParameters, System.BinaryData dataSchema, System.Collections.Generic.IDictionary<string, Azure.AI.Projects.Evaluation.EvaluatorMetric> metrics, string codeText) { throw null; }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Evaluation.CodeBasedEvaluatorDefinition CodeBasedEvaluatorDefinition(System.BinaryData initParameters = null, System.BinaryData dataSchema = null, System.Collections.Generic.IDictionary<string, Azure.AI.Projects.Evaluation.EvaluatorMetric> metrics = null, string codeText = null, string entryPoint = null, string imageTag = null, System.Uri blobUri = null) { throw null; }
         public static Azure.AI.Projects.Evaluation.ContinuousEvaluationRuleAction ContinuousEvaluationRuleAction(string evalId, int? maxHourlyRuns) { throw null; }
         public static Azure.AI.Projects.Evaluation.ContinuousEvaluationRuleAction ContinuousEvaluationRuleAction(string evalId = null, int? maxHourlyRuns = default(int?), double? samplingRate = default(double?)) { throw null; }
         public static Azure.AI.Projects.CreateAsyncResult CreateAsyncResult(System.Uri location = null, System.Uri operationResult = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
-        public static Azure.AI.Projects.Evaluation.CronTrigger CronTrigger(string expression = null, string timeZone = null, System.DateTimeOffset? startTime = default(System.DateTimeOffset?), System.DateTimeOffset? endTime = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.AI.Projects.Evaluation.CronTrigger CronTrigger(string expression = null, string timeZone = null, System.DateTimeOffset? startsAt = default(System.DateTimeOffset?), System.DateTimeOffset? endsAt = default(System.DateTimeOffset?)) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.CustomRoutineTrigger CustomRoutineTrigger(string provider = null, string eventName = null, System.Collections.Generic.IDictionary<string, System.BinaryData> parameters = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
@@ -1288,8 +1290,6 @@ namespace Azure.AI.Projects
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Memory.MemoryStoreDefaultDefinition MemoryStoreDefaultDefinition(string chatModel = null, string embeddingModel = null, Azure.AI.Projects.Memory.MemoryStoreDefaultOptions options = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
-        public static Azure.AI.Projects.Memory.MemoryStoreDefaultOptions MemoryStoreDefaultOptions(bool isUserProfileEnabled, string userProfileDetails, bool isChatSummaryEnabled) { throw null; }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Memory.MemoryStoreDefaultOptions MemoryStoreDefaultOptions(bool isUserProfileEnabled = false, string userProfileDetails = null, bool isChatSummaryEnabled = false, bool? isProceduralMemoryEnabled = default(bool?), System.TimeSpan? defaultTtlSeconds = default(System.TimeSpan?)) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Memory.MemoryStoreDefinition MemoryStoreDefinition(string kind = null) { throw null; }
@@ -1341,7 +1341,7 @@ namespace Azure.AI.Projects
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Evaluation.RecurrenceSchedule RecurrenceSchedule(string type = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
-        public static Azure.AI.Projects.Evaluation.RecurrenceTrigger RecurrenceTrigger(System.DateTimeOffset? startTime = default(System.DateTimeOffset?), System.DateTimeOffset? endTime = default(System.DateTimeOffset?), string timeZone = null, int interval = 0, Azure.AI.Projects.Evaluation.RecurrenceSchedule schedule = null) { throw null; }
+        public static Azure.AI.Projects.Evaluation.RecurrenceTrigger RecurrenceTrigger(System.DateTimeOffset? startsAt = default(System.DateTimeOffset?), System.DateTimeOffset? endsAt = default(System.DateTimeOffset?), string timeZone = null, int interval = 0, Azure.AI.Projects.Evaluation.RecurrenceSchedule schedule = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Evaluation.RedTeam RedTeam(string name = null, string displayName = null, int? turnCount = default(int?), System.Collections.Generic.IEnumerable<Azure.AI.Projects.Evaluation.AttackStrategy> attackStrategies = null, bool? isSimulationOnly = default(bool?), System.Collections.Generic.IEnumerable<Azure.AI.Projects.Evaluation.RiskCategory> riskCategories = null, string applicationScenario = null, System.Collections.Generic.IDictionary<string, string> tags = null, System.Collections.Generic.IDictionary<string, string> properties = null, string status = null, Azure.AI.Projects.Evaluation.TargetConfig target = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
@@ -1361,7 +1361,7 @@ namespace Azure.AI.Projects
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.ScheduleRoutineTrigger ScheduleRoutineTrigger(string cronExpression = null, string timeZone = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
-        public static Azure.AI.Projects.Evaluation.ScheduleRun ScheduleRun(string runId = null, string scheduleId = null, bool success = false, System.DateTimeOffset? triggerTime = default(System.DateTimeOffset?), string error = null, System.Collections.Generic.IReadOnlyDictionary<string, string> properties = null) { throw null; }
+        public static Azure.AI.Projects.Evaluation.ScheduleRun ScheduleRun(string runId = null, string scheduleId = null, bool success = false, System.DateTimeOffset? triggerAt = default(System.DateTimeOffset?), string error = null, System.Collections.Generic.IReadOnlyDictionary<string, string> properties = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Evaluation.ScheduleTrigger ScheduleTrigger(string type = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
@@ -1468,6 +1468,27 @@ namespace Azure.AI.Projects
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.CreateAsyncResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.CreateAsyncResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct CredentialType : System.IEquatable<Azure.AI.Projects.CredentialType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public CredentialType(string value) { throw null; }
+        public static Azure.AI.Projects.CredentialType AgenticIdentityPreview { get { throw null; } }
+        public static Azure.AI.Projects.CredentialType ApiKey { get { throw null; } }
+        public static Azure.AI.Projects.CredentialType Custom { get { throw null; } }
+        public static Azure.AI.Projects.CredentialType EntraId { get { throw null; } }
+        public static Azure.AI.Projects.CredentialType None { get { throw null; } }
+        public static Azure.AI.Projects.CredentialType Sas { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.CredentialType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.CredentialType left, Azure.AI.Projects.CredentialType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.CredentialType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.CredentialType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.CredentialType left, Azure.AI.Projects.CredentialType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class CustomRoutineTrigger : Azure.AI.Projects.RoutineTrigger, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.CustomRoutineTrigger>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.CustomRoutineTrigger>
     {
@@ -1494,6 +1515,7 @@ namespace Azure.AI.Projects
         public string Id { get { throw null; } }
         public string Name { get { throw null; } }
         public Azure.AI.Projects.DataGenerationJobResult Result { get { throw null; } }
+        public Azure.AI.Projects.DataGenerationJobScenario Scenario { get { throw null; } }
         public System.Collections.Generic.IList<Azure.AI.Projects.DataGenerationJobSource> Sources { get { throw null; } }
         public Azure.AI.Projects.ProjectsJobStatus Status { get { throw null; } }
         protected virtual Azure.AI.Projects.DataGenerationJob JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1512,6 +1534,7 @@ namespace Azure.AI.Projects
         internal DataGenerationJobConfiguration() { }
         public Azure.AI.Projects.DataGenerationModelOptions ModelOptions { get { throw null; } set { } }
         public float? TrainSplit { get { throw null; } set { } }
+        public Azure.AI.Projects.DataGenerationJobKind Type { get { throw null; } }
         protected virtual Azure.AI.Projects.DataGenerationJobConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.DataGenerationJobConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1539,9 +1562,29 @@ namespace Azure.AI.Projects
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobInputs>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobInputs>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DataGenerationJobKind : System.IEquatable<Azure.AI.Projects.DataGenerationJobKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DataGenerationJobKind(string value) { throw null; }
+        public static Azure.AI.Projects.DataGenerationJobKind SimpleQna { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobKind SimulationSeed { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobKind ToolUse { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobKind Traces { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.DataGenerationJobKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.DataGenerationJobKind left, Azure.AI.Projects.DataGenerationJobKind right) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.DataGenerationJobKind left, Azure.AI.Projects.DataGenerationJobKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public abstract partial class DataGenerationJobOutput : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.DataGenerationJobOutput>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobOutput>
     {
         internal DataGenerationJobOutput() { }
+        public Azure.AI.Projects.DataGenerationJobOutputType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.DataGenerationJobOutput JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.DataGenerationJobOutput PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1551,6 +1594,23 @@ namespace Azure.AI.Projects
         Azure.AI.Projects.DataGenerationJobOutput System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobOutput>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobOutput>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobOutput>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DataGenerationJobOutputType : System.IEquatable<Azure.AI.Projects.DataGenerationJobOutputType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DataGenerationJobOutputType(string value) { throw null; }
+        public static Azure.AI.Projects.DataGenerationJobOutputType Dataset { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobOutputType File { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.DataGenerationJobOutputType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.DataGenerationJobOutputType left, Azure.AI.Projects.DataGenerationJobOutputType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobOutputType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobOutputType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.DataGenerationJobOutputType left, Azure.AI.Projects.DataGenerationJobOutputType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct DataGenerationJobOutputWriteMode : System.IEquatable<Azure.AI.Projects.DataGenerationJobOutputWriteMode>
@@ -1607,10 +1667,29 @@ namespace Azure.AI.Projects
         public virtual System.ClientModel.AsyncCollectionResult<Azure.AI.Projects.DataGenerationJob> GetAllAsync(int? limit = default(int?), Azure.AI.Projects.Memory.MemoryStoreListOrder? order = default(Azure.AI.Projects.Memory.MemoryStoreListOrder?), string after = null, string before = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<System.ClientModel.ClientResult<Azure.AI.Projects.DataGenerationJob>> GetAsync(string jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DataGenerationJobScenario : System.IEquatable<Azure.AI.Projects.DataGenerationJobScenario>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DataGenerationJobScenario(string value) { throw null; }
+        public static Azure.AI.Projects.DataGenerationJobScenario Evaluation { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobScenario ReinforcementFinetuningPreview { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobScenario SupervisedFinetuningPreview { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.DataGenerationJobScenario other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.DataGenerationJobScenario left, Azure.AI.Projects.DataGenerationJobScenario right) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobScenario (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobScenario? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.DataGenerationJobScenario left, Azure.AI.Projects.DataGenerationJobScenario right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public abstract partial class DataGenerationJobSource : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.DataGenerationJobSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobSource>
     {
         internal DataGenerationJobSource() { }
         public virtual string Description { get { throw null; } set { } }
+        public Azure.AI.Projects.DataGenerationJobSourceType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.DataGenerationJobSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.DataGenerationJobSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1620,6 +1699,25 @@ namespace Azure.AI.Projects
         Azure.AI.Projects.DataGenerationJobSource System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobSource>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobSource>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationJobSource>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DataGenerationJobSourceType : System.IEquatable<Azure.AI.Projects.DataGenerationJobSourceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DataGenerationJobSourceType(string value) { throw null; }
+        public static Azure.AI.Projects.DataGenerationJobSourceType Agent { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobSourceType File { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobSourceType Prompt { get { throw null; } }
+        public static Azure.AI.Projects.DataGenerationJobSourceType Traces { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.DataGenerationJobSourceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.DataGenerationJobSourceType left, Azure.AI.Projects.DataGenerationJobSourceType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobSourceType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.DataGenerationJobSourceType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.DataGenerationJobSourceType left, Azure.AI.Projects.DataGenerationJobSourceType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class DataGenerationModelOptions : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.DataGenerationModelOptions>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DataGenerationModelOptions>
     {
@@ -1699,6 +1797,23 @@ namespace Azure.AI.Projects
         Azure.AI.Projects.DatasetEvaluatorGenerationJobSource System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DatasetEvaluatorGenerationJobSource>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DatasetEvaluatorGenerationJobSource>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DatasetEvaluatorGenerationJobSource>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DatasetType : System.IEquatable<Azure.AI.Projects.DatasetType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DatasetType(string value) { throw null; }
+        public static Azure.AI.Projects.DatasetType UriFile { get { throw null; } }
+        public static Azure.AI.Projects.DatasetType UriFolder { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.DatasetType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.DatasetType left, Azure.AI.Projects.DatasetType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.DatasetType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.DatasetType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.DatasetType left, Azure.AI.Projects.DatasetType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class DispatchRoutineResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.DispatchRoutineResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.DispatchRoutineResult>
@@ -1793,6 +1908,25 @@ namespace Azure.AI.Projects
         public static implicit operator Azure.AI.Projects.EvaluationRuleActionType (string value) { throw null; }
         public static implicit operator Azure.AI.Projects.EvaluationRuleActionType? (string value) { throw null; }
         public static bool operator !=(Azure.AI.Projects.EvaluationRuleActionType left, Azure.AI.Projects.EvaluationRuleActionType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct EvaluatorGenerationJobSourceType : System.IEquatable<Azure.AI.Projects.EvaluatorGenerationJobSourceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public EvaluatorGenerationJobSourceType(string value) { throw null; }
+        public static Azure.AI.Projects.EvaluatorGenerationJobSourceType Agent { get { throw null; } }
+        public static Azure.AI.Projects.EvaluatorGenerationJobSourceType Dataset { get { throw null; } }
+        public static Azure.AI.Projects.EvaluatorGenerationJobSourceType Prompt { get { throw null; } }
+        public static Azure.AI.Projects.EvaluatorGenerationJobSourceType Traces { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.EvaluatorGenerationJobSourceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.EvaluatorGenerationJobSourceType left, Azure.AI.Projects.EvaluatorGenerationJobSourceType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.EvaluatorGenerationJobSourceType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.EvaluatorGenerationJobSourceType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.EvaluatorGenerationJobSourceType left, Azure.AI.Projects.EvaluatorGenerationJobSourceType right) { throw null; }
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -2046,6 +2180,24 @@ namespace Azure.AI.Projects
         Azure.AI.Projects.GitHubIssueRoutineTrigger System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.GitHubIssueRoutineTrigger>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.GitHubIssueRoutineTrigger>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.GitHubIssueRoutineTrigger>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct IndexType : System.IEquatable<Azure.AI.Projects.IndexType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public IndexType(string value) { throw null; }
+        public static Azure.AI.Projects.IndexType AzureSearch { get { throw null; } }
+        public static Azure.AI.Projects.IndexType CosmosDB { get { throw null; } }
+        public static Azure.AI.Projects.IndexType ManagedAzureSearch { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.IndexType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.IndexType left, Azure.AI.Projects.IndexType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.IndexType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.IndexType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.IndexType left, Azure.AI.Projects.IndexType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class LoraConfig : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.LoraConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.LoraConfig>
@@ -2397,6 +2549,7 @@ namespace Azure.AI.Projects
     {
         internal ProjectsScheduleTask() { }
         public System.Collections.Generic.IDictionary<string, string> Configuration { get { throw null; } }
+        public Azure.AI.Projects.Evaluation.ScheduleTaskType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.ProjectsScheduleTask JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.ProjectsScheduleTask PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2488,6 +2641,7 @@ namespace Azure.AI.Projects
     public abstract partial class RoutineAction : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.RoutineAction>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.RoutineAction>
     {
         internal RoutineAction() { }
+        public Azure.AI.Projects.RoutineActionKind Type { get { throw null; } }
         protected virtual Azure.AI.Projects.RoutineAction JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.RoutineAction PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2612,6 +2766,7 @@ namespace Azure.AI.Projects
     public abstract partial class RoutineTrigger : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.RoutineTrigger>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.RoutineTrigger>
     {
         internal RoutineTrigger() { }
+        public Azure.AI.Projects.RoutineTriggerKind Type { get { throw null; } }
         protected virtual Azure.AI.Projects.RoutineTrigger JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.RoutineTrigger PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2984,7 +3139,6 @@ namespace Azure.AI.Projects.Evaluation
     public partial class AgentTaxonomyInput : Azure.AI.Projects.Evaluation.EvaluationTaxonomyInput, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.AgentTaxonomyInput>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.AgentTaxonomyInput>
     {
         public AgentTaxonomyInput() { }
-        public AgentTaxonomyInput(Azure.AI.Projects.Evaluation.EvaluationTarget target, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Evaluation.RiskCategory> riskCategories) { }
         public System.Collections.Generic.IList<Azure.AI.Projects.Evaluation.RiskCategory> RiskCategories { get { throw null; } }
         public Azure.AI.Projects.Evaluation.EvaluationTarget Target { get { throw null; } set { } }
         protected override Azure.AI.Projects.Evaluation.EvaluationTaxonomyInput JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3031,7 +3185,7 @@ namespace Azure.AI.Projects.Evaluation
         public static Azure.AI.Projects.Evaluation.AttackStrategy Tense { get { throw null; } }
         public static Azure.AI.Projects.Evaluation.AttackStrategy UnicodeConfusable { get { throw null; } }
         public static Azure.AI.Projects.Evaluation.AttackStrategy UnicodeSubstitution { get { throw null; } }
-        public static Azure.AI.Projects.Evaluation.AttackStrategy Url { get { throw null; } }
+        public static Azure.AI.Projects.Evaluation.AttackStrategy Uri { get { throw null; } }
         public bool Equals(Azure.AI.Projects.Evaluation.AttackStrategy other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
@@ -3181,9 +3335,9 @@ namespace Azure.AI.Projects.Evaluation
     public partial class CronTrigger : Azure.AI.Projects.Evaluation.ScheduleTrigger, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.CronTrigger>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.CronTrigger>
     {
         public CronTrigger(string expression) { }
-        public System.DateTimeOffset? EndTime { get { throw null; } set { } }
+        public System.DateTimeOffset? EndsAt { get { throw null; } set { } }
         public string Expression { get { throw null; } set { } }
-        public System.DateTimeOffset? StartTime { get { throw null; } set { } }
+        public System.DateTimeOffset? StartsAt { get { throw null; } set { } }
         public string TimeZone { get { throw null; } set { } }
         protected override Azure.AI.Projects.Evaluation.ScheduleTrigger JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -3388,6 +3542,7 @@ namespace Azure.AI.Projects.Evaluation
     public abstract partial class EvaluationRuleAction : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.EvaluationRuleAction>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.EvaluationRuleAction>
     {
         internal EvaluationRuleAction() { }
+        public Azure.AI.Projects.EvaluationRuleActionType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.EvaluationRuleAction JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Evaluation.EvaluationRuleAction PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3556,7 +3711,6 @@ namespace Azure.AI.Projects.Evaluation
     public partial class EvaluationTaxonomy : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.EvaluationTaxonomy>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.EvaluationTaxonomy>
     {
         public EvaluationTaxonomy() { }
-        public EvaluationTaxonomy(Azure.AI.Projects.Evaluation.EvaluationTaxonomyInput taxonomyInput) { }
         public string Description { get { throw null; } set { } }
         public string Id { get { throw null; } }
         public string Name { get { throw null; } }
@@ -3615,6 +3769,7 @@ namespace Azure.AI.Projects.Evaluation
         public System.BinaryData DataSchema { get { throw null; } set { } }
         public System.BinaryData InitParameters { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, Azure.AI.Projects.Evaluation.EvaluatorMetric> Metrics { get { throw null; } }
+        public Azure.AI.Projects.Evaluation.EvaluatorDefinitionType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.EvaluatorDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Evaluation.EvaluatorDefinition PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3738,6 +3893,7 @@ namespace Azure.AI.Projects.Evaluation
     public abstract partial class EvaluatorGenerationJobSource : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.EvaluatorGenerationJobSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.EvaluatorGenerationJobSource>
     {
         internal EvaluatorGenerationJobSource() { }
+        public Azure.AI.Projects.EvaluatorGenerationJobSourceType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.EvaluatorGenerationJobSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Evaluation.EvaluatorGenerationJobSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3922,6 +4078,7 @@ namespace Azure.AI.Projects.Evaluation
     public abstract partial class InsightRequest : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.InsightRequest>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.InsightRequest>
     {
         internal InsightRequest() { }
+        public Azure.AI.Projects.Evaluation.InsightType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.InsightRequest JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Evaluation.InsightRequest PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3936,6 +4093,7 @@ namespace Azure.AI.Projects.Evaluation
     public abstract partial class InsightResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.InsightResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.InsightResult>
     {
         internal InsightResult() { }
+        public Azure.AI.Projects.Evaluation.InsightType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.InsightResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Evaluation.InsightResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4253,10 +4411,10 @@ namespace Azure.AI.Projects.Evaluation
     public partial class RecurrenceTrigger : Azure.AI.Projects.Evaluation.ScheduleTrigger, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.RecurrenceTrigger>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.RecurrenceTrigger>
     {
         public RecurrenceTrigger(int interval, Azure.AI.Projects.Evaluation.RecurrenceSchedule schedule) { }
-        public System.DateTimeOffset? EndTime { get { throw null; } set { } }
+        public System.DateTimeOffset? EndsAt { get { throw null; } set { } }
         public int Interval { get { throw null; } set { } }
         public Azure.AI.Projects.Evaluation.RecurrenceSchedule Schedule { get { throw null; } set { } }
-        public System.DateTimeOffset? StartTime { get { throw null; } set { } }
+        public System.DateTimeOffset? StartsAt { get { throw null; } set { } }
         public string TimeZone { get { throw null; } set { } }
         protected override Azure.AI.Projects.Evaluation.ScheduleTrigger JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -4386,7 +4544,7 @@ namespace Azure.AI.Projects.Evaluation
         public string RunId { get { throw null; } }
         public string ScheduleId { get { throw null; } }
         public bool Success { get { throw null; } }
-        public System.DateTimeOffset? TriggerTime { get { throw null; } }
+        public System.DateTimeOffset? TriggerAt { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.ScheduleRun JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.AI.Projects.Evaluation.ScheduleRun (System.ClientModel.ClientResult result) { throw null; }
@@ -4657,6 +4815,7 @@ namespace Azure.AI.Projects.Memory
     {
         internal MemoryItem() { }
         public string Content { get { throw null; } }
+        public Azure.AI.Projects.Memory.MemoryItemKind Kind { get { throw null; } }
         public string MemoryId { get { throw null; } }
         public string Scope { get { throw null; } }
         public System.DateTimeOffset UpdatedAt { get { throw null; } }

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ClusterJobData, ClusterJobResource>(new ClusterJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ClusterJobData, ClusterJobResource>(new ClusterJobs.GetAllAsyncCollectionResultOfT(
                 _clusterJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ClusterJobData, ClusterJobResource>(new ClusterJobDataCollectionResultOfT(
+            return new PageableWrapper<ClusterJobData, ClusterJobResource>(new ClusterJobs.GetAllCollectionResultOfT(
                 _clusterJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

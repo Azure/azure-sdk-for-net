@@ -344,9 +344,16 @@ namespace Azure.ResourceManager.AppContainers.Mocking
 
         /// <summary> Gets an object representing a <see cref="ContainerAppDetectorPropertyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ContainerAppDetectorPropertyResource"/> object. </returns>
         public virtual ContainerAppDetectorPropertyResource GetContainerAppDetectorPropertyResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ContainerAppDetectorPropertyResource.ResourceType && !string.Equals(id.Name, "rootApi", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "rootApi"), nameof(id));
+            }
             return new ContainerAppDetectorPropertyResource(Client, id);
         }
 
@@ -360,9 +367,16 @@ namespace Azure.ResourceManager.AppContainers.Mocking
 
         /// <summary> Gets an object representing a <see cref="ContainerAppManagedEnvironmentDetectorResourcePropertyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ContainerAppManagedEnvironmentDetectorResourcePropertyResource"/> object. </returns>
         public virtual ContainerAppManagedEnvironmentDetectorResourcePropertyResource GetContainerAppManagedEnvironmentDetectorResourcePropertyResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ContainerAppManagedEnvironmentDetectorResourcePropertyResource.ResourceType && !string.Equals(id.Name, "rootApi", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "rootApi"), nameof(id));
+            }
             return new ContainerAppManagedEnvironmentDetectorResourcePropertyResource(Client, id);
         }
 

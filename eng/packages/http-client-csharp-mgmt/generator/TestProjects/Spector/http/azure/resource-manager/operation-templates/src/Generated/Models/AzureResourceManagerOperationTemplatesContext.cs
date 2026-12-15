@@ -22,6 +22,7 @@ namespace Azure.ResourceManager.OperationTemplates
     [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityContent))]
     [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(Collection))]
+    [ModelReaderWriterBuildable(typeof(CollectionProperties))]
     [ModelReaderWriterBuildable(typeof(Configuration))]
     [ModelReaderWriterBuildable(typeof(ConfigurationProperties))]
     [ModelReaderWriterBuildable(typeof(CostReportData))]

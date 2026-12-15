@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(AzureMonitorWorkspaceActions))]
+    [ModelReaderWriterBuildable(typeof(AzureMonitorWorkspaceEndpoints))]
     [ModelReaderWriterBuildable(typeof(AzureMonitorWorkspaceResourceListResult))]
     [ModelReaderWriterBuildable(typeof(DefaultActionGroupReference))]
     [ModelReaderWriterBuildable(typeof(FetchInvestigationResultContent))]
@@ -38,6 +40,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
     [ModelReaderWriterBuildable(typeof(MetricConfigurationProperties))]
     [ModelReaderWriterBuildable(typeof(MetricConfigurationResource))]
     [ModelReaderWriterBuildable(typeof(MetricNamespaceData))]
+    [ModelReaderWriterBuildable(typeof(MetricNamespaceProperties))]
     [ModelReaderWriterBuildable(typeof(MetricNamespaceResource))]
     [ModelReaderWriterBuildable(typeof(MetricsContainerResourceListResult))]
     [ModelReaderWriterBuildable(typeof(MetricsLimits))]
@@ -72,6 +75,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
     [ModelReaderWriterBuildable(typeof(TraceAssociationAtResourceGroupResource))]
     [ModelReaderWriterBuildable(typeof(TraceAssociationAtSubscriptionResource))]
     [ModelReaderWriterBuildable(typeof(TraceAssociationData))]
+    [ModelReaderWriterBuildable(typeof(TraceAssociationProperties))]
     [ModelReaderWriterBuildable(typeof(TraceAssociationResource))]
     [ModelReaderWriterBuildable(typeof(TraceContainerData))]
     [ModelReaderWriterBuildable(typeof(TraceContainerProperties))]

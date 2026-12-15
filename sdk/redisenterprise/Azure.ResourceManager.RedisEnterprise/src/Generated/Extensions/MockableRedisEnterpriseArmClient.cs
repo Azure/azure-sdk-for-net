@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.RedisEnterprise;
@@ -44,9 +45,16 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
 
         /// <summary> Gets an object representing a <see cref="RedisEnterpriseMigrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="RedisEnterpriseMigrationResource"/> object. </returns>
         public virtual RedisEnterpriseMigrationResource GetRedisEnterpriseMigrationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == RedisEnterpriseMigrationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new RedisEnterpriseMigrationResource(Client, id);
         }
 

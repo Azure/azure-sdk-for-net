@@ -190,7 +190,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallEndReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallEndReason?(string value) => value == null ? null : new TelephonyCallEndReason(value);
+        public static implicit operator TelephonyCallEndReason?(string value) => value == null ? (TelephonyCallEndReason?)null : new TelephonyCallEndReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

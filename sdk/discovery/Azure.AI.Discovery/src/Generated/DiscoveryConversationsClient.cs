@@ -465,10 +465,10 @@ namespace Azure.AI.Discovery
         /// <param name="maxpagesize"> The maximum number of result items per page. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PagedConversation> GetAll(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
+        public virtual Response<PagedDiscoveryConversation> GetAll(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAll(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedConversation)result, result);
+            return Response.FromValue((PagedDiscoveryConversation)result, result);
         }
 
         /// <summary> List Conversation resources. </summary>
@@ -480,10 +480,10 @@ namespace Azure.AI.Discovery
         /// <param name="maxpagesize"> The maximum number of result items per page. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PagedConversation>> GetAllAsync(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PagedDiscoveryConversation>> GetAllAsync(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAllAsync(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedConversation)result, result);
+            return Response.FromValue((PagedDiscoveryConversation)result, result);
         }
     }
 }

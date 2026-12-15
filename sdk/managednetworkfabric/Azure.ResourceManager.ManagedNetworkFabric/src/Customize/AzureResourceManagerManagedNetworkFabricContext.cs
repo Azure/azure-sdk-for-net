@@ -40,6 +40,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
     [ModelReaderWriterBuildable(typeof(NetworkTapPatch))]
     [ModelReaderWriterBuildable(typeof(NetworkTapRulePatch))]
     [ModelReaderWriterBuildable(typeof(NetworkFabricOperationStatusResult))]
+    [ModelReaderWriterBuildable(typeof(ValidateConfigurationResult))]
 #pragma warning restore CS0618
     public partial class AzureResourceManagerManagedNetworkFabricContext
     {

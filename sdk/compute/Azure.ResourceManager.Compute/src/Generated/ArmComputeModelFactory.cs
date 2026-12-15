@@ -315,7 +315,10 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="additionalUnattendContent"> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </param>
         /// <param name="winRMListeners"> The list of Windows Remote Management listeners. </param>
-        /// <param name="isVmAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates are enabled for the Windows Virtual Machine. </param>
+        /// <param name="isVmAgentPlatformUpdatesEnabled">
+        /// Indicates whether VMAgent Platform Updates are enabled for the Windows Virtual Machine.
+        /// This property is planned for deprecation and is managed by the platform. Customers cannot modify it through the API.
+        /// </param>
         /// <returns> A new <see cref="Models.WindowsConfiguration"/> instance for mocking. </returns>
         public static WindowsConfiguration WindowsConfiguration(bool? provisionVmAgent = default, bool? isAutomaticUpdatesEnabled = default, string timeZone = default, IEnumerable<AdditionalUnattendContent> additionalUnattendContent = default, PatchSettings patchSettings = default, IEnumerable<WinRMListener> winRMListeners = default, bool? isVmAgentPlatformUpdatesEnabled = default)
         {
@@ -376,7 +379,10 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
         /// <param name="provisionVmAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </param>
-        /// <param name="isVmAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
+        /// <param name="isVmAgentPlatformUpdatesEnabled">
+        /// Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false.
+        /// This property is planned for deprecation and is managed by the platform. Customers cannot modify it through the API.
+        /// </param>
         /// <returns> A new <see cref="Models.LinuxConfiguration"/> instance for mocking. </returns>
         public static LinuxConfiguration LinuxConfiguration(bool? isPasswordAuthenticationDisabled = default, IEnumerable<SshPublicKeyConfiguration> sshPublicKeys = default, bool? provisionVmAgent = default, LinuxPatchSettings patchSettings = default, bool? isVmAgentPlatformUpdatesEnabled = default)
         {

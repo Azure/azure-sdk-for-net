@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.DurableTask
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DurableTaskPrivateEndpointConnectionData, DurableTaskPrivateEndpointConnectionResource>(new DurableTaskPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DurableTaskPrivateEndpointConnectionData, DurableTaskPrivateEndpointConnectionResource>(new Schedulers.GetPrivateEndpointConnectionsAsyncCollectionResultOfT(
                 _schedulersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.DurableTask
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DurableTaskPrivateEndpointConnectionData, DurableTaskPrivateEndpointConnectionResource>(new DurableTaskPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<DurableTaskPrivateEndpointConnectionData, DurableTaskPrivateEndpointConnectionResource>(new Schedulers.GetPrivateEndpointConnectionsCollectionResultOfT(
                 _schedulersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -186,15 +186,15 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("temperature"u8);
                 writer.WriteNumberValue(Temperature.Value);
             }
-            if (Optional.IsDefined(CreatedOn))
+            if (Optional.IsDefined(CreatedAt))
             {
                 writer.WritePropertyName("created_at"u8);
-                writer.WriteNumberValue(CreatedOn.Value, "U");
+                writer.WriteNumberValue(CreatedAt.Value, "U");
             }
-            if (Optional.IsDefined(CompletedOn))
+            if (Optional.IsDefined(CompletedAt))
             {
                 writer.WritePropertyName("completed_at"u8);
-                writer.WriteNumberValue(CompletedOn.Value, "U");
+                writer.WriteNumberValue(CompletedAt.Value, "U");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -250,8 +250,8 @@ namespace Azure.AI.Projects.Agents
             BinaryData maxOutputTokens = default;
             VoiceResponseAudio audio = default;
             float? temperature = default;
-            DateTimeOffset? createdOn = default;
-            DateTimeOffset? completedOn = default;
+            DateTimeOffset? createdAt = default;
+            DateTimeOffset? completedAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -390,7 +390,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("completed_at"u8))
@@ -399,7 +399,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    completedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    completedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
@@ -420,8 +420,8 @@ namespace Azure.AI.Projects.Agents
                 maxOutputTokens,
                 audio,
                 temperature,
-                createdOn,
-                completedOn,
+                createdAt,
+                completedAt,
                 additionalBinaryDataProperties);
         }
     }

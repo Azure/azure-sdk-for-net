@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Converts a string to a <see cref="ServiceFabricManagedNodeTypeAllocationStrategy"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ServiceFabricManagedNodeTypeAllocationStrategy?(string value) => value == null ? null : new ServiceFabricManagedNodeTypeAllocationStrategy(value);
+        public static implicit operator ServiceFabricManagedNodeTypeAllocationStrategy?(string value) => value == null ? (ServiceFabricManagedNodeTypeAllocationStrategy?)null : new ServiceFabricManagedNodeTypeAllocationStrategy(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

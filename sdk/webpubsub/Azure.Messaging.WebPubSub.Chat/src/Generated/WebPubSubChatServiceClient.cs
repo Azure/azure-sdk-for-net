@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -26,13 +25,6 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Initializes a new instance of WebPubSubChatServiceClient for mocking. </summary>
         protected WebPubSubChatServiceClient()
-        {
-        }
-
-        /// <summary> Initializes a new instance of WebPubSubChatServiceClient from a <see cref="WebPubSubChatServiceClientSettings"/>. </summary>
-        /// <param name="settings"> The settings for WebPubSubChatServiceClient. </param>
-        [Experimental("SCME0002")]
-        public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings) : this(null, settings?.Endpoint, settings?.Hub, settings?.Options)
         {
         }
 
@@ -156,7 +148,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new WebPubSubChatServiceClientGetMessagesCollectionResult(
+            return new GetMessagesCollectionResult(
                 this,
                 conversationId,
                 latestMessageId,
@@ -188,7 +180,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new WebPubSubChatServiceClientGetMessagesAsyncCollectionResult(
+            return new GetMessagesAsyncCollectionResult(
                 this,
                 conversationId,
                 latestMessageId,
@@ -388,7 +380,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetRoles(int? maxPageSize, RequestContext context)
         {
-            return new WebPubSubChatServiceClientGetRolesCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary>
@@ -405,7 +397,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetRolesAsync(int? maxPageSize, RequestContext context)
         {
-            return new WebPubSubChatServiceClientGetRolesAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary> Query roles in a hub. </summary>
@@ -414,7 +406,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatRole> GetRoles(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new WebPubSubChatServiceClientGetRolesCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary> Query roles in a hub. </summary>
@@ -423,7 +415,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatRole> GetRolesAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new WebPubSubChatServiceClientGetRolesAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary>
@@ -730,7 +722,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetRooms(int? maxPageSize, RequestContext context)
         {
-            return new WebPubSubChatServiceClientGetRoomsCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary>
@@ -747,7 +739,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetRoomsAsync(int? maxPageSize, RequestContext context)
         {
-            return new WebPubSubChatServiceClientGetRoomsAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary> List rooms with pagination. </summary>
@@ -756,7 +748,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatRoom> GetRooms(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new WebPubSubChatServiceClientGetRoomsCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary> List rooms with pagination. </summary>
@@ -765,7 +757,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatRoom> GetRoomsAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new WebPubSubChatServiceClientGetRoomsAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary>
@@ -1077,7 +1069,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetTopicsCollectionResult(
+            return new GetTopicsCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1105,7 +1097,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetTopicsAsyncCollectionResult(
+            return new GetTopicsAsyncCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1121,11 +1113,11 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<ChatTopic> GetTopics(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<WebPubSubChatTopic> GetTopics(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetTopicsCollectionResultOfT(
+            return new GetTopicsCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1141,11 +1133,11 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<ChatTopic> GetTopicsAsync(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<WebPubSubChatTopic> GetTopicsAsync(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetTopicsAsyncCollectionResultOfT(
+            return new GetTopicsAsyncCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1237,14 +1229,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/>, <paramref name="topicId"/> or <paramref name="topic"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ChatTopic> CreateOrReplaceTopic(string roomId, string topicId, ChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        public virtual Response<WebPubSubChatTopic> CreateOrReplaceTopic(string roomId, string topicId, WebPubSubChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
             Response result = CreateOrReplaceTopic(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary> Create or replace a topic with a client-specified ID. </summary>
@@ -1256,14 +1248,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/>, <paramref name="topicId"/> or <paramref name="topic"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ChatTopic>> CreateOrReplaceTopicAsync(string roomId, string topicId, ChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WebPubSubChatTopic>> CreateOrReplaceTopicAsync(string roomId, string topicId, WebPubSubChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
             Response result = await CreateOrReplaceTopicAsync(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary>
@@ -1341,13 +1333,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> or <paramref name="topicId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ChatTopic> GetTopic(string roomId, string topicId, CancellationToken cancellationToken = default)
+        public virtual Response<WebPubSubChatTopic> GetTopic(string roomId, string topicId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
             Response result = GetTopic(roomId, topicId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary> Get topic information. </summary>
@@ -1357,13 +1349,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> or <paramref name="topicId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ChatTopic>> GetTopicAsync(string roomId, string topicId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WebPubSubChatTopic>> GetTopicAsync(string roomId, string topicId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
             Response result = await GetTopicAsync(roomId, topicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary>
@@ -1561,7 +1553,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetRoomMembersCollectionResult(
+            return new GetRoomMembersCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1589,7 +1581,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetRoomMembersAsyncCollectionResult(
+            return new GetRoomMembersAsyncCollectionResult(
                 this,
                 roomId,
                 maxPageSize,
@@ -1609,7 +1601,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetRoomMembersCollectionResultOfT(
+            return new GetRoomMembersCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1629,7 +1621,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
-            return new WebPubSubChatServiceClientGetRoomMembersAsyncCollectionResultOfT(
+            return new GetRoomMembersAsyncCollectionResultOfT(
                 this,
                 roomId,
                 maxPageSize,
@@ -1866,7 +1858,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUsers(int? maxPageSize, RequestContext context)
         {
-            return new WebPubSubChatServiceClientGetUsersCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary>
@@ -1883,7 +1875,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUsersAsync(int? maxPageSize, RequestContext context)
         {
-            return new WebPubSubChatServiceClientGetUsersAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary> List all users with pagination. </summary>
@@ -1892,7 +1884,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatUser> GetUsers(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new WebPubSubChatServiceClientGetUsersCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary> List all users with pagination. </summary>
@@ -1901,7 +1893,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatUser> GetUsersAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new WebPubSubChatServiceClientGetUsersAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary>
@@ -2213,7 +2205,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new WebPubSubChatServiceClientGetRoomsForUserCollectionResult(
+            return new GetRoomsForUserCollectionResult(
                 this,
                 userId,
                 maxPageSize,
@@ -2241,7 +2233,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new WebPubSubChatServiceClientGetRoomsForUserAsyncCollectionResult(
+            return new GetRoomsForUserAsyncCollectionResult(
                 this,
                 userId,
                 maxPageSize,
@@ -2257,11 +2249,11 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<ChatUserRoom> GetRoomsForUser(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<WebPubSubChatRoom> GetRoomsForUser(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new WebPubSubChatServiceClientGetRoomsForUserCollectionResultOfT(
+            return new GetRoomsForUserCollectionResultOfT(
                 this,
                 userId,
                 maxPageSize,
@@ -2277,11 +2269,11 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<ChatUserRoom> GetRoomsForUserAsync(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<WebPubSubChatRoom> GetRoomsForUserAsync(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new WebPubSubChatServiceClientGetRoomsForUserAsyncCollectionResultOfT(
+            return new GetRoomsForUserAsyncCollectionResultOfT(
                 this,
                 userId,
                 maxPageSize,

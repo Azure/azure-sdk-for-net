@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAudioTimestampType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAudioTimestampType?(string value) => value == null ? null : new VoiceAgentAudioTimestampType(value);
+        public static implicit operator VoiceAgentAudioTimestampType?(string value) => value == null ? (VoiceAgentAudioTimestampType?)null : new VoiceAgentAudioTimestampType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

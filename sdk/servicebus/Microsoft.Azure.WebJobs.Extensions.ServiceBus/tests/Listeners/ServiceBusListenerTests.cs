@@ -362,7 +362,9 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.UnitTests.Listeners
                     var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
                     using (token.Register(() => cancelled.TrySetCanceled()))
                     {
-                        Task completed = await Task.WhenAny(release.Task, cancelled.Task);
+                        Task completed = outcome == "cancel"
+                            ? cancelled.Task
+                            : await Task.WhenAny(release.Task, cancelled.Task);
                         await completed;
                     }
                     if (outcome == "throw")

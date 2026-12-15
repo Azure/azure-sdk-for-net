@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Converts a string to a <see cref="ServiceFabricManagedDiskCachingType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ServiceFabricManagedDiskCachingType?(string value) => value == null ? null : new ServiceFabricManagedDiskCachingType(value);
+        public static implicit operator ServiceFabricManagedDiskCachingType?(string value) => value == null ? (ServiceFabricManagedDiskCachingType?)null : new ServiceFabricManagedDiskCachingType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileShareDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileServices.GetAllAsyncCollectionResultOfT2(
                 _fileServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -340,7 +340,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileShareData, FileShareResource>(new FileShareDataCollectionResultOfT(
+            return new PageableWrapper<FileShareData, FileShareResource>(new FileServices.GetAllCollectionResultOfT2(
                 _fileServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

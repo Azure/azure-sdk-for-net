@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Peering
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PeeringRegisteredPrefixData, PeeringRegisteredPrefixResource>(new PeeringRegisteredPrefixDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PeeringRegisteredPrefixData, PeeringRegisteredPrefixResource>(new RegisteredPrefixes.GetByPeeringAsyncCollectionResultOfT(
                 _registeredPrefixesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Peering
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PeeringRegisteredPrefixData, PeeringRegisteredPrefixResource>(new PeeringRegisteredPrefixDataCollectionResultOfT(
+            return new PageableWrapper<PeeringRegisteredPrefixData, PeeringRegisteredPrefixResource>(new RegisteredPrefixes.GetByPeeringCollectionResultOfT(
                 _registeredPrefixesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

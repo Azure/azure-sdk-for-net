@@ -483,7 +483,7 @@ public class FoundryStateStoreTests
             tags: new Dictionary<string, string> { ["kind"] = "checkpoint" },
             limit: 10,
             after: "it_0",
-            order: ListRequestOrder.Asc);
+            order: ListRequestOrder.Ascending);
 
         MockRequest request = transport.SingleRequest;
         Assert.That(request.Method, Is.EqualTo(RequestMethod.Get));
@@ -541,6 +541,33 @@ public class FoundryStateStoreTests
         await store.ListKeysAsync(order: new ListRequestOrder("updated_desc"));
 
         Assert.That(transport.SingleRequest.Uri.ToString(), Does.EndWith("&order=updated_desc"));
+    }
+
+    [Test]
+    public async Task ListKeys_LocalFallbackRejectsUnsupportedOrder()
+    {
+        string? previousHostingEnvironment = Environment.GetEnvironmentVariable("FOUNDRY_HOSTING_ENVIRONMENT");
+        string? previousStateRoot = Environment.GetEnvironmentVariable("AGENTSERVER_STATE_ROOT");
+        string stateRoot = Path.Combine(Path.GetTempPath(), $"agentserver-state-store-{Guid.NewGuid():N}");
+        try
+        {
+            Environment.SetEnvironmentVariable("FOUNDRY_HOSTING_ENVIRONMENT", null);
+            Environment.SetEnvironmentVariable("AGENTSERVER_STATE_ROOT", stateRoot);
+            FoundryStateStore store = await FoundryStateStore.GetOrCreateAsync("unsupported-order-test");
+
+            Assert.That(
+                async () => await store.ListKeysAsync(order: new ListRequestOrder("updated_desc")),
+                Throws.InstanceOf<NotSupportedException>());
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("FOUNDRY_HOSTING_ENVIRONMENT", previousHostingEnvironment);
+            Environment.SetEnvironmentVariable("AGENTSERVER_STATE_ROOT", previousStateRoot);
+            if (Directory.Exists(stateRoot))
+            {
+                Directory.Delete(stateRoot, recursive: true);
+            }
+        }
     }
 
     [Test]
@@ -666,7 +693,7 @@ public class FoundryStateStoreTests
             limit: null,
             after: null,
             before: null,
-            order: ListRequestOrder.Desc,
+            order: ListRequestOrder.Descending,
             callId: "explicit-call");
 
         Assert.That(transport.Requests, Has.Count.EqualTo(5));
@@ -768,7 +795,7 @@ public class FoundryStateStoreTests
                 limit: null,
                 after: null,
                 before: null,
-                order: ListRequestOrder.Desc,
+                order: ListRequestOrder.Descending,
                 callId: "local-call");
 
             Assert.That(item, Is.Not.Null);

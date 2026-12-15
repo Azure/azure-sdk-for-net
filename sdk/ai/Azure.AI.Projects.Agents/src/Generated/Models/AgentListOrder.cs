@@ -42,7 +42,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentListOrder?(string value) => value == null ? null : new AgentListOrder(value);
+        public static implicit operator AgentListOrder?(string value) => value == null ? (AgentListOrder?)null : new AgentListOrder(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

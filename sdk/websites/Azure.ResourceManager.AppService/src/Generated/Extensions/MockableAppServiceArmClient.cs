@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.AppService;
@@ -52,33 +53,61 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="AppServiceEnvironmentAddressResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="AppServiceEnvironmentAddressResource"/> object. </returns>
         public virtual AppServiceEnvironmentAddressResource GetAppServiceEnvironmentAddressResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AppServiceEnvironmentAddressResource.ResourceType && !string.Equals(id.Name, "virtualip", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "virtualip"), nameof(id));
+            }
             return new AppServiceEnvironmentAddressResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CustomDnsSuffixConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CustomDnsSuffixConfigurationResource"/> object. </returns>
         public virtual CustomDnsSuffixConfigurationResource GetCustomDnsSuffixConfigurationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == CustomDnsSuffixConfigurationResource.ResourceType && !string.Equals(id.Name, "customdnssuffix", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "customdnssuffix"), nameof(id));
+            }
             return new CustomDnsSuffixConfigurationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="AseV3NetworkingConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="AseV3NetworkingConfigurationResource"/> object. </returns>
         public virtual AseV3NetworkingConfigurationResource GetAseV3NetworkingConfigurationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AseV3NetworkingConfigurationResource.ResourceType && !string.Equals(id.Name, "networking", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "networking"), nameof(id));
+            }
             return new AseV3NetworkingConfigurationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HostingEnvironmentMultiRolePoolResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HostingEnvironmentMultiRolePoolResource"/> object. </returns>
         public virtual HostingEnvironmentMultiRolePoolResource GetHostingEnvironmentMultiRolePoolResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HostingEnvironmentMultiRolePoolResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HostingEnvironmentMultiRolePoolResource(Client, id);
         }
 
@@ -156,9 +185,16 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="HybridConnectionLimitResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HybridConnectionLimitResource"/> object. </returns>
         public virtual HybridConnectionLimitResource GetHybridConnectionLimitResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HybridConnectionLimitResource.ResourceType && !string.Equals(id.Name, "limit", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "limit"), nameof(id));
+            }
             return new HybridConnectionLimitResource(Client, id);
         }
 
@@ -340,17 +376,31 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="WebSiteResourceHealthMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteResourceHealthMetadataResource"/> object. </returns>
         public virtual WebSiteResourceHealthMetadataResource GetWebSiteResourceHealthMetadataResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteResourceHealthMetadataResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new WebSiteResourceHealthMetadataResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteSlotResourceHealthMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSlotResourceHealthMetadataResource"/> object. </returns>
         public virtual WebSiteSlotResourceHealthMetadataResource GetWebSiteSlotResourceHealthMetadataResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSlotResourceHealthMetadataResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new WebSiteSlotResourceHealthMetadataResource(Client, id);
         }
 
@@ -364,9 +414,16 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="PublishingUserResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="PublishingUserResource"/> object. </returns>
         public virtual PublishingUserResource GetPublishingUserResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == PublishingUserResource.ResourceType && !string.Equals(id.Name, "web", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "web"), nameof(id));
+            }
             return new PublishingUserResource(Client, id);
         }
 
@@ -484,49 +541,91 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="WebSiteFtpPublishingCredentialsPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteFtpPublishingCredentialsPolicyResource"/> object. </returns>
         public virtual WebSiteFtpPublishingCredentialsPolicyResource GetWebSiteFtpPublishingCredentialsPolicyResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteFtpPublishingCredentialsPolicyResource.ResourceType && !string.Equals(id.Name, "ftp", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "ftp"), nameof(id));
+            }
             return new WebSiteFtpPublishingCredentialsPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ScmSiteBasicPublishingCredentialsPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ScmSiteBasicPublishingCredentialsPolicyResource"/> object. </returns>
         public virtual ScmSiteBasicPublishingCredentialsPolicyResource GetScmSiteBasicPublishingCredentialsPolicyResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ScmSiteBasicPublishingCredentialsPolicyResource.ResourceType && !string.Equals(id.Name, "scm", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "scm"), nameof(id));
+            }
             return new ScmSiteBasicPublishingCredentialsPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteSlotFtpPublishingCredentialsPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSlotFtpPublishingCredentialsPolicyResource"/> object. </returns>
         public virtual WebSiteSlotFtpPublishingCredentialsPolicyResource GetWebSiteSlotFtpPublishingCredentialsPolicyResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSlotFtpPublishingCredentialsPolicyResource.ResourceType && !string.Equals(id.Name, "ftp", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "ftp"), nameof(id));
+            }
             return new WebSiteSlotFtpPublishingCredentialsPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ScmSiteSlotBasicPublishingCredentialsPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ScmSiteSlotBasicPublishingCredentialsPolicyResource"/> object. </returns>
         public virtual ScmSiteSlotBasicPublishingCredentialsPolicyResource GetScmSiteSlotBasicPublishingCredentialsPolicyResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ScmSiteSlotBasicPublishingCredentialsPolicyResource.ResourceType && !string.Equals(id.Name, "scm", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "scm"), nameof(id));
+            }
             return new ScmSiteSlotBasicPublishingCredentialsPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteAuthSettingsV2Resource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteAuthSettingsV2Resource"/> object. </returns>
         public virtual WebSiteAuthSettingsV2Resource GetWebSiteAuthSettingsV2Resource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteAuthSettingsV2Resource.ResourceType && !string.Equals(id.Name, "authsettingsV2", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "authsettingsV2"), nameof(id));
+            }
             return new WebSiteAuthSettingsV2Resource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteSlotAuthSettingsV2Resource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSlotAuthSettingsV2Resource"/> object. </returns>
         public virtual WebSiteSlotAuthSettingsV2Resource GetWebSiteSlotAuthSettingsV2Resource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSlotAuthSettingsV2Resource.ResourceType && !string.Equals(id.Name, "authsettingsV2", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "authsettingsV2"), nameof(id));
+            }
             return new WebSiteSlotAuthSettingsV2Resource(Client, id);
         }
 
@@ -564,33 +663,61 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="LogsSiteConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="LogsSiteConfigResource"/> object. </returns>
         public virtual LogsSiteConfigResource GetLogsSiteConfigResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == LogsSiteConfigResource.ResourceType && !string.Equals(id.Name, "logs", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "logs"), nameof(id));
+            }
             return new LogsSiteConfigResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="LogsSiteSlotConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="LogsSiteSlotConfigResource"/> object. </returns>
         public virtual LogsSiteSlotConfigResource GetLogsSiteSlotConfigResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == LogsSiteSlotConfigResource.ResourceType && !string.Equals(id.Name, "logs", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "logs"), nameof(id));
+            }
             return new LogsSiteSlotConfigResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SlotConfigNamesResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SlotConfigNamesResource"/> object. </returns>
         public virtual SlotConfigNamesResource GetSlotConfigNamesResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SlotConfigNamesResource.ResourceType && !string.Equals(id.Name, "slotConfigNames", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "slotConfigNames"), nameof(id));
+            }
             return new SlotConfigNamesResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteConfigResource"/> object. </returns>
         public virtual WebSiteConfigResource GetWebSiteConfigResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteConfigResource.ResourceType && !string.Equals(id.Name, "web", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "web"), nameof(id));
+            }
             return new WebSiteConfigResource(Client, id);
         }
 
@@ -604,9 +731,16 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="WebSiteSlotConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSlotConfigResource"/> object. </returns>
         public virtual WebSiteSlotConfigResource GetWebSiteSlotConfigResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSlotConfigResource.ResourceType && !string.Equals(id.Name, "web", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "web"), nameof(id));
+            }
             return new WebSiteSlotConfigResource(Client, id);
         }
 
@@ -684,33 +818,61 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="SiteExtensionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteExtensionResource"/> object. </returns>
         public virtual SiteExtensionResource GetSiteExtensionResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteExtensionResource.ResourceType && !string.Equals(id.Name, "MSDeploy", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "MSDeploy"), nameof(id));
+            }
             return new SiteExtensionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SiteInstanceExtensionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteInstanceExtensionResource"/> object. </returns>
         public virtual SiteInstanceExtensionResource GetSiteInstanceExtensionResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteInstanceExtensionResource.ResourceType && !string.Equals(id.Name, "MSDeploy", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "MSDeploy"), nameof(id));
+            }
             return new SiteInstanceExtensionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SiteSlotExtensionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteSlotExtensionResource"/> object. </returns>
         public virtual SiteSlotExtensionResource GetSiteSlotExtensionResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteSlotExtensionResource.ResourceType && !string.Equals(id.Name, "MSDeploy", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "MSDeploy"), nameof(id));
+            }
             return new SiteSlotExtensionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SiteSlotInstanceExtensionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteSlotInstanceExtensionResource"/> object. </returns>
         public virtual SiteSlotInstanceExtensionResource GetSiteSlotInstanceExtensionResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteSlotInstanceExtensionResource.ResourceType && !string.Equals(id.Name, "MSDeploy", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "MSDeploy"), nameof(id));
+            }
             return new SiteSlotInstanceExtensionResource(Client, id);
         }
 
@@ -844,33 +1006,61 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="SiteMigrateMySqlStatusResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteMigrateMySqlStatusResource"/> object. </returns>
         public virtual SiteMigrateMySqlStatusResource GetSiteMigrateMySqlStatusResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteMigrateMySqlStatusResource.ResourceType && !string.Equals(id.Name, "status", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "status"), nameof(id));
+            }
             return new SiteMigrateMySqlStatusResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="MigrateMySqlStatusResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MigrateMySqlStatusResource"/> object. </returns>
         public virtual MigrateMySqlStatusResource GetMigrateMySqlStatusResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MigrateMySqlStatusResource.ResourceType && !string.Equals(id.Name, "status", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "status"), nameof(id));
+            }
             return new MigrateMySqlStatusResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SiteNetworkConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteNetworkConfigResource"/> object. </returns>
         public virtual SiteNetworkConfigResource GetSiteNetworkConfigResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteNetworkConfigResource.ResourceType && !string.Equals(id.Name, "virtualNetwork", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "virtualNetwork"), nameof(id));
+            }
             return new SiteNetworkConfigResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SiteSlotNetworkConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SiteSlotNetworkConfigResource"/> object. </returns>
         public virtual SiteSlotNetworkConfigResource GetSiteSlotNetworkConfigResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SiteSlotNetworkConfigResource.ResourceType && !string.Equals(id.Name, "virtualNetwork", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "virtualNetwork"), nameof(id));
+            }
             return new SiteSlotNetworkConfigResource(Client, id);
         }
 
@@ -908,17 +1098,31 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="WebSitePrivateAccessResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSitePrivateAccessResource"/> object. </returns>
         public virtual WebSitePrivateAccessResource GetWebSitePrivateAccessResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSitePrivateAccessResource.ResourceType && !string.Equals(id.Name, "virtualNetworks", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "virtualNetworks"), nameof(id));
+            }
             return new WebSitePrivateAccessResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteSlotPrivateAccessResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSlotPrivateAccessResource"/> object. </returns>
         public virtual WebSiteSlotPrivateAccessResource GetWebSiteSlotPrivateAccessResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSlotPrivateAccessResource.ResourceType && !string.Equals(id.Name, "virtualNetworks", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "virtualNetworks"), nameof(id));
+            }
             return new WebSiteSlotPrivateAccessResource(Client, id);
         }
 
@@ -972,17 +1176,31 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         /// <summary> Gets an object representing a <see cref="WebSiteSlotSourceControlResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSlotSourceControlResource"/> object. </returns>
         public virtual WebSiteSlotSourceControlResource GetWebSiteSlotSourceControlResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSlotSourceControlResource.ResourceType && !string.Equals(id.Name, "web", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "web"), nameof(id));
+            }
             return new WebSiteSlotSourceControlResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="WebSiteSourceControlResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="WebSiteSourceControlResource"/> object. </returns>
         public virtual WebSiteSourceControlResource GetWebSiteSourceControlResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == WebSiteSourceControlResource.ResourceType && !string.Equals(id.Name, "web", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "web"), nameof(id));
+            }
             return new WebSiteSourceControlResource(Client, id);
         }
 

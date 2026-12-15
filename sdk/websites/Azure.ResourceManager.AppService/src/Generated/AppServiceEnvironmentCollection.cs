@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentDataAsyncCollectionResultOfT(_appServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServiceEnvironmentCollection.GetAll"), data => new AppServiceEnvironmentResource(Client, data));
+            return new AsyncPageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentResources.GetByResourceGroupAsyncCollectionResultOfT(_appServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServiceEnvironmentCollection.GetAll"), data => new AppServiceEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentDataCollectionResultOfT(_appServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServiceEnvironmentCollection.GetAll"), data => new AppServiceEnvironmentResource(Client, data));
+            return new PageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentResources.GetByResourceGroupCollectionResultOfT(_appServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServiceEnvironmentCollection.GetAll"), data => new AppServiceEnvironmentResource(Client, data));
         }
 
         /// <summary>

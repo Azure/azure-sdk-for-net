@@ -45,6 +45,7 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        // The stable service API omits this field; retain the GA property without sending it on the wire.
         /// <summary> Language supported for volume. </summary>
         public NetAppVolumeLanguage? Language
         {
@@ -59,6 +60,7 @@ namespace Azure.ResourceManager.NetApp
             set => _ldapServerType = value;
         }
 
+        // The stable service API omits this field; retain the GA property without sending it on the wire.
         /// <summary> Specifies whether volume is a Large Volume or Regular Volume. </summary>
         public LargeVolumeType? LargeVolumeType
         {

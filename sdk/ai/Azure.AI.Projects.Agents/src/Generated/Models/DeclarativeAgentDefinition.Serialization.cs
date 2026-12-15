@@ -141,6 +141,11 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ResponseTool item in Tools)
                 {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();

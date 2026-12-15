@@ -463,9 +463,16 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         /// <summary> Gets an object representing a <see cref="MdeOnboardingDataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MdeOnboardingDataResource"/> object. </returns>
         public virtual MdeOnboardingDataResource GetMdeOnboardingDataResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MdeOnboardingDataResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new MdeOnboardingDataResource(Client, id);
         }
 
@@ -587,9 +594,16 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         /// <summary> Gets an object representing a <see cref="DevOpsConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DevOpsConfigurationResource"/> object. </returns>
         public virtual DevOpsConfigurationResource GetDevOpsConfigurationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DevOpsConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DevOpsConfigurationResource(Client, id);
         }
 
@@ -983,9 +997,16 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         /// <summary> Gets an object representing a <see cref="AdvancedThreatProtectionSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="AdvancedThreatProtectionSettingResource"/> object. </returns>
         public virtual AdvancedThreatProtectionSettingResource GetAdvancedThreatProtectionSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AdvancedThreatProtectionSettingResource.ResourceType && !string.Equals(id.Name, "current", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "current"), nameof(id));
+            }
             return new AdvancedThreatProtectionSettingResource(Client, id);
         }
 
@@ -1035,9 +1056,16 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         /// <summary> Gets an object representing a <see cref="IotSecuritySolutionAnalyticsModelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="IotSecuritySolutionAnalyticsModelResource"/> object. </returns>
         public virtual IotSecuritySolutionAnalyticsModelResource GetIotSecuritySolutionAnalyticsModelResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == IotSecuritySolutionAnalyticsModelResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new IotSecuritySolutionAnalyticsModelResource(Client, id);
         }
 
@@ -1115,9 +1143,16 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         /// <summary> Gets an object representing a <see cref="ServerVulnerabilityAssessmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ServerVulnerabilityAssessmentResource"/> object. </returns>
         public virtual ServerVulnerabilityAssessmentResource GetServerVulnerabilityAssessmentResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ServerVulnerabilityAssessmentResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ServerVulnerabilityAssessmentResource(Client, id);
         }
 
@@ -1131,17 +1166,31 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
 
         /// <summary> Gets an object representing a <see cref="SensitivitySettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SensitivitySettingResource"/> object. </returns>
         public virtual SensitivitySettingResource GetSensitivitySettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SensitivitySettingResource.ResourceType && !string.Equals(id.Name, "current", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "current"), nameof(id));
+            }
             return new SensitivitySettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SqlVulnerabilityAssessmentSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SqlVulnerabilityAssessmentSettingsResource"/> object. </returns>
         public virtual SqlVulnerabilityAssessmentSettingsResource GetSqlVulnerabilityAssessmentSettingsResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SqlVulnerabilityAssessmentSettingsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new SqlVulnerabilityAssessmentSettingsResource(Client, id);
         }
 
@@ -1368,7 +1417,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SecuritySubAssessmentDataAsync0CollectionResultOfT(SubAssessmentsRestClient, scope.ToString(), context, "MockableSecurityCenterArmClient.ListAll"), data => new SecuritySubAssessmentResource(Client, data));
+            return new AsyncPageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SubAssessments.ListAllAsyncCollectionResultOfT(SubAssessmentsRestClient, scope.ToString(), context, "MockableSecurityCenterArmClient.ListAll"), data => new SecuritySubAssessmentResource(Client, data));
         }
 
         /// <summary>
@@ -1400,7 +1449,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SecuritySubAssessmentData0CollectionResultOfT(SubAssessmentsRestClient, scope.ToString(), context, "MockableSecurityCenterArmClient.ListAll"), data => new SecuritySubAssessmentResource(Client, data));
+            return new PageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SubAssessments.ListAllCollectionResultOfT(SubAssessmentsRestClient, scope.ToString(), context, "MockableSecurityCenterArmClient.ListAll"), data => new SecuritySubAssessmentResource(Client, data));
         }
     }
 }

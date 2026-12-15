@@ -136,9 +136,16 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
 
         /// <summary> Gets an object representing a <see cref="MaxMonthlyVirtualUserHoursResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MaxMonthlyVirtualUserHoursResource"/> object. </returns>
         public virtual MaxMonthlyVirtualUserHoursResource GetMaxMonthlyVirtualUserHoursResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MaxMonthlyVirtualUserHoursResource.ResourceType && !string.Equals(id.Name, "maxMonthlyVirtualUserHours", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "maxMonthlyVirtualUserHours"), nameof(id));
+            }
             return new MaxMonthlyVirtualUserHoursResource(Client, id);
         }
     }

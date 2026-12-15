@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Converts a string to a <see cref="ServiceFabricManagedClusterOperationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ServiceFabricManagedClusterOperationStatus?(string value) => value == null ? null : new ServiceFabricManagedClusterOperationStatus(value);
+        public static implicit operator ServiceFabricManagedClusterOperationStatus?(string value) => value == null ? (ServiceFabricManagedClusterOperationStatus?)null : new ServiceFabricManagedClusterOperationStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

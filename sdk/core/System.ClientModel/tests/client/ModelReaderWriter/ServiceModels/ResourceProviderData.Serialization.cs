@@ -61,7 +61,7 @@ namespace System.ClientModel.Tests.Client.Models.ResourceManager.Resources
                     List<ProviderResourceType> array = new List<ProviderResourceType>();
                     foreach (var item in property.Value.EnumerateArray())
                     {
-                        array.Add(ProviderResourceType.DeserializeProviderResourceType(item, options));
+                        array.Add(ModelReaderWriter.Read<ProviderResourceType>(BinaryData.FromString(item.GetRawText()), options));
                     }
                     resourceTypes = array;
                     continue;
@@ -113,7 +113,7 @@ namespace System.ClientModel.Tests.Client.Models.ResourceManager.Resources
                 writer.WriteStartArray();
                 foreach (var item in ResourceTypes)
                 {
-                    writer.WriteObjectValue(item);
+                    writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }

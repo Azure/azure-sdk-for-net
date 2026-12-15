@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<InboundNatRuleData, InboundNatRuleResource>(new InboundNatRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<InboundNatRuleData, InboundNatRuleResource>(new InboundNatRules.GetAllAsyncCollectionResultOfT(
                 _inboundNatRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<InboundNatRuleData, InboundNatRuleResource>(new InboundNatRuleDataCollectionResultOfT(
+            return new PageableWrapper<InboundNatRuleData, InboundNatRuleResource>(new InboundNatRules.GetAllCollectionResultOfT(
                 _inboundNatRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

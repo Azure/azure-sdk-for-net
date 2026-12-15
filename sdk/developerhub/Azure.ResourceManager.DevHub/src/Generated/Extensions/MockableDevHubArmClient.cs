@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.DevHub;
@@ -28,9 +29,16 @@ namespace Azure.ResourceManager.DevHub.Mocking
 
         /// <summary> Gets an object representing a <see cref="GitHubOAuthResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="GitHubOAuthResponseResource"/> object. </returns>
         public virtual GitHubOAuthResponseResource GetGitHubOAuthResponseResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == GitHubOAuthResponseResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new GitHubOAuthResponseResource(Client, id);
         }
 
@@ -52,9 +60,16 @@ namespace Azure.ResourceManager.DevHub.Mocking
 
         /// <summary> Gets an object representing a <see cref="AdoOAuthResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="AdoOAuthResponseResource"/> object. </returns>
         public virtual AdoOAuthResponseResource GetAdoOAuthResponseResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AdoOAuthResponseResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new AdoOAuthResponseResource(Client, id);
         }
 

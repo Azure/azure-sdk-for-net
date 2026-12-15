@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerAppConnectedEnvironmentData, ContainerAppConnectedEnvironmentResource>(new ContainerAppConnectedEnvironmentDataAsyncCollectionResultOfT(_connectedEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerAppConnectedEnvironmentCollection.GetAll"), data => new ContainerAppConnectedEnvironmentResource(Client, data));
+            return new AsyncPageableWrapper<ContainerAppConnectedEnvironmentData, ContainerAppConnectedEnvironmentResource>(new ConnectedEnvironments.GetByResourceGroupAsyncCollectionResultOfT(_connectedEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerAppConnectedEnvironmentCollection.GetAll"), data => new ContainerAppConnectedEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerAppConnectedEnvironmentData, ContainerAppConnectedEnvironmentResource>(new ContainerAppConnectedEnvironmentDataCollectionResultOfT(_connectedEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerAppConnectedEnvironmentCollection.GetAll"), data => new ContainerAppConnectedEnvironmentResource(Client, data));
+            return new PageableWrapper<ContainerAppConnectedEnvironmentData, ContainerAppConnectedEnvironmentResource>(new ConnectedEnvironments.GetByResourceGroupCollectionResultOfT(_connectedEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ContainerAppConnectedEnvironmentCollection.GetAll"), data => new ContainerAppConnectedEnvironmentResource(Client, data));
         }
 
         /// <summary>
