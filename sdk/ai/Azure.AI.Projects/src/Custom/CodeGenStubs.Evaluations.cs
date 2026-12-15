@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("PagedRedTeam")] internal partial class PagedRedTeam { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectInsight")] public partial class ProjectInsight { }
-[CodeGenType("PagedSchedule")] internal partial class PagedSchedule { }
+[CodeGenType("PagedProjectsSchedule")] internal partial class PagedProjectsSchedule { }
 [CodeGenType("PagedScheduleRun")] internal partial class PagedScheduleRun { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectsInsight")] public partial class ProjectsInsight { }
