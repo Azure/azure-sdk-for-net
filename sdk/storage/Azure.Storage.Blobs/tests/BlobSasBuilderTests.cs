@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
 using System.Net;
@@ -173,6 +174,98 @@ namespace Azure.Storage.Blobs.Test
             string utcSas = builder.ToSasQueryParameters(utcKey, "account").ToString();
 
             Assert.AreEqual(utcSas, nonUtcSas);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential),
+                new InvalidOperationException("BlobSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential, out _),
+                new InvalidOperationException("BlobSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_EmptyRequestHeadersAndQueryParametersAreIgnored()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DateTimeOffset expiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+            BlobSasBuilder baselineBuilder = new BlobSasBuilder(BlobSasPermissions.Read, expiresOn)
+            {
+                BlobContainerName = "container",
+                BlobName = "blob"
+            };
+            BlobSasBuilder emptyBuilder = new BlobSasBuilder(BlobSasPermissions.Read, expiresOn)
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestHeaders = new Dictionary<string, string>(),
+                RequestQueryParameters = new Dictionary<string, string>()
+            };
+
+            string baselineSas = baselineBuilder.ToSasQueryParameters(credential, out string baselineStringToSign).ToString();
+            string emptySas = emptyBuilder.ToSasQueryParameters(credential, out string emptyStringToSign).ToString();
+
+            Assert.AreEqual(baselineStringToSign, emptyStringToSign);
+            Assert.AreEqual(baselineSas, emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestHeaders}=", emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestQueryParameters}=", emptySas);
+        }
+
+        [Test]
+        public void GenerateSasUri_Blob_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobClient blobClient = new BlobClient(new Uri("https://account.blob.core.windows.net/container/blob"), credential);
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                BlobName = "blob",
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => blobClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("BlobSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void GenerateSasUri_Container_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            BlobContainerClient containerClient = new BlobContainerClient(new Uri("https://account.blob.core.windows.net/container"), credential);
+            BlobSasBuilder sasBuilder = new BlobSasBuilder(BlobContainerSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                BlobContainerName = "container",
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => containerClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("BlobSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
         }
 
         [RecordedTest]

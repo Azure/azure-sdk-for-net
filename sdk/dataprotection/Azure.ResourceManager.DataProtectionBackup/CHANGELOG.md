@@ -1,14 +1,14 @@
 # Release History
 
-## 1.11.0-beta.1 (Unreleased)
+## 1.11.0-beta.1 (2026-12-14)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Added cross-tenant vault mapping and restore operations for API version `2026-08-31-preview`.
 
 ### Other Changes
+
+- Upgraded the default service API version from `2026-07-01` to `2026-08-31-preview`.
 
 ## 1.10.0 (2026-12-01)
 
