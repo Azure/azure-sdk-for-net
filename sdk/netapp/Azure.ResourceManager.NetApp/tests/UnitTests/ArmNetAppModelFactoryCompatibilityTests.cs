@@ -197,6 +197,20 @@ namespace Azure.ResourceManager.NetApp.Tests
             Assert.That(policy.ProvisioningState, Is.EqualTo(new NetAppProvisioningState("Succeeded")));
         }
 
+        [TestCase(null, null)]
+        [TestCase("https://example.vault.azure.net", null)]
+        [TestCase(null, "secret")]
+        [TestCase("https://example.vault.azure.net", "secret")]
+        public void SecretPasswordKeyVaultConstructorPreservesNullableArguments(string keyVaultUri, string secretName)
+        {
+            Uri uri = keyVaultUri is null ? null : new Uri(keyVaultUri);
+
+            var properties = new NetAppSecretPasswordKeyVaultPatchProperties(uri, secretName);
+
+            Assert.That(properties.KeyVaultUri, Is.EqualTo(uri));
+            Assert.That(properties.SecretName, Is.EqualTo(secretName));
+        }
+
         [Test]
         public void SecretPasswordFactoriesPreserveArguments()
         {
