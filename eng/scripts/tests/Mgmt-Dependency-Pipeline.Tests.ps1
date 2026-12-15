@@ -324,6 +324,7 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         $older = '1.0.0-alpha.20261116.3'
         $newer = '1.0.0-alpha.20261117.1'
         $files = @{
+            'global.json' = '{}'
             'eng/packages/http-client-csharp/package.json' = '{"version":"1.0.0","dependencies":{"@typespec/http-client-csharp":"1.0.0-alpha.1"}}'
             'eng/packages/http-client-csharp-mgmt/package.json' = "{`"version`":`"1.0.0`",`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$newer`"}}"
             'eng/packages/http-client-csharp-provisioning/package.json' = '{"version":"1.0.0","dependencies":{"@azure-typespec/http-client-csharp-mgmt":"1.0.0-alpha.1"}}'
@@ -350,8 +351,8 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         $paths = $mgmtCi.extends.parameters.SparseCheckoutPaths
         $patterns = $checkoutStep['${{ if ne(length(parameters.SparseCheckoutPaths), 0) }}'].sparseCheckoutPatterns
         $patterns = $patterns.Replace('${{ join('' '', parameters.SparseCheckoutPaths) }}', ($paths -join ' ')).Trim() -split '\s+'
-        git -C $checkout sparse-checkout set --no-cone @patterns
-        $LASTEXITCODE | Should -Be 0
+        $patterns | git -C $checkout sparse-checkout set --no-cone --stdin
+        if ($LASTEXITCODE -ne 0) { throw "git sparse-checkout set failed with exit code $LASTEXITCODE" }
         git -C $checkout checkout main 2>&1 | Out-Null
         $LASTEXITCODE | Should -Be 0
 
@@ -362,6 +363,7 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
         Push-Location $checkout
         try {
+            Test-Path (Join-Path $checkout 'global.json') | Should -BeTrue
             Test-Path (Join-Path $checkout 'doc' 'GeneratorVersions' 'Emitter_Version_Dashboard.ps1') | Should -BeTrue
             $output = & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-String
             $LASTEXITCODE | Should -Not -Be 0
