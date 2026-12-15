@@ -38,7 +38,7 @@ public class BasicEventGridTests
         await using Trycep test = CreatePartnerEventSubscriptionTest();
         test.Compare(
             """
-            resource subscription 'Microsoft.EventGrid/eventSubscriptions@2025-11-15-preview' = {
+            resource subscription 'Microsoft.EventGrid/eventSubscriptions@2026-06-15-preview' = {
               name: take('subscription${uniqueString(resourceGroup().id)}', 24)
               properties: {
                 destination: {
