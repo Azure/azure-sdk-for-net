@@ -41,6 +41,6 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <summary> The object type. </summary>
-        internal VectorStoreChunkingStrategyResponseType Type { get; set; }
+        public VectorStoreChunkingStrategyResponseType Type { get; internal set; }
     }
 }
