@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CloudHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthModelData, HealthModelResource>(new HealthModelDataAsyncCollectionResultOfT(_healthModelsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HealthModelCollection.GetAll"), data => new HealthModelResource(Client, data));
+            return new AsyncPageableWrapper<HealthModelData, HealthModelResource>(new HealthModels.GetByResourceGroupAsyncCollectionResultOfT(_healthModelsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HealthModelCollection.GetAll"), data => new HealthModelResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CloudHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthModelData, HealthModelResource>(new HealthModelDataCollectionResultOfT(_healthModelsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HealthModelCollection.GetAll"), data => new HealthModelResource(Client, data));
+            return new PageableWrapper<HealthModelData, HealthModelResource>(new HealthModels.GetByResourceGroupCollectionResultOfT(_healthModelsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HealthModelCollection.GetAll"), data => new HealthModelResource(Client, data));
         }
 
         /// <summary>

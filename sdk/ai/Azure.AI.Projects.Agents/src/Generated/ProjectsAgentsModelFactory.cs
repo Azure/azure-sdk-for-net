@@ -259,7 +259,7 @@ namespace Azure.AI.Projects.Agents
             exportedDataTypes ??= new ChangeTrackingList<ExportedDataTypes>();
 
             return new OtlpTelemetryEndpoint(
-                TelemetryEndpointKind.OTLP,
+                TelemetryEndpointKind.Otlp,
                 exportedDataTypes.ToList(),
                 authentication,
                 additionalBinaryDataProperties: null,
@@ -1566,7 +1566,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> A new <see cref="Agents.VersionReferenceIndicator"/> instance for mocking. </returns>
         public static VersionReferenceIndicator VersionReferenceIndicator(string agentVersion = default)
         {
-            return new VersionReferenceIndicator(VersionIndicatorType.VersionRef, additionalBinaryDataProperties: null, agentVersion);
+            return new VersionReferenceIndicator(VersionIndicatorType.VersionReference, additionalBinaryDataProperties: null, agentVersion);
         }
 
         /// <summary> An agent session providing a long-lived compute sandbox for hosted agent invocations. </summary>
@@ -2500,7 +2500,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> An automatically provisioned container environment for a shell tool stored in a toolbox. </summary>
         /// <param name="fileIds"> An optional list of uploaded files to make available to your code. </param>
         /// <param name="memoryLimit"></param>
-        /// <param name="skills"> An optional list of skills referenced by id or inline data. </param>
+        /// <param name="skills"> An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks. Skill references do not count toward these limits. </param>
         /// <param name="networkPolicy"> The network access policy for the container. When omitted, the service defaults to disabled outbound network access. </param>
         /// <returns> A new <see cref="Agents.ToolboxShellContainerAutoEnvironment"/> instance for mocking. </returns>
         [Experimental("AAIP002")]

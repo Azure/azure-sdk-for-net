@@ -44,6 +44,7 @@ namespace Azure.ResourceManager.ResourceHealth
     [ModelReaderWriterBuildable(typeof(ResourceHealthEventLink))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthEventLinkDisplayText))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthEventListResult))]
+    [ModelReaderWriterBuildable(typeof(ResourceHealthEventOperationLink))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthEventRecommendedActions))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthEventRecommendedActionsItem))]
     [ModelReaderWriterBuildable(typeof(ResourceHealthEventResource))]

@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CreditData, CreditResource>(new CreditDataAsyncCollectionResultOfT(_creditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CreditCollection.GetAll"), data => new CreditResource(Client, data));
+            return new AsyncPageableWrapper<CreditData, CreditResource>(new Credits.GetByResourceGroupAsyncCollectionResultOfT(_creditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CreditCollection.GetAll"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CreditData, CreditResource>(new CreditDataCollectionResultOfT(_creditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CreditCollection.GetAll"), data => new CreditResource(Client, data));
+            return new PageableWrapper<CreditData, CreditResource>(new Credits.GetByResourceGroupCollectionResultOfT(_creditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CreditCollection.GetAll"), data => new CreditResource(Client, data));
         }
 
         /// <summary>

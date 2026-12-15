@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleGIVersionData, OracleGIVersionResource>(new OracleGIVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OracleGIVersionData, OracleGIVersionResource>(new GiVersions.GetByLocationAsyncCollectionResultOfT(
                 _giVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleGIVersionData, OracleGIVersionResource>(new OracleGIVersionDataCollectionResultOfT(
+            return new PageableWrapper<OracleGIVersionData, OracleGIVersionResource>(new GiVersions.GetByLocationCollectionResultOfT(
                 _giVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,

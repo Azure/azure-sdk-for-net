@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.EventGrid
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
             return new AsyncPageableWrapper<global::Azure.ResourceManager.EventGrid.Models.EventGridPrivateLinkResource, EventGridDomainPrivateLinkResource>(
-                new PrivateLinkResourcesGetByResourceAsyncCollectionResultOfT(
+                new PrivateLinkResources.GetByResourceAsyncCollectionResultOfT(
                     _privateLinkResourcesRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.EventGrid
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
             return new PageableWrapper<global::Azure.ResourceManager.EventGrid.Models.EventGridPrivateLinkResource, EventGridDomainPrivateLinkResource>(
-                new PrivateLinkResourcesGetByResourceCollectionResultOfT(
+                new PrivateLinkResources.GetByResourceCollectionResultOfT(
                     _privateLinkResourcesRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,

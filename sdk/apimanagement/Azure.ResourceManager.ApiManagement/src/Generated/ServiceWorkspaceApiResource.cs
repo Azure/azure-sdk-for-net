@@ -449,7 +449,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ApiRevisionContractAsyncCollectionResultOfT(
+            return new WorkspaceApiRevision.GetWorkspaceApiRevisionsByServiceAsyncCollectionResultOfT(
                 _workspaceApiRevisionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -495,7 +495,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ApiRevisionContractCollectionResultOfT(
+            return new WorkspaceApiRevision.GetWorkspaceApiRevisionsByServiceCollectionResultOfT(
                 _workspaceApiRevisionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

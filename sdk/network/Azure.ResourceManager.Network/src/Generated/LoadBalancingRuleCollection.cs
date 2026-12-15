@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoadBalancingRuleData, LoadBalancingRuleResource>(new LoadBalancingRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LoadBalancingRuleData, LoadBalancingRuleResource>(new LoadBalancerLoadBalancingRules.GetAllAsyncCollectionResultOfT(
                 _loadBalancerLoadBalancingRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoadBalancingRuleData, LoadBalancingRuleResource>(new LoadBalancingRuleDataCollectionResultOfT(
+            return new PageableWrapper<LoadBalancingRuleData, LoadBalancingRuleResource>(new LoadBalancerLoadBalancingRules.GetAllCollectionResultOfT(
                 _loadBalancerLoadBalancingRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

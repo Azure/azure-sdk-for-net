@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScriptCmdletData, ScriptCmdletResource>(new ScriptCmdletDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ScriptCmdletData, ScriptCmdletResource>(new ScriptCmdlets.GetAllAsyncCollectionResultOfT(
                 _scriptCmdletsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScriptCmdletData, ScriptCmdletResource>(new ScriptCmdletDataCollectionResultOfT(
+            return new PageableWrapper<ScriptCmdletData, ScriptCmdletResource>(new ScriptCmdlets.GetAllCollectionResultOfT(
                 _scriptCmdletsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

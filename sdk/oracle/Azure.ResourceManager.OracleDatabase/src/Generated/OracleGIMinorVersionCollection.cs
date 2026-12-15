@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleGIMinorVersionData, OracleGIMinorVersionResource>(new OracleGIMinorVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OracleGIMinorVersionData, OracleGIMinorVersionResource>(new GiMinorVersions.GetByParentAsyncCollectionResultOfT(
                 _giMinorVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleGIMinorVersionData, OracleGIMinorVersionResource>(new OracleGIMinorVersionDataCollectionResultOfT(
+            return new PageableWrapper<OracleGIMinorVersionData, OracleGIMinorVersionResource>(new GiMinorVersions.GetByParentCollectionResultOfT(
                 _giMinorVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,

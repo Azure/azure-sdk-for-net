@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new LocationBasedBulkCreateCustomDataAsync0CollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
+            return new AsyncPageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new BulkCreateCustom.GetBySubscriptionAsyncCollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
         }
 
         /// <summary>
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new LocationBasedBulkCreateCustomData0CollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
+            return new PageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new BulkCreateCustom.GetBySubscriptionCollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new LocationBasedBulkCreateDataAsync0CollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
+            return new AsyncPageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreate.GetBySubscriptionAsyncCollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
         }
 
         /// <summary>
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new LocationBasedBulkCreateData0CollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
+            return new PageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreate.GetBySubscriptionCollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
         }
 
         /// <summary>

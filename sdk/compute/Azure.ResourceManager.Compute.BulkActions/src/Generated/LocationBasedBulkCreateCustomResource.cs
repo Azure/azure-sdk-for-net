@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeBulkOperationResultAsyncCollectionResultOfT(
+            return new BulkCreateCustom.VirtualMachinesGetOperationStatusAsyncCollectionResultOfT(
                 _bulkCreateCustomRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -263,7 +263,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeBulkOperationResultCollectionResultOfT(
+            return new BulkCreateCustom.VirtualMachinesGetOperationStatusCollectionResultOfT(
                 _bulkCreateCustomRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

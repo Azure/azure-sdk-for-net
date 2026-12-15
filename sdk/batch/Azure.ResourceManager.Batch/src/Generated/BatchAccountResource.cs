@@ -516,7 +516,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new BatchAccountOutboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new BatchAccount.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _batchAccountRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -554,7 +554,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new BatchAccountOutboundEnvironmentEndpointCollectionResultOfT(
+            return new BatchAccount.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _batchAccountRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

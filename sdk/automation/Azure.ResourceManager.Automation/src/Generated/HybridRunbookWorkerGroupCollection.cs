@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridRunbookWorkerGroupData, HybridRunbookWorkerGroupResource>(new HybridRunbookWorkerGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HybridRunbookWorkerGroupData, HybridRunbookWorkerGroupResource>(new HybridRunbookWorkerGroup.GetByAutomationAccountAsyncCollectionResultOfT(
                 _hybridRunbookWorkerGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridRunbookWorkerGroupData, HybridRunbookWorkerGroupResource>(new HybridRunbookWorkerGroupDataCollectionResultOfT(
+            return new PageableWrapper<HybridRunbookWorkerGroupData, HybridRunbookWorkerGroupResource>(new HybridRunbookWorkerGroup.GetByAutomationAccountCollectionResultOfT(
                 _hybridRunbookWorkerGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceBusDisasterRecoveryData, ServiceBusDisasterRecoveryResource>(new ServiceBusDisasterRecoveryDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceBusDisasterRecoveryData, ServiceBusDisasterRecoveryResource>(new DisasterRecoveryConfigs.GetAllAsyncCollectionResultOfT(
                 _disasterRecoveryConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceBusDisasterRecoveryData, ServiceBusDisasterRecoveryResource>(new ServiceBusDisasterRecoveryDataCollectionResultOfT(
+            return new PageableWrapper<ServiceBusDisasterRecoveryData, ServiceBusDisasterRecoveryResource>(new DisasterRecoveryConfigs.GetAllCollectionResultOfT(
                 _disasterRecoveryConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

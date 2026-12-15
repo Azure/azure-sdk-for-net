@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementLoggerData, ServiceWorkspaceLoggerResource>(new ApiManagementLoggerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementLoggerData, ServiceWorkspaceLoggerResource>(new WorkspaceLogger.GetByWorkspaceAsyncCollectionResultOfT(
                 _workspaceLoggerRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementLoggerData, ServiceWorkspaceLoggerResource>(new ApiManagementLoggerDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementLoggerData, ServiceWorkspaceLoggerResource>(new WorkspaceLogger.GetByWorkspaceCollectionResultOfT(
                 _workspaceLoggerRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

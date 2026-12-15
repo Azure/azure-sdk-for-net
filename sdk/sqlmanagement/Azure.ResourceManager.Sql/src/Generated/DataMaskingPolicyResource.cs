@@ -334,7 +334,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DataMaskingRuleAsyncCollectionResultOfT(
+            return new DataMaskingRules.GetDataMaskingRulesAsyncCollectionResultOfT(
                 _dataMaskingRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -376,7 +376,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DataMaskingRuleCollectionResultOfT(
+            return new DataMaskingRules.GetDataMaskingRulesCollectionResultOfT(
                 _dataMaskingRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
