@@ -14,7 +14,7 @@ namespace Azure.Provisioning.IotHub
     public partial class IotHubFallbackRouteProperties : ProvisionableConstruct
     {
         private BicepValue<string> _name;
-        private BicepValue<IotHubRoutingSource> _source;
+        private BicepValue<FallbackRouteSource> _source;
         private BicepValue<string> _condition;
         private BicepList<string> _endpointNames;
         private BicepValue<bool> _isEnabled;
@@ -40,7 +40,7 @@ namespace Azure.Provisioning.IotHub
         }
 
         /// <summary> Gets or sets the Source. </summary>
-        public BicepValue<IotHubRoutingSource> Source
+        public BicepValue<FallbackRouteSource> Source
         {
             get
             {
@@ -104,7 +104,7 @@ namespace Azure.Provisioning.IotHub
         {
             base.DefineProvisionableProperties();
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" });
-            _source = DefineProperty<IotHubRoutingSource>(nameof(Source), new string[] { "source" }, isRequired: true);
+            _source = DefineProperty<FallbackRouteSource>(nameof(Source), new string[] { "source" }, isRequired: true);
             _condition = DefineProperty<string>(nameof(Condition), new string[] { "condition" });
             _endpointNames = DefineListProperty<string>(nameof(EndpointNames), new string[] { "endpointNames" }, isRequired: true);
             _isEnabled = DefineProperty<bool>(nameof(IsEnabled), new string[] { "isEnabled" }, isRequired: true);
