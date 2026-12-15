@@ -39,11 +39,11 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="resourceGraph"> ARG query and other details to create workloads within a wave. </param>
         /// <param name="status"> The status of the wave. </param>
         /// <param name="plannedStartsOn"> Planned start date of the wave. </param>
-        /// <param name="plannedCompletedOn"> Planned completion date of the wave. </param>
+        /// <param name="plannedEndsOn"> Planned completion date of the wave. </param>
         /// <param name="actualStartedOn"> Actual start date of the wave. </param>
         /// <param name="stage"> The current stage of the wave. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrateWaveProperties(MigrateProvisioningState? provisioningState, string description, string displayName, Arg resourceGraph, string status, DateTimeOffset plannedStartsOn, DateTimeOffset? plannedCompletedOn, DateTimeOffset? actualStartedOn, string stage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrateWaveProperties(MigrateProvisioningState? provisioningState, string description, string displayName, Arg resourceGraph, string status, DateTimeOffset plannedStartsOn, DateTimeOffset? plannedEndsOn, DateTimeOffset? actualStartedOn, string stage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Description = description;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Migrate.Models
             ResourceGraph = resourceGraph;
             Status = status;
             PlannedStartsOn = plannedStartsOn;
-            PlannedCompletedOn = plannedCompletedOn;
+            PlannedEndsOn = plannedEndsOn;
             ActualStartedOn = actualStartedOn;
             Stage = stage;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public DateTimeOffset PlannedStartsOn { get; set; }
 
         /// <summary> Planned completion date of the wave. </summary>
-        public DateTimeOffset? PlannedCompletedOn { get; set; }
+        public DateTimeOffset? PlannedEndsOn { get; set; }
 
         /// <summary> Actual start date of the wave. </summary>
         public DateTimeOffset? ActualStartedOn { get; }

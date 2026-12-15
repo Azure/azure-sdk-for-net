@@ -108,10 +108,10 @@ namespace Azure.ResourceManager.Migrate.Models
             }
             writer.WritePropertyName("plannedStartDate"u8);
             writer.WriteStringValue(PlannedStartsOn, "O");
-            if (Optional.IsDefined(PlannedCompletedOn))
+            if (Optional.IsDefined(PlannedEndsOn))
             {
                 writer.WritePropertyName("plannedCompletionDate"u8);
-                writer.WriteStringValue(PlannedCompletedOn.Value, "O");
+                writer.WriteStringValue(PlannedEndsOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(ActualStartedOn))
             {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Migrate.Models
             Arg resourceGraph = default;
             string status = default;
             DateTimeOffset plannedStartsOn = default;
-            DateTimeOffset? plannedCompletedOn = default;
+            DateTimeOffset? plannedEndsOn = default;
             DateTimeOffset? actualStartedOn = default;
             string stage = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         continue;
                     }
-                    plannedCompletedOn = prop.Value.GetDateTimeOffset("O");
+                    plannedEndsOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("actualStartDate"u8))
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 resourceGraph,
                 status,
                 plannedStartsOn,
-                plannedCompletedOn,
+                plannedEndsOn,
                 actualStartedOn,
                 stage,
                 additionalBinaryDataProperties);

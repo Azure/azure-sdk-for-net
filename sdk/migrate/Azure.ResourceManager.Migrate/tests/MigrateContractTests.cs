@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.Migrate.Tests
             MigrateWaveProperties properties = new MigrateWaveProperties("Wave 1", "resources | where type =~ 'microsoft.compute/virtualmachines'", plannedStart)
             {
                 Description = "Initial server wave",
-                PlannedCompletedOn = plannedComplete,
+                PlannedEndsOn = plannedComplete,
             };
 
             Assert.That(properties.ResourceGraphQuery, Is.EqualTo("resources | where type =~ 'microsoft.compute/virtualmachines'"));
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.Migrate.Tests
             Assert.That(deserialized.Status, Is.EqualTo("InProgress"));
             Assert.That(deserialized.Stage, Is.EqualTo("Replicate"));
             Assert.That(deserialized.PlannedStartsOn, Is.EqualTo(plannedStart));
-            Assert.That(deserialized.PlannedCompletedOn, Is.EqualTo(plannedComplete));
+            Assert.That(deserialized.PlannedEndsOn, Is.EqualTo(plannedComplete));
             Assert.That(deserialized.ActualStartedOn, Is.EqualTo(DateTimeOffset.Parse("2026-07-02T08:00:00Z")));
 
             MigrateWaveProperties factoryWave = ArmMigrateModelFactory.MigrateWaveProperties(
@@ -276,12 +276,12 @@ namespace Azure.ResourceManager.Migrate.Tests
                 resourceGraphQuery: "resources | take 1",
                 status: "Ready",
                 plannedStartsOn: plannedStart,
-                plannedCompletedOn: plannedComplete,
+                plannedEndsOn: plannedComplete,
                 actualStartedOn: null,
                 stage: "Plan");
 
             Assert.That(factoryWave.ResourceGraphQuery, Is.EqualTo("resources | take 1"));
-            Assert.That(factoryWave.PlannedCompletedOn, Is.EqualTo(plannedComplete));
+            Assert.That(factoryWave.PlannedEndsOn, Is.EqualTo(plannedComplete));
             Assert.That(factoryWave.ActualStartedOn, Is.Null);
         }
 
@@ -476,7 +476,7 @@ namespace Azure.ResourceManager.Migrate.Tests
             {
                 Properties = new MigrateWaveProperties("Wave 1", "resources | limit 10", DateTimeOffset.Parse("2026-07-01T00:00:00Z"))
                 {
-                    PlannedCompletedOn = DateTimeOffset.Parse("2026-07-15T00:00:00Z"),
+                    PlannedEndsOn = DateTimeOffset.Parse("2026-07-15T00:00:00Z"),
                 },
             };
 
