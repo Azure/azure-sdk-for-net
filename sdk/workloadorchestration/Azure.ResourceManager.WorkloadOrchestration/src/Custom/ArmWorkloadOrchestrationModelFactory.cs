@@ -19,12 +19,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     [CodeGenSuppress("BulkPublishTargetDetails", typeof(ResourceIdentifier), typeof(IEnumerable<EdgeSolutionDependencyContent>), typeof(string), typeof(ResourceIdentifier), typeof(string))]
     [CodeGenSuppress("BulkPublishTargetDetails", typeof(ResourceIdentifier), typeof(string))]
+    [CodeGenSuppress("EdgeConfigTemplateVersionProperties", typeof(BinaryData), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     [CodeGenSuppress("EdgeDynamicSchemaProperties", typeof(string), typeof(Nullable<EdgeSchemaConfigurationType>), typeof(Nullable<EdgeSchemaConfigurationModelType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSchemaVersionProperties", typeof(BinaryData), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     [CodeGenSuppress("EdgeSolutionPatchProperties")]
     [CodeGenSuppress("EdgeSolutionProperties", typeof(string), typeof(string), typeof(IEnumerable<AvailableSolutionTemplateVersion>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
-    [CodeGenSuppress("EdgeSolutionTemplateVersionProperties", typeof(string), typeof(IDictionary<string, BinaryData>), typeof(Nullable<SolutionVersionOrchestratorType>), typeof(Nullable<SolutionTemplateVersionInternalState>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSolutionTemplateVersionProperties", typeof(BinaryData), typeof(IDictionary<string, BinaryData>), typeof(Nullable<SolutionVersionOrchestratorType>), typeof(Nullable<SolutionTemplateVersionInternalState>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSolutionTemplateVersionProperties", typeof(string), typeof(IDictionary<string, BinaryData>), typeof(Nullable<SolutionVersionOrchestratorType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     [CodeGenSuppress("EdgeContextProperties", typeof(string), typeof(IEnumerable<ContextCapability>), typeof(IEnumerable<ContextHierarchy>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
-    [CodeGenSuppress("EdgeSolutionVersionProperties", typeof(string), typeof(Nullable<int>), typeof(string), typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(string), typeof(string), typeof(Nullable<SolutionInstanceState>), typeof(SolutionStageMap), typeof(IEnumerable<SolutionStageMap>), typeof(string), typeof(IEnumerable<EdgeSolutionDependency>), typeof(ResponseError), typeof(string), typeof(string), typeof(Nullable<EdgeJobType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSolutionVersionProperties", typeof(string), typeof(Nullable<int>), typeof(string), typeof(BinaryData), typeof(BinaryData), typeof(IDictionary<string, BinaryData>), typeof(string), typeof(string), typeof(Nullable<SolutionInstanceState>), typeof(SolutionStageMap), typeof(IEnumerable<SolutionStageMap>), typeof(string), typeof(IEnumerable<EdgeSolutionDependency>), typeof(ResponseError), typeof(string), typeof(string), typeof(Nullable<EdgeJobType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     [CodeGenSuppress("EdgeSolutionVersionProperties", typeof(string), typeof(Nullable<int>), typeof(string), typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(string), typeof(string), typeof(Nullable<SolutionInstanceState>), typeof(string), typeof(IEnumerable<EdgeSolutionDependency>), typeof(ResponseError), typeof(string), typeof(Nullable<EdgeJobType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     public static partial class ArmWorkloadOrchestrationModelFactory
     {
@@ -66,27 +69,90 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static EdgeSolutionPatchProperties EdgeSolutionPatchProperties()
             => EdgeSolutionPatchProperties(solutionTemplateId: default);
 
-        // Keep the shipped parameters first so positional, named, and null calls retain their source behavior.
+        /// <summary> Creates a new instance of <see cref="Models.EdgeConfigTemplateVersionProperties"/> for mocking. </summary>
+        /// <param name="configurationsData"> Configuration values. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeConfigTemplateVersionProperties"/> instance for mocking. </returns>
+        public static EdgeConfigTemplateVersionProperties EdgeConfigTemplateVersionProperties(
+            BinaryData configurationsData = default,
+            WorkloadOrchestrationProvisioningState? provisioningState = default)
+            => new EdgeConfigTemplateVersionProperties(configurationsData, provisioningState, default);
+
+        // Preserve GA 1.0.1 ModelFactory overload after configurations changed to BinaryData (configurationsData).
+        /// <summary> Config Template Version Properties. </summary>
+        /// <param name="configurations"> Configuration values. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeConfigTemplateVersionProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This method is obsolete and will be removed in a future version. Please use EdgeConfigTemplateVersionProperties(BinaryData, WorkloadOrchestrationProvisioningState?) instead.", false)]
+        public static EdgeConfigTemplateVersionProperties EdgeConfigTemplateVersionProperties(
+            string configurations,
+            WorkloadOrchestrationProvisioningState? provisioningState = default)
+            => EdgeConfigTemplateVersionProperties(BinaryDataStringShim.FromString(configurations), provisioningState);
+
+        /// <summary> Creates a new instance of <see cref="Models.EdgeSchemaVersionProperties"/> for mocking. </summary>
+        /// <param name="valueData"> Value of schema version. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeSchemaVersionProperties"/> instance for mocking. </returns>
+        public static EdgeSchemaVersionProperties EdgeSchemaVersionProperties(
+            BinaryData valueData = default,
+            WorkloadOrchestrationProvisioningState? provisioningState = default)
+            => new EdgeSchemaVersionProperties(valueData, provisioningState, default);
+
+        // Preserve GA 1.0.1 ModelFactory overload after value changed to BinaryData (valueData).
+        /// <summary> Schema Version Properties. </summary>
+        /// <param name="value"> Value of schema version. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeSchemaVersionProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This method is obsolete and will be removed in a future version. Please use EdgeSchemaVersionProperties(BinaryData, WorkloadOrchestrationProvisioningState?) instead.", false)]
+        public static EdgeSchemaVersionProperties EdgeSchemaVersionProperties(
+            string value,
+            WorkloadOrchestrationProvisioningState? provisioningState = default)
+            => EdgeSchemaVersionProperties(BinaryDataStringShim.FromString(value), provisioningState);
+
+        // Keep the shipped parameter order with BinaryData configurationsData and append internalState.
         /// <summary> Creates a new instance of <see cref="Models.EdgeSolutionTemplateVersionProperties"/> for mocking. </summary>
-        /// <param name="configurations"> Config expressions for this solution version. </param>
+        /// <param name="configurationsData"> Config expressions for this solution version. </param>
         /// <param name="specification"> App components spec. </param>
         /// <param name="orchestratorType"> Orchestrator type. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="internalState"> Internal State of resource. </param>
         /// <returns> A new <see cref="Models.EdgeSolutionTemplateVersionProperties"/> instance for mocking. </returns>
         public static EdgeSolutionTemplateVersionProperties EdgeSolutionTemplateVersionProperties(
-            string configurations = default,
+            BinaryData configurationsData = default,
             IDictionary<string, BinaryData> specification = default,
             SolutionVersionOrchestratorType? orchestratorType = default,
             WorkloadOrchestrationProvisioningState? provisioningState = default,
             SolutionTemplateVersionInternalState? internalState = default)
             => new EdgeSolutionTemplateVersionProperties(
-                configurations,
+                configurationsData,
                 specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 orchestratorType,
                 internalState,
                 provisioningState,
                 default);
+
+        // Preserve GA 1.0.1 ModelFactory overload after configurations changed to BinaryData (configurationsData).
+        /// <summary> Solution Template Version Properties. </summary>
+        /// <param name="configurations"> Config expressions for this solution version. </param>
+        /// <param name="specification"> App components spec. </param>
+        /// <param name="orchestratorType"> Orchestrator type. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeSolutionTemplateVersionProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This method is obsolete and will be removed in a future version. Please use EdgeSolutionTemplateVersionProperties(BinaryData, IDictionary<string, BinaryData>, SolutionVersionOrchestratorType?, WorkloadOrchestrationProvisioningState?, SolutionTemplateVersionInternalState?) instead.", false)]
+        public static EdgeSolutionTemplateVersionProperties EdgeSolutionTemplateVersionProperties(
+            string configurations,
+            IDictionary<string, BinaryData> specification = default,
+            SolutionVersionOrchestratorType? orchestratorType = default,
+            WorkloadOrchestrationProvisioningState? provisioningState = default)
+            => EdgeSolutionTemplateVersionProperties(
+                BinaryDataStringShim.FromString(configurations),
+                specification,
+                orchestratorType,
+                provisioningState,
+                internalState: default);
 
         // Keep the shipped parameters first so positional, named, and null calls retain their source behavior.
         /// <summary> Creates a new instance of <see cref="Models.EdgeDynamicSchemaProperties"/> for mocking. </summary>
@@ -140,13 +206,13 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 provisioningState,
                 default);
 
-        // Keep the shipped parameters first and append new service fields to preserve source compatibility.
+        // Keep the shipped parameter order with BinaryData configuration properties and append new service fields.
         /// <summary> Creates a new instance of <see cref="Models.EdgeSolutionVersionProperties"/> for mocking. </summary>
         /// <param name="solutionTemplateVersionId"> Solution Template Version Id. </param>
         /// <param name="revision"> Revision number of resolved config for this solution version. </param>
         /// <param name="targetDisplayName"> Name of applicable target's display name. </param>
-        /// <param name="configuration"> Resolved configuration values. </param>
-        /// <param name="targetLevelConfiguration"> Configuration on the line level across all solution template versions. </param>
+        /// <param name="configurationData"> Resolved configuration values. </param>
+        /// <param name="targetLevelConfigurationData"> Configuration on the line level across all solution template versions. </param>
         /// <param name="specification"> App components spec. </param>
         /// <param name="reviewId"> Review id of resolved config for this solution version. </param>
         /// <param name="externalValidationId"> External validation id. </param>
@@ -165,8 +231,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             string solutionTemplateVersionId = default,
             int? revision = default,
             string targetDisplayName = default,
-            string configuration = default,
-            string targetLevelConfiguration = default,
+            BinaryData configurationData = default,
+            BinaryData targetLevelConfigurationData = default,
             IDictionary<string, BinaryData> specification = default,
             string reviewId = default,
             string externalValidationId = default,
@@ -184,8 +250,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 solutionTemplateVersionId,
                 revision,
                 targetDisplayName,
-                configuration,
-                targetLevelConfiguration,
+                configurationData,
+                targetLevelConfigurationData,
                 specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 reviewId,
                 externalValidationId,
@@ -201,7 +267,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 provisioningState,
                 default);
 
-        // Preserve 1.0.1 binary compatibility while ensuring Stages is initialized to a non-null collection.
+        // Preserve 1.0.1 binary compatibility after configuration and targetLevelConfiguration changed to BinaryData while ensuring Stages is initialized.
         /// <summary> Solution Version Properties. </summary>
         /// <param name="solutionTemplateVersionId"> Solution Template Version Id. </param>
         /// <param name="revision"> Revision number of resolved config for this solution version. </param>
@@ -220,6 +286,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <returns> A new <see cref="Models.EdgeSolutionVersionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This method is obsolete and will be removed in a future version. Please use EdgeSolutionVersionProperties with BinaryData configurationData and targetLevelConfigurationData instead.", false)]
         public static EdgeSolutionVersionProperties EdgeSolutionVersionProperties(
             string solutionTemplateVersionId,
             int? revision,
@@ -240,8 +307,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 solutionTemplateVersionId,
                 revision,
                 targetDisplayName,
-                configuration,
-                targetLevelConfiguration,
+                BinaryDataStringShim.FromString(configuration),
+                BinaryDataStringShim.FromString(targetLevelConfiguration),
                 specification,
                 reviewId,
                 externalValidationId,

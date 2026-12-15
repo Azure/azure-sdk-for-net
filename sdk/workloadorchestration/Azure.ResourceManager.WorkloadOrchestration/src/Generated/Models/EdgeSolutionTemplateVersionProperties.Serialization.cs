@@ -79,10 +79,17 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 throw new FormatException($"The model {nameof(EdgeSolutionTemplateVersionProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Configurations))
+            if (Optional.IsDefined(ConfigurationsData))
             {
                 writer.WritePropertyName("configurations"u8);
-                writer.WriteStringValue(Configurations);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(ConfigurationsData);
+#else
+                using (JsonDocument document = JsonDocument.Parse(ConfigurationsData))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
             }
             writer.WritePropertyName("specification"u8);
             writer.WriteStartObject();
@@ -161,7 +168,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 return null;
             }
-            string configurations = default;
+            BinaryData configurationsData = default;
             IDictionary<string, BinaryData> specification = default;
             SolutionVersionOrchestratorType? orchestratorType = default;
             SolutionTemplateVersionInternalState? internalState = default;
@@ -171,7 +178,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 if (prop.NameEquals("configurations"u8))
                 {
-                    DeserializeConfigurations(prop, ref configurations);
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    configurationsData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("specification"u8))
@@ -224,7 +235,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 }
             }
             return new EdgeSolutionTemplateVersionProperties(
-                configurations,
+                configurationsData,
                 specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 orchestratorType,
                 internalState,

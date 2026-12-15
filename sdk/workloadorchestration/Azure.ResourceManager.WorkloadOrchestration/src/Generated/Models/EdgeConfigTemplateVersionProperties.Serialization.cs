@@ -80,7 +80,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 throw new FormatException($"The model {nameof(EdgeConfigTemplateVersionProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("configurations"u8);
-            writer.WriteStringValue(Configurations);
+#if NET6_0_OR_GREATER
+            writer.WriteRawValue(ConfigurationsData);
+#else
+            using (JsonDocument document = JsonDocument.Parse(ConfigurationsData))
+            {
+                JsonSerializer.Serialize(writer, document.RootElement);
+            }
+#endif
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
@@ -128,14 +135,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 return null;
             }
-            string configurations = default;
+            BinaryData configurationsData = default;
             WorkloadOrchestrationProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("configurations"u8))
                 {
-                    DeserializeConfigurations(prop, ref configurations);
+                    configurationsData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -152,7 +159,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EdgeConfigTemplateVersionProperties(configurations, provisioningState, additionalBinaryDataProperties);
+            return new EdgeConfigTemplateVersionProperties(configurationsData, provisioningState, additionalBinaryDataProperties);
         }
     }
 }

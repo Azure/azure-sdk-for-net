@@ -122,15 +122,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 default);
         }
 
-        /// <summary> Schema Version Properties. </summary>
-        /// <param name="value"> Value of schema version. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeSchemaVersionProperties"/> instance for mocking. </returns>
-        public static EdgeSchemaVersionProperties EdgeSchemaVersionProperties(string value = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
-        {
-            return new EdgeSchemaVersionProperties(value, provisioningState, default);
-        }
-
         /// <summary> Version Parameter. </summary>
         /// <param name="version"> Version of the Resource. </param>
         /// <returns> A new <see cref="Models.EdgeVersionContent"/> instance for mocking. </returns>
@@ -1122,15 +1113,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 default);
         }
 
-        /// <summary> Config Template Version Properties. </summary>
-        /// <param name="configurations"> Configuration values. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeConfigTemplateVersionProperties"/> instance for mocking. </returns>
-        public static EdgeConfigTemplateVersionProperties EdgeConfigTemplateVersionProperties(string configurations = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
-        {
-            return new EdgeConfigTemplateVersionProperties(configurations, provisioningState, default);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1823,24 +1805,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static EdgeSolutionProperties EdgeSolutionProperties(string solutionTemplateId, IEnumerable<AvailableSolutionTemplateVersion> availableSolutionTemplateVersions, WorkloadOrchestrationProvisioningState? provisioningState)
         {
             return new EdgeSolutionProperties(solutionTemplateId, default, (availableSolutionTemplateVersions ?? new ChangeTrackingList<AvailableSolutionTemplateVersion>()).ToList(), provisioningState, default);
-        }
-
-        /// <summary> Solution Template Version Properties. </summary>
-        /// <param name="configurations"> Config expressions for this solution version. </param>
-        /// <param name="specification"> App components spec. </param>
-        /// <param name="orchestratorType"> Orchestrator type. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeSolutionTemplateVersionProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeSolutionTemplateVersionProperties EdgeSolutionTemplateVersionProperties(string configurations, IDictionary<string, BinaryData> specification, SolutionVersionOrchestratorType? orchestratorType, WorkloadOrchestrationProvisioningState? provisioningState)
-        {
-            return new EdgeSolutionTemplateVersionProperties(
-                configurations,
-                specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                orchestratorType,
-                default,
-                provisioningState,
-                default);
         }
 
         /// <summary> Bulk publish solution parameter. </summary>

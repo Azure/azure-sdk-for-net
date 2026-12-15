@@ -29,31 +29,20 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="EdgeSolutionTemplateVersionProperties"/>. </summary>
-        /// <param name="configurations"> Config expressions for this solution version. </param>
+        /// <param name="configurationsData"> Config expressions for this solution version. </param>
         /// <param name="specification"> App components spec. </param>
         /// <param name="orchestratorType"> Orchestrator type. </param>
         /// <param name="internalState"> Internal State of resource. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeSolutionTemplateVersionProperties(string configurations, IDictionary<string, BinaryData> specification, SolutionVersionOrchestratorType? orchestratorType, SolutionTemplateVersionInternalState? internalState, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeSolutionTemplateVersionProperties(BinaryData configurationsData, IDictionary<string, BinaryData> specification, SolutionVersionOrchestratorType? orchestratorType, SolutionTemplateVersionInternalState? internalState, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Configurations = configurations;
+            ConfigurationsData = configurationsData;
             Specification = specification;
             OrchestratorType = orchestratorType;
             InternalState = internalState;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
-        /// <summary> Initializes a new instance of <see cref="EdgeSolutionTemplateVersionProperties"/>. </summary>
-        /// <param name="configurations"> Config expressions for this solution version. </param>
-        /// <param name="specification"> App components spec. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="configurations"/> is null. </exception>
-        public EdgeSolutionTemplateVersionProperties(string configurations, IDictionary<string, BinaryData> specification) : this(specification)
-        {
-            Argument.AssertNotNull(configurations, nameof(configurations));
-
-            Configurations = configurations;
         }
 
         /// <summary>
@@ -95,7 +84,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// </list>
         /// </para>
         /// </summary>
-        public string Configurations { get; set; }
+        public BinaryData ConfigurationsData { get; set; }
 
         /// <summary>
         /// App components spec

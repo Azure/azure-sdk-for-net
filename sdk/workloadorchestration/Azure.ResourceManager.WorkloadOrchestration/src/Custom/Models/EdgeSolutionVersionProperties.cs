@@ -3,36 +3,22 @@
 
 #nullable disable
 
-using System.Text.Json;
-using Microsoft.TypeSpec.Generator.Customizations;
+using System;
+using System.ComponentModel;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    // Preserve GA 1.0.1 string property types while deserializing 2026-05-01-preview string | Record<unknown> payloads without throwing.
-    [CodeGenSerialization(nameof(Configuration), DeserializationValueHook = nameof(DeserializeConfiguration))]
-    [CodeGenSerialization(nameof(TargetLevelConfiguration), DeserializationValueHook = nameof(DeserializeTargetLevelConfiguration))]
+    // Preserve GA 1.0.1 string properties after configuration and targetLevelConfiguration changed to string | Record<unknown> in 2026-05-01-preview.
     public partial class EdgeSolutionVersionProperties
     {
-        // Deserializes string, null, or JSON object payloads from 2026-05-01-preview into Configuration.
-        private static void DeserializeConfiguration(JsonProperty property, ref string configuration)
-        {
-            configuration = ReadStringOrRawJson(property.Value);
-        }
+        /// <summary> Resolved configuration values. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This property is obsolete and will be removed in a future version. Please use ConfigurationData instead.", false)]
+        public string Configuration => BinaryDataStringShim.ToString(ConfigurationData);
 
-        // Deserializes string, null, or JSON object payloads from 2026-05-01-preview into TargetLevelConfiguration.
-        private static void DeserializeTargetLevelConfiguration(JsonProperty property, ref string targetLevelConfiguration)
-        {
-            targetLevelConfiguration = ReadStringOrRawJson(property.Value);
-        }
-
-        private static string ReadStringOrRawJson(JsonElement element)
-        {
-            return element.ValueKind switch
-            {
-                JsonValueKind.Null => null,
-                JsonValueKind.String => element.GetString(),
-                _ => element.GetRawText(),
-            };
-        }
+        /// <summary> Configuration on the line level across all solution template versions. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This property is obsolete and will be removed in a future version. Please use TargetLevelConfigurationData instead.", false)]
+        public string TargetLevelConfiguration => BinaryDataStringShim.ToString(TargetLevelConfigurationData);
     }
 }

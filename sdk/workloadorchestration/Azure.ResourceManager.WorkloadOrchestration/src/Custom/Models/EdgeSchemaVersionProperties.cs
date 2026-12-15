@@ -3,24 +3,33 @@
 
 #nullable disable
 
-using System.Text.Json;
-using Microsoft.TypeSpec.Generator.Customizations;
+using System;
+using System.ComponentModel;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    // Preserve GA 1.0.1 string property type while deserializing 2026-05-01-preview string | Record<unknown> payloads without throwing.
-    [CodeGenSerialization(nameof(Value), DeserializationValueHook = nameof(DeserializeValue))]
+    // Preserve GA 1.0.1 string constructor and property after value changed to string | Record<unknown> (ValueData) in 2026-05-01-preview.
     public partial class EdgeSchemaVersionProperties
     {
-        // Deserializes string, null, or JSON object payloads from 2026-05-01-preview into the string property.
-        private static void DeserializeValue(JsonProperty property, ref string value)
+        /// <summary> Initializes a new instance of <see cref="EdgeSchemaVersionProperties"/>. </summary>
+        /// <param name="value"> Value of schema version. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This constructor is obsolete and will be removed in a future version. Please use EdgeSchemaVersionProperties(BinaryData) instead.", false)]
+        public EdgeSchemaVersionProperties(string value)
         {
-            value = property.Value.ValueKind switch
-            {
-                JsonValueKind.Null => null,
-                JsonValueKind.String => property.Value.GetString(),
-                _ => property.Value.GetRawText(),
-            };
+            Argument.AssertNotNull(value, nameof(value));
+
+            ValueData = BinaryDataStringShim.FromString(value);
+        }
+
+        /// <summary> Value of schema version. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This property is obsolete and will be removed in a future version. Please use ValueData instead.", false)]
+        public string Value
+        {
+            get => BinaryDataStringShim.ToString(ValueData);
+            set => ValueData = BinaryDataStringShim.FromString(value);
         }
     }
 }

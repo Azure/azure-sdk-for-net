@@ -3,24 +3,33 @@
 
 #nullable disable
 
-using System.Text.Json;
-using Microsoft.TypeSpec.Generator.Customizations;
+using System;
+using System.ComponentModel;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    // Preserve GA 1.0.1 string property type while deserializing 2026-05-01-preview string | Record<unknown> payloads without throwing.
-    [CodeGenSerialization(nameof(Configurations), DeserializationValueHook = nameof(DeserializeConfigurations))]
+    // Preserve GA 1.0.1 string constructor and property after configurations changed to string | Record<unknown> (ConfigurationsData) in 2026-05-01-preview.
     public partial class EdgeConfigTemplateVersionProperties
     {
-        // Deserializes string, null, or JSON object payloads from 2026-05-01-preview into the string property.
-        private static void DeserializeConfigurations(JsonProperty property, ref string configurations)
+        /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateVersionProperties"/>. </summary>
+        /// <param name="configurations"> Configuration values. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="configurations"/> is null. </exception>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This constructor is obsolete and will be removed in a future version. Please use EdgeConfigTemplateVersionProperties(BinaryData) instead.", false)]
+        public EdgeConfigTemplateVersionProperties(string configurations)
         {
-            configurations = property.Value.ValueKind switch
-            {
-                JsonValueKind.Null => null,
-                JsonValueKind.String => property.Value.GetString(),
-                _ => property.Value.GetRawText(),
-            };
+            Argument.AssertNotNull(configurations, nameof(configurations));
+
+            ConfigurationsData = BinaryDataStringShim.FromString(configurations);
+        }
+
+        /// <summary> Configuration values. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Obsolete("This property is obsolete and will be removed in a future version. Please use ConfigurationsData instead.", false)]
+        public string Configurations
+        {
+            get => BinaryDataStringShim.ToString(ConfigurationsData);
+            set => ConfigurationsData = BinaryDataStringShim.FromString(value);
         }
     }
 }

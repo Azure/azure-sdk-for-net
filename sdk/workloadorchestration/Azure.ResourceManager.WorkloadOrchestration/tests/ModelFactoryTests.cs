@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager.WorkloadOrchestration.Models;
 using NUnit.Framework;
@@ -47,38 +48,90 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
         }
 
         [Test]
-        public void SolutionVersionPreservesOptionalParameterOrder()
+        public void BinaryDataModelFactoryOverloadsPopulateDataProperties()
         {
-            var stage = ArmWorkloadOrchestrationModelFactory.SolutionStageMap(displayState: "reviewing");
-            var legacy = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
-                "templateVersion", 1, "target", "{}", "{}", null, "review", "validation", default(SolutionInstanceState?), "instance");
-            var extended = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
-                "templateVersion", 1, "target", "{}", "{}", null, "review", "validation", default(SolutionInstanceState?), "instance",
-                currentStage: stage, stages: new[] { stage }, latestActionTriggeredBy: "caller");
+            var configData = BinaryData.FromString("""{"setting":42}""");
+            var defaultConfigTemplateVersion = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties();
+            Assert.That(defaultConfigTemplateVersion.ConfigurationsData, Is.Null);
+            var configTemplateVersion = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(
+                configurationsData: configData,
+                provisioningState: WorkloadOrchestrationProvisioningState.Succeeded);
+            Assert.That(configTemplateVersion.ConfigurationsData, Is.SameAs(configData));
+            Assert.That(configTemplateVersion.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
 
-            Assert.That(legacy.SolutionInstanceName, Is.EqualTo("instance"));
-            Assert.That(extended.SolutionInstanceName, Is.EqualTo("instance"));
-            Assert.That(extended.CurrentStage, Is.SameAs(stage));
-            Assert.That(extended.Stages, Is.EqualTo(new[] { stage }));
-            Assert.That(extended.LatestActionTriggeredBy, Is.EqualTo("caller"));
+            var schemaData = BinaryData.FromString("""{"rules":{"k":"v"}}""");
+            var defaultSchemaVersion = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties();
+            Assert.That(defaultSchemaVersion.ValueData, Is.Null);
+            var schemaVersion = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(
+                valueData: schemaData,
+                provisioningState: WorkloadOrchestrationProvisioningState.Succeeded);
+            Assert.That(schemaVersion.ValueData, Is.SameAs(schemaData));
+            Assert.That(schemaVersion.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
+
+            var solutionTemplateVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties(
+                configurationsData: configData,
+                orchestratorType: SolutionVersionOrchestratorType.TO,
+                provisioningState: WorkloadOrchestrationProvisioningState.Succeeded,
+                internalState: SolutionTemplateVersionInternalState.Validated);
+            Assert.That(solutionTemplateVersion.ConfigurationsData, Is.SameAs(configData));
+            Assert.That(solutionTemplateVersion.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
+            Assert.That(solutionTemplateVersion.InternalState, Is.EqualTo(SolutionTemplateVersionInternalState.Validated));
+
+            var stage = ArmWorkloadOrchestrationModelFactory.SolutionStageMap(displayState: "reviewing");
+            var solutionVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
+                solutionTemplateVersionId: "templateVersion",
+                revision: 1,
+                targetDisplayName: "target",
+                configurationData: configData,
+                targetLevelConfigurationData: schemaData,
+                reviewId: "review",
+                externalValidationId: "validation",
+                state: SolutionInstanceState.InReview,
+                solutionInstanceName: "instance",
+                currentStage: stage,
+                stages: new[] { stage },
+                latestActionTriggeredBy: "caller");
+            Assert.That(solutionVersion.ConfigurationData, Is.SameAs(configData));
+            Assert.That(solutionVersion.TargetLevelConfigurationData, Is.SameAs(schemaData));
+            Assert.That(solutionVersion.SolutionInstanceName, Is.EqualTo("instance"));
+            Assert.That(solutionVersion.CurrentStage, Is.SameAs(stage));
+            Assert.That(solutionVersion.Stages, Is.EqualTo(new[] { stage }));
+            Assert.That(solutionVersion.LatestActionTriggeredBy, Is.EqualTo("caller"));
         }
 
         [Test]
-        public void SolutionTemplateVersionPreservesOptionalParameterOrder()
+        public void ObsoleteStringModelFactoryOverloadsPreserve101Compatibility()
         {
-            var legacyNull = ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties("cfg", null, null, null);
-            var legacyState = ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties(
-                "cfg", null, SolutionVersionOrchestratorType.TO, WorkloadOrchestrationProvisioningState.Succeeded);
-            var extended = ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties(
-                "cfg", null, SolutionVersionOrchestratorType.TO, WorkloadOrchestrationProvisioningState.Succeeded,
-                internalState: SolutionTemplateVersionInternalState.Validated);
+#pragma warning disable CS0618
+            var configTemplateVersion = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(
+                configurations: "yaml: 1",
+                provisioningState: WorkloadOrchestrationProvisioningState.Succeeded);
+            Assert.That(configTemplateVersion.Configurations, Is.EqualTo("yaml: 1"));
+            Assert.That(configTemplateVersion.ConfigurationsData.ToObjectFromJson<string>(), Is.EqualTo("yaml: 1"));
 
-            Assert.That(legacyNull.Configurations, Is.EqualTo("cfg"));
-            Assert.That(legacyNull.ProvisioningState, Is.Null);
-            Assert.That(legacyNull.InternalState, Is.Null);
-            Assert.That(legacyState.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
-            Assert.That(extended.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
-            Assert.That(extended.InternalState, Is.EqualTo(SolutionTemplateVersionInternalState.Validated));
+            var schemaVersion = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(
+                value: "schema-text",
+                provisioningState: WorkloadOrchestrationProvisioningState.Succeeded);
+            Assert.That(schemaVersion.Value, Is.EqualTo("schema-text"));
+            Assert.That(schemaVersion.ValueData.ToObjectFromJson<string>(), Is.EqualTo("schema-text"));
+
+            var solutionTemplateVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties(
+                "cfg", null, SolutionVersionOrchestratorType.TO, WorkloadOrchestrationProvisioningState.Succeeded);
+            Assert.That(solutionTemplateVersion.Configurations, Is.EqualTo("cfg"));
+            Assert.That(solutionTemplateVersion.ConfigurationsData.ToObjectFromJson<string>(), Is.EqualTo("cfg"));
+            Assert.That(solutionTemplateVersion.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
+
+            var solutionVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
+                "templateVersion", 1, "target", "cfg-str", "line-str", null, "review", "validation",
+                SolutionInstanceState.InReview, "instance", null, null, "https://contoso.com/track",
+                EdgeJobType.Deploy, WorkloadOrchestrationProvisioningState.Succeeded);
+            Assert.That(solutionVersion.Configuration, Is.EqualTo("cfg-str"));
+            Assert.That(solutionVersion.TargetLevelConfiguration, Is.EqualTo("line-str"));
+            Assert.That(solutionVersion.ConfigurationData.ToObjectFromJson<string>(), Is.EqualTo("cfg-str"));
+            Assert.That(solutionVersion.TargetLevelConfigurationData.ToObjectFromJson<string>(), Is.EqualTo("line-str"));
+            Assert.That(solutionVersion.Stages, Is.Not.Null);
+            Assert.That(solutionVersion.Stages, Is.Empty);
+#pragma warning restore CS0618
         }
 
         [Test]
@@ -90,13 +143,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(targetDetails.SolutionDependencies, Is.Empty);
             targetDetails.SolutionDependencies.Add(new EdgeSolutionDependencyContent());
             Assert.That(targetDetails.SolutionDependencies, Has.Count.EqualTo(1));
-
-            var solutionVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
-                "templateVersion", 1, "target", "{}", "{}", null, "review", "validation",
-                SolutionInstanceState.InReview, "instance", null, null, "https://contoso.com/track",
-                EdgeJobType.Deploy, WorkloadOrchestrationProvisioningState.Succeeded);
-            Assert.That(solutionVersion.Stages, Is.Not.Null);
-            Assert.That(solutionVersion.Stages, Is.Empty);
 
             var solutionPatch = ArmWorkloadOrchestrationModelFactory.EdgeSolutionPatchProperties();
             Assert.That(solutionPatch.AvailableSolutionTemplateVersions, Is.Not.Null);

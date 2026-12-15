@@ -19,22 +19,22 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateVersionProperties"/>. </summary>
-        /// <param name="configurations"> Configuration values. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="configurations"/> is null. </exception>
-        public EdgeConfigTemplateVersionProperties(string configurations)
+        /// <param name="configurationsData"> Configuration values. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="configurationsData"/> is null. </exception>
+        public EdgeConfigTemplateVersionProperties(BinaryData configurationsData)
         {
-            Argument.AssertNotNull(configurations, nameof(configurations));
+            Argument.AssertNotNull(configurationsData, nameof(configurationsData));
 
-            Configurations = configurations;
+            ConfigurationsData = configurationsData;
         }
 
         /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateVersionProperties"/>. </summary>
-        /// <param name="configurations"> Configuration values. </param>
+        /// <param name="configurationsData"> Configuration values. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeConfigTemplateVersionProperties(string configurations, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeConfigTemplateVersionProperties(BinaryData configurationsData, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Configurations = configurations;
+            ConfigurationsData = configurationsData;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// </list>
         /// </para>
         /// </summary>
-        public string Configurations { get; set; }
+        public BinaryData ConfigurationsData { get; set; }
 
         /// <summary> Provisioning state of resource. </summary>
         public WorkloadOrchestrationProvisioningState? ProvisioningState { get; }

@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Samples
             // invoke the operation
             EdgeSchemaVersionWithUpdateType body = new EdgeSchemaVersionWithUpdateType(new EdgeSchemaVersionData
             {
-                Properties = new EdgeSchemaVersionProperties("uiaqdwsi"),
+                Properties = new EdgeSchemaVersionProperties(BinaryData.FromObjectAsJson("uiaqdwsi")),
             })
             {
                 UpdateType = EdgeUpdateType.Major,

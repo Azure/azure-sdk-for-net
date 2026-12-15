@@ -96,15 +96,29 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 writer.WritePropertyName("targetDisplayName"u8);
                 writer.WriteStringValue(TargetDisplayName);
             }
-            if (options.Format != "W" && Optional.IsDefined(Configuration))
+            if (options.Format != "W" && Optional.IsDefined(ConfigurationData))
             {
                 writer.WritePropertyName("configuration"u8);
-                writer.WriteStringValue(Configuration);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(ConfigurationData);
+#else
+                using (JsonDocument document = JsonDocument.Parse(ConfigurationData))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
             }
-            if (options.Format != "W" && Optional.IsDefined(TargetLevelConfiguration))
+            if (options.Format != "W" && Optional.IsDefined(TargetLevelConfigurationData))
             {
                 writer.WritePropertyName("targetLevelConfiguration"u8);
-                writer.WriteStringValue(TargetLevelConfiguration);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(TargetLevelConfigurationData);
+#else
+                using (JsonDocument document = JsonDocument.Parse(TargetLevelConfigurationData))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
             }
             writer.WritePropertyName("specification"u8);
             writer.WriteStartObject();
@@ -241,8 +255,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             string solutionTemplateVersionId = default;
             int? revision = default;
             string targetDisplayName = default;
-            string configuration = default;
-            string targetLevelConfiguration = default;
+            BinaryData configurationData = default;
+            BinaryData targetLevelConfigurationData = default;
             IDictionary<string, BinaryData> specification = default;
             string reviewId = default;
             string externalValidationId = default;
@@ -280,12 +294,20 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    DeserializeConfiguration(prop, ref configuration);
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    configurationData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("targetLevelConfiguration"u8))
                 {
-                    DeserializeTargetLevelConfiguration(prop, ref targetLevelConfiguration);
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    targetLevelConfigurationData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("specification"u8))
@@ -412,8 +434,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 solutionTemplateVersionId,
                 revision,
                 targetDisplayName,
-                configuration,
-                targetLevelConfiguration,
+                configurationData,
+                targetLevelConfigurationData,
                 specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 reviewId,
                 externalValidationId,

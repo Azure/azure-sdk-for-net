@@ -35,8 +35,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="solutionTemplateVersionId"> Solution Template Version Id. </param>
         /// <param name="revision"> Revision number of resolved config for this solution version. </param>
         /// <param name="targetDisplayName"> Name of applicable target's display name. </param>
-        /// <param name="configuration"> Resolved configuration values. </param>
-        /// <param name="targetLevelConfiguration"> Configuration on the line level across all solution template versions. </param>
+        /// <param name="configurationData"> Resolved configuration values. </param>
+        /// <param name="targetLevelConfigurationData"> Configuration on the line level across all solution template versions. </param>
         /// <param name="specification"> App components spec. </param>
         /// <param name="reviewId"> Review id of resolved config for this solution version. </param>
         /// <param name="externalValidationId"> External validation id. </param>
@@ -51,13 +51,13 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="actionType"> The type of the latest action performed on this solution version. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeSolutionVersionProperties(string solutionTemplateVersionId, int? revision, string targetDisplayName, string configuration, string targetLevelConfiguration, IDictionary<string, BinaryData> specification, string reviewId, string externalValidationId, SolutionInstanceState? state, SolutionStageMap currentStage, IReadOnlyList<SolutionStageMap> stages, string solutionInstanceName, IReadOnlyList<EdgeSolutionDependency> solutionDependencies, ResponseError errorDetails, string latestActionTrackingUri, string latestActionTriggeredBy, EdgeJobType? actionType, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeSolutionVersionProperties(string solutionTemplateVersionId, int? revision, string targetDisplayName, BinaryData configurationData, BinaryData targetLevelConfigurationData, IDictionary<string, BinaryData> specification, string reviewId, string externalValidationId, SolutionInstanceState? state, SolutionStageMap currentStage, IReadOnlyList<SolutionStageMap> stages, string solutionInstanceName, IReadOnlyList<EdgeSolutionDependency> solutionDependencies, ResponseError errorDetails, string latestActionTrackingUri, string latestActionTriggeredBy, EdgeJobType? actionType, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionTemplateVersionId = solutionTemplateVersionId;
             Revision = revision;
             TargetDisplayName = targetDisplayName;
-            Configuration = configuration;
-            TargetLevelConfiguration = targetLevelConfiguration;
+            ConfigurationData = configurationData;
+            TargetLevelConfigurationData = targetLevelConfigurationData;
             Specification = specification;
             ReviewId = reviewId;
             ExternalValidationId = externalValidationId;
@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// </list>
         /// </para>
         /// </summary>
-        public string Configuration { get; }
+        public BinaryData ConfigurationData { get; }
 
         /// <summary>
         /// Configuration on the line level across all solution template versions
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// </list>
         /// </para>
         /// </summary>
-        public string TargetLevelConfiguration { get; }
+        public BinaryData TargetLevelConfigurationData { get; }
 
         /// <summary>
         /// App components spec

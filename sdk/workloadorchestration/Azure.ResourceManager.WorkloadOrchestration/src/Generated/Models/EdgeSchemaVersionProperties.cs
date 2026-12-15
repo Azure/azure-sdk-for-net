@@ -19,22 +19,22 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="EdgeSchemaVersionProperties"/>. </summary>
-        /// <param name="value"> Value of schema version. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public EdgeSchemaVersionProperties(string value)
+        /// <param name="valueData"> Value of schema version. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="valueData"/> is null. </exception>
+        public EdgeSchemaVersionProperties(BinaryData valueData)
         {
-            Argument.AssertNotNull(value, nameof(value));
+            Argument.AssertNotNull(valueData, nameof(valueData));
 
-            Value = value;
+            ValueData = valueData;
         }
 
         /// <summary> Initializes a new instance of <see cref="EdgeSchemaVersionProperties"/>. </summary>
-        /// <param name="value"> Value of schema version. </param>
+        /// <param name="valueData"> Value of schema version. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeSchemaVersionProperties(string value, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeSchemaVersionProperties(BinaryData valueData, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Value = value;
+            ValueData = valueData;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// </list>
         /// </para>
         /// </summary>
-        public string Value { get; set; }
+        public BinaryData ValueData { get; set; }
 
         /// <summary> Provisioning state of resource. </summary>
         public WorkloadOrchestrationProvisioningState? ProvisioningState { get; }
