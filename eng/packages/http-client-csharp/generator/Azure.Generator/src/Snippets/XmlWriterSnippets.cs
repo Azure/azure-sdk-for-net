@@ -16,19 +16,7 @@ namespace Azure.Generator.Snippets
         public static MethodBodyStatement WriteStartElement(this ScopedApi<XmlWriter> writer, ValueExpression localName)
             => writer.Invoke(nameof(XmlWriter.WriteStartElement), [localName]).Terminate();
 
-        public static MethodBodyStatement WriteStartElement(this ScopedApi<XmlWriter> writer, ValueExpression prefix, ValueExpression localName, ValueExpression ns)
-            => writer.Invoke(nameof(XmlWriter.WriteStartElement), [prefix, localName, ns]).Terminate();
-
         public static MethodBodyStatement WriteEndElement(this ScopedApi<XmlWriter> writer)
             => writer.Invoke(nameof(XmlWriter.WriteEndElement)).Terminate();
-
-        public static MethodBodyStatement WriteAttributeString(this ScopedApi<XmlWriter> writer, ValueExpression prefix, ValueExpression localName, ValueExpression ns, ValueExpression value)
-            => writer.Invoke(nameof(XmlWriter.WriteAttributeString), [prefix, localName, ns, value]).Terminate();
-
-        public static MethodBodyStatement WriteNode(this ScopedApi<XmlWriter> writer, ValueExpression reader, ValueExpression defattr)
-            => writer.Invoke(nameof(XmlWriter.WriteNode), [reader, defattr]).Terminate();
-
-        public static ScopedApi<string> LookupPrefix(this ScopedApi<XmlWriter> writer, ValueExpression ns)
-            => writer.Invoke(nameof(XmlWriter.LookupPrefix), [ns]).As<string>();
     }
 }

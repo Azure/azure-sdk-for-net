@@ -4,20 +4,16 @@
 using Azure.Core;
 using Azure.Generator.Providers;
 using Azure.Generator.Snippets;
-using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
-using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.Statements;
-using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Xml;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
@@ -205,12 +201,7 @@ namespace Azure.Generator.Visitors
             {
                 if (statement is SwitchStatement switchStatement && !caseAdded)
                 {
-                    var newCases = new List<SwitchCaseStatement> { ixmlSerializableCase };
-                    newCases.AddRange(writesThroughProxies
-                        ? switchStatement.Cases.Select(c => UpdatePersistableModelCase(c, writerParam, optionsParam!, nameHintParam))
-                        : switchStatement.Cases);
-
-                    var newSwitchStatement = new SwitchStatement(switchStatement.MatchExpression, [.. newCases]);
+                    var newSwitchStatement = new SwitchStatement(switchStatement.MatchExpression, [ixmlSerializableCase, .. switchStatement.Cases]);
                     newBodyStatements.Add(newSwitchStatement);
                     caseAdded = true;
                 }
@@ -276,96 +267,6 @@ namespace Azure.Generator.Visitors
                 methods.Add(shouldWriteThroughProxy);
             }
             type.Update(methods: methods);
-        }
-
-        // Rewrites the body of `case IPersistableModel<T> persistableModel:`, which writes a model through ModelReaderWriter and
-        // copies its XML into the writer, so that models written with options that carry proxies serialize correctly:
-        // - A model that writes XML with the options uses them as they are, so proxies registered on options a caller created
-        //   apply. A model that also supports JSON resolves the wire format to JSON, so it uses the options' XML copy instead.
-        // - A model written as an empty element, such as <Model id="1" />, is copied without reading past the end of its XML.
-        // - A model written with a name hint keeps the prefix and namespace of its root element.
-        // - The root's namespace declarations are copied unless the writer already declares them or they only declare the
-        //   root's own namespace, so namespaces used only in attribute values, such as xsi:type="t:Type", keep their meaning.
-        // Other cases are returned unchanged.
-        private static SwitchCaseStatement UpdatePersistableModelCase(
-            SwitchCaseStatement switchCase,
-            ParameterProvider writerParam,
-            ParameterProvider optionsParam,
-            ParameterProvider nameHintParam)
-        {
-            if (switchCase.Matches is not [DeclarationExpression { Variable: { } persistableModel }] ||
-                !persistableModel.Type.IsGenericType ||
-                !persistableModel.Type.GetGenericTypeDefinition().Equals(typeof(IPersistableModel<>)))
-            {
-                return switchCase;
-            }
-
-            var writer = writerParam.As<XmlWriter>();
-            var options = optionsParam.As<ModelReaderWriterOptions>();
-            var hasNameHint = nameHintParam.NotEqual(Null);
-            // BinaryData data = ModelReaderWriter.Write(persistableModel, persistableModel.GetFormatFromOptions(options) == "X" ? options : options.ToXmlOptions(), Context.Default);
-            var xmlOptions = new TernaryConditionalExpression(
-                persistableModel.GetFormatFromOptions(options).Equal(Literal("X")),
-                options,
-                options.ToXmlOptions());
-            var dataDeclaration = Declare("data", ModelReaderWriterSnippets.Write(persistableModel, xmlOptions), out var data);
-
-            var streamScope = new UsingScopeStatement(typeof(Stream), "stream", data.ToStream(), out var stream);
-            var readerScope = new UsingScopeStatement(
-                typeof(XmlReader),
-                "reader",
-                XmlReaderSnippets.Create(stream, ModelSerializationExtensionsSnippets.XmlReaderSettings),
-                out var readerVariable);
-            var reader = readerVariable.As<XmlReader>();
-            readerScope.AddRange(
-            [
-                reader.MoveToContent(),
-                Declare("isEmptyElement", reader.IsEmptyElement(), out var isEmptyElement),
-                Declare("rootPrefix", reader.Prefix(), out var rootPrefix),
-                Declare("rootNamespace", reader.NamespaceURI(), out var rootNamespace),
-                new IfStatement(hasNameHint)
-                {
-                    writer.WriteStartElement(rootPrefix, nameHintParam, rootNamespace)
-                },
-                new WhileStatement(reader.MoveToNextAttribute())
-                {
-                    new IfStatement(reader.NamespaceURI().Equal(XNamespaceSnippets.Xmlns.NamespaceName()))
-                    {
-                        // string prefix = reader.Prefix == "xmlns" ? reader.LocalName : string.Empty;
-                        Declare(
-                            "prefix",
-                            new TernaryConditionalExpression(
-                                reader.Prefix().Equal(Literal("xmlns")),
-                                reader.LocalName(),
-                                Static<string>().Property(nameof(string.Empty))).As<string>(),
-                            out var prefix),
-                        new IfStatement(prefix.Equal(rootPrefix).And(reader.Value().Equal(rootNamespace))
-                            .Or(writer.LookupPrefix(reader.Value()).Equal(prefix)))
-                        {
-                            Continue
-                        }
-                    },
-                    writer.WriteAttributeString(reader.Prefix(), reader.LocalName(), reader.NamespaceURI(), reader.Value())
-                },
-                reader.MoveToElement(),
-                new IfStatement(Not(isEmptyElement))
-                {
-                    reader.ReadStartElement(),
-                    new WhileStatement(reader.NodeType().NotEqual(FrameworkEnumValue(XmlNodeType.EndElement)))
-                    {
-                        writer.WriteNode(reader, True)
-                    }
-                },
-                new IfStatement(hasNameHint)
-                {
-                    writer.WriteEndElement()
-                }
-            ]);
-            streamScope.Add(readerScope);
-
-            return new SwitchCaseStatement(
-                switchCase.Matches,
-                new MethodBodyStatements([dataDeclaration, streamScope, Return()]));
         }
 
         private static void UpdateFromEnumerableMethod(TypeProvider type)

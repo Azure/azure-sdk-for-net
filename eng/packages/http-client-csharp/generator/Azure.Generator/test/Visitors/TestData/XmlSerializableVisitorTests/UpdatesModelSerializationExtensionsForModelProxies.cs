@@ -431,43 +431,31 @@ namespace Samples
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case global::System.ClientModel.Primitives.IPersistableModel<T> persistableModel:
-                    global::System.BinaryData data = global::System.ClientModel.Primitives.ModelReaderWriter.Write(persistableModel, (persistableModel.GetFormatFromOptions(options) == "X") ? options : options.ToXmlOptions(), global::Samples.SamplesContext.Default);
+                    global::System.BinaryData data = global::System.ClientModel.Primitives.ModelReaderWriter.Write(persistableModel, (options ?? global::Samples.ModelSerializationExtensions.WireOptions), global::Samples.SamplesContext.Default);
                     using (global::System.IO.Stream stream = data.ToStream())
                     {
-                        using (global::System.Xml.XmlReader reader = global::System.Xml.XmlReader.Create(stream, global::Samples.ModelSerializationExtensions.XmlReaderSettings))
+                        using (global::System.Xml.XmlReader reader = global::System.Xml.XmlReader.Create(stream, XmlReaderSettings))
                         {
                             reader.MoveToContent();
-                            bool isEmptyElement = reader.IsEmptyElement;
-                            string rootPrefix = reader.Prefix;
-                            string rootNamespace = reader.NamespaceURI;
                             if ((nameHint != null))
                             {
-                                writer.WriteStartElement(rootPrefix, nameHint, rootNamespace);
-                            }
-                            while (reader.MoveToNextAttribute())
-                            {
-                                if ((reader.NamespaceURI == global::System.Xml.Linq.XNamespace.Xmlns.NamespaceName))
-                                {
-                                    string prefix = (reader.Prefix == "xmlns") ? reader.LocalName : string.Empty;
-                                    if ((((prefix == rootPrefix) && (reader.Value == rootNamespace)) || (writer.LookupPrefix(reader.Value) == prefix)))
-                                    {
-                                        continue;
-                                    }
-                                }
-                                writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
-                            }
-                            reader.MoveToElement();
-                            if (!isEmptyElement)
-                            {
+                                writer.WriteStartElement(nameHint);
+                                writer.WriteAttributes(reader, true);
                                 reader.ReadStartElement();
                                 while ((reader.NodeType != global::System.Xml.XmlNodeType.EndElement))
                                 {
                                     writer.WriteNode(reader, true);
                                 }
-                            }
-                            if ((nameHint != null))
-                            {
                                 writer.WriteEndElement();
+                            }
+                            else
+                            {
+                                writer.WriteAttributes(reader, true);
+                                reader.ReadStartElement();
+                                while ((reader.NodeType != global::System.Xml.XmlNodeType.EndElement))
+                                {
+                                    writer.WriteNode(reader, true);
+                                }
                             }
                         }
                     }

@@ -14,7 +14,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Xml;
 using System.Xml.Linq;
 using Azure;
 using Azure.Core;
@@ -382,36 +381,6 @@ namespace TestProjects.Local.Tests
             Assert.AreEqual(1, proxy.WriteCount);
         }
 
-        // Proxies registered for other types don't change the XML an Azure client sends.
-        [Test]
-        public void UnrelatedProxiesDoNotChangeXmlRequestBodies()
-        {
-            var body = CreateNestedXmlAdvancedModel();
-            var withProxy = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
-            var withoutProxy = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
-
-            CreateClient(withProxy, new ThingProxy()).UpdateXmlAdvancedModel(body);
-            CreateClient(withoutProxy, _ => { }).UpdateXmlAdvancedModel(body);
-
-            Assert.AreEqual(ReadXmlWriterContent(withoutProxy.RawRequestBodies.Single()), ReadXmlWriterContent(withProxy.RawRequestBodies.Single()));
-        }
-
-        // A proxy can write a nested model as an empty element; copying it into the parent's XML must still complete.
-        [Test]
-        public void NestedXmlProxiesCanWriteEmptyElements()
-        {
-            var proxy = new EmptyXmlNestedModelProxy();
-            var handler = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
-            var client = CreateClient(handler, proxy);
-
-            var update = Task.Run(() => client.UpdateXmlAdvancedModel(CreateXmlAdvancedModel()));
-
-            Assert.IsTrue(update.Wait(TimeSpan.FromSeconds(10)), "Copying an empty nested element didn't complete.");
-            var nested = XElement.Parse(handler.RequestBodies.Single()).Element("nestedModel");
-            Assert.AreEqual("7", nested?.Attribute("nestedId")?.Value);
-            Assert.IsTrue(nested?.IsEmpty);
-        }
-
         // A nested model's namespace declarations are kept, so a prefix used only in an attribute value, such as the type in
         // xsi:type="t:Special", still resolves in the parent's XML.
         [Test]
@@ -439,21 +408,6 @@ namespace TestProjects.Local.Tests
             var xml = XElement.Load(data.ToStream());
             Assert.AreEqual("proxied:nested", xml.Element("nestedModel")?.Element("value")?.Value);
             Assert.AreEqual(2, proxy.WriteCount);
-        }
-
-        // A model written with a name hint keeps its root element's prefix and namespace when the options carry proxies.
-        [Test]
-        public void XmlWritesWithNameHintKeepRootNamespace()
-        {
-            var clientOptions = new BasicTypeSpecClientOptions();
-            clientOptions.AddProxy(new ThingProxy());
-            var model = new XmlModelWithNamespace("value");
-
-            var withoutProxies = WriteXmlWithNameHint(model, ModelSerializationExtensions.WireOptions);
-            var withProxies = WriteXmlWithNameHint(model, clientOptions.ToWireOptions());
-
-            Assert.AreEqual("""<ns1:XmlModelWithNamespace xmlns:ns1="http://www.example.com/namespace"><foo>value</foo></ns1:XmlModelWithNamespace>""", withoutProxies);
-            Assert.AreEqual(withoutProxies, withProxies);
         }
 
         // Sub-clients receive the parent's options, so their JSON and XML reads and writes use the same proxies.
@@ -893,16 +847,6 @@ namespace TestProjects.Local.Tests
             return xml;
         }
 
-        private static string WriteXmlWithNameHint<T>(T model, ModelReaderWriterOptions options)
-        {
-            var builder = new StringBuilder();
-            using (var writer = XmlWriter.Create(builder, new XmlWriterSettings { OmitXmlDeclaration = true }))
-            {
-                writer.WriteObjectValue(model, options, typeof(T).Name);
-            }
-            return builder.ToString();
-        }
-
         private static XmlAdvancedModel CreateXmlAdvancedModel()
             => BasicTypeSpecModelFactory.XmlAdvancedModel(
                 name: "root",
@@ -1121,14 +1065,6 @@ namespace TestProjects.Local.Tests
 
             protected override string DescribeXml(XmlAdvancedModel model)
                 => $"""<AdvancedXmlModel><name>proxied:{model.Name}</name></AdvancedXmlModel>""";
-        }
-
-        // Writes the nested model as an empty element, which only carries its attribute.
-        private sealed class EmptyXmlNestedModelProxy : XmlTestProxy<XmlNestedModel>
-        {
-            protected override XmlNestedModel Transform(XmlNestedModel model) => model;
-
-            protected override string DescribeXml(XmlNestedModel model) => $"""<XmlNestedModel nestedId="{model.NestedId}" />""";
         }
 
         // Writes the nested model with an xsi:type whose prefix is declared only on the model's root element.

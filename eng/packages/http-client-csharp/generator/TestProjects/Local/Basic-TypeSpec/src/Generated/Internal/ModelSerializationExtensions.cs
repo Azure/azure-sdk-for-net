@@ -517,43 +517,31 @@ namespace BasicTypeSpec
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, persistableModel.GetFormatFromOptions(options) == "X" ? options : options.ToXmlOptions(), BasicTypeSpecContext.Default);
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, options ?? WireOptions, BasicTypeSpecContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
                         {
                             reader.MoveToContent();
-                            bool isEmptyElement = reader.IsEmptyElement;
-                            string rootPrefix = reader.Prefix;
-                            string rootNamespace = reader.NamespaceURI;
                             if (nameHint != null)
                             {
-                                writer.WriteStartElement(rootPrefix, nameHint, rootNamespace);
-                            }
-                            while (reader.MoveToNextAttribute())
-                            {
-                                if (reader.NamespaceURI == XNamespace.Xmlns.NamespaceName)
-                                {
-                                    string prefix = reader.Prefix == "xmlns" ? reader.LocalName : string.Empty;
-                                    if (prefix == rootPrefix && reader.Value == rootNamespace || writer.LookupPrefix(reader.Value) == prefix)
-                                    {
-                                        continue;
-                                    }
-                                }
-                                writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
-                            }
-                            reader.MoveToElement();
-                            if (!isEmptyElement)
-                            {
+                                writer.WriteStartElement(nameHint);
+                                writer.WriteAttributes(reader, true);
                                 reader.ReadStartElement();
                                 while (reader.NodeType != XmlNodeType.EndElement)
                                 {
                                     writer.WriteNode(reader, true);
                                 }
-                            }
-                            if (nameHint != null)
-                            {
                                 writer.WriteEndElement();
+                            }
+                            else
+                            {
+                                writer.WriteAttributes(reader, true);
+                                reader.ReadStartElement();
+                                while (reader.NodeType != XmlNodeType.EndElement)
+                                {
+                                    writer.WriteNode(reader, true);
+                                }
                             }
                         }
                     }
