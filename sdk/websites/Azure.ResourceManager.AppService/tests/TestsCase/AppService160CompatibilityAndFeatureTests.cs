@@ -173,9 +173,9 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 Name = "docs-mcp",
                 Description = "Docs MCP server",
                 IsEnabled = true,
-                Endpoint = "/mcp"
+                EndpointPath = "/mcp"
             };
-            mcpServer.ToolList.Add("search");
+            mcpServer.Tools.Add("search");
 
             var siteAuth = new SiteAuthenticationConfiguration
             {
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
 
             var aiIntegration = new AIIntegration
             {
-                ApiSpecPath = "/home/site/openapi.json",
+                ApiSpecificationPath = "/home/site/openapi.json",
                 SiteAuthentication = siteAuth
             };
             aiIntegration.McpServers.Add(mcpServer);
@@ -226,7 +226,10 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             Assert.AreEqual(true, roundTrippedSite.IsSiteScopedCertificatesEnabled);
             Assert.AreEqual(true, roundTrippedSite.OutboundVnetRouting.IsManagedIdentityTrafficEnabled);
             Assert.AreEqual(AppServiceSupportedTlsVersion.Tls1_3, roundTrippedSite.SiteConfig.MinTlsVersion);
+            Assert.AreEqual("/home/site/openapi.json", roundTrippedSite.AIIntegration.ApiSpecificationPath);
             Assert.AreEqual(true, roundTrippedSite.AIIntegration.McpServers.Single().IsEnabled);
+            Assert.AreEqual("/mcp", roundTrippedSite.AIIntegration.McpServers.Single().EndpointPath);
+            CollectionAssert.AreEqual(new[] { "search" }, roundTrippedSite.AIIntegration.McpServers.Single().Tools);
             Assert.AreEqual(
                 new Uri("https://auth.contoso.com/.well-known/openid-configuration"),
                 roundTrippedSite.AIIntegration.SiteAuthentication.WellKnownOpenIdConfigurationUri);

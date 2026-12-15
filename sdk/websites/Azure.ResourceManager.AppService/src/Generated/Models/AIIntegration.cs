@@ -23,13 +23,13 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AIIntegration"/>. </summary>
-        /// <param name="apiSpecPath"> Relative path to the API specification file from /home in site files. </param>
+        /// <param name="apiSpecificationPath"> Relative path to the API specification file from /home in site files. </param>
         /// <param name="mcp"> MCP configuration. </param>
         /// <param name="siteAuthentication"> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AIIntegration(string apiSpecPath, McpSettings mcp, SiteAuthenticationConfiguration siteAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIIntegration(string apiSpecificationPath, McpSettings mcp, SiteAuthenticationConfiguration siteAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ApiSpecPath = apiSpecPath;
+            ApiSpecificationPath = apiSpecificationPath;
             Mcp = mcp;
             SiteAuthentication = siteAuthentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Relative path to the API specification file from /home in site files. </summary>
         [WirePath("apiSpecPath")]
-        public string ApiSpecPath { get; set; }
+        public string ApiSpecificationPath { get; set; }
 
         /// <summary> MCP configuration. </summary>
         [WirePath("mcp")]

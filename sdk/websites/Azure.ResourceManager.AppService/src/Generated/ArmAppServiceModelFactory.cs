@@ -1309,32 +1309,32 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="apiSpecPath"> Relative path to the API specification file from /home in site files. </param>
+        /// <param name="apiSpecificationPath"> Relative path to the API specification file from /home in site files. </param>
         /// <param name="mcpServers"> Array of MCP server configurations. This array is replaced in its entirety on update; individual servers cannot be patched independently. An empty array signals that MCP should be disabled/deleted. </param>
         /// <param name="siteAuthentication"> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </param>
         /// <returns> A new <see cref="Models.AIIntegration"/> instance for mocking. </returns>
-        public static AIIntegration AIIntegration(string apiSpecPath = default, IEnumerable<McpServerConfiguration> mcpServers = default, SiteAuthenticationConfiguration siteAuthentication = default)
+        public static AIIntegration AIIntegration(string apiSpecificationPath = default, IEnumerable<McpServerConfiguration> mcpServers = default, SiteAuthenticationConfiguration siteAuthentication = default)
         {
-            return new AIIntegration(apiSpecPath, mcpServers is null ? default : new McpSettings((mcpServers ?? new ChangeTrackingList<McpServerConfiguration>()).ToList(), default), siteAuthentication, default);
+            return new AIIntegration(apiSpecificationPath, mcpServers is null ? default : new McpSettings((mcpServers ?? new ChangeTrackingList<McpServerConfiguration>()).ToList(), default), siteAuthentication, default);
         }
 
         /// <summary> Configuration for an individual MCP server. </summary>
         /// <param name="name"> The name of the MCP server. </param>
         /// <param name="description"> The description of the MCP server. </param>
         /// <param name="isEnabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
-        /// <param name="endpoint"> The endpoint path for the MCP server. </param>
-        /// <param name="toolList"> The list of tools exposed by this MCP server. </param>
+        /// <param name="endpointPath"> The endpoint path for the MCP server. </param>
+        /// <param name="tools"> The list of tools exposed by this MCP server. </param>
         /// <returns> A new <see cref="Models.McpServerConfiguration"/> instance for mocking. </returns>
-        public static McpServerConfiguration McpServerConfiguration(string name = default, string description = default, bool? isEnabled = default, string endpoint = default, IEnumerable<string> toolList = default)
+        public static McpServerConfiguration McpServerConfiguration(string name = default, string description = default, bool? isEnabled = default, string endpointPath = default, IEnumerable<string> tools = default)
         {
-            toolList ??= new ChangeTrackingList<string>();
+            tools ??= new ChangeTrackingList<string>();
 
             return new McpServerConfiguration(
                 name,
                 description,
                 isEnabled,
-                endpoint,
-                (toolList ?? new ChangeTrackingList<string>()).ToList(),
+                endpointPath,
+                (tools ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 

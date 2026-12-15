@@ -20,23 +20,23 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Initializes a new instance of <see cref="McpServerConfiguration"/>. </summary>
         public McpServerConfiguration()
         {
-            ToolList = new ChangeTrackingList<string>();
+            Tools = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="McpServerConfiguration"/>. </summary>
         /// <param name="name"> The name of the MCP server. </param>
         /// <param name="description"> The description of the MCP server. </param>
         /// <param name="isEnabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
-        /// <param name="endpoint"> The endpoint path for the MCP server. </param>
-        /// <param name="toolList"> The list of tools exposed by this MCP server. </param>
+        /// <param name="endpointPath"> The endpoint path for the MCP server. </param>
+        /// <param name="tools"> The list of tools exposed by this MCP server. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal McpServerConfiguration(string name, string description, bool? isEnabled, string endpoint, IList<string> toolList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal McpServerConfiguration(string name, string description, bool? isEnabled, string endpointPath, IList<string> tools, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Description = description;
             IsEnabled = isEnabled;
-            Endpoint = endpoint;
-            ToolList = toolList;
+            EndpointPath = endpointPath;
+            Tools = tools;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -54,10 +54,10 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> The endpoint path for the MCP server. </summary>
         [WirePath("endpoint")]
-        public string Endpoint { get; set; }
+        public string EndpointPath { get; set; }
 
         /// <summary> The list of tools exposed by this MCP server. </summary>
         [WirePath("toolList")]
-        public IList<string> ToolList { get; }
+        public IList<string> Tools { get; }
     }
 }

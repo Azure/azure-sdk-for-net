@@ -89,16 +89,16 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("enabled"u8);
                 writer.WriteBooleanValue(IsEnabled.Value);
             }
-            if (Optional.IsDefined(Endpoint))
+            if (Optional.IsDefined(EndpointPath))
             {
                 writer.WritePropertyName("endpoint"u8);
-                writer.WriteStringValue(Endpoint);
+                writer.WriteStringValue(EndpointPath);
             }
-            if (Optional.IsCollectionDefined(ToolList))
+            if (Optional.IsCollectionDefined(Tools))
             {
                 writer.WritePropertyName("toolList"u8);
                 writer.WriteStartArray();
-                foreach (string item in ToolList)
+                foreach (string item in Tools)
                 {
                     if (item == null)
                     {
@@ -154,8 +154,8 @@ namespace Azure.ResourceManager.AppService.Models
             string name = default;
             string description = default;
             bool? isEnabled = default;
-            string endpoint = default;
-            IList<string> toolList = default;
+            string endpointPath = default;
+            IList<string> tools = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.AppService.Models
                 }
                 if (prop.NameEquals("endpoint"u8))
                 {
-                    endpoint = prop.Value.GetString();
+                    endpointPath = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("toolList"u8))
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.AppService.Models
                             array.Add(item.GetString());
                         }
                     }
-                    toolList = array;
+                    tools = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -213,8 +213,8 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 description,
                 isEnabled,
-                endpoint,
-                toolList ?? new ChangeTrackingList<string>(),
+                endpointPath,
+                tools ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }
     }

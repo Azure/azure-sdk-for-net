@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 throw new FormatException($"The model {nameof(AIIntegration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ApiSpecPath))
+            if (Optional.IsDefined(ApiSpecificationPath))
             {
                 writer.WritePropertyName("apiSpecPath"u8);
-                writer.WriteStringValue(ApiSpecPath);
+                writer.WriteStringValue(ApiSpecificationPath);
             }
             if (Optional.IsDefined(Mcp))
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 return null;
             }
-            string apiSpecPath = default;
+            string apiSpecificationPath = default;
             McpSettings mcp = default;
             SiteAuthenticationConfiguration siteAuthentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 if (prop.NameEquals("apiSpecPath"u8))
                 {
-                    apiSpecPath = prop.Value.GetString();
+                    apiSpecificationPath = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("mcp"u8))
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AIIntegration(apiSpecPath, mcp, siteAuthentication, additionalBinaryDataProperties);
+            return new AIIntegration(apiSpecificationPath, mcp, siteAuthentication, additionalBinaryDataProperties);
         }
     }
 }
