@@ -5,7 +5,7 @@
 ### Features Added
 
 ### Breaking Changes
-- `AccountSasBuilder.ToSasQueryParameters` now throws an `ArgumentException` when the account name or `EncryptionScope` contains a newline (`\n`) character. Newlines are the string-to-sign field separator, so such values previously produced a malformed SAS.
+- `AccountSasBuilder.ToSasQueryParameters` now throws an `ArgumentException` when the account name or `EncryptionScope` contains a newline (`\n`) character. Newlines are the string-to-sign field separator, so such values could previously produce a malformed SAS.
 
 ### Bugs Fixed
 
