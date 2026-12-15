@@ -140,9 +140,7 @@ namespace Azure.Storage.Blobs.Test
                 (range, conditions, validation, progress, operationName, layoutCache, layoutEndpoint, async, cancellation) =>
                 {
                     Response<BlobDownloadStreamingResult> response = CreateMockResponse(new HttpRange(0, 1), new MemoryStream(new byte[] { 1 }), 1);
-                    return async
-                        ? new ValueTask<Response<BlobDownloadStreamingResult>>(response)
-                        : new ValueTask<Response<BlobDownloadStreamingResult>>(response);
+                    return new ValueTask<Response<BlobDownloadStreamingResult>>(response);
                 });
 
             PartitionedDownloader downloader = new PartitionedDownloader(
