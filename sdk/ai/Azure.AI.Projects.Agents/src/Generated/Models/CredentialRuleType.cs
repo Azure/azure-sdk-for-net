@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The source of the credential that a credential rule delivers. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct CredentialRuleType : IEquatable<CredentialRuleType>
+    public readonly partial struct CredentialRuleType : IEquatable<CredentialRuleType>
     {
         private readonly string _value;
         /// <summary> One Entra resource, such as `https://graph.microsoft.com`. </summary>

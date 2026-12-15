@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> How each recipient's earliest dispatch time is determined. </summary>
-        internal TelephonyCampaignScheduleType Type { get; set; }
+        public TelephonyCampaignScheduleType Type { get; internal set; }
 
         /// <summary> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </summary>
         public DateTimeOffset? ExpiresAt { get; set; }

@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The tool kind. </summary>
-        internal VoiceAgentToolType Type { get; set; }
+        public VoiceAgentToolType Type { get; internal set; }
     }
 }

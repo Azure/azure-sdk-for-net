@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Validation category discriminator. </summary>
-        internal AgentOptimizationSkillValidationType Type { get; set; }
+        public AgentOptimizationSkillValidationType Type { get; internal set; }
     }
 }

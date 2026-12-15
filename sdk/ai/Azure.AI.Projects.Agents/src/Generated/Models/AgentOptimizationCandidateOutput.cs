@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Output type matching the parent job's optimization type. Additional types may be added in future API versions. </summary>
-        internal AgentOptimizationConfigurationType Type { get; set; }
+        public AgentOptimizationConfigurationType Type { get; internal set; }
     }
 }

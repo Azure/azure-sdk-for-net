@@ -68,6 +68,6 @@ namespace Azure.AI.Projects
         public string Explanation { get; }
 
         /// <summary> The diagnostic change shape. </summary>
-        internal EvaluatorDiagnosticType Type { get; set; }
+        public EvaluatorDiagnosticType Type { get; internal set; }
     }
 }

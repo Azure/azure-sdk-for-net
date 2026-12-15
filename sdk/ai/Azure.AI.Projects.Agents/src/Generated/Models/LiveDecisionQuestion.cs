@@ -34,7 +34,7 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal LiveDecisionQuestionType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public LiveDecisionQuestionType Type { get; internal set; }
     }
 }

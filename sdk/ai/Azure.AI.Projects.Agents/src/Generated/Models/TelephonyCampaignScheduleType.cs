@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> Mutually exclusive ways to determine each recipient's earliest dispatch time. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct TelephonyCampaignScheduleType : IEquatable<TelephonyCampaignScheduleType>
+    public readonly partial struct TelephonyCampaignScheduleType : IEquatable<TelephonyCampaignScheduleType>
     {
         private readonly string _value;
         /// <summary> Eligible automatically after successful preparation. </summary>

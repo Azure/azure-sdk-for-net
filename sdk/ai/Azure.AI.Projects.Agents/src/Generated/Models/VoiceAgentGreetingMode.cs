@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The greeting modes supported by a voice agent. </summary>
-    internal readonly partial struct VoiceAgentGreetingMode : IEquatable<VoiceAgentGreetingMode>
+    public readonly partial struct VoiceAgentGreetingMode : IEquatable<VoiceAgentGreetingMode>
     {
         private readonly string _value;
         /// <summary> Speak a deterministic greeting rendered from a text template. </summary>

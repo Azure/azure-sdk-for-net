@@ -41,7 +41,7 @@ namespace Azure.AI.Projects
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The data generation job type. </summary>
-        internal DataGenerationJobKind Type { get; set; }
+        public DataGenerationJobKind Type { get; internal set; }
 
         /// <summary> The proportion of the generated data to be used for training when the data is used for fine-tuning. The rest will be used for validation. Value should be between 0 and 1. </summary>
         public float? TrainSplit { get; set; }

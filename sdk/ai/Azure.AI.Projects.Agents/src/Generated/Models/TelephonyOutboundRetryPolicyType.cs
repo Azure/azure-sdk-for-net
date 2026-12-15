@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The retry strategy for an outbound call. </summary>
-    internal readonly partial struct TelephonyOutboundRetryPolicyType : IEquatable<TelephonyOutboundRetryPolicyType>
+    public readonly partial struct TelephonyOutboundRetryPolicyType : IEquatable<TelephonyOutboundRetryPolicyType>
     {
         private readonly string _value;
         /// <summary> Retry after a fixed interval between attempts. </summary>

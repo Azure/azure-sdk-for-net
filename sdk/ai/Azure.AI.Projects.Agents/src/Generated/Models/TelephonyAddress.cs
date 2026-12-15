@@ -41,7 +41,7 @@ namespace Azure.AI.Projects.Agents
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Endpoint address type. </summary>
-        internal TelephonyAddressType Type { get; set; }
+        public TelephonyAddressType Type { get; internal set; }
 
         /// <summary> Concrete address value. Known variants apply their format constraints; unknown variants are rejected before dialing. </summary>
         public virtual string Value { get; set; }

@@ -38,6 +38,6 @@ namespace Azure.AI.Projects.Agents
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The subagent mode. </summary>
-        internal VoiceAgentSubagentType SubagentType { get; set; }
+        public VoiceAgentSubagentType SubagentType { get; internal set; }
     }
 }

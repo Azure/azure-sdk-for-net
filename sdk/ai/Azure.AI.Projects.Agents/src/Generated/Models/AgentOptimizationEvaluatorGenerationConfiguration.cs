@@ -35,7 +35,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Evaluator generation source discriminator. </summary>
-        internal AgentOptimizationEvaluatorGenerationSourceType Type { get; set; }
+        public AgentOptimizationEvaluatorGenerationSourceType Type { get; internal set; }
 
         /// <summary> Additional instructions or context to guide evaluator generation from the selected source. </summary>
         public string Prompt { get; set; }

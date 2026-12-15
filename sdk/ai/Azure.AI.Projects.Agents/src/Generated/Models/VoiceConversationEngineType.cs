@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The conversation engine types supported by a voice agent. </summary>
-    internal readonly partial struct VoiceConversationEngineType : IEquatable<VoiceConversationEngineType>
+    public readonly partial struct VoiceConversationEngineType : IEquatable<VoiceConversationEngineType>
     {
         private readonly string _value;
         /// <summary> Use a hosted Foundry agent to handle the conversation. </summary>

@@ -40,7 +40,7 @@ namespace Azure.AI.Projects.Evaluation
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal CreateChatCompletionRequestResponseFormatType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public CreateChatCompletionRequestResponseFormatType Type { get; internal set; }
     }
 }

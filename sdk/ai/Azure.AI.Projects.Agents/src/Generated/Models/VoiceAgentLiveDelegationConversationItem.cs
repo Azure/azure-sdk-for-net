@@ -40,7 +40,7 @@ namespace Azure.AI.Projects.Agents
         public string ResponseId { get; }
 
         /// <summary> The configured delegation owner. </summary>
-        internal VoiceAgentLiveDelegationTarget Target { get; set; }
+        public VoiceAgentLiveDelegationTarget Target { get; internal set; }
 
         /// <summary> Observed delegation creation time, in Unix seconds. </summary>
         public DateTimeOffset CreatedAt { get; }

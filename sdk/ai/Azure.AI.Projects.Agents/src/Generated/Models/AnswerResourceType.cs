@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
-    internal readonly partial struct AnswerResourceType : IEquatable<AnswerResourceType>
+    public readonly partial struct AnswerResourceType : IEquatable<AnswerResourceType>
     {
         private readonly string _value;
         private const string PredicateValue = "predicate";

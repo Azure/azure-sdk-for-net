@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Project-authorized trace providers for skill optimization. </summary>
-    internal readonly partial struct AgentOptimizationTraceConnectionType : IEquatable<AgentOptimizationTraceConnectionType>
+    public readonly partial struct AgentOptimizationTraceConnectionType : IEquatable<AgentOptimizationTraceConnectionType>
     {
         private readonly string _value;
         /// <summary> A project-linked Application Insights component. </summary>

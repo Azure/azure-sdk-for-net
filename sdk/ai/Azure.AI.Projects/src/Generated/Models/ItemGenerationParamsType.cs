@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> Identifies how evaluation input items are prepared before evaluation. </summary>
-    internal readonly partial struct ItemGenerationParamsType : IEquatable<ItemGenerationParamsType>
+    public readonly partial struct ItemGenerationParamsType : IEquatable<ItemGenerationParamsType>
     {
         private readonly string _value;
         /// <summary> Parameters for red team. </summary>

@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct LiveAudioFormatType : IEquatable<LiveAudioFormatType>
+    public readonly partial struct LiveAudioFormatType : IEquatable<LiveAudioFormatType>
     {
         private readonly string _value;
         private const string AudioPcmValue = "audio/pcm";

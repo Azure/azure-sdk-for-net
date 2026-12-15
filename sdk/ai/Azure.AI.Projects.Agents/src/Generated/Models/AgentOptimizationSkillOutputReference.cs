@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Skill reference type. Additional types may be added in future API versions. </summary>
-        internal AgentOptimizationSkillReferenceType Type { get; set; }
+        public AgentOptimizationSkillReferenceType Type { get; internal set; }
     }
 }

@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The tool kinds supported by a voice agent. </summary>
-    internal readonly partial struct VoiceAgentToolType : IEquatable<VoiceAgentToolType>
+    public readonly partial struct VoiceAgentToolType : IEquatable<VoiceAgentToolType>
     {
         private readonly string _value;
         /// <summary> A native function tool executed by the client. </summary>

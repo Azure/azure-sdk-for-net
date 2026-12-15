@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The interim-response implementation. </summary>
-        internal VoiceAgentInterimResponseType Type { get; set; }
+        public VoiceAgentInterimResponseType Type { get; internal set; }
 
         /// <summary> Conditions that may trigger one interim response. </summary>
         public IList<VoiceAgentInterimResponseTrigger> Triggers { get; }

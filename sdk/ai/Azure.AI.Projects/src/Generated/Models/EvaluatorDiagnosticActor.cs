@@ -37,7 +37,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The type of actor. </summary>
-        internal EvaluatorDiagnosticActorType Type { get; set; }
+        public EvaluatorDiagnosticActorType Type { get; internal set; }
 
         /// <summary> A stable opaque principal or service identifier, when available. </summary>
         public string Id { get; }

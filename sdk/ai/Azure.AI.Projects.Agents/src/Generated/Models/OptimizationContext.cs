@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Optimization context type discriminator. </summary>
-        internal OptimizationContextType Type { get; set; }
+        public OptimizationContextType Type { get; internal set; }
     }
 }

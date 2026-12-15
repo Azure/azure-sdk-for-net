@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct LiveInitialItemType : IEquatable<LiveInitialItemType>
+    public readonly partial struct LiveInitialItemType : IEquatable<LiveInitialItemType>
     {
         private readonly string _value;
         private const string DeveloperValue = "developer";

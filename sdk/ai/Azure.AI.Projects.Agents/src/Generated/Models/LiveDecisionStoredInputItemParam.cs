@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
         [Experimental("SCME0001")]
         public ref JsonPatch Patch => ref _patch;
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal LiveDecisionStoredInputItemParamType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public LiveDecisionStoredInputItemParamType Type { get; internal set; }
     }
 }

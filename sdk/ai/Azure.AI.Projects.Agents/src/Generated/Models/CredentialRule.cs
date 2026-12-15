@@ -42,6 +42,6 @@ namespace Azure.AI.Projects.Agents
         public string Name { get; set; }
 
         /// <summary> The credential source. </summary>
-        internal CredentialRuleType Type { get; set; }
+        public CredentialRuleType Type { get; internal set; }
     }
 }

@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct LiveServerEventType : IEquatable<LiveServerEventType>
+    public readonly partial struct LiveServerEventType : IEquatable<LiveServerEventType>
     {
         private readonly string _value;
         private const string SessionStartedValue = "session.started";

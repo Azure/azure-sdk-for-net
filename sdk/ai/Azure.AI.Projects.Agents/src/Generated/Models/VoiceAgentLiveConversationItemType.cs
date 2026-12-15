@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The kind of a persisted Live conversation item. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct VoiceAgentLiveConversationItemType : IEquatable<VoiceAgentLiveConversationItemType>
+    public readonly partial struct VoiceAgentLiveConversationItemType : IEquatable<VoiceAgentLiveConversationItemType>
     {
         private readonly string _value;
         private const string InputValue = "input";

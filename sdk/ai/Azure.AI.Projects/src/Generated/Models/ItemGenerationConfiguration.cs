@@ -38,6 +38,6 @@ namespace Azure.AI.Projects
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Preparation workflow to use. This discriminator determines which additional parameters are available. </summary>
-        internal ItemGenerationParamsType Type { get; set; }
+        public ItemGenerationParamsType Type { get; internal set; }
     }
 }

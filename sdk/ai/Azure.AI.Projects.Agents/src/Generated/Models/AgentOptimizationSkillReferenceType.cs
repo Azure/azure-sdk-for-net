@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Types of skill references used by optimization. </summary>
-    internal readonly partial struct AgentOptimizationSkillReferenceType : IEquatable<AgentOptimizationSkillReferenceType>
+    public readonly partial struct AgentOptimizationSkillReferenceType : IEquatable<AgentOptimizationSkillReferenceType>
     {
         private readonly string _value;
         /// <summary> A registered Foundry skill. </summary>

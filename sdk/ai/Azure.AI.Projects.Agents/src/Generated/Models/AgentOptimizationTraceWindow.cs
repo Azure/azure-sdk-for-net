@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Trace window discriminator. </summary>
-        internal AgentOptimizationTraceWindowType Type { get; set; }
+        public AgentOptimizationTraceWindowType Type { get; internal set; }
     }
 }

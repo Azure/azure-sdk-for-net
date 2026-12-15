@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The interim-response implementations supported by a voice agent. </summary>
-    internal readonly partial struct VoiceAgentInterimResponseType : IEquatable<VoiceAgentInterimResponseType>
+    public readonly partial struct VoiceAgentInterimResponseType : IEquatable<VoiceAgentInterimResponseType>
     {
         private readonly string _value;
         /// <summary> Select a static interim response from configured text. </summary>

@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The conversation engine type. </summary>
-        internal VoiceConversationEngineType Type { get; set; }
+        public VoiceConversationEngineType Type { get; internal set; }
     }
 }

@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Trace selection strategies for skill optimization. </summary>
-    internal readonly partial struct AgentOptimizationTraceWindowType : IEquatable<AgentOptimizationTraceWindowType>
+    public readonly partial struct AgentOptimizationTraceWindowType : IEquatable<AgentOptimizationTraceWindowType>
     {
         private readonly string _value;
         /// <summary> A half-open time interval whose effective end is no later than job submission. </summary>

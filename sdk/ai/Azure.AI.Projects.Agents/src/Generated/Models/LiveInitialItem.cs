@@ -34,7 +34,7 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Role. </summary>
-        internal LiveInitialItemType Role { get; set; }
+        /// <summary> Gets the Role. </summary>
+        public LiveInitialItemType Role { get; internal set; }
     }
 }

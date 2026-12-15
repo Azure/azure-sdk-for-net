@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
-        /// <summary> Gets or sets the Kind. </summary>
-        internal ProjectsAgentKind Kind { get; set; }
+        /// <summary> Gets the Kind. </summary>
+        public ProjectsAgentKind Kind { get; internal set; }
     }
 }

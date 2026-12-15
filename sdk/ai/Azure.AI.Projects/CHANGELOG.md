@@ -13,6 +13,7 @@
 - Restored evaluator diagnostics and health models, recurring evaluation schedules, trace and conversation evaluation data sources, and user-conversation simulation models.
 - Added rubric scoring configuration and safety-generation inputs, including allowed-behavior dimensions and generated weights.
 - Added stored-completions evaluation sources with the `ProjectsMetadata` model.
+- Exposed public discriminator properties and their extensible enum types (`CredentialType`, `DataGenerationJobKind`, `DataGenerationJobOutputType`, `DataGenerationJobScenario`, `DataGenerationJobSourceType`, `DatasetType`, `EvaluatorGenerationJobSourceType`, and `IndexType`) on polymorphic output models.
 
 ### Breaking Changes
 - Renamed `StartTime` and `EndTime` to `StartsAt` and `EndsAt` on `CronTrigger` and `RecurrenceTrigger`. On the corresponding `AzureAIProjectsModelFactory` methods, use the named arguments `startsAt` and `endsAt` instead of `startTime` and `endTime`.

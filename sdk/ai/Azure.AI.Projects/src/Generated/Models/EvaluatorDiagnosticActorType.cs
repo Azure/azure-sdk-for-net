@@ -10,7 +10,7 @@ namespace Azure.AI.Projects
 {
     /// <summary> The type of actor responsible for an evaluator lineage diagnostic. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct EvaluatorDiagnosticActorType : IEquatable<EvaluatorDiagnosticActorType>
+    public readonly partial struct EvaluatorDiagnosticActorType : IEquatable<EvaluatorDiagnosticActorType>
     {
         private readonly string _value;
         /// <summary> An authenticated user initiated the change. </summary>

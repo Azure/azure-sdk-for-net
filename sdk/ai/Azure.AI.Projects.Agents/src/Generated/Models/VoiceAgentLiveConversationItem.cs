@@ -39,7 +39,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The persisted item kind. </summary>
-        internal VoiceAgentLiveConversationItemType Type { get; set; }
+        public VoiceAgentLiveConversationItemType Type { get; internal set; }
 
         /// <summary> Item ID used for retrieval. Foundry assigns speech IDs; delegation IDs retain their native value. </summary>
         public string Id { get; }

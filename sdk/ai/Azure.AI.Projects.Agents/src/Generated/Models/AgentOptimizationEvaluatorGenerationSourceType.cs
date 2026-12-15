@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Evidence sources for generating skill-optimization evaluators. </summary>
-    internal readonly partial struct AgentOptimizationEvaluatorGenerationSourceType : IEquatable<AgentOptimizationEvaluatorGenerationSourceType>
+    public readonly partial struct AgentOptimizationEvaluatorGenerationSourceType : IEquatable<AgentOptimizationEvaluatorGenerationSourceType>
     {
         private readonly string _value;
         /// <summary> The job's selected agent trace evidence. </summary>

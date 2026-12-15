@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The greeting mode. </summary>
-        internal VoiceAgentGreetingMode Type { get; set; }
+        public VoiceAgentGreetingMode Type { get; internal set; }
     }
 }

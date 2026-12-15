@@ -36,7 +36,7 @@ namespace Azure.AI.Projects.Agents
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal AgentEndpointAuthorizationSchemeType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public AgentEndpointAuthorizationSchemeType Type { get; internal set; }
     }
 }

@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct LiveDecisionStoredInputItemParamType : IEquatable<LiveDecisionStoredInputItemParamType>
+    public readonly partial struct LiveDecisionStoredInputItemParamType : IEquatable<LiveDecisionStoredInputItemParamType>
     {
         private readonly string _value;
         private const string MessageValue = "message";

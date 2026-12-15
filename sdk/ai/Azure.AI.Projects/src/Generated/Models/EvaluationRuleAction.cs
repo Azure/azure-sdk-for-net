@@ -38,6 +38,6 @@ namespace Azure.AI.Projects.Evaluation
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Type of the evaluation action. </summary>
-        internal EvaluationRuleActionType Type { get; set; }
+        public EvaluationRuleActionType Type { get; internal set; }
     }
 }

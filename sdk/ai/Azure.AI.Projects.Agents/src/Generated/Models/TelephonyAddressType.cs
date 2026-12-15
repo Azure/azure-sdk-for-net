@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Extensible endpoint address kinds. Address type describes the endpoint independently of the provider. </summary>
-    internal readonly partial struct TelephonyAddressType : IEquatable<TelephonyAddressType>
+    public readonly partial struct TelephonyAddressType : IEquatable<TelephonyAddressType>
     {
         private readonly string _value;
         /// <summary> An E.164 phone number. </summary>

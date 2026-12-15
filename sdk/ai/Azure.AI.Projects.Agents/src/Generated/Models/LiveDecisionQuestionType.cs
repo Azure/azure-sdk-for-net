@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct LiveDecisionQuestionType : IEquatable<LiveDecisionQuestionType>
+    public readonly partial struct LiveDecisionQuestionType : IEquatable<LiveDecisionQuestionType>
     {
         private readonly string _value;
         private const string ChoiceValue = "choice";

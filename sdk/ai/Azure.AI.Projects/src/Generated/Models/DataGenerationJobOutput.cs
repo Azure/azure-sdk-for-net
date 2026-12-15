@@ -37,6 +37,6 @@ namespace Azure.AI.Projects
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The type of the output. </summary>
-        internal DataGenerationJobOutputType Type { get; set; }
+        public DataGenerationJobOutputType Type { get; internal set; }
     }
 }

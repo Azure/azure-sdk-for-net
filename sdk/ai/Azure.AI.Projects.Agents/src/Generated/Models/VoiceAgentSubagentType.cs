@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The subagent configuration mode. Additional modes may be added over time. </summary>
-    internal readonly partial struct VoiceAgentSubagentType : IEquatable<VoiceAgentSubagentType>
+    public readonly partial struct VoiceAgentSubagentType : IEquatable<VoiceAgentSubagentType>
     {
         private readonly string _value;
         /// <summary> Referenced Foundry agents invoked as delegated background specialists. </summary>

@@ -3,6 +3,7 @@
 ## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
+- Exposed `MemoryOutputItem.Kind` and its discriminator enum type `MemoryItemKind` as public.
 
 ### Breaking Changes
 - Marked `ToolConfigs` as obsolete on `AzureAISearchTool`, `AzureFunctionTool`, `BingGroundingTool`, `CaptureStructuredOutputsTool`, and `OpenApiTool`. Also marked `Name` and `Description` as obsolete on `AzureAISearchTool`, `BingGroundingTool`, and `CaptureStructuredOutputsTool`, matching their existing service deprecations.

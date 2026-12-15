@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Trace provider discriminator. </summary>
-        internal AgentOptimizationTraceConnectionType Type { get; set; }
+        public AgentOptimizationTraceConnectionType Type { get; internal set; }
     }
 }

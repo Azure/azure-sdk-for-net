@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Categories of per-skill validation. </summary>
-    internal readonly partial struct AgentOptimizationSkillValidationType : IEquatable<AgentOptimizationSkillValidationType>
+    public readonly partial struct AgentOptimizationSkillValidationType : IEquatable<AgentOptimizationSkillValidationType>
     {
         private readonly string _value;
         /// <summary> Validation of an individual skill artifact. </summary>

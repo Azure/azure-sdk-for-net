@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Evaluation
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The type of evaluator definition. </summary>
-        internal EvaluatorDefinitionType Type { get; set; }
+        public EvaluatorDefinitionType Type { get; internal set; }
 
         /// <summary> List of output metrics produced by this evaluator. </summary>
         public IDictionary<string, EvaluatorMetric> Metrics { get; }

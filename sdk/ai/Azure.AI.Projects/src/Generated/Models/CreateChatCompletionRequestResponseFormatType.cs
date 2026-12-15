@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary></summary>
-    internal readonly partial struct CreateChatCompletionRequestResponseFormatType : IEquatable<CreateChatCompletionRequestResponseFormatType>
+    public readonly partial struct CreateChatCompletionRequestResponseFormatType : IEquatable<CreateChatCompletionRequestResponseFormatType>
     {
         private readonly string _value;
         private const string TextValue = "text";

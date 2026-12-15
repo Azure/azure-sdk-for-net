@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> Specifies the type of trace source used to select traces for evaluation. </summary>
-    internal readonly partial struct TraceSourceType : IEquatable<TraceSourceType>
+    public readonly partial struct TraceSourceType : IEquatable<TraceSourceType>
     {
         private readonly string _value;
         /// <summary> Selects traces by explicit trace IDs. </summary>

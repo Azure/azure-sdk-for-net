@@ -33,6 +33,6 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The discriminator that identifies which kind of trace source this is. </summary>
-        internal TraceSourceType Type { get; set; }
+        public TraceSourceType Type { get; internal set; }
     }
 }
