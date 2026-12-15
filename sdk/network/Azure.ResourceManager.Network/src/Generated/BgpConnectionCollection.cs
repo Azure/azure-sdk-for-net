@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BgpConnectionData, BgpConnectionResource>(new BgpConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BgpConnectionData, BgpConnectionResource>(new VirtualHubBgpConnections.GetAllAsyncCollectionResultOfT(
                 _virtualHubBgpConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BgpConnectionData, BgpConnectionResource>(new BgpConnectionDataCollectionResultOfT(
+            return new PageableWrapper<BgpConnectionData, BgpConnectionResource>(new VirtualHubBgpConnections.GetAllCollectionResultOfT(
                 _virtualHubBgpConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

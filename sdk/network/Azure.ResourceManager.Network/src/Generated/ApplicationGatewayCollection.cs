@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGatewayDataAsyncCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ApplicationGatewayCollection.GetAll"), data => new ApplicationGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGateways.ListAsyncCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ApplicationGatewayCollection.GetAll"), data => new ApplicationGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGatewayDataCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ApplicationGatewayCollection.GetAll"), data => new ApplicationGatewayResource(Client, data));
+            return new PageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGateways.ListCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ApplicationGatewayCollection.GetAll"), data => new ApplicationGatewayResource(Client, data));
         }
 
         /// <summary>

@@ -63,6 +63,7 @@ namespace Azure.ResourceManager.DurableTask
     [ModelReaderWriterBuildable(typeof(TaskQueuePatch))]
     [ModelReaderWriterBuildable(typeof(TaskQueueProperties))]
     [ModelReaderWriterBuildable(typeof(TaskQueueResource))]
+    [ModelReaderWriterBuildable(typeof(TaskQueueThroughput))]
     [ModelReaderWriterBuildable(typeof(TransparentDataEncryptionData))]
     [ModelReaderWriterBuildable(typeof(TransparentDataEncryptionProperties))]
     [ModelReaderWriterBuildable(typeof(TransparentDataEncryptionResource))]

@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Purview
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PurviewPrivateLinkResourceData, PurviewPrivateLinkResource>(new PurviewPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PurviewPrivateLinkResourceData, PurviewPrivateLinkResource>(new PrivateLinkResources.GetByAccountAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Purview
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PurviewPrivateLinkResourceData, PurviewPrivateLinkResource>(new PurviewPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<PurviewPrivateLinkResourceData, PurviewPrivateLinkResource>(new PrivateLinkResources.GetByAccountCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

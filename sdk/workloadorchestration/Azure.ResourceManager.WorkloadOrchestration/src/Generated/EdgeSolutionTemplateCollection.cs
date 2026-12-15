@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new EdgeSolutionTemplateDataAsyncCollectionResultOfT(_solutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeSolutionTemplateCollection.GetAll"), data => new EdgeSolutionTemplateResource(Client, data));
+            return new AsyncPageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new SolutionTemplates.GetByResourceGroupAsyncCollectionResultOfT(_solutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeSolutionTemplateCollection.GetAll"), data => new EdgeSolutionTemplateResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new EdgeSolutionTemplateDataCollectionResultOfT(_solutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeSolutionTemplateCollection.GetAll"), data => new EdgeSolutionTemplateResource(Client, data));
+            return new PageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new SolutionTemplates.GetByResourceGroupCollectionResultOfT(_solutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeSolutionTemplateCollection.GetAll"), data => new EdgeSolutionTemplateResource(Client, data));
         }
 
         /// <summary>

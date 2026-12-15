@@ -254,14 +254,10 @@ Describe 'Invoke-PrReReviewCoverageGuard.ps1' {
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' }
     }
 
-    It 'blocks a stale <Type> from an incomplete run' -ForEach @(
-        @{ Type = 'reply_to_pull_request_review_comment' }
-        @{ Type = 'resolve_pull_request_review_thread' }
-        @{ Type = 'unresolve_review_thread' }
-    ) {
+    It 'blocks a stale reply from an incomplete run' {
         $env:TEST_CURRENT_HEAD = 'new-head'
         $env:AGENT_OUTPUT = Join-Path $TestDrive 'stale-action.json'
-        $output = New-AgentOutput @(@{ type = 'report_incomplete' }, @{ type = $Type })
+        $output = New-AgentOutput @(@{ type = 'report_incomplete' }, @{ type = 'reply_to_pull_request_review_comment' })
         [IO.File]::WriteAllText($env:AGENT_OUTPUT, (ConvertTo-Json -InputObject $output -Depth 10))
         { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewCoverageGuard.ps1') } | Should -Throw -ExpectedMessage '*head*base*'
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' }

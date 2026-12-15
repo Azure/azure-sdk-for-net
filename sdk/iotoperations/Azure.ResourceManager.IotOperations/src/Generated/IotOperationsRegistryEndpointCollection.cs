@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotOperationsRegistryEndpointData, IotOperationsRegistryEndpointResource>(new IotOperationsRegistryEndpointDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IotOperationsRegistryEndpointData, IotOperationsRegistryEndpointResource>(new RegistryEndpoint.GetByInstanceResourceAsyncCollectionResultOfT(
                 _registryEndpointRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotOperationsRegistryEndpointData, IotOperationsRegistryEndpointResource>(new IotOperationsRegistryEndpointDataCollectionResultOfT(
+            return new PageableWrapper<IotOperationsRegistryEndpointData, IotOperationsRegistryEndpointResource>(new RegistryEndpoint.GetByInstanceResourceCollectionResultOfT(
                 _registryEndpointRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UnifiedResilienceItemData, UnifiedResilienceItemResource>(new UnifiedResilienceItemDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<UnifiedResilienceItemData, UnifiedResilienceItemResource>(new UnifiedResilienceItems.GetAllAsyncCollectionResultOfT(
                 _unifiedResilienceItemsRestClient,
                 Id.Name,
                 skipToken,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UnifiedResilienceItemData, UnifiedResilienceItemResource>(new UnifiedResilienceItemDataCollectionResultOfT(
+            return new PageableWrapper<UnifiedResilienceItemData, UnifiedResilienceItemResource>(new UnifiedResilienceItems.GetAllCollectionResultOfT(
                 _unifiedResilienceItemsRestClient,
                 Id.Name,
                 skipToken,

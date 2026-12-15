@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationGatewaySslPredefinedPolicyAsyncCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "ApplicationGatewayAvailableSslOptionsInfoResource.GetAvailableSslPredefinedPolicies");
+            return new ApplicationGateways.GetAvailableSslPredefinedPoliciesAsyncCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "ApplicationGatewayAvailableSslOptionsInfoResource.GetAvailableSslPredefinedPolicies");
         }
 
         /// <summary>
@@ -359,7 +359,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationGatewaySslPredefinedPolicyCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "ApplicationGatewayAvailableSslOptionsInfoResource.GetAvailableSslPredefinedPolicies");
+            return new ApplicationGateways.GetAvailableSslPredefinedPoliciesCollectionResultOfT(_applicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "ApplicationGatewayAvailableSslOptionsInfoResource.GetAvailableSslPredefinedPolicies");
         }
     }
 }

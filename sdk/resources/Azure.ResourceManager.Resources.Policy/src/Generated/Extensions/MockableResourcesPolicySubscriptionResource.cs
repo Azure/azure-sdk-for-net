@@ -283,7 +283,7 @@ namespace Azure.ResourceManager.Resources.Policy.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PolicyAssignmentData, PolicyAssignmentResource>(new PolicyAssignmentDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<PolicyAssignmentData, PolicyAssignmentResource>(new PolicyAssignments.GetAllAsyncCollectionResultOfT(
                 PolicyAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Resources.Policy.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PolicyAssignmentData, PolicyAssignmentResource>(new PolicyAssignmentData1CollectionResultOfT(
+            return new PageableWrapper<PolicyAssignmentData, PolicyAssignmentResource>(new PolicyAssignments.GetAllCollectionResultOfT(
                 PolicyAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.Resources.Policy.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PolicyExemptionData, PolicyExemptionResource>(new PolicyExemptionDataAsync1CollectionResultOfT(PolicyExemptionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableResourcesPolicySubscriptionResource.GetPolicyExemptions"), data => new PolicyExemptionResource(Client, data));
+            return new AsyncPageableWrapper<PolicyExemptionData, PolicyExemptionResource>(new PolicyExemptions.GetAllAsyncCollectionResultOfT(PolicyExemptionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableResourcesPolicySubscriptionResource.GetPolicyExemptions"), data => new PolicyExemptionResource(Client, data));
         }
 
         /// <summary>
@@ -386,7 +386,7 @@ namespace Azure.ResourceManager.Resources.Policy.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PolicyExemptionData, PolicyExemptionResource>(new PolicyExemptionData1CollectionResultOfT(PolicyExemptionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableResourcesPolicySubscriptionResource.GetPolicyExemptions"), data => new PolicyExemptionResource(Client, data));
+            return new PageableWrapper<PolicyExemptionData, PolicyExemptionResource>(new PolicyExemptions.GetAllCollectionResultOfT(PolicyExemptionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableResourcesPolicySubscriptionResource.GetPolicyExemptions"), data => new PolicyExemptionResource(Client, data));
         }
 
         /// <summary>

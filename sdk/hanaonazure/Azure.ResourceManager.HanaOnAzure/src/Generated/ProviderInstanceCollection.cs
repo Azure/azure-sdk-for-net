@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HanaOnAzure
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProviderInstanceData, ProviderInstanceResource>(new ProviderInstanceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ProviderInstanceData, ProviderInstanceResource>(new ProviderInstances.GetAllAsyncCollectionResultOfT(
                 _providerInstancesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HanaOnAzure
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProviderInstanceData, ProviderInstanceResource>(new ProviderInstanceDataCollectionResultOfT(
+            return new PageableWrapper<ProviderInstanceData, ProviderInstanceResource>(new ProviderInstances.GetAllCollectionResultOfT(
                 _providerInstancesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

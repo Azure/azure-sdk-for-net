@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorData, FrontDoorResource>(new FrontDoorDataAsyncCollectionResultOfT(_frontDoorsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorCollection.GetAll"), data => new FrontDoorResource(Client, data));
+            return new AsyncPageableWrapper<FrontDoorData, FrontDoorResource>(new FrontDoors.GetByResourceGroupAsyncCollectionResultOfT(_frontDoorsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorCollection.GetAll"), data => new FrontDoorResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorData, FrontDoorResource>(new FrontDoorDataCollectionResultOfT(_frontDoorsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorCollection.GetAll"), data => new FrontDoorResource(Client, data));
+            return new PageableWrapper<FrontDoorData, FrontDoorResource>(new FrontDoors.GetByResourceGroupCollectionResultOfT(_frontDoorsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorCollection.GetAll"), data => new FrontDoorResource(Client, data));
         }
 
         /// <summary>

@@ -5,8 +5,11 @@
 ### Features Added
 
 ### Breaking Changes
+- `DataLakeSasBuilder.ToSasQueryParameters(StorageSharedKeyCredential)` and the `GenerateSasUri(DataLakeSasBuilder)` methods on `DataLakeFileSystemClient`, `DataLakePathClient`, and `DataLakeDirectoryClient` now throw an `InvalidOperationException` when `DataLakeSasBuilder.RequestHeaders` or `DataLakeSasBuilder.RequestQueryParameters` contains entries. These properties are only supported for User Delegation SAS and were previously silently ignored when signing with a shared key.
 
 ### Bugs Fixed
+
+- Redacted the `x-ms-rename-source` header from diagnostic logs by default to prevent exposing SAS credentials during file and directory renames.
 
 ### Other Changes
 

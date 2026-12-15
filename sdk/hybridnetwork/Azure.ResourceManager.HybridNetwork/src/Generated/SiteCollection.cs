@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SiteData, SiteResource>(new SiteDataAsyncCollectionResultOfT(_sitesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SiteCollection.GetAll"), data => new SiteResource(Client, data));
+            return new AsyncPageableWrapper<SiteData, SiteResource>(new Sites.GetByResourceGroupAsyncCollectionResultOfT(_sitesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SiteCollection.GetAll"), data => new SiteResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SiteData, SiteResource>(new SiteDataCollectionResultOfT(_sitesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SiteCollection.GetAll"), data => new SiteResource(Client, data));
+            return new PageableWrapper<SiteData, SiteResource>(new Sites.GetByResourceGroupCollectionResultOfT(_sitesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SiteCollection.GetAll"), data => new SiteResource(Client, data));
         }
 
         /// <summary>

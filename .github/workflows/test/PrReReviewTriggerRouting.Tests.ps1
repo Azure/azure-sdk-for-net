@@ -216,6 +216,13 @@ BeforeAll {
     function Test-WorkflowCondition {
         param([string]$Expression, [System.Collections.IDictionary]$Context)
 
+        $hasStatusCheck = $Expression -match '\b(?:always|cancelled|failure|success)\('
+        if (-not $hasStatusCheck -and $Context.Contains('needs')) {
+            foreach ($need in $Context.needs.Values) {
+                if ($need.Contains('result') -and $need.result -ne 'success') { return $false }
+            }
+        }
+        $Expression = $Expression.Replace('!cancelled()', 'true').Replace('always()', 'true')
         return Test-ExpressionTruthy (Resolve-WorkflowExpression $Expression $Context)
     }
 
@@ -235,6 +242,33 @@ BeforeAll {
 }
 
 Describe 'pr-re-review trigger routing' {
+    It 'keeps setup actions pinned to an immutable commit after regeneration' {
+        $refs = [regex]::Matches(($LockLines -join "`n"), 'uses: github/gh-aw-actions/setup@(\S+)')
+        $refs.Count | Should -BeGreaterThan 0
+        foreach ($reference in $refs) {
+            $reference.Groups[1].Value | Should -Match '^[0-9a-f]{40}$'
+        }
+    }
+
+    It 'uses a gateway that labels nested review threads and trusts only the intended additional bots' {
+        $manifestLine = $LockLines | Where-Object { $_.StartsWith('# gh-aw-manifest: ', [StringComparison]::Ordinal) }
+        $manifestLine | Should -HaveCount 1
+        $manifest = $manifestLine.Substring('# gh-aw-manifest: '.Length) | ConvertFrom-Json
+        $gateway = @($manifest.containers | Where-Object { $_.image.StartsWith('ghcr.io/github/gh-aw-mcpg:', [StringComparison]::Ordinal) })
+        $gateway | Should -HaveCount 1
+        [version]($gateway[0].image -replace '^.*:v', '') | Should -BeGreaterOrEqual ([version]'0.5.2')
+        $agent = (Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'agent' 2) -join "`n"
+        $match = [regex]::Match($agent, '"trustedBots": (\[[^\r\n]*\])')
+        $match.Success | Should -BeTrue
+        $bots = @($match.Groups[1].Value | ConvertFrom-Json)
+        $bots | Should -HaveCount 3
+        foreach ($bot in 'azure-pipelines[bot]', 'copilot-pull-request-reviewer', 'copilot-pull-request-reviewer[bot]') {
+            $bots | Should -Contain $bot
+        }
+        $agent | Should -Match '"min-integrity": "\$GITHUB_MCP_GUARD_MIN_INTEGRITY"'
+        $agent | Should -Not -Match '"(guard-)?mode": "(filter|allow)"'
+    }
+
     It 'triggers only on synchronize and ready_for_review under <EventName>' -ForEach @(
         @{ EventName = 'pull_request' }
         @{ EventName = 'pull_request_target' }
@@ -283,34 +317,39 @@ Describe 'pr-re-review trigger routing' {
         }
     }
 
-    It 'reopens review threads for a pull request but never for a replay' {
-        $condition = Get-JobCondition 'unresolve_review_thread'
-        # Stand in for the two functions the evaluator does not support: the run is not cancelled, and the agent asked to reopen a thread.
-        foreach ($call in '!cancelled()', "contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
-            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue -Because 'a changed condition shape means this test needs revisiting'
-            $condition = $condition.Replace($call, 'true')
-        }
-        $needs = @{ agent = @{ result = 'success' }; safe_outputs = @{ result = 'success' } }
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'pull_request' }; needs = $needs } | Should -BeTrue
-        Test-WorkflowCondition $condition @{ github = @{ event_name = 'workflow_dispatch' }; needs = $needs } | Should -BeFalse
-    }
-
     It 'starts the agent only when the size gate measured a read set within the limit (within_cap ''<WithinCap>'')' -ForEach @(
         @{ WithinCap = 'true'; Runs = $true }
         @{ WithinCap = 'false'; Runs = $false }
         # A failed or skipped gate leaves the output empty.
         @{ WithinCap = ''; Runs = $false }
     ) {
-        $needs = @{ activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }; size_gate = @{ outputs = @{ within_cap = $WithinCap } } }
+        $needs = @{ activation = @{ result = 'success'; outputs = @{ daily_ai_credits_exceeded = 'false' } }; notify_oversized_review = @{ result = 'skipped' }; size_gate = @{ result = 'success'; outputs = @{ within_cap = $WithinCap } } }
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
     }
 
-    It 'keys workflow concurrency by event so the skipped twin run never queues behind the real run' {
+    It 'does not start the agent when <Job> did not succeed' -ForEach @(
+        @{ Job = 'activation' }
+        @{ Job = 'size_gate' }
+    ) {
+        $needs = @{ activation = @{ result = 'success'; outputs = @{ daily_ai_credits_exceeded = 'false' } }; notify_oversized_review = @{ result = 'skipped' }; size_gate = @{ result = 'success'; outputs = @{ within_cap = 'true' } } }
+        $needs[$Job].result = 'failure'
+        Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -BeFalse
+    }
+
+    It 'keys workflow concurrency by event so the skipped twin run never cancels the real run' {
         $group = (Get-YamlSection $LockLines 'concurrency' 0) -cmatch '^  group: '
         $group | Should -HaveCount 1
         $group | Should -Match '\$\{\{\s*github\.event_name\s*\}\}'
-        # A replay has no pull request number, so each one gets its own group instead of queuing behind the others.
+        # A replay has no pull request number, so each one gets its own group instead of cancelling the others.
         $group | Should -Match '\$\{\{\s*github\.event\.pull_request\.number\s*\|\|\s*github\.run_id\s*\}\}'
+    }
+
+    # The exporter and the publication guard both refuse a stale head, so a run for an older head can never publish.
+    It 'cancels the run for an older head when a newer push arrives' {
+        $concurrency = Get-YamlSection $LockLines 'concurrency' 0
+        $concurrency -cmatch '^  cancel-in-progress: ' | Should -BeExactly '  cancel-in-progress: true'
+        # GitHub rejects a workflow that combines queue: max with cancel-in-progress.
+        $concurrency -cmatch '^  queue: ' | Should -BeNullOrEmpty
     }
 
     It 'adds the replay instructions to the prompt only for a dispatched replay' {

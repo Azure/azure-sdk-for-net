@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.ServiceLinker.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DaprConfigurationAsyncCollectionResultOfT(LinkerDryrunsRestClient, scope.ToString(), context, "MockableServiceLinkerArmClient.GetDaprConfigurations");
+            return new LinkerDryruns.GetDaprConfigurationsAsyncCollectionResultOfT(LinkerDryrunsRestClient, scope.ToString(), context, "MockableServiceLinkerArmClient.GetDaprConfigurations");
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ServiceLinker.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DaprConfigurationCollectionResultOfT(LinkerDryrunsRestClient, scope.ToString(), context, "MockableServiceLinkerArmClient.GetDaprConfigurations");
+            return new LinkerDryruns.GetDaprConfigurationsCollectionResultOfT(LinkerDryrunsRestClient, scope.ToString(), context, "MockableServiceLinkerArmClient.GetDaprConfigurations");
         }
     }
 }

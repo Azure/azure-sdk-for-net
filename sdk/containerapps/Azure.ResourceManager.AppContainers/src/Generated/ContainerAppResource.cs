@@ -545,7 +545,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppPrivateLinkAsyncCollectionResultOfT(
+            return new ContainerAppPrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _containerAppPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -583,7 +583,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppPrivateLinkCollectionResultOfT(
+            return new ContainerAppPrivateLinkResources.GetAllCollectionResultOfT(
                 _containerAppPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -815,7 +815,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppSecretAsyncCollectionResultOfT(
+            return new ContainerApps.GetSecretsAsyncCollectionResultOfT(
                 _containerAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -853,7 +853,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppSecretCollectionResultOfT(
+            return new ContainerApps.GetSecretsCollectionResultOfT(
                 _containerAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

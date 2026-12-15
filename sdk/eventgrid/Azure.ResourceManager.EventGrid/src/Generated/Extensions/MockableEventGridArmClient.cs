@@ -399,7 +399,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByResourceAsyncCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceAsyncCollectionResultOfT(
                 EventSubscriptionsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -440,7 +440,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByResourceCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceCollectionResultOfT(
                 EventSubscriptionsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -482,7 +482,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventTypeUnderTopicAsyncCollectionResultOfT(
+            return new Topics.GetEventTypesAsyncCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventTypeUnderTopicCollectionResultOfT(
+            return new Topics.GetEventTypesCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,

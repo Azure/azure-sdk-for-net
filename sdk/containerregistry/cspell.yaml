@@ -1,6 +1,10 @@
 import:
   - ../../.vscode/cspell.json
 overrides:
+  - filename: '**/sdk/containerregistry/Azure.ResourceManager.ContainerRegistry/**/*'
+    words:
+      - gibibytes
+      - myregistry
   - filename: '**/sdk/containerregistry/Azure.Provisioning.ContainerRegistry.Tasks/**/*'
     words:
       - AZPROVISION

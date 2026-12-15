@@ -5,7 +5,7 @@ This sample shows the **customization surface** of `ResponsesServer.Run<THandler
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Register custom services

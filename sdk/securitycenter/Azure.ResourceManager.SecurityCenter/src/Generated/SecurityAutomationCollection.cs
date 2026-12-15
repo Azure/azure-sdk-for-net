@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new SecurityAutomationDataAsyncCollectionResultOfT(_automationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityAutomationCollection.GetAll"), data => new SecurityAutomationResource(Client, data));
+            return new AsyncPageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new Automations.GetByResourceGroupAsyncCollectionResultOfT(_automationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityAutomationCollection.GetAll"), data => new SecurityAutomationResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new SecurityAutomationDataCollectionResultOfT(_automationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityAutomationCollection.GetAll"), data => new SecurityAutomationResource(Client, data));
+            return new PageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new Automations.GetByResourceGroupCollectionResultOfT(_automationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityAutomationCollection.GetAll"), data => new SecurityAutomationResource(Client, data));
         }
 
         /// <summary>
