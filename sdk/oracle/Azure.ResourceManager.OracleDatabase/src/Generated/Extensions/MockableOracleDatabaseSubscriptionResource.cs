@@ -24,6 +24,8 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
         private CloudExadataInfrastructures _cloudExadataInfrastructuresRestClient;
         private ClientDiagnostics _cloudVmClustersClientDiagnostics;
         private CloudVmClusters _cloudVmClustersRestClient;
+        private ClientDiagnostics _oracleSubscriptionsClientDiagnostics;
+        private OracleSubscriptions _oracleSubscriptionsRestClient;
         private ClientDiagnostics _autonomousDatabasesClientDiagnostics;
         private AutonomousDatabases _autonomousDatabasesRestClient;
         private ClientDiagnostics _exadbVmClustersClientDiagnostics;
@@ -61,37 +63,41 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
 
         private CloudVmClusters CloudVmClustersRestClient => _cloudVmClustersRestClient ??= new CloudVmClusters(CloudVmClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/cloudVmClusters", out string apiVersion0) ? apiVersion0 : "2026-06-01");
 
+        private ClientDiagnostics OracleSubscriptionsClientDiagnostics => _oracleSubscriptionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private OracleSubscriptions OracleSubscriptionsRestClient => _oracleSubscriptionsRestClient ??= new OracleSubscriptions(OracleSubscriptionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/oracleSubscriptions", out string apiVersion1) ? apiVersion1 : "2026-06-01");
+
         private ClientDiagnostics AutonomousDatabasesClientDiagnostics => _autonomousDatabasesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AutonomousDatabases AutonomousDatabasesRestClient => _autonomousDatabasesRestClient ??= new AutonomousDatabases(AutonomousDatabasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/autonomousDatabases", out string apiVersion1) ? apiVersion1 : "2026-06-01");
+        private AutonomousDatabases AutonomousDatabasesRestClient => _autonomousDatabasesRestClient ??= new AutonomousDatabases(AutonomousDatabasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/autonomousDatabases", out string apiVersion2) ? apiVersion2 : "2026-06-01");
 
         private ClientDiagnostics ExadbVmClustersClientDiagnostics => _exadbVmClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ExadbVmClusters ExadbVmClustersRestClient => _exadbVmClustersRestClient ??= new ExadbVmClusters(ExadbVmClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/exadbVmClusters", out string apiVersion2) ? apiVersion2 : "2026-06-01");
+        private ExadbVmClusters ExadbVmClustersRestClient => _exadbVmClustersRestClient ??= new ExadbVmClusters(ExadbVmClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/exadbVmClusters", out string apiVersion3) ? apiVersion3 : "2026-06-01");
 
         private ClientDiagnostics ExascaleDBStorageVaultsClientDiagnostics => _exascaleDBStorageVaultsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ExascaleDBStorageVaults ExascaleDBStorageVaultsRestClient => _exascaleDBStorageVaultsRestClient ??= new ExascaleDBStorageVaults(ExascaleDBStorageVaultsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/exascaleDbStorageVaults", out string apiVersion3) ? apiVersion3 : "2026-06-01");
+        private ExascaleDBStorageVaults ExascaleDBStorageVaultsRestClient => _exascaleDBStorageVaultsRestClient ??= new ExascaleDBStorageVaults(ExascaleDBStorageVaultsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/exascaleDbStorageVaults", out string apiVersion4) ? apiVersion4 : "2026-06-01");
 
         private ClientDiagnostics NetworkAnchorsClientDiagnostics => _networkAnchorsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NetworkAnchors NetworkAnchorsRestClient => _networkAnchorsRestClient ??= new NetworkAnchors(NetworkAnchorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/networkAnchors", out string apiVersion4) ? apiVersion4 : "2026-06-01");
+        private NetworkAnchors NetworkAnchorsRestClient => _networkAnchorsRestClient ??= new NetworkAnchors(NetworkAnchorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/networkAnchors", out string apiVersion5) ? apiVersion5 : "2026-06-01");
 
         private ClientDiagnostics ResourceAnchorsClientDiagnostics => _resourceAnchorsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ResourceAnchors ResourceAnchorsRestClient => _resourceAnchorsRestClient ??= new ResourceAnchors(ResourceAnchorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/resourceAnchors", out string apiVersion5) ? apiVersion5 : "2026-06-01");
+        private ResourceAnchors ResourceAnchorsRestClient => _resourceAnchorsRestClient ??= new ResourceAnchors(ResourceAnchorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/resourceAnchors", out string apiVersion6) ? apiVersion6 : "2026-06-01");
 
         private ClientDiagnostics DBSystemsClientDiagnostics => _dbSystemsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private DBSystems DBSystemsRestClient => _dbSystemsRestClient ??= new DBSystems(DBSystemsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/dbSystems", out string apiVersion6) ? apiVersion6 : "2026-06-01");
+        private DBSystems DBSystemsRestClient => _dbSystemsRestClient ??= new DBSystems(DBSystemsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Oracle.Database/dbSystems", out string apiVersion7) ? apiVersion7 : "2026-06-01");
 
         private ClientDiagnostics GoldenGateConnectionsClientDiagnostics => _goldenGateConnectionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private GoldenGateConnections GoldenGateConnectionsRestClient => _goldenGateConnectionsRestClient ??= new GoldenGateConnections(GoldenGateConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion7) ? apiVersion7 : null);
+        private GoldenGateConnections GoldenGateConnectionsRestClient => _goldenGateConnectionsRestClient ??= new GoldenGateConnections(GoldenGateConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion8) ? apiVersion8 : null);
 
         private ClientDiagnostics GoldenGateDeploymentsClientDiagnostics => _goldenGateDeploymentsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OracleDatabase.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private GoldenGateDeployments GoldenGateDeploymentsRestClient => _goldenGateDeploymentsRestClient ??= new GoldenGateDeployments(GoldenGateDeploymentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion7) ? apiVersion7 : null);
+        private GoldenGateDeployments GoldenGateDeploymentsRestClient => _goldenGateDeploymentsRestClient ??= new GoldenGateDeployments(GoldenGateDeploymentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion8) ? apiVersion8 : null);
 
         /// <summary> Gets a collection of OracleSystemVersions in the <see cref="SubscriptionResource"/>. </summary>
         /// <param name="location"> The location for the resource. </param>
@@ -1046,6 +1052,62 @@ namespace Azure.ResourceManager.OracleDatabase.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<CloudVmClusterData, CloudVmClusterResource>(new CloudVmClusters.GetBySubscriptionCollectionResultOfT(CloudVmClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetCloudVmClusters"), data => new CloudVmClusterResource(Client, data));
+        }
+
+        /// <summary>
+        /// List OracleSubscription resources by subscription ID
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Oracle.Database/oracleSubscriptions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> OracleSubscriptions_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-06-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="OracleSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<OracleSubscriptionResource> GetOracleSubscriptionsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<OracleSubscriptionData, OracleSubscriptionResource>(new OracleSubscriptions.GetBySubscriptionAsyncCollectionResultOfT(OracleSubscriptionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleSubscriptions"), data => new OracleSubscriptionResource(Client, data));
+        }
+
+        /// <summary>
+        /// List OracleSubscription resources by subscription ID
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Oracle.Database/oracleSubscriptions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> OracleSubscriptions_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-06-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="OracleSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<OracleSubscriptionResource> GetOracleSubscriptions(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<OracleSubscriptionData, OracleSubscriptionResource>(new OracleSubscriptions.GetBySubscriptionCollectionResultOfT(OracleSubscriptionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOracleDatabaseSubscriptionResource.GetOracleSubscriptions"), data => new OracleSubscriptionResource(Client, data));
         }
 
         /// <summary>
