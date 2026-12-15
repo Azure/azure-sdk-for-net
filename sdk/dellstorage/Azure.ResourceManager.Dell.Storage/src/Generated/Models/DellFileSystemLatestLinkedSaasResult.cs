@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Dell.Storage.Models
 {
@@ -25,7 +26,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         /// <param name="saasResourceId"> SaaS resource id. </param>
         /// <param name="isHiddenSaas"> Flag indicating if the SaaS resource is hidden. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DellFileSystemLatestLinkedSaasResult(string saasResourceId, bool? isHiddenSaas, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DellFileSystemLatestLinkedSaasResult(ResourceIdentifier saasResourceId, bool? isHiddenSaas, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SaasResourceId = saasResourceId;
             IsHiddenSaas = isHiddenSaas;
@@ -33,7 +34,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         }
 
         /// <summary> SaaS resource id. </summary>
-        public string SaasResourceId { get; }
+        public ResourceIdentifier SaasResourceId { get; }
 
         /// <summary> Flag indicating if the SaaS resource is hidden. </summary>
         public bool? IsHiddenSaas { get; }

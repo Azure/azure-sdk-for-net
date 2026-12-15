@@ -1,5 +1,5 @@
 directory: specification/dell/resource-manager/Dell.Storage/DellStorage
-commit: 3b093721f641311005bf05fa4a25570ca1aeeca3
+commit: 6d94f5439261bda4814e4857524c1c35a5fa6c05
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

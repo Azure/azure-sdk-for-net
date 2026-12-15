@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Dell.Storage;
 
 namespace Azure.ResourceManager.Dell.Storage.Models
@@ -34,7 +35,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         /// <param name="termUnit"> Term Unit. </param>
         /// <param name="saasResourceId"> SaaS Resource Id for the marketplace subscription. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId, string planId, string offerId, string publisherId, string privateOfferId, string planName, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, string endDate, string termUnit, string saasResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId, string planId, string offerId, string publisherId, string privateOfferId, string planName, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, string endDate, string termUnit, ResourceIdentifier saasResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MarketplaceSubscriptionId = marketplaceSubscriptionId;
             PlanId = planId;
@@ -93,6 +94,6 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         public string TermUnit { get; set; }
 
         /// <summary> SaaS Resource Id for the marketplace subscription. </summary>
-        public string SaasResourceId { get; set; }
+        public ResourceIdentifier SaasResourceId { get; set; }
     }
 }

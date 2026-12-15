@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Dell.Storage;
 
 namespace Azure.ResourceManager.Dell.Storage.Models
@@ -175,7 +176,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
             DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default;
             string endDate = default;
             string termUnit = default;
-            string saasResourceId = default;
+            ResourceIdentifier saasResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -230,7 +231,11 @@ namespace Azure.ResourceManager.Dell.Storage.Models
                 }
                 if (prop.NameEquals("saasResourceId"u8))
                 {
-                    saasResourceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    saasResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

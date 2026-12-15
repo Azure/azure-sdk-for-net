@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         /// <param name="termUnit"> Term Unit. </param>
         /// <param name="saasResourceId"> SaaS Resource Id for the marketplace subscription. </param>
         /// <returns> A new <see cref="Models.DellFileSystemMarketplaceDetails"/> instance for mocking. </returns>
-        public static DellFileSystemMarketplaceDetails DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId = default, string planId = default, string offerId = default, string publisherId = default, string privateOfferId = default, string planName = default, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string endDate = default, string termUnit = default, string saasResourceId = default)
+        public static DellFileSystemMarketplaceDetails DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId = default, string planId = default, string offerId = default, string publisherId = default, string privateOfferId = default, string planName = default, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string endDate = default, string termUnit = default, ResourceIdentifier saasResourceId = default)
         {
             return new DellFileSystemMarketplaceDetails(
                 marketplaceSubscriptionId,
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         /// <param name="saasResourceId"> SaaS resource id. </param>
         /// <param name="isHiddenSaas"> Flag indicating if the SaaS resource is hidden. </param>
         /// <returns> A new <see cref="Models.DellFileSystemLatestLinkedSaasResult"/> instance for mocking. </returns>
-        public static DellFileSystemLatestLinkedSaasResult DellFileSystemLatestLinkedSaasResult(string saasResourceId = default, bool? isHiddenSaas = default)
+        public static DellFileSystemLatestLinkedSaasResult DellFileSystemLatestLinkedSaasResult(ResourceIdentifier saasResourceId = default, bool? isHiddenSaas = default)
         {
             return new DellFileSystemLatestLinkedSaasResult(saasResourceId, isHiddenSaas, default);
         }
