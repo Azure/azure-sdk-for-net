@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp
     /// <summary>
     /// A class representing a NetAppExternalCache along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="NetAppExternalCacheResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ExternalSvmResource"/> using the GetNetAppExternalCaches method.
+    /// Otherwise you can get one from its parent resource <see cref="NetAppExternalSvmResource"/> using the GetNetAppExternalCaches method.
     /// </summary>
     public partial class NetAppExternalCacheResource : ArmResource
     {

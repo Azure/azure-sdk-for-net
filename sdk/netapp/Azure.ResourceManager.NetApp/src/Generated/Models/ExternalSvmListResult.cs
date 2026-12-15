@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Initializes a new instance of <see cref="ExternalSvmListResult"/>. </summary>
         /// <param name="value"> The ExternalSvm items on this page. </param>
-        internal ExternalSvmListResult(IEnumerable<ExternalSvmData> value)
+        internal ExternalSvmListResult(IEnumerable<NetAppExternalSvmData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="value"> The ExternalSvm items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExternalSvmListResult(IList<ExternalSvmData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExternalSvmListResult(IList<NetAppExternalSvmData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> The ExternalSvm items on this page. </summary>
-        public IList<ExternalSvmData> Value { get; }
+        public IList<NetAppExternalSvmData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

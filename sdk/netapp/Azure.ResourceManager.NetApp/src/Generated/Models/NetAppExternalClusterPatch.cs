@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetAppExternalClusterPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ExternalClusterUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppExternalClusterPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, NetAppExternalClusterUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Tags = tags;
@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public ExternalClusterUpdateProperties Properties { get; set; }
+        public NetAppExternalClusterUpdateProperties Properties { get; set; }
     }
 }

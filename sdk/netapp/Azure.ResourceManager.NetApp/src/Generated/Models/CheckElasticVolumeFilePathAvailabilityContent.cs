@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -15,6 +16,16 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="CheckElasticVolumeFilePathAvailabilityContent"/>. </summary>
+        /// <param name="filePath"> A unique file path for the volume. Used when creating mount targets. This needs to be unique within the elastic capacity pool. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="filePath"/> is null. </exception>
+        public CheckElasticVolumeFilePathAvailabilityContent(string filePath)
+        {
+            Argument.AssertNotNull(filePath, nameof(filePath));
+
+            FilePath = filePath;
+        }
 
         /// <summary> Initializes a new instance of <see cref="CheckElasticVolumeFilePathAvailabilityContent"/>. </summary>
         /// <param name="filePath"> A unique file path for the volume. Used when creating mount targets. This needs to be unique within the elastic capacity pool. </param>

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -15,6 +16,11 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="ElasticVolumeDataProtectionPatchProperties"/>. </summary>
+        public ElasticVolumeDataProtectionPatchProperties()
+        {
+        }
 
         /// <summary> Initializes a new instance of <see cref="ElasticVolumeDataProtectionPatchProperties"/>. </summary>
         /// <param name="snapshot"> Used to apply a snapshot policy to a volume. </param>
@@ -27,7 +33,36 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="ElasticVolumeDataProtectionPatchProperties"/>. </summary>
+        /// <param name="snapshotPolicyResourceId"> Snapshot Policy ResourceId. </param>
+        /// <param name="backup"> Used to configure backups on an elastic volume. </param>
+        public ElasticVolumeDataProtectionPatchProperties(ResourceIdentifier snapshotPolicyResourceId, ElasticVolumeBackupProperties backup) : this()
+        {
+            SnapshotPolicyResourceId = snapshotPolicyResourceId;
+            Backup = backup;
+        }
+
         /// <summary> Used to apply a snapshot policy to a volume. </summary>
         internal ElasticVolumeSnapshotProperties Snapshot { get; set; }
+
+        /// <summary> Used to configure backups on an elastic volume. </summary>
+        public ElasticVolumeBackupProperties Backup { get; set; }
+
+        /// <summary> Snapshot Policy ResourceId. </summary>
+        public ResourceIdentifier SnapshotPolicyResourceId
+        {
+            get
+            {
+                return Snapshot is null ? default : Snapshot.SnapshotPolicyResourceId;
+            }
+            set
+            {
+                if (Snapshot is null)
+                {
+                    Snapshot = new ElasticVolumeSnapshotProperties();
+                }
+                Snapshot.SnapshotPolicyResourceId = value;
+            }
+        }
     }
 }

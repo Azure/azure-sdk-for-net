@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ExternalSvmData item in Value)
+            foreach (NetAppExternalSvmData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 return null;
             }
-            IList<ExternalSvmData> value = default;
+            IList<NetAppExternalSvmData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ExternalSvmData> array = new List<ExternalSvmData>();
+                    List<NetAppExternalSvmData> array = new List<NetAppExternalSvmData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExternalSvmData.DeserializeExternalSvmData(item, options));
+                        array.Add(NetAppExternalSvmData.DeserializeNetAppExternalSvmData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExternalSvmListResult(value ?? new ChangeTrackingList<ExternalSvmData>(), nextLink, additionalBinaryDataProperties);
+            return new ExternalSvmListResult(value ?? new ChangeTrackingList<NetAppExternalSvmData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

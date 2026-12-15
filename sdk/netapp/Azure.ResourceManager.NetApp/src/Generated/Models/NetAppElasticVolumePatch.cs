@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -15,6 +16,12 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticVolumePatch"/>. </summary>
+        public NetAppElasticVolumePatch()
+        {
+            Tags = new ChangeTrackingDictionary<string, string>();
+        }
 
         /// <summary> Initializes a new instance of <see cref="NetAppElasticVolumePatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
@@ -26,5 +33,20 @@ namespace Azure.ResourceManager.NetApp.Models
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticVolumePatch"/>. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        public NetAppElasticVolumePatch(IDictionary<string, string> tags, NetAppElasticVolumePatchProperties properties) : this()
+        {
+            Tags = tags;
+            Properties = properties;
+        }
+
+        /// <summary> Resource tags. </summary>
+        public IDictionary<string, string> Tags { get; }
+
+        /// <summary> The resource-specific properties for this resource. </summary>
+        public NetAppElasticVolumePatchProperties Properties { get; set; }
     }
 }

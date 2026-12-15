@@ -710,11 +710,11 @@ namespace Azure.ResourceManager.NetApp
             return GetNetAppClusterPeers().Get(peerId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of ExternalSvms in the <see cref="NetAppExternalClusterResource"/>. </summary>
-        /// <returns> An object representing collection of ExternalSvms and their operations over a ExternalSvmResource. </returns>
-        public virtual ExternalSvmCollection GetExternalSvms()
+        /// <summary> Gets a collection of NetAppExternalSvms in the <see cref="NetAppExternalClusterResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppExternalSvms and their operations over a NetAppExternalSvmResource. </returns>
+        public virtual NetAppExternalSvmCollection GetNetAppExternalSvms()
         {
-            return GetCachedClient(client => new ExternalSvmCollection(client, Id));
+            return GetCachedClient(client => new NetAppExternalSvmCollection(client, Id));
         }
 
         /// <summary> Get the External SVM resource. </summary>
@@ -723,11 +723,11 @@ namespace Azure.ResourceManager.NetApp
         /// <exception cref="ArgumentNullException"> <paramref name="externalSvmName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalSvmName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ExternalSvmResource>> GetExternalSvmAsync(string externalSvmName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NetAppExternalSvmResource>> GetNetAppExternalSvmAsync(string externalSvmName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalSvmName, nameof(externalSvmName));
 
-            return await GetExternalSvms().GetAsync(externalSvmName, cancellationToken).ConfigureAwait(false);
+            return await GetNetAppExternalSvms().GetAsync(externalSvmName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the External SVM resource. </summary>
@@ -736,11 +736,11 @@ namespace Azure.ResourceManager.NetApp
         /// <exception cref="ArgumentNullException"> <paramref name="externalSvmName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalSvmName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ExternalSvmResource> GetExternalSvm(string externalSvmName, CancellationToken cancellationToken = default)
+        public virtual Response<NetAppExternalSvmResource> GetNetAppExternalSvm(string externalSvmName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalSvmName, nameof(externalSvmName));
 
-            return GetExternalSvms().Get(externalSvmName, cancellationToken);
+            return GetNetAppExternalSvms().Get(externalSvmName, cancellationToken);
         }
     }
 }

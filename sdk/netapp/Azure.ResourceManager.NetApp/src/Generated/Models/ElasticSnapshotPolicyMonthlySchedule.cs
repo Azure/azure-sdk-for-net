@@ -7,6 +7,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -15,6 +17,12 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="ElasticSnapshotPolicyMonthlySchedule"/>. </summary>
+        public ElasticSnapshotPolicyMonthlySchedule()
+        {
+            DaysOfMonth = new ChangeTrackingList<int>();
+        }
 
         /// <summary> Initializes a new instance of <see cref="ElasticSnapshotPolicyMonthlySchedule"/>. </summary>
         /// <param name="snapshotsToKeep"> Monthly snapshot count to keep. </param>
@@ -30,5 +38,30 @@ namespace Azure.ResourceManager.NetApp.Models
             Minute = minute;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Initializes a new instance of <see cref="ElasticSnapshotPolicyMonthlySchedule"/>. </summary>
+        /// <param name="snapshotsToKeep"> Monthly snapshot count to keep. </param>
+        /// <param name="daysOfMonth"> Indicates which days of the month snapshot (1-31) should be taken, accepts a list of integers. </param>
+        /// <param name="hour"> Indicates which hour in UTC timezone a snapshot should be taken. </param>
+        /// <param name="minute"> Indicates which minute snapshot should be taken. </param>
+        public ElasticSnapshotPolicyMonthlySchedule(int? snapshotsToKeep, IEnumerable<int> daysOfMonth, int? hour, int? minute) : this()
+        {
+            SnapshotsToKeep = snapshotsToKeep;
+            DaysOfMonth = daysOfMonth.ToList();
+            Hour = hour;
+            Minute = minute;
+        }
+
+        /// <summary> Monthly snapshot count to keep. </summary>
+        public int? SnapshotsToKeep { get; set; }
+
+        /// <summary> Indicates which days of the month snapshot (1-31) should be taken, accepts a list of integers. </summary>
+        public IList<int> DaysOfMonth { get; }
+
+        /// <summary> Indicates which hour in UTC timezone a snapshot should be taken. </summary>
+        public int? Hour { get; set; }
+
+        /// <summary> Indicates which minute snapshot should be taken. </summary>
+        public int? Minute { get; set; }
     }
 }

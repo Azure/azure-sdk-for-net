@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -16,6 +17,16 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="ElasticBackupProperties"/>. </summary>
+        /// <param name="elasticVolumeResourceId"> ResourceId used to identify the Elastic Volume. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="elasticVolumeResourceId"/> is null. </exception>
+        public ElasticBackupProperties(ResourceIdentifier elasticVolumeResourceId)
+        {
+            Argument.AssertNotNull(elasticVolumeResourceId, nameof(elasticVolumeResourceId));
+
+            ElasticVolumeResourceId = elasticVolumeResourceId;
+        }
 
         /// <summary> Initializes a new instance of <see cref="ElasticBackupProperties"/>. </summary>
         /// <param name="createdOn"> The creation date of the backup. </param>
@@ -49,5 +60,47 @@ namespace Azure.ResourceManager.NetApp.Models
             VolumeSize = volumeSize;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Initializes a new instance of <see cref="ElasticBackupProperties"/>. </summary>
+        /// <param name="createdOn"> The creation date of the backup. </param>
+        /// <param name="snapshotCreationOn"> The snapshot creation date of the backup. </param>
+        /// <param name="completionOn"> The completion date of the backup. </param>
+        /// <param name="provisioningState"> Azure lifecycle management. </param>
+        /// <param name="size"> Size of backup in bytes. </param>
+        /// <param name="label"> Label for backup. </param>
+        /// <param name="backupType"> Type of backup Manual or Scheduled. </param>
+        /// <param name="failureReason"> Failure reason. </param>
+        /// <param name="elasticVolumeResourceId"> ResourceId used to identify the Elastic Volume. </param>
+        /// <param name="snapshotUsage"> Manual backup using an already existing snapshot. This will always be CreateNewSnapshot for scheduled backups and UseExistingSnapshot/CreateNewSnapshot for manual backups. </param>
+        /// <param name="elasticSnapshotResourceId"> ResourceId used to identify the elastic snapshot resource. This is required when an existing snapshot needs to be used for creating a manual backup. </param>
+        /// <param name="elasticBackupPolicyResourceId"> ResourceId used to identify the elastic backup policy. </param>
+        /// <param name="volumeSize"> Specifies if the backup is for a large volume. </param>
+        public ElasticBackupProperties(DateTimeOffset? createdOn, DateTimeOffset? snapshotCreationOn, DateTimeOffset? completionOn, NetAppProvisioningState? provisioningState, long? size, string label, ElasticBackupType? backupType, string failureReason, ResourceIdentifier elasticVolumeResourceId, ElasticBackupSnapshotUsage? snapshotUsage, ResourceIdentifier elasticSnapshotResourceId, ResourceIdentifier elasticBackupPolicyResourceId, ElasticBackupVolumeSize? volumeSize) : this(elasticVolumeResourceId)
+        {
+            CreatedOn = createdOn;
+            SnapshotCreationOn = snapshotCreationOn;
+            CompletionOn = completionOn;
+            ProvisioningState = provisioningState;
+            Size = size;
+            Label = label;
+            BackupType = backupType;
+            FailureReason = failureReason;
+            SnapshotUsage = snapshotUsage;
+            ElasticSnapshotResourceId = elasticSnapshotResourceId;
+            ElasticBackupPolicyResourceId = elasticBackupPolicyResourceId;
+            VolumeSize = volumeSize;
+        }
+
+        /// <summary> Label for backup. </summary>
+        public string Label { get; set; }
+
+        /// <summary> ResourceId used to identify the Elastic Volume. </summary>
+        public ResourceIdentifier ElasticVolumeResourceId { get; set; }
+
+        /// <summary> Manual backup using an already existing snapshot. This will always be CreateNewSnapshot for scheduled backups and UseExistingSnapshot/CreateNewSnapshot for manual backups. </summary>
+        public ElasticBackupSnapshotUsage? SnapshotUsage { get; set; }
+
+        /// <summary> ResourceId used to identify the elastic snapshot resource. This is required when an existing snapshot needs to be used for creating a manual backup. </summary>
+        public ResourceIdentifier ElasticSnapshotResourceId { get; set; }
     }
 }

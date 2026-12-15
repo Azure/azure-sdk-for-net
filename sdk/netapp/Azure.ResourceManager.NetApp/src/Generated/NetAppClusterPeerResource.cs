@@ -187,11 +187,11 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
-        /// <summary> Gets a collection of SvmPeers in the <see cref="NetAppClusterPeerResource"/>. </summary>
-        /// <returns> An object representing collection of SvmPeers and their operations over a SvmPeerResource. </returns>
-        public virtual SvmPeerCollection GetSvmPeers()
+        /// <summary> Gets a collection of NetAppSvmPeers in the <see cref="NetAppClusterPeerResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppSvmPeers and their operations over a NetAppSvmPeerResource. </returns>
+        public virtual NetAppSvmPeerCollection GetNetAppSvmPeers()
         {
-            return GetCachedClient(client => new SvmPeerCollection(client, Id));
+            return GetCachedClient(client => new NetAppSvmPeerCollection(client, Id));
         }
 
         /// <summary> Get the SVM Peer. </summary>
@@ -200,11 +200,11 @@ namespace Azure.ResourceManager.NetApp
         /// <exception cref="ArgumentNullException"> <paramref name="svmPeerId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="svmPeerId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SvmPeerResource>> GetSvmPeerAsync(string svmPeerId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NetAppSvmPeerResource>> GetNetAppSvmPeerAsync(string svmPeerId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(svmPeerId, nameof(svmPeerId));
 
-            return await GetSvmPeers().GetAsync(svmPeerId, cancellationToken).ConfigureAwait(false);
+            return await GetNetAppSvmPeers().GetAsync(svmPeerId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the SVM Peer. </summary>
@@ -213,11 +213,11 @@ namespace Azure.ResourceManager.NetApp
         /// <exception cref="ArgumentNullException"> <paramref name="svmPeerId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="svmPeerId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SvmPeerResource> GetSvmPeer(string svmPeerId, CancellationToken cancellationToken = default)
+        public virtual Response<NetAppSvmPeerResource> GetNetAppSvmPeer(string svmPeerId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(svmPeerId, nameof(svmPeerId));
 
-            return GetSvmPeers().Get(svmPeerId, cancellationToken);
+            return GetNetAppSvmPeers().Get(svmPeerId, cancellationToken);
         }
     }
 }

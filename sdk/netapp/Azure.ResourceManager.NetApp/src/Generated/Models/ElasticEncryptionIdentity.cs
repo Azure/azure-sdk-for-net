@@ -18,6 +18,11 @@ namespace Azure.ResourceManager.NetApp.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ElasticEncryptionIdentity"/>. </summary>
+        public ElasticEncryptionIdentity()
+        {
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ElasticEncryptionIdentity"/>. </summary>
         /// <param name="principalId"> The principal ID (object ID) of the identity used to authenticate with key vault. Read-only. </param>
         /// <param name="userAssignedIdentity"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. Applicable if identity.type has 'UserAssigned'. It should match key of identity.userAssignedIdentities. </param>
         /// <param name="federatedClientId"> ClientId of the multi-tenant Entra ID Application. Used to access cross-tenant keyvaults. </param>
@@ -29,5 +34,22 @@ namespace Azure.ResourceManager.NetApp.Models
             FederatedClientId = federatedClientId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Initializes a new instance of <see cref="ElasticEncryptionIdentity"/>. </summary>
+        /// <param name="principalId"> The principal ID (object ID) of the identity used to authenticate with key vault. Read-only. </param>
+        /// <param name="userAssignedIdentity"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. Applicable if identity.type has 'UserAssigned'. It should match key of identity.userAssignedIdentities. </param>
+        /// <param name="federatedClientId"> ClientId of the multi-tenant Entra ID Application. Used to access cross-tenant keyvaults. </param>
+        public ElasticEncryptionIdentity(string principalId, ResourceIdentifier userAssignedIdentity, string federatedClientId) : this()
+        {
+            PrincipalId = principalId;
+            UserAssignedIdentity = userAssignedIdentity;
+            FederatedClientId = federatedClientId;
+        }
+
+        /// <summary> The ARM resource identifier of the user assigned identity used to authenticate with key vault. Applicable if identity.type has 'UserAssigned'. It should match key of identity.userAssignedIdentities. </summary>
+        public ResourceIdentifier UserAssignedIdentity { get; set; }
+
+        /// <summary> ClientId of the multi-tenant Entra ID Application. Used to access cross-tenant keyvaults. </summary>
+        public string FederatedClientId { get; set; }
     }
 }
