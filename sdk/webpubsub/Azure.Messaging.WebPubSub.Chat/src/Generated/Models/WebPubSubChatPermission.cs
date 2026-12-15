@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> A permission that can be assigned to a chat role. </summary>
-    public readonly partial struct ChatPermission : IEquatable<ChatPermission>
+    public readonly partial struct WebPubSubChatPermission : IEquatable<WebPubSubChatPermission>
     {
         private readonly string _value;
         /// <summary> Allows a user to create chat rooms. </summary>
@@ -27,10 +27,10 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Allows a room operator to remove users from a room. </summary>
         private const string RoomRemoveUserValue = "room.remove_user";
 
-        /// <summary> Initializes a new instance of <see cref="ChatPermission"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WebPubSubChatPermission"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ChatPermission(string value)
+        public WebPubSubChatPermission(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -38,47 +38,47 @@ namespace Azure.Messaging.WebPubSub.Chat
         }
 
         /// <summary> Allows a user to create chat rooms. </summary>
-        public static ChatPermission UserCreateRoom { get; } = new ChatPermission(UserCreateRoomValue);
+        public static WebPubSubChatPermission UserCreateRoom { get; } = new WebPubSubChatPermission(UserCreateRoomValue);
 
         /// <summary> Allows a user to list the rooms they belong to. </summary>
-        public static ChatPermission UserFetchAllRooms { get; } = new ChatPermission(UserFetchAllRoomsValue);
+        public static WebPubSubChatPermission UserFetchAllRooms { get; } = new WebPubSubChatPermission(UserFetchAllRoomsValue);
 
         /// <summary> Allows a room member to publish messages. </summary>
-        public static ChatPermission RoomPublishMessage { get; } = new ChatPermission(RoomPublishMessageValue);
+        public static WebPubSubChatPermission RoomPublishMessage { get; } = new WebPubSubChatPermission(RoomPublishMessageValue);
 
         /// <summary> Allows a room member to read message history. </summary>
-        public static ChatPermission RoomHistory { get; } = new ChatPermission(RoomHistoryValue);
+        public static WebPubSubChatPermission RoomHistory { get; } = new WebPubSubChatPermission(RoomHistoryValue);
 
         /// <summary> Allows a room member to add users to a room. </summary>
-        public static ChatPermission RoomInvite { get; } = new ChatPermission(RoomInviteValue);
+        public static WebPubSubChatPermission RoomInvite { get; } = new WebPubSubChatPermission(RoomInviteValue);
 
         /// <summary> Allows a room operator to remove users from a room. </summary>
-        public static ChatPermission RoomRemoveUser { get; } = new ChatPermission(RoomRemoveUserValue);
+        public static WebPubSubChatPermission RoomRemoveUser { get; } = new WebPubSubChatPermission(RoomRemoveUserValue);
 
-        /// <summary> Determines if two <see cref="ChatPermission"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="WebPubSubChatPermission"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ChatPermission left, ChatPermission right) => left.Equals(right);
+        public static bool operator ==(WebPubSubChatPermission left, WebPubSubChatPermission right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ChatPermission"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="WebPubSubChatPermission"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ChatPermission left, ChatPermission right) => !left.Equals(right);
+        public static bool operator !=(WebPubSubChatPermission left, WebPubSubChatPermission right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ChatPermission"/>. </summary>
+        /// <summary> Converts a string to a <see cref="WebPubSubChatPermission"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChatPermission(string value) => new ChatPermission(value);
+        public static implicit operator WebPubSubChatPermission(string value) => new WebPubSubChatPermission(value);
 
-        /// <summary> Converts a string to a <see cref="ChatPermission"/>. </summary>
+        /// <summary> Converts a string to a <see cref="WebPubSubChatPermission"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChatPermission?(string value) => value == null ? (ChatPermission?)null : new ChatPermission(value);
+        public static implicit operator WebPubSubChatPermission?(string value) => value == null ? (WebPubSubChatPermission?)null : new WebPubSubChatPermission(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ChatPermission other && Equals(other);
+        public override bool Equals(object obj) => obj is WebPubSubChatPermission other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ChatPermission other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(WebPubSubChatPermission other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
