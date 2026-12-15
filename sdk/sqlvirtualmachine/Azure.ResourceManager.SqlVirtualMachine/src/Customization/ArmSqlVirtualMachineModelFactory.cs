@@ -48,7 +48,6 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     virtualMachineIdentitySettings,
                     osType,
                     default),
-                sqlVmName,
                 identity,
                 default);
         }
