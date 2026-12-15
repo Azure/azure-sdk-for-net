@@ -12,8 +12,9 @@ using Microsoft.TypeSpec.Generator.Customizations;
 // NOTE: The following customization is intentionally retained for backward compatibility.
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
-    // Serialize relative URIs (such as bare hostnames like 'mcr.microsoft.com' set via RegistryAddress)
-    // using OriginalString instead of AbsoluteUri, which throws InvalidOperationException on relative URIs.
+    // Serialize RegistryUri using OriginalString so bare hostnames (such as 'mcr.microsoft.com')
+    // and absolute addresses (such as explicit ports or mixed-case hosts) preserve the exact text
+    // supplied via RegistryAddress instead of throwing or normalizing through AbsoluteUri.
     [CodeGenSerialization(nameof(RegistryUri), "registryUri", SerializationValueHook = nameof(WriteRegistryUri))]
     public partial class ContainerRegistryImportSource
     {
@@ -34,6 +35,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         }
 
         private void WriteRegistryUri(Utf8JsonWriter writer, ModelReaderWriterOptions options) =>
-            writer.WriteStringValue(RegistryUri.IsAbsoluteUri ? RegistryUri.AbsoluteUri : RegistryUri.OriginalString);
+            writer.WriteStringValue(RegistryUri.OriginalString);
     }
 }

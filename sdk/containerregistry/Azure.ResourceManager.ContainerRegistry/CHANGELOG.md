@@ -11,8 +11,8 @@
 
 - Fixed `ConnectedRegistryData.Mode` so values assigned on request models are serialized to `properties.mode` and values returned by the service are deserialized into `Mode` (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
 - Fixed `CheckContainerRegistryNameAvailability` to honor `ArmClientOptions.SetApiVersion(ContainerRegistryResource.ResourceType, ...)` again (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
-- Fixed `ContainerRegistryImportSource` serialization so bare hostnames assigned to `RegistryAddress` (such as `"mcr.microsoft.com"`) serialize without throwing `InvalidOperationException` (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
-- Fixed `ContainerRegistryPrivateLinkResourceData.RequiredZoneNames` to return an empty list instead of throwing `NullReferenceException` when `properties` is omitted or all optional factory arguments are null (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
+- Fixed `ContainerRegistryImportSource.RegistryAddress` to accept and serialize bare hostnames such as `"mcr.microsoft.com"` and preserve absolute addresses as written. Assigning a bare hostname threw `UriFormatException` in `1.5.0-beta.3` and `1.5.0-beta.4`, and serializing it threw `InvalidOperationException` in `1.5.0-beta.5`.
+- Fixed `ContainerRegistryPrivateLinkResourceData.RequiredZoneNames` and `RequiredMembers` to return an empty list instead of throwing `NullReferenceException` or returning `null` when `properties` is omitted or all optional factory arguments are null (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
 
 ### Other Changes
 

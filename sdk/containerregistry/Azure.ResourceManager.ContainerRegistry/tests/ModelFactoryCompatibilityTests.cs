@@ -32,16 +32,26 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
             Assert.That(source.SourceImage, Is.EqualTo("repository:tag"));
         }
 
-        [Test]
-        public void LegacyImportSourceFactoryMapsAbsoluteAddressToCurrentWireModel()
+        [TestCase("https://mcr.microsoft.com/")]
+        [TestCase("https://myregistry.azurecr.io:443")]
+        [TestCase("https://MCR.microsoft.com/path")]
+        public void LegacyImportSourceFactoryMapsAbsoluteAddressToCurrentWireModel(string address)
         {
-            const string address = "https://mcr.microsoft.com/";
+            var options = new ModelReaderWriterOptions("W");
             var source = ArmContainerRegistryModelFactory.ContainerRegistryImportSource(
                 null, address, null, "repository:tag");
 
-            using var json = JsonDocument.Parse(ModelReaderWriter.Write(source));
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(source, options));
             Assert.That(json.RootElement.GetProperty("registryUri").GetString(), Is.EqualTo(address));
             Assert.That(json.RootElement.TryGetProperty("registryAddress", out _), Is.False);
+
+            var direct = new ContainerRegistryImportSource("repository:tag")
+            {
+                RegistryAddress = address
+            };
+            using var directJson = JsonDocument.Parse(ModelReaderWriter.Write(direct, options));
+            Assert.That(directJson.RootElement.GetProperty("registryUri").GetString(), Is.EqualTo(address));
+            Assert.That(directJson.RootElement.TryGetProperty("registryAddress", out _), Is.False);
         }
 
         [TestCase("mcr.microsoft.com")]
@@ -74,15 +84,19 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
         public void PrivateLinkResourceRequiredZoneNamesHandlesNullProperties()
         {
             var empty = ArmContainerRegistryModelFactory.ContainerRegistryPrivateLinkResourceData();
+            Assert.That(empty.RequiredMembers, Is.Not.Null.And.Empty);
             Assert.That(empty.RequiredZoneNames, Is.Not.Null.And.Empty);
 
             var omittedProperties = ModelReaderWriter.Read<ContainerRegistryPrivateLinkResourceData>(
                 BinaryData.FromString("{}"),
                 new ModelReaderWriterOptions("W"));
+            Assert.That(omittedProperties.RequiredMembers, Is.Not.Null.And.Empty);
             Assert.That(omittedProperties.RequiredZoneNames, Is.Not.Null.And.Empty);
 
             var populated = ArmContainerRegistryModelFactory.ContainerRegistryPrivateLinkResourceData(
+                requiredMembers: new[] { "registry" },
                 requiredZoneNames: new[] { "privatelink.azurecr.io" });
+            Assert.That(populated.RequiredMembers, Is.EqualTo(new[] { "registry" }));
             Assert.That(populated.RequiredZoneNames, Is.EqualTo(new[] { "privatelink.azurecr.io" }));
         }
 
