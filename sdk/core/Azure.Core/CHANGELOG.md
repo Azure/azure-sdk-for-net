@@ -17,6 +17,13 @@
 
 ### Other Changes
 
+## 1.65.1 (2026-12-15)
+
+### Other Changes
+
+- Upgraded `System.Text.Json` package dependency to 10.0.16 for security fix ([#65582](https://github.com/Azure/azure-sdk-for-net/pull/65582)).
+- Upgraded `System.ClientModel` package dependency to 1.17.1.
+
 ## 1.65.0 (2026-11-09)
 
 ### Features Added
