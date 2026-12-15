@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -13,6 +14,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A private link resource. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorPrivateLinkResource : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
@@ -89,6 +91,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the GroupId. </summary>
+        [Experimental("AZPROVISION001")]
         public BicepValue<string> GroupId
         {
             get
@@ -98,6 +101,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the RequiredMembers. </summary>
+        [Experimental("AZPROVISION001")]
         public BicepList<string> RequiredMembers
         {
             get
@@ -107,6 +111,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the RequiredZoneNames. </summary>
+        [Experimental("AZPROVISION001")]
         public BicepList<string> RequiredZoneNames
         {
             get
@@ -144,6 +149,7 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2023-06-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW = "2023-06-01-preview";
         }
     }

@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -13,6 +14,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> The Private Endpoint Connection resource. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorPrivateEndpointConnection : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
@@ -94,6 +96,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the GroupIds. </summary>
+        [Experimental("AZPROVISION001")]
         public BicepList<string> GroupIds
         {
             get
@@ -107,6 +110,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ConnectionState. </summary>
+        [Experimental("AZPROVISION001")]
         public MonitorPrivateLinkServiceConnectionState ConnectionState
         {
             get
@@ -124,6 +128,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
+        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorPrivateEndpointConnectionProvisioningState> ProvisioningState
         {
             get
@@ -137,6 +142,7 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the Id. </summary>
+        [Experimental("AZPROVISION001")]
         public BicepValue<ResourceIdentifier> PrivateEndpointId
         {
             get
@@ -178,6 +184,7 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2023-06-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW = "2023-06-01-preview";
         }
     }

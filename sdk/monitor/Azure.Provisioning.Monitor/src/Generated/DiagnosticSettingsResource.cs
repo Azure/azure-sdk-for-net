@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -13,6 +14,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> The diagnostic setting resource. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class DiagnosticSettingsResource : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
@@ -122,6 +124,7 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2021-05-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
             public static readonly string V2021_05_01_PREVIEW = "2021-05-01-preview";
         }
     }
