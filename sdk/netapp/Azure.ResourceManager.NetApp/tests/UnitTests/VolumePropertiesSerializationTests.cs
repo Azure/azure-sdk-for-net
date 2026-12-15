@@ -13,7 +13,7 @@ namespace Azure.ResourceManager.NetApp.Tests
     public class VolumePropertiesSerializationTests
     {
         private const string SubnetId = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/group/providers/Microsoft.Network/virtualNetworks/network/subnets/subnet";
-        private const string PropertiesJson = "{\"language\":\"utf8mb4\",\"largeVolumeType\":\"ExtraLargeVolume7Dot2PiB\",\"ldapServerType\":\"ActiveDirectory\",\"breakthroughMode\":\"Enabled\"}";
+        private const string PropertiesJson = "{\"language\":\"utf8mb4\",\"largeVolumeType\":\"PremExtraLargeVolume7Dot2PiB\",\"ldapServerType\":\"ActiveDirectory\",\"breakthroughMode\":\"Enabled\"}";
 
         [TestCase("W")]
         [TestCase("J")]
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.NetApp.Tests
             using JsonDocument document = JsonDocument.Parse(data);
             JsonElement properties = document.RootElement.GetProperty("properties");
             Assert.That(properties.GetProperty("language").GetString(), Is.EqualTo("utf8mb4"));
-            Assert.That(properties.GetProperty("largeVolumeType").GetString(), Is.EqualTo("ExtraLargeVolume7Dot2PiB"));
+            Assert.That(properties.GetProperty("largeVolumeType").GetString(), Is.EqualTo("PremExtraLargeVolume7Dot2PiB"));
             Assert.That(properties.GetProperty("ldapServerType").GetString(), Is.EqualTo("ActiveDirectory"));
             Assert.That(properties.GetProperty("breakthroughMode").GetString(), Is.EqualTo("Enabled"));
         }

@@ -11,6 +11,10 @@
 - Added `GeoNamespaceOriginVolume` (`NetAppOriginVolumeState`) and `AsyncDirectoryDelete` (`AsyncDirectoryDelete`) to `NetAppVolumeData`, `NetAppVolumePatch`, and `NetAppVolumeGroupVolume`.
 - Added `UserAssignedIdentity` to `CertificateKeyVaultDetails` and `CredentialsKeyVaultDetails` for user-assigned managed identity access to Key Vault-backed bucket certificates and credentials.
 
+### Bugs Fixed
+
+- Fixed `LargeVolumeType.ExtraLargeVolume7Dot2PiB` to serialize and deserialize with the service wire value `"PremExtraLargeVolume7Dot2PiB"` instead of `"ExtraLargeVolume7Dot2PiB"`.
+
 ### Other Changes
 
 - Removed redundant custom volume property overrides so `Language`, `LargeVolumeType`, `LdapServerType`, and `BreakthroughMode` use the generated TypeSpec serialization on `NetAppVolumeData` and `NetAppVolumeGroupVolume`.
