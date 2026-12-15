@@ -471,6 +471,9 @@ network:
 safe-outputs:
   runs-on: ubuntu-latest
   report-failure-as-issue: false
+  # Detection tracking bypasses staged outputs; keep diagnostics and live PR notices instead.
+  threat-detection:
+    report-as-issue: false
   # A replay previews its safe outputs instead of publishing them.
   staged: ${{ github.event_name == 'workflow_dispatch' }}
   # The .NET SDK owners a second re-raise asks to weigh in, as in PrReReviewInput.psm1; gh-aw escapes other mentions.

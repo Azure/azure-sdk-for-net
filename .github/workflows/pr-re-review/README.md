@@ -81,6 +81,11 @@ concurrency group, including for fork payloads without `pull_requests`. Its noti
 records the failed attempt's start time, so a newer successful run can clear a
 delayed notice even when the notice was posted after that successful run started.
 
+The generic `[aw] Detection Runs` issue tracker is disabled for this workflow,
+including live runs, because it writes outside staged safe outputs. Threat
+detection, its publication gate, run diagnostics, and the live PR failure
+notifications above remain enabled.
+
 The envelope fix does not make every comment readable: the gateway also classifies
 comments by their author's integrity. Compiler strict mode is separate from gateway
 DIFC mode: this workflow uses gateway filter mode, which removes restricted items

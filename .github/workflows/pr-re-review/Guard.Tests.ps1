@@ -768,6 +768,13 @@ Describe 'Compiled re-review publication guard' {
         Test-PrReReviewReplayStaged (Join-Path $script:RepoRoot '.github' 'workflows' 'pr-re-review.lock.yml') | Should -BeTrue
     }
 
+    It 'keeps threat detection and its publication gate without detection-tracking issue writes' {
+        $conclusion = (Get-CompiledJob 'conclusion') -join "`n"
+        $conclusion | Should -Not -Match 'handle_detection_runs\.cjs|id: detection_runs'
+        (Get-CompiledJob 'detection') -join "`n" | Should -Match 'detection_conclusion:'
+        (Get-CompiledJob) -join "`n" | Should -Match "needs\.detection\.result == 'success'"
+    }
+
     It 'lets Process Safe Outputs mention the .NET SDK owners, whom gh-aw would otherwise escape' {
         Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1') -Force
         $config = ConvertFrom-Json (ConvertFrom-Json (Get-StepMapping (Get-Step 'Process Safe Outputs') 'env')['GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG'])
