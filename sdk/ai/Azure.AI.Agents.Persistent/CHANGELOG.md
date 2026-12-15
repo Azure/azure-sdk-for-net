@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+- Fixed a `JsonException` thrown when tracing run steps whose tool calls contain non-ASCII text (for example function arguments) with content recording enabled. The serialized tool call was truncated because its character count was used as the UTF-8 byte count [issue](https://github.com/Azure/azure-sdk-for-net/issues/63905).
 
 ### Other Changes
 
