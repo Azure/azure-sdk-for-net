@@ -13,6 +13,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
 {
     /// <summary>
@@ -126,7 +128,7 @@ namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
                 CancellationToken cancellationToken) => start.ProtocolVersion == "1.0"
                     ? session.SendAsync(new VoiceSessionReadyMessage(), cancellationToken)
                     : session.SendAsync(
-                        new VoiceSessionRejectedMessage("protocol_mismatch", retriable: false),
+                        new VoiceSessionRejectedMessage("protocol_mismatch", isRetriable: false),
                         cancellationToken);
 
             protected override async Task OnUserMessageAsync(

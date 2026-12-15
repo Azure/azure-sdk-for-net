@@ -1,26 +1,15 @@
 # Release History
 
-## 1.3.0-beta.1 (Unreleased)
+## 1.3.0-beta.1 (2026-12-14)
 
 ### Features Added
 
-- Upgraded the Managed Network Fabric management plane API version to `2025-07-15`.
-- Added support for newly introduced service capabilities and operation result models from the `2025-07-15` API.
-
-### Breaking Changes
-
-- Updated model and operation signatures to align with the `2025-07-15` service contract.
-- Some operation result types changed from shared/common post-action result shapes to operation-specific result models.
-
-### Bugs Fixed
-
-- Fixed type naming inconsistencies and acronym casing issues in the generated public surface.
-- Corrected operation naming regressions to preserve previously shipped method names where applicable.
+- Upgraded the Managed Network Fabric management plane API version to `2026-01-15-preview`.
+- Added support for newly introduced `2026-01-15-preview` resources, models, and operations, including `PhysicalNetworkFabric` resources, device upgrade and post-upgrade profiles, operational states, and refresh configuration options.
 
 ### Other Changes
 
-- Migrated the library to the TypeSpec management-plane generator.
-- Added compatibility customizations and regenerated code/api listings to mitigate breaking changes introduced by the API version upgrade.
+- Regenerated the library and updated compatibility customizations for `2026-01-15-preview`.
 
 ## 1.2.0 (2026-05-26)
 
