@@ -53,7 +53,14 @@ if (!$PSCmdlet.ShouldProcess($output, "Prepare $PackageName API review bundle"))
     return
 }
 
-New-Item -ItemType Directory -Force -Path $output | Out-Null
+if (Test-Path -LiteralPath $output) {
+    if (!(Test-Path -LiteralPath $output -PathType Container) -or
+        (Get-ChildItem -LiteralPath $output -Force | Select-Object -First 1)) {
+        throw "API review output path '$output' must be an empty directory or not exist. Use a fresh output directory."
+    }
+} else {
+    New-Item -ItemType Directory -Path $output | Out-Null
+}
 foreach ($item in $items) {
     if ($item.FullName -notin $listings.Values) {
         Copy-Item -LiteralPath $item.FullName -Destination $output -Recurse -Force

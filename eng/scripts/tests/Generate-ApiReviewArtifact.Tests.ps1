@@ -70,7 +70,8 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         Test-Path -LiteralPath (Join-Path $api.FullName 'metadata.md') | Should -BeFalse
     }
 
-    It 'copies a complete bundle unchanged without requiring a project' {
+    It 'copies a complete bundle unchanged into an existing empty directory without requiring a project' {
+        New-Item -ItemType Directory -Path $output | Out-Null
         foreach ($name in 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml') {
             [IO.File]::WriteAllText((Join-Path $api.FullName $name), $name)
         }
@@ -78,6 +79,18 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         foreach ($name in 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml') {
             Get-Content -LiteralPath (Join-Path $output $name) -Raw | Should -BeExactly $name
         }
+    }
+
+    It 'rejects a nonempty output directory without modifying it' {
+        New-Item -ItemType Directory -Path $output | Out-Null
+        $staleMetadata = Join-Path $output 'metadata.md'
+        [IO.File]::WriteAllText($staleMetadata, 'previous revision')
+        [IO.File]::WriteAllText((Join-Path $api.FullName 'metadata.md'), 'current revision')
+
+        { & $scriptPath @params } | Should -Throw '*must be an empty directory*'
+
+        Get-ChildItem -LiteralPath $output -Name -Force | Should -BeExactly 'metadata.md'
+        Get-Content -LiteralPath $staleMetadata -Raw | Should -BeExactly 'previous revision'
     }
 
     It 'fails clearly when there is no checked-in API listing' {
