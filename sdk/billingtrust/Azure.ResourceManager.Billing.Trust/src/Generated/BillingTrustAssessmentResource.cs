@@ -49,9 +49,8 @@ namespace Azure.ResourceManager.Billing.Trust
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal BillingTrustAssessmentResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string billingTrustAssessmentApiVersion);
             _assessmentsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Billing.Trust", ResourceType.Namespace, Diagnostics);
-            _assessmentsRestClient = new Assessments(_assessmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, billingTrustAssessmentApiVersion ?? "2026-03-17-preview");
+            _assessmentsRestClient = new Assessments(_assessmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.BillingTrust/assessments", out string assessmentsApiVersionOverride) ? assessmentsApiVersionOverride : "2026-03-17-preview");
             ValidateResourceId(id);
         }
 

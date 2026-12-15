@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Billing.Trust;
 
@@ -18,6 +19,9 @@ namespace Azure.ResourceManager.Billing.Trust.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableBillingTrustArmClient : ArmResource
     {
+        private ClientDiagnostics _assessmentsClientDiagnostics;
+        private Assessments _assessmentsRestClient;
+
         /// <summary> Initializes a new instance of MockableBillingTrustArmClient for mocking. </summary>
         protected MockableBillingTrustArmClient()
         {
@@ -29,6 +33,10 @@ namespace Azure.ResourceManager.Billing.Trust.Mocking
         internal MockableBillingTrustArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics AssessmentsClientDiagnostics => _assessmentsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Billing.Trust.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Assessments AssessmentsRestClient => _assessmentsRestClient ??= new Assessments(AssessmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.BillingTrust/assessments", out string apiVersion) ? apiVersion : "2026-03-17-preview");
 
         /// <summary> Gets an object representing a <see cref="BillingTrustAssessmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -95,6 +103,70 @@ namespace Azure.ResourceManager.Billing.Trust.Mocking
             Argument.AssertNotNullOrEmpty(ruleName, nameof(ruleName));
 
             return await GetBillingTrustRules(scope).GetAsync(ruleName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// List Assessment resources by parent
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.BillingTrust/assessments. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Assessments_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-03-17-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="BillingTrustAssessmentResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<BillingTrustAssessmentResource> GetBillingTrustAssessmentsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<BillingTrustAssessmentData, BillingTrustAssessmentResource>(new Assessments.GetAllAsyncCollectionResultOfT(AssessmentsRestClient, scope.ToString(), context, "MockableBillingTrustArmClient.GetBillingTrustAssessments"), data => new BillingTrustAssessmentResource(Client, data));
+        }
+
+        /// <summary>
+        /// List Assessment resources by parent
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.BillingTrust/assessments. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Assessments_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-03-17-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="BillingTrustAssessmentResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<BillingTrustAssessmentResource> GetBillingTrustAssessments(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<BillingTrustAssessmentData, BillingTrustAssessmentResource>(new Assessments.GetAllCollectionResultOfT(AssessmentsRestClient, scope.ToString(), context, "MockableBillingTrustArmClient.GetBillingTrustAssessments"), data => new BillingTrustAssessmentResource(Client, data));
         }
     }
 }

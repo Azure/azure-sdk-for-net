@@ -135,5 +135,43 @@ namespace Azure.ResourceManager.Billing.Trust
 
             return await GetMockableBillingTrustArmClient(client).GetBillingTrustRuleAsync(scope, ruleName, cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary>
+        /// List Assessment resources by parent
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableBillingTrustArmClient.GetBillingTrustAssessmentsAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="BillingTrustAssessmentResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<BillingTrustAssessmentResource> GetBillingTrustAssessmentsAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableBillingTrustArmClient(client).GetBillingTrustAssessmentsAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// List Assessment resources by parent
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableBillingTrustArmClient.GetBillingTrustAssessments(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="BillingTrustAssessmentResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<BillingTrustAssessmentResource> GetBillingTrustAssessments(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableBillingTrustArmClient(client).GetBillingTrustAssessments(scope, cancellationToken);
+        }
     }
 }
