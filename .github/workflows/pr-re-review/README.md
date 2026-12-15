@@ -32,6 +32,7 @@ The `pr-re-review-replay` artifact holds `replay-result.json`, and the job summa
 
 - `outcome`: `would-publish`, `blocked` (a review the guard would have refused), `incomplete` (`report_incomplete` or another incomplete-work output), or `no-review`.
 - `coverage`, `readCoverage`, and `reRaises`: the publication guard's checks, evaluated against the replayed history and files. `reRaises` uses the review threads that were public at the cutoff.
+- A passing `coverage` count does not override failed `readCoverage`. Clipping long generated lines (for example, with `cut -c1-3000`) is an incomplete read even if the command succeeds or an end marker appears. The agent must reread the entire affected part without filtering before claiming coverage.
 - `contaminated` and `contamination`: tool calls that read the pull request, its history, or code at any other commit. They can reveal what happened after the cutoff, such as the fixes, so do not score a contaminated run unless every flagged call failed and returned nothing.
 - `items`: everything the agent submitted, including the review body and inline comments to score.
 

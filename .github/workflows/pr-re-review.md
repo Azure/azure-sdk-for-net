@@ -689,6 +689,8 @@ Independently review every changed file listed in `files.json`, one file at a ti
 
 A file counts as reviewed only when you have read every file in its `readFiles` array in full, in order, as plain text with no line numbers or filtering. Read them with plain `cat`, at most four parts per command, and never pipe them through `grep`, `cut`, `tail`, or any other filter, including for generated files such as compiled `*.lock.yml` workflows. Never truncate a read (no character or line limits, slicing, or `head`) and never skip a file by name, path, or type. Large patches are split into bounded parts. If a tool saves a response to a file, reread each affected part individually so its complete text appears in a single successful tool result. If you cannot obtain the complete part in a single successful tool result, call `report_incomplete` rather than submitting a review.
 
+Long generated lines are still required input. For example, `cat <part> | cut -c1-3000` loses the rest of each long line even when the command succeeds and the end marker remains visible. Such a read does not count. If you clipped or filtered any part, reread that entire part with plain `cat`, one part per command, before counting it as reviewed. Do not shorten lines to save tokens or infer omitted text from a similar generated file.
+
 Before posting any new finding, confirm it is not already covered by an existing open thread or by a concern you report from Step 2.
 
 ## Step 4 - Confirm coverage, then submit one review
@@ -698,6 +700,8 @@ Submit a review only when the re-review is complete:
 - Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, and every `get_reviews` page, and read every available conversation comment from the export or fallback, except integrity-filtered `get_comments` and `get_reviews` items disclosed as described in Step 1. Every `withheld` entry in `conversation-comments.json` is also disclosed.
 - Step 2 verified every unresolved thread and every concern raised outside threads in the available history against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
+
+Before submitting, reconcile every `readFiles` entry in `files.json` with a successful, complete, unfiltered tool result from this run. A successful command, a visible end marker, or your intended read command is not evidence that omitted text was read. Reread any clipped, filtered, saved-only, or otherwise incomplete part as required in Step 3; do not claim full coverage until this reconciliation succeeds.
 
 If any of these is not true, do not call `submit_pull_request_review`, `create_pull_request_review_comment`, or `noop`; call `report_incomplete` instead. Report incomplete only because of something that happened while you worked: a page failed to load, a tool was unavailable or returned an error, or the 60-minute limit is close while you are still reviewing. An estimate that the pull request is too large to finish is not a reason; keep reviewing until the work is done or one of those happens. In `report_incomplete`, give the counts you completed, list the files you reviewed, and state the work remaining and why. The publishing job blocks any review or inline comment from an incomplete re-review, and the run fails.
 

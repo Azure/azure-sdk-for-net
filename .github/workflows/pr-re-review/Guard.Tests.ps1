@@ -1145,6 +1145,14 @@ Describe 'Re-review prompt' {
         $step3 | Should -Match '(?i)generated files such as compiled `\*\.lock\.yml`'
     }
 
+    It 'requires recovery from clipped long lines and reconciles actual reads before claiming coverage' {
+        $step3 = [regex]::Match($script:PromptBody, '(?ms)^## Step 3\b.*?(?=^## |\z)').Value
+        $step3 | Should -Match 'cut -c1-3000.*even when the command succeeds and the end marker remains visible'
+        $step3 | Should -Match 'reread that entire part with plain `cat`, one part per command'
+        $script:Step4 | Should -Match 'reconcile every `readFiles` entry in `files.json` with a successful, complete, unfiltered tool result'
+        $script:Step4 | Should -Match 'do not claim full coverage until this reconciliation succeeds'
+    }
+
     It 'routes <Area> to the changelog rule even when the changelog is unchanged' -ForEach @(
         @{ Area = '`api/*.cs`, new or changed `public`/`protected` API' }
         @{ Area = 'Client or model implementation under `src/**`' }
