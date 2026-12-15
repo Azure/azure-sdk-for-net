@@ -265,5 +265,28 @@ namespace Azure.Generator.Management.Tests.Providers
 
             Assert.That(category.MethodsInExtension, Is.Empty);
         }
+
+        [Test]
+        public void MultiScopeExtensionSingletonListDisambiguatesByScope()
+        {
+            var (client, models) = InputResourceData.ClientWithMultiScopeExtensionSingletonList();
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => models,
+                clients: () => [client]);
+
+            var armClientMockable = plugin.Object.OutputLibrary.TypeProviders
+                .OfType<MockableArmClientProvider>()
+                .Single();
+            Assert.That(armClientMockable.Methods.Count(m => m.Signature.Name == "GetEducationLabs"), Is.EqualTo(1));
+            Assert.That(armClientMockable.Methods.Count(m => m.Signature.Name == "GetEducationLabsAsync"), Is.EqualTo(1));
+            Assert.That(armClientMockable.Methods.Count(m => m.Signature.Name == "GetEducationLabsByBillingProfile"), Is.EqualTo(1));
+            Assert.That(armClientMockable.Methods.Count(m => m.Signature.Name == "GetEducationLabsByBillingProfileAsync"), Is.EqualTo(1));
+
+            var extensionProvider = plugin.Object.OutputLibrary.TypeProviders.OfType<ExtensionProvider>().Single();
+            Assert.That(extensionProvider.Methods.Count(m => m.Signature.Name == "GetEducationLabs"), Is.EqualTo(1));
+            Assert.That(extensionProvider.Methods.Count(m => m.Signature.Name == "GetEducationLabsAsync"), Is.EqualTo(1));
+            Assert.That(extensionProvider.Methods.Count(m => m.Signature.Name == "GetEducationLabsByBillingProfile"), Is.EqualTo(1));
+            Assert.That(extensionProvider.Methods.Count(m => m.Signature.Name == "GetEducationLabsByBillingProfileAsync"), Is.EqualTo(1));
+        }
     }
 }

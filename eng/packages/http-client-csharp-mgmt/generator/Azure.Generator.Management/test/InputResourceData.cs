@@ -1624,6 +1624,91 @@ namespace Azure.Generator.Management.Tests.Common
             }
         }
 
+        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithMultiScopeExtensionSingletonList()
+        {
+            const string TestClientName = "Labs";
+            var labModel = InputFactory.Model("EducationLabData",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties:
+                [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                ],
+                decorators: []);
+            var pageModel = InputFactory.Model("EducationLabListResult",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties:
+                [
+                    InputFactory.Property("value", InputFactory.Array(labModel)),
+                    InputFactory.Property("nextLink", InputPrimitiveType.Url),
+                ]);
+
+            const string billingProfileScope = "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}";
+            const string invoiceSectionScope = billingProfileScope + "/invoiceSections/{invoiceSectionName}";
+            const string resourcePath = invoiceSectionScope + "/providers/Microsoft.Education/labs/default";
+            const string listAtInvoiceSectionPath = invoiceSectionScope + "/providers/Microsoft.Education/labs";
+            const string listAtBillingProfilePath = billingProfileScope + "/providers/Microsoft.Education/labs";
+
+            var billingAccountOpParam = InputFactory.PathParameter("billingAccountName", InputPrimitiveType.String, isRequired: true);
+            var billingProfileOpParam = InputFactory.PathParameter("billingProfileName", InputPrimitiveType.String, isRequired: true);
+            var invoiceSectionOpParam = InputFactory.PathParameter("invoiceSectionName", InputPrimitiveType.String, isRequired: true);
+            var includeBudgetOpParam = InputFactory.QueryParameter("includeBudget", InputPrimitiveType.Boolean);
+            var includeDeletedOpParam = InputFactory.QueryParameter("includeDeleted", InputPrimitiveType.Boolean);
+
+            var getOp = InputFactory.Operation(
+                name: "get",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: labModel)],
+                parameters: [billingAccountOpParam, billingProfileOpParam, invoiceSectionOpParam],
+                path: resourcePath);
+            var listOp = InputFactory.Operation(
+                name: "list",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: pageModel)],
+                parameters: [billingAccountOpParam, billingProfileOpParam, invoiceSectionOpParam, includeBudgetOpParam],
+                path: listAtInvoiceSectionPath);
+            var listAllOp = InputFactory.Operation(
+                name: "listAll",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: pageModel)],
+                parameters: [billingAccountOpParam, billingProfileOpParam, includeBudgetOpParam, includeDeletedOpParam],
+                path: listAtBillingProfilePath);
+
+            var billingAccountParam = InputFactory.MethodParameter("billingAccountName", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+            var billingProfileParam = InputFactory.MethodParameter("billingProfileName", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+            var invoiceSectionParam = InputFactory.MethodParameter("invoiceSectionName", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+            var includeBudgetParam = InputFactory.MethodParameter("includeBudget", InputPrimitiveType.Boolean, location: InputRequestLocation.Query);
+            var includeDeletedParam = InputFactory.MethodParameter("includeDeleted", InputPrimitiveType.Boolean, location: InputRequestLocation.Query);
+
+            var getMethod = InputFactory.BasicServiceMethod("get", getOp, parameters: [billingAccountParam, billingProfileParam, invoiceSectionParam], crossLanguageDefinitionId: Guid.NewGuid().ToString());
+            var listMethod = InputFactory.PagingServiceMethod("list", listOp, parameters: [billingAccountParam, billingProfileParam, invoiceSectionParam, includeBudgetParam], pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+            var listAllMethod = InputFactory.PagingServiceMethod("listAll", listAllOp, parameters: [billingAccountParam, billingProfileParam, includeBudgetParam, includeDeletedParam], pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+
+            var armProviderDecorator = BuildArmProviderSchemaMultiResource([
+                new ResourceSchemaInput(
+                    labModel,
+                    [
+                        new ResourceMethod(ResourceOperationKind.Read, getMethod, new RequestPathPattern(getOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(invoiceSectionScope), "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections"), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listMethod, new RequestPathPattern(listOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(invoiceSectionScope), "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections"), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listAllMethod, new RequestPathPattern(listAllOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(billingProfileScope), "Microsoft.Billing/billingAccounts/billingProfiles"), null!),
+                    ],
+                    resourcePath,
+                    "Microsoft.Education/labs",
+                    SingletonResourceName: "default",
+                    ResourceScope: ResourceScope.Extension,
+                    ResourceName: "EducationLab",
+                    ParentResourceId: null,
+                    ScopeIdPattern: invoiceSectionScope,
+                    ScopeResourceType: "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections")
+            ]);
+
+            var client = InputFactory.Client(
+                TestClientName,
+                methods: [getMethod, listMethod, listAllMethod],
+                decorators: [armProviderDecorator],
+                crossLanguageDefinitionId: $"Test.{TestClientName}");
+
+            return (client, [labModel, pageModel]);
+        }
+
         private static string GetDefaultScopeIdPattern(ResourceScope scope) => scope switch
         {
             ResourceScope.ResourceGroup => "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}",
