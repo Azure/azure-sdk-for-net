@@ -218,6 +218,44 @@ namespace Azure.ResourceManager.Monitor.Workspaces
         }
 
         /// <summary>
+        /// Lists the trace associations that apply to the resource scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMonitorWorkspacesArmClient.GetTraceAssociationsAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<TraceAssociationResource> GetTraceAssociationsAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableMonitorWorkspacesArmClient(client).GetTraceAssociationsAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the resource scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMonitorWorkspacesArmClient.GetTraceAssociations(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<TraceAssociationResource> GetTraceAssociations(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableMonitorWorkspacesArmClient(client).GetTraceAssociations(scope, cancellationToken);
+        }
+
+        /// <summary>
         /// Gets a collection of MonitorWorkspaces in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
@@ -290,6 +328,42 @@ namespace Azure.ResourceManager.Monitor.Workspaces
         }
 
         /// <summary>
+        /// Lists the trace associations that apply to the scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMonitorWorkspacesResourceGroupResource.GetTraceAssociationAtResourceGroupsAsync(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationAtResourceGroupResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<TraceAssociationAtResourceGroupResource> GetTraceAssociationAtResourceGroupsAsync(this ResourceGroupResource resourceGroupResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableMonitorWorkspacesResourceGroupResource(resourceGroupResource).GetTraceAssociationAtResourceGroupsAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMonitorWorkspacesResourceGroupResource.GetTraceAssociationAtResourceGroups(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationAtResourceGroupResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<TraceAssociationAtResourceGroupResource> GetTraceAssociationAtResourceGroups(this ResourceGroupResource resourceGroupResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableMonitorWorkspacesResourceGroupResource(resourceGroupResource).GetTraceAssociationAtResourceGroups(cancellationToken);
+        }
+
+        /// <summary>
         /// Gets an object representing a <see cref="TraceAssociationAtSubscriptionResource"/> along with the instance operations that can be performed on it in the <see cref="SubscriptionResource"/>.
         /// <item>
         /// <term> Mocking. </term>
@@ -340,6 +414,42 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
             return GetMockableMonitorWorkspacesSubscriptionResource(subscriptionResource).GetMonitorWorkspaces(cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMonitorWorkspacesSubscriptionResource.GetTraceAssociationAtSubscriptionsAsync(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationAtSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptionsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableMonitorWorkspacesSubscriptionResource(subscriptionResource).GetTraceAssociationAtSubscriptionsAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMonitorWorkspacesSubscriptionResource.GetTraceAssociationAtSubscriptions(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationAtSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptions(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableMonitorWorkspacesSubscriptionResource(subscriptionResource).GetTraceAssociationAtSubscriptions(cancellationToken);
         }
     }
 }

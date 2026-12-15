@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
     {
         private ClientDiagnostics _azureMonitorWorkspacesClientDiagnostics;
         private AzureMonitorWorkspaces _azureMonitorWorkspacesRestClient;
+        private ClientDiagnostics _traceAssociationAtSubscriptionClientDiagnostics;
+        private TraceAssociationAtSubscription _traceAssociationAtSubscriptionRestClient;
 
         /// <summary> Initializes a new instance of MockableMonitorWorkspacesSubscriptionResource for mocking. </summary>
         protected MockableMonitorWorkspacesSubscriptionResource()
@@ -37,6 +39,10 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         private ClientDiagnostics AzureMonitorWorkspacesClientDiagnostics => _azureMonitorWorkspacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Monitor.Workspaces.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
         private AzureMonitorWorkspaces AzureMonitorWorkspacesRestClient => _azureMonitorWorkspacesRestClient ??= new AzureMonitorWorkspaces(AzureMonitorWorkspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/accounts", out string apiVersion) ? apiVersion : "2026-09-03-preview");
+
+        private ClientDiagnostics TraceAssociationAtSubscriptionClientDiagnostics => _traceAssociationAtSubscriptionClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Monitor.Workspaces.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private TraceAssociationAtSubscription TraceAssociationAtSubscriptionRestClient => _traceAssociationAtSubscriptionRestClient ??= new TraceAssociationAtSubscription(TraceAssociationAtSubscriptionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/traceAssociations", out string apiVersion0) ? apiVersion0 : "2026-09-03-preview");
 
         /// <summary>
         /// Gets the trace association at the scope.
@@ -119,6 +125,62 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<MonitorWorkspaceData, MonitorWorkspaceResource>(new AzureMonitorWorkspaces.GetBySubscriptionCollectionResultOfT(AzureMonitorWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorWorkspacesSubscriptionResource.GetMonitorWorkspaces"), data => new MonitorWorkspaceResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the scope.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Monitor/traceAssociations. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TraceAssociationsAtSubscription_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="TraceAssociationAtSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptionsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<TraceAssociationData, TraceAssociationAtSubscriptionResource>(new TraceAssociationAtSubscription.GetAllAsyncCollectionResultOfT(TraceAssociationAtSubscriptionRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorWorkspacesSubscriptionResource.GetTraceAssociationAtSubscriptions"), data => new TraceAssociationAtSubscriptionResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the scope.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Monitor/traceAssociations. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TraceAssociationsAtSubscription_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="TraceAssociationAtSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptions(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<TraceAssociationData, TraceAssociationAtSubscriptionResource>(new TraceAssociationAtSubscription.GetAllCollectionResultOfT(TraceAssociationAtSubscriptionRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMonitorWorkspacesSubscriptionResource.GetTraceAssociationAtSubscriptions"), data => new TraceAssociationAtSubscriptionResource(Client, data));
         }
     }
 }
