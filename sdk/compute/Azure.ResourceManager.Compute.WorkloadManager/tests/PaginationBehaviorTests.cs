@@ -21,8 +21,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
         private static IEnumerable<TestCaseData> ListCases()
         {
             foreach (string list in new[] { "Bindings", "Links", "Capabilities", "ResourceGroup", "Subscription" })
-            foreach (bool cancelMethod in new[] { false, true })
-                yield return new TestCaseData(list, cancelMethod);
+                foreach (bool cancelMethod in new[] { false, true })
+                    yield return new TestCaseData(list, cancelMethod);
         }
 
         [TestCaseSource(nameof(ListCases))]
@@ -67,7 +67,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             finally
             {
                 transport.Abort.Cancel();
-                try { await operation; }
+                try
+                { await operation; }
                 catch (OperationCanceledException) { }
             }
         }
@@ -92,11 +93,21 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             var space = client.GetWorkloadSpaceResource(WorkloadSpaceResource.CreateResourceIdentifier(SubscriptionId, "rg", "space"));
             switch (list)
             {
-                case "Bindings": await CheckIndependent(space.GetRuntimeBindings().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "Links": await CheckIndependent(space.GetRuntimeLinks().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "Capabilities": await CheckIndependent(space.GetWorkloadCapabilities().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "ResourceGroup": await CheckIndependent(client.GetResourceGroupResource(ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, "rg")).GetWorkloadSpaces().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "Subscription": await CheckIndependent(client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId)).GetWorkloadSpacesAsync(methodSource.Token), firstSource, secondSource.Token); break;
+                case "Bindings":
+                    await CheckIndependent(space.GetRuntimeBindings().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "Links":
+                    await CheckIndependent(space.GetRuntimeLinks().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "Capabilities":
+                    await CheckIndependent(space.GetWorkloadCapabilities().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "ResourceGroup":
+                    await CheckIndependent(client.GetResourceGroupResource(ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, "rg")).GetWorkloadSpaces().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "Subscription":
+                    await CheckIndependent(client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId)).GetWorkloadSpacesAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
             }
             Assert.That(transport.Requests, Has.Count.EqualTo(2));
             Assert.That(methodSource.IsCancellationRequested, Is.False);
@@ -118,7 +129,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             using var enumerationSource = new CancellationTokenSource();
             async Task Read()
             {
-                await foreach (var page in pages.WithCancellation(enumerationSource.Token)) { }
+                await foreach (var page in pages.WithCancellation(enumerationSource.Token))
+                { }
             }
             if (noThrow)
                 await Read();
@@ -179,7 +191,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             await using (var pages = source.AsPages().GetAsyncEnumerator(first.Token))
                 Assert.That(await pages.MoveNextAsync(), Is.True);
             first.Cancel();
-            await foreach (var page in source.AsPages().WithCancellation(second)) { }
+            await foreach (var page in source.AsPages().WithCancellation(second))
+            { }
         }
 
         private sealed class BlockingTransport : MockTransport

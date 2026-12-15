@@ -7,7 +7,6 @@ using Azure.AI.Extensions.OpenAI;
 using Azure.AI.Projects.Agents;
 using Azure.AI.Projects.Evaluation;
 using Azure.AI.Projects.Memory;
-using Azure.Core;
 using OpenAI.Responses;
 
 namespace Azure.AI.Projects
@@ -347,24 +346,15 @@ namespace Azure.AI.Projects
     [ModelReaderWriterBuildable(typeof(MonthlyRecurrenceSchedule))]
     [ModelReaderWriterBuildable(typeof(NoAuthenticationCredentials))]
     [ModelReaderWriterBuildable(typeof(OneTimeTrigger))]
-    [ModelReaderWriterBuildable(typeof(PagedConnection))]
-    [ModelReaderWriterBuildable(typeof(PagedDatasetVersion))]
-    [ModelReaderWriterBuildable(typeof(PagedDeployment))]
     [ModelReaderWriterBuildable(typeof(PagedEvaluationRule))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedEvaluationTaxonomy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(PagedEvaluationTaxonomy))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedEvaluationTaxonomy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(PagedEvaluatorVersion))]
-    [ModelReaderWriterBuildable(typeof(PagedIndex))]
-#pragma warning disable AAIP001 // global::Azure.Core.PagedInsight is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(PagedInsight))]
-#pragma warning restore AAIP001 // global::Azure.Core.PagedInsight is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedRedTeam is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(PagedRedTeam))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedRedTeam is experimental and may change in future versions.
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedSchedule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(PagedSchedule))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedSchedule is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.PagedScheduleRun is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(PagedScheduleRun))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.PagedScheduleRun is experimental and may change in future versions.

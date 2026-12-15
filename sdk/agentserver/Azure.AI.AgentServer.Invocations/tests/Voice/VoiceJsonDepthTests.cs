@@ -11,6 +11,8 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 namespace Azure.AI.AgentServer.Invocations.Tests.Voice;
 
 public class VoiceJsonDepthTests

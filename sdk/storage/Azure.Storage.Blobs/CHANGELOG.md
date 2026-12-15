@@ -5,6 +5,7 @@
 ### Features Added
 
 ### Breaking Changes
+- `BlobSasBuilder.ToSasQueryParameters(StorageSharedKeyCredential)` and the `GenerateSasUri(BlobSasBuilder)` methods on `BlobBaseClient` and `BlobContainerClient` now throw an `InvalidOperationException` when `BlobSasBuilder.RequestHeaders` or `BlobSasBuilder.RequestQueryParameters` contains entries. These properties are only supported for User Delegation SAS and were previously silently ignored when signing with a shared key.
 
 ### Bugs Fixed
 

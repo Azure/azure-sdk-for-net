@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         private readonly string _value;
         /// <summary> Enables isolated agent sandbox execution. </summary>
         private const string AgentSandboxValue = "AgentSandbox";
+        /// <summary> Enables workload pod snapshot and restore. </summary>
+        private const string PodSnapshotRestoreValue = "PodSnapshotRestore";
 
         /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -30,6 +32,9 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> Enables isolated agent sandbox execution. </summary>
         public static WorkloadCapabilityKind AgentSandbox { get; } = new WorkloadCapabilityKind(AgentSandboxValue);
+
+        /// <summary> Enables workload pod snapshot and restore. </summary>
+        public static WorkloadCapabilityKind PodSnapshotRestore { get; } = new WorkloadCapabilityKind(PodSnapshotRestoreValue);
 
         /// <summary> Determines if two <see cref="WorkloadCapabilityKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
