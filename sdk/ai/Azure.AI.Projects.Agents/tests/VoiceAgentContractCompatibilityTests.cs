@@ -189,7 +189,7 @@ public class VoiceAgentContractCompatibilityTests
 
     [TestCase(typeof(VoiceAgentLiveDefinition))]
     [TestCase(typeof(BetaVoiceAgentsLiveConversations))]
-    [TestCase(typeof(VoiceAgentInlineSubagentConfig))]
+    [TestCase(typeof(VoiceAgentInlineSubagentConfiguration))]
     [TestCase(typeof(SipAddress))]
     [TestCase(typeof(SipTelephonyBinding))]
     [TestCase(typeof(TelephonyCampaign))]
@@ -296,8 +296,8 @@ public class VoiceAgentContractCompatibilityTests
 
         VoiceAgentSubagentConfiguration configuration = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(data);
 
-        Assert.That(configuration, Is.TypeOf<VoiceAgentDelegateSubagentConfig>());
-        VoiceAgentDelegateSubagentConfig delegated = (VoiceAgentDelegateSubagentConfig)configuration;
+        Assert.That(configuration, Is.TypeOf<VoiceAgentDelegateSubagentConfiguration>());
+        VoiceAgentDelegateSubagentConfiguration delegated = (VoiceAgentDelegateSubagentConfiguration)configuration;
         Assert.Multiple(() =>
         {
             Assert.That(delegated.Subagents, Has.Count.EqualTo(1));
@@ -309,8 +309,8 @@ public class VoiceAgentContractCompatibilityTests
         using JsonDocument document = JsonDocument.Parse(written);
         Assert.That(document.RootElement.GetProperty("subagent_type").GetString(), Is.EqualTo("delegate"));
         VoiceAgentSubagentConfiguration restored = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(written);
-        Assert.That(restored, Is.TypeOf<VoiceAgentDelegateSubagentConfig>());
-        Assert.That(((VoiceAgentDelegateSubagentConfig)restored).Subagents[0].AgentName, Is.EqualTo("specialist"));
+        Assert.That(restored, Is.TypeOf<VoiceAgentDelegateSubagentConfiguration>());
+        Assert.That(((VoiceAgentDelegateSubagentConfiguration)restored).Subagents[0].AgentName, Is.EqualTo("specialist"));
     }
 
     [Test]
@@ -319,8 +319,8 @@ public class VoiceAgentContractCompatibilityTests
         BinaryData data = BinaryData.FromString("{\"subagent_type\":\"future\",\"future_setting\":7}");
         VoiceAgentSubagentConfiguration configuration = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(data);
 
-        Assert.That(configuration, Is.Not.InstanceOf<VoiceAgentDelegateSubagentConfig>());
-        Assert.That(configuration, Is.Not.InstanceOf<VoiceAgentInlineSubagentConfig>());
+        Assert.That(configuration, Is.Not.InstanceOf<VoiceAgentDelegateSubagentConfiguration>());
+        Assert.That(configuration, Is.Not.InstanceOf<VoiceAgentInlineSubagentConfiguration>());
         using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(configuration));
         Assert.Multiple(() =>
         {
@@ -338,7 +338,7 @@ public class VoiceAgentContractCompatibilityTests
             Delay = TimeSpan.FromMilliseconds(250),
             TransferMessage = null
         });
-        VoiceAgentSubagentConfiguration configuration = new VoiceAgentInlineSubagentConfig(
+        VoiceAgentSubagentConfiguration configuration = new VoiceAgentInlineSubagentConfiguration(
             [entrypoint, new("specialist", "Answers specialist questions")]);
 
         BinaryData data = ModelReaderWriter.Write(configuration, new("W"));
@@ -355,8 +355,8 @@ public class VoiceAgentContractCompatibilityTests
         });
 
         VoiceAgentSubagentConfiguration restored = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(data);
-        Assert.That(restored, Is.TypeOf<VoiceAgentInlineSubagentConfig>());
-        Assert.That(((VoiceAgentInlineSubagentConfig)restored).Subagents[0].HandoffConditions[0].Delay,
+        Assert.That(restored, Is.TypeOf<VoiceAgentInlineSubagentConfiguration>());
+        Assert.That(((VoiceAgentInlineSubagentConfiguration)restored).Subagents[0].HandoffConditions[0].Delay,
             Is.EqualTo(TimeSpan.FromMilliseconds(250)));
     }
 

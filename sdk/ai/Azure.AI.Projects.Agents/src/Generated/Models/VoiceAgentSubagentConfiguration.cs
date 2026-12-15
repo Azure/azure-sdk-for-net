@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary>
     /// Configuration for delegated background specialists or inline voice subagents. For compatibility with existing
     /// delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentDelegateSubagentConfig"/> and <see cref="VoiceAgentInlineSubagentConfig"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentDelegateSubagentConfiguration"/> and <see cref="VoiceAgentInlineSubagentConfiguration"/>.
     /// </summary>
     public abstract partial class VoiceAgentSubagentConfiguration
     {

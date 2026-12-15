@@ -10,10 +10,10 @@ using System.Text.Json;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Configuration for inline voice subagents that may become active through Handoff. </summary>
-    public partial class VoiceAgentInlineSubagentConfig : VoiceAgentSubagentConfiguration, IJsonModel<VoiceAgentInlineSubagentConfig>
+    public partial class VoiceAgentInlineSubagentConfiguration : VoiceAgentSubagentConfiguration, IJsonModel<VoiceAgentInlineSubagentConfiguration>
     {
-        /// <summary> Initializes a new instance of <see cref="VoiceAgentInlineSubagentConfig"/> for deserialization. </summary>
-        internal VoiceAgentInlineSubagentConfig()
+        /// <summary> Initializes a new instance of <see cref="VoiceAgentInlineSubagentConfiguration"/> for deserialization. </summary>
+        internal VoiceAgentInlineSubagentConfiguration()
         {
         }
 
@@ -21,45 +21,45 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentSubagentConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentInlineSubagentConfig(document.RootElement, options);
+                        return DeserializeVoiceAgentInlineSubagentConfiguration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfig)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfiguration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfig)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfiguration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentInlineSubagentConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentInlineSubagentConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentInlineSubagentConfig IPersistableModel<VoiceAgentInlineSubagentConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentInlineSubagentConfig)PersistableModelCreateCore(data, options);
+        VoiceAgentInlineSubagentConfiguration IPersistableModel<VoiceAgentInlineSubagentConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentInlineSubagentConfiguration)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<VoiceAgentInlineSubagentConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<VoiceAgentInlineSubagentConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<VoiceAgentInlineSubagentConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<VoiceAgentInlineSubagentConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -70,10 +70,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfig)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfiguration)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("subagents"u8);
@@ -92,24 +92,24 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentInlineSubagentConfig IJsonModel<VoiceAgentInlineSubagentConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentInlineSubagentConfig)JsonModelCreateCore(ref reader, options);
+        VoiceAgentInlineSubagentConfiguration IJsonModel<VoiceAgentInlineSubagentConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentInlineSubagentConfiguration)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override VoiceAgentSubagentConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentInlineSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfig)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(VoiceAgentInlineSubagentConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentInlineSubagentConfig(document.RootElement, options);
+            return DeserializeVoiceAgentInlineSubagentConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static VoiceAgentInlineSubagentConfig DeserializeVoiceAgentInlineSubagentConfig(JsonElement element, ModelReaderWriterOptions options)
+        internal static VoiceAgentInlineSubagentConfiguration DeserializeVoiceAgentInlineSubagentConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -150,7 +150,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VoiceAgentInlineSubagentConfig(subagentType, additionalBinaryDataProperties, subagents ?? new ChangeTrackingList<InlineVoiceSubagent>(), handoffPolicy);
+            return new VoiceAgentInlineSubagentConfiguration(subagentType, additionalBinaryDataProperties, subagents ?? new ChangeTrackingList<InlineVoiceSubagent>(), handoffPolicy);
         }
     }
 }

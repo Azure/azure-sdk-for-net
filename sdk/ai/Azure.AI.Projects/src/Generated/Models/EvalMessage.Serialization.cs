@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Evaluation
                 throw new FormatException($"The model {nameof(EvalMessage)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("role"u8);
-            writer.WriteStringValue(Role.ToSerialString());
+            writer.WriteStringValue(Role.ToString());
             writer.WritePropertyName("content"u8);
 #if NET6_0_OR_GREATER
             writer.WriteRawValue(Content);
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 if (prop.NameEquals("role"u8))
                 {
-                    role = prop.Value.GetString().ToCreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole();
+                    role = new CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("content"u8))

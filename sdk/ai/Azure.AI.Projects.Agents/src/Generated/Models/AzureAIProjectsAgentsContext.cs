@@ -844,7 +844,7 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectDtmfSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectSmsSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentDefinition))]
-    [ModelReaderWriterBuildable(typeof(VoiceAgentDelegateSubagentConfig))]
+    [ModelReaderWriterBuildable(typeof(VoiceAgentDelegateSubagentConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentDigitRecognitionSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEchoCancellation))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEndConversationSystemTool))]
@@ -863,9 +863,9 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentHandoffVoiceAdaptation is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentHandoffVoiceAdaptation))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentHandoffVoiceAdaptation is experimental and may change in future versions.
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfig is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(VoiceAgentInlineSubagentConfig))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfig is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(VoiceAgentInlineSubagentConfiguration))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentInputTranscription))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentInterimResponseConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentLanguageDetectionSystemTool))]

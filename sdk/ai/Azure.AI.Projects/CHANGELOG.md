@@ -41,6 +41,8 @@
 - Consolidated the Realtime WebSocket transport and saved-conversation samples into one end-to-end example with bounded requests, completed-response validation, and temporary-agent cleanup.
 - Added two focused Voice Agent samples: downloading audio retained after an interruption and delegating native GPT Live work to a Foundry-managed agent.
 - Added the `Sample23_RubricEvaluators` sample, covering Likert, Boolean, and safety rubric evaluators, and updated `Sample22_EvaluatorGenerationJob` with quality scoring and safety evaluator generation.
+- Added samples for recorded-audio evaluation and voice-agent simulation using built-in audio evaluators.
+- Added Realtime function-calling and recorded-speech audio samples.
 
 ### Other Changes
 - Agent Insights requests again include the required `AgentInsights=V1Preview` feature header.
@@ -103,10 +105,6 @@
 - The `AzureAIModelTarget` property `SamplingParams` was renamed to `samplingParameters`.
 - Added `[Experimental("AAIP002")]` to `AzureAIProjectsModelFactory.AzureAIAgentTarget(string, string, IEnumerable<ToolDescription>)`, which shipped without the attribute in 2.0.x. Using it now requires suppressing the `AAIP002` diagnostic.
 
-### Sample Updates
-
-- Added samples for recorded-audio evaluation and voice-agent simulation using built-in audio evaluators.
-
 ## 3.0.0-beta.6 (2026-10-30)
 
 ### Features Added
@@ -120,8 +118,6 @@
 - Added an optional `maxSamples` parameter to `AzureAIProjectsModelFactory.SimulationSeedDataGenerationJobConfiguration`, changing its binary signature. Recompile code that uses this factory.
 
 ### Sample Updates
-
-- Added Realtime function-calling and recorded-speech audio samples.
 - Added runnable Voice Agent REST and realtime telemetry samples using the existing Foundry tracing settings, OpenTelemetry console exporter, and correlated realtime diagnostic logs.
 
 ## 3.0.0-beta.5 (2026-10-16)

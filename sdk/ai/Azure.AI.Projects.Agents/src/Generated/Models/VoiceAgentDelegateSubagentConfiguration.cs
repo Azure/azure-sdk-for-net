@@ -9,23 +9,23 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
-    public partial class VoiceAgentDelegateSubagentConfig : VoiceAgentSubagentConfiguration
+    public partial class VoiceAgentDelegateSubagentConfiguration : VoiceAgentSubagentConfiguration
     {
-        /// <summary> Initializes a new instance of <see cref="VoiceAgentDelegateSubagentConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VoiceAgentDelegateSubagentConfiguration"/>. </summary>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subagents"/> is null. </exception>
-        public VoiceAgentDelegateSubagentConfig(IEnumerable<VoiceAgentSubagent> subagents) : base(VoiceAgentSubagentType.Delegate)
+        public VoiceAgentDelegateSubagentConfiguration(IEnumerable<VoiceAgentSubagent> subagents) : base(VoiceAgentSubagentType.Delegate)
         {
             Argument.AssertNotNull(subagents, nameof(subagents));
 
             Subagents = subagents.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="VoiceAgentDelegateSubagentConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VoiceAgentDelegateSubagentConfiguration"/>. </summary>
         /// <param name="subagentType"> The subagent mode. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>
-        internal VoiceAgentDelegateSubagentConfig(VoiceAgentSubagentType subagentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<VoiceAgentSubagent> subagents) : base(subagentType, additionalBinaryDataProperties)
+        internal VoiceAgentDelegateSubagentConfiguration(VoiceAgentSubagentType subagentType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<VoiceAgentSubagent> subagents) : base(subagentType, additionalBinaryDataProperties)
         {
             Subagents = subagents;
         }

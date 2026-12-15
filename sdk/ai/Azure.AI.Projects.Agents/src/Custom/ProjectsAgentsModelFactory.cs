@@ -12,6 +12,7 @@ using OpenAI.Responses;
 
 namespace Azure.AI.Projects.Agents;
 
+[CodeGenSuppress("VoiceAgentLlmGeneratedGreetingConfiguration", typeof(string), typeof(BinaryData))]
 public static partial class ProjectsAgentsModelFactory
 {
     /// <summary> Creates a new instance of <see cref="Agents.ProjectsAgentRecord"/> for mocking. </summary>
@@ -461,10 +462,11 @@ public static partial class ProjectsAgentsModelFactory
     /// <param name="prompt"> The Handlebars prompt that guides the opening turn. </param>
     /// <param name="toolChoice"> The tool-selection policy for the opening response. Defaults to `none`. </param>
     /// <returns> A new <see cref="Agents.VoiceAgentLlmGeneratedGreetingConfiguration"/> instance for mocking. </returns>
-    [Experimental("AAIP001")]
     public static VoiceAgentLlmGeneratedGreetingConfiguration VoiceAgentLlmGeneratedGreetingConfiguration(string prompt = default, ToolChoiceOption toolChoice = null)
     {
-        return VoiceAgentLlmGeneratedGreetingConfiguration(
+        return new VoiceAgentLlmGeneratedGreetingConfiguration(
+            type: VoiceAgentGreetingMode.LlmGenerated,
+            additionalBinaryDataProperties: null,
             prompt: prompt,
             internalToolChoice: ModelReaderWriter.Write(toolChoice, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default));
     }

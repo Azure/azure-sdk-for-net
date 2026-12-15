@@ -11,7 +11,7 @@ namespace Azure.AI.Projects.Agents
     /// <summary>
     /// Configuration for delegated background specialists or inline voice subagents. For compatibility with existing
     /// delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentDelegateSubagentConfig"/> and <see cref="VoiceAgentInlineSubagentConfig"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentDelegateSubagentConfiguration"/> and <see cref="VoiceAgentInlineSubagentConfiguration"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownVoiceAgentSubagentConfiguration))]
     public abstract partial class VoiceAgentSubagentConfiguration : IJsonModel<VoiceAgentSubagentConfiguration>
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (!element.TryGetProperty("subagent_type", out JsonElement legacyDiscriminator))
                 {
-                    VoiceAgentDelegateSubagentConfig legacyConfiguration = VoiceAgentDelegateSubagentConfig.DeserializeVoiceAgentDelegateSubagentConfig(element, options);
+                    VoiceAgentDelegateSubagentConfiguration legacyConfiguration = VoiceAgentDelegateSubagentConfiguration.DeserializeVoiceAgentDelegateSubagentConfiguration(element, options);
                     legacyConfiguration.SubagentType = VoiceAgentSubagentType.Delegate;
                     return legacyConfiguration;
                 }
@@ -156,9 +156,9 @@ namespace Azure.AI.Projects.Agents
                 switch (discriminator.GetString())
                 {
                     case "delegate":
-                        return VoiceAgentDelegateSubagentConfig.DeserializeVoiceAgentDelegateSubagentConfig(element, options);
+                        return VoiceAgentDelegateSubagentConfiguration.DeserializeVoiceAgentDelegateSubagentConfiguration(element, options);
                     case "inline":
-                        return VoiceAgentInlineSubagentConfig.DeserializeVoiceAgentInlineSubagentConfig(element, options);
+                        return VoiceAgentInlineSubagentConfiguration.DeserializeVoiceAgentInlineSubagentConfiguration(element, options);
                 }
             }
             return UnknownVoiceAgentSubagentConfiguration.DeserializeUnknownVoiceAgentSubagentConfiguration(element, options);

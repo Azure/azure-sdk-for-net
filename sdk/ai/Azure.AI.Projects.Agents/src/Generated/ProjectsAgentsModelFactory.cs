@@ -627,15 +627,6 @@ namespace Azure.AI.Projects.Agents
             return new VoiceAgentTemplateGreetingConfiguration(VoiceAgentGreetingMode.Template, additionalBinaryDataProperties: null, text);
         }
 
-        /// <summary> A greeting authored by the session model from a scoped opening-turn prompt. </summary>
-        /// <param name="prompt"> The Handlebars prompt that guides the opening turn. </param>
-        /// <param name="internalToolChoice"> The tool-selection policy for the opening response. Defaults to `none`. </param>
-        /// <returns> A new <see cref="Agents.VoiceAgentLlmGeneratedGreetingConfiguration"/> instance for mocking. </returns>
-        public static VoiceAgentLlmGeneratedGreetingConfiguration VoiceAgentLlmGeneratedGreetingConfiguration(string prompt, BinaryData internalToolChoice)
-        {
-            return new VoiceAgentLlmGeneratedGreetingConfiguration(VoiceAgentGreetingMode.LlmGenerated, additionalBinaryDataProperties: null, prompt, internalToolChoice);
-        }
-
         /// <summary> The audio configuration for a voice agent. These values are session defaults and may be overridden when connecting. </summary>
         /// <param name="input"> Input (microphone) audio configuration. </param>
         /// <param name="output"> Output (agent speech) audio configuration. </param>
@@ -1410,7 +1401,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary>
         /// Configuration for delegated background specialists or inline voice subagents. For compatibility with existing
         /// delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.VoiceAgentDelegateSubagentConfig"/> and <see cref="Agents.VoiceAgentInlineSubagentConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.VoiceAgentDelegateSubagentConfiguration"/> and <see cref="Agents.VoiceAgentInlineSubagentConfiguration"/>.
         /// </summary>
         /// <param name="subagentType"> The subagent mode. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSubagentConfiguration"/> instance for mocking. </returns>
@@ -1421,12 +1412,12 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>
-        /// <returns> A new <see cref="Agents.VoiceAgentDelegateSubagentConfig"/> instance for mocking. </returns>
-        public static VoiceAgentDelegateSubagentConfig VoiceAgentDelegateSubagentConfig(IEnumerable<VoiceAgentSubagent> subagents = default)
+        /// <returns> A new <see cref="Agents.VoiceAgentDelegateSubagentConfiguration"/> instance for mocking. </returns>
+        public static VoiceAgentDelegateSubagentConfiguration VoiceAgentDelegateSubagentConfiguration(IEnumerable<VoiceAgentSubagent> subagents = default)
         {
             subagents ??= new ChangeTrackingList<VoiceAgentSubagent>();
 
-            return new VoiceAgentDelegateSubagentConfig(VoiceAgentSubagentType.Delegate, additionalBinaryDataProperties: null, subagents.ToList());
+            return new VoiceAgentDelegateSubagentConfiguration(VoiceAgentSubagentType.Delegate, additionalBinaryDataProperties: null, subagents.ToList());
         }
 
         /// <summary> A sibling Foundry text agent that a voice agent may consult as a background specialist. </summary>
@@ -1476,13 +1467,13 @@ namespace Azure.AI.Projects.Agents
         /// `handoff_conditions`; condition identifiers and the 128-condition limit apply across the entire Agent.
         /// </param>
         /// <param name="handoffPolicy"> Session-wide Handoff limits. Requires `$entrypoint` with at least one outgoing condition. When omitted, the service permits up to 16 completed and 16 attempted handoffs. </param>
-        /// <returns> A new <see cref="Agents.VoiceAgentInlineSubagentConfig"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Agents.VoiceAgentInlineSubagentConfiguration"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static VoiceAgentInlineSubagentConfig VoiceAgentInlineSubagentConfig(IEnumerable<InlineVoiceSubagent> subagents = default, VoiceAgentHandoffPolicy handoffPolicy = default)
+        public static VoiceAgentInlineSubagentConfiguration VoiceAgentInlineSubagentConfiguration(IEnumerable<InlineVoiceSubagent> subagents = default, VoiceAgentHandoffPolicy handoffPolicy = default)
         {
             subagents ??= new ChangeTrackingList<InlineVoiceSubagent>();
 
-            return new VoiceAgentInlineSubagentConfig(VoiceAgentSubagentType.Inline, additionalBinaryDataProperties: null, subagents.ToList(), handoffPolicy);
+            return new VoiceAgentInlineSubagentConfiguration(VoiceAgentSubagentType.Inline, additionalBinaryDataProperties: null, subagents.ToList(), handoffPolicy);
         }
 
         /// <summary> One inline voice subagent owned and versioned with its parent Voice Agent, not a separate Agent resource. </summary>

@@ -16,7 +16,6 @@
 - Added the public `FoundryOpenAIError` data model for typed campaign failure details while keeping exception-formatting helpers internal.
 - Restored skill and trace optimization models, including skill references, validation and execution results, trace windows, Application Insights connections, and skill candidate outputs.
 - Restored the experimental legacy Skills API, including skill-version operations on the `/skills` routes with the preview `api-version` query, plus MCP toolbox request-header bindings.
-- Added `VoiceAgentLlmGeneratedGreetingConfiguration` factory method accepting `ToolChoiceOption` object.
 
 ### Breaking Changes
 - Renamed the following `DateTimeOffset` properties from the `On` suffix to the `At` suffix, along with their corresponding `ProjectsAgentsModelFactory` parameters where present (for example, `createdOn` is now `createdAt`):
@@ -62,19 +61,17 @@
  - The preview `ProjectsAgentsModelFactory.VoiceAgentDefinition` overload containing `postCall` now requires all arguments to avoid ambiguous calls to the optional GA overload. For named-argument usage, create the GA definition and then set its preview `PostCall` property. The full positional preview signature is retained.
  - `AgentOptimizationJob.Status` now uses the shared `AgentsJobStatus`. The `AgentOptimizationJobStatus` type and its named `Skipped` value were removed; existing list filters continue to accept `AgentsJobStatus`.
  - Realtime voice definitions now emit the required `sub_protocol` discriminator with the value `realtime`.
- - `VoiceAgentSubagentConfig` is now an abstract base class. Use `VoiceAgentDelegateSubagentConfig` for referenced agents or `VoiceAgentInlineSubagentConfig` for inline handoff graphs.
+ - `VoiceAgentSubagentConfiguration` is now an abstract base class. Use `VoiceAgentDelegateSubagentConfiguration` for referenced agents or `VoiceAgentInlineSubagentConfiguration` for inline handoff graphs.
  - Telephony binding creation now accepts `TelephonyBinding` provider-specific models instead of the removed create-content models. Binding status fields and the binding-list status filter were removed.
  - Telephony transfer and outbound addresses now use the `TelephonyAddress` hierarchy with the `type` discriminator. Use `PhoneNumber`, `TeamsAddress`, or `SipAddress` instead of the removed destination models.
  - Outbound call-job creation now accepts `TelephonyCallJobCreate`, including a typed source address, and uses the `telephony_call_jobs` route.
  - `VoiceRecordingChannelLayout.Left` and `Right` now use the extensible `VoiceAudioRole` type instead of `string`. Their wire values remain `user` and `agent`.
- - `BetaVoiceAgentsTelephony` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentTelephony` were renamed to `VoiceAgentsTelephony` and `AgentAdministrationClient.GetBetaVoiceAgentTelephony`.
+ - `BetaVoiceAgentsTelephony` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentTelephony` were renamed to `VoiceAgentsTelephony` and `AgentAdministrationClient.GetVoiceAgentTelephony`.
  - `BetaVoiceAgentsConversations` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations` were renamed to `VoiceAgentsConversations` and `AgentAdministrationClient.GetVoiceAgentEndpointConversations`.
- - `VoiceAgentVoiceConfig` was renamed to `VoiceAgentVoiceConfiguration`.
- - The names of several protperties were corrected to follow Azure .NET conventions:
+ - The names of several properties were corrected to follow Azure .NET conventions:
  
   | Type | Previous | Replacement |
   | --- | --- | --- |
-  | `VoiceAgentSystemTool` | `TimeoutSeconds` | `Timeout` |
   | `VoiceAgentVoiceConfiguration` | `CustomLexiconUri` | `CustomLexiconUri` |
   | `VoiceAgentVoiceConfiguration` | `CustomTextNormalizationUrl` | `CustomTextNormalizationUri` |
 

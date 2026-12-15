@@ -1585,7 +1585,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Function tool. </summary>
         /// <param name="function"></param>
-        /// <returns> A new <see cref="Projects.ChatCompletionTool"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Evaluation.ChatCompletionTool"/> instance for mocking. </returns>
         public static ChatCompletionTool ChatCompletionTool(FunctionDefinition function = default)
         {
             return new ChatCompletionTool("function", function, additionalBinaryDataProperties: null);
@@ -1607,7 +1607,7 @@ namespace Azure.AI.Projects
         /// Omitting `parameters` defines a function with an empty parameter list.
         /// </summary>
         /// <param name="additionalProperties"></param>
-        /// <returns> A new <see cref="Projects.FunctionParameters"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Evaluation.FunctionParameters"/> instance for mocking. </returns>
         public static FunctionParameters FunctionParameters(IDictionary<string, BinaryData> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();

@@ -145,7 +145,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
             ValueExpression element = method.Signature.Parameters[0].AsVariable();
             ValueExpression options = method.Signature.Parameters[1].AsVariable();
             DeclarationExpression discriminator = new(typeof(JsonElement), "legacyDiscriminator", out _, isOut: true);
-            ModelProvider delegateModel = _models["VoiceAgentDelegateSubagentConfig"];
+            ModelProvider delegateModel = _models["VoiceAgentDelegateSubagentConfiguration"];
             DeclarationExpression configuration = new(delegateModel.Type, "legacyConfiguration", out var legacyConfiguration);
             CSharpType discriminatorType = delegateModel.FullConstructor.Signature.Parameters
                 .Single(parameter => parameter.Name == "subagentType").Type;
@@ -157,7 +157,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
                     new IfStatement(Not(element.Invoke(nameof(JsonElement.TryGetProperty), Literal("subagent_type"), discriminator)))
                     {
                         new ExpressionStatement(new AssignmentExpression(configuration,
-                            Static(delegateModel.Type).Invoke("DeserializeVoiceAgentDelegateSubagentConfig", element, options))),
+                            Static(delegateModel.Type).Invoke("DeserializeVoiceAgentDelegateSubagentConfiguration", element, options))),
                         new ExpressionStatement(new AssignmentExpression(legacyConfiguration.Property("SubagentType"),
                             Static(discriminatorType).Property("Delegate"))),
                         Return(legacyConfiguration)

@@ -1,5 +1,5 @@
 directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-projects
-commit: 252ccbdc78a438530a8e80198963fd9a0a74856a
+commit: 4f9862d123ed21ab36514b2aec2afa96e7e8b1ae
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 - specification/ai-foundry/data-plane/Foundry/src/agents

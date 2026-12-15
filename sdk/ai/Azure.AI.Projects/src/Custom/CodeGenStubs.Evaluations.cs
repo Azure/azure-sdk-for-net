@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System;
-using System.ClientModel;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -17,6 +16,7 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("AzureOpenAIModelConfiguration")] public partial class AzureOpenAIModelConfiguration { }
 [CodeGenType("ChartCoordinate")] public partial class ChartCoordinate { }
 [CodeGenType("ChatCompletionResponseFormat")] public partial class ChatCompletionResponseFormat { }
+[CodeGenType("ChatCompletionTool")] public partial class ChatCompletionTool { }
 [CodeGenType("ClusterInsightResult")] public partial class ClusterInsightResult { }
 [CodeGenType("ClusterTokenUsage")] public partial class ClusterTokenUsage { }
 [CodeGenType("CompletionsEvalRunDataSource")] public partial class CompletionsEvalRunDataSource { }
@@ -24,6 +24,7 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("CompletionsEvalRunInputMessagesTemplate")] public partial class CompletionsEvalRunInputMessagesTemplate { }
 [CodeGenType("CompletionsEvalRunSamplingParameters")] public partial class CompletionsEvalRunSamplingParameters { }
 [CodeGenType("ContinuousEvaluationRuleAction")] public partial class ContinuousEvaluationRuleAction { }
+[CodeGenType("CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole")] public partial struct CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole { }
 [CodeGenType("CronTrigger")] public partial class CronTrigger { }
 [CodeGenType("DailyRecurrenceSchedule")]
 public partial class DailyRecurrenceSchedule
@@ -112,6 +113,7 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("EvaluatorMetricType")] public readonly partial struct EvaluatorMetricType { }
 [CodeGenType("EvaluatorVersion")] public partial class EvaluatorVersion { }
 [CodeGenType("FunctionDefinition")] public partial class FunctionDefinition { }
+[CodeGenType("FunctionParameters")] public partial class FunctionParameters { }
 [CodeGenType("HourlyRecurrenceSchedule")] public partial class HourlyRecurrenceSchedule { }
 [CodeGenType("HumanEvaluationPreviewRuleAction")] public partial class HumanEvaluationPreviewRuleAction { }
 [CodeGenType("InsightCluster")] public partial class InsightCluster { }
@@ -137,12 +139,14 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("PagedRedTeam")] internal partial class PagedRedTeam { }
 [CodeGenType("PagedSchedule")] internal partial class PagedSchedule { }
 [CodeGenType("PagedScheduleRun")] internal partial class PagedScheduleRun { }
+//[CodeGenType("ProjectsError")] public partial class ProjectsError { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectInsight")] public partial class ProjectInsight { }
 [CodeGenType("EvaluationLevel")] public readonly partial struct ProjectsEvaluationLevel { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectsInsight")] public partial class ProjectsInsight { }
 [CodeGenType("Metadata")] public partial class ProjectsMetadata { }
+[CodeGenType("ReasoningEffort")] public readonly partial struct ReasoningEffort { }
 [CodeGenType("RecurrenceSchedule")] public abstract partial class RecurrenceSchedule { }
 [CodeGenType("RecurrenceTrigger")] public partial class RecurrenceTrigger { }
 [CodeGenType("RecurrenceType")] internal readonly partial struct RecurrenceType { }
