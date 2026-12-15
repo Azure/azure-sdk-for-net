@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.AIGateway.Models
             }
             IDictionary<string, string> tags = default;
             ManagedServiceIdentity identity = default;
-            AIGatewaySkuPatch sku = default;
+            ApiManagementAIGatewaySkuPatch sku = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.AIGateway.Models
                     {
                         continue;
                     }
-                    sku = AIGatewaySkuPatch.DeserializeAIGatewaySkuPatch(prop.Value, options);
+                    sku = ApiManagementAIGatewaySkuPatch.DeserializeApiManagementAIGatewaySkuPatch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

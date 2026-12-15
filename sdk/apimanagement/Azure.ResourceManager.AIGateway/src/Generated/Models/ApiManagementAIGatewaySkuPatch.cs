@@ -7,34 +7,28 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.AIGateway;
 
 namespace Azure.ResourceManager.AIGateway.Models
 {
-    /// <summary> The resource model definition representing SKU. </summary>
-    public partial class AIGatewaySku
+    /// <summary> SKU fields to update on an AI Gateway. </summary>
+    public partial class ApiManagementAIGatewaySkuPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewaySku"/>. </summary>
-        /// <param name="name"> The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
-        public AIGatewaySku(string name)
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewaySkuPatch"/>. </summary>
+        public ApiManagementAIGatewaySkuPatch()
         {
-            Argument.AssertNotNull(name, nameof(name));
-
-            Name = name;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewaySku"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewaySkuPatch"/>. </summary>
         /// <param name="name"> The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
         /// <param name="tier"> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </param>
         /// <param name="size"> The SKU size. When the name field is the combination of tier and some other value, this would be the standalone code. </param>
         /// <param name="family"> If the service has different generations of hardware, for the same SKU, then that can be captured here. </param>
         /// <param name="capacity"> If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible for the resource this may be omitted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AIGatewaySku(string name, AIGatewaySkuTier? tier, string size, string family, int? capacity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiManagementAIGatewaySkuPatch(string name, ApiManagementAIGatewaySkuTier? tier, string size, string family, int? capacity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Tier = tier;
@@ -48,7 +42,7 @@ namespace Azure.ResourceManager.AIGateway.Models
         public string Name { get; set; }
 
         /// <summary> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </summary>
-        public AIGatewaySkuTier? Tier { get; set; }
+        public ApiManagementAIGatewaySkuTier? Tier { get; set; }
 
         /// <summary> The SKU size. When the name field is the combination of tier and some other value, this would be the standalone code. </summary>
         public string Size { get; set; }

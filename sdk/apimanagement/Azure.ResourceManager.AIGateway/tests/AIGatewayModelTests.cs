@@ -48,14 +48,14 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/subnet1");
             ETag expectedETag = new ETag("\"etag-value-1\"");
 
-            AIGatewayProperties properties = ArmAIGatewayModelFactory.AIGatewayProperties(
-                provisioningState: AIGatewayProvisioningState.Succeeded,
+            ApiManagementAIGatewayProperties properties = ArmAIGatewayModelFactory.ApiManagementAIGatewayProperties(
+                provisioningState: ApiManagementAIGatewayProvisioningState.Succeeded,
                 frontendDefaultHostname: "my-gateway.azure-api.net",
                 backendSubnetId: subnetId);
 
-            AIGatewaySku sku = ArmAIGatewayModelFactory.AIGatewaySku(
+            ApiManagementAIGatewaySku sku = ArmAIGatewayModelFactory.ApiManagementAIGatewaySku(
                 name: "Standard",
-                tier: AIGatewaySkuTier.Standard,
+                tier: ApiManagementAIGatewaySkuTier.Standard,
                 size: "S1",
                 family: "A",
                 capacity: 2);
@@ -76,16 +76,16 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Assert.That(data.Location, Is.EqualTo(AzureLocation.EastUS));
             Assert.That(data.Tags["env"], Is.EqualTo("test"));
             Assert.That(data.ETag, Is.EqualTo(expectedETag));
-            Assert.That(data.Properties.ProvisioningState, Is.EqualTo(AIGatewayProvisioningState.Succeeded));
+            Assert.That(data.Properties.ProvisioningState, Is.EqualTo(ApiManagementAIGatewayProvisioningState.Succeeded));
             Assert.That(data.Properties.FrontendDefaultHostname, Is.EqualTo("my-gateway.azure-api.net"));
             Assert.That(data.Properties.BackendSubnetId, Is.EqualTo(subnetId));
             Assert.That(data.Sku.Name, Is.EqualTo("Standard"));
-            Assert.That(data.Sku.Tier, Is.EqualTo(AIGatewaySkuTier.Standard));
+            Assert.That(data.Sku.Tier, Is.EqualTo(ApiManagementAIGatewaySkuTier.Standard));
             Assert.That(data.Sku.Capacity, Is.EqualTo(2));
 
-            AIGatewaySkuPatch skuPatch = ArmAIGatewayModelFactory.AIGatewaySkuPatch(
+            ApiManagementAIGatewaySkuPatch skuPatch = ArmAIGatewayModelFactory.ApiManagementAIGatewaySkuPatch(
                 name: "Premium",
-                tier: AIGatewaySkuTier.Premium,
+                tier: ApiManagementAIGatewaySkuTier.Premium,
                 size: "P1",
                 family: "B",
                 capacity: 4);
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Assert.That(patch.Tags["tier"], Is.EqualTo("premium"));
             Assert.That(patch.Identity.ManagedServiceIdentityType, Is.EqualTo(ManagedServiceIdentityType.None));
             Assert.That(patch.Sku.Name, Is.EqualTo("Premium"));
-            Assert.That(patch.Sku.Tier, Is.EqualTo(AIGatewaySkuTier.Premium));
+            Assert.That(patch.Sku.Tier, Is.EqualTo(ApiManagementAIGatewaySkuTier.Premium));
             Assert.That(patch.Sku.Capacity, Is.EqualTo(4));
         }
 
@@ -143,13 +143,13 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Assert.That(data.Name, Is.EqualTo("gw-1"));
             Assert.That(data.Location, Is.EqualTo(AzureLocation.EastUS));
             Assert.That(data.ETag, Is.EqualTo(new ETag("\"abc-123\"")));
-            Assert.That(data.Properties.ProvisioningState, Is.EqualTo(AIGatewayProvisioningState.Succeeded));
+            Assert.That(data.Properties.ProvisioningState, Is.EqualTo(ApiManagementAIGatewayProvisioningState.Succeeded));
             Assert.That(data.Properties.FrontendDefaultHostname, Is.EqualTo("gw-1.azure-api.net"));
             Assert.That(
                 data.Properties.BackendSubnetId.ToString(),
                 Is.EqualTo("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/s1"));
             Assert.That(data.Sku.Name, Is.EqualTo("Standard"));
-            Assert.That(data.Sku.Tier, Is.EqualTo(AIGatewaySkuTier.Standard));
+            Assert.That(data.Sku.Tier, Is.EqualTo(ApiManagementAIGatewaySkuTier.Standard));
             Assert.That(data.Sku.Capacity, Is.EqualTo(3));
 
             BinaryData serializedJson = ModelReaderWriter.Write(
@@ -180,10 +180,10 @@ namespace Azure.ResourceManager.AIGateway.Tests
         {
             ApiManagementAIGatewayPatch patch = new ApiManagementAIGatewayPatch
             {
-                Sku = new AIGatewaySkuPatch
+                Sku = new ApiManagementAIGatewaySkuPatch
                 {
                     Name = "Basic",
-                    Tier = AIGatewaySkuTier.Basic,
+                    Tier = ApiManagementAIGatewaySkuTier.Basic,
                     Capacity = 1
                 }
             };
@@ -202,18 +202,18 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Assert.That(deserialized, Is.Not.Null);
             Assert.That(deserialized.Tags["env"], Is.EqualTo("dev"));
             Assert.That(deserialized.Sku.Name, Is.EqualTo("Basic"));
-            Assert.That(deserialized.Sku.Tier, Is.EqualTo(AIGatewaySkuTier.Basic));
+            Assert.That(deserialized.Sku.Tier, Is.EqualTo(ApiManagementAIGatewaySkuTier.Basic));
             Assert.That(deserialized.Sku.Capacity, Is.EqualTo(1));
         }
 
         [Test]
         public void ProvisioningStateEqualityAndImplicitConversion()
         {
-            AIGatewayProvisioningState fromString = "succeeded";
-            Assert.That(fromString == AIGatewayProvisioningState.Succeeded, Is.True);
-            Assert.That(fromString != AIGatewayProvisioningState.Succeeded, Is.False);
-            Assert.That(fromString, Is.Not.EqualTo(AIGatewayProvisioningState.Failed));
-            Assert.That(AIGatewayProvisioningState.Canceled.ToString(), Is.EqualTo("Canceled"));
+            ApiManagementAIGatewayProvisioningState fromString = "succeeded";
+            Assert.That(fromString == ApiManagementAIGatewayProvisioningState.Succeeded, Is.True);
+            Assert.That(fromString != ApiManagementAIGatewayProvisioningState.Succeeded, Is.False);
+            Assert.That(fromString, Is.Not.EqualTo(ApiManagementAIGatewayProvisioningState.Failed));
+            Assert.That(ApiManagementAIGatewayProvisioningState.Canceled.ToString(), Is.EqualTo("Canceled"));
         }
     }
 }

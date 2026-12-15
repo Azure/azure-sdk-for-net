@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.AIGateway
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public ApiManagementAIGatewayData(AzureLocation location, AIGatewayProperties properties) : base(location)
+        public ApiManagementAIGatewayData(AzureLocation location, ApiManagementAIGatewayProperties properties) : base(location)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.AIGateway
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiManagementAIGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AIGatewayProperties properties, ManagedServiceIdentity identity, AIGatewaySku sku, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal ApiManagementAIGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ApiManagementAIGatewayProperties properties, ManagedServiceIdentity identity, ApiManagementAIGatewaySku sku, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             Identity = identity;
@@ -53,13 +53,13 @@ namespace Azure.ResourceManager.AIGateway
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public AIGatewayProperties Properties { get; set; }
+        public ApiManagementAIGatewayProperties Properties { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The SKU (Stock Keeping Unit) assigned to this resource. </summary>
-        public AIGatewaySku Sku { get; set; }
+        public ApiManagementAIGatewaySku Sku { get; set; }
 
         /// <summary> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </summary>
         public ETag? ETag { get; }

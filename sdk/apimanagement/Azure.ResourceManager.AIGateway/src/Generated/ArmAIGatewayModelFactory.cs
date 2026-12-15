@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="AIGateway.ApiManagementAIGatewayData"/> instance for mocking. </returns>
-        public static ApiManagementAIGatewayData ApiManagementAIGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AIGatewayProperties properties = default, ManagedServiceIdentity identity = default, AIGatewaySku sku = default, ETag? eTag = default)
+        public static ApiManagementAIGatewayData ApiManagementAIGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ApiManagementAIGatewayProperties properties = default, ManagedServiceIdentity identity = default, ApiManagementAIGatewaySku sku = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -51,10 +51,10 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="frontendDefaultHostname"> Default hostname used to invoke the AI Gateway. </param>
         /// <param name="backendSubnetId"> Resource identifier of the subnet. The subnet must be delegated to Microsoft.App/environments and be in the same region as the AI Gateway. </param>
-        /// <returns> A new <see cref="Models.AIGatewayProperties"/> instance for mocking. </returns>
-        public static AIGatewayProperties AIGatewayProperties(AIGatewayProvisioningState? provisioningState = default, string frontendDefaultHostname = default, ResourceIdentifier backendSubnetId = default)
+        /// <returns> A new <see cref="Models.ApiManagementAIGatewayProperties"/> instance for mocking. </returns>
+        public static ApiManagementAIGatewayProperties ApiManagementAIGatewayProperties(ApiManagementAIGatewayProvisioningState? provisioningState = default, string frontendDefaultHostname = default, ResourceIdentifier backendSubnetId = default)
         {
-            return new AIGatewayProperties(provisioningState, frontendDefaultHostname is null ? default : new AiGatewayFrontend(frontendDefaultHostname, default), backendSubnetId is null ? default : new AiGatewayBackend(backendSubnetId is null ? default : new AiGatewaySubnet(backendSubnetId, default), default), default);
+            return new ApiManagementAIGatewayProperties(provisioningState, frontendDefaultHostname is null ? default : new AiGatewayFrontend(frontendDefaultHostname, default), backendSubnetId is null ? default : new AiGatewayBackend(backendSubnetId is null ? default : new AiGatewaySubnet(backendSubnetId, default), default), default);
         }
 
         /// <summary> The resource model definition representing SKU. </summary>
@@ -63,10 +63,10 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="size"> The SKU size. When the name field is the combination of tier and some other value, this would be the standalone code. </param>
         /// <param name="family"> If the service has different generations of hardware, for the same SKU, then that can be captured here. </param>
         /// <param name="capacity"> If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible for the resource this may be omitted. </param>
-        /// <returns> A new <see cref="Models.AIGatewaySku"/> instance for mocking. </returns>
-        public static AIGatewaySku AIGatewaySku(string name = default, AIGatewaySkuTier? tier = default, string size = default, string family = default, int? capacity = default)
+        /// <returns> A new <see cref="Models.ApiManagementAIGatewaySku"/> instance for mocking. </returns>
+        public static ApiManagementAIGatewaySku ApiManagementAIGatewaySku(string name = default, ApiManagementAIGatewaySkuTier? tier = default, string size = default, string family = default, int? capacity = default)
         {
-            return new AIGatewaySku(
+            return new ApiManagementAIGatewaySku(
                 name,
                 tier,
                 size,
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <returns> A new <see cref="Models.ApiManagementAIGatewayPatch"/> instance for mocking. </returns>
-        public static ApiManagementAIGatewayPatch ApiManagementAIGatewayPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, AIGatewaySkuPatch sku = default)
+        public static ApiManagementAIGatewayPatch ApiManagementAIGatewayPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, ApiManagementAIGatewaySkuPatch sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -93,10 +93,10 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="size"> The SKU size. When the name field is the combination of tier and some other value, this would be the standalone code. </param>
         /// <param name="family"> If the service has different generations of hardware, for the same SKU, then that can be captured here. </param>
         /// <param name="capacity"> If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible for the resource this may be omitted. </param>
-        /// <returns> A new <see cref="Models.AIGatewaySkuPatch"/> instance for mocking. </returns>
-        public static AIGatewaySkuPatch AIGatewaySkuPatch(string name = default, AIGatewaySkuTier? tier = default, string size = default, string family = default, int? capacity = default)
+        /// <returns> A new <see cref="Models.ApiManagementAIGatewaySkuPatch"/> instance for mocking. </returns>
+        public static ApiManagementAIGatewaySkuPatch ApiManagementAIGatewaySkuPatch(string name = default, ApiManagementAIGatewaySkuTier? tier = default, string size = default, string family = default, int? capacity = default)
         {
-            return new AIGatewaySkuPatch(
+            return new ApiManagementAIGatewaySkuPatch(
                 name,
                 tier,
                 size,

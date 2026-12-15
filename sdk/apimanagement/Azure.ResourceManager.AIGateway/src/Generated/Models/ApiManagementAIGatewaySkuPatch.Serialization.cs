@@ -13,57 +13,52 @@ using Azure.ResourceManager.AIGateway;
 
 namespace Azure.ResourceManager.AIGateway.Models
 {
-    /// <summary> The resource model definition representing SKU. </summary>
-    public partial class AIGatewaySku : IJsonModel<AIGatewaySku>
+    /// <summary> SKU fields to update on an AI Gateway. </summary>
+    public partial class ApiManagementAIGatewaySkuPatch : IJsonModel<ApiManagementAIGatewaySkuPatch>
     {
-        /// <summary> Initializes a new instance of <see cref="AIGatewaySku"/> for deserialization. </summary>
-        internal AIGatewaySku()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AIGatewaySku PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ApiManagementAIGatewaySkuPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AIGatewaySku>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApiManagementAIGatewaySkuPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAIGatewaySku(document.RootElement, options);
+                        return DeserializeApiManagementAIGatewaySkuPatch(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AIGatewaySku)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ApiManagementAIGatewaySkuPatch)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AIGatewaySku>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApiManagementAIGatewaySkuPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAIGatewayContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AIGatewaySku)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ApiManagementAIGatewaySkuPatch)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AIGatewaySku>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ApiManagementAIGatewaySkuPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AIGatewaySku IPersistableModel<AIGatewaySku>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ApiManagementAIGatewaySkuPatch IPersistableModel<ApiManagementAIGatewaySkuPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AIGatewaySku>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ApiManagementAIGatewaySkuPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AIGatewaySku>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ApiManagementAIGatewaySkuPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,13 +69,16 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AIGatewaySku>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApiManagementAIGatewaySkuPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AIGatewaySku)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ApiManagementAIGatewaySkuPatch)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("name"u8);
-            writer.WriteStringValue(Name);
+            if (Optional.IsDefined(Name))
+            {
+                writer.WritePropertyName("name"u8);
+                writer.WriteStringValue(Name);
+            }
             if (Optional.IsDefined(Tier))
             {
                 writer.WritePropertyName("tier"u8);
@@ -120,31 +118,31 @@ namespace Azure.ResourceManager.AIGateway.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AIGatewaySku IJsonModel<AIGatewaySku>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ApiManagementAIGatewaySkuPatch IJsonModel<ApiManagementAIGatewaySkuPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AIGatewaySku JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ApiManagementAIGatewaySkuPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AIGatewaySku>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApiManagementAIGatewaySkuPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AIGatewaySku)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ApiManagementAIGatewaySkuPatch)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAIGatewaySku(document.RootElement, options);
+            return DeserializeApiManagementAIGatewaySkuPatch(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AIGatewaySku DeserializeAIGatewaySku(JsonElement element, ModelReaderWriterOptions options)
+        internal static ApiManagementAIGatewaySkuPatch DeserializeApiManagementAIGatewaySkuPatch(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             string name = default;
-            AIGatewaySkuTier? tier = default;
+            ApiManagementAIGatewaySkuTier? tier = default;
             string size = default;
             string family = default;
             int? capacity = default;
@@ -162,7 +160,7 @@ namespace Azure.ResourceManager.AIGateway.Models
                     {
                         continue;
                     }
-                    tier = prop.Value.GetString().ToAIGatewaySkuTier();
+                    tier = prop.Value.GetString().ToApiManagementAIGatewaySkuTier();
                     continue;
                 }
                 if (prop.NameEquals("size"u8))
@@ -189,7 +187,7 @@ namespace Azure.ResourceManager.AIGateway.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AIGatewaySku(
+            return new ApiManagementAIGatewaySkuPatch(
                 name,
                 tier,
                 size,

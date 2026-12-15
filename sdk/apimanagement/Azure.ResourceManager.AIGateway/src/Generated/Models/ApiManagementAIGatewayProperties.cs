@@ -12,22 +12,22 @@ using Azure.Core;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> Properties of an AI Gateway. </summary>
-    public partial class AIGatewayProperties
+    public partial class ApiManagementAIGatewayProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewayProperties"/>. </summary>
-        public AIGatewayProperties()
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayProperties"/>. </summary>
+        public ApiManagementAIGatewayProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewayProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="frontend"> Frontend configuration of the AI Gateway. </param>
         /// <param name="backend"> Backend networking configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AIGatewayProperties(AIGatewayProvisioningState? provisioningState, AiGatewayFrontend frontend, AiGatewayBackend backend, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiManagementAIGatewayProperties(ApiManagementAIGatewayProvisioningState? provisioningState, AiGatewayFrontend frontend, AiGatewayBackend backend, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Frontend = frontend;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.AIGateway.Models
         }
 
         /// <summary> Provisioning state of the resource. </summary>
-        public AIGatewayProvisioningState? ProvisioningState { get; }
+        public ApiManagementAIGatewayProvisioningState? ProvisioningState { get; }
 
         /// <summary> Frontend configuration of the AI Gateway. </summary>
         internal AiGatewayFrontend Frontend { get; }

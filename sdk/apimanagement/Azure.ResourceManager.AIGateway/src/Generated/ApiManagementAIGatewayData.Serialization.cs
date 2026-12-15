@@ -166,9 +166,9 @@ namespace Azure.ResourceManager.AIGateway
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            AIGatewayProperties properties = default;
+            ApiManagementAIGatewayProperties properties = default;
             ManagedServiceIdentity identity = default;
-            AIGatewaySku sku = default;
+            ApiManagementAIGatewaySku sku = default;
             ETag? eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.AIGateway
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = AIGatewayProperties.DeserializeAIGatewayProperties(prop.Value, options);
+                    properties = ApiManagementAIGatewayProperties.DeserializeApiManagementAIGatewayProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.AIGateway
                     {
                         continue;
                     }
-                    sku = AIGatewaySku.DeserializeAIGatewaySku(prop.Value, options);
+                    sku = ApiManagementAIGatewaySku.DeserializeApiManagementAIGatewaySku(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("eTag"u8))

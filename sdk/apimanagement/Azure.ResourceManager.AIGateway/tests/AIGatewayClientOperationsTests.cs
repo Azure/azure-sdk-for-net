@@ -100,9 +100,9 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName));
             ApiManagementAIGatewayCollection collection = resourceGroup.GetApiManagementAIGateways();
 
-            ApiManagementAIGatewayData input = new ApiManagementAIGatewayData(AzureLocation.EastUS, new AIGatewayProperties())
+            ApiManagementAIGatewayData input = new ApiManagementAIGatewayData(AzureLocation.EastUS, new ApiManagementAIGatewayProperties())
             {
-                Sku = new AIGatewaySku("Standard") { Tier = AIGatewaySkuTier.Standard, Capacity = 1 }
+                Sku = new ApiManagementAIGatewaySku("Standard") { Tier = ApiManagementAIGatewaySkuTier.Standard, Capacity = 1 }
             };
 
             ArmOperation<ApiManagementAIGatewayResource> createOp = await collection.CreateOrUpdateAsync(WaitUntil.Completed, GatewayName, input);
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
 
             ApiManagementAIGatewayPatch patch = new ApiManagementAIGatewayPatch
             {
-                Sku = new AIGatewaySkuPatch { Name = "Premium", Capacity = 2 }
+                Sku = new ApiManagementAIGatewaySkuPatch { Name = "Premium", Capacity = 2 }
             };
             patch.Tags["env"] = "prod";
 
@@ -282,6 +282,53 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Assert.That(loaded.Value.HasData, Is.True);
             Assert.That(loaded.Value.Data.Name, Is.EqualTo(GatewayName));
             Assert.That(loaded.Value.Data.ETag, Is.EqualTo(new ETag("\"etag-1\"")));
+        }
+
+        [Test]
+        public async Task UpdateAndDeleteFormatIfMatchETagUsingHeaderFormat()
+        {
+            MockTransport transport = new MockTransport(request =>
+            {
+                if (request.Method == RequestMethod.Get)
+                {
+                    MockResponse getResponse = CreateJsonResponse(200, CreateGatewayJson(eTag: "etag-unquoted"));
+                    getResponse.AddHeader("ETag", "\"etag-from-header\"");
+                    return getResponse;
+                }
+                if (request.Method == RequestMethod.Patch)
+                {
+                    return CreateJsonResponse(200, CreateGatewayJson(eTag: "etag-updated"));
+                }
+                if (request.Method == RequestMethod.Delete)
+                {
+                    return new MockResponse(204);
+                }
+                return new MockResponse(404);
+            });
+
+            ArmClient client = CreateMockArmClient(transport);
+            ResourceIdentifier id = ApiManagementAIGatewayResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, GatewayName);
+            ApiManagementAIGatewayResource resource = client.GetApiManagementAIGatewayResource(id);
+
+            Response<ApiManagementAIGatewayResource> fetched = await resource.GetAsync();
+            ETag headerETag = fetched.GetRawResponse().Headers.ETag.Value;
+            Assert.That(headerETag.ToString("G"), Is.EqualTo("etag-from-header"));
+
+            await fetched.Value.UpdateAsync(WaitUntil.Completed, headerETag, new ApiManagementAIGatewayPatch());
+            Assert.That(transport.Requests[1].Headers.TryGetValue("If-Match", out string headerIfMatch), Is.True);
+            Assert.That(headerIfMatch, Is.EqualTo("\"etag-from-header\""));
+
+            await fetched.Value.DeleteAsync(WaitUntil.Completed, new ETag("etag-1"));
+            Assert.That(transport.Requests[2].Headers.TryGetValue("If-Match", out string unquotedIfMatch), Is.True);
+            Assert.That(unquotedIfMatch, Is.EqualTo("\"etag-1\""));
+
+            fetched.Value.Update(WaitUntil.Completed, new ETag("W/\"etag-weak\""), new ApiManagementAIGatewayPatch());
+            Assert.That(transport.Requests[3].Headers.TryGetValue("If-Match", out string weakIfMatch), Is.True);
+            Assert.That(weakIfMatch, Is.EqualTo("W/\"etag-weak\""));
+
+            fetched.Value.Delete(WaitUntil.Completed, ETag.All);
+            Assert.That(transport.Requests[4].Headers.TryGetValue("If-Match", out string wildcardIfMatch), Is.True);
+            Assert.That(wildcardIfMatch, Is.EqualTo("*"));
         }
     }
 }

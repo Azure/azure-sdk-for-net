@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiManagementAIGatewayPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, AIGatewaySkuPatch sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiManagementAIGatewayPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, ApiManagementAIGatewaySkuPatch sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Identity = identity;
@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.AIGateway.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The SKU (Stock Keeping Unit) assigned to this resource. </summary>
-        public AIGatewaySkuPatch Sku { get; set; }
+        public ApiManagementAIGatewaySkuPatch Sku { get; set; }
     }
 }
