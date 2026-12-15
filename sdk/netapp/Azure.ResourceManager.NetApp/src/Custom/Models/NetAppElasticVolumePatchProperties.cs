@@ -18,6 +18,7 @@ namespace Azure.ResourceManager.NetApp.Models
     [CodeGenType("ElasticVolumeUpdateProperties")]
     public partial class NetAppElasticVolumePatchProperties
     {
+        // Preserve the 1.21.0 GA backward-compatibility constructor accepting flattened exportRules and smbEncryption parameters.
         /// <summary> Initializes a new instance of <see cref="NetAppElasticVolumePatchProperties"/>. </summary>
         /// <param name="size"> Maximum size allowed for a volume in bytes. Valid values are in the range 1GiB to 16TiB. Values expressed in bytes as multiples of 1 GiB. </param>
         /// <param name="exportRules"> Export policy rule. </param>
