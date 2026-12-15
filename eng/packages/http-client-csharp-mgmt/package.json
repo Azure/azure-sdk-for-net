@@ -72,7 +72,7 @@
     "@types/node": "~22.12.0",
     "@types/pluralize": "^0.0.33",
     "@types/prettier": "^3.0.0",
-    "@typespec/compiler": "1.18.0",
+    "@typespec/compiler": "1.19.0",
     "@typespec/events": "0.88.0",
     "@typespec/http": "1.18.0",
     "@typespec/http-specs": "0.1.0-alpha.46",
