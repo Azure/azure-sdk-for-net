@@ -21,7 +21,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Initializes a new instance of <see cref="LoadTestingRecurrence"/>. </summary>
         /// <param name="frequency"> Frequency of the recurrence. </param>
-        private protected LoadTestingRecurrence(Frequency frequency)
+        private protected LoadTestingRecurrence(RecurrenceFrequency frequency)
         {
             Frequency = frequency;
         }
@@ -30,7 +30,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="frequency"> Frequency of the recurrence. </param>
         /// <param name="recurrenceEnd"> Recurrence end model. You can specify the end either by providing a numberOfOccurrences (which will end the recurrence after the specified number of occurrences) or by providing an endDateTime (which will end the recurrence after the specified date). If neither value is provided, the recurrence will continue until it is manually ended. However, if both values are provided, an error will be thrown. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LoadTestingRecurrence(Frequency frequency, RecurrenceEnd recurrenceEnd, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LoadTestingRecurrence(RecurrenceFrequency frequency, RecurrenceEnd recurrenceEnd, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Frequency = frequency;
             RecurrenceEnd = recurrenceEnd;
@@ -38,7 +38,7 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> Frequency of the recurrence. </summary>
-        public Frequency Frequency { get; internal set; }
+        public RecurrenceFrequency Frequency { get; internal set; }
 
         /// <summary> Recurrence end model. You can specify the end either by providing a numberOfOccurrences (which will end the recurrence after the specified number of occurrences) or by providing an endDateTime (which will end the recurrence after the specified date). If neither value is provided, the recurrence will continue until it is manually ended. However, if both values are provided, an error will be thrown. </summary>
         public RecurrenceEnd RecurrenceEnd { get; set; }

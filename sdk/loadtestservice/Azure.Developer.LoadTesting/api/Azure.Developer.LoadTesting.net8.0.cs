@@ -193,27 +193,6 @@ namespace Azure.Developer.LoadTesting
         public static bool operator !=(Azure.Developer.LoadTesting.FileValidationStatus left, Azure.Developer.LoadTesting.FileValidationStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct Frequency : System.IEquatable<Azure.Developer.LoadTesting.Frequency>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public Frequency(string value) { throw null; }
-        public static Azure.Developer.LoadTesting.Frequency Cron { get { throw null; } }
-        public static Azure.Developer.LoadTesting.Frequency Daily { get { throw null; } }
-        public static Azure.Developer.LoadTesting.Frequency Hourly { get { throw null; } }
-        public static Azure.Developer.LoadTesting.Frequency MonthlyByDates { get { throw null; } }
-        public static Azure.Developer.LoadTesting.Frequency MonthlyByDays { get { throw null; } }
-        public static Azure.Developer.LoadTesting.Frequency Weekly { get { throw null; } }
-        public bool Equals(Azure.Developer.LoadTesting.Frequency other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.Developer.LoadTesting.Frequency left, Azure.Developer.LoadTesting.Frequency right) { throw null; }
-        public static implicit operator Azure.Developer.LoadTesting.Frequency (string value) { throw null; }
-        public static implicit operator Azure.Developer.LoadTesting.Frequency? (string value) { throw null; }
-        public static bool operator !=(Azure.Developer.LoadTesting.Frequency left, Azure.Developer.LoadTesting.Frequency right) { throw null; }
-        public override string ToString() { throw null; }
-    }
     public partial class FunctionFlexConsumptionResourceConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.FunctionFlexConsumptionResourceConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.FunctionFlexConsumptionResourceConfiguration>
     {
         public FunctionFlexConsumptionResourceConfiguration(long instanceMemoryMB) { }
@@ -583,7 +562,7 @@ namespace Azure.Developer.LoadTesting
     public abstract partial class LoadTestingRecurrence : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.LoadTestingRecurrence>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.LoadTestingRecurrence>
     {
         internal LoadTestingRecurrence() { }
-        public Azure.Developer.LoadTesting.Frequency Frequency { get { throw null; } }
+        public Azure.Developer.LoadTesting.RecurrenceFrequency Frequency { get { throw null; } }
         public Azure.Developer.LoadTesting.RecurrenceEnd RecurrenceEnd { get { throw null; } set { } }
         protected virtual Azure.Developer.LoadTesting.LoadTestingRecurrence JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1298,6 +1277,27 @@ namespace Azure.Developer.LoadTesting
         Azure.Developer.LoadTesting.RecurrenceEnd System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.RecurrenceEnd>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.RecurrenceEnd>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.RecurrenceEnd>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct RecurrenceFrequency : System.IEquatable<Azure.Developer.LoadTesting.RecurrenceFrequency>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public RecurrenceFrequency(string value) { throw null; }
+        public static Azure.Developer.LoadTesting.RecurrenceFrequency Cron { get { throw null; } }
+        public static Azure.Developer.LoadTesting.RecurrenceFrequency Daily { get { throw null; } }
+        public static Azure.Developer.LoadTesting.RecurrenceFrequency Hourly { get { throw null; } }
+        public static Azure.Developer.LoadTesting.RecurrenceFrequency MonthlyByDates { get { throw null; } }
+        public static Azure.Developer.LoadTesting.RecurrenceFrequency MonthlyByDays { get { throw null; } }
+        public static Azure.Developer.LoadTesting.RecurrenceFrequency Weekly { get { throw null; } }
+        public bool Equals(Azure.Developer.LoadTesting.RecurrenceFrequency other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Developer.LoadTesting.RecurrenceFrequency left, Azure.Developer.LoadTesting.RecurrenceFrequency right) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.RecurrenceFrequency (string value) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.RecurrenceFrequency? (string value) { throw null; }
+        public static bool operator !=(Azure.Developer.LoadTesting.RecurrenceFrequency left, Azure.Developer.LoadTesting.RecurrenceFrequency right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class RecurrenceStatus : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.RecurrenceStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.RecurrenceStatus>
     {
