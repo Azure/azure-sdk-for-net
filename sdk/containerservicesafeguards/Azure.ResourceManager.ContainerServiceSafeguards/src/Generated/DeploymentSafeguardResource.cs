@@ -48,9 +48,8 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal DeploymentSafeguardResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string deploymentSafeguardApiVersion);
             _deploymentSafeguardsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ContainerServiceSafeguards", ResourceType.Namespace, Diagnostics);
-            _deploymentSafeguardsRestClient = new DeploymentSafeguards(_deploymentSafeguardsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, deploymentSafeguardApiVersion ?? "2025-07-01");
+            _deploymentSafeguardsRestClient = new DeploymentSafeguards(_deploymentSafeguardsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ContainerService/deploymentSafeguards", out string deploymentSafeguardsApiVersionOverride) ? deploymentSafeguardsApiVersionOverride : "2025-07-01");
             ValidateResourceId(id);
         }
 
