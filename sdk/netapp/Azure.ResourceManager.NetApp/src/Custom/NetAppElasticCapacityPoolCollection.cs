@@ -11,14 +11,14 @@ namespace Azure.ResourceManager.NetApp
 {
     public partial class NetAppElasticCapacityPoolCollection
     {
-        // Preserve 1.21.0 GA direct GetEnumerator signature alongside generated explicit interface implementation.
+        // Preserve 1.21.0 GA non-virtual direct GetEnumerator signature alongside generated explicit interface implementation.
         /// <summary> Returns an enumerator that iterates through the collection. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual IEnumerator<NetAppElasticCapacityPoolResource> GetEnumerator() => GetAll().GetEnumerator();
+        public IEnumerator<NetAppElasticCapacityPoolResource> GetEnumerator() => GetAll().GetEnumerator();
 
-        // Preserve 1.21.0 GA direct GetAsyncEnumerator signature alongside generated explicit interface implementation.
+        // Preserve 1.21.0 GA non-virtual direct GetAsyncEnumerator signature alongside generated explicit interface implementation.
         /// <summary> Returns an enumerator that iterates asynchronously through the collection. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual IAsyncEnumerator<NetAppElasticCapacityPoolResource> GetAsyncEnumerator(CancellationToken cancellationToken = default) => GetAllAsync(cancellationToken).GetAsyncEnumerator(cancellationToken);
+        public IAsyncEnumerator<NetAppElasticCapacityPoolResource> GetAsyncEnumerator(CancellationToken cancellationToken = default) => GetAllAsync(cancellationToken).GetAsyncEnumerator(cancellationToken);
     }
 }
