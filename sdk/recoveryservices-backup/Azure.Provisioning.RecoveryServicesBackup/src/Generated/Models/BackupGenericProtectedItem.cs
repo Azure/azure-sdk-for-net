@@ -14,7 +14,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
 {
     /// <summary>
     /// Base class for backup items.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="DpmProtectedItem"/>, <see cref="FileshareProtectedItem"/>, <see cref="GenericProtectedItem"/>, <see cref="IaasClassicComputeVmProtectedItem"/>, <see cref="IaasComputeVmProtectedItem"/>, <see cref="IaasVmProtectedItem"/>, <see cref="MabFileFolderProtectedItem"/>, <see cref="SqlProtectedItem"/>, <see cref="VmWorkloadProtectedItem"/>, <see cref="VmWorkloadSapAseDatabaseProtectedItem"/>, <see cref="VmWorkloadSapHanaDBInstanceProtectedItem"/>, <see cref="VmWorkloadSapHanaDatabaseProtectedItem"/>, and <see cref="VmWorkloadSqlDatabaseProtectedItem"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="DpmProtectedItem"/>, <see cref="FileshareProtectedItem"/>, <see cref="GenericProtectedItem"/>, <see cref="IaasClassicComputeVmProtectedItem"/>, <see cref="IaasComputeVmProtectedItem"/>, <see cref="IaasVmProtectedItem"/>, <see cref="MabFileFolderProtectedItem"/>, <see cref="SqlProtectedItem"/>, <see cref="VmWorkloadProtectedItem"/>, <see cref="VmWorkloadSapAseDatabaseProtectedItem"/>, <see cref="VmWorkloadSapHanaDBInstanceProtectedItem"/>, <see cref="VmWorkloadSapHanaDatabaseProtectedItem"/>, <see cref="VmWorkloadSqlDatabaseProtectedItem"/>, and <see cref="VmWorkloadSqlInstanceProtectedItem"/>.
     /// </summary>
     public partial class BackupGenericProtectedItem : ProvisionableConstruct
     {
@@ -36,7 +36,9 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BicepValue<bool> _isArchiveEnabled;
         private BicepValue<string> _policyName;
         private BicepValue<int> _softDeleteRetentionPeriodInDays;
+        private BicepValue<AzureLocation> _sourceLocation;
         private BicepValue<string> _vaultId;
+        private BackupSourceSideScanInfo _sourceSideScanInfo;
 
         /// <summary> Creates a new BackupGenericProtectedItem. </summary>
         public BackupGenericProtectedItem()
@@ -298,6 +300,16 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets the SourceLocation. </summary>
+        public BicepValue<AzureLocation> SourceLocation
+        {
+            get
+            {
+                Initialize();
+                return _sourceLocation;
+            }
+        }
+
         /// <summary> Gets the VaultId. </summary>
         public BicepValue<string> VaultId
         {
@@ -305,6 +317,21 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             {
                 Initialize();
                 return _vaultId;
+            }
+        }
+
+        /// <summary> Gets or sets the SourceSideScanInfo. </summary>
+        public BackupSourceSideScanInfo SourceSideScanInfo
+        {
+            get
+            {
+                Initialize();
+                return _sourceSideScanInfo;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _sourceSideScanInfo, value);
             }
         }
 
@@ -330,7 +357,9 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _isArchiveEnabled = DefineProperty<bool>(nameof(IsArchiveEnabled), new string[] { "isArchiveEnabled" });
             _policyName = DefineProperty<string>(nameof(PolicyName), new string[] { "policyName" });
             _softDeleteRetentionPeriodInDays = DefineProperty<int>(nameof(SoftDeleteRetentionPeriodInDays), new string[] { "softDeleteRetentionPeriodInDays" });
+            _sourceLocation = DefineProperty<AzureLocation>(nameof(SourceLocation), new string[] { "sourceLocation" }, isOutput: true);
             _vaultId = DefineProperty<string>(nameof(VaultId), new string[] { "vaultId" }, isOutput: true);
+            _sourceSideScanInfo = DefineModelProperty<BackupSourceSideScanInfo>(nameof(SourceSideScanInfo), new string[] { "sourceSideScanInfo" });
             DefineAdditionalProperties();
         }
 

@@ -33,6 +33,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private RecoveryPointProperties _recoveryPointProperties;
         private BicepValue<bool> _isPrivateAccessEnabledOnAnyDisk;
         private ExtendedAzureLocation _extendedLocation;
+        private DataDiskDetails _dataDiskMetadata;
 
         /// <summary> Creates a new IaasVmRecoveryPoint. </summary>
         public IaasVmRecoveryPoint()
@@ -230,6 +231,25 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets the DataDiskMetadata. </summary>
+        internal DataDiskDetails DataDiskMetadata
+        {
+            get
+            {
+                Initialize();
+                return _dataDiskMetadata;
+            }
+        }
+
+        /// <summary> Gets the EncryptedDataDisks. </summary>
+        public BicepList<DiskDetails> EncryptedDataDisks
+        {
+            get
+            {
+                return DataDiskMetadata is null ? default : DataDiskMetadata.EncryptedDataDisks;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for IaasVmRecoveryPoint. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -253,6 +273,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _recoveryPointProperties = DefineModelProperty<RecoveryPointProperties>(nameof(RecoveryPointProperties), new string[] { "recoveryPointProperties" });
             _isPrivateAccessEnabledOnAnyDisk = DefineProperty<bool>(nameof(IsPrivateAccessEnabledOnAnyDisk), new string[] { "isPrivateAccessEnabledOnAnyDisk" });
             _extendedLocation = DefineModelProperty<ExtendedAzureLocation>(nameof(ExtendedLocation), new string[] { "extendedLocation" });
+            _dataDiskMetadata = DefineModelProperty<DataDiskDetails>(nameof(DataDiskMetadata), new string[] { "dataDiskMetadata" });
             DefineAdditionalProperties();
         }
 

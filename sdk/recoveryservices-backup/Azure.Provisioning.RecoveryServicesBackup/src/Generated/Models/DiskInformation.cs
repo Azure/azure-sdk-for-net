@@ -15,6 +15,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     {
         private BicepValue<int> _lun;
         private BicepValue<string> _name;
+        private BicepValue<int> _diskSizeInGb;
+        private BicepValue<string> _storageType;
 
         /// <summary> Creates a new DiskInformation. </summary>
         public DiskInformation()
@@ -41,12 +43,34 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets the DiskSizeInGb. </summary>
+        public BicepValue<int> DiskSizeInGb
+        {
+            get
+            {
+                Initialize();
+                return _diskSizeInGb;
+            }
+        }
+
+        /// <summary> Gets the StorageType. </summary>
+        public BicepValue<string> StorageType
+        {
+            get
+            {
+                Initialize();
+                return _storageType;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for DiskInformation. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _lun = DefineProperty<int>(nameof(Lun), new string[] { "lun" });
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" });
+            _diskSizeInGb = DefineProperty<int>(nameof(DiskSizeInGb), new string[] { "diskSizeInGb" });
+            _storageType = DefineProperty<string>(nameof(StorageType), new string[] { "storageType" });
             DefineAdditionalProperties();
         }
 
