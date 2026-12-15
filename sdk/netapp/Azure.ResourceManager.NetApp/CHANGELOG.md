@@ -9,7 +9,7 @@
 ### Bugs Fixed
 
 - Fixed `LargeVolumeType.ExtraLargeVolume7Dot2PiB` to serialize and deserialize with the service wire value `"PremExtraLargeVolume7Dot2PiB"` instead of `"ExtraLargeVolume7Dot2PiB"`.
-- Fixed request serialization and response deserialization for `Language`, `LargeVolumeType`, `LdapServerType`, and `BreakthroughMode` on volume and volume-group models.
+- Fixed request serialization and response deserialization for `LdapServerType` and `BreakthroughMode` on volume and volume-group models.
 
 ## 1.21.0 (2026-12-24)
 
