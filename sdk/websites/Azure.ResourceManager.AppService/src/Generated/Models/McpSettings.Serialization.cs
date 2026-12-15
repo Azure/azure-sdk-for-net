@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 writer.WritePropertyName("servers"u8);
                 writer.WriteStartArray();
-                foreach (McpServerConfig item in Servers)
+                foreach (McpServerConfiguration item in Servers)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 return null;
             }
-            IList<McpServerConfig> servers = default;
+            IList<McpServerConfiguration> servers = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    List<McpServerConfig> array = new List<McpServerConfig>();
+                    List<McpServerConfiguration> array = new List<McpServerConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(McpServerConfig.DeserializeMcpServerConfig(item, options));
+                        array.Add(McpServerConfiguration.DeserializeMcpServerConfiguration(item, options));
                     }
                     servers = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new McpSettings(servers ?? new ChangeTrackingList<McpServerConfig>(), additionalBinaryDataProperties);
+            return new McpSettings(servers ?? new ChangeTrackingList<McpServerConfiguration>(), additionalBinaryDataProperties);
         }
     }
 }

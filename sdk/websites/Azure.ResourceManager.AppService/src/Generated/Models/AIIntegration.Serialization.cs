@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.AppService.Models
             }
             string apiSpecPath = default;
             McpSettings mcp = default;
-            SiteAuthenticationConfig siteAuthentication = default;
+            SiteAuthenticationConfiguration siteAuthentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    siteAuthentication = SiteAuthenticationConfig.DeserializeSiteAuthenticationConfig(prop.Value, options);
+                    siteAuthentication = SiteAuthenticationConfiguration.DeserializeSiteAuthenticationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -15,25 +15,25 @@ namespace Azure.ResourceManager.AppService.Models
     /// External auth configuration for the MCP endpoint (used when EasyAuth is not enabled).
     /// At minimum, `scopes` and either `wellKnownOpenIdConfiguration` or `issuer` must be provided.
     /// </summary>
-    public partial class SiteAuthenticationConfig
+    public partial class SiteAuthenticationConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SiteAuthenticationConfig"/>. </summary>
-        public SiteAuthenticationConfig()
+        /// <summary> Initializes a new instance of <see cref="SiteAuthenticationConfiguration"/>. </summary>
+        public SiteAuthenticationConfiguration()
         {
             Scopes = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SiteAuthenticationConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SiteAuthenticationConfiguration"/>. </summary>
         /// <param name="jwksUri"> JWKS URL for verifying JWT signatures. </param>
         /// <param name="issuer"> Expected 'iss' claim. Required for custom site authentication if `wellKnownOpenIdConfiguration` is not provided. </param>
         /// <param name="audience"> Expected 'aud' claim. </param>
         /// <param name="wellKnownOpenIdConfigurationUri"> OIDC metadata URL. Required for custom site authentication if `issuer` is not provided. </param>
         /// <param name="scopes"> OAuth scopes for Protected Resource Metadata (PRM). Required for custom site authentication. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteAuthenticationConfig(Uri jwksUri, string issuer, string audience, Uri wellKnownOpenIdConfigurationUri, IList<string> scopes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteAuthenticationConfiguration(Uri jwksUri, string issuer, string audience, Uri wellKnownOpenIdConfigurationUri, IList<string> scopes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             JwksUri = jwksUri;
             Issuer = issuer;

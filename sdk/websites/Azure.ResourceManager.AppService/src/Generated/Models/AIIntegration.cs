@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="mcp"> MCP configuration. </param>
         /// <param name="siteAuthentication"> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AIIntegration(string apiSpecPath, McpSettings mcp, SiteAuthenticationConfig siteAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIIntegration(string apiSpecPath, McpSettings mcp, SiteAuthenticationConfiguration siteAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ApiSpecPath = apiSpecPath;
             Mcp = mcp;
@@ -45,11 +45,11 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </summary>
         [WirePath("siteAuth")]
-        public SiteAuthenticationConfig SiteAuthentication { get; set; }
+        public SiteAuthenticationConfiguration SiteAuthentication { get; set; }
 
         /// <summary> Array of MCP server configurations. This array is replaced in its entirety on update; individual servers cannot be patched independently. An empty array signals that MCP should be disabled/deleted. </summary>
         [WirePath("mcp.servers")]
-        public IList<McpServerConfig> McpServers
+        public IList<McpServerConfiguration> McpServers
         {
             get
             {

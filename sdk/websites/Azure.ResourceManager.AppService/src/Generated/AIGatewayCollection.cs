@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.AppService
     public partial class AIGatewayCollection : ArmCollection, IEnumerable<AIGatewayResource>, IAsyncEnumerable<AIGatewayResource>
     {
         private readonly ClientDiagnostics _aiGatewaysClientDiagnostics;
-        private readonly AIGateways _aiGatewaysRestClient;
+        private readonly AiGateways _aiGatewaysRestClient;
 
         /// <summary> Initializes a new instance of AIGatewayCollection for mocking. </summary>
         protected AIGatewayCollection()
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.AppService
         internal AIGatewayCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _aiGatewaysClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", AIGatewayResource.ResourceType.Namespace, Diagnostics);
-            _aiGatewaysRestClient = new AIGateways(_aiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string aiGatewaysApiVersionOverride) ? aiGatewaysApiVersionOverride : "2026-03-15");
+            _aiGatewaysRestClient = new AiGateways(_aiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string aiGatewaysApiVersionOverride) ? aiGatewaysApiVersionOverride : "2026-03-15");
             ValidateResourceId(id);
         }
 
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AIGateways.GetByResourceGroupAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AiGateways.GetByResourceGroupAsyncCollectionResultOfT(
                 _aiGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AIGateways.GetByResourceGroupCollectionResultOfT(
+            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AiGateways.GetByResourceGroupCollectionResultOfT(
                 _aiGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

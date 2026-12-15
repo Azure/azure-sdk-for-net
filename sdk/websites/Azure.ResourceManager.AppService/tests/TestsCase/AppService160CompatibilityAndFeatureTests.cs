@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             AIGatewayPatch roundTrippedPatch = ModelReaderWriter.Read<AIGatewayPatch>(patchJson, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
             Assert.AreEqual("prod", roundTrippedPatch.Tags["env"]);
 
-            var mcpServer = new McpServerConfig
+            var mcpServer = new McpServerConfiguration
             {
                 Name = "docs-mcp",
                 Description = "Docs MCP server",
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             };
             mcpServer.ToolList.Add("search");
 
-            var siteAuth = new SiteAuthenticationConfig
+            var siteAuth = new SiteAuthenticationConfiguration
             {
                 JwksUri = new Uri("https://auth.contoso.com/.well-known/jwks.json"),
                 Issuer = "https://auth.contoso.com/",

@@ -1313,9 +1313,9 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="mcpServers"> Array of MCP server configurations. This array is replaced in its entirety on update; individual servers cannot be patched independently. An empty array signals that MCP should be disabled/deleted. </param>
         /// <param name="siteAuthentication"> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </param>
         /// <returns> A new <see cref="Models.AIIntegration"/> instance for mocking. </returns>
-        public static AIIntegration AIIntegration(string apiSpecPath = default, IEnumerable<McpServerConfig> mcpServers = default, SiteAuthenticationConfig siteAuthentication = default)
+        public static AIIntegration AIIntegration(string apiSpecPath = default, IEnumerable<McpServerConfiguration> mcpServers = default, SiteAuthenticationConfiguration siteAuthentication = default)
         {
-            return new AIIntegration(apiSpecPath, mcpServers is null ? default : new McpSettings((mcpServers ?? new ChangeTrackingList<McpServerConfig>()).ToList(), default), siteAuthentication, default);
+            return new AIIntegration(apiSpecPath, mcpServers is null ? default : new McpSettings((mcpServers ?? new ChangeTrackingList<McpServerConfiguration>()).ToList(), default), siteAuthentication, default);
         }
 
         /// <summary> Configuration for an individual MCP server. </summary>
@@ -1324,12 +1324,12 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="isEnabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
         /// <param name="endpoint"> The endpoint path for the MCP server. </param>
         /// <param name="toolList"> The list of tools exposed by this MCP server. </param>
-        /// <returns> A new <see cref="Models.McpServerConfig"/> instance for mocking. </returns>
-        public static McpServerConfig McpServerConfig(string name = default, string description = default, bool? isEnabled = default, string endpoint = default, IEnumerable<string> toolList = default)
+        /// <returns> A new <see cref="Models.McpServerConfiguration"/> instance for mocking. </returns>
+        public static McpServerConfiguration McpServerConfiguration(string name = default, string description = default, bool? isEnabled = default, string endpoint = default, IEnumerable<string> toolList = default)
         {
             toolList ??= new ChangeTrackingList<string>();
 
-            return new McpServerConfig(
+            return new McpServerConfiguration(
                 name,
                 description,
                 isEnabled,
@@ -1347,12 +1347,12 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="audience"> Expected 'aud' claim. </param>
         /// <param name="wellKnownOpenIdConfigurationUri"> OIDC metadata URL. Required for custom site authentication if `issuer` is not provided. </param>
         /// <param name="scopes"> OAuth scopes for Protected Resource Metadata (PRM). Required for custom site authentication. </param>
-        /// <returns> A new <see cref="Models.SiteAuthenticationConfig"/> instance for mocking. </returns>
-        public static SiteAuthenticationConfig SiteAuthenticationConfig(Uri jwksUri = default, string issuer = default, string audience = default, Uri wellKnownOpenIdConfigurationUri = default, IEnumerable<string> scopes = default)
+        /// <returns> A new <see cref="Models.SiteAuthenticationConfiguration"/> instance for mocking. </returns>
+        public static SiteAuthenticationConfiguration SiteAuthenticationConfiguration(Uri jwksUri = default, string issuer = default, string audience = default, Uri wellKnownOpenIdConfigurationUri = default, IEnumerable<string> scopes = default)
         {
             scopes ??= new ChangeTrackingList<string>();
 
-            return new SiteAuthenticationConfig(
+            return new SiteAuthenticationConfiguration(
                 jwksUri,
                 issuer,
                 audience,

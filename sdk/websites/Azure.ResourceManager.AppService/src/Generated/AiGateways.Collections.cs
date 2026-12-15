@@ -17,21 +17,21 @@ using Azure.ResourceManager.AppService.Models;
 
 namespace Azure.ResourceManager.AppService
 {
-    internal partial class AIGateways
+    internal partial class AiGateways
     {
         internal partial class GetBySubscriptionCollectionResultOfT : Pageable<AIGatewayData>
         {
-            private readonly AIGateways _client;
+            private readonly AiGateways _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetBySubscriptionCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AIGateways client used to send requests. </param>
+            /// <param name="client"> The AiGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBySubscriptionCollectionResultOfT(AIGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionCollectionResultOfT(AiGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -85,17 +85,17 @@ namespace Azure.ResourceManager.AppService
 
         internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<AIGatewayData>
         {
-            private readonly AIGateways _client;
+            private readonly AiGateways _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetBySubscriptionAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AIGateways client used to send requests. </param>
+            /// <param name="client"> The AiGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBySubscriptionAsyncCollectionResultOfT(AIGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionAsyncCollectionResultOfT(AiGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.AppService
 
         internal partial class GetByResourceGroupCollectionResultOfT : Pageable<AIGatewayData>
         {
-            private readonly AIGateways _client;
+            private readonly AiGateways _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly int? _maxCount;
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.AppService
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetByResourceGroupCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AIGateways client used to send requests. </param>
+            /// <param name="client"> The AiGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="orderBy"> Expressions that specify the order of returned results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupCollectionResultOfT(AIGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByResourceGroupCollectionResultOfT(AiGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.AppService
 
         internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<AIGatewayData>
         {
-            private readonly AIGateways _client;
+            private readonly AiGateways _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly int? _maxCount;
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.AppService
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetByResourceGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AIGateways client used to send requests. </param>
+            /// <param name="client"> The AiGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="orderBy"> Expressions that specify the order of returned results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupAsyncCollectionResultOfT(AIGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByResourceGroupAsyncCollectionResultOfT(AiGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;

@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.AppService.Mocking
         private ClientDiagnostics _staticSiteARMResourcesClientDiagnostics;
         private StaticSiteARMResources _staticSiteARMResourcesRestClient;
         private ClientDiagnostics _aiGatewaysClientDiagnostics;
-        private AIGateways _aiGatewaysRestClient;
+        private AiGateways _aiGatewaysRestClient;
         private ClientDiagnostics _webClientClientDiagnostics;
         private WebClient _webClientRestClient;
         private ClientDiagnostics _staticSitesAsyncOperationsClientDiagnostics;
@@ -88,9 +88,9 @@ namespace Azure.ResourceManager.AppService.Mocking
 
         private StaticSiteARMResources StaticSiteARMResourcesRestClient => _staticSiteARMResourcesRestClient ??= new StaticSiteARMResources(StaticSiteARMResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/staticSites", out string apiVersion4) ? apiVersion4 : "2026-03-15");
 
-        private ClientDiagnostics AIGatewaysClientDiagnostics => _aiGatewaysClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics AiGatewaysClientDiagnostics => _aiGatewaysClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AIGateways AIGatewaysRestClient => _aiGatewaysRestClient ??= new AIGateways(AIGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string apiVersion5) ? apiVersion5 : "2026-03-15");
+        private AiGateways AiGatewaysRestClient => _aiGatewaysRestClient ??= new AiGateways(AiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string apiVersion5) ? apiVersion5 : "2026-03-15");
 
         private ClientDiagnostics WebClientClientDiagnostics => _webClientClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -628,7 +628,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AIGateways.GetBySubscriptionAsyncCollectionResultOfT(AIGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
+            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AiGateways.GetBySubscriptionAsyncCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -656,7 +656,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AIGateways.GetBySubscriptionCollectionResultOfT(AIGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
+            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AiGateways.GetBySubscriptionCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
         }
 
         /// <summary>

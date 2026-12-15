@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.AppService
     public partial class AIGatewayResource : ArmResource
     {
         private readonly ClientDiagnostics _aiGatewaysClientDiagnostics;
-        private readonly AIGateways _aiGatewaysRestClient;
+        private readonly AiGateways _aiGatewaysRestClient;
         private readonly AIGatewayData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Web/aigateways";
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.AppService
         internal AIGatewayResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _aiGatewaysClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
-            _aiGatewaysRestClient = new AIGateways(_aiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string aiGatewaysApiVersionOverride) ? aiGatewaysApiVersionOverride : "2026-03-15");
+            _aiGatewaysRestClient = new AiGateways(_aiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string aiGatewaysApiVersionOverride) ? aiGatewaysApiVersionOverride : "2026-03-15");
             ValidateResourceId(id);
         }
 
