@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
@@ -10,6 +11,13 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
+    // The generated settings-based constructor passes null as the authentication policy and ignores
+    // settings.ConnectionString and settings.CredentialProvider. Suppress it and replace it with a
+    // custom constructor that wires up either key authentication from ConnectionString or bearer token
+    // authentication from CredentialProvider.
+#pragma warning disable SCME0002 // Needed to reference experimental WebPubSubChatServiceClientSettings in CodeGenSuppress; remove when SCME0002 is no longer experimental.
+    [CodeGenSuppress("WebPubSubChatServiceClient", typeof(WebPubSubChatServiceClientSettings))]
+#pragma warning restore SCME0002
     [CodeGenSuppress("WebPubSubChatServiceClient", typeof(Uri), typeof(string), typeof(TokenCredential))]
     [CodeGenSuppress("WebPubSubChatServiceClient", typeof(Uri), typeof(string), typeof(TokenCredential), typeof(WebPubSubChatServiceClientOptions))]
     [CodeGenSuppress("WebPubSubChatServiceClient", typeof(HttpPipelinePolicy), typeof(Uri), typeof(string), typeof(WebPubSubChatServiceClientOptions))]
@@ -21,7 +29,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new WebPubSubChatServiceClientGetMessagesCollectionResultOfT(
+            return new GetMessagesCollectionResultOfT(
                 this,
                 conversationId,
                 latestMessageId,
@@ -35,7 +43,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new WebPubSubChatServiceClientGetMessagesAsyncCollectionResultOfT(
+            return new GetMessagesAsyncCollectionResultOfT(
                 this,
                 conversationId,
                 latestMessageId,
@@ -51,6 +59,10 @@ namespace Azure.Messaging.WebPubSub.Chat
         public virtual string Hub => _hub;
 
         /// <summary> Query messages in a conversation from latest to earliest. </summary>
+        /// <remarks>
+        /// Message IDs are pagination cursors. The returned pageable follows the response nextLink.
+        /// Resume from a saved continuation token with <c>AsPages(continuationToken)</c>.
+        /// </remarks>
         /// <param name="conversationId"> Conversation identifier. </param>
         /// <param name="options"> Options for querying messages. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
@@ -68,6 +80,10 @@ namespace Azure.Messaging.WebPubSub.Chat
         }
 
         /// <summary> Query messages in a conversation from latest to earliest. </summary>
+        /// <remarks>
+        /// Message IDs are pagination cursors. The returned pageable follows the response nextLink.
+        /// Resume from a saved continuation token with <c>AsPages(continuationToken)</c>.
+        /// </remarks>
         /// <param name="conversationId"> Conversation identifier. </param>
         /// <param name="options"> Options for querying messages. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
@@ -87,23 +103,23 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Updates a message. </summary>
         /// <param name="conversationId">Conversation identifier.</param>
         /// <param name="messageId">Message identifier.</param>
-        /// <param name="message">The message content and creator.</param>
+        /// <param name="options">The message properties to update. Unset properties are unchanged.</param>
         /// <param name="matchConditions">Conditions for the request.</param>
         /// <param name="cancellationToken">The cancellation token that can be used to cancel the operation.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="conversationId"/>, <paramref name="messageId"/> or <paramref name="message"/> is null.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="conversationId"/>, <paramref name="messageId"/> or <paramref name="options"/> is null.</exception>
         /// <exception cref="ArgumentException"><paramref name="conversationId"/> or <paramref name="messageId"/> is an empty string.</exception>
         /// <exception cref="RequestFailedException">Service returned a non-success status code.</exception>
         /// <returns>The updated message.</returns>
         public virtual Response<WebPubSubChatMessage> UpdateMessage(
             string conversationId,
             string messageId,
-            WebPubSubChatMessage message,
+            UpdateMessageOptions options,
             MatchConditions matchConditions = default,
             CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(message, nameof(message));
+            Argument.AssertNotNull(options, nameof(options));
 
-            using RequestContent content = RequestContent.Create(message);
+            using RequestContent content = options.ToRequestContent();
             Response response = UpdateMessage(conversationId, messageId, content, matchConditions, cancellationToken.ToRequestContext());
             return Response.FromValue((WebPubSubChatMessage)response, response);
         }
@@ -111,25 +127,73 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Updates a message. </summary>
         /// <param name="conversationId">Conversation identifier.</param>
         /// <param name="messageId">Message identifier.</param>
-        /// <param name="message">The message content and creator.</param>
+        /// <param name="options">The message properties to update. Unset properties are unchanged.</param>
         /// <param name="matchConditions">Conditions for the request.</param>
         /// <param name="cancellationToken">The cancellation token that can be used to cancel the operation.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="conversationId"/>, <paramref name="messageId"/> or <paramref name="message"/> is null.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="conversationId"/>, <paramref name="messageId"/> or <paramref name="options"/> is null.</exception>
         /// <exception cref="ArgumentException"><paramref name="conversationId"/> or <paramref name="messageId"/> is an empty string.</exception>
         /// <exception cref="RequestFailedException">Service returned a non-success status code.</exception>
         /// <returns>The updated message.</returns>
         public virtual async Task<Response<WebPubSubChatMessage>> UpdateMessageAsync(
             string conversationId,
             string messageId,
-            WebPubSubChatMessage message,
+            UpdateMessageOptions options,
             MatchConditions matchConditions = default,
             CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(message, nameof(message));
+            Argument.AssertNotNull(options, nameof(options));
 
-            using RequestContent content = RequestContent.Create(message);
+            using RequestContent content = options.ToRequestContent();
             Response response = await UpdateMessageAsync(conversationId, messageId, content, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((WebPubSubChatMessage)response, response);
+        }
+
+        /// <summary> Updates the supplied properties of a topic. </summary>
+        /// <param name="roomId"> The room identifier. </param>
+        /// <param name="topicId"> The topic identifier. </param>
+        /// <param name="options"> The topic properties to update. Unset properties are unchanged. </param>
+        /// <param name="matchConditions"> Conditions for the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="roomId"/>, <paramref name="topicId"/> or <paramref name="options"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The updated topic. </returns>
+        public virtual Response<WebPubSubChatTopic> UpdateTopic(
+            string roomId,
+            string topicId,
+            UpdateTopicOptions options,
+            MatchConditions matchConditions = default,
+            CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(options, nameof(options));
+
+            using RequestContent content = options.ToRequestContent();
+            Response response = UpdateTopic(roomId, topicId, content, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue((WebPubSubChatTopic)response, response);
+        }
+
+        /// <summary> Updates the supplied properties of a topic. </summary>
+        /// <param name="roomId"> The room identifier. </param>
+        /// <param name="topicId"> The topic identifier. </param>
+        /// <param name="options"> The topic properties to update. Unset properties are unchanged. </param>
+        /// <param name="matchConditions"> Conditions for the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="roomId"/>, <paramref name="topicId"/> or <paramref name="options"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The updated topic. </returns>
+        public virtual async Task<Response<WebPubSubChatTopic>> UpdateTopicAsync(
+            string roomId,
+            string topicId,
+            UpdateTopicOptions options,
+            MatchConditions matchConditions = default,
+            CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(options, nameof(options));
+
+            using RequestContent content = options.ToRequestContent();
+            Response response = await UpdateTopicAsync(roomId, topicId, content, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((WebPubSubChatTopic)response, response);
         }
 
         internal WebPubSubChatServiceClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, string hub, WebPubSubChatServiceClientOptions options)
@@ -226,6 +290,52 @@ namespace Azure.Messaging.WebPubSub.Chat
         private WebPubSubChatServiceClient((Uri Endpoint, AzureKeyCredential Credential) parsed, string hub, WebPubSubChatServiceClientOptions options)
             : this(parsed.Endpoint, hub, parsed.Credential, options)
         {
+        }
+
+        /// <summary> Initializes a new instance of WebPubSubChatServiceClient from a <see cref="WebPubSubChatServiceClientSettings"/>. </summary>
+        /// <param name="settings"> The settings for WebPubSubChatServiceClient. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="settings"/> is null, or <see cref="WebPubSubChatServiceClientSettings.Hub"/> is null, or <see cref="WebPubSubChatServiceClientSettings.Endpoint"/> is null when <see cref="WebPubSubChatServiceClientSettings.ConnectionString"/> is not set. </exception>
+        /// <exception cref="ArgumentException"> <see cref="WebPubSubChatServiceClientSettings.Hub"/> is an empty string, or neither <see cref="WebPubSubChatServiceClientSettings.ConnectionString"/> nor a <see cref="TokenCredential"/> <see cref="System.ClientModel.Primitives.ClientSettings.CredentialProvider"/> is configured. </exception>
+        [Experimental("SCME0002")]
+        public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings)
+            : this(ResolveSettings(settings))
+        {
+        }
+
+        private WebPubSubChatServiceClient((HttpPipelinePolicy AuthenticationPolicy, Uri Endpoint, string Hub, WebPubSubChatServiceClientOptions Options, AzureKeyCredential KeyCredential, TokenCredential TokenCredential) resolved)
+            : this(resolved.AuthenticationPolicy, resolved.Endpoint, resolved.Hub, resolved.Options)
+        {
+            _keyCredential = resolved.KeyCredential;
+            _tokenCredential = resolved.TokenCredential;
+        }
+
+        [Experimental("SCME0002")]
+        private static (HttpPipelinePolicy AuthenticationPolicy, Uri Endpoint, string Hub, WebPubSubChatServiceClientOptions Options, AzureKeyCredential KeyCredential, TokenCredential TokenCredential) ResolveSettings(WebPubSubChatServiceClientSettings settings)
+        {
+            Argument.AssertNotNull(settings, nameof(settings));
+            Argument.AssertNotNullOrEmpty(settings.Hub, nameof(settings.Hub));
+
+            if (!string.IsNullOrEmpty(settings.ConnectionString))
+            {
+                (Uri endpoint, AzureKeyCredential credential) = ConnectionStringParser.Parse(settings.ConnectionString);
+                return (new WebPubSubAuthenticationPolicy(credential), endpoint, settings.Hub, settings.Options, credential, null);
+            }
+
+            if (settings.CredentialProvider is TokenCredential tokenCredential)
+            {
+                Argument.AssertNotNull(settings.Endpoint, nameof(settings.Endpoint));
+                return (new BearerTokenAuthenticationPolicy(tokenCredential, AuthorizationScopes), settings.Endpoint, settings.Hub, settings.Options, null, tokenCredential);
+            }
+
+            string key = settings.Credential?.Key;
+            if (!string.IsNullOrEmpty(key))
+            {
+                Argument.AssertNotNull(settings.Endpoint, nameof(settings.Endpoint));
+                var credential = new AzureKeyCredential(key);
+                return (new WebPubSubAuthenticationPolicy(credential), settings.Endpoint, settings.Hub, settings.Options, credential, null);
+            }
+
+            throw new ArgumentException("Either ConnectionString or a TokenCredential CredentialProvider must be configured.", nameof(settings));
         }
     }
 }

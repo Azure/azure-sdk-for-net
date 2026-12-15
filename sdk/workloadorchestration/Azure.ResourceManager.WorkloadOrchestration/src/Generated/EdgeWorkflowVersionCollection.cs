@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeWorkflowVersionData, EdgeWorkflowVersionResource>(new EdgeWorkflowVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeWorkflowVersionData, EdgeWorkflowVersionResource>(new WorkflowVersions.GetByWorkflowAsyncCollectionResultOfT(
                 _workflowVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeWorkflowVersionData, EdgeWorkflowVersionResource>(new EdgeWorkflowVersionDataCollectionResultOfT(
+            return new PageableWrapper<EdgeWorkflowVersionData, EdgeWorkflowVersionResource>(new WorkflowVersions.GetByWorkflowCollectionResultOfT(
                 _workflowVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

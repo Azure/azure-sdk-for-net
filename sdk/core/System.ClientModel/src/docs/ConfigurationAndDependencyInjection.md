@@ -6,6 +6,9 @@ features in `System.ClientModel`.
 > [!NOTE]
 > For each of the examples using environment variable configuration the name is derived from the convention defined [here](https://learn.microsoft.com/dotnet/core/extensions/configuration-providers#environment-variable-configuration-provider).
 
+> [!NOTE]
+> The configuration and dependency injection APIs used in the configuration, dependency injection, and keyed services examples are generally available. `ConfigureCredential`, `CredentialResolver`, `GetCredentialSettings`, `CredentialSettings.TokenProvider`, `CredentialSettings.AdditionalProperties`, and the APIs that accept or register a credential resolver chain remain experimental and produce the `SCME0002` diagnostic. See [ExperimentalFeatures.md](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ExperimentalFeatures.md#scme0002---microsoftextensionsconfiguration-integration-experimental-api) for details.
+
 ## Table of Contents
 
 - [Simple Configuration Example](#simple-configuration-example)
@@ -143,6 +146,9 @@ MyClient client2 = provider.GetRequiredKeyedService<MyClient>("client2");
 
 ## Overriding Credential Configuration
 
+> [!NOTE]
+> `ConfigureCredential` is experimental and produces the `SCME0002` diagnostic.
+
 Override individual values on the credential section at registration time
 with `ConfigureCredential`. The supplied callback receives a writable view
 of the credential section before it is handed to the registered
@@ -175,6 +181,9 @@ MyClient client = provider.GetRequiredService<MyClient>();
 ```
 
 ## Custom Credential Resolver Example
+
+> [!NOTE]
+> `CredentialResolver` and all `GetCredentialSettings` overloads are experimental and produce the `SCME0002` diagnostic.
 
 `CredentialResolver` is the extensibility point for plugging new credential
 sources into the configuration pipeline. A resolver inspects a credential
@@ -234,6 +243,9 @@ CredentialSettings? credential = configuration.GetCredentialSettings(
 ```
 
 ## Dependency Injection with a Credential Resolver
+
+> [!NOTE]
+> `AddCredentialResolver<T>` is experimental and produces the `SCME0002` diagnostic.
 
 When using DI, register the resolver once with `AddCredentialResolver<T>`.
 `AddClient` and `AddKeyedClient` then auto-resolve credentials from the

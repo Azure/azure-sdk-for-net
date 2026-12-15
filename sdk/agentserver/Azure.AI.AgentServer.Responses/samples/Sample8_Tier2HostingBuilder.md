@@ -5,7 +5,7 @@ This sample demonstrates the **Tier 2** developer experience for the Responses p
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Use the builder with a generic handler type
@@ -67,8 +67,8 @@ public class KnowledgeHandler : ResponseHandler
 
     public KnowledgeHandler(IKnowledgeBase kb) => _kb = kb;
 
-    public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         CancellationToken cancellationToken)
     {

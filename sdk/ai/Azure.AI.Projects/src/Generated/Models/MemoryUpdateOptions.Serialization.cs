@@ -95,6 +95,11 @@ namespace Azure.AI.Projects.Memory
                 writer.WriteStartArray();
                 foreach (ResponseItem item in Items)
                 {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();

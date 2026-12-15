@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> The supported source types for data generation jobs. </summary>
-    internal readonly partial struct DataGenerationJobSourceType : IEquatable<DataGenerationJobSourceType>
+    public readonly partial struct DataGenerationJobSourceType : IEquatable<DataGenerationJobSourceType>
     {
         private readonly string _value;
         /// <summary> Prompt source — inline text provided by the user. </summary>
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="DataGenerationJobSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataGenerationJobSourceType?(string value) => value == null ? null : new DataGenerationJobSourceType(value);
+        public static implicit operator DataGenerationJobSourceType?(string value) => value == null ? (DataGenerationJobSourceType?)null : new DataGenerationJobSourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

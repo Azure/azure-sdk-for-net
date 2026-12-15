@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Network
         {
             TryGetApiVersion(VirtualNetworkApplianceCapabilityResource.ResourceType, out string virtualNetworkApplianceCapabilityApiVersion);
             _virtualNetworkApplianceCapabilitiesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Network", VirtualNetworkApplianceCapabilityResource.ResourceType.Namespace, Diagnostics);
-            _virtualNetworkApplianceCapabilitiesRestClient = new VirtualNetworkApplianceCapabilities(_virtualNetworkApplianceCapabilitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, virtualNetworkApplianceCapabilityApiVersion ?? "2026-03-01");
+            _virtualNetworkApplianceCapabilitiesRestClient = new VirtualNetworkApplianceCapabilities(_virtualNetworkApplianceCapabilitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, virtualNetworkApplianceCapabilityApiVersion ?? "2026-05-01");
             ValidateResourceId(id);
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkApplianceCapabilityData, VirtualNetworkApplianceCapabilityResource>(new VirtualNetworkApplianceCapabilityDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualNetworkApplianceCapabilityData, VirtualNetworkApplianceCapabilityResource>(new VirtualNetworkApplianceCapabilities.GetAllAsyncCollectionResultOfT(
                 _virtualNetworkApplianceCapabilitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkApplianceCapabilityData, VirtualNetworkApplianceCapabilityResource>(new VirtualNetworkApplianceCapabilityDataCollectionResultOfT(
+            return new PageableWrapper<VirtualNetworkApplianceCapabilityData, VirtualNetworkApplianceCapabilityResource>(new VirtualNetworkApplianceCapabilities.GetAllCollectionResultOfT(
                 _virtualNetworkApplianceCapabilitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -406,7 +406,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>

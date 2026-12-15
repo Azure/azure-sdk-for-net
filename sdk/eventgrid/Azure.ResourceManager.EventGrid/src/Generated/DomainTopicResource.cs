@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByDomainTopicAsyncCollectionResultOfT(
+            return new EventSubscriptions.GetByDomainTopicAsyncCollectionResultOfT(
                 _eventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByDomainTopicCollectionResultOfT(
+            return new EventSubscriptions.GetByDomainTopicCollectionResultOfT(
                 _eventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

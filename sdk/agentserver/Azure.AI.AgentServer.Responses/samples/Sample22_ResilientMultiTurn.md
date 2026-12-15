@@ -18,6 +18,12 @@ Key concepts:
 
 ## Handler
 
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
+
 ```C# Snippet:Responses_Sample22_ResilientMultiTurnHandler
 // Sample 22 — serial multi-turn (no steering). Durable per-conversation state is
 // written to an explicit State Store scoped by the stable ConversationChainId.
@@ -25,8 +31,8 @@ public class ResilientMultiTurnHandler : ResponseHandler
 {
     private static readonly DefaultAzureCredential s_credential = new();
 
-    public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         CancellationToken cancellationToken)
     {
@@ -95,7 +101,7 @@ public class ResilientMultiTurnHandler : ResponseHandler
             }
 
             // Framework-managed conversation history.
-            IReadOnlyList<OutputItem> history = await context.GetHistoryAsync(ct);
+            IReadOnlyList<ResponseItem> history = await context.GetHistoryAsync(ct);
 
             string reply =
                 $"Turn {turnCount}: You said '{inputText}'. " +

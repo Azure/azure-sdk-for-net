@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> The supported data generation job types. </summary>
-    internal readonly partial struct DataGenerationJobKind : IEquatable<DataGenerationJobKind>
+    public readonly partial struct DataGenerationJobKind : IEquatable<DataGenerationJobKind>
     {
         private readonly string _value;
         /// <summary> Simple question and answers between user and agent. </summary>
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="DataGenerationJobKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataGenerationJobKind?(string value) => value == null ? null : new DataGenerationJobKind(value);
+        public static implicit operator DataGenerationJobKind?(string value) => value == null ? (DataGenerationJobKind?)null : new DataGenerationJobKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

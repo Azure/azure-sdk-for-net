@@ -21,17 +21,17 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="status"> The lifecycle status of the call. </param>
         /// <param name="phase"> The provider-neutral lifecycle phase reached by the call. </param>
-        /// <param name="startedOn"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
+        /// <param name="startedAt"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
         /// <param name="timing"> Detailed provider-neutral call timing. </param>
         /// <param name="events"> The lifecycle timeline. </param>
         /// <param name="eventsTruncated"> Whether older lifecycle events were omitted from the timeline. </param>
-        internal TelephonyCallRecord(string id, TelephonyProvider provider, TelephonyCallStatus status, TelephonyCallPhase phase, DateTimeOffset startedOn, TelephonyCallTiming timing, IEnumerable<TelephonyCallLifecycleEvent> events, bool eventsTruncated)
+        internal TelephonyCallRecord(string id, TelephonyProvider provider, TelephonyCallStatus status, TelephonyCallPhase phase, DateTimeOffset startedAt, TelephonyCallTiming timing, IEnumerable<TelephonyCallLifecycleEvent> events, bool eventsTruncated)
         {
             Id = id;
             Provider = provider;
             Status = status;
             Phase = phase;
-            StartedOn = startedOn;
+            StartedAt = startedAt;
             Timing = timing;
             Events = events.ToList();
             EventsTruncated = eventsTruncated;
@@ -45,12 +45,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="providerNumber"> The Teams Phone extensibility or Twilio number that received the call. </param>
         /// <param name="status"> The lifecycle status of the call. </param>
         /// <param name="phase"> The provider-neutral lifecycle phase reached by the call. </param>
-        /// <param name="startedOn"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
-        /// <param name="answeredOn"> The Unix timestamp (in seconds) for when the provider reported the call as answered. </param>
-        /// <param name="mediaConnectedOn"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
-        /// <param name="agentSessionReadyOn"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
-        /// <param name="endedOn"> The Unix timestamp (in seconds) for when the call ended. </param>
-        /// <param name="durationMs"> The call duration. </param>
+        /// <param name="startedAt"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
+        /// <param name="answeredAt"> The Unix timestamp (in seconds) for when the provider reported the call as answered. </param>
+        /// <param name="mediaConnectedAt"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
+        /// <param name="agentSessionReadyAt"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
+        /// <param name="endedAt"> The Unix timestamp (in seconds) for when the call ended. </param>
+        /// <param name="duration"> The call duration. </param>
         /// <param name="endReason"> The service-generated reason that this single call ended, rather than the outcome of an overall outbound call job. Additional string codes may be returned. </param>
         /// <param name="providerStatusCode"> The provider status code associated with the terminal result. </param>
         /// <param name="providerSubCode"> The provider subcode associated with the terminal result. </param>
@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="events"> The lifecycle timeline. </param>
         /// <param name="eventsTruncated"> Whether older lifecycle events were omitted from the timeline. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCallRecord(string id, TelephonyProvider provider, string providerCallId, string callerNumber, string providerNumber, TelephonyCallStatus status, TelephonyCallPhase phase, DateTimeOffset startedOn, DateTimeOffset? answeredOn, DateTimeOffset? mediaConnectedOn, DateTimeOffset? agentSessionReadyOn, DateTimeOffset? endedOn, TimeSpan? durationMs, TelephonyCallEndReason? endReason, int? providerStatusCode, int? providerSubCode, string providerMessage, TelephonyCallTiming timing, TelephonyCallTrace trace, IList<TelephonyCallLifecycleEvent> events, bool eventsTruncated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCallRecord(string id, TelephonyProvider provider, string providerCallId, string callerNumber, string providerNumber, TelephonyCallStatus status, TelephonyCallPhase phase, DateTimeOffset startedAt, DateTimeOffset? answeredAt, DateTimeOffset? mediaConnectedAt, DateTimeOffset? agentSessionReadyAt, DateTimeOffset? endedAt, TimeSpan? duration, TelephonyCallEndReason? endReason, int? providerStatusCode, int? providerSubCode, string providerMessage, TelephonyCallTiming timing, TelephonyCallTrace trace, IList<TelephonyCallLifecycleEvent> events, bool eventsTruncated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Provider = provider;
@@ -69,12 +69,12 @@ namespace Azure.AI.Projects.Agents
             ProviderNumber = providerNumber;
             Status = status;
             Phase = phase;
-            StartedOn = startedOn;
-            AnsweredOn = answeredOn;
-            MediaConnectedOn = mediaConnectedOn;
-            AgentSessionReadyOn = agentSessionReadyOn;
-            EndedOn = endedOn;
-            DurationMs = durationMs;
+            StartedAt = startedAt;
+            AnsweredAt = answeredAt;
+            MediaConnectedAt = mediaConnectedAt;
+            AgentSessionReadyAt = agentSessionReadyAt;
+            EndedAt = endedAt;
+            Duration = duration;
             EndReason = endReason;
             ProviderStatusCode = providerStatusCode;
             ProviderSubCode = providerSubCode;
@@ -108,22 +108,22 @@ namespace Azure.AI.Projects.Agents
         public TelephonyCallPhase Phase { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the inbound webhook was received. </summary>
-        public DateTimeOffset StartedOn { get; }
+        public DateTimeOffset StartedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the provider reported the call as answered. </summary>
-        public DateTimeOffset? AnsweredOn { get; }
+        public DateTimeOffset? AnsweredAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the provider media channel connected. </summary>
-        public DateTimeOffset? MediaConnectedOn { get; }
+        public DateTimeOffset? MediaConnectedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the voice-agent session became ready. </summary>
-        public DateTimeOffset? AgentSessionReadyOn { get; }
+        public DateTimeOffset? AgentSessionReadyAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the call ended. </summary>
-        public DateTimeOffset? EndedOn { get; }
+        public DateTimeOffset? EndedAt { get; }
 
         /// <summary> The call duration. </summary>
-        public TimeSpan? DurationMs { get; }
+        public TimeSpan? Duration { get; }
 
         /// <summary> The service-generated reason that this single call ended, rather than the outcome of an overall outbound call job. Additional string codes may be returned. </summary>
         public TelephonyCallEndReason? EndReason { get; }

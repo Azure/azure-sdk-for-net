@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CdnOriginData, CdnOriginResource>(new CdnOriginDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CdnOriginData, CdnOriginResource>(new Origins.GetByEndpointAsyncCollectionResultOfT(
                 _originsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CdnOriginData, CdnOriginResource>(new CdnOriginDataCollectionResultOfT(
+            return new PageableWrapper<CdnOriginData, CdnOriginResource>(new Origins.GetByEndpointCollectionResultOfT(
                 _originsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

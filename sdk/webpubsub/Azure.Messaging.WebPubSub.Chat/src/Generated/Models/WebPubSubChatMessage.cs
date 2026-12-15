@@ -18,48 +18,29 @@ namespace Azure.Messaging.WebPubSub.Chat
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="WebPubSubChatMessage"/>. </summary>
-        /// <param name="createdBy"> User who created the message. </param>
-        /// <param name="content"> Message content. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="createdBy"/> or <paramref name="content"/> is null. </exception>
-        public WebPubSubChatMessage(string createdBy, WebPubSubChatMessageContent content)
-        {
-            Argument.AssertNotNull(createdBy, nameof(createdBy));
-            Argument.AssertNotNull(content, nameof(content));
-
-            CreatedBy = createdBy;
-            Content = content;
-        }
-
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatMessage"/>. </summary>
         /// <param name="id"> Message identifier. </param>
         /// <param name="createdBy"> User who created the message. </param>
         /// <param name="content"> Message content. </param>
         /// <param name="createdOn"> Timestamp when the message was created. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebPubSubChatMessage(string id, string createdBy, WebPubSubChatMessageContent content, DateTimeOffset createdOn, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebPubSubChatMessage(string id, string createdBy, WebPubSubChatMessageContent content, DateTimeOffset createdOn, ETag eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             CreatedBy = createdBy;
             Content = content;
             CreatedOn = createdOn;
-            Etag = etag;
+            ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Message identifier. </summary>
         public string Id { get; }
 
-        /// <summary> User who created the message. </summary>
-        public string CreatedBy { get; set; }
-
-        /// <summary> Message content. </summary>
-        public WebPubSubChatMessageContent Content { get; set; }
-
         /// <summary> Timestamp when the message was created. </summary>
         public DateTimeOffset CreatedOn { get; }
 
         /// <summary> The entity tag for this resource. </summary>
-        public ETag Etag { get; }
+        public ETag ETag { get; }
     }
 }

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SignalRReplicaData, SignalRReplicaResource>(new SignalRReplicaDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SignalRReplicaData, SignalRReplicaResource>(new Replicas.GetAllAsyncCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SignalRReplicaData, SignalRReplicaResource>(new SignalRReplicaDataCollectionResultOfT(
+            return new PageableWrapper<SignalRReplicaData, SignalRReplicaResource>(new Replicas.GetAllCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -9,6 +9,7 @@ using System;
 using System.Buffers;
 using System.Buffers.Text;
 using System.ClientModel.Primitives;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -24,10 +25,6 @@ namespace Azure.ResourceManager.HorizonDB
         {
             MaxDepth = 256
         };
-        /// <summary> The wire v3 options for model serialization. </summary>
-        internal static readonly ModelReaderWriterOptions WireV3Options = new ModelReaderWriterOptions("W|v3");
-        /// <summary> The JSON v3 options for model serialization. </summary>
-        internal static readonly ModelReaderWriterOptions JsonV3Options = new ModelReaderWriterOptions("J|v3");
 
         public static object GetObject(this JsonElement element)
         {
@@ -306,7 +303,7 @@ namespace Azure.ResourceManager.HorizonDB
                     }
                     writer.WriteEndObject();
                     break;
-                case IEnumerable<object> objectEnumerable:
+                case IEnumerable objectEnumerable:
                     writer.WriteStartArray();
                     foreach (var item in objectEnumerable)
                     {

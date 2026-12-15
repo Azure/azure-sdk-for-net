@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> The supported source types for evaluator generation jobs. </summary>
-    internal readonly partial struct EvaluatorGenerationJobSourceType : IEquatable<EvaluatorGenerationJobSourceType>
+    public readonly partial struct EvaluatorGenerationJobSourceType : IEquatable<EvaluatorGenerationJobSourceType>
     {
         private readonly string _value;
         /// <summary> Prompt source — inline text provided by the user. </summary>
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EvaluatorGenerationJobSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluatorGenerationJobSourceType?(string value) => value == null ? null : new EvaluatorGenerationJobSourceType(value);
+        public static implicit operator EvaluatorGenerationJobSourceType?(string value) => value == null ? (EvaluatorGenerationJobSourceType?)null : new EvaluatorGenerationJobSourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -146,9 +146,9 @@ namespace Azure.AI.Discovery
         public virtual Azure.Response Get(string conversationName, Azure.RequestContext context) { throw null; }
         public virtual Azure.Response<Azure.AI.Discovery.DiscoveryConversation> Get(string conversationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response GetAll(string investigationName, string projectName, System.DateTimeOffset? createdSince, int? top, int? skip, int? maxpagesize, Azure.RequestContext context) { throw null; }
-        public virtual Azure.Response<Azure.AI.Discovery.PagedConversation> GetAll(string investigationName = null, string projectName = null, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.AI.Discovery.PagedDiscoveryConversation> GetAll(string investigationName = null, string projectName = null, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetAllAsync(string investigationName, string projectName, System.DateTimeOffset? createdSince, int? top, int? skip, int? maxpagesize, Azure.RequestContext context) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.PagedConversation>> GetAllAsync(string investigationName = null, string projectName = null, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.PagedDiscoveryConversation>> GetAllAsync(string investigationName = null, string projectName = null, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetAsync(string conversationName, Azure.RequestContext context) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.DiscoveryConversation>> GetAsync(string conversationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response StableUpdate(string conversationName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
@@ -236,9 +236,9 @@ namespace Azure.AI.Discovery
         public virtual Azure.Response Get(string projectName, string investigationName, Azure.RequestContext context) { throw null; }
         public virtual Azure.Response<Azure.AI.Discovery.DiscoveryInvestigation> Get(string projectName, string investigationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response GetAll(string projectName, System.DateTimeOffset? createdSince, int? top, int? skip, int? maxpagesize, Azure.RequestContext context) { throw null; }
-        public virtual Azure.Response<Azure.AI.Discovery.PagedInvestigation> GetAll(string projectName, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.AI.Discovery.PagedDiscoveryInvestigation> GetAll(string projectName, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetAllAsync(string projectName, System.DateTimeOffset? createdSince, int? top, int? skip, int? maxpagesize, Azure.RequestContext context) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.PagedInvestigation>> GetAllAsync(string projectName, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.PagedDiscoveryInvestigation>> GetAllAsync(string projectName, System.DateTimeOffset? createdSince = default(System.DateTimeOffset?), int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetAsync(string projectName, string investigationName, Azure.RequestContext context) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.DiscoveryInvestigation>> GetAsync(string projectName, string investigationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response GetDiscoveryEngine(string projectName, string investigationName, Azure.RequestContext context) { throw null; }
@@ -290,19 +290,19 @@ namespace Azure.AI.Discovery
         public static Azure.AI.Discovery.NodePoolUsage NodePoolUsage(string reservedCPUs = null, string allocatableCPUs = null, string reservedMemory = null, string allocatableMemory = null, string reservedGPUs = null, string allocatableGPUs = null) { throw null; }
         public static Azure.AI.Discovery.OutputDataMount OutputDataMount(string storageUri = null, string mountPath = null, Azure.AI.Discovery.StorageMountProtocol? mountProtocol = default(Azure.AI.Discovery.StorageMountProtocol?)) { throw null; }
         public static Azure.AI.Discovery.OutputDataUri OutputDataUri(string storageUri = null, string mountPath = null) { throw null; }
-        public static Azure.AI.Discovery.PagedConversation PagedConversation(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.DiscoveryConversation> value = null, System.Uri nextLink = null) { throw null; }
-        public static Azure.AI.Discovery.PagedInvestigation PagedInvestigation(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.DiscoveryInvestigation> value = null, System.Uri nextLink = null) { throw null; }
-        public static Azure.AI.Discovery.PagedOperation PagedOperation(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.WorkspaceOperation> value = null, System.Uri nextLink = null) { throw null; }
+        public static Azure.AI.Discovery.PagedDiscoveryConversation PagedDiscoveryConversation(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.DiscoveryConversation> value = null, System.Uri nextLink = null) { throw null; }
+        public static Azure.AI.Discovery.PagedDiscoveryInvestigation PagedDiscoveryInvestigation(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.DiscoveryInvestigation> value = null, System.Uri nextLink = null) { throw null; }
         public static Azure.AI.Discovery.PagedWorkingMemoryEntry PagedWorkingMemoryEntry(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.WorkingMemoryEntry> value = null, System.Uri nextLink = null) { throw null; }
+        public static Azure.AI.Discovery.PagedWorkspaceOperation PagedWorkspaceOperation(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.WorkspaceOperation> value = null, System.Uri nextLink = null) { throw null; }
         public static Azure.AI.Discovery.RunOperationStatus RunOperationStatus(string id = null, Azure.AI.Discovery.OperationState status = default(Azure.AI.Discovery.OperationState), Azure.ResponseError error = null, Azure.AI.Discovery.RunResult result = null) { throw null; }
         public static Azure.AI.Discovery.RunRequestEnvironmentVariable RunRequestEnvironmentVariable(string name = null, string value = null) { throw null; }
         public static Azure.AI.Discovery.RunResult RunResult(string status = null, string runtimeDetails = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? completedOn = default(System.DateTimeOffset?), string createdBy = null, Azure.AI.Discovery.RunResultToolReport toolReport = null, System.Collections.Generic.IEnumerable<Azure.AI.Discovery.OutputDataUri> outputData = null, string debugInfo = null) { throw null; }
         public static Azure.AI.Discovery.RunResultToolReport RunResultToolReport(int percentageComplete = 0, Azure.AI.Discovery.RunResultToolReportStatusInformation statusInformation = null, string logs = null) { throw null; }
         public static Azure.AI.Discovery.RunResultToolReportStatusInformation RunResultToolReportStatusInformation() { throw null; }
-        public static Azure.AI.Discovery.SearchRequest SearchRequest(string query = null) { throw null; }
+        public static Azure.AI.Discovery.SearchContent SearchContent(string query = null) { throw null; }
         public static Azure.AI.Discovery.SearchResult SearchResult(System.Collections.Generic.IEnumerable<Azure.AI.Discovery.SearchResultItem> searchResults = null) { throw null; }
         public static Azure.AI.Discovery.SearchResultItem SearchResultItem(string text = null, System.Collections.Generic.IEnumerable<Azure.AI.Discovery.DiscoveryCitation> citations = null) { throw null; }
-        public static Azure.AI.Discovery.StartTaskRequest StartTaskRequest(Azure.AI.Discovery.TaskAssignee assignee = null) { throw null; }
+        public static Azure.AI.Discovery.StartTaskContent StartTaskContent(Azure.AI.Discovery.TaskAssignee assignee = null) { throw null; }
         public static Azure.AI.Discovery.StorageAssetReference StorageAssetReference(Azure.Core.ResourceIdentifier id = null, Azure.Core.ResourceIdentifier userAssignedIdentity = null) { throw null; }
         public static Azure.AI.Discovery.SupercomputerUsage SupercomputerUsage(long activeJobs = (long)0, long pendingJobs = (long)0, System.Collections.Generic.IDictionary<string, Azure.AI.Discovery.NodePoolUsage> nodePools = null) { throw null; }
         public static Azure.AI.Discovery.TaskAssignee TaskAssignee(string id = null, Azure.AI.Discovery.DiscoveryActorType type = default(Azure.AI.Discovery.DiscoveryActorType)) { throw null; }
@@ -414,9 +414,9 @@ namespace Azure.AI.Discovery
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.DiscoveryTask>> GetAsync(string projectName, string investigationName, string taskName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response StableUpdate(string projectName, string investigationName, string taskName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> StableUpdateAsync(string projectName, string investigationName, string taskName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
-        public virtual Azure.Response<Azure.AI.Discovery.DiscoveryTask> Start(string projectName, string investigationName, string taskName, Azure.AI.Discovery.StartTaskRequest body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.AI.Discovery.DiscoveryTask> Start(string projectName, string investigationName, string taskName, Azure.AI.Discovery.StartTaskContent body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response Start(string projectName, string investigationName, string taskName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.DiscoveryTask>> StartAsync(string projectName, string investigationName, string taskName, Azure.AI.Discovery.StartTaskRequest body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.DiscoveryTask>> StartAsync(string projectName, string investigationName, string taskName, Azure.AI.Discovery.StartTaskContent body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> StartAsync(string projectName, string investigationName, string taskName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
     }
     public partial class DiscoveryToolsClient
@@ -432,9 +432,9 @@ namespace Azure.AI.Discovery
         public virtual System.Threading.Tasks.Task<Azure.Response> GetComputeUsageAsync(string projectName, Azure.RequestContext context) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.ComputeUsage>> GetComputeUsageAsync(string projectName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response GetOperations(string projectName, int? top, int? skip, int? maxpagesize, Azure.RequestContext context) { throw null; }
-        public virtual Azure.Response<Azure.AI.Discovery.PagedOperation> GetOperations(string projectName, int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.AI.Discovery.PagedWorkspaceOperation> GetOperations(string projectName, int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetOperationsAsync(string projectName, int? top, int? skip, int? maxpagesize, Azure.RequestContext context) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.PagedOperation>> GetOperationsAsync(string projectName, int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.PagedWorkspaceOperation>> GetOperationsAsync(string projectName, int? top = default(int?), int? skip = default(int?), int? maxpagesize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response GetRunStatus(string projectName, string operationId, int? logCount, Azure.RequestContext context) { throw null; }
         public virtual Azure.Response<Azure.AI.Discovery.RunOperationStatus> GetRunStatus(string projectName, string operationId, int? logCount = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetRunStatusAsync(string projectName, string operationId, int? logCount, Azure.RequestContext context) { throw null; }
@@ -612,7 +612,7 @@ namespace Azure.AI.Discovery
     }
     public partial class KnowledgeBase : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.KnowledgeBase>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.KnowledgeBase>
     {
-        public KnowledgeBase(string description, string copilotInstruction) { }
+        public KnowledgeBase() { }
         public string BookshelfName { get { throw null; } }
         public string CopilotInstruction { get { throw null; } set { } }
         public string CreatedBy { get { throw null; } }
@@ -700,9 +700,9 @@ namespace Azure.AI.Discovery
         public virtual Azure.Response<Azure.AI.Discovery.KnowledgeBaseOperationResult> GetOperationStatus(string knowledgeBaseName, string operationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response> GetOperationStatusAsync(string knowledgeBaseName, string operationId, Azure.RequestContext context) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.AI.Discovery.KnowledgeBaseOperationResult>> GetOperationStatusAsync(string knowledgeBaseName, string operationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Operation Search(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.AI.Discovery.SearchRequest body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Operation Search(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.AI.Discovery.SearchContent body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Operation Search(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Operation> SearchAsync(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.AI.Discovery.SearchRequest body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Operation> SearchAsync(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.AI.Discovery.SearchContent body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Operation> SearchAsync(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
         public virtual Azure.Operation StartIndexing(Azure.WaitUntil waitUntil, string knowledgeBaseName, Azure.Core.RequestContent content, Azure.RequestContext context = null) { throw null; }
         public virtual Azure.Operation StartIndexing(Azure.WaitUntil waitUntil, string knowledgeBaseName, string nodePoolId = null, string projectId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -810,53 +810,37 @@ namespace Azure.AI.Discovery
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.OutputDataUri>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.OutputDataUri>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class PagedConversation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedConversation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedConversation>
+    public partial class PagedDiscoveryConversation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedDiscoveryConversation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryConversation>
     {
-        internal PagedConversation() { }
+        internal PagedDiscoveryConversation() { }
         public System.Uri NextLink { get { throw null; } }
         public System.Collections.Generic.IList<Azure.AI.Discovery.DiscoveryConversation> Value { get { throw null; } }
-        protected virtual Azure.AI.Discovery.PagedConversation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.AI.Discovery.PagedDiscoveryConversation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        public static explicit operator Azure.AI.Discovery.PagedConversation (Azure.Response response) { throw null; }
-        protected virtual Azure.AI.Discovery.PagedConversation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public static explicit operator Azure.AI.Discovery.PagedDiscoveryConversation (Azure.Response response) { throw null; }
+        protected virtual Azure.AI.Discovery.PagedDiscoveryConversation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.AI.Discovery.PagedConversation System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedConversation>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedConversation>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.AI.Discovery.PagedConversation System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedConversation>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedConversation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedConversation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.AI.Discovery.PagedDiscoveryConversation System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedDiscoveryConversation>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedDiscoveryConversation>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.AI.Discovery.PagedDiscoveryConversation System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryConversation>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryConversation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryConversation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class PagedInvestigation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedInvestigation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedInvestigation>
+    public partial class PagedDiscoveryInvestigation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>
     {
-        internal PagedInvestigation() { }
+        internal PagedDiscoveryInvestigation() { }
         public System.Uri NextLink { get { throw null; } }
         public System.Collections.Generic.IList<Azure.AI.Discovery.DiscoveryInvestigation> Value { get { throw null; } }
-        protected virtual Azure.AI.Discovery.PagedInvestigation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.AI.Discovery.PagedDiscoveryInvestigation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        public static explicit operator Azure.AI.Discovery.PagedInvestigation (Azure.Response response) { throw null; }
-        protected virtual Azure.AI.Discovery.PagedInvestigation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public static explicit operator Azure.AI.Discovery.PagedDiscoveryInvestigation (Azure.Response response) { throw null; }
+        protected virtual Azure.AI.Discovery.PagedDiscoveryInvestigation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.AI.Discovery.PagedInvestigation System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedInvestigation>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedInvestigation>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.AI.Discovery.PagedInvestigation System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedInvestigation>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedInvestigation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedInvestigation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class PagedOperation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedOperation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedOperation>
-    {
-        internal PagedOperation() { }
-        public System.Uri NextLink { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.AI.Discovery.WorkspaceOperation> Value { get { throw null; } }
-        protected virtual Azure.AI.Discovery.PagedOperation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        public static explicit operator Azure.AI.Discovery.PagedOperation (Azure.Response response) { throw null; }
-        protected virtual Azure.AI.Discovery.PagedOperation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.AI.Discovery.PagedOperation System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedOperation>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedOperation>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.AI.Discovery.PagedOperation System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedOperation>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedOperation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedOperation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.AI.Discovery.PagedDiscoveryInvestigation System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.AI.Discovery.PagedDiscoveryInvestigation System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedDiscoveryInvestigation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class PagedWorkingMemoryEntry : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedWorkingMemoryEntry>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkingMemoryEntry>
     {
@@ -873,6 +857,22 @@ namespace Azure.AI.Discovery
         Azure.AI.Discovery.PagedWorkingMemoryEntry System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkingMemoryEntry>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkingMemoryEntry>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkingMemoryEntry>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PagedWorkspaceOperation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedWorkspaceOperation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkspaceOperation>
+    {
+        internal PagedWorkspaceOperation() { }
+        public System.Uri NextLink { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.AI.Discovery.WorkspaceOperation> Value { get { throw null; } }
+        protected virtual Azure.AI.Discovery.PagedWorkspaceOperation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        public static explicit operator Azure.AI.Discovery.PagedWorkspaceOperation (Azure.Response response) { throw null; }
+        protected virtual Azure.AI.Discovery.PagedWorkspaceOperation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.AI.Discovery.PagedWorkspaceOperation System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedWorkspaceOperation>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.PagedWorkspaceOperation>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.AI.Discovery.PagedWorkspaceOperation System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkspaceOperation>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkspaceOperation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.PagedWorkspaceOperation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class RunOperationStatus : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.RunOperationStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.RunOperationStatus>
     {
@@ -977,20 +977,20 @@ namespace Azure.AI.Discovery
         public static bool operator !=(Azure.AI.Discovery.RunStatus left, Azure.AI.Discovery.RunStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class SearchRequest : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchRequest>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchRequest>
+    public partial class SearchContent : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchContent>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchContent>
     {
-        public SearchRequest(string query) { }
+        public SearchContent(string query) { }
         public string Query { get { throw null; } }
-        protected virtual Azure.AI.Discovery.SearchRequest JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.AI.Discovery.SearchContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        public static implicit operator Azure.Core.RequestContent (Azure.AI.Discovery.SearchRequest searchRequest) { throw null; }
-        protected virtual Azure.AI.Discovery.SearchRequest PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public static implicit operator Azure.Core.RequestContent (Azure.AI.Discovery.SearchContent searchContent) { throw null; }
+        protected virtual Azure.AI.Discovery.SearchContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.AI.Discovery.SearchRequest System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchRequest>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchRequest>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.AI.Discovery.SearchRequest System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchRequest>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchRequest>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchRequest>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.AI.Discovery.SearchContent System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.AI.Discovery.SearchContent System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class SearchResult : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.SearchResult>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchResult>
     {
@@ -1021,20 +1021,20 @@ namespace Azure.AI.Discovery
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchResultItem>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.SearchResultItem>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class StartTaskRequest : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StartTaskRequest>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskRequest>
+    public partial class StartTaskContent : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StartTaskContent>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskContent>
     {
-        public StartTaskRequest() { }
+        public StartTaskContent() { }
         public Azure.AI.Discovery.TaskAssignee Assignee { get { throw null; } set { } }
-        protected virtual Azure.AI.Discovery.StartTaskRequest JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.AI.Discovery.StartTaskContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        public static implicit operator Azure.Core.RequestContent (Azure.AI.Discovery.StartTaskRequest startTaskRequest) { throw null; }
-        protected virtual Azure.AI.Discovery.StartTaskRequest PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public static implicit operator Azure.Core.RequestContent (Azure.AI.Discovery.StartTaskContent startTaskContent) { throw null; }
+        protected virtual Azure.AI.Discovery.StartTaskContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.AI.Discovery.StartTaskRequest System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StartTaskRequest>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StartTaskRequest>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.AI.Discovery.StartTaskRequest System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskRequest>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskRequest>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskRequest>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.AI.Discovery.StartTaskContent System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StartTaskContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StartTaskContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.AI.Discovery.StartTaskContent System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StartTaskContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class StorageAssetReference : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.StorageAssetReference>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.StorageAssetReference>
     {
@@ -1086,7 +1086,7 @@ namespace Azure.AI.Discovery
     }
     public partial class TaskAssignee : System.ClientModel.Primitives.IJsonModel<Azure.AI.Discovery.TaskAssignee>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.TaskAssignee>
     {
-        public TaskAssignee(string id, Azure.AI.Discovery.DiscoveryActorType type) { }
+        public TaskAssignee() { }
         public string Id { get { throw null; } set { } }
         public Azure.AI.Discovery.DiscoveryActorType Type { get { throw null; } set { } }
         protected virtual Azure.AI.Discovery.TaskAssignee JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

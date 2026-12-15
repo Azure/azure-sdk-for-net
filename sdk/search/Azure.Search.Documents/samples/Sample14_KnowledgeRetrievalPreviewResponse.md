@@ -4,9 +4,13 @@ This sample demonstrates preview retrieval features including `maxOutputDocument
 
 For more information, see the [agentic retrieval documentation](https://learn.microsoft.com/azure/search/agentic-retrieval-overview).
 
+Set `SEARCH_ENDPOINT` and `KNOWLEDGE_BASE_NAME` to an existing knowledge base backed by a populated hotel search index with semantic search configured. For answer synthesis, configure a model deployment on the knowledge base and grant the Search service's managed identity access to that model, as shown in "**Knowledge Base Configuration**" Sample. The caller needs **Search Index Data Reader** on the Search service.
+
 ## Required Namespaces
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -15,13 +19,12 @@ using Azure.Search.Documents.KnowledgeBases.Models;
 
 ## Retrieve with Activity Records and Purview Labels
 
-Perform a retrieval with `includeActivity` enabled to get detailed activity records (query planning, answer synthesis) that include model names and token counts. Also inspect Purview sensitivity labels on references and the overall response.
+Enable `IncludeActivity` to inspect search-index retrieval and answer-synthesis activity records alongside references to the source documents. This example supplies an explicit semantic intent, which bypasses model query planning. It reports the knowledge source and relevant document count, plus the synthesis model and token usage. Also inspect Purview sensitivity labels on references and the overall response.
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_WithActivity
-// Get the service endpoint and API key from the environment
+// Get the service endpoint and authenticate with Microsoft Entra ID
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
 // Create a KnowledgeBaseRetrievalClient
@@ -61,7 +64,12 @@ foreach (KnowledgeBaseActivityRecord activity in retrievalResponse.Activity)
 {
     Console.WriteLine($"Activity ID: {activity.Id}, Elapsed: {activity.ElapsedMs}ms");
 
-    if (activity is KnowledgeBaseModelQueryPlanningActivityRecord queryPlanning)
+    if (activity is KnowledgeBaseSearchIndexActivityRecord searchIndex)
+    {
+        Console.WriteLine($"  Knowledge source: {searchIndex.KnowledgeSourceName}");
+        Console.WriteLine($"  Relevant documents: {searchIndex.Count}");
+    }
+    else if (activity is KnowledgeBaseModelQueryPlanningActivityRecord queryPlanning)
     {
         Console.WriteLine($"  Query Planning - Model: {queryPlanning.Model?.ModelName}");
         Console.WriteLine($"  Input tokens: {queryPlanning.InputTokens}, Output tokens: {queryPlanning.OutputTokens}");
@@ -106,8 +114,7 @@ A knowledge source can persist `ResultsProcessing`, while a retrieve request can
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_SourceOverrides
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
@@ -192,13 +199,13 @@ Console.WriteLine($"Knowledge-base source count remains: {persistedBase.Knowledg
 
 ## Retrieve with Extractive Data Mode
 
-Use `ExtractiveData` output mode to return raw extracted content without LLM synthesis. This is useful when you want to process the raw data yourself.
+Use `ExtractiveData` output mode to return raw extracted content without LLM synthesis for further processing. Set `KNOWLEDGE_SOURCE_NAME` to the search-index knowledge source attached to the knowledge base. Request both references and their structured source data explicitly so the example can inspect the returned document fields.
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_ExtractiveData
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
+string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 
 KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(
     endpoint, knowledgeBaseName, credential);
@@ -211,6 +218,11 @@ KnowledgeBaseRetrievalRequest request = new KnowledgeBaseRetrievalRequest
     OutputMode = KnowledgeRetrievalOutputMode.ExtractiveData
 };
 request.Intents.Add(new KnowledgeRetrievalSemanticIntent("Find budget hotels"));
+request.KnowledgeSourceParams.Add(new SearchIndexKnowledgeSourceParams(knowledgeSourceName)
+{
+    IncludeReferences = true,
+    IncludeReferenceSourceData = true
+});
 
 Response<KnowledgeBaseRetrievalResponse> response = await retrievalClient.RetrieveAsync(request);
 KnowledgeBaseRetrievalResponse retrievalResponse = response.Value;
@@ -246,8 +258,7 @@ The File citation case requires a package generated from a release input contain
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_CitationUrls
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
 KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(

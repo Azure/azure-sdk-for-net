@@ -16,11 +16,6 @@ namespace Azure.Messaging.WebPubSub.Chat
     /// <summary> Represents a chat message. </summary>
     public partial class WebPubSubChatMessage : IJsonModel<WebPubSubChatMessage>
     {
-        /// <summary> Initializes a new instance of <see cref="WebPubSubChatMessage"/> for deserialization. </summary>
-        internal WebPubSubChatMessage()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual WebPubSubChatMessage PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -103,7 +98,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             if (options.Format != "W")
             {
                 writer.WritePropertyName("etag"u8);
-                writer.WriteStringValue(Etag.ToString());
+                writer.WriteStringValue(ETag.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -151,7 +146,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             string createdBy = default;
             WebPubSubChatMessageContent content = default;
             DateTimeOffset createdOn = default;
-            ETag etag = default;
+            ETag eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -177,7 +172,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 }
                 if (prop.NameEquals("etag"u8))
                 {
-                    etag = new ETag(prop.Value.GetString());
+                    eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -190,7 +185,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 createdBy,
                 content,
                 createdOn,
-                etag,
+                eTag,
                 additionalBinaryDataProperties);
         }
     }

@@ -38,9 +38,8 @@ namespace Azure.ResourceManager.Network
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressResource.ResourceType, out string virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressApiVersion);
             _virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Network", VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressResource.ResourceType.Namespace, Diagnostics);
-            _virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesRestClient = new VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddresses(_virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressApiVersion ?? "2018-10-01");
+            _virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesRestClient = new VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddresses(_virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations/publicipaddresses", out string virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesApiVersionOverride) ? virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesApiVersionOverride : "2018-10-01");
             ValidateResourceId(id);
         }
 
@@ -63,7 +62,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
+        /// <description> VmssPublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -113,7 +112,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
+        /// <description> VmssPublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -163,7 +162,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_ListVirtualMachineScaleSetVMPublicIPAddresses. </description>
+        /// <description> VmssPublicIPAddresses_ListVirtualMachineScaleSetVMPublicIPAddresses. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -179,7 +178,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicIPAddressData, VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressResource>(new PublicIPAddressDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<PublicIPAddressData, VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressResource>(new VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddresses.GetVirtualMachineScaleSetVMPublicIPAddressesAsyncCollectionResultOfT(
                 _virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -200,7 +199,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_ListVirtualMachineScaleSetVMPublicIPAddresses. </description>
+        /// <description> VmssPublicIPAddresses_ListVirtualMachineScaleSetVMPublicIPAddresses. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -216,7 +215,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicIPAddressData, VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressResource>(new PublicIPAddressData1CollectionResultOfT(
+            return new PageableWrapper<PublicIPAddressData, VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressResource>(new VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddresses.GetVirtualMachineScaleSetVMPublicIPAddressesCollectionResultOfT(
                 _virtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddressesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -237,7 +236,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
+        /// <description> VmssPublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -295,7 +294,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
+        /// <description> VmssPublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -353,7 +352,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
+        /// <description> VmssPublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -415,7 +414,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> PublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
+        /// <description> VmssPublicIPAddresses_GetVirtualMachineScaleSetPublicIPAddress. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
