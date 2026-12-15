@@ -312,6 +312,120 @@ namespace Azure.ResourceManager.HybridContainerService
         }
 
         /// <summary>
+        /// Lists the ProvisionedClusterInstance resource associated with the ConnectedCluster
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHybridContainerServiceArmClient.GetProvisionedClustersAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="ProvisionedClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<ProvisionedClusterResource> GetProvisionedClustersAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHybridContainerServiceArmClient(client).GetProvisionedClustersAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the ProvisionedClusterInstance resource associated with the ConnectedCluster
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHybridContainerServiceArmClient.GetProvisionedClusters(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="ProvisionedClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<ProvisionedClusterResource> GetProvisionedClusters(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHybridContainerServiceArmClient(client).GetProvisionedClusters(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the supported kubernetes versions for the specified custom location
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHybridContainerServiceArmClient.GetKubernetesVersionProfilesAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="KubernetesVersionProfileResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<KubernetesVersionProfileResource> GetKubernetesVersionProfilesAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHybridContainerServiceArmClient(client).GetKubernetesVersionProfilesAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the supported kubernetes versions for the specified custom location
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHybridContainerServiceArmClient.GetKubernetesVersionProfiles(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="KubernetesVersionProfileResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<KubernetesVersionProfileResource> GetKubernetesVersionProfiles(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHybridContainerServiceArmClient(client).GetKubernetesVersionProfiles(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the supported VM skus for the specified custom location
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHybridContainerServiceArmClient.GetHybridContainerServiceVmSkusAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="HybridContainerServiceVmSkuResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<HybridContainerServiceVmSkuResource> GetHybridContainerServiceVmSkusAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHybridContainerServiceArmClient(client).GetHybridContainerServiceVmSkusAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the supported VM skus for the specified custom location
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHybridContainerServiceArmClient.GetHybridContainerServiceVmSkus(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="HybridContainerServiceVmSkuResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<HybridContainerServiceVmSkuResource> GetHybridContainerServiceVmSkus(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHybridContainerServiceArmClient(client).GetHybridContainerServiceVmSkus(scope, cancellationToken);
+        }
+
+        /// <summary>
         /// Gets a collection of HybridContainerServiceVirtualNetworks in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>

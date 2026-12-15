@@ -48,9 +48,8 @@ namespace Azure.ResourceManager.HybridContainerService
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal HybridContainerServiceVmSkuResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string hybridContainerServiceVmSkuApiVersion);
             _vmSkuProfilesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.HybridContainerService", ResourceType.Namespace, Diagnostics);
-            _vmSkuProfilesRestClient = new VmSkuProfiles(_vmSkuProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, hybridContainerServiceVmSkuApiVersion ?? "2026-04-01-preview");
+            _vmSkuProfilesRestClient = new VmSkuProfiles(_vmSkuProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HybridContainerService/skus", out string vmSkuProfilesApiVersionOverride) ? vmSkuProfilesApiVersionOverride : "2026-04-01-preview");
             ValidateResourceId(id);
         }
 

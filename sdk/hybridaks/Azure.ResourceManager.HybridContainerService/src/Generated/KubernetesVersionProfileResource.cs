@@ -48,9 +48,8 @@ namespace Azure.ResourceManager.HybridContainerService
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal KubernetesVersionProfileResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string kubernetesVersionProfileApiVersion);
             _kubernetesVersionProfilesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.HybridContainerService", ResourceType.Namespace, Diagnostics);
-            _kubernetesVersionProfilesRestClient = new KubernetesVersionProfiles(_kubernetesVersionProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, kubernetesVersionProfileApiVersion ?? "2026-04-01-preview");
+            _kubernetesVersionProfilesRestClient = new KubernetesVersionProfiles(_kubernetesVersionProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HybridContainerService/kubernetesVersions", out string kubernetesVersionProfilesApiVersionOverride) ? kubernetesVersionProfilesApiVersionOverride : "2026-04-01-preview");
             ValidateResourceId(id);
         }
 

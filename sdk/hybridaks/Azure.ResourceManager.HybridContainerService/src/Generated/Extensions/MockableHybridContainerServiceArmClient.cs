@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.HybridContainerService;
 
@@ -18,6 +19,13 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableHybridContainerServiceArmClient : ArmResource
     {
+        private ClientDiagnostics _provisionedClustersClientDiagnostics;
+        private ProvisionedClusters _provisionedClustersRestClient;
+        private ClientDiagnostics _kubernetesVersionProfilesClientDiagnostics;
+        private KubernetesVersionProfiles _kubernetesVersionProfilesRestClient;
+        private ClientDiagnostics _vmSkuProfilesClientDiagnostics;
+        private VmSkuProfiles _vmSkuProfilesRestClient;
+
         /// <summary> Initializes a new instance of MockableHybridContainerServiceArmClient for mocking. </summary>
         protected MockableHybridContainerServiceArmClient()
         {
@@ -29,6 +37,18 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
         internal MockableHybridContainerServiceArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics ProvisionedClustersClientDiagnostics => _provisionedClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HybridContainerService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private ProvisionedClusters ProvisionedClustersRestClient => _provisionedClustersRestClient ??= new ProvisionedClusters(ProvisionedClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HybridContainerService/provisionedClusterInstances", out string apiVersion) ? apiVersion : "2026-04-01-preview");
+
+        private ClientDiagnostics KubernetesVersionProfilesClientDiagnostics => _kubernetesVersionProfilesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HybridContainerService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private KubernetesVersionProfiles KubernetesVersionProfilesRestClient => _kubernetesVersionProfilesRestClient ??= new KubernetesVersionProfiles(KubernetesVersionProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HybridContainerService/kubernetesVersions", out string apiVersion0) ? apiVersion0 : "2026-04-01-preview");
+
+        private ClientDiagnostics VmSkuProfilesClientDiagnostics => _vmSkuProfilesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HybridContainerService.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private VmSkuProfiles VmSkuProfilesRestClient => _vmSkuProfilesRestClient ??= new VmSkuProfiles(VmSkuProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HybridContainerService/skus", out string apiVersion1) ? apiVersion1 : "2026-04-01-preview");
 
         /// <summary> Gets an object representing a <see cref="ProvisionedClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -195,6 +215,198 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
         public virtual HybridContainerServiceVirtualNetworkResource GetHybridContainerServiceVirtualNetworkResource(ResourceIdentifier id)
         {
             return new HybridContainerServiceVirtualNetworkResource(Client, id);
+        }
+
+        /// <summary>
+        /// Lists the ProvisionedClusterInstance resource associated with the ConnectedCluster
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ProvisionedClusters_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-04-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="ProvisionedClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ProvisionedClusterResource> GetProvisionedClustersAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<ProvisionedClusterData, ProvisionedClusterResource>(new ProvisionedClusters.GetAllAsyncCollectionResultOfT(ProvisionedClustersRestClient, scope.ToString(), context, "MockableHybridContainerServiceArmClient.GetProvisionedClusters"), data => new ProvisionedClusterResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the ProvisionedClusterInstance resource associated with the ConnectedCluster
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ProvisionedClusters_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-04-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="ProvisionedClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ProvisionedClusterResource> GetProvisionedClusters(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<ProvisionedClusterData, ProvisionedClusterResource>(new ProvisionedClusters.GetAllCollectionResultOfT(ProvisionedClustersRestClient, scope.ToString(), context, "MockableHybridContainerServiceArmClient.GetProvisionedClusters"), data => new ProvisionedClusterResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the supported kubernetes versions for the specified custom location
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{customLocationResourceUri}/providers/Microsoft.HybridContainerService/kubernetesVersions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> KubernetesVersionProfiles_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-04-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="KubernetesVersionProfileResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<KubernetesVersionProfileResource> GetKubernetesVersionProfilesAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<KubernetesVersionProfileData, KubernetesVersionProfileResource>(new KubernetesVersionProfiles.GetAllAsyncCollectionResultOfT(KubernetesVersionProfilesRestClient, scope.ToString(), context, "MockableHybridContainerServiceArmClient.GetKubernetesVersionProfiles"), data => new KubernetesVersionProfileResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the supported kubernetes versions for the specified custom location
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{customLocationResourceUri}/providers/Microsoft.HybridContainerService/kubernetesVersions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> KubernetesVersionProfiles_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-04-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="KubernetesVersionProfileResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<KubernetesVersionProfileResource> GetKubernetesVersionProfiles(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<KubernetesVersionProfileData, KubernetesVersionProfileResource>(new KubernetesVersionProfiles.GetAllCollectionResultOfT(KubernetesVersionProfilesRestClient, scope.ToString(), context, "MockableHybridContainerServiceArmClient.GetKubernetesVersionProfiles"), data => new KubernetesVersionProfileResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the supported VM skus for the specified custom location
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{customLocationResourceUri}/providers/Microsoft.HybridContainerService/skus. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> VmSkuProfiles_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-04-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="HybridContainerServiceVmSkuResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HybridContainerServiceVmSkuResource> GetHybridContainerServiceVmSkusAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<HybridContainerServiceVmSkuData, HybridContainerServiceVmSkuResource>(new VmSkuProfiles.GetAllAsyncCollectionResultOfT(VmSkuProfilesRestClient, scope.ToString(), context, "MockableHybridContainerServiceArmClient.GetHybridContainerServiceVmSkus"), data => new HybridContainerServiceVmSkuResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the supported VM skus for the specified custom location
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{customLocationResourceUri}/providers/Microsoft.HybridContainerService/skus. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> VmSkuProfiles_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-04-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="HybridContainerServiceVmSkuResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HybridContainerServiceVmSkuResource> GetHybridContainerServiceVmSkus(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<HybridContainerServiceVmSkuData, HybridContainerServiceVmSkuResource>(new VmSkuProfiles.GetAllCollectionResultOfT(VmSkuProfilesRestClient, scope.ToString(), context, "MockableHybridContainerServiceArmClient.GetHybridContainerServiceVmSkus"), data => new HybridContainerServiceVmSkuResource(Client, data));
         }
     }
 }

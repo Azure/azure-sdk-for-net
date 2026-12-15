@@ -64,6 +64,7 @@ namespace Azure.ResourceManager.HybridContainerService
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterData))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterInfraNetworkProfile))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterLicenseProfile))]
+    [ModelReaderWriterBuildable(typeof(ProvisionedClusterListResult))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterLoadBalancerProfile))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterNetworkProfile))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterPoolUpgradeProfile))]

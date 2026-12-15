@@ -20,6 +20,8 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableHorizonDBSubscriptionResource : ArmResource
     {
+        private ClientDiagnostics _capabilitiesClientDiagnostics;
+        private Capabilities _capabilitiesRestClient;
         private ClientDiagnostics _horizonDBClustersClientDiagnostics;
         private HorizonDBClusters _horizonDBClustersRestClient;
         private ClientDiagnostics _horizonDBParameterGroupsClientDiagnostics;
@@ -37,13 +39,17 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
         {
         }
 
+        private ClientDiagnostics CapabilitiesClientDiagnostics => _capabilitiesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HorizonDB.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Capabilities CapabilitiesRestClient => _capabilitiesRestClient ??= new Capabilities(CapabilitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HorizonDb/locations/capabilities", out string apiVersion) ? apiVersion : "2026-10-01-preview");
+
         private ClientDiagnostics HorizonDBClustersClientDiagnostics => _horizonDBClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HorizonDB.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private HorizonDBClusters HorizonDBClustersRestClient => _horizonDBClustersRestClient ??= new HorizonDBClusters(HorizonDBClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HorizonDb/clusters", out string apiVersion) ? apiVersion : "2026-10-01-preview");
+        private HorizonDBClusters HorizonDBClustersRestClient => _horizonDBClustersRestClient ??= new HorizonDBClusters(HorizonDBClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HorizonDb/clusters", out string apiVersion0) ? apiVersion0 : "2026-10-01-preview");
 
         private ClientDiagnostics HorizonDBParameterGroupsClientDiagnostics => _horizonDBParameterGroupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HorizonDB.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private HorizonDBParameterGroups HorizonDBParameterGroupsRestClient => _horizonDBParameterGroupsRestClient ??= new HorizonDBParameterGroups(HorizonDBParameterGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HorizonDb/parameterGroups", out string apiVersion0) ? apiVersion0 : "2026-10-01-preview");
+        private HorizonDBParameterGroups HorizonDBParameterGroupsRestClient => _horizonDBParameterGroupsRestClient ??= new HorizonDBParameterGroups(HorizonDBParameterGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HorizonDb/parameterGroups", out string apiVersion1) ? apiVersion1 : "2026-10-01-preview");
 
         /// <summary>
         /// Gets the singleton HorizonDB capability catalog entry available to a subscription in a specific region.
@@ -138,6 +144,64 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             return GetHorizonDBDefaultParameterGroups(location).Get(name, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the singleton HorizonDB capability catalog entry available to a subscription in a specific region. The result contains one item.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.HorizonDb/locations/{location}/capabilities. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Capabilities_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="HorizonDBCapabilityResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HorizonDBCapabilityResource> GetHorizonDBCapabilitiesAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<HorizonDBCapabilityData, HorizonDBCapabilityResource>(new Capabilities.GetAllAsyncCollectionResultOfT(CapabilitiesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableHorizonDBSubscriptionResource.GetHorizonDBCapabilities"), data => new HorizonDBCapabilityResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the singleton HorizonDB capability catalog entry available to a subscription in a specific region. The result contains one item.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.HorizonDb/locations/{location}/capabilities. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Capabilities_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="HorizonDBCapabilityResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HorizonDBCapabilityResource> GetHorizonDBCapabilities(AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<HorizonDBCapabilityData, HorizonDBCapabilityResource>(new Capabilities.GetAllCollectionResultOfT(CapabilitiesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableHorizonDBSubscriptionResource.GetHorizonDBCapabilities"), data => new HorizonDBCapabilityResource(Client, data));
         }
 
         /// <summary>

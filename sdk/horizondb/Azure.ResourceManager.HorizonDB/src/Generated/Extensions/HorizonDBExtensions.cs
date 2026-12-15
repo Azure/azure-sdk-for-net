@@ -583,6 +583,44 @@ namespace Azure.ResourceManager.HorizonDB
         }
 
         /// <summary>
+        /// Lists the singleton HorizonDB capability catalog entry available to a subscription in a specific region. The result contains one item.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHorizonDBSubscriptionResource.GetHorizonDBCapabilitiesAsync(AzureLocation, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="HorizonDBCapabilityResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<HorizonDBCapabilityResource> GetHorizonDBCapabilitiesAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableHorizonDBSubscriptionResource(subscriptionResource).GetHorizonDBCapabilitiesAsync(location, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the singleton HorizonDB capability catalog entry available to a subscription in a specific region. The result contains one item.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHorizonDBSubscriptionResource.GetHorizonDBCapabilities(AzureLocation, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="HorizonDBCapabilityResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<HorizonDBCapabilityResource> GetHorizonDBCapabilities(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableHorizonDBSubscriptionResource(subscriptionResource).GetHorizonDBCapabilities(location, cancellationToken);
+        }
+
+        /// <summary>
         /// Lists all HorizonDB clusters in a subscription.
         /// <item>
         /// <term> Mocking. </term>
