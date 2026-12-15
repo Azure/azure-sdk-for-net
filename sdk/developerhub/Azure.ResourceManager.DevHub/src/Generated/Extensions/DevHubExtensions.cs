@@ -425,6 +425,44 @@ namespace Azure.ResourceManager.DevHub
         }
 
         /// <summary>
+        /// Callback URL to hit once authenticated with ADO to have the service store the OAuth token.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDevHubSubscriptionResource.GetAdoOAuthResponsesAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="location"> The location name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="AdoOAuthResponseResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<AdoOAuthResponseResource> GetAdoOAuthResponsesAsync(this SubscriptionResource subscriptionResource, string location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableDevHubSubscriptionResource(subscriptionResource).GetAdoOAuthResponsesAsync(location, cancellationToken);
+        }
+
+        /// <summary>
+        /// Callback URL to hit once authenticated with ADO to have the service store the OAuth token.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDevHubSubscriptionResource.GetAdoOAuthResponses(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="location"> The location name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="AdoOAuthResponseResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<AdoOAuthResponseResource> GetAdoOAuthResponses(this SubscriptionResource subscriptionResource, string location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableDevHubSubscriptionResource(subscriptionResource).GetAdoOAuthResponses(location, cancellationToken);
+        }
+
+        /// <summary>
         /// Generate preview dockerfile and manifests.
         /// <item>
         /// <term> Mocking. </term>
