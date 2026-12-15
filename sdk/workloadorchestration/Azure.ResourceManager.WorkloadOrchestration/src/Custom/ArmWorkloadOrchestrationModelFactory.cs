@@ -69,6 +69,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static EdgeSolutionPatchProperties EdgeSolutionPatchProperties()
             => EdgeSolutionPatchProperties(solutionTemplateId: default);
 
+        // Keep '= default' optional parameters on the primary BinaryData overload; when the custom obsolete string overload is present, the generator omits default values from the generated signature.
         /// <summary> Creates a new instance of <see cref="Models.EdgeConfigTemplateVersionProperties"/> for mocking. </summary>
         /// <param name="configurationsData"> Configuration values. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
@@ -90,6 +91,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             WorkloadOrchestrationProvisioningState? provisioningState = default)
             => EdgeConfigTemplateVersionProperties(BinaryDataStringShim.FromString(configurations), provisioningState);
 
+        // Keep '= default' optional parameters on the primary BinaryData overload; when the custom obsolete string overload is present, the generator omits default values from the generated signature.
         /// <summary> Creates a new instance of <see cref="Models.EdgeSchemaVersionProperties"/> for mocking. </summary>
         /// <param name="valueData"> Value of schema version. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>

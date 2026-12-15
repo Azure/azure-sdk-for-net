@@ -226,42 +226,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             return new SolutionMetadataVersionResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="SolutionMetadataVersionCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="SolutionMetadataVersionResource"/> objects. </returns>
-        public virtual SolutionMetadataVersionCollection GetSolutionMetadataVersions(ResourceIdentifier scope)
-        {
-            return new SolutionMetadataVersionCollection(Client, scope);
-        }
-
-        /// <summary> Get a Solution resource. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="solutionMetadataVersionName"> Name of the solution metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="solutionMetadataVersionName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="solutionMetadataVersionName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<SolutionMetadataVersionResource> GetSolutionMetadataVersion(ResourceIdentifier scope, string solutionMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(solutionMetadataVersionName, nameof(solutionMetadataVersionName));
-
-            return GetSolutionMetadataVersions(scope).Get(solutionMetadataVersionName, cancellationToken);
-        }
-
-        /// <summary> Get a Solution resource. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="solutionMetadataVersionName"> Name of the solution metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="solutionMetadataVersionName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="solutionMetadataVersionName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<SolutionMetadataVersionResource>> GetSolutionMetadataVersionAsync(ResourceIdentifier scope, string solutionMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(solutionMetadataVersionName, nameof(solutionMetadataVersionName));
-
-            return await GetSolutionMetadataVersions(scope).GetAsync(solutionMetadataVersionName, cancellationToken).ConfigureAwait(false);
-        }
-
         /// <summary> Gets an object representing a <see cref="EdgeSolutionTemplateVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="EdgeSolutionTemplateVersionResource"/> object. </returns>
@@ -432,42 +396,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         public virtual HierarchyConfigurationMetadataVersionResource GetHierarchyConfigurationMetadataVersionResource(ResourceIdentifier id)
         {
             return new HierarchyConfigurationMetadataVersionResource(Client, id);
-        }
-
-        /// <summary> Gets a collection of <see cref="HierarchyConfigurationMetadataVersionCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="HierarchyConfigurationMetadataVersionResource"/> objects. </returns>
-        public virtual HierarchyConfigurationMetadataVersionCollection GetHierarchyConfigurationMetadataVersions(ResourceIdentifier scope)
-        {
-            return new HierarchyConfigurationMetadataVersionCollection(Client, scope);
-        }
-
-        /// <summary> Get a Hierarchy Configuration Metadata Version resource. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="hierarchyConfigurationMetadataVersionName"> Name of the hierarchy configuration metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="hierarchyConfigurationMetadataVersionName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="hierarchyConfigurationMetadataVersionName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<HierarchyConfigurationMetadataVersionResource> GetHierarchyConfigurationMetadataVersion(ResourceIdentifier scope, string hierarchyConfigurationMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(hierarchyConfigurationMetadataVersionName, nameof(hierarchyConfigurationMetadataVersionName));
-
-            return GetHierarchyConfigurationMetadataVersions(scope).Get(hierarchyConfigurationMetadataVersionName, cancellationToken);
-        }
-
-        /// <summary> Get a Hierarchy Configuration Metadata Version resource. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="hierarchyConfigurationMetadataVersionName"> Name of the hierarchy configuration metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="hierarchyConfigurationMetadataVersionName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="hierarchyConfigurationMetadataVersionName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<HierarchyConfigurationMetadataVersionResource>> GetHierarchyConfigurationMetadataVersionAsync(ResourceIdentifier scope, string hierarchyConfigurationMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(hierarchyConfigurationMetadataVersionName, nameof(hierarchyConfigurationMetadataVersionName));
-
-            return await GetHierarchyConfigurationMetadataVersions(scope).GetAsync(hierarchyConfigurationMetadataVersionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="SolutionDeploymentResource"/> along with the instance operations that can be performed on it but with no data. </summary>

@@ -410,64 +410,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="SolutionMetadataVersionCollection"/> objects within the specified scope.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadOrchestrationArmClient.GetSolutionMetadataVersions(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="SolutionMetadataVersionResource"/> objects. </returns>
-        public static SolutionMetadataVersionCollection GetSolutionMetadataVersions(this ArmClient client, ResourceIdentifier scope)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableWorkloadOrchestrationArmClient(client).GetSolutionMetadataVersions(scope);
-        }
-
-        /// <summary>
-        /// Get a Solution resource
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadOrchestrationArmClient.GetSolutionMetadataVersion(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="solutionMetadataVersionName"> Name of the solution metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<SolutionMetadataVersionResource> GetSolutionMetadataVersion(this ArmClient client, ResourceIdentifier scope, string solutionMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableWorkloadOrchestrationArmClient(client).GetSolutionMetadataVersion(scope, solutionMetadataVersionName, cancellationToken);
-        }
-
-        /// <summary>
-        /// Get a Solution resource
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadOrchestrationArmClient.GetSolutionMetadataVersionAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="solutionMetadataVersionName"> Name of the solution metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<SolutionMetadataVersionResource>> GetSolutionMetadataVersionAsync(this ArmClient client, ResourceIdentifier scope, string solutionMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return await GetMockableWorkloadOrchestrationArmClient(client).GetSolutionMetadataVersionAsync(scope, solutionMetadataVersionName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
         /// Gets an object representing a <see cref="EdgeSolutionTemplateVersionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -829,64 +771,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableWorkloadOrchestrationArmClient(client).GetHierarchyConfigurationMetadataVersionResource(id);
-        }
-
-        /// <summary>
-        /// Gets a collection of <see cref="HierarchyConfigurationMetadataVersionCollection"/> objects within the specified scope.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadOrchestrationArmClient.GetHierarchyConfigurationMetadataVersions(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="HierarchyConfigurationMetadataVersionResource"/> objects. </returns>
-        public static HierarchyConfigurationMetadataVersionCollection GetHierarchyConfigurationMetadataVersions(this ArmClient client, ResourceIdentifier scope)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableWorkloadOrchestrationArmClient(client).GetHierarchyConfigurationMetadataVersions(scope);
-        }
-
-        /// <summary>
-        /// Get a Hierarchy Configuration Metadata Version resource
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadOrchestrationArmClient.GetHierarchyConfigurationMetadataVersion(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="hierarchyConfigurationMetadataVersionName"> Name of the hierarchy configuration metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<HierarchyConfigurationMetadataVersionResource> GetHierarchyConfigurationMetadataVersion(this ArmClient client, ResourceIdentifier scope, string hierarchyConfigurationMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableWorkloadOrchestrationArmClient(client).GetHierarchyConfigurationMetadataVersion(scope, hierarchyConfigurationMetadataVersionName, cancellationToken);
-        }
-
-        /// <summary>
-        /// Get a Hierarchy Configuration Metadata Version resource
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWorkloadOrchestrationArmClient.GetHierarchyConfigurationMetadataVersionAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="hierarchyConfigurationMetadataVersionName"> Name of the hierarchy configuration metadata version. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<HierarchyConfigurationMetadataVersionResource>> GetHierarchyConfigurationMetadataVersionAsync(this ArmClient client, ResourceIdentifier scope, string hierarchyConfigurationMetadataVersionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return await GetMockableWorkloadOrchestrationArmClient(client).GetHierarchyConfigurationMetadataVersionAsync(scope, hierarchyConfigurationMetadataVersionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
