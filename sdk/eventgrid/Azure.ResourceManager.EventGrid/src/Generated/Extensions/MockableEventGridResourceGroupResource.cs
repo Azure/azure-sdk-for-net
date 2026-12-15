@@ -22,6 +22,8 @@ namespace Azure.ResourceManager.EventGrid.Mocking
     {
         private ClientDiagnostics _eventSubscriptionsClientDiagnostics;
         private EventSubscriptions _eventSubscriptionsRestClient;
+        private ClientDiagnostics _partnerConfigurationsClientDiagnostics;
+        private PartnerConfigurations _partnerConfigurationsRestClient;
         private ClientDiagnostics _networkSecurityPerimeterConfigurationsClientDiagnostics;
         private NetworkSecurityPerimeterConfigurations _networkSecurityPerimeterConfigurationsRestClient;
         private ClientDiagnostics _privateEndpointConnectionsClientDiagnostics;
@@ -50,6 +52,10 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             Endpoint,
             "2025-07-15-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+
+        private ClientDiagnostics PartnerConfigurationsClientDiagnostics => _partnerConfigurationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private PartnerConfigurations PartnerConfigurationsRestClient => _partnerConfigurationsRestClient ??= new PartnerConfigurations(PartnerConfigurationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerConfigurations", out string apiVersion0) ? apiVersion0 : "2025-07-15-preview");
 
         private ClientDiagnostics NetworkSecurityPerimeterConfigurationsClientDiagnostics => _networkSecurityPerimeterConfigurationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -608,6 +614,62 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             Argument.AssertNotNullOrEmpty(topicName, nameof(topicName));
 
             return GetEventGridTopics().Get(topicName, cancellationToken);
+        }
+
+        /// <summary>
+        /// List all the partner configurations under a resource group.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/partnerConfigurations. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PartnerConfigurations_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-07-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="PartnerConfigurationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<PartnerConfigurationResource> GetPartnerConfigurationsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurations.GetByResourceGroupAsyncCollectionResultOfT(PartnerConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableEventGridResourceGroupResource.GetPartnerConfigurations"), data => new PartnerConfigurationResource(Client, data));
+        }
+
+        /// <summary>
+        /// List all the partner configurations under a resource group.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/partnerConfigurations. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PartnerConfigurations_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-07-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="PartnerConfigurationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<PartnerConfigurationResource> GetPartnerConfigurations(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurations.GetByResourceGroupCollectionResultOfT(PartnerConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableEventGridResourceGroupResource.GetPartnerConfigurations"), data => new PartnerConfigurationResource(Client, data));
         }
     }
 }
