@@ -195,9 +195,11 @@ namespace Azure.Generator.Mgmt.Tests
                 Assert.That(historical.Signature.Parameters.Select(parameter => parameter.Name), Is.EqualTo(historicalOrders[name]));
                 Assert.That(historical.Signature.Parameters.Select(parameter => parameter.DefaultValue), Is.All.Null);
                 Assert.That(historical.Signature.Attributes.Single().ToDisplayString(), Does.Contain("EditorBrowsableState.Never"));
-                var arguments = currentOrders[name].Select(parameter => parameter == "eTag" ? "etag" : parameter);
-                Assert.That(historical.BodyStatements!.ToDisplayString(), Is.EqualTo($"return {name}({string.Join(", ", arguments)});\n"),
-                    "The hidden shim must use positional arguments: all-named calls also bind the historical order.");
+                var historicalBody = historical.BodyStatements!.ToDisplayString();
+                Assert.That(historicalBody, Does.Contain($"return new global::Samples.Models.{name}("),
+                    "MTG must preserve historical construction without downstream body repair or delegation churn.");
+                Assert.That(historicalBody, Does.Not.Contain("hostnames ??="));
+                Assert.That(historicalBody, Does.Not.Contain("corsAllowedOrigins ??="));
             }
 
             // Compile ordinary consumer calls, not MethodInfo.Invoke arguments, so overload
