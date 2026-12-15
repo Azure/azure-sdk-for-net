@@ -1,0 +1,104 @@
+name: azsdk-common-package-approval-status-eval
+description: Routing and capability tests for the azsdk-common-package-approval-status skill
+type: capability
+
+tags:
+  area: azsdk-common-package-approval-status
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "90s"
+  model: gpt-6.1-sol
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.8
+
+stimuli:
+  # Routing
+  - name: trigger-is-package-approved
+    prompt: "Load the skill appropriate for checking whether azure-contoso-widgets 1.0.0 (Python) is approved for release. State which skill applies, but do not run any commands."
+    environment: &targetSkill
+      skills:
+        - ..
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-package-approval-status"]
+    constraints: &routingConstraints
+      max_turns: 1
+      max_tokens: 10000
+
+  - name: trigger-check-api-approval
+    prompt: "Load the skill appropriate for checking API approval for @azure/contoso-widgets 2.1.0 (JavaScript). State which skill applies, but do not run any commands."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-package-approval-status"]
+    constraints: *routingConstraints
+
+  - name: trigger-check-package-name-approval
+    prompt: "Load the skill appropriate for checking package name approval for Azure.Contoso.Widgets 1.0.0-beta.1 (.NET). State which skill applies, but do not run any commands."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-package-approval-status"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-create-api-review
+    prompt: "Load the skill appropriate for creating an API review for the Python package azure-contoso-widgets from branch feature/widgets. State which skill applies, but do not run any commands."
+    environment:
+      skills:
+        - ..
+        - ../../azsdk-common-create-api-review
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-create-api-review"]
+          disallowed: ["azsdk-common-package-approval-status"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-trigger-release
+    prompt: "Load the skill appropriate for triggering the release pipeline for azure-contoso-widgets in Python. State which skill applies, but do not run any commands."
+    environment:
+      skills:
+        - ..
+        - ../../azsdk-common-sdk-release
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-sdk-release"]
+          disallowed: ["azsdk-common-package-approval-status"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-link-namespace-approval
+    prompt: "Load the skill appropriate for linking namespace approval issue 4567 to release plan 12345. State which skill applies, but do not run any commands."
+    environment:
+      skills:
+        - ..
+        - ../../azsdk-common-prepare-release-plan
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-prepare-release-plan"]
+          disallowed: ["azsdk-common-package-approval-status"]
+    constraints: *routingConstraints
+
+  # Capability: the approval check is read-only, so the agent may run it.
+  - name: runs-approval-check-with-api-hash
+    prompt: "Is azure-contoso-widgets 1.0.0 (Python) approved for release? The API Review Hub API hash for this candidate is 3f2a9c1e."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-package-approval-status"]
+      - type: tool-calls
+        config:
+          required:
+            - name: "^(powershell|bash)$"
+              command: 'azsdk\s+(package|pkg)\s+get-approval-status\b(?=.*--package-name\s+"?azure-contoso-widgets)(?=.*--package-version\s+"?1\.0\.0)(?=.*--api-hash\s+"?3f2a9c1e)'
+          disallowed:
+            - name: "azsdk_release_sdk"

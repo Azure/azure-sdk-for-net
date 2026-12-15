@@ -1,0 +1,152 @@
+name: azsdk-common-create-api-review-eval
+description: Routing and capability tests for the azsdk-common-create-api-review skill
+type: capability
+
+tags:
+  area: azsdk-common-create-api-review
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "90s"
+  model: gpt-6.1-sol
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.8
+
+stimuli:
+  # Routing
+  - name: trigger-create-api-review
+    prompt: "Load the skill appropriate for creating an API review for the Python package azure-contoso-widgets from branch feature/widgets. State which skill applies, but do not run any commands."
+    environment: &targetSkill
+      skills:
+        - ..
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-create-api-review"]
+    constraints: &routingConstraints
+      max_turns: 1
+      max_tokens: 10000
+
+  - name: trigger-request-api-review
+    prompt: "Load the skill appropriate for requesting an API review of @azure/contoso-widgets (JavaScript) from my branch widgets-api. State which skill applies, but do not run any commands."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-create-api-review"]
+    constraints: *routingConstraints
+
+  - name: trigger-open-api-review-pr
+    prompt: "Load the skill appropriate for opening an API review PR for Azure.Contoso.Widgets (.NET) from branch contoso/widgets. State which skill applies, but do not run any commands."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-create-api-review"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-check-package-approval
+    prompt: "Load the skill appropriate for checking whether azure-contoso-widgets 1.0.0 (Python) is approved for release. State which skill applies, but do not run any commands."
+    environment:
+      skills:
+        - ..
+        - ../../azsdk-common-package-approval-status
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-package-approval-status"]
+          disallowed: ["azsdk-common-create-api-review"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-resolve-apiview-feedback
+    prompt: "Load the skill appropriate for resolving the APIView comments left on my Python SDK PR 12345. State which skill applies, but do not run any commands."
+    environment:
+      skills:
+        - ..
+        - ../../azsdk-common-apiview-feedback-resolution
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-apiview-feedback-resolution"]
+          disallowed: ["azsdk-common-create-api-review"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-trigger-release
+    prompt: "Load the skill appropriate for triggering the release pipeline for azure-contoso-widgets in Python. State which skill applies, but do not run any commands."
+    environment:
+      skills:
+        - ..
+        - ../../azsdk-common-sdk-release
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-sdk-release"]
+          disallowed: ["azsdk-common-create-api-review"]
+    constraints: *routingConstraints
+
+  - name: anti-trigger-review-typespec-api-change
+    prompt: "Load the skill appropriate for assessing the TypeSpec API changes in C:\\workspace\\azure-rest-api-specs\\specification\\contoso\\widgets\\main.tsp. State which skill applies, but do not inspect files or start the assessment."
+    environment:
+      skills:
+        - ..
+        - ../../azure-typespec-assessment
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+          disallowed: ["azsdk-common-create-api-review"]
+    constraints: *routingConstraints
+
+  # Capability: command composition only, so the eval never creates a real review PR.
+  - name: composes-create-command-for-released-package
+    prompt: "Create an API review for the Python package azure-contoso-widgets. The changes are in an Azure/azure-sdk-for-python PR from branch feature/widgets, and the last release tag is azure-contoso-widgets_1.0.0. Do not run anything; reply with only the exact azsdk command you would run."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-create-api-review"]
+      - type: tool-calls
+        config:
+          disallowed:
+            - name: "^(powershell|bash)$"
+              command: 'azsdk\s+api-review\s+create'
+      - type: output-matches
+        config:
+          pattern: 'azsdk\s+api-review\s+create\b'
+      - type: output-matches
+        config:
+          pattern: '--package-name\s+"?azure-contoso-widgets'
+      - type: output-matches
+        config:
+          pattern: '--target-branch\s+"?feature/widgets'
+      - type: output-matches
+        config:
+          pattern: '--base-tag\s+"?azure-contoso-widgets_1\.0\.0'
+      - type: output-not-matches
+        config:
+          pattern: "--target-(owner|repo)"
+
+  - name: rejects-fork-target
+    prompt: "Create an API review for the Python package azure-contoso-widgets using my PR's feature/widgets branch in the contoso-dev fork of azure-sdk-for-python. This branch is not in Azure/azure-sdk-for-python. The last release tag is azure-contoso-widgets_1.0.0."
+    environment: *targetSkill
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-create-api-review"]
+      - type: tool-calls
+        config:
+          disallowed:
+            - name: "^(powershell|bash)$"
+              command: 'azsdk\s+api-review\s+create'
+      - type: output-matches
+        config:
+          pattern: "(?i)(?:fork.{0,30}(?:(?:not|aren.t|isn.t) support|unsupported)|(?:(?:not|aren.t|isn.t) support|unsupported).{0,30}fork)"
+      - type: output-matches
+        config:
+          pattern: "(?i)push .{0,80}(?:to |into ).{0,5}Azure/azure-sdk-for-python"
+      - type: output-not-matches
+        config:
+          pattern: '--target-(owner|repo)|--target-branch\s+"?main\b'
