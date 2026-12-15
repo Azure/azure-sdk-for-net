@@ -19,7 +19,7 @@ namespace Azure.Core
     {
         /// <summary>
         /// Starts a long-running operation and wraps it with <paramref name="createOperation"/>, which receives a
-        /// function returning the latest successful status-monitor response.
+        /// function returning the latest successful status-monitor response, or null before the first poll.
         /// </summary>
         public static async ValueTask<TOperation> ProcessMessageWithMonitorAsync<T, TOperation>(
             HttpPipeline pipeline, HttpMessage message, ClientDiagnostics clientDiagnostics,
@@ -30,7 +30,8 @@ namespace Azure.Core
             where TOperation : Operation
         {
             var response = await pipeline.ProcessMessageAsync(message, requestContext).ConfigureAwait(false);
-            Response? monitorResponse = response;
+            // The initial response is not a status-monitor response, even when its body has the selected property.
+            Response? monitorResponse = null;
             var innerOperation = new ProtocolOperation<T>(
                 clientDiagnostics, pipeline, message.Request, response, finalStateVia, scopeName,
                 resultSelector, received => monitorResponse = received);
@@ -52,7 +53,8 @@ namespace Azure.Core
             where TOperation : Operation
         {
             var response = pipeline.ProcessMessage(message, requestContext);
-            Response? monitorResponse = response;
+            // The initial response is not a status-monitor response, even when its body has the selected property.
+            Response? monitorResponse = null;
             var innerOperation = new ProtocolOperation<T>(
                 clientDiagnostics, pipeline, message.Request, response, finalStateVia, scopeName,
                 resultSelector, received => monitorResponse = received);
@@ -100,7 +102,7 @@ namespace Azure.Core
                 : NextLinkOperationImplementation.NotSet;
         }
 
-        public static Uri? GetPollingUri(Operation operation, string? pollingLinkHeader)
+        private static Uri? GetPollingUri(Operation operation, string? pollingLinkHeader)
             => (operation as IPollingUriOperation)?.GetPollingUri(pollingLinkHeader);
 
         private static JsonElement? GetMonitorProperty(Response? response, string[] propertySegments)
@@ -254,7 +256,7 @@ namespace Azure.Core
             return operation;
         }
 
-        private class ConvertOperation<TFrom, TTo> : Operation<TTo>, IStatusMonitorOperation, IPollingUriOperation
+        private class ConvertOperation<TFrom, TTo> : Operation<TTo>
             where TFrom : notnull
             where TTo : notnull
         {
@@ -281,9 +283,6 @@ namespace Azure.Core
             public override bool HasCompleted => _operation.HasCompleted;
             public override RehydrationToken? GetRehydrationToken() => _operation.GetRehydrationToken();
             public override Response GetRawResponse() => _operation.GetRawResponse();
-            Response? IStatusMonitorOperation.GetStatusMonitorResponse()
-                => _operation is IStatusMonitorOperation monitor ? monitor.GetStatusMonitorResponse() : _operation.GetRawResponse();
-            Uri? IPollingUriOperation.GetPollingUri(string? pollingLinkHeader) => (_operation as IPollingUriOperation)?.GetPollingUri(pollingLinkHeader);
 
             public override Response UpdateStatus(CancellationToken cancellationToken = default)
             {
@@ -424,12 +423,6 @@ namespace Azure.Core
                 return scope;
             }
         }
-    }
-
-    /// <summary>Exposes the latest successful status-monitor response of a long-running operation.</summary>
-    internal interface IStatusMonitorOperation
-    {
-        Response? GetStatusMonitorResponse();
     }
 
     /// <summary>Exposes the URI a long-running operation polls.</summary>

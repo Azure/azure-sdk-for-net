@@ -7,7 +7,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
-using Moq;
 using NUnit.Framework;
 
 namespace Azure.Core.Tests
@@ -22,12 +21,14 @@ namespace Azure.Core.Tests
         [TestCase("not json", "path/id")]
         public void OperationIdPrefersMonitorBodyThenPollingUri(string body, string expected)
         {
-            var (operation, monitor, _) = Start(body, "Operation-Location", "https://test/base/jobs/path%2Fid/status?api-version=1");
+            var (operation, _, _) = Start("{}", "Operation-Location", "https://test/base/jobs/path%2Fid/status?api-version=1");
+            using var monitorResponse = new MockResponse(200);
+            monitorResponse.SetContent(body);
 
             Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
-                operation, monitor(), ["details", "wire_id"], "Operation-Location", JobPath, "jobId", null));
+                operation, monitorResponse, ["details", "wire_id"], "Operation-Location", JobPath, "jobId", null));
             Assert.AreEqual(body.Contains("body-id") ? "body-id" : "NOT_SET", ProtocolOperationHelpers.GetOperationId(
-                operation, monitor(), ["details", "wire_id"], null, null, null, null));
+                operation, monitorResponse, ["details", "wire_id"], null, null, null, null));
         }
 
         [TestCase("Operation-Location", "Operation-Location", "job")]
@@ -122,7 +123,8 @@ namespace Azure.Core.Tests
                     waitUntil, response => response.Content, createOperation);
 
             Assert.AreEqual(waitUntil == WaitUntil.Completed, operation.HasCompleted);
-            Assert.AreEqual(waitUntil == WaitUntil.Completed ? "latest" : "initial",
+            // The initial response body also has "id", but it is not a status-monitor response.
+            Assert.AreEqual(waitUntil == WaitUntil.Completed ? "latest" : "NOT_SET",
                 ProtocolOperationHelpers.GetOperationId(operation, monitor(), ["id"], null, null, null, null));
             Assert.AreEqual("job", ProtocolOperationHelpers.GetOperationId(
                 operation, null, null, "Operation-Location", JobPath, "jobId", null));
@@ -131,23 +133,6 @@ namespace Azure.Core.Tests
             {
                 Assert.AreEqual(pollingUri, transport.Requests[1].Uri.ToUri().AbsoluteUri);
             }
-
-            var converted = ProtocolOperationHelpers.Convert(operation, response => response.Content, diagnostics, "test");
-            Assert.AreEqual(pollingUri, ProtocolOperationHelpers.GetPollingUri(converted, "Operation-Location").AbsoluteUri);
-            Assert.AreSame(monitor(), ((IStatusMonitorOperation)converted).GetStatusMonitorResponse());
-        }
-
-        [Test]
-        public void ConvertedPlainOperationFallsBackToRawResponse()
-        {
-            using var response = new MockResponse(200);
-            var source = new Mock<Operation<int>>();
-            source.Setup(operation => operation.GetRawResponse()).Returns(response);
-            var converted = ProtocolOperationHelpers.Convert(source.Object, _ => 1, new ClientDiagnostics(ClientOptions.Default), "test");
-
-            Assert.AreSame(response, ((IStatusMonitorOperation)converted).GetStatusMonitorResponse());
-            Assert.IsNull(ProtocolOperationHelpers.GetPollingUri(converted, null));
-            Assert.AreEqual("NOT_SET", ProtocolOperationHelpers.GetOperationId(converted, response, null, null, JobPath, "jobId", null));
         }
 
         private static (Operation<BinaryData> Operation, Func<Response> Monitor, MockTransport Transport) Start(

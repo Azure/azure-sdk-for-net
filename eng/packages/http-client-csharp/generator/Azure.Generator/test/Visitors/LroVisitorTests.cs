@@ -34,18 +34,7 @@ namespace Azure.Generator.Tests.Visitors
         [TestCase(false)]
         public void OperationIdPreservesSignaturesAndWrapsProtocolOperation(bool hasResult)
         {
-            var id = InputFactory.Property("id", InputPrimitiveType.String, wireName: "jobId");
-            var metadata = new InputLongRunningServiceMetadata(1, InputFactory.OperationResponse(), null,
-                [new InputLroOperationIdPropertyMetadata(id, [id])]);
-            var response = hasResult ? InputFactory.Model("Result") : null;
-            var lro = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"),
-                response: InputFactory.ServiceMethodResponse(response, null), longRunningServiceMetadata: metadata);
-            var ordinary = InputFactory.LongRunningServiceMethod("ordinary", InputFactory.Operation("ordinary"));
-            var inputClient = InputFactory.Client("TestClient", methods: [lro, ordinary]);
-            var generator = MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
-            var output = (AzureOutputLibrary)generator.Object.OutputLibrary;
-            new TestLroVisitor().InvokeVisitLibrary(output);
-            var client = output.TypeProviders.OfType<ClientProvider>().Single();
+            var (output, client, lro, ordinary) = CreateOperationIdClient(hasResult);
             foreach (var method in client.Methods.OfType<ScmMethodProvider>())
             {
                 var returnType = method.Signature.ReturnType!;
@@ -58,38 +47,61 @@ namespace Azure.Generator.Tests.Visitors
                 {
                     Assert.AreEqual(method.Kind == ScmMethodKind.Protocol ? "BinaryData" : "Result", returnType.Arguments[0].Name);
                 }
-                if (method.Kind == ScmMethodKind.Protocol)
+                if (method.Kind == ScmMethodKind.Protocol && method.ServiceMethod == ordinary)
                 {
-                    var body = method.BodyStatements!.ToDisplayString();
-                    Assert.AreEqual(method.ServiceMethod == lro, body.Contains("ProcessMessageWithMonitor"));
-                    Assert.AreEqual(method.ServiceMethod == lro, body.Contains("new global::Samples.StartOperation(operation, monitor)"));
+                    StringAssert.DoesNotContain("ProcessMessageWithMonitor", method.BodyStatements!.ToDisplayString());
                 }
             }
             Assert.IsFalse(client.Methods.Any(m => m.Signature.Name.StartsWith("Rehydrate", StringComparison.Ordinal)));
             Assert.IsNull(output.GetLroOperation(ordinary, client));
+            Assert.AreEqual("StartOperation", output.TypeProviders.OfType<LroOperationProvider>().Single().Name);
+        }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void WritesOperationIdOperation(bool hasResult)
+        {
+            var (output, _, _, _) = CreateOperationIdClient(hasResult);
             var operation = output.TypeProviders.OfType<LroOperationProvider>().Single();
-            Assert.AreEqual("StartOperation", operation.Name);
-            Assert.IsFalse(operation.DeclarationModifiers.HasFlag(TypeSignatureModifiers.Public));
-            Assert.IsTrue(operation.DeclarationModifiers.HasFlag(TypeSignatureModifiers.Internal));
-            Assert.AreEqual(hasResult ? new CSharpType(typeof(Operation<>), typeof(BinaryData)) : new CSharpType(typeof(Operation)), operation.BaseType);
-            CollectionAssert.AreEquivalent(new CSharpType[] { typeof(IStatusMonitorOperation), typeof(IPollingUriOperation) }, operation.Implements);
-            Assert.IsTrue(operation.Properties.All(p => !p.Name.Contains("Metadata")));
-            var idBody = ((ExpressionPropertyBody)operation.Properties.Single(p => p.Name == "Id").Body).Getter.ToDisplayString();
-            StringAssert.Contains("GetOperationId(_operation, _getStatusMonitorResponse.Invoke(), new string[] { \"jobId\" }, null, null, null, null)", idBody);
-            var waits = hasResult
-                ? new[] { "WaitForCompletionResponse", "WaitForCompletionResponseAsync", "WaitForCompletion", "WaitForCompletionAsync" }
-                : new[] { "WaitForCompletionResponse", "WaitForCompletionResponseAsync" };
-            Assert.AreEqual(waits.Length * 3, operation.Methods.Count(m => m.Signature.Name.StartsWith("WaitForCompletion", StringComparison.Ordinal)));
-            foreach (var name in waits)
-            {
-                var overloads = operation.Methods.Where(m => m.Signature.Name == name).ToArray();
-                Assert.AreEqual(3, overloads.Length);
-                foreach (var wait in overloads)
-                {
-                    StringAssert.Contains($"_operation.{name}(", wait.BodyExpression!.ToDisplayString());
-                }
-            }
+
+            var file = new TypeProviderWriter(operation).Write();
+            Assert.AreEqual(Helpers.GetExpectedFromFile(hasResult.ToString()), file.Content);
+        }
+
+        [TestCase(false, true)]
+        [TestCase(true, true)]
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        public void UpdatesProtocolMethodBodyWithOperationId(bool isAsync, bool hasResult)
+        {
+            var (_, client, lro, _) = CreateOperationIdClient(hasResult);
+            var protocolMethod = client.Methods.OfType<ScmMethodProvider>().Single(m =>
+                m.ServiceMethod == lro && m.Kind == ScmMethodKind.Protocol &&
+                m.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Async) == isAsync);
+
+            Assert.AreEqual(Helpers.GetExpectedFromFile($"{isAsync},{hasResult}"), protocolMethod.BodyStatements!.ToDisplayString());
+        }
+
+        private static (AzureOutputLibrary Output, ClientProvider Client, InputLongRunningServiceMethod Lro, InputLongRunningServiceMethod Ordinary) CreateOperationIdClient(bool hasResult)
+        {
+            var id = InputFactory.Property("id", InputPrimitiveType.String, wireName: "jobId");
+            var pathParameter = InputFactory.PathParameter("operationId", InputPrimitiveType.String, isRequired: true);
+            var pollingLink = new InputOperationLink(InputOperationLinkLocation.ResponseHeader,
+                InputFactory.Property("operationLocation", InputPrimitiveType.String, serializedName: "Operation-Location"));
+            var metadata = new InputLongRunningServiceMetadata(1, InputFactory.OperationResponse(), null,
+            [
+                new InputLroOperationIdPathMetadata(pollingLink, pathParameter, "/operations/{operationId}"),
+                new InputLroOperationIdPropertyMetadata(id, [id])
+            ]);
+            var response = hasResult ? InputFactory.Model("Result") : null;
+            var lro = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"),
+                response: InputFactory.ServiceMethodResponse(response, null), longRunningServiceMetadata: metadata);
+            var ordinary = InputFactory.LongRunningServiceMethod("ordinary", InputFactory.Operation("ordinary"));
+            var inputClient = InputFactory.Client("TestClient", methods: [lro, ordinary]);
+            var generator = MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+            var output = (AzureOutputLibrary)generator.Object.OutputLibrary;
+            new TestLroVisitor().InvokeVisitLibrary(output);
+            return (output, output.TypeProviders.OfType<ClientProvider>().Single(), lro, ordinary);
         }
 
         [TestCase(InputPathParameterStyle.Unknown)]

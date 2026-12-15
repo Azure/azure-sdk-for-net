@@ -49,7 +49,6 @@ namespace Azure.Generator.Providers
         protected override FormattableString BuildDescription() => $"Tracks the long-running {_method.Name} operation and exposes its selected operation ID.";
         protected override TypeSignatureModifiers BuildDeclarationModifiers() => TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial;
         protected override CSharpType BuildBaseType() => _operation.Type;
-        protected override CSharpType[] BuildImplements() => [typeof(IStatusMonitorOperation), typeof(IPollingUriOperation)];
         protected override FieldProvider[] BuildFields() => [_operation, _getResponse];
 
         protected override ConstructorProvider[] BuildConstructors()
@@ -142,7 +141,6 @@ namespace Azure.Generator.Providers
         protected override MethodProvider[] BuildMethods()
         {
             var cancellationToken = new ParameterProvider("cancellationToken", $"The cancellation token.", typeof(CancellationToken), Default);
-            var pollingLinkHeader = new ParameterProvider("pollingLinkHeader", $"The header that supplied the polling link.", new CSharpType(typeof(string), isNullable: true));
             var pollingInterval = new ParameterProvider("pollingInterval", $"The polling interval.", typeof(TimeSpan));
             var delayStrategy = new ParameterProvider("delayStrategy", $"The polling delay strategy.", typeof(DelayStrategy));
             var methods = new List<MethodProvider>
@@ -153,12 +151,6 @@ namespace Azure.Generator.Providers
                 new MethodProvider(new MethodSignature("GetRehydrationToken", null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(RehydrationToken?), null, []),
                     _operation.AsValueExpression.Invoke("GetRehydrationToken"), this),
-                new MethodProvider(new MethodSignature("GetStatusMonitorResponse", null,
-                    MethodSignatureModifiers.None, typeof(Response), null, [], ExplicitInterface: typeof(IStatusMonitorOperation)),
-                    _getResponse.AsValueExpression.Invoke("Invoke"), this),
-                new MethodProvider(new MethodSignature("GetPollingUri", null,
-                    MethodSignatureModifiers.None, typeof(Uri), null, [pollingLinkHeader], ExplicitInterface: typeof(IPollingUriOperation)),
-                    Static(typeof(ProtocolOperationHelpers)).Invoke("GetPollingUri", _operation, pollingLinkHeader), this),
                 new MethodProvider(new MethodSignature("UpdateStatus", null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(Response), null, [cancellationToken]),
                     _operation.AsValueExpression.Invoke("UpdateStatus", cancellationToken), this),
