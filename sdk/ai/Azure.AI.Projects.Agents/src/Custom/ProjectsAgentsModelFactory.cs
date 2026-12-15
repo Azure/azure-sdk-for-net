@@ -115,7 +115,7 @@ public static partial class ProjectsAgentsModelFactory
             description: description,
             toolConfigs: toolConfigs,
             additionalBinaryDataProperties: null,
-            allowedCallers: [..allowedCallers],
+            allowedCallers: [.. allowedCallers],
             internalContainer: ModelReaderWriter.Write(container, ModelSerializationExtensions.WireOptions, AzureAIProjectsAgentsContext.Default));
     }
 
@@ -185,12 +185,12 @@ public static partial class ProjectsAgentsModelFactory
             greeting: greeting,
             audio: audio,
             soundscape: soundscape,
-            outputModalities: [..outputModalities],
+            outputModalities: [.. outputModalities],
             internalMaxOutputTokens: maxOutputTokens,
-            include: [..include],
+            include: [.. include],
             interimResponse: interimResponse,
             avatar: avatar,
-            tools: [..tools],
+            tools: [.. tools],
             internalToolChoice: ModelReaderWriter.Write(toolChoice, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default),
             parallelToolCalls: parallelToolCalls,
             structuredInputs: structuredInputs,

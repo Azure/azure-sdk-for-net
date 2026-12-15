@@ -4,13 +4,17 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Collections.Generic;
 using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents
 {
-    /// <summary> Configuration for sibling Foundry text agents that a voice agent may consult. </summary>
-    public partial class VoiceAgentSubagentConfiguration : IJsonModel<VoiceAgentSubagentConfiguration>
+    /// <summary>
+    /// Configuration for delegated background specialists or inline voice subagents. For compatibility with existing
+    /// delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentDelegateSubagentConfiguration"/> and <see cref="VoiceAgentInlineSubagentConfiguration"/>.
+    /// </summary>
+    [PersistableModelProxy(typeof(UnknownVoiceAgentSubagentConfiguration))]
+    public abstract partial class VoiceAgentSubagentConfiguration : IJsonModel<VoiceAgentSubagentConfiguration>
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSubagentConfiguration"/> for deserialization. </summary>
         internal VoiceAgentSubagentConfiguration()
@@ -75,13 +79,8 @@ namespace Azure.AI.Projects.Agents
             {
                 throw new FormatException($"The model {nameof(VoiceAgentSubagentConfiguration)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("subagents"u8);
-            writer.WriteStartArray();
-            foreach (VoiceAgentSubagent item in Subagents)
-            {
-                writer.WriteObjectValue(item, options);
-            }
-            writer.WriteEndArray();
+            writer.WritePropertyName("subagent_type"u8);
+            writer.WriteStringValue(SubagentType.ToString());
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -124,26 +123,17 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            IList<VoiceAgentSubagent> subagents = default;
-            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            foreach (var prop in element.EnumerateObject())
+            if (element.TryGetProperty("subagent_type"u8, out JsonElement discriminator))
             {
-                if (prop.NameEquals("subagents"u8))
+                switch (discriminator.GetString())
                 {
-                    List<VoiceAgentSubagent> array = new List<VoiceAgentSubagent>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(VoiceAgentSubagent.DeserializeVoiceAgentSubagent(item, options));
-                    }
-                    subagents = array;
-                    continue;
-                }
-                if (options.Format != "W")
-                {
-                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
+                    case "delegate":
+                        return VoiceAgentDelegateSubagentConfiguration.DeserializeVoiceAgentDelegateSubagentConfiguration(element, options);
+                    case "inline":
+                        return VoiceAgentInlineSubagentConfiguration.DeserializeVoiceAgentInlineSubagentConfiguration(element, options);
                 }
             }
-            return new VoiceAgentSubagentConfiguration(subagents ?? new ChangeTrackingList<VoiceAgentSubagent>(), additionalBinaryDataProperties);
+            return UnknownVoiceAgentSubagentConfiguration.DeserializeUnknownVoiceAgentSubagentConfiguration(element, options);
         }
     }
 }

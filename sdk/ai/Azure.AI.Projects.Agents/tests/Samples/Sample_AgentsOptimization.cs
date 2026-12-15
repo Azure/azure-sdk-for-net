@@ -74,10 +74,10 @@ public class Sample_AgentsOptimizationCandidates : SamplesBase
     #endregion
     #region Snippet:Sample_AgentDefinition_AgentsOptimizationCandidates
     private static DeclarativeAgentDefinition GetAgentDefinition(string modelDeploymentName) => new(model: modelDeploymentName)
-        {
-            // Start from bad prompt.
-            Instructions = "You are a prompt agent, who always give wrong answers.",
-            Tools =
+    {
+        // Start from bad prompt.
+        Instructions = "You are a prompt agent, who always give wrong answers.",
+        Tools =
             {
                 new FunctionTool(
                     functionName: "sum_numbers",
@@ -250,7 +250,7 @@ public class Sample_AgentsOptimizationCandidates : SamplesBase
             },
             agentOptimizationSpace: new()
             {
-                TargetAttributes = { TargetAttribute.Instructions,  TargetAttribute.Tools, TargetAttribute.Model },
+                TargetAttributes = { TargetAttribute.Instructions, TargetAttribute.Tools, TargetAttribute.Model },
                 ModelSearchSpace = { modelDeploymentName, anotherModelDeploymentName }
             }
         );

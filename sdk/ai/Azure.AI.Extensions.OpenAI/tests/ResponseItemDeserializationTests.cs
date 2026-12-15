@@ -128,7 +128,8 @@ public class ResponseItemDeserializationTests
         AgentReference agentReference = new(name: "MockAgent", version: "1.0");
         string id = "123", responseId = "456", callId = "789", actionId = "777", parentActionId = "888", previousActionId = "999", name = "test", arguments = "foo: bar";
         BinaryData output = BinaryData.FromString("\"foo\"");
-        ResponseItem item = toolDiscriminator.ToString() switch {
+        ResponseItem item = toolDiscriminator.ToString() switch
+        {
             "a2a_preview_call" => ExtensionsOpenAIModelFactory.A2AToolCall(
                 id: id,
                 agentReference: agentReference,

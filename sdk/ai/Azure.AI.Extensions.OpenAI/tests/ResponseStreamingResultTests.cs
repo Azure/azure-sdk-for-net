@@ -31,7 +31,7 @@ namespace Azure.AI.Extensions.OpenAI.Tests
                 _ => ""
             };
 
-            string item =  $$"""
+            string item = $$"""
             {"type": "{{discriminator}}","id": "item_1","agent_reference": { "name": "theAgent", "version": "1.0" },"response_id": "resp_1","status": "completed"{{extraFields}}}
             """;
 

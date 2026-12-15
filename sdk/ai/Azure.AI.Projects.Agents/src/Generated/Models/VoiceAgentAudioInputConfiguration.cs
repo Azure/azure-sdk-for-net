@@ -10,7 +10,6 @@ using OpenAI.Realtime;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Input audio configuration for a voice agent. </summary>
-    [Experimental("AAIP001")]
     public partial class VoiceAgentAudioInputConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -36,6 +35,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="echoCancellation"> Optional server-side echo cancellation settings. </param>
         /// <param name="transcription"> Asynchronous input-audio transcription. Set to null to disable transcription. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        [Experimental("AAIP002")]
         internal VoiceAgentAudioInputConfiguration(RealtimeAudioFormat format, VoiceAgentNoiseReduction noiseReduction, VoiceAgentTurnDetectionConfiguration turnDetection, VoiceAgentEchoCancellation echoCancellation, VoiceAgentInputTranscription transcription, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Format = format;
@@ -47,6 +47,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The input audio format. </summary>
+        [Experimental("AAIP002")]
         public RealtimeAudioFormat Format { get; set; }
 
         /// <summary> Input noise reduction. Set to null to disable. </summary>

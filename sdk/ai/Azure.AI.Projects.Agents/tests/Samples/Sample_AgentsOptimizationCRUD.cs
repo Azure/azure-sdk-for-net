@@ -146,7 +146,7 @@ public class Sample_AgentsOptimizationCRUD : SamplesBase
             }
             catch { }
         }
-        Console.WriteLine($"The job {submittedJob2.Id} was{(wasDeleted ? "": " not")}.");
+        Console.WriteLine($"The job {submittedJob2.Id} was{(wasDeleted ? "" : " not")}.");
         await agentsClient.DeleteAgentVersionAsync(agentName: agentVersion.Name, agentVersion: agentVersion.Version);
         Console.WriteLine($"Agent deleted (name: {agentVersion.Name}, version: {agentVersion.Version})");
         #endregion
@@ -184,7 +184,7 @@ public class Sample_AgentsOptimizationCRUD : SamplesBase
         AgentOptimizationConfiguration conf = new(
             evaluationConfiguration: new(
                 trainingSet: GetDataset(0, 7),
-                evaluators: [ new AgentOptimizationEvaluator(name: "builtin.meteor_score") ],
+                evaluators: [new AgentOptimizationEvaluator(name: "builtin.meteor_score")],
                 evaluationModel: new(modelDeploymentName)
                 )
             {

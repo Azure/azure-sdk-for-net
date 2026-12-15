@@ -10,7 +10,6 @@ using OpenAI.Realtime;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> OpenAI semantic VAD turn-detection settings. </summary>
-    [Experimental("AAIP001")]
     public partial class VoiceAgentSemanticVadTurnDetection : VoiceAgentTurnDetectionConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSemanticVadTurnDetection"/>. </summary>
@@ -25,6 +24,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="eagerness"></param>
         /// <param name="createResponseEnabled"></param>
         /// <param name="interruptResponseEnabled"></param>
+        [Experimental("AAIP002")]
         internal VoiceAgentSemanticVadTurnDetection(VoiceAgentTurnDetectionType @type, bool? autoTruncate, IDictionary<string, BinaryData> additionalBinaryDataProperties, RealtimeSemanticVadEagernessLevel? eagerness, bool? createResponseEnabled, bool? interruptResponseEnabled) : base(@type, autoTruncate, additionalBinaryDataProperties)
         {
             Eagerness = eagerness;
@@ -33,6 +33,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Gets or sets the Eagerness. </summary>
+        [Experimental("AAIP002")]
         public RealtimeSemanticVadEagernessLevel? Eagerness { get; set; }
 
         /// <summary> Gets or sets the CreateResponseEnabled. </summary>
