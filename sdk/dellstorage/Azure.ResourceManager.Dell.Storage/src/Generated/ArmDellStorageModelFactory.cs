@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Azure.Core;
 using Azure.ResourceManager.Dell.Storage;
 using Azure.ResourceManager.Models;
@@ -93,8 +94,9 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         /// <param name="marketplaceSubscriptionStatus"> Marketplace subscription status. </param>
         /// <param name="endDate"> End Date of the subscription. </param>
         /// <param name="termUnit"> Term Unit. </param>
+        /// <param name="saasResourceId"> SaaS Resource Id for the marketplace subscription. </param>
         /// <returns> A new <see cref="Models.DellFileSystemMarketplaceDetails"/> instance for mocking. </returns>
-        public static DellFileSystemMarketplaceDetails DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId = default, string planId = default, string offerId = default, string publisherId = default, string privateOfferId = default, string planName = default, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string endDate = default, string termUnit = default)
+        public static DellFileSystemMarketplaceDetails DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId = default, string planId = default, string offerId = default, string publisherId = default, string privateOfferId = default, string planName = default, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string endDate = default, string termUnit = default, string saasResourceId = default)
         {
             return new DellFileSystemMarketplaceDetails(
                 marketplaceSubscriptionId,
@@ -106,6 +108,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
                 marketplaceSubscriptionStatus,
                 endDate,
                 termUnit,
+                saasResourceId,
                 default);
         }
 
@@ -175,6 +178,43 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         public static DellFileSystemEncryptionIdentityPatchProperties DellFileSystemEncryptionIdentityPatchProperties(DellFileSystemEncryptionIdentityType? identityType = default, ResourceIdentifier identityResourceId = default)
         {
             return new DellFileSystemEncryptionIdentityPatchProperties(identityType, identityResourceId, default);
+        }
+
+        /// <summary> Response of get latest linked SaaS resource operation. </summary>
+        /// <param name="saasResourceId"> SaaS resource id. </param>
+        /// <param name="isHiddenSaas"> Flag indicating if the SaaS resource is hidden. </param>
+        /// <returns> A new <see cref="Models.DellFileSystemLatestLinkedSaasResult"/> instance for mocking. </returns>
+        public static DellFileSystemLatestLinkedSaasResult DellFileSystemLatestLinkedSaasResult(string saasResourceId = default, bool? isHiddenSaas = default)
+        {
+            return new DellFileSystemLatestLinkedSaasResult(saasResourceId, isHiddenSaas, default);
+        }
+
+        /// <summary> MarketplaceDetails of Dell FileSystem resource. </summary>
+        /// <param name="marketplaceSubscriptionId"> Marketplace Subscription Id. </param>
+        /// <param name="planId"> Plan Id. </param>
+        /// <param name="offerId"> Offer Id. </param>
+        /// <param name="publisherId"> Publisher Id. </param>
+        /// <param name="privateOfferId"> Private Offer Id. </param>
+        /// <param name="planName"> Plan Name. </param>
+        /// <param name="marketplaceSubscriptionStatus"> Marketplace subscription status. </param>
+        /// <param name="endDate"> End Date of the subscription. </param>
+        /// <param name="termUnit"> Term Unit. </param>
+        /// <returns> A new <see cref="Models.DellFileSystemMarketplaceDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DellFileSystemMarketplaceDetails DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId, string planId, string offerId, string publisherId, string privateOfferId, string planName, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, string endDate, string termUnit)
+        {
+            return new DellFileSystemMarketplaceDetails(
+                marketplaceSubscriptionId,
+                planId,
+                offerId,
+                publisherId,
+                privateOfferId,
+                planName,
+                marketplaceSubscriptionStatus,
+                endDate,
+                termUnit,
+                default,
+                default);
         }
     }
 }
