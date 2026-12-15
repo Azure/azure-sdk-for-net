@@ -6,6 +6,10 @@
 
 - Added `WidgetAnalyticsClientSettings` to support creating a `WidgetAnalyticsClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
 
+### Other Changes
+
+- Test public PR pipelines without the azure-sdk-build-tools repository resource.
+
 ## 1.0.3-beta.20 (2022-04-26)
 
 ### Other Changes
