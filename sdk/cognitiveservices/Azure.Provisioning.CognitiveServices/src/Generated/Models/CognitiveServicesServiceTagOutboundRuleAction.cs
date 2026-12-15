@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary> The action enum for a managed network outbound rule. </summary>
-    public enum ServiceTagOutboundRuleAction
+    public enum CognitiveServicesServiceTagOutboundRuleAction
     {
         /// <summary> Allow. </summary>
         Allow = 0,

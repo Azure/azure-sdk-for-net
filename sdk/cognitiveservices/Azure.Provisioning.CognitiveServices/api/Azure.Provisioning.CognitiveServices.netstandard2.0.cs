@@ -30,6 +30,47 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<string> CredentialsKey { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class AdapterDeployment : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public AdapterDeployment(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.AdapterDeploymentProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.AdapterDeployment FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public enum AdapterDeploymentOperationState
+    {
+        Accepted = 0,
+        Running = 1,
+        Succeeded = 2,
+        Failed = 3,
+    }
+    public enum AdapterDeploymentOperationType
+    {
+        Create = 0,
+        Update = 1,
+        Delete = 2,
+    }
+    public partial class AdapterDeploymentProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AdapterDeploymentProperties() { }
+        public Azure.Provisioning.BicepValue<string> ActiveTargetDeploymentName { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAdapterDeploymentLastOperationInfo LastOperation { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceAccountProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> SourceModelId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> TargetDeploymentName { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class AIFoundryNetworkInjection : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public AIFoundryNetworkInjection() { }
@@ -49,6 +90,326 @@ namespace Azure.Provisioning.CognitiveServices
     {
         public ApiKeyAuthConnectionProperties() { }
         public Azure.Provisioning.BicepValue<string> CredentialsKey { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ArcDeployment : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public ArcDeployment(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.ArcDeploymentProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ArcDeploymentSkuName> SkuName { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.ArcDeployment FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public enum ArcDeploymentComputeType
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="gpu")]
+        Gpu = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="cpu")]
+        Cpu = 1,
+    }
+    public partial class ArcDeploymentCpuMemoryResourceRequirements : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ArcDeploymentCpuMemoryResourceRequirements() { }
+        public Azure.Provisioning.BicepValue<string> Cpu { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Memory { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ArcDeploymentKubernetesResources : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ArcDeploymentKubernetesResources() { }
+        public Azure.Provisioning.CognitiveServices.ArcDeploymentResourceRequirements Limits { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.ArcDeploymentCpuMemoryResourceRequirements Requests { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ArcDeploymentModel : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ArcDeploymentModel() { }
+        public Azure.Provisioning.BicepValue<System.Uri> AssetId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Format { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Version { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ArcDeploymentProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ArcDeploymentProperties() { }
+        public Azure.Provisioning.BicepDictionary<string> Capabilities { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ArcDeploymentComputeType> Compute { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesDeploymentState> DeploymentState { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> DeploymentTemplate { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ExtensionId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> InferenceEndpoint { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.ArcDeploymentModel Model { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<string> NodeSelector { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.ArcDeploymentProvisioningDetails ProvisioningDetails { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceAccountProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> RaiPolicyName { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> Replicas { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.ArcDeploymentKubernetesResources Resources { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ArcDeploymentRuntime> Runtime { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesArcDeploymentVllmProperties VllmParameters { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ArcDeploymentProvisioningDetails : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ArcDeploymentProvisioningDetails() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastOperationOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ArcDeploymentResourceRequirements : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ArcDeploymentResourceRequirements() { }
+        public Azure.Provisioning.BicepValue<string> Cpu { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> Gpu { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Memory { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum ArcDeploymentRuntime
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="vllm")]
+        Vllm = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="onnx-genai")]
+        Onnx = 1,
+    }
+    public enum ArcDeploymentSkuName
+    {
+        Arc = 0,
+    }
+    public partial class AttachedAksCluster : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public AttachedAksCluster(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.AttachedAksCluster FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class AttachedAksClusterAccountIdentityStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterAccountIdentityStatus() { }
+        public Azure.Provisioning.BicepValue<string> PrincipalId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ResourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<long> Revision { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> TenantId { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterAiManagerStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterAiManagerStatus() { }
+        public Azure.Provisioning.BicepValue<string> AttachmentIncarnation { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ClusterResourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ConsumerState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> DeletePolicy { get { throw null; } }
+        public Azure.Provisioning.BicepValue<long> DependencyEpoch { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> DependentDeploymentCount { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterAccountIdentityStatus EffectiveAccountIdentity { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> OwnerAccountId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ReferenceAdmission { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ResourceId { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterRoleAssignmentStatus RoleAssignments { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum AttachedAksClusterCapability
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="foundryNative")]
+        FoundryNative = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="kuberay")]
+        Kuberay = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="aiManager")]
+        AiManager = 2,
+    }
+    public partial class AttachedAksClusterCapabilityStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterCapabilityStatus() { }
+        public Azure.Provisioning.BicepValue<bool> IsReady { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterConnectorRegistration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterConnectorRegistration() { }
+        public Azure.Provisioning.BicepValue<string> AttachmentName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ConnectorClientId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ConnectorIdentityResourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ConnectorTenantId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.Uri> Endpoint { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProjectId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProjectLocation { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> RegistrationId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> TokenAudience { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum AttachedAksClusterExtensionInstallationMode
+    {
+        Managed = 0,
+        Manual = 1,
+    }
+    public partial class AttachedAksClusterExtensionProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterExtensionProfile() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AttachedAksClusterExtensionInstallationMode> InstallationMode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> RayVersion { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> ReleaseTrain { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> UseExistingKubeRayOperator { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Version { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterHealthComponent : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterHealthComponent() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastObservedOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AttachedAksClusterHealthState> State { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterHealthReason : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterHealthReason() { }
+        public Azure.Provisioning.BicepValue<string> Code { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Component { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> RecommendedAction { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum AttachedAksClusterHealthState
+    {
+        Unknown = 0,
+        Healthy = 1,
+        Degraded = 2,
+        Unhealthy = 3,
+    }
+    public partial class AttachedAksClusterHealthStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterHealthStatus() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AttachedAksClusterHealthComponent> Components { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsNewWorkAdmissionAllowed { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastObservedOn { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AttachedAksClusterHealthReason> Reasons { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AttachedAksClusterHealthState> State { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Summary { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterIdentityStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterIdentityStatus() { }
+        public Azure.Provisioning.BicepValue<string> ClientId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> FederatedIdentityCredentialResourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> KubernetesServiceAccountName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> PrincipalId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ResourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> TenantId { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterIntegrationResourceStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterIntegrationResourceStatus() { }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ResourceId { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterProjectBinding : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterProjectBinding() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AttachedAksClusterCapability> AllowedCapabilities { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsFoundryNativeReady { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsKubeRayReady { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Namespace { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProjectId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProjectName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ServiceAccountName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AttachedAksClusterProjectBindingStage> Stage { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> WorkloadIdentityClientId { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum AttachedAksClusterProjectBindingStage
+    {
+        Reconciling = 0,
+        Ready = 1,
+        Degraded = 2,
+        Blocked = 3,
+    }
+    public partial class AttachedAksClusterProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterProperties() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AttachedAksClusterCapability> Capabilities { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ClusterResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterExtensionProfile ExtensionProfile { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AttachedAksClusterProjectBinding> ProjectBindings { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterStatus Status { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum AttachedAksClusterProvisioningStage
+    {
+        Accepted = 0,
+        Validating = 1,
+        ProvisioningCluster = 2,
+        ProvisioningIdentity = 3,
+        PendingBootstrap = 4,
+        ClusterReady = 5,
+        Ready = 6,
+        Degraded = 7,
+        Failed = 8,
+        Deleting = 9,
+        Blocked = 10,
+    }
+    public partial class AttachedAksClusterReadinessStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterReadinessStatus() { }
+        public Azure.Provisioning.BicepList<string> Blockers { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AttachedAksClusterCapabilityStatus> Capabilities { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsConnectorReady { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterRoleAssignmentStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterRoleAssignmentStatus() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ContributorId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> InferenceOperatorId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Status { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class AttachedAksClusterStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AttachedAksClusterStatus() { }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterAiManagerStatus AiManager { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ClusterResourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ConnectorObservedOn { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterConnectorRegistration ConnectorRegistration { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterIntegrationResourceStatus Extension { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterHealthStatus Health { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterIdentityStatus Identity { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastUpdatedOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        public Azure.Provisioning.BicepValue<long> ObservedGeneration { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ProviderOperationId { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.AttachedAksClusterReadinessStatus Readiness { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AttachedAksClusterProvisioningStage> Stage { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     [System.ObsoleteAttribute("This type is obsolete and will be removed in a future release.")]
@@ -109,9 +470,36 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class CognitiveServicesAccountCostControl : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public CognitiveServicesAccountCostControl(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CostControlProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.CognitiveServicesAccountCostControl FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesAccountDeployment : Azure.Provisioning.Primitives.ProvisionableResource
@@ -139,9 +527,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesAccountDeploymentModel : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -162,6 +560,7 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.CognitiveServices.ServiceAccountCallRateLimit CallRateLimit { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Capabilities { get { throw null; } }
         public Azure.Provisioning.CognitiveServices.DeploymentCapacitySettings CapacitySettings { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ContextCacheContainerId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> CurrentCapacity { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesDeploymentState> DeploymentState { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsDynamicThrottlingEnabled { get { throw null; } }
@@ -173,6 +572,7 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.CognitiveServices.CognitiveServicesDeploymentRouting Routing { get { throw null; } set { } }
         public Azure.Provisioning.CognitiveServices.CognitiveServicesAccountDeploymentScaleSettings ScaleSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesDeploymentServiceTier> ServiceTier { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.DeploymentSpeculativeDecoding SpeculativeDecoding { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> SpilloverDeploymentName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.DeploymentModelVersionUpgradeOption> VersionUpgradeOption { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -220,6 +620,7 @@ namespace Azure.Provisioning.CognitiveServices
     {
         public CognitiveServicesAccountProperties() { }
         public Azure.Provisioning.CognitiveServices.AbusePenalty AbusePenalty { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.FoundryAgentHostingConfiguration> AgentHostingConfigurations { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.AIFoundryNetworkInjection> AIFoundryNetworkInjections { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> AllowedFqdnList { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> AllowProjectManagement { get { throw null; } set { } }
@@ -228,7 +629,9 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepList<string> AssociatedProjects { get { throw null; } set { } }
         public Azure.Provisioning.CognitiveServices.ServiceAccountCallRateLimit CallRateLimit { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CognitiveServicesSkuCapability> Capabilities { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAgentCapabilitySettings CapabilitySettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CommitmentPlanAssociation> CommitmentPlanAssociations { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> CostControlConnectionsAppInsightsConnectionId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> CreatedOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> CustomSubDomainName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> DefaultProject { get { throw null; } set { } }
@@ -238,6 +641,8 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.CognitiveServices.ServiceAccountEncryptionProperties Encryption { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Endpoint { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Endpoints { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.FoundryAutoUpgrade FoundryAutoUpgrade { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsA365LoggingEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsMigrated { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsStoredCompletionsDisabled { get { throw null; } set { } }
         public Azure.Provisioning.CognitiveServices.CognitiveServicesMultiRegionSettings Locations { get { throw null; } set { } }
@@ -254,7 +659,18 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<bool> RestrictOutboundNetworkAccess { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ScheduledPurgeDate { get { throw null; } }
         public Azure.Provisioning.CognitiveServices.CognitiveServicesSkuChangeInfo SkuChangeInfo { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CognitiveServicesTrustedCertificateSource> TrustedCertificateSources { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.ServiceAccountUserOwnedStorage> UserOwnedStorage { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesAdapterDeploymentLastOperationInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesAdapterDeploymentLastOperationInfo() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> CompletedOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> RequestedTargetDeploymentName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> StartedOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AdapterDeploymentOperationState> Status { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.AdapterDeploymentOperationType> Type { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class CognitiveServicesAgentApplication : Azure.Provisioning.Primitives.ProvisionableResource
@@ -269,10 +685,28 @@ namespace Azure.Provisioning.CognitiveServices
         public static Azure.Provisioning.CognitiveServices.CognitiveServicesAgentApplication FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
+    }
+    public partial class CognitiveServicesAgentCapabilitySettings : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesAgentCapabilitySettings() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> BlobStore { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DocumentStore { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> VectorStore { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class CognitiveServicesAgentDeployment : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -286,9 +720,19 @@ namespace Azure.Provisioning.CognitiveServices
         public static Azure.Provisioning.CognitiveServices.CognitiveServicesAgentDeployment FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesAgentDeploymentProperties : Azure.Provisioning.CognitiveServices.CognitiveServicesResourceBase
@@ -377,6 +821,15 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CognitiveServicesTrafficRoutingRule> Rules { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class CognitiveServicesArcDeploymentVllmProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesArcDeploymentVllmProperties() { }
+        public Azure.Provisioning.BicepValue<float> GpuMemoryUtilization { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsEagerExecutionEnforced { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> MaxModelLen { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> TensorParallelSize { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class CognitiveServicesAssignedIdentity : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public CognitiveServicesAssignedIdentity() { }
@@ -437,9 +890,19 @@ namespace Azure.Provisioning.CognitiveServices
         {
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesCapabilityHostProperties : Azure.Provisioning.CognitiveServices.CognitiveServicesResourceBase
@@ -466,6 +929,20 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<int> Step { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class CognitiveServicesCertificateBundleReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesCertificateBundleReference() { }
+        public Azure.Provisioning.BicepValue<string> SecretName { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> SecretVersion { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesClusterComputeProperties : Azure.Provisioning.CognitiveServices.CognitiveServicesComputeProperties
+    {
+        public CognitiveServicesClusterComputeProperties() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CognitiveServicesComputePool> Pools { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SubnetArmId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class CognitiveServicesCommitmentPlan : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public CognitiveServicesCommitmentPlan(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
@@ -487,10 +964,89 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
+    }
+    public partial class CognitiveServicesCompute : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public CognitiveServicesCompute(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Kind { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesComputeProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.CognitiveServicesCompute FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_03_15_PREVIEW;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class CognitiveServicesComputeConnectivityEndpoints : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesComputeConnectivityEndpoints() { }
+        public Azure.Provisioning.BicepValue<string> PublicIPAddress { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> SshPort { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesComputePool : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesComputePool() { }
+        public Azure.Provisioning.BicepValue<string> InstanceType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> NodeCount { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesVmPriority> VmPriority { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesComputeProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesComputeProperties() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> CreatedOn { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.ResponseError> Errors { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesComputeProvisioningState> ProvisioningState { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesComputeProvisioningState
+    {
+        Accepted = 0,
+        Succeeded = 1,
+        Failed = 2,
+        Canceled = 3,
+        Deleting = 4,
+        Scaling = 5,
+        Disabled = 6,
+        Starting = 7,
+        Stopping = 8,
+        Restarting = 9,
+        Stopped = 10,
+    }
+    public partial class CognitiveServicesComputeSshSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesComputeSshSettings() { }
+        public Azure.Provisioning.BicepValue<bool> IsAdminEnabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> SshPublicKey { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class CognitiveServicesConnection : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -502,14 +1058,23 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.CognitiveServices.CognitiveServicesConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesConnectionAccessKey : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -602,41 +1167,42 @@ namespace Azure.Provisioning.CognitiveServices
         ODataRest = 67,
         Odbc = 68,
         GenericRest = 69,
-        AmazonMws = 70,
-        Concur = 71,
-        Dynamics = 72,
-        DynamicsAx = 73,
-        DynamicsCrm = 74,
-        GoogleAdWords = 75,
-        Hubspot = 76,
-        Jira = 77,
-        Magento = 78,
-        Marketo = 79,
-        Office365 = 80,
-        Eloqua = 81,
-        Responsys = 82,
-        OracleServiceCloud = 83,
-        PayPal = 84,
-        QuickBooks = 85,
-        Salesforce = 86,
-        SalesforceServiceCloud = 87,
-        SalesforceMarketingCloud = 88,
-        SapCloudForCustomer = 89,
-        SapEcc = 90,
-        ServiceNow = 91,
-        SharePointOnlineList = 92,
-        Shopify = 93,
-        Square = 94,
-        WebTable = 95,
-        Xero = 96,
-        Zoho = 97,
-        GenericContainerRegistry = 98,
-        Elasticsearch = 99,
-        OpenAI = 100,
-        Serp = 101,
-        BingLLMSearch = 102,
-        Serverless = 103,
-        ManagedOnlineEndpoint = 104,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="OpenAPI")]
+        OpenApi = 70,
+        AmazonMws = 71,
+        Concur = 72,
+        Dynamics = 73,
+        DynamicsAx = 74,
+        DynamicsCrm = 75,
+        GoogleAdWords = 76,
+        Hubspot = 77,
+        Jira = 78,
+        Magento = 79,
+        Marketo = 80,
+        Office365 = 81,
+        Eloqua = 82,
+        Responsys = 83,
+        OracleServiceCloud = 84,
+        PayPal = 85,
+        QuickBooks = 86,
+        Salesforce = 87,
+        SalesforceServiceCloud = 88,
+        SalesforceMarketingCloud = 89,
+        SapCloudForCustomer = 90,
+        SapEcc = 91,
+        ServiceNow = 92,
+        SharePointOnlineList = 93,
+        Shopify = 94,
+        Square = 95,
+        WebTable = 96,
+        Xero = 97,
+        Zoho = 98,
+        GenericContainerRegistry = 99,
+        Elasticsearch = 100,
+        OpenAI = 101,
+        Serp = 102,
+        BingLLMSearch = 103,
+        Serverless = 104,
         AzureKeyVault = 105,
         AzureContainerAppEnvironment = 106,
         AzureStorageAccount = 107,
@@ -644,14 +1210,15 @@ namespace Azure.Provisioning.CognitiveServices
         RemoteTool = 109,
         AppInsights = 110,
         AppConfig = 111,
-        ApiManagement = 112,
-        ModelGateway = 113,
-        GroundingWithBingSearch = 114,
-        GroundingWithCustomSearch = 115,
-        Sharepoint = 116,
-        MicrosoftFabric = 117,
-        PowerPlatformEnvironment = 118,
-        RemoteA2A = 119,
+        ManagedOnlineEndpoint = 112,
+        ApiManagement = 113,
+        ModelGateway = 114,
+        GroundingWithBingSearch = 115,
+        GroundingWithCustomSearch = 116,
+        Sharepoint = 117,
+        MicrosoftFabric = 118,
+        PowerPlatformEnvironment = 119,
+        RemoteA2A = 120,
     }
     public enum CognitiveServicesConnectionGroup
     {
@@ -736,9 +1303,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesDeploymentRouting : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -780,9 +1357,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesEncryptionScopeProperties : Azure.Provisioning.CognitiveServices.ServiceAccountEncryptionProperties
@@ -859,6 +1446,61 @@ namespace Azure.Provisioning.CognitiveServices
         public CognitiveServicesManagedAgentDeployment() { }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class CognitiveServicesManagedComputeDeployment : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public CognitiveServicesManagedComputeDeployment(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesManagedComputeDeploymentProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesSku Sku { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.CognitiveServicesManagedComputeDeployment FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_03_15_PREVIEW;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class CognitiveServicesManagedComputeDeploymentProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesManagedComputeDeploymentProperties() { }
+        public Azure.Provisioning.BicepValue<int> AcceleratorsPerInstance { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> AcceleratorType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<string> Capabilities { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ComputeId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> DeploymentTemplate { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> GatedModelAccessConnectionId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.Uri> Model { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Priority { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesManagedComputeDeploymentProvisioningDetails ProvisioningDetails { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceAccountProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesManagedComputeDeploymentRoutes Routes { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> TotalAccelerators { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.DeploymentModelVersionUpgradeOption> VersionUpgradeOption { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesManagedComputeDeploymentProvisioningDetails : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesManagedComputeDeploymentProvisioningDetails() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastOperationOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Message { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesManagedComputeDeploymentRoutes : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesManagedComputeDeploymentRoutes() { }
+        public Azure.Provisioning.BicepValue<string> ChatCompletionsScoringPath { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> MessagesApiScoringPath { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Swagger { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class CognitiveServicesManagedNetworkConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public CognitiveServicesManagedNetworkConfiguration() { }
@@ -905,9 +1547,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesManagedNetworkSettingsProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -976,18 +1628,28 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesOutboundRuleBasicProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public CognitiveServicesOutboundRuleBasicProperties() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceTagOutboundRuleCategory> Category { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesServiceTagOutboundRuleCategory> Category { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ErrorInformation { get { throw null; } }
         public Azure.Provisioning.BicepList<string> ParentRuleNames { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceTagOutboundRuleStatus> Status { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesServiceTagOutboundRuleStatus> Status { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class CognitiveServicesPrivateEndpointConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1007,9 +1669,19 @@ namespace Azure.Provisioning.CognitiveServices
         public static Azure.Provisioning.CognitiveServices.CognitiveServicesPrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This type is obsolete and will be removed in a future release. Use CognitiveServicesPrivateEndpointConnection instead.")]
@@ -1081,9 +1753,19 @@ namespace Azure.Provisioning.CognitiveServices
         {
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This type is obsolete and will be removed in a future release. Use CognitiveServicesProjectScopedCapabilityHost instead.")]
@@ -1114,24 +1796,52 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.CognitiveServices.CognitiveServicesProjectConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class CognitiveServicesProjectCostControl : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public CognitiveServicesProjectCostControl(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesProject Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CostControlProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.CognitiveServicesProjectCostControl FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesProjectProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public CognitiveServicesProjectProperties() { }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAgentCapabilitySettings CapabilitySettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> DisplayName { get { throw null; } set { } }
         public Azure.Provisioning.BicepDictionary<string> Endpoints { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsDefault { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceAccountProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesProjectToolControls ToolControls { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class CognitiveServicesProjectScopedCapabilityHost : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1147,9 +1857,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesProjectScopedCapabilityHostProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1162,6 +1882,86 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepList<string> VectorStoreConnections { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class CognitiveServicesProjectToolControlEntry : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesProjectToolControlEntry() { }
+        public Azure.Provisioning.BicepValue<string> ConnectorId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> ServerUri { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesProjectToolControlType> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CognitiveServicesProjectToolControls : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesProjectToolControls() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CognitiveServicesProjectToolControlEntry> AllowedTools { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesProjectToolControlsDefaultAction> DefaultAction { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesProjectToolControlsDefaultAction
+    {
+        Deny = 0,
+    }
+    public enum CognitiveServicesProjectToolControlType
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="a2a")]
+        A2a = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="azure_ai_search")]
+        AzureAiSearch = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="azure_function")]
+        AzureFunction = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="bing_grounding")]
+        BingGrounding = 3,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="browser_automation")]
+        BrowserAutomation = 4,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="capture_structured_outputs")]
+        CaptureStructuredOutputs = 5,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="openapi")]
+        Openapi = 6,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="function")]
+        Function = 7,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="file_search")]
+        FileSearch = 8,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="computer_use_preview")]
+        ComputerUsePreview = 9,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="web_search")]
+        WebSearch = 10,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="mcp")]
+        Mcp = 11,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="code_interpreter")]
+        CodeInterpreter = 12,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="image_generation")]
+        ImageGeneration = 13,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="local_shell")]
+        LocalShell = 14,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="shell")]
+        Shell = 15,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="custom")]
+        Custom = 16,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="web_search_preview")]
+        WebSearchPreview = 17,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="apply_patch")]
+        ApplyPatch = 18,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="a2a_preview")]
+        A2aPreview = 19,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="bing_custom_search_preview")]
+        BingCustomSearchPreview = 20,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="browser_automation_preview")]
+        BrowserAutomationPreview = 21,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="fabric_dataagent_preview")]
+        FabricDataagentPreview = 22,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="sharepoint_grounding_preview")]
+        SharepointGroundingPreview = 23,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="memory_search_preview")]
+        MemorySearchPreview = 24,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="work_iq_preview")]
+        WorkIqPreview = 25,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="fabric_iq_preview")]
+        FabricIqPreview = 26,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="toolbox_search_preview")]
+        ToolboxSearchPreview = 27,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="web_iq_preview")]
+        WebIqPreview = 28,
+    }
     public partial class CognitiveServicesQuotaTier : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public CognitiveServicesQuotaTier(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
@@ -1173,9 +1973,19 @@ namespace Azure.Provisioning.CognitiveServices
         public static Azure.Provisioning.CognitiveServices.CognitiveServicesQuotaTier FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CognitiveServicesQuotaTierProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1221,6 +2031,42 @@ namespace Azure.Provisioning.CognitiveServices
         Balanced = 1,
         [System.Runtime.Serialization.DataMemberAttribute(Name="quality")]
         Quality = 2,
+    }
+    public partial class CognitiveServicesServiceTagOutboundRule : Azure.Provisioning.CognitiveServices.CognitiveServicesOutboundRuleBasicProperties
+    {
+        public CognitiveServicesServiceTagOutboundRule() { }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesServiceTagOutboundRuleDestination Destination { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesServiceTagOutboundRuleAction
+    {
+        Allow = 0,
+        Deny = 1,
+    }
+    public enum CognitiveServicesServiceTagOutboundRuleCategory
+    {
+        Required = 0,
+        Recommended = 1,
+        UserDefined = 2,
+        Dependency = 3,
+    }
+    public partial class CognitiveServicesServiceTagOutboundRuleDestination : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesServiceTagOutboundRuleDestination() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesServiceTagOutboundRuleAction> Action { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> AddressPrefixes { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PortRanges { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Protocol { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> ServiceTag { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesServiceTagOutboundRuleStatus
+    {
+        Inactive = 0,
+        Active = 1,
+        Provisioning = 2,
+        Deleting = 3,
+        Failed = 4,
     }
     public partial class CognitiveServicesSku : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -1273,6 +2119,18 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<int> TrafficPercentage { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class CognitiveServicesTrustedCertificateSource : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesTrustedCertificateSource() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CognitiveServicesCertificateBundleReference> CertificateBundleReferences { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesTrustedCertificateSourceType> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesTrustedCertificateSourceType
+    {
+        AzureKeyVault = 0,
+    }
     public partial class CognitiveServicesVersionedAgentReference : Azure.Provisioning.CognitiveServices.CognitiveServicesAgentReferenceProperties
     {
         public CognitiveServicesVersionedAgentReference() { }
@@ -1286,6 +2144,68 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<bool> IgnoreMissingVnetServiceEndpoint { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> State { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesVmPriority
+    {
+        Regular = 0,
+        Spot = 1,
+    }
+    public partial class CognitiveServicesWorkbench : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public CognitiveServicesWorkbench(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesProject Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesWorkbenchProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.CognitiveServicesWorkbench FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class CognitiveServicesWorkbenchProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CognitiveServicesWorkbenchProperties() { }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesComputeConnectivityEndpoints ConnectivityEndpoints { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> CreatedOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> DatasetId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.ResponseError> Errors { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> GpuCount { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> IdleTimeBeforeShutdown { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> ImageLink { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> InstanceType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesWorkbenchProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesComputeSshSettings SshSettings { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CognitiveServicesWorkbenchStatus> Status { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TargetClusterId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> WebEndpoint { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CognitiveServicesWorkbenchProvisioningState
+    {
+        Creating = 0,
+        Succeeded = 1,
+        Failed = 2,
+        Canceled = 3,
+    }
+    public enum CognitiveServicesWorkbenchStatus
+    {
+        Unknown = 0,
+        Creating = 1,
+        Starting = 2,
+        Running = 3,
+        Stopping = 4,
+        Stopped = 5,
+        Restarting = 6,
+        Updating = 7,
+        Deleting = 8,
+        Failed = 9,
     }
     public partial class CommitmentPeriod : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -1324,9 +2244,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CommitmentPlanAccountAssociation : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1349,9 +2279,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class CommitmentPlanAssociation : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1390,6 +2330,121 @@ namespace Azure.Provisioning.CognitiveServices
         public CommitmentQuota() { }
         public Azure.Provisioning.BicepValue<long> Quantity { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Unit { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ContainerInstanceComputeProperties : Azure.Provisioning.CognitiveServices.CognitiveServicesComputeProperties
+    {
+        public ContainerInstanceComputeProperties() { }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesComputeConnectivityEndpoints ConnectivityEndpoints { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> IdleTimeBeforeShutdown { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> ImageLink { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesComputeSshSettings SshSettings { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TargetClusterId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CostControlAction : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlAction() { }
+        public Azure.Provisioning.BicepValue<string> Operator { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<double> Threshold { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlThresholdType> ThresholdType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CostControlAdditionalInfoFilter : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlAdditionalInfoFilter() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlFilterName> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Operator { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> Values { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CostControlCategory
+    {
+        Cost = 0,
+        Tokens = 1,
+    }
+    public partial class CostControlFilter : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlFilter() { }
+        public Azure.Provisioning.CognitiveServices.CostControlAdditionalInfoFilter AdditionalInfo { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CostControlFilter> And { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CostControlFilterName
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="agent")]
+        Agent = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="sessionId")]
+        SessionId = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="project")]
+        Project = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="deployment")]
+        Deployment = 3,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="tokenType")]
+        TokenType = 4,
+    }
+    public partial class CostControlGrouping : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlGrouping() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlGroupingName> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CostControlGroupingName
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="project")]
+        Project = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="agent")]
+        Agent = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="sessionId")]
+        SessionId = 2,
+    }
+    public partial class CostControlNotification : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlNotification() { }
+        public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> EventGridConnectionId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Operator { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<double> Threshold { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlThresholdType> ThresholdType { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class CostControlProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlProperties() { }
+        public Azure.Provisioning.BicepValue<double> Amount { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlCategory> Category { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CostControlFilter Filter { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CostControlGrouping> Grouping { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.CostControlNotification> Notifications { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlPropertiesProvider> Provider { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.CostControlAction> ProviderActions { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlTimeGrain> TimeGrain { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CostControlTimePeriod TimePeriod { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum CostControlPropertiesProvider
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Microsoft.CognitiveServices")]
+        MicrosoftCognitiveServices = 0,
+    }
+    public enum CostControlThresholdType
+    {
+        Percentage = 0,
+        Absolute = 1,
+    }
+    public enum CostControlTimeGrain
+    {
+        Daily = 0,
+        Weekly = 1,
+        Monthly = 2,
+    }
+    public partial class CostControlTimePeriod : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CostControlTimePeriod() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> EndsOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> StartsOn { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class CustomBlocklistConfig : Azure.Provisioning.CognitiveServices.RaiBlocklistConfig
@@ -1431,9 +2486,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public enum DefenderForAISettingState
@@ -1454,6 +2519,13 @@ namespace Azure.Provisioning.CognitiveServices
         OnceCurrentVersionExpired = 1,
         NoAutoUpgrade = 2,
     }
+    public partial class DeploymentSpeculativeDecoding : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public DeploymentSpeculativeDecoding() { }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccountDeploymentModel DraftModel { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> DraftTokenCount { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public enum EncryptionScopeProvisioningState
     {
         Accepted = 0,
@@ -1468,6 +2540,35 @@ namespace Azure.Provisioning.CognitiveServices
     {
         Disabled = 0,
         Enabled = 1,
+    }
+    public partial class FoundryAgentHostingConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public FoundryAgentHostingConfiguration() { }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class FoundryAutoUpgrade : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public FoundryAutoUpgrade() { }
+        public Azure.Provisioning.BicepValue<bool> IsPlannedByMicrosoft { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.FoundryAutoUpgradeMode> Mode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ScheduledOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> StatusReason { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum FoundryAutoUpgradeMode
+    {
+        Enabled = 0,
+        Disabled = 1,
+    }
+    public partial class ManagedClusterFoundryAgentHostingConfiguration : Azure.Provisioning.CognitiveServices.FoundryAgentHostingConfiguration
+    {
+        public ManagedClusterFoundryAgentHostingConfiguration() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ClusterResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> HostingManagementIdentityResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> StorageAccountResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> WorkloadIdentityResourceId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class ManagedIdentityAuthTypeConnectionProperties : Azure.Provisioning.CognitiveServices.CognitiveServicesConnectionProperties
     {
@@ -1532,9 +2633,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class NetworkSecurityPerimeterConfigurationAssociationInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1622,6 +2733,212 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<string> UpgradeUnavailabilityReason { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class RaiAcsAgentShutdownInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsAgentShutdownInterventionPoint() { }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsAgentStartupInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsAgentStartupInterventionPoint() { }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsAnnotationBinding : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsAnnotationBinding() { }
+        public Azure.Provisioning.BicepValue<string> From { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsAnnotatorConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsAnnotatorConfiguration() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsAnnotatorType> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiAcsAnnotatorType
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="classifier")]
+        Classifier = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="llm")]
+        Llm = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="endpoint")]
+        Endpoint = 2,
+    }
+    public enum RaiAcsHarmCategory
+    {
+        Hate = 0,
+        SelfHarm = 1,
+        Sexual = 2,
+        Violence = 3,
+        PromptInjection = 4,
+        ProtectedMaterialText = 5,
+        ProtectedMaterialCode = 6,
+    }
+    public partial class RaiAcsHarmConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsHarmConfiguration() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsHarmCategory> Category { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> HarmConfigId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsInterventionPoint() { }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsPolicyTarget> PolicyTarget { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsPolicyTargetKind> PolicyTargetKind { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsInterventionPoints : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsInterventionPoints() { }
+        public Azure.Provisioning.CognitiveServices.RaiAcsAgentShutdownInterventionPoint AgentShutdown { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsAgentStartupInterventionPoint AgentStartup { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsInterventionPoint Input { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsInterventionPoint Output { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPostModelCallInterventionPoint PostModelCall { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsToolInterventionPoint PostToolCall { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPreModelCallInterventionPoint PreModelCall { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsToolInterventionPoint PreToolCall { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsManifest : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsManifest() { }
+        public Azure.Provisioning.BicepValue<string> AgentControlSpecificationVersion { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotatorConfiguration> Annotators { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsInterventionPoints InterventionPoints { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<System.BinaryData> Metadata { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsRegoPolicy> Policies { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsTool> Tools { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsModerationBindingExtension : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsModerationBindingExtension() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiAcsHarmConfiguration> HarmConfigs { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsModerationSubjectFormat> SubjectFormat { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiAcsModerationSubjectFormat
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="text")]
+        Text = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="canonical_json")]
+        CanonicalJson = 1,
+    }
+    public partial class RaiAcsPolicyBinding : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsPolicyBinding() { }
+        public Azure.Provisioning.CognitiveServices.RaiAcsModerationBindingExtension AacsModeration { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Id { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Query { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiAcsPolicyDefinitionType
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="rego")]
+        Rego = 0,
+    }
+    public enum RaiAcsPolicyTarget
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.agent_init")]
+        AgentInitialization = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.input")]
+        Input = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.messages")]
+        ModelMessages = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.response")]
+        ModelResponse = 3,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.output")]
+        Output = 4,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.tool_call.args")]
+        ToolArguments = 5,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.tool_result.value")]
+        ToolResult = 6,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.summary")]
+        AgentSummary = 7,
+    }
+    public enum RaiAcsPolicyTargetKind
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="agent_init")]
+        AgentInitialization = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="user_input")]
+        UserInput = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="messages")]
+        ModelMessages = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="model_response")]
+        ModelResponse = 3,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="assistant_output")]
+        AssistantOutput = 4,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="tool_args")]
+        ToolArguments = 5,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="tool_result")]
+        ToolResult = 6,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="agent_summary")]
+        AgentSummary = 7,
+    }
+    public partial class RaiAcsPostModelCallInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsPostModelCallInterventionPoint() { }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsPreModelCallInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsPreModelCallInterventionPoint() { }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsRegoPolicy : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsRegoPolicy() { }
+        public Azure.Provisioning.BicepValue<string> Query { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsPolicyDefinitionType> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsTool : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsTool() { }
+        public Azure.Provisioning.BicepValue<string> Clearance { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Id { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> SecurityLabels { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Type { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiAcsToolInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiAcsToolInterventionPoint() { }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsPolicyTarget> PolicyTarget { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsPolicyTargetKind> PolicyTargetKind { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiAcsToolNameSelector> ToolNameFrom { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiAcsToolNameSelector
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$snap.tool_call.name")]
+        ToolCallName = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="$.tool_call.name")]
+        ToolCallNameAlias = 1,
+    }
     public enum RaiActionType
     {
         None = 0,
@@ -1633,6 +2950,32 @@ namespace Azure.Provisioning.CognitiveServices
         Hitl = 3,
         [System.Runtime.Serialization.DataMemberAttribute(Name="RETRY")]
         Retry = 4,
+    }
+    public partial class RaiBinding : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public RaiBinding(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiBindingProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.RaiBinding FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public partial class RaiBindingProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiBindingProperties() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> BoundResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> TargetPolicyName { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class RaiBlocklist : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -1659,9 +3002,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiBlocklistConfig : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1696,9 +3049,19 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiBlocklistItemProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1720,9 +3083,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiContentFilterProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1731,6 +3104,113 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<bool> IsMultiLevelFilter { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiPolicyContentSource> Source { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiEgressDefaultAction
+    {
+        Allow = 0,
+        Deny = 1,
+    }
+    public enum RaiEgressHeaderOperation
+    {
+        Set = 0,
+        Insert = 1,
+        Remove = 2,
+    }
+    public partial class RaiEgressHeaderTransform : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressHeaderTransform() { }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiEgressHeaderOperation> Operation { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Value { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiEgressHeaderValueReference ValueReference { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiEgressHeaderValueReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressHeaderValueReference() { }
+        public Azure.Provisioning.CognitiveServices.RaiEgressManagedIdentityReference ManagedIdentityReference { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiEgressSecretReference SecretReference { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiEgressManagedIdentityReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressManagedIdentityReference() { }
+        public Azure.Provisioning.BicepValue<string> Format { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Resource { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiEgressMode
+    {
+        Enforced = 0,
+        Audit = 1,
+    }
+    public partial class RaiEgressPolicyConfig : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressPolicyConfig() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiEgressDefaultAction> DefaultAction { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiEgressMode> Mode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiEgressRule> Rules { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiEgressRewriteTarget : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressRewriteTarget() { }
+        public Azure.Provisioning.BicepValue<string> Host { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Path { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiEgressScheme> Scheme { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiEgressRule : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressRule() { }
+        public Azure.Provisioning.CognitiveServices.RaiEgressRuleAction Action { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiEgressRuleMatch Match { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiEgressRuleType> RuleType { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiEgressRuleAction : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressRuleAction() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiEgressRuleActionType> ActionType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiEgressHeaderTransform> Headers { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiEgressRewriteTarget Rewrite { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiEgressRuleActionType
+    {
+        Allow = 0,
+        Deny = 1,
+        Transform = 2,
+        Rewrite = 3,
+    }
+    public partial class RaiEgressRuleMatch : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressRuleMatch() { }
+        public Azure.Provisioning.BicepValue<string> Host { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Path { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiEgressRuleType
+    {
+        Fqdn = 0,
+    }
+    public enum RaiEgressScheme
+    {
+        [System.Runtime.Serialization.DataMemberAttribute(Name="http")]
+        Http = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="https")]
+        Https = 1,
+    }
+    public partial class RaiEgressSecretReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiEgressSecretReference() { }
+        public Azure.Provisioning.BicepValue<string> Format { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> SecretId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> SecretKey { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class RaiExternalSafetyProviderSchema : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1747,9 +3227,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiExternalSafetyProviderSchemaProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1798,9 +3288,9 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
-            public static readonly string V2025_12_01;
-            public static readonly string V2026_03_01;
-            public static readonly string V2026_05_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiPolicyContentFilter : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1832,6 +3322,24 @@ namespace Azure.Provisioning.CognitiveServices
         PostToolCall = 3,
         PreRun = 4,
         PostRun = 5,
+        AgentStartup = 6,
+        PreModelCall = 7,
+        PostModelCall = 8,
+        AgentShutdown = 9,
+    }
+    public partial class RaiPolicyCustomExternalSafetyProviderReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiPolicyCustomExternalSafetyProviderReference() { }
+        public Azure.Provisioning.BicepValue<string> ExternalSafetyProviderName { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsBlocking { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ManagedIdentityResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiPolicyContentSource> Source { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum RaiPolicyFormat
+    {
+        ContentFilters = 0,
+        ACS = 1,
     }
     public enum RaiPolicyMode
     {
@@ -1844,9 +3352,14 @@ namespace Azure.Provisioning.CognitiveServices
     public partial class RaiPolicyProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public RaiPolicyProperties() { }
+        public Azure.Provisioning.CognitiveServices.RaiAcsManifest Acs { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiRegoReference> AcsRegos { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> BasePolicyName { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiPolicyContentFilter> ContentFilters { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.CustomBlocklistConfig> CustomBlocklists { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiPolicyCustomExternalSafetyProviderReference> CustomExternalSafetyProviders { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiEgressPolicyConfig EgressPolicy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiPolicyFormat> Format { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiPolicyMode> Mode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiPolicyType> PolicyType { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.CognitiveServices.RaiSafetyProviderSourceConfig> SafetyProviders { get { throw null; } set { } }
@@ -1856,6 +3369,43 @@ namespace Azure.Provisioning.CognitiveServices
     {
         UserManaged = 0,
         SystemManaged = 1,
+    }
+    public partial class RaiRego : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public RaiRego(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.CognitiveServicesAccount Parent { get { throw null; } set { } }
+        public Azure.Provisioning.CognitiveServices.RaiRegoProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.CognitiveServices.RaiRego FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_15_PREVIEW;
+        }
+    }
+    public enum RaiRegoEncoding
+    {
+        None = 0,
+        Base64 = 1,
+    }
+    public partial class RaiRegoProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiRegoProperties() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.RaiRegoEncoding> Encoding { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> Rego { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class RaiRegoReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public RaiRegoReference() { }
+        public Azure.Provisioning.BicepValue<string> RegoName { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class RaiSafetyProviderConfig : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -1885,9 +3435,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiToolLabelProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1920,9 +3480,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public partial class RaiTopicProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2015,6 +3585,7 @@ namespace Azure.Provisioning.CognitiveServices
         [System.Runtime.Serialization.DataMemberAttribute(Name="ResolvingDNS")]
         ResolvingDns = 6,
         Canceled = 7,
+        ExtensionUnreachable = 8,
     }
     public enum ServiceAccountPublicNetworkAccess
     {
@@ -2060,42 +3631,6 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.CognitiveServices.CognitiveServicesConnectionServicePrincipal Credentials { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class ServiceTagOutboundRule : Azure.Provisioning.CognitiveServices.CognitiveServicesOutboundRuleBasicProperties
-    {
-        public ServiceTagOutboundRule() { }
-        public Azure.Provisioning.CognitiveServices.ServiceTagOutboundRuleDestination Destination { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum ServiceTagOutboundRuleAction
-    {
-        Allow = 0,
-        Deny = 1,
-    }
-    public enum ServiceTagOutboundRuleCategory
-    {
-        Required = 0,
-        Recommended = 1,
-        UserDefined = 2,
-        Dependency = 3,
-    }
-    public partial class ServiceTagOutboundRuleDestination : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public ServiceTagOutboundRuleDestination() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.ServiceTagOutboundRuleAction> Action { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<string> AddressPrefixes { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> PortRanges { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> Protocol { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> ServiceTag { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum ServiceTagOutboundRuleStatus
-    {
-        Inactive = 0,
-        Active = 1,
-        Provisioning = 2,
-        Deleting = 3,
-        Failed = 4,
-    }
     public partial class SubscriptionRaiPolicy : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public SubscriptionRaiPolicy(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
@@ -2110,9 +3645,19 @@ namespace Azure.Provisioning.CognitiveServices
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
+            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2025_12_01;
+            public static readonly string V2026_01_15_PREVIEW;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_03_15_PREVIEW;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_09_15_PREVIEW;
+            public static readonly string V2026_11_01;
+            public static readonly string V2026_11_15_PREVIEW;
         }
     }
     public enum TrustedServicesByPassSelection
