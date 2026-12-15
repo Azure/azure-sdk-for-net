@@ -17,48 +17,39 @@ using Azure.ResourceManager.DataProtectionBackup.Models;
 
 namespace Azure.ResourceManager.DataProtectionBackup
 {
-    internal partial class FetchSecondaryRecoveryPointsOperationGroup
+    internal partial class DppCrossTenantVaultMappings
     {
-        internal partial class GetSecondaryRecoveryPointsCollectionResultOfT : Pageable<DataProtectionBackupRecoveryPointData>
+        internal partial class GetAllCollectionResultOfT : Pageable<CrossTenantVaultMappingData>
         {
-            private readonly FetchSecondaryRecoveryPointsOperationGroup _client;
+            private readonly DppCrossTenantVaultMappings _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
-            private readonly AzureLocation _location;
-            private readonly RequestContent _content;
-            private readonly string _filter;
-            private readonly string _skipToken;
+            private readonly string _vaultName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetSecondaryRecoveryPointsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The FetchSecondaryRecoveryPointsOperationGroup client used to send requests. </param>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The DppCrossTenantVaultMappings client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="location"> The name of the Azure region. </param>
-            /// <param name="content"> The content to send as the body of the request. </param>
-            /// <param name="filter"> OData filter options. </param>
-            /// <param name="skipToken"> skipToken Filter. </param>
+            /// <param name="vaultName"> The name of the backup vault. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecondaryRecoveryPointsCollectionResultOfT(FetchSecondaryRecoveryPointsOperationGroup client, Guid subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, string filter, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(DppCrossTenantVaultMappings client, Guid subscriptionId, string resourceGroupName, string vaultName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
-                _location = location;
-                _content = content;
-                _filter = filter;
-                _skipToken = skipToken;
+                _vaultName = vaultName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetSecondaryRecoveryPointsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetSecondaryRecoveryPointsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DataProtectionBackupRecoveryPointData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<CrossTenantVaultMappingData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -68,10 +59,10 @@ namespace Azure.ResourceManager.DataProtectionBackup
                     {
                         yield break;
                     }
-                    AzureBackupRecoveryPointResourceList result = AzureBackupRecoveryPointResourceList.FromResponse(response);
+                    CrossTenantVaultMappingList result = CrossTenantVaultMappingList.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DataProtectionBackupRecoveryPointData>.FromValues((IReadOnlyList<DataProtectionBackupRecoveryPointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CrossTenantVaultMappingData>.FromValues((IReadOnlyList<CrossTenantVaultMappingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -84,7 +75,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecondaryRecoveryPointsRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _content, _filter, _skipToken, _context) : _client.CreateGetSecondaryRecoveryPointsRequest(_subscriptionId, _resourceGroupName, _location, _content, _filter, _skipToken, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _vaultName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _vaultName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -99,46 +90,37 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        internal partial class GetSecondaryRecoveryPointsAsyncCollectionResultOfT : AsyncPageable<DataProtectionBackupRecoveryPointData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<CrossTenantVaultMappingData>
         {
-            private readonly FetchSecondaryRecoveryPointsOperationGroup _client;
+            private readonly DppCrossTenantVaultMappings _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
-            private readonly AzureLocation _location;
-            private readonly RequestContent _content;
-            private readonly string _filter;
-            private readonly string _skipToken;
+            private readonly string _vaultName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetSecondaryRecoveryPointsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The FetchSecondaryRecoveryPointsOperationGroup client used to send requests. </param>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The DppCrossTenantVaultMappings client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="location"> The name of the Azure region. </param>
-            /// <param name="content"> The content to send as the body of the request. </param>
-            /// <param name="filter"> OData filter options. </param>
-            /// <param name="skipToken"> skipToken Filter. </param>
+            /// <param name="vaultName"> The name of the backup vault. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecondaryRecoveryPointsAsyncCollectionResultOfT(FetchSecondaryRecoveryPointsOperationGroup client, Guid subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, string filter, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(DppCrossTenantVaultMappings client, Guid subscriptionId, string resourceGroupName, string vaultName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
-                _location = location;
-                _content = content;
-                _filter = filter;
-                _skipToken = skipToken;
+                _vaultName = vaultName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetSecondaryRecoveryPointsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetSecondaryRecoveryPointsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DataProtectionBackupRecoveryPointData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<CrossTenantVaultMappingData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -146,7 +128,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DataProtectionBackupRecoveryPointData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CrossTenantVaultMappingData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -156,10 +138,10 @@ namespace Azure.ResourceManager.DataProtectionBackup
                     {
                         yield break;
                     }
-                    AzureBackupRecoveryPointResourceList result = AzureBackupRecoveryPointResourceList.FromResponse(response);
+                    CrossTenantVaultMappingList result = CrossTenantVaultMappingList.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DataProtectionBackupRecoveryPointData>.FromValues((IReadOnlyList<DataProtectionBackupRecoveryPointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CrossTenantVaultMappingData>.FromValues((IReadOnlyList<CrossTenantVaultMappingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -173,7 +155,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSecondaryRecoveryPointsRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _content, _filter, _skipToken, _context) : _client.CreateGetSecondaryRecoveryPointsRequest(_subscriptionId, _resourceGroupName, _location, _content, _filter, _skipToken, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _vaultName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _vaultName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
