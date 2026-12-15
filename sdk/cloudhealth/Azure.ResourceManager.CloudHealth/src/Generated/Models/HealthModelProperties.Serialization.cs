@@ -14,7 +14,7 @@ using Azure.ResourceManager.CloudHealth;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> HealthModel properties. </summary>
-    internal partial class HealthModelProperties : IJsonModel<HealthModelProperties>
+    public partial class HealthModelProperties : IJsonModel<HealthModelProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -79,6 +79,31 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(DataPlaneUri))
+            {
+                writer.WritePropertyName("dataPlaneUri"u8);
+                writer.WriteStringValue(DataPlaneUri.AbsoluteUri);
+            }
+            if (Optional.IsDefined(PublicNetworkAccess))
+            {
+                writer.WritePropertyName("publicNetworkAccess"u8);
+                writer.WriteStringValue(PublicNetworkAccess.Value.ToString());
+            }
+            if (Optional.IsCollectionDefined(DataPlaneIPAllowList))
+            {
+                writer.WritePropertyName("dataPlaneIpAllowList"u8);
+                writer.WriteStartArray();
+                foreach (string item in DataPlaneIPAllowList)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -122,6 +147,9 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 return null;
             }
             HealthModelProvisioningState? provisioningState = default;
+            Uri dataPlaneUri = default;
+            HealthModelPublicNetworkAccess? publicNetworkAccess = default;
+            IList<string> dataPlaneIPAllowList = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -134,12 +162,51 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     provisioningState = new HealthModelProvisioningState(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("dataPlaneUri"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    dataPlaneUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    continue;
+                }
+                if (prop.NameEquals("publicNetworkAccess"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    publicNetworkAccess = new HealthModelPublicNetworkAccess(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("dataPlaneIpAllowList"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<string> array = new List<string>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
+                    }
+                    dataPlaneIPAllowList = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HealthModelProperties(provisioningState, additionalBinaryDataProperties);
+            return new HealthModelProperties(provisioningState, dataPlaneUri, publicNetworkAccess, dataPlaneIPAllowList ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary>
     /// SignalDefinition properties
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LogAnalyticsQuerySignalDefinitionProperties"/>, <see cref="PrometheusMetricsSignalDefinitionProperties"/>, and <see cref="ResourceMetricSignalDefinitionProperties"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="GenevaMetricsSignalDefinitionProperties"/>, <see cref="LogAnalyticsQuerySignalDefinitionProperties"/>, <see cref="PrometheusMetricsSignalDefinitionProperties"/>, and <see cref="ResourceMetricSignalDefinitionProperties"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownHealthModelSignalDefinitionProperties))]
     public abstract partial class HealthModelSignalDefinitionProperties : IJsonModel<HealthModelSignalDefinitionProperties>
@@ -168,6 +168,8 @@ namespace Azure.ResourceManager.CloudHealth.Models
             {
                 switch (discriminator.GetString())
                 {
+                    case "GenevaMetricsQuery":
+                        return GenevaMetricsSignalDefinitionProperties.DeserializeGenevaMetricsSignalDefinitionProperties(element, options);
                     case "LogAnalyticsQuery":
                         return LogAnalyticsQuerySignalDefinitionProperties.DeserializeLogAnalyticsQuerySignalDefinitionProperties(element, options);
                     case "PrometheusMetricsQuery":

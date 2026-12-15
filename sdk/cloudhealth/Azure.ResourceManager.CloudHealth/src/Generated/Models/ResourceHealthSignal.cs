@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ResourceHealthSignal"/>. </summary>
-        /// <param name="enabled"> Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health. Defaults to Enabled. </param>
+        /// <param name="configuration"> Resource Health assignment policy. Automatic applies the signal when supported; Disabled opts out. Defaults to Automatic. </param>
         /// <param name="signalName"> The unique name of the Azure resource health signal. System assigned. </param>
         /// <param name="status"> Current status of the Azure resource health signal. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceHealthSignal(ResourceHealthAvailabilityStateSignalBehavior? enabled, string signalName, ResourceHealthSignalStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceHealthSignal(ResourceHealthAvailabilityStateSignalBehavior? configuration, string signalName, ResourceHealthSignalStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Enabled = enabled;
+            Configuration = configuration;
             SignalName = signalName;
             Status = status;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health. Defaults to Enabled. </summary>
-        public ResourceHealthAvailabilityStateSignalBehavior? Enabled { get; set; }
+        /// <summary> Resource Health assignment policy. Automatic applies the signal when supported; Disabled opts out. Defaults to Automatic. </summary>
+        public ResourceHealthAvailabilityStateSignalBehavior? Configuration { get; set; }
 
         /// <summary> The unique name of the Azure resource health signal. System assigned. </summary>
         public string SignalName { get; }

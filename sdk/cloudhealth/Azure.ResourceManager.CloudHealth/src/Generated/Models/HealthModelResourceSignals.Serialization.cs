@@ -99,10 +99,10 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(ResourceHealth))
+            if (Optional.IsDefined(PlatformSignals))
             {
-                writer.WritePropertyName("resourceHealth"u8);
-                writer.WriteObjectValue(ResourceHealth, options);
+                writer.WritePropertyName("platformSignals"u8);
+                writer.WriteObjectValue(PlatformSignals, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
             ResourceIdentifier azureResourceId = default;
             string azureResourceKind = default;
             IList<HealthModelResourceMetricSignal> signals = default;
-            ResourceHealthSignal resourceHealth = default;
+            PlatformSignals platformSignals = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -183,13 +183,13 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     signals = array;
                     continue;
                 }
-                if (prop.NameEquals("resourceHealth"u8))
+                if (prop.NameEquals("platformSignals"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    resourceHealth = ResourceHealthSignal.DeserializeResourceHealthSignal(prop.Value, options);
+                    platformSignals = PlatformSignals.DeserializePlatformSignals(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 azureResourceId,
                 azureResourceKind,
                 signals ?? new ChangeTrackingList<HealthModelResourceMetricSignal>(),
-                resourceHealth,
+                platformSignals,
                 additionalBinaryDataProperties);
         }
     }
