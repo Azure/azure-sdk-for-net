@@ -12,8 +12,9 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     // Suppresses the generated 22-parameter PaloAltoNetworksFirewallData and 11-parameter
-    // FirewallUpdateProperties overloads so the custom all-optional overloads below can add a
-    // trailing `cloudManagerName = default` parameter for GA 1.2.1 named-argument compatibility.
+    // FirewallUpdateProperties overloads so the custom all-optional overloads below keep all
+    // GA 1.2.1 parameters first in their original order (including `cloudManagerName`) and append
+    // the new preview parameters at the end for GA 1.2.1 positional and named-argument compatibility.
     [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(
         nameof(PaloAltoNetworksFirewallData),
         typeof(ResourceIdentifier),
@@ -68,10 +69,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         public static PaloAltoNetworksFirewallStatusData PaloAltoNetworksFirewallStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FirewallBooleanType? isPanoramaManaged, FirewallHealthStatus? healthStatus, string healthReason, FirewallPanoramaStatus panoramaStatus, FirewallProvisioningStateType? provisioningState)
             => PaloAltoNetworksFirewallStatusData(id, name, resourceType, systemData, isPanoramaManaged, healthStatus, healthReason, panoramaStatus, provisioningState, default, default);
 
-        // Restores `= default` on all parameters of the primary factory overload (the generator drops
-        // defaults on the first 18 parameters) and adds a trailing `cloudManagerName = default`
-        // parameter so GA 1.2.1 callers omitting optional arguments or naming `cloudManagerName`
-        // continue to compile.
+        // Restores `= default` on all parameters of the primary factory overload, keeps the 19
+        // GA 1.2.1 parameters first in their original order (ending with `cloudManagerName`, then
+        // `identity`), and appends the new preview parameters so GA 1.2.1 positional, omitted, and
+        // named-argument calls continue to compile without ambiguity.
         /// <summary> Initializes a new instance of <see cref="Ngfw.PaloAltoNetworksFirewallData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -80,12 +81,20 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="panETag"> panEtag info. </param>
-        /// <param name="firewallSku"> Firewall SKU type, Default will be STANDARD. </param>
-        /// <param name="sessionDrainTimeoutInMinutes"> Time in minutes to keep serving existing traffic during scale-in or upgrade events before removing a firewall instance. Can only be set on PUT, not updatable via PATCH, Default will be 15. </param>
         /// <param name="networkProfile"> Network settings. </param>
         /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="isStrataCloudManaged"> Strata Cloud Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="panoramaConfig"> Panorama Configuration. </param>
+        /// <param name="associatedRulestack"> Associated Rulestack. </param>
+        /// <param name="dnsSettings"> DNS settings for Firewall. </param>
+        /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="planData"> Billing plan information. </param>
+        /// <param name="marketplaceDetails"> Marketplace details. </param>
+        /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="firewallSku"> Firewall SKU type, Default will be STANDARD. </param>
+        /// <param name="sessionDrainTimeoutInMinutes"> Time in minutes to keep serving existing traffic during scale-in or upgrade events before removing a firewall instance. Can only be set on PUT, not updatable via PATCH, Default will be 15. </param>
         /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
         /// <param name="firewallMode">
         /// The firewall mode this resource provisions, derived by the service from the Marketplace plan.
@@ -93,16 +102,8 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// derived from the plan. It is absent on firewalls stored before this property was introduced,
         /// and a reader must treat an absent value as CNGFW.
         /// </param>
-        /// <param name="associatedRulestack"> Associated Rulestack. </param>
-        /// <param name="dnsSettings"> DNS settings for Firewall. </param>
-        /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="planData"> Billing plan information. </param>
-        /// <param name="marketplaceDetails"> Marketplace details. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
         /// <returns> A new <see cref="Ngfw.PaloAltoNetworksFirewallData"/> instance for mocking. </returns>
-        public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ETag? panETag = default, string firewallSku = default, int? sessionDrainTimeoutInMinutes = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, StrataCloudManagerConfiguration strataCloudManagerConfiguration = default, FirewallMode? firewallMode = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallProvisioningState? provisioningState = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, ManagedServiceIdentity identity = default, string cloudManagerName = default)
+        public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ETag? panETag = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallProvisioningState? provisioningState = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, string cloudManagerName = default, ManagedServiceIdentity identity = default, string firewallSku = default, int? sessionDrainTimeoutInMinutes = default, StrataCloudManagerConfiguration strataCloudManagerConfiguration = default, FirewallMode? firewallMode = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             strataCloudManagerConfiguration ??= cloudManagerName is null ? null : new StrataCloudManagerConfiguration(cloudManagerName);
@@ -135,24 +136,24 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 default);
         }
 
-        // Adds a trailing `cloudManagerName = default` parameter to the primary FirewallUpdateProperties
-        // factory overload so GA 1.2.1 callers naming `cloudManagerName` with omitted optional arguments
-        // continue to compile.
+        // Keeps the 11 GA 1.2.1 parameters first in their original order (with `cloudManagerName`
+        // sixth) and appends `strataCloudManagerConfiguration = default` so GA 1.2.1 positional,
+        // omitted, and named-argument calls continue to compile without ambiguity.
         /// <summary> The updatable properties of the FirewallResource. </summary>
         /// <param name="panETag"> panEtag info. </param>
         /// <param name="networkProfile"> Network settings. </param>
         /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="isStrataCloudManaged"> Strata Cloud Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="panoramaConfig"> Panorama Configuration. </param>
-        /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
+        /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
         /// <param name="associatedRulestack"> Associated Rulestack. </param>
         /// <param name="dnsSettings"> DNS settings for Firewall. </param>
         /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
         /// <param name="planData"> Billing plan information. </param>
         /// <param name="marketplaceDetails"> Marketplace details. </param>
-        /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
+        /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
         /// <returns> A new <see cref="Models.FirewallUpdateProperties"/> instance for mocking. </returns>
-        public static FirewallUpdateProperties FirewallUpdateProperties(ETag? panETag = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, StrataCloudManagerConfiguration strataCloudManagerConfiguration = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, string cloudManagerName = default)
+        public static FirewallUpdateProperties FirewallUpdateProperties(ETag? panETag = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, string cloudManagerName = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, StrataCloudManagerConfiguration strataCloudManagerConfiguration = default)
         {
             frontEndSettings ??= new ChangeTrackingList<FirewallFrontendSetting>();
             strataCloudManagerConfiguration ??= cloudManagerName is null ? null : new StrataCloudManagerConfiguration(cloudManagerName);

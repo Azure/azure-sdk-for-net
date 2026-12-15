@@ -218,6 +218,55 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Tests
                 null);
             Assert.AreEqual("fw-legacy19", legacy19.Name);
             Assert.AreEqual("scm-positional", legacy19.CloudManagerName);
+
+            // Verify GA 1.2.1 positional callers omitting trailing optional arguments continue to bind with their 1.2.1 parameter positions.
+            FirewallNetworkProfile profile = ArmPaloAltoNetworksNgfwModelFactory.FirewallNetworkProfile(networkType: FirewallNetworkType.Vnet);
+
+            PaloAltoNetworksFirewallData positionalPartialData = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                null,
+                "fw",
+                default,
+                null,
+                null,
+                AzureLocation.EastUS,
+                new ETag("e"),
+                profile);
+            Assert.AreEqual("fw", positionalPartialData.Name);
+            Assert.AreEqual(AzureLocation.EastUS, positionalPartialData.Location);
+            Assert.AreEqual(new ETag("e"), positionalPartialData.PanETag);
+            Assert.AreSame(profile, positionalPartialData.NetworkProfile);
+
+            FirewallUpdateProperties positionalPartialUpdate = ArmPaloAltoNetworksNgfwModelFactory.FirewallUpdateProperties(
+                new ETag("e"),
+                profile,
+                FirewallBooleanType.False,
+                FirewallBooleanType.True,
+                null,
+                "scm");
+            Assert.AreEqual(new ETag("e"), positionalPartialUpdate.PanETag);
+            Assert.AreSame(profile, positionalPartialUpdate.NetworkProfile);
+            Assert.AreEqual(FirewallBooleanType.False, positionalPartialUpdate.IsPanoramaManaged);
+            Assert.AreEqual(FirewallBooleanType.True, positionalPartialUpdate.IsStrataCloudManaged);
+            Assert.AreEqual("scm", positionalPartialUpdate.CloudManagerName);
+            Assert.IsNotNull(positionalPartialUpdate.StrataCloudManagerConfiguration);
+            Assert.AreEqual("scm", positionalPartialUpdate.StrataCloudManagerConfiguration.CloudManagerName);
+
+            // Verify full 11-argument GA 1.2.1 positional call to FirewallUpdateProperties binds unambiguously to the hidden 1.2.1 overload.
+            FirewallUpdateProperties legacy11Update = ArmPaloAltoNetworksNgfwModelFactory.FirewallUpdateProperties(
+                new ETag("e"),
+                profile,
+                FirewallBooleanType.False,
+                FirewallBooleanType.True,
+                null,
+                "scm-positional-11",
+                null,
+                null,
+                null,
+                null,
+                null);
+            Assert.AreEqual("scm-positional-11", legacy11Update.CloudManagerName);
+            Assert.IsNotNull(legacy11Update.StrataCloudManagerConfiguration);
+            Assert.AreEqual("scm-positional-11", legacy11Update.StrataCloudManagerConfiguration.CloudManagerName);
         }
 
         [Test]
