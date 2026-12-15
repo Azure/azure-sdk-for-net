@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IdentityBindingProfileData, IdentityBindingProfileResource>(new IdentityBindingProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IdentityBindingProfileData, IdentityBindingProfileResource>(new IdentityBindingProfiles.GetByFleetAsyncCollectionResultOfT(
                 _identityBindingProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IdentityBindingProfileData, IdentityBindingProfileResource>(new IdentityBindingProfileDataCollectionResultOfT(
+            return new PageableWrapper<IdentityBindingProfileData, IdentityBindingProfileResource>(new IdentityBindingProfiles.GetByFleetCollectionResultOfT(
                 _identityBindingProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

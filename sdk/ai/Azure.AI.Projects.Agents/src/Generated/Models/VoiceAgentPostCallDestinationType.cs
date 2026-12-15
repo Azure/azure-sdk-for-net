@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentPostCallDestinationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentPostCallDestinationType?(string value) => value == null ? null : new VoiceAgentPostCallDestinationType(value);
+        public static implicit operator VoiceAgentPostCallDestinationType?(string value) => value == null ? (VoiceAgentPostCallDestinationType?)null : new VoiceAgentPostCallDestinationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

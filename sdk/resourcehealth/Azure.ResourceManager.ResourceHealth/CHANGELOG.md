@@ -1,14 +1,14 @@
 # Release History
 
-## 1.2.0-beta.1 (Unreleased)
+## 1.2.0-beta.1 (2026-12-14)
 
 ### Features Added
 
+- Added support for API version `2026-07-01` and Advisor recommendation operation links on Resource Health events.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Some positional-prefix calls to `ArmResourceHealthModelFactory.ResourceHealthEventData` from version `1.1.0` require named arguments because `advisorRecommendations` now precedes `eventSource`.
 
 ## 1.1.0 (2026-06-28)
 

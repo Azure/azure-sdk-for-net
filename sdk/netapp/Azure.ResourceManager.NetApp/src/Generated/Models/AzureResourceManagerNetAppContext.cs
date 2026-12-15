@@ -17,6 +17,7 @@ namespace Azure.ResourceManager.NetApp
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AccountProperties))]
+    [ModelReaderWriterBuildable(typeof(AccountPropertiesPatch))]
     [ModelReaderWriterBuildable(typeof(AvailabilityZoneMapping))]
     [ModelReaderWriterBuildable(typeof(BackupPatchProperties))]
     [ModelReaderWriterBuildable(typeof(BackupPoliciesList))]

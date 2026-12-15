@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GoalMembersData, GoalMembersResource>(new GoalMembersDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GoalMembersData, GoalMembersResource>(new GoalResources.GetAllAsyncCollectionResultOfT(
                 _goalResourcesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GoalMembersData, GoalMembersResource>(new GoalMembersDataCollectionResultOfT(
+            return new PageableWrapper<GoalMembersData, GoalMembersResource>(new GoalResources.GetAllCollectionResultOfT(
                 _goalResourcesRestClient,
                 Id.Parent.Name,
                 Id.Name,

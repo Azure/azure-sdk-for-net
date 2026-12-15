@@ -15,7 +15,7 @@ using Samples.Models;
 
 namespace Samples
 {
-    internal partial class CatClientGetCatsCollectionResult : global::Azure.Pageable<global::System.BinaryData>
+    internal partial class GetCatsCollectionResult : global::Azure.Pageable<global::System.BinaryData>
     {
         private readonly global::Samples.CatClient _client;
         private readonly string _myToken;
@@ -23,13 +23,13 @@ namespace Samples
         private readonly global::Azure.RequestContext _context;
         private readonly string _diagnosticScope;
 
-        /// <summary> Initializes a new instance of CatClientGetCatsCollectionResult, which is used to iterate over the pages of a collection. </summary>
+        /// <summary> Initializes a new instance of GetCatsCollectionResult, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The CatClient client used to send requests. </param>
         /// <param name="myToken"> myToken description. </param>
         /// <param name="maxPageSize"> maxpagesize description. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public CatClientGetCatsCollectionResult(global::Samples.CatClient client, string myToken, int maxPageSize, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
+        public GetCatsCollectionResult(global::Samples.CatClient client, string myToken, int maxPageSize, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
         {
             _client = client;
             _myToken = myToken;
@@ -38,10 +38,10 @@ namespace Samples
             _diagnosticScope = diagnosticScope;
         }
 
-        /// <summary> Gets the pages of CatClientGetCatsCollectionResult as an enumerable collection. </summary>
+        /// <summary> Gets the pages of GetCatsCollectionResult as an enumerable collection. </summary>
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <returns> The pages of CatClientGetCatsCollectionResult as an enumerable collection. </returns>
+        /// <returns> The pages of GetCatsCollectionResult as an enumerable collection. </returns>
         public override global::System.Collections.Generic.IEnumerable<global::Azure.Page<global::System.BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             string nextPage = (continuationToken ?? _myToken);

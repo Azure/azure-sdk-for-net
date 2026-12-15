@@ -154,6 +154,11 @@ namespace Azure.Search.Documents.Tests
         public string SearchStorageKey => GetRecordedVariable(StorageAccountKeyVariableName, options => options.IsSecret());
 
         /// <summary>
+        /// Gets an optional storage connection string, including a ResourceId connection for managed identity.
+        /// </summary>
+        public string SearchStorageConnectionString => GetRecordedOptionalVariable("SEARCH_STORAGE_CONNECTION_STRING", options => options.IsSecret());
+
+        /// <summary>
         /// Gets the Cognitive Services key for skillsets.
         /// </summary>
         public string SearchCognitiveKey => GetRecordedVariable(CognitiveKeyVariableName, options => options.IsSecret());
@@ -177,6 +182,11 @@ namespace Azure.Search.Documents.Tests
         /// Gets the recorded value for the CLIENT_ID, which gets sanitized as part of the payload.
         /// </summary>
         public string RecordedClientSecret => GetRecordedVariable(ClientSecretVariableName, options => options.IsSecret());
+
+        /// <summary>
+        /// Gets the optional OpenAI key
+        /// </summary>
+        public string OpenAIKey => GetRecordedOptionalVariable(OpenAIKeyVariableName, options => options.IsSecret());
 
         /// <summary>
         /// Gets the optional OpenAI URL used used for Vector Search.

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicyDataAsyncCollectionResultOfT(_webApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WebApplicationFirewallPolicyCollection.GetAll"), data => new WebApplicationFirewallPolicyResource(Client, data));
+            return new AsyncPageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicies.ListAsyncCollectionResultOfT(_webApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WebApplicationFirewallPolicyCollection.GetAll"), data => new WebApplicationFirewallPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicyDataCollectionResultOfT(_webApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WebApplicationFirewallPolicyCollection.GetAll"), data => new WebApplicationFirewallPolicyResource(Client, data));
+            return new PageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicies.ListCollectionResultOfT(_webApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WebApplicationFirewallPolicyCollection.GetAll"), data => new WebApplicationFirewallPolicyResource(Client, data));
         }
 
         /// <summary>

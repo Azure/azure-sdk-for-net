@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscoveryNodePoolData, DiscoveryNodePoolResource>(new DiscoveryNodePoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DiscoveryNodePoolData, DiscoveryNodePoolResource>(new NodePools.GetBySupercomputerAsyncCollectionResultOfT(
                 _nodePoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscoveryNodePoolData, DiscoveryNodePoolResource>(new DiscoveryNodePoolDataCollectionResultOfT(
+            return new PageableWrapper<DiscoveryNodePoolData, DiscoveryNodePoolResource>(new NodePools.GetBySupercomputerCollectionResultOfT(
                 _nodePoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<QueryEndpointLocationData, QueryEndpointLocationResource>(new QueryEndpointLocationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<QueryEndpointLocationData, QueryEndpointLocationResource>(new QueryEndpointLocations.GetByQueryEndpointAsyncCollectionResultOfT(
                 _queryEndpointLocationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<QueryEndpointLocationData, QueryEndpointLocationResource>(new QueryEndpointLocationDataCollectionResultOfT(
+            return new PageableWrapper<QueryEndpointLocationData, QueryEndpointLocationResource>(new QueryEndpointLocations.GetByQueryEndpointCollectionResultOfT(
                 _queryEndpointLocationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,

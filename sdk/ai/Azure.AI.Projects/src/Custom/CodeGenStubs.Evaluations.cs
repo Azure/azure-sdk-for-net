@@ -72,7 +72,7 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("PagedRedTeam")] internal partial class PagedRedTeam { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectInsight")] public partial class ProjectInsight { }
-[CodeGenType("PagedSchedule")] internal partial class PagedSchedule { }
+[CodeGenType("PagedProjectsSchedule")] internal partial class PagedProjectsSchedule { }
 [CodeGenType("PagedScheduleRun")] internal partial class PagedScheduleRun { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectsInsight")] public partial class ProjectsInsight { }
@@ -102,11 +102,3 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("UnknownScheduleTask")] internal partial class UnknownScheduleTask { }
 [CodeGenType("UnknownRedTeamTargetConfig")][Experimental("AAIP001")] internal partial class UnknownTargetConfig { }
 [CodeGenType("UnknownTrigger")] internal partial class UnknownTrigger { }
-
-// Mark experimental classes if they cannot be marked automatically.
-[CodeGenType("ProjectInsightsGetAllAsyncCollectionResult")][Experimental("AAIP001")] internal partial class ProjectInsightsGetAllAsyncCollectionResult { }
-[CodeGenType("ProjectInsightsGetAllCollectionResult")][Experimental("AAIP001")] internal partial class ProjectInsightsGetAllCollectionResult { }
-[CodeGenType("EvaluationTaxonomiesGetAllAsyncCollectionResult")][Experimental("AAIP001")] internal partial class EvaluationTaxonomiesGetAllAsyncCollectionResult { }
-[CodeGenType("EvaluationTaxonomiesGetAllCollectionResult")][Experimental("AAIP001")] internal partial class EvaluationTaxonomiesGetAllCollectionResult { }
-[CodeGenType("RedTeamsGetAllAsyncCollectionResult")][Experimental("AAIP001")] internal partial class RedTeamsGetAllAsyncCollectionResult { }
-[CodeGenType("RedTeamsGetAllCollectionResult")][Experimental("AAIP001")] internal partial class RedTeamsGetAllCollectionResult { }

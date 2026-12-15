@@ -5,7 +5,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Evaluation
@@ -29,19 +28,6 @@ namespace Azure.AI.Projects.Evaluation
         {
             Target = target;
             RiskCategories = riskCategories;
-        }
-
-        /// <summary> Initializes a new instance of <see cref="AgentTaxonomyInput"/>. </summary>
-        /// <param name="target"> Target configuration for the agent. </param>
-        /// <param name="riskCategories"> List of risk categories to evaluate against. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="target"/> or <paramref name="riskCategories"/> is null. </exception>
-        public AgentTaxonomyInput(EvaluationTarget target, IEnumerable<RiskCategory> riskCategories) : this()
-        {
-            Argument.AssertNotNull(target, nameof(target));
-            Argument.AssertNotNull(riskCategories, nameof(riskCategories));
-
-            Target = target;
-            RiskCategories = riskCategories.ToList();
         }
 
         /// <summary> Target configuration for the agent. </summary>

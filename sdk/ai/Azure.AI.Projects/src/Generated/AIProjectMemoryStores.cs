@@ -1122,7 +1122,7 @@ namespace Azure.AI.Projects.Memory
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                return new AIProjectMemoryStoresGetMemoriesAsyncCollectionResult(
+                return new GetMemoriesAsyncCollectionResult(
                     this,
                     name,
                     content,

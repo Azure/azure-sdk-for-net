@@ -33,9 +33,9 @@ Use the Azure.Search.Documents client library to:
 
 ## Getting started
 
-This version of the library uses the `2026-10-01` GA service API by default. To
-select an earlier supported GA API, set `SearchClientOptions.ServiceVersion`
-when constructing `SearchClientOptions`.
+This preview version of the library uses the `2026-11-01-preview` service API by
+default. To select an earlier supported API, set
+`SearchClientOptions.ServiceVersion` when constructing `SearchClientOptions`.
 
 ### Install the package
 
@@ -528,8 +528,11 @@ Use `KnowledgeBaseRetrievalClient` to retrieve grounded responses from a knowled
 - [Knowledge base CRUD operations](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample12_KnowledgeBaseOperations.md)
 - [Configure a knowledge base](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample13_KnowledgeBaseConfiguration.md)
 - [Inspect retrieval responses](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample14_KnowledgeRetrievalResponse.md)
+- [Configure November preview retrieval defaults and request overrides](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample13_KnowledgeBasePreviewConfiguration.md)
+- [Inspect November preview response metadata and override source behavior](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample14_KnowledgeRetrievalPreviewResponse.md)
 - [Upload and manage files in a knowledge source](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample15_FileKnowledgeSource.md)
 - [Stream typed knowledge base retrieval events](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample16_KnowledgeBaseRetrievalStreaming.md)
+- [Preview graph queries, topic-graph vectors, facet filter hints, and random scoring](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.Search.Documents/samples/Sample23_NovemberPreview.md)
 
 ### Authenticate in a National Cloud
 

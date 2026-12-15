@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsFabricShortcutData, EventHubsFabricShortcutResource>(new EventHubsFabricShortcutDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EventHubsFabricShortcutData, EventHubsFabricShortcutResource>(new FabricShortcuts.GetByEventHubAsyncCollectionResultOfT(
                 _fabricShortcutsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsFabricShortcutData, EventHubsFabricShortcutResource>(new EventHubsFabricShortcutDataCollectionResultOfT(
+            return new PageableWrapper<EventHubsFabricShortcutData, EventHubsFabricShortcutResource>(new FabricShortcuts.GetByEventHubCollectionResultOfT(
                 _fabricShortcutsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

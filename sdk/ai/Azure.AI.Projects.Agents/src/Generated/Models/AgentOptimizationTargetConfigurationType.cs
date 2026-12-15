@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationTargetConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationTargetConfigurationType?(string value) => value == null ? null : new AgentOptimizationTargetConfigurationType(value);
+        public static implicit operator AgentOptimizationTargetConfigurationType?(string value) => value == null ? (AgentOptimizationTargetConfigurationType?)null : new AgentOptimizationTargetConfigurationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

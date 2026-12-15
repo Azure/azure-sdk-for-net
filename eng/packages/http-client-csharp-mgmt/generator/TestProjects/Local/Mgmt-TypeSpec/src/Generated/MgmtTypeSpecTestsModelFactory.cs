@@ -377,8 +377,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="boolValue"> boolean value. </param>
         /// <param name="floatValue"> float value. </param>
         /// <param name="doubleValue"> double value. </param>
+        /// <param name="trackedResource"> Common ARM types used as properties must use framework deserialization. </param>
         /// <returns> A new <see cref="Models.BarProperties"/> instance for mocking. </returns>
-        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default)
+        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default, TrackedResourceData trackedResource = default)
         {
             return new BarProperties(
                 serviceUri,
@@ -386,6 +387,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 boolValue,
                 floatValue,
                 doubleValue,
+                trackedResource,
                 default);
         }
 
@@ -2200,6 +2202,24 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         public static IPv4Address IPv4Address(string address = default)
         {
             return new IPv4Address(address, default);
+        }
+
+        /// <summary> A fixed singleton under a variable subscription location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Tests.LocationSingletonData"/> instance for mocking. </returns>
+        public static LocationSingletonData LocationSingletonData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlaywrightQuotaProperties properties = default)
+        {
+            return new LocationSingletonData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
         }
     }
 }

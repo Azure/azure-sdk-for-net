@@ -150,7 +150,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new RedTeamsGetAllCollectionResult(this, options);
+                return new GetAllCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -176,7 +176,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new RedTeamsGetAllAsyncCollectionResult(this, options);
+                return new GetAllAsyncCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -190,7 +190,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<RedTeam> GetAll(CancellationToken cancellationToken = default)
         {
-            return new RedTeamsGetAllCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the redteams available in the current project. </summary>
@@ -198,7 +198,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<RedTeam> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            return new RedTeamsGetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScriptExecutionData, ScriptExecutionResource>(new ScriptExecutionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ScriptExecutionData, ScriptExecutionResource>(new ScriptExecutions.GetAllAsyncCollectionResultOfT(
                 _scriptExecutionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScriptExecutionData, ScriptExecutionResource>(new ScriptExecutionDataCollectionResultOfT(
+            return new PageableWrapper<ScriptExecutionData, ScriptExecutionResource>(new ScriptExecutions.GetAllCollectionResultOfT(
                 _scriptExecutionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

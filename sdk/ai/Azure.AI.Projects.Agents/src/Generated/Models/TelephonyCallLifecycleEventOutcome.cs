@@ -70,7 +70,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallLifecycleEventOutcome"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallLifecycleEventOutcome?(string value) => value == null ? null : new TelephonyCallLifecycleEventOutcome(value);
+        public static implicit operator TelephonyCallLifecycleEventOutcome?(string value) => value == null ? (TelephonyCallLifecycleEventOutcome?)null : new TelephonyCallLifecycleEventOutcome(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

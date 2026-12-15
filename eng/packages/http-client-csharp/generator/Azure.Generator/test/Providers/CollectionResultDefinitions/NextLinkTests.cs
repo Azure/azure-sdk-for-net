@@ -19,8 +19,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -33,8 +33,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsAsyncCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsAsyncCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -47,8 +47,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Header);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -61,8 +61,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Header);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsAsyncCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsAsyncCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -75,8 +75,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResultOfT");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResultOfT");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -89,8 +89,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsAsyncCollectionResultOfT");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsAsyncCollectionResultOfT");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -103,8 +103,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Header);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResultOfT");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResultOfT");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -117,8 +117,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Header);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsAsyncCollectionResultOfT");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsAsyncCollectionResultOfT");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -145,12 +145,12 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
             var felineClient = InputFactory.Client("felineClient", methods: [inputServiceMethod], clientNamespace: "Felines");
             MockHelpers.LoadMockGenerator(inputModels: () => [inputModel], clients: () => [catClient, felineClient]);
 
-            var catClientCollectionResult = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var catClientCollectionResult = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult" && t.Type.Namespace == "Cats");
             Assert.IsNotNull(catClientCollectionResult);
 
-            var felineClientCollectionResult = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "FelineClientGetCatsCollectionResult");
+            var felineClientCollectionResult = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult" && t.Type.Namespace == "Felines");
             Assert.IsNotNull(felineClientCollectionResult);
         }
 
@@ -159,8 +159,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body, useStringProperty: true);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResultOfT");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResultOfT");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -173,8 +173,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body, useStringProperty: true);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -258,8 +258,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body, includeMaxPageSize: true);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);
@@ -272,8 +272,8 @@ namespace Azure.Generator.Tests.Providers.CollectionResultDefinitions
         {
             CreatePagingOperation(InputResponseLocation.Body, includeMaxPageSize: true, maxPageSizeRequired: true);
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is AzureCollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is AzureCollectionResultDefinition && t.Name == "GetCatsCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
 
             var writer = new TypeProviderWriter(collectionResultDefinition!);

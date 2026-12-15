@@ -972,7 +972,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicConnectedPartnerResourceInfoAsyncCollectionResultOfT(
+            return new ConnectedPartnerResources.GetConnectedPartnerResourcesAsyncCollectionResultOfT(
                 _connectedPartnerResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1012,7 +1012,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicConnectedPartnerResourceInfoCollectionResultOfT(
+            return new ConnectedPartnerResources.GetConnectedPartnerResourcesCollectionResultOfT(
                 _connectedPartnerResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1055,7 +1055,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicObservabilityAppServiceInfoAsyncCollectionResultOfT(
+            return new Monitors.GetAppServicesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1098,7 +1098,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicObservabilityAppServiceInfoCollectionResultOfT(
+            return new Monitors.GetAppServicesCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1141,7 +1141,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicObservabilityVmInfoAsyncCollectionResultOfT(
+            return new Monitors.GetHostsAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1184,7 +1184,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicObservabilityVmInfoCollectionResultOfT(
+            return new Monitors.GetHostsCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1223,7 +1223,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new SubResourceAsyncCollectionResultOfT(
+            return new Monitors.GetLinkedResourcesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1261,7 +1261,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new SubResourceCollectionResultOfT(
+            return new Monitors.GetLinkedResourcesCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1299,7 +1299,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicResourceMonitorResultAsyncCollectionResultOfT(
+            return new Monitors.GetMonitoredResourcesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1337,7 +1337,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicResourceMonitorResultCollectionResultOfT(
+            return new Monitors.GetMonitoredResourcesCollectionResultOfT(
                 _monitorsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

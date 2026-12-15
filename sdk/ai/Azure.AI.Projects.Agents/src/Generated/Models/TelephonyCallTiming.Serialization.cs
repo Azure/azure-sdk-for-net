@@ -75,55 +75,55 @@ namespace Azure.AI.Projects.Agents
             {
                 throw new FormatException($"The model {nameof(TelephonyCallTiming)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ReceivedOn))
+            if (Optional.IsDefined(ReceivedAt))
             {
                 writer.WritePropertyName("received_at"u8);
-                writer.WriteNumberValue(ReceivedOn.Value, "U");
+                writer.WriteNumberValue(ReceivedAt.Value, "U");
             }
-            if (Optional.IsDefined(ValidatedOn))
+            if (Optional.IsDefined(ValidatedAt))
             {
                 writer.WritePropertyName("validated_at"u8);
-                writer.WriteNumberValue(ValidatedOn.Value, "U");
+                writer.WriteNumberValue(ValidatedAt.Value, "U");
             }
-            if (Optional.IsDefined(AdmittedOn))
+            if (Optional.IsDefined(AdmittedAt))
             {
                 writer.WritePropertyName("admitted_at"u8);
-                writer.WriteNumberValue(AdmittedOn.Value, "U");
+                writer.WriteNumberValue(AdmittedAt.Value, "U");
             }
-            if (Optional.IsDefined(AnswerRequestedOn))
+            if (Optional.IsDefined(AnswerRequestedAt))
             {
                 writer.WritePropertyName("answer_requested_at"u8);
-                writer.WriteNumberValue(AnswerRequestedOn.Value, "U");
+                writer.WriteNumberValue(AnswerRequestedAt.Value, "U");
             }
-            if (Optional.IsDefined(AnsweredOn))
+            if (Optional.IsDefined(AnsweredAt))
             {
                 writer.WritePropertyName("answered_at"u8);
-                writer.WriteNumberValue(AnsweredOn.Value, "U");
+                writer.WriteNumberValue(AnsweredAt.Value, "U");
             }
-            if (Optional.IsDefined(MediaConnectedOn))
+            if (Optional.IsDefined(MediaConnectedAt))
             {
                 writer.WritePropertyName("media_connected_at"u8);
-                writer.WriteNumberValue(MediaConnectedOn.Value, "U");
+                writer.WriteNumberValue(MediaConnectedAt.Value, "U");
             }
-            if (Optional.IsDefined(AgentSessionReadyOn))
+            if (Optional.IsDefined(AgentSessionReadyAt))
             {
                 writer.WritePropertyName("agent_session_ready_at"u8);
-                writer.WriteNumberValue(AgentSessionReadyOn.Value, "U");
+                writer.WriteNumberValue(AgentSessionReadyAt.Value, "U");
             }
-            if (Optional.IsDefined(FirstCallerAudioOn))
+            if (Optional.IsDefined(FirstCallerAudioAt))
             {
                 writer.WritePropertyName("first_caller_audio_at"u8);
-                writer.WriteNumberValue(FirstCallerAudioOn.Value, "U");
+                writer.WriteNumberValue(FirstCallerAudioAt.Value, "U");
             }
-            if (Optional.IsDefined(FirstAgentAudioOn))
+            if (Optional.IsDefined(FirstAgentAudioAt))
             {
                 writer.WritePropertyName("first_agent_audio_at"u8);
-                writer.WriteNumberValue(FirstAgentAudioOn.Value, "U");
+                writer.WriteNumberValue(FirstAgentAudioAt.Value, "U");
             }
-            if (Optional.IsDefined(EndedOn))
+            if (Optional.IsDefined(EndedAt))
             {
                 writer.WritePropertyName("ended_at"u8);
-                writer.WriteNumberValue(EndedOn.Value, "U");
+                writer.WriteNumberValue(EndedAt.Value, "U");
             }
             if (Optional.IsDefined(DurationBasis))
             {
@@ -174,16 +174,16 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            DateTimeOffset? receivedOn = default;
-            DateTimeOffset? validatedOn = default;
-            DateTimeOffset? admittedOn = default;
-            DateTimeOffset? answerRequestedOn = default;
-            DateTimeOffset? answeredOn = default;
-            DateTimeOffset? mediaConnectedOn = default;
-            DateTimeOffset? agentSessionReadyOn = default;
-            DateTimeOffset? firstCallerAudioOn = default;
-            DateTimeOffset? firstAgentAudioOn = default;
-            DateTimeOffset? endedOn = default;
+            DateTimeOffset? receivedAt = default;
+            DateTimeOffset? validatedAt = default;
+            DateTimeOffset? admittedAt = default;
+            DateTimeOffset? answerRequestedAt = default;
+            DateTimeOffset? answeredAt = default;
+            DateTimeOffset? mediaConnectedAt = default;
+            DateTimeOffset? agentSessionReadyAt = default;
+            DateTimeOffset? firstCallerAudioAt = default;
+            DateTimeOffset? firstAgentAudioAt = default;
+            DateTimeOffset? endedAt = default;
             TelephonyCallDurationBasis? durationBasis = default;
             TelephonyCallTimestampSource timestampSource = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    receivedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    receivedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("validated_at"u8))
@@ -204,7 +204,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    validatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    validatedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("admitted_at"u8))
@@ -213,7 +213,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    admittedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    admittedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("answer_requested_at"u8))
@@ -222,7 +222,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    answerRequestedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    answerRequestedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("answered_at"u8))
@@ -231,7 +231,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    answeredOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    answeredAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("media_connected_at"u8))
@@ -240,7 +240,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    mediaConnectedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    mediaConnectedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("agent_session_ready_at"u8))
@@ -249,7 +249,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentSessionReadyOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    agentSessionReadyAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("first_caller_audio_at"u8))
@@ -258,7 +258,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    firstCallerAudioOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    firstCallerAudioAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("first_agent_audio_at"u8))
@@ -267,7 +267,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    firstAgentAudioOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    firstAgentAudioAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("ended_at"u8))
@@ -276,7 +276,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    endedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    endedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("duration_basis"u8))
@@ -299,16 +299,16 @@ namespace Azure.AI.Projects.Agents
                 }
             }
             return new TelephonyCallTiming(
-                receivedOn,
-                validatedOn,
-                admittedOn,
-                answerRequestedOn,
-                answeredOn,
-                mediaConnectedOn,
-                agentSessionReadyOn,
-                firstCallerAudioOn,
-                firstAgentAudioOn,
-                endedOn,
+                receivedAt,
+                validatedAt,
+                admittedAt,
+                answerRequestedAt,
+                answeredAt,
+                mediaConnectedAt,
+                agentSessionReadyAt,
+                firstCallerAudioAt,
+                firstAgentAudioAt,
+                endedAt,
                 durationBasis,
                 timestampSource,
                 additionalBinaryDataProperties);

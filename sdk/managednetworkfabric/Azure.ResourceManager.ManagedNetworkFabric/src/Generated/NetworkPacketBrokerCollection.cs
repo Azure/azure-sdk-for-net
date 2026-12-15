@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokerDataAsyncCollectionResultOfT(_networkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkPacketBrokerCollection.GetAll"), data => new NetworkPacketBrokerResource(Client, data));
+            return new AsyncPageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokers.GetByResourceGroupAsyncCollectionResultOfT(_networkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkPacketBrokerCollection.GetAll"), data => new NetworkPacketBrokerResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokerDataCollectionResultOfT(_networkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkPacketBrokerCollection.GetAll"), data => new NetworkPacketBrokerResource(Client, data));
+            return new PageableWrapper<NetworkPacketBrokerData, NetworkPacketBrokerResource>(new NetworkPacketBrokers.GetByResourceGroupCollectionResultOfT(_networkPacketBrokersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkPacketBrokerCollection.GetAll"), data => new NetworkPacketBrokerResource(Client, data));
         }
 
         /// <summary>

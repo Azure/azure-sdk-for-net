@@ -84,15 +84,15 @@ namespace Azure.AI.Projects.Evaluation
                 writer.WritePropertyName("timeZone"u8);
                 writer.WriteStringValue(TimeZone);
             }
-            if (Optional.IsDefined(StartTime))
+            if (Optional.IsDefined(StartsAt))
             {
                 writer.WritePropertyName("startTime"u8);
-                writer.WriteStringValue(StartTime.Value, "O");
+                writer.WriteStringValue(StartsAt.Value, "O");
             }
-            if (Optional.IsDefined(EndTime))
+            if (Optional.IsDefined(EndsAt))
             {
                 writer.WritePropertyName("endTime"u8);
-                writer.WriteStringValue(EndTime.Value, "O");
+                writer.WriteStringValue(EndsAt.Value, "O");
             }
         }
 
@@ -125,8 +125,8 @@ namespace Azure.AI.Projects.Evaluation
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string expression = default;
             string timeZone = default;
-            DateTimeOffset? startTime = default;
-            DateTimeOffset? endTime = default;
+            DateTimeOffset? startsAt = default;
+            DateTimeOffset? endsAt = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -150,7 +150,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    startTime = prop.Value.GetDateTimeOffset("O");
+                    startsAt = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("endTime"u8))
@@ -159,7 +159,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    endTime = prop.Value.GetDateTimeOffset("O");
+                    endsAt = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -172,8 +172,8 @@ namespace Azure.AI.Projects.Evaluation
                 additionalBinaryDataProperties,
                 expression,
                 timeZone,
-                startTime,
-                endTime);
+                startsAt,
+                endsAt);
         }
     }
 }

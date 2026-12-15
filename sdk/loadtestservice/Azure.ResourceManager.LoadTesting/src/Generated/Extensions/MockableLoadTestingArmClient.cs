@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <returns> Returns a <see cref="LoadTestingResource"/> object. </returns>
         public virtual LoadTestingResource GetLoadTestingResource(ResourceIdentifier id)
         {
-            LoadTestingResource.ValidateResourceId(id);
             return new LoadTestingResource(Client, id);
         }
 
@@ -44,7 +43,6 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <returns> Returns a <see cref="LoadTestingQuotaResource"/> object. </returns>
         public virtual LoadTestingQuotaResource GetLoadTestingQuotaResource(ResourceIdentifier id)
         {
-            LoadTestingQuotaResource.ValidateResourceId(id);
             return new LoadTestingQuotaResource(Client, id);
         }
 
@@ -53,7 +51,6 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <returns> Returns a <see cref="LoadTestMappingResource"/> object. </returns>
         public virtual LoadTestMappingResource GetLoadTestMappingResource(ResourceIdentifier id)
         {
-            LoadTestMappingResource.ValidateResourceId(id);
             return new LoadTestMappingResource(Client, id);
         }
 
@@ -98,7 +95,6 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <returns> Returns a <see cref="LoadTestProfileMappingResource"/> object. </returns>
         public virtual LoadTestProfileMappingResource GetLoadTestProfileMappingResource(ResourceIdentifier id)
         {
-            LoadTestProfileMappingResource.ValidateResourceId(id);
             return new LoadTestProfileMappingResource(Client, id);
         }
 
@@ -140,10 +136,16 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
 
         /// <summary> Gets an object representing a <see cref="MaxMonthlyVirtualUserHoursResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MaxMonthlyVirtualUserHoursResource"/> object. </returns>
         public virtual MaxMonthlyVirtualUserHoursResource GetMaxMonthlyVirtualUserHoursResource(ResourceIdentifier id)
         {
-            MaxMonthlyVirtualUserHoursResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MaxMonthlyVirtualUserHoursResource.ResourceType && !string.Equals(id.Name, "maxMonthlyVirtualUserHours", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "maxMonthlyVirtualUserHours"), nameof(id));
+            }
             return new MaxMonthlyVirtualUserHoursResource(Client, id);
         }
     }

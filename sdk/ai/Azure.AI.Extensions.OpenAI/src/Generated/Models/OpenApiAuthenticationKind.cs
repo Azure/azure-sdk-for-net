@@ -53,7 +53,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="OpenApiAuthenticationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OpenApiAuthenticationKind?(string value) => value == null ? null : new OpenApiAuthenticationKind(value);
+        public static implicit operator OpenApiAuthenticationKind?(string value) => value == null ? (OpenApiAuthenticationKind?)null : new OpenApiAuthenticationKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
