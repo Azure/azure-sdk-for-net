@@ -10,14 +10,11 @@
 - Added `ManagedOpsSkuName` and `ManagedOpsSkuTier` extensible enums, public constructor `ManagedOpsSku(ManagedOpsSkuName, ManagedOpsSkuTier)`, and setter on `ManagedOpsProperties.Sku`.
 - Exposed `ManagedOpsUpdateManagerInformation`, `ManagedOpsGuestConfigurationInformation`, `ManagedOpsDefenderForServersInformation`, and `ManagedOpsDefenderCspmInformation` publicly and added corresponding factory methods on `ArmManagedOpsModelFactory`.
 
-### Breaking Changes
+### Other Changes
 
 - Changed `ManagedOpsSku.Name` and `ManagedOpsSku.Tier` from `string` to `ManagedOpsSkuName` and `ManagedOpsSkuTier`, and updated `ArmManagedOpsModelFactory.ManagedOpsSku` accordingly.
 - Removed flattened enablement-status properties on `ManagedOpsServiceInformation` (`AzureUpdateManagerEnablementStatus`, `AzurePolicyAndMachineEnablementStatus`, `DefenderForServersEnablementStatus`, and `DefenderCspmEnablementStatus`) in favor of the service information properties (`AzureUpdateManager`, `AzurePolicyAndMachineConfiguration`, `DefenderForServers`, and `DefenderCspm`), and updated `ArmManagedOpsModelFactory.ManagedOpsServiceInformation`.
 - Renamed `ManagedOpsDesiredConfigurationUpdate` to `ManagedOpsDesiredConfigurationPatch` and updated `ManagedOpPatch.ManagedOpUpdateDesiredConfiguration` accordingly.
-
-### Other Changes
-
 - Updated `Azure.Core` dependency to `1.65.0`.
 
 ## 1.0.0-beta.1 (2026-03-02)
