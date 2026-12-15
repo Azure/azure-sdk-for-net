@@ -217,6 +217,16 @@ namespace Azure.ResourceManager.FrontDoor.Tests
             Assert.That(legacy.FrontendEndpointLinks, Has.Count.EqualTo(1));
             Assert.That(legacy.ProvisioningState, Is.EqualTo("Succeeded"));
             Assert.That(legacy.ResourceState, Is.EqualTo(FrontDoorWebApplicationFirewallPolicyResourceState.Enabled));
+
+            // Partial named-argument call using legacy etag: parameter name must compile and preserve fields.
+            FrontDoorWebApplicationFirewallPolicyData legacyNamed = ArmFrontDoorModelFactory.FrontDoorWebApplicationFirewallPolicyData(
+                id: id,
+                etag: etag,
+                skuName: FrontDoorSkuName.PremiumAzureFrontDoor);
+
+            Assert.That(legacyNamed.Id, Is.EqualTo(id));
+            Assert.That(legacyNamed.ETag, Is.EqualTo(etag));
+            Assert.That(legacyNamed.SkuName, Is.EqualTo(FrontDoorSkuName.PremiumAzureFrontDoor));
         }
 
         [Test]
@@ -278,6 +288,14 @@ namespace Azure.ResourceManager.FrontDoor.Tests
             Assert.That(legacy.ETag, Is.EqualTo(etag));
             Assert.That(legacy.ResourceState, Is.EqualTo(NetworkExperimentResourceState.Enabled));
             Assert.That(legacy.EnabledState, Is.EqualTo(FrontDoorExperimentState.Enabled));
+
+            // Partial named-argument call using legacy etag: parameter name must compile and preserve fields.
+            FrontDoorNetworkExperimentProfileData legacyNamed = ArmFrontDoorModelFactory.FrontDoorNetworkExperimentProfileData(
+                id: id,
+                etag: etag);
+
+            Assert.That(legacyNamed.Id, Is.EqualTo(id));
+            Assert.That(legacyNamed.ETag, Is.EqualTo(etag));
         }
 
         [Test]

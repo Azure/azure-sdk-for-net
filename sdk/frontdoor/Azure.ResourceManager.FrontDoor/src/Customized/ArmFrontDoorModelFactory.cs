@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.FrontDoor;
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.FrontDoor.Models
     // generated primary factory overloads omit resource identity fields (and tags/location for TrackedResourceData),
     // while the generated back-compat shims drop optional defaults and silently discard base fields (plus startOn/endOn
     // on LatencyScorecard and FrontDoorTimeSeriesInfo). Suppress the generated resource-field-less overloads and
-    // restore the shipped 1.4.2 primary overloads (plus default-free back-compat shims where applicable) calling the
+    // restore the shipped 1.4.2 primary overloads (plus back-compat shims where applicable) calling the
     // base-aware internal constructors.
     [CodeGenSuppress("FrontDoorData", typeof(string), typeof(IEnumerable<RoutingRuleData>), typeof(IEnumerable<FrontDoorLoadBalancingSettingsData>), typeof(IEnumerable<FrontDoorHealthProbeSettingsData>), typeof(IEnumerable<FrontDoorBackendPool>), typeof(IEnumerable<FrontendEndpointData>), typeof(BackendPoolsSettings), typeof(FrontDoorEnabledState?), typeof(FrontDoorResourceState?), typeof(string), typeof(string), typeof(string), typeof(IEnumerable<FrontDoorRulesEngineData>), typeof(IReadOnlyDictionary<string, string>))]
     [CodeGenSuppress("FrontDoorRulesEngineData", typeof(IEnumerable<RulesEngineRule>), typeof(FrontDoorResourceState?))]
@@ -192,8 +193,9 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 default);
         }
 
-        // Binary-compatibility shim for the legacy 16-parameter etag-first overload shipped in 1.4.2. Kept
-        // without default values so partial-argument calls bind unambiguously to the 17-parameter primary overload.
+        // Compatibility shim for the legacy 16-parameter etag-first overload shipped in 1.4.2. Preserves
+        // optional defaults for callers naming etag:, with [OverloadResolutionPriority(-1)] so partial calls
+        // naming only shared parameters bind unambiguously to the 17-parameter primary overload.
         /// <summary> Initializes a new instance of <see cref="FrontDoor.FrontDoorWebApplicationFirewallPolicyData"/>. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>
@@ -213,7 +215,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         /// <param name="resourceState"> Resource status of the policy. </param>
         /// <returns> A new <see cref="FrontDoor.FrontDoorWebApplicationFirewallPolicyData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorWebApplicationFirewallPolicyData FrontDoorWebApplicationFirewallPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, FrontDoorSkuName? skuName, FrontDoorWebApplicationFirewallPolicySettings policySettings, IEnumerable<WebApplicationCustomRule> rules, IEnumerable<ManagedRuleSet> managedRuleSets, IEnumerable<SubResource> frontendEndpointLinks, IEnumerable<SubResource> routingRuleLinks, IEnumerable<SubResource> securityPolicyLinks, string provisioningState, FrontDoorWebApplicationFirewallPolicyResourceState? resourceState)
+        [OverloadResolutionPriority(-1)]
+        public static FrontDoorWebApplicationFirewallPolicyData FrontDoorWebApplicationFirewallPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ETag? etag = default, FrontDoorSkuName? skuName = default, FrontDoorWebApplicationFirewallPolicySettings policySettings = default, IEnumerable<WebApplicationCustomRule> rules = default, IEnumerable<ManagedRuleSet> managedRuleSets = default, IEnumerable<SubResource> frontendEndpointLinks = default, IEnumerable<SubResource> routingRuleLinks = default, IEnumerable<SubResource> securityPolicyLinks = default, string provisioningState = default, FrontDoorWebApplicationFirewallPolicyResourceState? resourceState = default)
             => FrontDoorWebApplicationFirewallPolicyData(id, name, resourceType, systemData, tags, location, policySettings, frontendEndpointLinks, routingRuleLinks, securityPolicyLinks, provisioningState, resourceState, rules, managedRuleSets, exceptions: default, eTag: etag, skuName: skuName);
 
         // Primary factory overload that preserves TrackedResourceData fields (id, name, resourceType,
@@ -243,8 +246,9 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 default);
         }
 
-        // Binary-compatibility shim for the legacy 9-parameter etag-first overload shipped in 1.4.2. Kept
-        // without default values so partial-argument calls bind unambiguously to the primary overload above.
+        // Compatibility shim for the legacy 9-parameter etag-first overload shipped in 1.4.2. Preserves
+        // optional defaults for callers naming etag:, with [OverloadResolutionPriority(-1)] so partial calls
+        // naming only shared parameters bind unambiguously to the primary overload above.
         /// <summary> Initializes a new instance of <see cref="FrontDoor.FrontDoorNetworkExperimentProfileData"/>. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>
@@ -257,7 +261,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         /// <param name="enabledState"> The state of the Experiment. </param>
         /// <returns> A new <see cref="FrontDoor.FrontDoorNetworkExperimentProfileData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorNetworkExperimentProfileData FrontDoorNetworkExperimentProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, NetworkExperimentResourceState? resourceState, FrontDoorExperimentState? enabledState)
+        [OverloadResolutionPriority(-1)]
+        public static FrontDoorNetworkExperimentProfileData FrontDoorNetworkExperimentProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ETag? etag = default, NetworkExperimentResourceState? resourceState = default, FrontDoorExperimentState? enabledState = default)
             => FrontDoorNetworkExperimentProfileData(id, name, resourceType, systemData, tags, location, resourceState, enabledState, eTag: etag);
 
         // Primary factory overload that preserves TrackedResourceData fields (id, name, resourceType,
