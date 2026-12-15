@@ -2,6 +2,10 @@
 
 ## 1.22.0-beta.1 (2026-12-24)
 
+### Features Added
+
+- Upgraded to Microsoft.NetApp API version 2026-10-15-preview.
+
 ### Bugs Fixed
 
 - Fixed `LargeVolumeType.ExtraLargeVolume7Dot2PiB` to serialize and deserialize with the service wire value `"PremExtraLargeVolume7Dot2PiB"` instead of `"ExtraLargeVolume7Dot2PiB"`.
