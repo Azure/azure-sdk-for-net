@@ -67,8 +67,9 @@ If you're working on engineering system changes for the .NET repo within one of 
 Jobs that do not need all SDK sources use `sparseCheckoutPatterns` together with a partial fetch:
 
 * Engineering-script CI (`eng/scripts/ci.yml`) includes root files, `eng`, and `.config`, plus `.github` for workflow tests, the emitter version dashboard script for the management approval check, and `sdk/template/ci.yml` for release-plan tests.
-* Release tagging (`eng/pipelines/templates/stages/archetype-net-release.yml`) includes root files, `eng`, `.config`, and the selected service. Test pipelines also include `sdk/template` and fetch tags because test-pipeline version selection reads release tags.
 * Emitter regeneration initialization (`eng/pipelines/templates/archetype-typespec-emitter.yml`) includes root files, `eng`, `.config`, all `sdk/**/tsp-location.yaml` files, and caller-supplied `SparseCheckoutPaths` when `OnlyGenerateTypespec` is true. This preserves package discovery without downloading unrelated SDK sources. Other regeneration initialization runs and the generation workers retain the full tree.
+
+Release tagging (`eng/pipelines/templates/stages/archetype-net-release.yml`) uses a full working tree at fetch depth 1 because changelog verification evaluates service projects that can import files from other services. Only test pipelines fetch tags for version selection.
 
 Non-cone patterns are ordered: `/* !/*/` selects only root files, but adding another `/*` later includes every subtree again. Do not narrow jobs that validate repository-wide paths or discover packages without preserving their complete input set.
 

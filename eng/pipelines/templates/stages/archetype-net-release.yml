@@ -97,14 +97,10 @@ stages:
                 condition: ne(variables['Skip.TagRepository'], 'true')
 
                 steps:
+                  # Changelog verification evaluates service projects with cross-service imports.
                   - checkout: self
                     fetchTags: ${{ eq(parameters.TestPipeline, true) }}
-                    fetchFilter: tree:0
                     fetchDepth: 1
-                    ${{ if eq(parameters.TestPipeline, true) }}:
-                      sparseCheckoutPatterns: '/* !/*/ /eng /.config /sdk/${{ parameters.ServiceDirectory }} /sdk/template'
-                    ${{ else }}:
-                      sparseCheckoutPatterns: '/* !/*/ /eng /.config /sdk/${{ parameters.ServiceDirectory }}'
                   - download: current
                     displayName: Download ${{parameters.ArtifactName}}-signed
                     artifact: ${{parameters.ArtifactName}}-signed
