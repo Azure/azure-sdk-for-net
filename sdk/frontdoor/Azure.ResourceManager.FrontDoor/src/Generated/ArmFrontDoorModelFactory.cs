@@ -9,10 +9,8 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using Azure;
 using Azure.Core;
 using Azure.ResourceManager.FrontDoor;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.FrontDoor.Models
@@ -20,48 +18,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmFrontDoorModelFactory
     {
-        /// <param name="friendlyName"> A friendly name for the frontDoor. </param>
-        /// <param name="routingRules"> Routing rules associated with this Front Door. </param>
-        /// <param name="loadBalancingSettings"> Load balancing settings associated with this Front Door instance. </param>
-        /// <param name="healthProbeSettings"> Health probe settings associated with this Front Door instance. </param>
-        /// <param name="backendPools"> Backend pools available to routing rules. </param>
-        /// <param name="frontendEndpoints"> Frontend endpoints available to routing rules. </param>
-        /// <param name="backendPoolsSettings"> Settings for all backendPools. </param>
-        /// <param name="enabledState"> Operational status of the Front Door load balancer. Permitted values are 'Enabled' or 'Disabled'. </param>
-        /// <param name="resourceState"> Resource status of the Front Door. </param>
-        /// <param name="provisioningState"> Provisioning state of the Front Door. </param>
-        /// <param name="cname"> The host that each frontendEndpoint must CNAME to. </param>
-        /// <param name="frontdoorId"> The Id of the frontdoor. </param>
-        /// <param name="rulesEngines"> Rules Engine Configurations available to routing rules. </param>
-        /// <param name="extendedProperties"> Key-Value pair representing additional properties for frontdoor. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorData"/> instance for mocking. </returns>
-        public static FrontDoorData FrontDoorData(string friendlyName = default, IEnumerable<RoutingRuleData> routingRules = default, IEnumerable<FrontDoorLoadBalancingSettingsData> loadBalancingSettings = default, IEnumerable<FrontDoorHealthProbeSettingsData> healthProbeSettings = default, IEnumerable<FrontDoorBackendPool> backendPools = default, IEnumerable<FrontendEndpointData> frontendEndpoints = default, BackendPoolsSettings backendPoolsSettings = default, FrontDoorEnabledState? enabledState = default, FrontDoorResourceState? resourceState = default, string provisioningState = default, string cname = default, string frontdoorId = default, IEnumerable<FrontDoorRulesEngineData> rulesEngines = default, IReadOnlyDictionary<string, string> extendedProperties = default)
-        {
-            return new FrontDoorData(friendlyName is null && routingRules is null && loadBalancingSettings is null && healthProbeSettings is null && backendPools is null && frontendEndpoints is null && backendPoolsSettings is null && enabledState is null && resourceState is null && provisioningState is null && cname is null && frontdoorId is null && rulesEngines is null && extendedProperties is null ? default : new FrontDoorProperties(
-                friendlyName,
-                (routingRules ?? new ChangeTrackingList<RoutingRuleData>()).ToList(),
-                (loadBalancingSettings ?? new ChangeTrackingList<FrontDoorLoadBalancingSettingsData>()).ToList(),
-                (healthProbeSettings ?? new ChangeTrackingList<FrontDoorHealthProbeSettingsData>()).ToList(),
-                (backendPools ?? new ChangeTrackingList<FrontDoorBackendPool>()).ToList(),
-                (frontendEndpoints ?? new ChangeTrackingList<FrontendEndpointData>()).ToList(),
-                backendPoolsSettings,
-                enabledState,
-                default,
-                resourceState,
-                provisioningState,
-                cname,
-                frontdoorId,
-                (rulesEngines ?? new ChangeTrackingList<FrontDoorRulesEngineData>()).ToList(),
-                extendedProperties ?? new ChangeTrackingDictionary<string, string>()), default);
-        }
-
-        /// <param name="rules"> A list of rules that define a particular Rules Engine Configuration. </param>
-        /// <param name="resourceState"> Resource status. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorRulesEngineData"/> instance for mocking. </returns>
-        public static FrontDoorRulesEngineData FrontDoorRulesEngineData(IEnumerable<RulesEngineRule> rules = default, FrontDoorResourceState? resourceState = default)
-        {
-            return new FrontDoorRulesEngineData(rules is null && resourceState is null ? default : new RulesEngineProperties((rules ?? new ChangeTrackingList<RulesEngineRule>()).ToList(), default, resourceState), default);
-        }
 
         /// <summary> Contains a list of match conditions, and an action on how to modify the request/response. If multiple rules match, the actions from one rule that conflict with a previous rule overwrite for a singular action, or append in the case of headers manipulation. </summary>
         /// <param name="name"> A name to refer to this specific rule. </param>
@@ -376,27 +332,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
             return new FrontDoorValidateCustomDomainResult(isCustomDomainValidated, reason, message, default);
         }
 
-        /// <param name="description"> The description of the details or intents of the Experiment. </param>
-        /// <param name="experimentEndpointA"> The endpoint A of an experiment. </param>
-        /// <param name="experimentEndpointB"> The endpoint B of an experiment. </param>
-        /// <param name="enabledState"> The state of the Experiment. </param>
-        /// <param name="resourceState"> Resource status. </param>
-        /// <param name="status"> The description of Experiment status from the server side. </param>
-        /// <param name="scriptFileUri"> The uri to the Script used in the Experiment. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorExperimentData"/> instance for mocking. </returns>
-        public static FrontDoorExperimentData FrontDoorExperimentData(string description = default, FrontDoorExperimentEndpointProperties experimentEndpointA = default, FrontDoorExperimentEndpointProperties experimentEndpointB = default, FrontDoorExperimentState? enabledState = default, NetworkExperimentResourceState? resourceState = default, string status = default, Uri scriptFileUri = default)
-        {
-            return new FrontDoorExperimentData(description is null && experimentEndpointA is null && experimentEndpointB is null && enabledState is null && resourceState is null && status is null && scriptFileUri is null ? default : new ExperimentProperties(
-                description,
-                experimentEndpointA,
-                experimentEndpointB,
-                enabledState,
-                resourceState,
-                status,
-                scriptFileUri,
-                default), default);
-        }
-
         /// <summary> Defines the endpoint properties. </summary>
         /// <param name="name"> The name of the endpoint. </param>
         /// <param name="endpoint"> The endpoint URL. </param>
@@ -415,32 +350,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new FrontDoorExperimentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), description is null && enabledState is null ? default : new ExperimentUpdateProperties(description, enabledState, default), default);
-        }
-
-        /// <param name="policySettings"> Describes settings for the policy. </param>
-        /// <param name="frontendEndpointLinks"> Describes Frontend Endpoints associated with this Web Application Firewall policy. </param>
-        /// <param name="routingRuleLinks"> Describes Routing Rules associated with this Web Application Firewall policy. </param>
-        /// <param name="securityPolicyLinks"> Describes Security Policy associated with this Web Application Firewall policy. </param>
-        /// <param name="provisioningState"> Provisioning state of the policy. </param>
-        /// <param name="resourceState"> Resource status of the policy. </param>
-        /// <param name="rules"> List of rules. </param>
-        /// <param name="managedRuleSets"> List of rule sets. </param>
-        /// <param name="exceptions"> List of exceptions. </param>
-        /// <param name="eTag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="skuName"> Name of the pricing tier. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorWebApplicationFirewallPolicyData"/> instance for mocking. </returns>
-        public static FrontDoorWebApplicationFirewallPolicyData FrontDoorWebApplicationFirewallPolicyData(FrontDoorWebApplicationFirewallPolicySettings policySettings = default, IEnumerable<SubResource> frontendEndpointLinks = default, IEnumerable<SubResource> routingRuleLinks = default, IEnumerable<SubResource> securityPolicyLinks = default, string provisioningState = default, FrontDoorWebApplicationFirewallPolicyResourceState? resourceState = default, IEnumerable<WebApplicationCustomRule> rules = default, IEnumerable<ManagedRuleSet> managedRuleSets = default, IEnumerable<FrontDoorManagedRuleSetException> exceptions = default, ETag? eTag = default, FrontDoorSkuName? skuName = default)
-        {
-            return new FrontDoorWebApplicationFirewallPolicyData(policySettings is null && rules is null && managedRuleSets is null && exceptions is null && frontendEndpointLinks is null && routingRuleLinks is null && securityPolicyLinks is null && provisioningState is null && resourceState is null ? default : new WebApplicationFirewallPolicyProperties(
-                policySettings,
-                rules is null ? default : new CustomRuleList((rules ?? new ChangeTrackingList<WebApplicationCustomRule>()).ToList(), default),
-                managedRuleSets is null && exceptions is null ? default : new ManagedRuleSetList((managedRuleSets ?? new ChangeTrackingList<ManagedRuleSet>()).ToList(), exceptions is null ? default : new ManagedRuleSetExceptionList((exceptions ?? new ChangeTrackingList<FrontDoorManagedRuleSetException>()).ToList(), default), default),
-                (frontendEndpointLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                (routingRuleLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                (securityPolicyLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                provisioningState,
-                resourceState,
-                default), eTag, skuName is null ? default : new FrontDoorSku(skuName, default), default);
         }
 
         /// <param name="enabledState"> Describes if the policy is in enabled or disabled state. Defaults to Enabled if not specified. </param>
@@ -689,15 +598,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
             return new FrontDoorEndpointPurgeContent((contentPaths ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="resourceState"> Resource status. </param>
-        /// <param name="enabledState"> The state of the Experiment. </param>
-        /// <param name="eTag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorNetworkExperimentProfileData"/> instance for mocking. </returns>
-        public static FrontDoorNetworkExperimentProfileData FrontDoorNetworkExperimentProfileData(NetworkExperimentResourceState? resourceState = default, FrontDoorExperimentState? enabledState = default, ETag? eTag = default)
-        {
-            return new FrontDoorNetworkExperimentProfileData(resourceState is null && enabledState is null ? default : new ProfileProperties(resourceState, enabledState, default), eTag, default);
-        }
-
         /// <param name="enabledState"> The enabled state of the Profile. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.FrontDoorNetworkExperimentProfilePatch"/> instance for mocking. </returns>
@@ -706,41 +606,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new FrontDoorNetworkExperimentProfilePatch(enabledState is null ? default : new ProfileUpdateProperties(enabledState, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
-        }
-
-        /// <param name="description"> The description of the endpoint. </param>
-        /// <param name="endpoint"> The endpoint that is preconfigured. </param>
-        /// <param name="endpointType"> The type of endpoint. </param>
-        /// <param name="backend"> The preconfigured endpoint backend. </param>
-        /// <returns> A new <see cref="Models.PreconfiguredEndpoint"/> instance for mocking. </returns>
-        public static PreconfiguredEndpoint PreconfiguredEndpoint(string description = default, string endpoint = default, FrontDoorEndpointType? endpointType = default, string backend = default)
-        {
-            return new PreconfiguredEndpoint(description is null && endpoint is null && endpointType is null && backend is null ? default : new PreconfiguredEndpointProperties(description, endpoint, endpointType, backend, default), default);
-        }
-
-        /// <param name="latencyScorecardId"> The unique identifier of the Latency Scorecard. </param>
-        /// <param name="latencyScorecardName"> The name of the Latency Scorecard. </param>
-        /// <param name="description"> The description of the Latency Scorecard. </param>
-        /// <param name="scorecardEndpointA"> The A endpoint in the scorecard. </param>
-        /// <param name="scorecardEndpointB"> The B endpoint in the scorecard. </param>
-        /// <param name="startOn"> The start time of the Latency Scorecard in UTC. </param>
-        /// <param name="endOn"> The end time of the Latency Scorecard in UTC. </param>
-        /// <param name="country"> The country associated with the Latency Scorecard. Values are country ISO codes as specified here- https://www.iso.org/iso-3166-country-codes.html. </param>
-        /// <param name="latencyMetrics"> The latency metrics of the Latency Scorecard. </param>
-        /// <returns> A new <see cref="Models.LatencyScorecard"/> instance for mocking. </returns>
-        public static LatencyScorecard LatencyScorecard(string latencyScorecardId = default, string latencyScorecardName = default, string description = default, Uri scorecardEndpointA = default, Uri scorecardEndpointB = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string country = default, IEnumerable<LatencyMetric> latencyMetrics = default)
-        {
-            return new LatencyScorecard(latencyScorecardId is null && latencyScorecardName is null && description is null && scorecardEndpointA is null && scorecardEndpointB is null && startOn is null && endOn is null && country is null && latencyMetrics is null ? default : new LatencyScorecardProperties(
-                latencyScorecardId,
-                latencyScorecardName,
-                description,
-                scorecardEndpointA,
-                scorecardEndpointB,
-                startOn,
-                endOn,
-                country,
-                (latencyMetrics ?? new ChangeTrackingList<LatencyMetric>()).ToList(),
-                default), default);
         }
 
         /// <summary> Defines the properties of a latency metric used in the latency scorecard. </summary>
@@ -769,27 +634,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 bcLower95CI,
                 bUpper95CI,
                 default);
-        }
-
-        /// <param name="endpoint"> The endpoint associated with the Timeseries data point. </param>
-        /// <param name="startOn"> The start DateTime of the Timeseries in UTC. </param>
-        /// <param name="endOn"> The end DateTime of the Timeseries in UTC. </param>
-        /// <param name="aggregationInterval"> The aggregation interval of the Timeseries. </param>
-        /// <param name="timeSeriesType"> The type of Timeseries. </param>
-        /// <param name="country"> The country associated with the Timeseries. Values are country ISO codes as specified here- https://www.iso.org/iso-3166-country-codes.html. </param>
-        /// <param name="timeSeriesData"> The set of data points for the timeseries. </param>
-        /// <returns> A new <see cref="Models.FrontDoorTimeSeriesInfo"/> instance for mocking. </returns>
-        public static FrontDoorTimeSeriesInfo FrontDoorTimeSeriesInfo(Uri endpoint = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, FrontDoorTimeSeriesInfoAggregationInterval? aggregationInterval = default, FrontDoorTimeSeriesType? timeSeriesType = default, string country = default, IEnumerable<FrontDoorTimeSeriesDataPoint> timeSeriesData = default)
-        {
-            return new FrontDoorTimeSeriesInfo(endpoint is null && startOn is null && endOn is null && aggregationInterval is null && timeSeriesType is null && country is null && timeSeriesData is null ? default : new TimeseriesProperties(
-                endpoint,
-                startOn,
-                endOn,
-                aggregationInterval,
-                timeSeriesType,
-                country,
-                (timeSeriesData ?? new ChangeTrackingList<FrontDoorTimeSeriesDataPoint>()).ToList(),
-                default), default);
         }
 
         /// <summary> Defines a timeseries datapoint used in a timeseries. </summary>
@@ -852,223 +696,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
             return new FrontDoorNameAvailabilityResult(nameAvailability, reason, message, default);
         }
 
-        /// <summary> Front Door represents a collection of backend endpoints to route traffic to along with rules that specify how traffic is sent there. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="friendlyName"> A friendly name for the frontDoor. </param>
-        /// <param name="routingRules"> Routing rules associated with this Front Door. </param>
-        /// <param name="loadBalancingSettings"> Load balancing settings associated with this Front Door instance. </param>
-        /// <param name="healthProbeSettings"> Health probe settings associated with this Front Door instance. </param>
-        /// <param name="backendPools"> Backend pools available to routing rules. </param>
-        /// <param name="frontendEndpoints"> Frontend endpoints available to routing rules. </param>
-        /// <param name="backendPoolsSettings"> Settings for all backendPools. </param>
-        /// <param name="enabledState"> Operational status of the Front Door load balancer. Permitted values are 'Enabled' or 'Disabled'. </param>
-        /// <param name="resourceState"> Resource status of the Front Door. </param>
-        /// <param name="provisioningState"> Provisioning state of the Front Door. </param>
-        /// <param name="cname"> The host that each frontendEndpoint must CNAME to. </param>
-        /// <param name="frontdoorId"> The Id of the frontdoor. </param>
-        /// <param name="rulesEngines"> Rules Engine Configurations available to routing rules. </param>
-        /// <param name="extendedProperties"> Key-Value pair representing additional properties for frontdoor. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorData FrontDoorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string friendlyName, IEnumerable<RoutingRuleData> routingRules, IEnumerable<FrontDoorLoadBalancingSettingsData> loadBalancingSettings, IEnumerable<FrontDoorHealthProbeSettingsData> healthProbeSettings, IEnumerable<FrontDoorBackendPool> backendPools, IEnumerable<FrontendEndpointData> frontendEndpoints, BackendPoolsSettings backendPoolsSettings, FrontDoorEnabledState? enabledState, FrontDoorResourceState? resourceState, string provisioningState, string cname, string frontdoorId, IEnumerable<FrontDoorRulesEngineData> rulesEngines, IReadOnlyDictionary<string, string> extendedProperties)
-        {
-            return new FrontDoorData(friendlyName is null && routingRules is null && loadBalancingSettings is null && healthProbeSettings is null && backendPools is null && frontendEndpoints is null && backendPoolsSettings is null && enabledState is null && resourceState is null && provisioningState is null && cname is null && frontdoorId is null && rulesEngines is null && extendedProperties is null ? default : new FrontDoorProperties(
-                friendlyName,
-                (routingRules ?? new ChangeTrackingList<RoutingRuleData>()).ToList(),
-                (loadBalancingSettings ?? new ChangeTrackingList<FrontDoorLoadBalancingSettingsData>()).ToList(),
-                (healthProbeSettings ?? new ChangeTrackingList<FrontDoorHealthProbeSettingsData>()).ToList(),
-                (backendPools ?? new ChangeTrackingList<FrontDoorBackendPool>()).ToList(),
-                (frontendEndpoints ?? new ChangeTrackingList<FrontendEndpointData>()).ToList(),
-                backendPoolsSettings,
-                enabledState,
-                default,
-                resourceState,
-                provisioningState,
-                cname,
-                frontdoorId,
-                (rulesEngines ?? new ChangeTrackingList<FrontDoorRulesEngineData>()).ToList(),
-                extendedProperties ?? new ChangeTrackingDictionary<string, string>()), default);
-        }
-
-        /// <summary> A rules engine configuration containing a list of rules that will run to modify the runtime behavior of the request and response. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="rules"> A list of rules that define a particular Rules Engine Configuration. </param>
-        /// <param name="resourceState"> Resource status. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorRulesEngineData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorRulesEngineData FrontDoorRulesEngineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<RulesEngineRule> rules, FrontDoorResourceState? resourceState)
-        {
-            return new FrontDoorRulesEngineData(rules is null && resourceState is null ? default : new RulesEngineProperties((rules ?? new ChangeTrackingList<RulesEngineRule>()).ToList(), default, resourceState), default);
-        }
-
-        /// <summary> Defines the properties of an Experiment. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="description"> The description of the details or intents of the Experiment. </param>
-        /// <param name="experimentEndpointA"> The endpoint A of an experiment. </param>
-        /// <param name="experimentEndpointB"> The endpoint B of an experiment. </param>
-        /// <param name="enabledState"> The state of the Experiment. </param>
-        /// <param name="resourceState"> Resource status. </param>
-        /// <param name="status"> The description of Experiment status from the server side. </param>
-        /// <param name="scriptFileUri"> The uri to the Script used in the Experiment. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorExperimentData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorExperimentData FrontDoorExperimentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string description, FrontDoorExperimentEndpointProperties experimentEndpointA, FrontDoorExperimentEndpointProperties experimentEndpointB, FrontDoorExperimentState? enabledState, NetworkExperimentResourceState? resourceState, string status, Uri scriptFileUri)
-        {
-            return new FrontDoorExperimentData(description is null && experimentEndpointA is null && experimentEndpointB is null && enabledState is null && resourceState is null && status is null && scriptFileUri is null ? default : new ExperimentProperties(
-                description,
-                experimentEndpointA,
-                experimentEndpointB,
-                enabledState,
-                resourceState,
-                status,
-                scriptFileUri,
-                default), default);
-        }
-
-        /// <summary> Defines web application firewall policy. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="policySettings"> Describes settings for the policy. </param>
-        /// <param name="frontendEndpointLinks"> Describes Frontend Endpoints associated with this Web Application Firewall policy. </param>
-        /// <param name="routingRuleLinks"> Describes Routing Rules associated with this Web Application Firewall policy. </param>
-        /// <param name="securityPolicyLinks"> Describes Security Policy associated with this Web Application Firewall policy. </param>
-        /// <param name="provisioningState"> Provisioning state of the policy. </param>
-        /// <param name="resourceState"> Resource status of the policy. </param>
-        /// <param name="rules"> List of rules. </param>
-        /// <param name="managedRuleSets"> List of rule sets. </param>
-        /// <param name="exceptions"> List of exceptions. </param>
-        /// <param name="eTag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="skuName"> Name of the pricing tier. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorWebApplicationFirewallPolicyData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorWebApplicationFirewallPolicyData FrontDoorWebApplicationFirewallPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, FrontDoorWebApplicationFirewallPolicySettings policySettings, IEnumerable<SubResource> frontendEndpointLinks, IEnumerable<SubResource> routingRuleLinks, IEnumerable<SubResource> securityPolicyLinks, string provisioningState, FrontDoorWebApplicationFirewallPolicyResourceState? resourceState, IEnumerable<WebApplicationCustomRule> rules, IEnumerable<ManagedRuleSet> managedRuleSets, IEnumerable<FrontDoorManagedRuleSetException> exceptions, ETag? eTag, FrontDoorSkuName? skuName)
-        {
-            return new FrontDoorWebApplicationFirewallPolicyData(policySettings is null && rules is null && managedRuleSets is null && exceptions is null && frontendEndpointLinks is null && routingRuleLinks is null && securityPolicyLinks is null && provisioningState is null && resourceState is null ? default : new WebApplicationFirewallPolicyProperties(
-                policySettings,
-                rules is null ? default : new CustomRuleList((rules ?? new ChangeTrackingList<WebApplicationCustomRule>()).ToList(), default),
-                managedRuleSets is null && exceptions is null ? default : new ManagedRuleSetList((managedRuleSets ?? new ChangeTrackingList<ManagedRuleSet>()).ToList(), exceptions is null ? default : new ManagedRuleSetExceptionList((exceptions ?? new ChangeTrackingList<FrontDoorManagedRuleSetException>()).ToList(), default), default),
-                (frontendEndpointLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                (routingRuleLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                (securityPolicyLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                provisioningState,
-                resourceState,
-                default), eTag, skuName is null ? default : new FrontDoorSku(skuName, default), default);
-        }
-
-        /// <summary> Defines an Network Experiment Profile and lists of Experiments. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="resourceState"> Resource status. </param>
-        /// <param name="enabledState"> The state of the Experiment. </param>
-        /// <param name="eTag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorNetworkExperimentProfileData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorNetworkExperimentProfileData FrontDoorNetworkExperimentProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetworkExperimentResourceState? resourceState, FrontDoorExperimentState? enabledState, ETag? eTag)
-        {
-            return new FrontDoorNetworkExperimentProfileData(resourceState is null && enabledState is null ? default : new ProfileProperties(resourceState, enabledState, default), eTag, default);
-        }
-
-        /// <summary> Defines the properties of a preconfigured endpoint. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="description"> The description of the endpoint. </param>
-        /// <param name="endpoint"> The endpoint that is preconfigured. </param>
-        /// <param name="endpointType"> The type of endpoint. </param>
-        /// <param name="backend"> The preconfigured endpoint backend. </param>
-        /// <returns> A new <see cref="Models.PreconfiguredEndpoint"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PreconfiguredEndpoint PreconfiguredEndpoint(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string description, string endpoint, FrontDoorEndpointType? endpointType, string backend)
-        {
-            return new PreconfiguredEndpoint(description is null && endpoint is null && endpointType is null && backend is null ? default : new PreconfiguredEndpointProperties(description, endpoint, endpointType, backend, default), default);
-        }
-
-        /// <summary> Defines the LatencyScorecard. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="latencyScorecardId"> The unique identifier of the Latency Scorecard. </param>
-        /// <param name="latencyScorecardName"> The name of the Latency Scorecard. </param>
-        /// <param name="description"> The description of the Latency Scorecard. </param>
-        /// <param name="scorecardEndpointA"> The A endpoint in the scorecard. </param>
-        /// <param name="scorecardEndpointB"> The B endpoint in the scorecard. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
-        /// <param name="country"> The country associated with the Latency Scorecard. Values are country ISO codes as specified here- https://www.iso.org/iso-3166-country-codes.html. </param>
-        /// <param name="latencyMetrics"> The latency metrics of the Latency Scorecard. </param>
-        /// <returns> A new <see cref="Models.LatencyScorecard"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static LatencyScorecard LatencyScorecard(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string latencyScorecardId, string latencyScorecardName, string description, Uri scorecardEndpointA, Uri scorecardEndpointB, DateTimeOffset? startOn, DateTimeOffset? endOn, string country, IEnumerable<LatencyMetric> latencyMetrics)
-        {
-            return new LatencyScorecard(latencyScorecardId is null && latencyScorecardName is null && description is null && scorecardEndpointA is null && scorecardEndpointB is null && country is null && latencyMetrics is null ? default : new LatencyScorecardProperties(
-                latencyScorecardId,
-                latencyScorecardName,
-                description,
-                scorecardEndpointA,
-                scorecardEndpointB,
-                default,
-                default,
-                country,
-                (latencyMetrics ?? new ChangeTrackingList<LatencyMetric>()).ToList(),
-                default), default);
-        }
-
-        /// <summary> Defines the Timeseries. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="endpoint"> The endpoint associated with the Timeseries data point. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
-        /// <param name="aggregationInterval"> The aggregation interval of the Timeseries. </param>
-        /// <param name="timeSeriesType"> The type of Timeseries. </param>
-        /// <param name="country"> The country associated with the Timeseries. Values are country ISO codes as specified here- https://www.iso.org/iso-3166-country-codes.html. </param>
-        /// <param name="timeSeriesData"> The set of data points for the timeseries. </param>
-        /// <returns> A new <see cref="Models.FrontDoorTimeSeriesInfo"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorTimeSeriesInfo FrontDoorTimeSeriesInfo(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Uri endpoint, DateTimeOffset? startOn, DateTimeOffset? endOn, FrontDoorTimeSeriesInfoAggregationInterval? aggregationInterval, FrontDoorTimeSeriesType? timeSeriesType, string country, IEnumerable<FrontDoorTimeSeriesDataPoint> timeSeriesData)
-        {
-            return new FrontDoorTimeSeriesInfo(endpoint is null && aggregationInterval is null && timeSeriesType is null && country is null && timeSeriesData is null ? default : new TimeseriesProperties(
-                endpoint,
-                default,
-                default,
-                aggregationInterval,
-                timeSeriesType,
-                country,
-                (timeSeriesData ?? new ChangeTrackingList<FrontDoorTimeSeriesDataPoint>()).ToList(),
-                default), default);
-        }
-
         /// <summary> Describes a managed rule definition. </summary>
         /// <param name="ruleId"> Identifier for the managed rule. </param>
         /// <param name="defaultState"> Describes the default state for the managed rule. </param>
@@ -1089,39 +716,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 default);
         }
 
-        /// <summary> Defines web application firewall policy. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="etag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="skuName"> Name of the pricing tier. </param>
-        /// <param name="policySettings"> Describes settings for the policy. </param>
-        /// <param name="rules"> List of rules. </param>
-        /// <param name="managedRuleSets"> List of rule sets. </param>
-        /// <param name="frontendEndpointLinks"> Describes Frontend Endpoints associated with this Web Application Firewall policy. </param>
-        /// <param name="routingRuleLinks"> Describes Routing Rules associated with this Web Application Firewall policy. </param>
-        /// <param name="securityPolicyLinks"> Describes Security Policy associated with this Web Application Firewall policy. </param>
-        /// <param name="provisioningState"> Provisioning state of the policy. </param>
-        /// <param name="resourceState"> Resource status of the policy. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorWebApplicationFirewallPolicyData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorWebApplicationFirewallPolicyData FrontDoorWebApplicationFirewallPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, FrontDoorSkuName? skuName, FrontDoorWebApplicationFirewallPolicySettings policySettings, IEnumerable<WebApplicationCustomRule> rules, IEnumerable<ManagedRuleSet> managedRuleSets, IEnumerable<SubResource> frontendEndpointLinks, IEnumerable<SubResource> routingRuleLinks, IEnumerable<SubResource> securityPolicyLinks, string provisioningState, FrontDoorWebApplicationFirewallPolicyResourceState? resourceState)
-        {
-            return new FrontDoorWebApplicationFirewallPolicyData(policySettings is null && rules is null && managedRuleSets is null && frontendEndpointLinks is null && routingRuleLinks is null && securityPolicyLinks is null && provisioningState is null && resourceState is null ? default : new WebApplicationFirewallPolicyProperties(
-                policySettings,
-                rules is null ? default : new CustomRuleList((rules ?? new ChangeTrackingList<WebApplicationCustomRule>()).ToList(), default),
-                managedRuleSets is null ? default : new ManagedRuleSetList((managedRuleSets ?? new ChangeTrackingList<ManagedRuleSet>()).ToList(), default, default),
-                (frontendEndpointLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                (routingRuleLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                (securityPolicyLinks ?? new ChangeTrackingList<SubResource>()).ToList(),
-                provisioningState,
-                resourceState,
-                default), etag, skuName is null ? default : new FrontDoorSku(skuName, default), default);
-        }
-
         /// <summary> Describes a managed rule definition. </summary>
         /// <param name="ruleId"> Identifier for the managed rule. </param>
         /// <param name="defaultState"> Describes the default state for the managed rule. </param>
@@ -1139,23 +733,6 @@ namespace Azure.ResourceManager.FrontDoor.Models
                 description,
                 default,
                 default);
-        }
-
-        /// <summary> Defines an Network Experiment Profile and lists of Experiments. </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
-        /// <param name="etag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="resourceState"> Resource status. </param>
-        /// <param name="enabledState"> The state of the Experiment. </param>
-        /// <returns> A new <see cref="FrontDoor.FrontDoorNetworkExperimentProfileData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static FrontDoorNetworkExperimentProfileData FrontDoorNetworkExperimentProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, NetworkExperimentResourceState? resourceState, FrontDoorExperimentState? enabledState)
-        {
-            return new FrontDoorNetworkExperimentProfileData(resourceState is null && enabledState is null ? default : new ProfileProperties(resourceState, enabledState, default), etag, default);
         }
     }
 }
