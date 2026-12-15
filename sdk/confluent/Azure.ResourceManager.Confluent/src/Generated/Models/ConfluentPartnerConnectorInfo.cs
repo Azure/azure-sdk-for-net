@@ -14,22 +14,22 @@ namespace Azure.ResourceManager.Confluent.Models
     /// The partner info base
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KafkaAzureBlobStorageSinkConnectorInfo"/>, <see cref="KafkaAzureBlobStorageSourceConnectorInfo"/>, <see cref="KafkaAzureCosmosDBSinkConnectorInfo"/>, <see cref="KafkaAzureCosmosDBSourceConnectorInfo"/>, and <see cref="KafkaAzureSynapseAnalyticsSinkConnectorInfo"/>.
     /// </summary>
-    public abstract partial class PartnerInfoBase
+    public abstract partial class ConfluentPartnerConnectorInfo
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PartnerInfoBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentPartnerConnectorInfo"/>. </summary>
         /// <param name="partnerConnectorType"> The partner connector type. </param>
-        private protected PartnerInfoBase(PartnerConnectorType partnerConnectorType)
+        private protected ConfluentPartnerConnectorInfo(PartnerConnectorType partnerConnectorType)
         {
             PartnerConnectorType = partnerConnectorType;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartnerInfoBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentPartnerConnectorInfo"/>. </summary>
         /// <param name="partnerConnectorType"> The partner connector type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PartnerInfoBase(PartnerConnectorType partnerConnectorType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentPartnerConnectorInfo(PartnerConnectorType partnerConnectorType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PartnerConnectorType = partnerConnectorType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
