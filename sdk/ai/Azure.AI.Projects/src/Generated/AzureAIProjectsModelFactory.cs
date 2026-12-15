@@ -371,7 +371,7 @@ namespace Azure.AI.Projects
         /// <param name="target"> The target of the error. </param>
         /// <param name="details"> An array of details about specific errors that led to this reported error. </param>
         /// <param name="innererror"> An object containing more specific information than the current object about the error. </param>
-        /// <returns> A new <see cref="Projects.ProjectsError"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Evaluation.ProjectsError"/> instance for mocking. </returns>
         public static ProjectsError ProjectsError(string code = default, string message = default, string target = default, IEnumerable<ProjectsError> details = default, ProjectsInnerError innererror = default)
         {
             details ??= new ChangeTrackingList<ProjectsError>();

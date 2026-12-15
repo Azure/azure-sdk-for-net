@@ -140,7 +140,8 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("PagedSchedule")] internal partial class PagedSchedule { }
 [CodeGenType("PagedProjectsSchedule")] internal partial class PagedProjectsSchedule { }
 [CodeGenType("PagedScheduleRun")] internal partial class PagedScheduleRun { }
-//[CodeGenType("ProjectsError")] public partial class ProjectsError { }
+/// <summary> An error reported by Microsoft Foundry. </summary>
+[CodeGenType("Error")] public partial class ProjectsError { }
 /// <summary> Represents an insight produced by a project insight run. </summary>
 [CodeGenType("ProjectInsight")] public partial class ProjectInsight { }
 [CodeGenType("EvaluationLevel")] public readonly partial struct ProjectsEvaluationLevel { }
