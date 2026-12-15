@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             BulkActionsCachingType? caching = default;
             bool? isWriteAcceleratorEnabled = default;
             BulkActionsDiffDiskSettings diffDiskSettings = default;
-            BulkActionsDiskCreateOptionType createOption = default;
+            DiskCreateOptionType createOption = default;
             int? diskSizeGB = default;
             BulkActionVirtualMachineManagedDisk managedDisk = default;
             BulkActionsDiskDeleteOptionType? deleteOption = default;
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (prop.NameEquals("createOption"u8))
                 {
-                    createOption = new BulkActionsDiskCreateOptionType(prop.Value.GetString());
+                    createOption = new DiskCreateOptionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diskSizeGB"u8))

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Initializes a new instance of <see cref="BulkActionVirtualMachineOSDisk"/>. </summary>
         /// <param name="createOption"> Specifies how the virtual machine disk should be created. Possible values are Attach, FromImage. If you are using a platform image, you should also use the imageReference element described above. If you are using a marketplace image, you should also use the plan element previously described. </param>
-        public BulkActionVirtualMachineOSDisk(BulkActionsDiskCreateOptionType createOption)
+        public BulkActionVirtualMachineOSDisk(DiskCreateOptionType createOption)
         {
             CreateOption = createOption;
         }
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="managedDisk"> The managed disk parameters. </param>
         /// <param name="deleteOption"> Specifies whether OS Disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. For an ephemeral OS Disk, the default value is set to Delete. The user cannot change the delete option for an ephemeral OS Disk. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType, DiskEncryptionSettings encryptionSettings, string name, BulkActionsVirtualHardDisk vhd, BulkActionsVirtualHardDisk image, BulkActionsCachingType? caching, bool? isWriteAcceleratorEnabled, BulkActionsDiffDiskSettings diffDiskSettings, BulkActionsDiskCreateOptionType createOption, int? diskSizeGB, BulkActionVirtualMachineManagedDisk managedDisk, BulkActionsDiskDeleteOptionType? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType, DiskEncryptionSettings encryptionSettings, string name, BulkActionsVirtualHardDisk vhd, BulkActionsVirtualHardDisk image, BulkActionsCachingType? caching, bool? isWriteAcceleratorEnabled, BulkActionsDiffDiskSettings diffDiskSettings, DiskCreateOptionType createOption, int? diskSizeGB, BulkActionVirtualMachineManagedDisk managedDisk, BulkActionsDiskDeleteOptionType? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OSType = osType;
             EncryptionSettings = encryptionSettings;
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public BulkActionsDiffDiskSettings DiffDiskSettings { get; set; }
 
         /// <summary> Specifies how the virtual machine disk should be created. Possible values are Attach, FromImage. If you are using a platform image, you should also use the imageReference element described above. If you are using a marketplace image, you should also use the plan element previously described. </summary>
-        public BulkActionsDiskCreateOptionType CreateOption { get; set; }
+        public DiskCreateOptionType CreateOption { get; set; }
 
         /// <summary> Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. The property 'diskSizeGB' is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023. </summary>
         public int? DiskSizeGB { get; set; }

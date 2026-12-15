@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="managedDisk"> The managed disk parameters. </param>
         /// <param name="deleteOption"> Specifies whether OS Disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. For an ephemeral OS Disk, the default value is set to Delete. The user cannot change the delete option for an ephemeral OS Disk. </param>
         /// <returns> A new <see cref="Models.BulkActionVirtualMachineOSDisk"/> instance for mocking. </returns>
-        public static BulkActionVirtualMachineOSDisk BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType = default, DiskEncryptionSettings encryptionSettings = default, string name = default, Uri vhdUri = default, Uri imageUri = default, BulkActionsCachingType? caching = default, bool? isWriteAcceleratorEnabled = default, BulkActionsDiffDiskSettings diffDiskSettings = default, BulkActionsDiskCreateOptionType createOption = default, int? diskSizeGB = default, BulkActionVirtualMachineManagedDisk managedDisk = default, BulkActionsDiskDeleteOptionType? deleteOption = default)
+        public static BulkActionVirtualMachineOSDisk BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType = default, DiskEncryptionSettings encryptionSettings = default, string name = default, Uri vhdUri = default, Uri imageUri = default, BulkActionsCachingType? caching = default, bool? isWriteAcceleratorEnabled = default, BulkActionsDiffDiskSettings diffDiskSettings = default, DiskCreateOptionType createOption = default, int? diskSizeGB = default, BulkActionVirtualMachineManagedDisk managedDisk = default, BulkActionsDiskDeleteOptionType? deleteOption = default)
         {
             return new BulkActionVirtualMachineOSDisk(
                 osType,
@@ -558,7 +558,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="diskEncryptionSetId"> The Azure resource ID. </param>
         /// <param name="securityProfile"> Specifies the security profile for the managed disk. </param>
         /// <returns> A new <see cref="Models.BulkActionVirtualMachineManagedDisk"/> instance for mocking. </returns>
-        public static BulkActionVirtualMachineManagedDisk BulkActionVirtualMachineManagedDisk(ResourceIdentifier id = default, BulkActionsStorageAccountType? storageAccountType = default, ResourceIdentifier diskEncryptionSetId = default, VMDiskSecurityProfile securityProfile = default)
+        public static BulkActionVirtualMachineManagedDisk BulkActionVirtualMachineManagedDisk(ResourceIdentifier id = default, StorageAccountType? storageAccountType = default, ResourceIdentifier diskEncryptionSetId = default, VMDiskSecurityProfile securityProfile = default)
         {
             return new BulkActionVirtualMachineManagedDisk(id, default, storageAccountType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParametersContent(diskEncryptionSetId, default), securityProfile);
         }
@@ -585,7 +585,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="detachOption"> Specifies the detach behavior to be used while detaching a disk or which is already in the process of detachment from the virtual machine. Supported values: ForceDetach. This feature is still in preview. To force-detach a data disk update toBeDetached to 'true' along with setting detachOption: 'ForceDetach'. </param>
         /// <param name="deleteOption"> Specifies whether data disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. </param>
         /// <returns> A new <see cref="Models.BulkActionVirtualMachineDataDisk"/> instance for mocking. </returns>
-        public static BulkActionVirtualMachineDataDisk BulkActionVirtualMachineDataDisk(int lun = default, string name = default, Uri vhdUri = default, Uri imageUri = default, BulkActionsCachingType? caching = default, bool? isWriteAcceleratorEnabled = default, BulkActionsDiskCreateOptionType createOption = default, int? diskSizeGB = default, BulkActionVirtualMachineManagedDisk managedDisk = default, ResourceIdentifier sourceResourceId = default, bool? isToBeDetached = default, BulkActionsDiskDetachOptionType? detachOption = default, BulkActionsDiskDeleteOptionType? deleteOption = default)
+        public static BulkActionVirtualMachineDataDisk BulkActionVirtualMachineDataDisk(int lun = default, string name = default, Uri vhdUri = default, Uri imageUri = default, BulkActionsCachingType? caching = default, bool? isWriteAcceleratorEnabled = default, DiskCreateOptionType createOption = default, int? diskSizeGB = default, BulkActionVirtualMachineManagedDisk managedDisk = default, ResourceIdentifier sourceResourceId = default, bool? isToBeDetached = default, BulkActionsDiskDetachOptionType? detachOption = default, BulkActionsDiskDeleteOptionType? deleteOption = default)
         {
             return new BulkActionVirtualMachineDataDisk(
                 lun,
@@ -624,7 +624,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="allowExtensionOperations"> Specifies whether extension operations should be allowed on the virtual machine. This may only be set to False when no extensions are present on the virtual machine. </param>
         /// <param name="doesRequireGuestProvisionSignal"> Optional property which must either be set to True or omitted. </param>
         /// <returns> A new <see cref="Models.OSProfile"/> instance for mocking. </returns>
-        public static OSProfile OSProfile(string computerName = default, string adminUsername = default, string adminPassword = default, string customData = default, BulkActionWindowsConfiguration windowsConfiguration = default, BulkActionLinuxConfiguration linuxConfiguration = default, IEnumerable<VaultSecretGroup> secrets = default, bool? allowExtensionOperations = default, bool? doesRequireGuestProvisionSignal = default)
+        public static OSProfile OSProfile(string computerName = default, string adminUsername = default, string adminPassword = default, string customData = default, BulkActionWindowsConfiguration windowsConfiguration = default, LinuxConfiguration linuxConfiguration = default, IEnumerable<VaultSecretGroup> secrets = default, bool? allowExtensionOperations = default, bool? doesRequireGuestProvisionSignal = default)
         {
             secrets ??= new ChangeTrackingList<VaultSecretGroup>();
 
@@ -680,23 +680,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public static BulkActionWinRMListener BulkActionWinRMListener(BulkActionsWinRMListenerProtocolType? protocol = default, Uri certificateUri = default)
         {
             return new BulkActionWinRMListener(protocol, certificateUri, default);
-        }
-
-        /// <param name="disablePasswordAuthentication"> Specifies whether password authentication should be disabled. </param>
-        /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
-        /// <param name="isProvisionVMAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
-        /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </param>
-        /// <param name="enableVMAgentPlatformUpdates"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
-        /// <returns> A new <see cref="Models.BulkActionLinuxConfiguration"/> instance for mocking. </returns>
-        public static BulkActionLinuxConfiguration BulkActionLinuxConfiguration(bool? disablePasswordAuthentication = default, IEnumerable<SshPublicKeyConfiguration> sshPublicKeys = default, bool? isProvisionVMAgent = default, LinuxPatchSettings patchSettings = default, bool? enableVMAgentPlatformUpdates = default)
-        {
-            return new BulkActionLinuxConfiguration(
-                disablePasswordAuthentication,
-                sshPublicKeys is null ? default : new SshConfiguration((sshPublicKeys ?? new ChangeTrackingList<SshPublicKeyConfiguration>()).ToList(), default),
-                isProvisionVMAgent,
-                patchSettings,
-                enableVMAgentPlatformUpdates,
-                default);
         }
 
         /// <summary> Specifies the network interfaces or the networking configuration of the virtual machine. </summary>

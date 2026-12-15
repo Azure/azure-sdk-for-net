@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -186,7 +187,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             BulkActionsVirtualHardDisk image = default;
             BulkActionsCachingType? caching = default;
             bool? isWriteAcceleratorEnabled = default;
-            BulkActionsDiskCreateOptionType createOption = default;
+            DiskCreateOptionType createOption = default;
             int? diskSizeGB = default;
             BulkActionVirtualMachineManagedDisk managedDisk = default;
             ApiEntityReference sourceResource = default;
@@ -244,7 +245,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (prop.NameEquals("createOption"u8))
                 {
-                    createOption = new BulkActionsDiskCreateOptionType(prop.Value.GetString());
+                    createOption = new DiskCreateOptionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diskSizeGB"u8))

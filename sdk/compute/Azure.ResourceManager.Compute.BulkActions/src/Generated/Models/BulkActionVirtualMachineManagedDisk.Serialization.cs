@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -120,7 +121,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             ResourceIdentifier id = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            BulkActionsStorageAccountType? storageAccountType = default;
+            StorageAccountType? storageAccountType = default;
             DiskEncryptionSetParametersContent diskEncryptionSet = default;
             VMDiskSecurityProfile securityProfile = default;
             foreach (var prop in element.EnumerateObject())
@@ -140,7 +141,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    storageAccountType = new BulkActionsStorageAccountType(prop.Value.GetString());
+                    storageAccountType = new StorageAccountType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diskEncryptionSet"u8))

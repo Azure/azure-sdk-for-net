@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="BulkActionVirtualMachineDataDisk"/>. </summary>
         /// <param name="lun"> Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM. </param>
         /// <param name="createOption"> Specifies how the virtual machine disk should be created. Possible values are Attach, FromImage, Empty, Copy, Restore. </param>
-        public BulkActionVirtualMachineDataDisk(int lun, BulkActionsDiskCreateOptionType createOption)
+        public BulkActionVirtualMachineDataDisk(int lun, DiskCreateOptionType createOption)
         {
             Lun = lun;
             CreateOption = createOption;
@@ -41,7 +42,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="detachOption"> Specifies the detach behavior to be used while detaching a disk or which is already in the process of detachment from the virtual machine. Supported values: ForceDetach. This feature is still in preview. To force-detach a data disk update toBeDetached to 'true' along with setting detachOption: 'ForceDetach'. </param>
         /// <param name="deleteOption"> Specifies whether data disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVirtualMachineDataDisk(int lun, string name, BulkActionsVirtualHardDisk vhd, BulkActionsVirtualHardDisk image, BulkActionsCachingType? caching, bool? isWriteAcceleratorEnabled, BulkActionsDiskCreateOptionType createOption, int? diskSizeGB, BulkActionVirtualMachineManagedDisk managedDisk, ApiEntityReference sourceResource, bool? isToBeDetached, BulkActionsDiskDetachOptionType? detachOption, BulkActionsDiskDeleteOptionType? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVirtualMachineDataDisk(int lun, string name, BulkActionsVirtualHardDisk vhd, BulkActionsVirtualHardDisk image, BulkActionsCachingType? caching, bool? isWriteAcceleratorEnabled, DiskCreateOptionType createOption, int? diskSizeGB, BulkActionVirtualMachineManagedDisk managedDisk, ApiEntityReference sourceResource, bool? isToBeDetached, BulkActionsDiskDetachOptionType? detachOption, BulkActionsDiskDeleteOptionType? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Lun = lun;
             Name = name;
@@ -78,7 +79,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public bool? IsWriteAcceleratorEnabled { get; set; }
 
         /// <summary> Specifies how the virtual machine disk should be created. Possible values are Attach, FromImage, Empty, Copy, Restore. </summary>
-        public BulkActionsDiskCreateOptionType CreateOption { get; set; }
+        public DiskCreateOptionType CreateOption { get; set; }
 
         /// <summary> Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. The property 'diskSizeGB' is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023. </summary>
         public int? DiskSizeGB { get; set; }

@@ -22,9 +22,9 @@ dotnet add package Azure.ResourceManager.Compute.BulkActions
 
 ### Compute library dependency
 
-Starting with version 1.2.0, BulkActions depends on [Azure.ResourceManager.Compute](https://www.nuget.org/packages/Azure.ResourceManager.Compute/) version 1.19.0 or later. NuGet installs this dependency automatically; you don't need to install it separately or create a separate Compute client. If your project directly references an older Compute version, update that reference (or its centrally managed version) to at least 1.19.0.
+Starting with version 1.2.0, BulkActions depends on [Azure.ResourceManager.Compute](https://www.nuget.org/packages/Azure.ResourceManager.Compute/) version 1.19.1 or later. NuGet installs this dependency automatically; you don't need to install it separately or create a separate Compute client. If your project directly references an older Compute version, update that reference (or its centrally managed version) to at least 1.19.1.
 
-Bulk-create requests reuse some types from `Azure.ResourceManager.Compute.Models`, such as `VirtualMachineHardwareProfile`. Disk creation options for both OS and data disks still use `BulkActionsDiskCreateOptionType` from `Azure.ResourceManager.Compute.BulkActions.Models`.
+Bulk-create requests reuse types from `Azure.ResourceManager.Compute.Models`, including `VirtualMachineHardwareProfile`, `LinuxConfiguration`, `DiskCreateOptionType`, and `StorageAccountType`. OS and data disks both use the shared `DiskCreateOptionType`.
 
 ### Prerequisites
 

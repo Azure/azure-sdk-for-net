@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             string adminPassword = default;
             string customData = default;
             BulkActionWindowsConfiguration windowsConfiguration = default;
-            BulkActionLinuxConfiguration linuxConfiguration = default;
+            LinuxConfiguration linuxConfiguration = default;
             IList<VaultSecretGroup> secrets = default;
             bool? allowExtensionOperations = default;
             bool? doesRequireGuestProvisionSignal = default;
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    linuxConfiguration = BulkActionLinuxConfiguration.DeserializeBulkActionLinuxConfiguration(prop.Value, options);
+                    linuxConfiguration = ModelReaderWriter.Read<LinuxConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("secrets"u8))

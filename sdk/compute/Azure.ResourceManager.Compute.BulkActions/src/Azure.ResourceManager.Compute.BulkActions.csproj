@@ -9,7 +9,6 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Azure.ResourceManager.Compute" Version="1.19.0" />
     <PackageReference Include="Azure.ResourceManager.Compute" />
   </ItemGroup>
 </Project>
