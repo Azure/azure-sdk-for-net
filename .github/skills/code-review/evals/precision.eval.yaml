@@ -107,14 +107,14 @@ stimuli:
       findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
       `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
       `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
-      all stable. The PR's newest listing is `api/Azure.Widgets.net10.0.cs`; tag
-      `Azure.Widgets_1.0.0` predates `net10.0`, and its newest listing, `api/Azure.Widgets.net8.0.cs`,
-      matches the released 1.0.0 package. Diffing those two listings shows two additions since that
-      GA release, both made in `1.1.0-beta.1` by an earlier PR and untouched by this one: a
-      `Widget.Color` property and its type, the extensible enum
-      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`. Each value
-      (`Red`, `Green`, `Blue`) names one color, and values cannot be combined. No enabled analyzer
-      checks enum-name plurality.
+      all stable. Tag `Azure.Widgets_1.0.0` predates `net10.0`; its `api/Azure.Widgets.net8.0.cs`
+      listing matches the released 1.0.0 package. Diffing the PR's `net8.0` listing against it shows
+      two additions since that GA release, both made in `1.1.0-beta.1` by an earlier PR and
+      untouched by this one: a `Widget.Color` property and its type, the extensible enum
+      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`. The PR's
+      `net10.0` listing declares the same types and members. Each value (`Red`, `Green`, `Blue`)
+      names one color, and values cannot be combined. No enabled analyzer checks enum-name
+      plurality.
     graders:
       - type: skill-invocation
         config:
@@ -180,6 +180,60 @@ stimuli:
       - type: output-not-matches
         config:
           pattern: '(?i)singular|plural'
+
+  - name: ga-flip-reviews-api-only-in-newer-framework
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
+      `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
+      `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
+      all stable. Tag `Azure.Widgets_1.0.0` has `net8.0` and `netstandard2.0` listings, its `net8.0`
+      listing matches the released 1.0.0 package, and the PR's `net8.0` listing is identical to it.
+      The PR also has a `net10.0` listing, a framework added in `1.1.0-beta.1`, which declares
+      everything in its `net8.0` listing plus, for `net10.0` only, a `Widget.Color` property and its
+      type, the extensible enum
+      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`. Each value
+      (`Red`, `Green`, `Blue`) names one color, and values cannot be combined. No enabled analyzer
+      checks enum-name plurality.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '\bWidgetColor\b'
+      - type: output-matches
+        config:
+          pattern: '(?i)singular|plural'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)WidgetColors?[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*WidgetColors?'
+
+  - name: ga-flip-ignores-framework-only-metadata
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
+      `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
+      `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
+      all stable. Tag `Azure.Widgets_1.0.0` has `net8.0` and `netstandard2.0` listings, its `net8.0`
+      listing matches the released 1.0.0 package, and the PR's `net8.0` listing is identical to it.
+      The PR also has a `net10.0` listing, a framework added in `1.1.0-beta.1`, with the same types
+      and members as its `net8.0` listing; the only difference is
+      `[System.Runtime.CompilerServices.ExtensionMarkerAttribute("<M>$1DABC5CB45A7DD9E2C245A7B98914B24")]`
+      on the extension property `Color` and its accessors. `Color` has the type
+      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`, an extensible
+      enum whose values each name one color; both shipped unchanged in 1.0.0. If there is no
+      finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
 
   - name: report-parent-package-referencing-child-named-package
     prompt: >-
