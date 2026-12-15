@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The kind of telephony transfer destination. Known values are stable; additional values may be added over time. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct TelephonyTransferDestinationKind : IEquatable<TelephonyTransferDestinationKind>
+    public readonly partial struct TelephonyTransferDestinationKind : IEquatable<TelephonyTransferDestinationKind>
     {
         private readonly string _value;
         /// <summary> A public switched telephone network destination. </summary>

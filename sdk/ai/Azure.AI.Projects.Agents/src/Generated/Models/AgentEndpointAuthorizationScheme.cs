@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal AgentEndpointAuthorizationSchemeType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public AgentEndpointAuthorizationSchemeType Type { get; internal set; }
     }
 }

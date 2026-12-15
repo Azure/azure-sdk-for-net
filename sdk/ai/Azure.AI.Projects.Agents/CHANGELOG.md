@@ -3,6 +3,7 @@
 ## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
+- Exposed public discriminator properties and their extensible enum types (such as `ProjectsAgentKind`, `TelemetryEndpointKind`, `TelephonyTransferDestinationKind`, `VersionIndicatorType`, and `VoiceAgentTurnDetectionType`) on polymorphic output models.
 
 ### Breaking Changes
 - Renamed the following `DateTimeOffset` properties from the `On` suffix to the `At` suffix, along with their corresponding `ProjectsAgentsModelFactory` parameters where present (for example, `createdOn` is now `createdAt`):
