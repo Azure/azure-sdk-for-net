@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 return null;
             }
-            ConfigTemplateMetadataUpdateProperties properties = default;
+            ConfigTemplateMetadataPatchProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     {
                         continue;
                     }
-                    properties = ConfigTemplateMetadataUpdateProperties.DeserializeConfigTemplateMetadataUpdateProperties(prop.Value, options);
+                    properties = ConfigTemplateMetadataPatchProperties.DeserializeConfigTemplateMetadataPatchProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionDeploymentPatch(IDictionary<string, string> tags, SolutionDeploymentUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionDeploymentPatch(IDictionary<string, string> tags, SolutionDeploymentPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Properties = properties;
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public SolutionDeploymentUpdateProperties Properties { get; set; }
+        public SolutionDeploymentPatchProperties Properties { get; set; }
     }
 }

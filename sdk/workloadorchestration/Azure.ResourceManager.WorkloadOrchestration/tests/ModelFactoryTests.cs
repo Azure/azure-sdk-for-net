@@ -72,12 +72,12 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
                 configurationsData: configData,
                 orchestratorType: SolutionVersionOrchestratorType.TO,
                 provisioningState: WorkloadOrchestrationProvisioningState.Succeeded,
-                internalState: SolutionTemplateVersionInternalState.Validated);
+                validationState: SolutionTemplateVersionValidationState.Validated);
             Assert.That(solutionTemplateVersion.ConfigurationsData, Is.SameAs(configData));
             Assert.That(solutionTemplateVersion.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
-            Assert.That(solutionTemplateVersion.InternalState, Is.EqualTo(SolutionTemplateVersionInternalState.Validated));
+            Assert.That(solutionTemplateVersion.ValidationState, Is.EqualTo(SolutionTemplateVersionValidationState.Validated));
 
-            var stage = ArmWorkloadOrchestrationModelFactory.SolutionStageMap(displayState: "reviewing");
+            var stage = ArmWorkloadOrchestrationModelFactory.SolutionVersionStage(displayState: "reviewing");
             var solutionVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
                 solutionTemplateVersionId: "templateVersion",
                 revision: 1,

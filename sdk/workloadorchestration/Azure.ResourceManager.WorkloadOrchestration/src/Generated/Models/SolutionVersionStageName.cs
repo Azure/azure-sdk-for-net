@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadOrchestration;
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> Stages for Solution Version. </summary>
-    public readonly partial struct WorkloadOrchestrationStage : IEquatable<WorkloadOrchestrationStage>
+    public readonly partial struct SolutionVersionStageName : IEquatable<SolutionVersionStageName>
     {
         private readonly string _value;
         /// <summary> Configuration stage. </summary>
@@ -30,10 +30,10 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> Unstaging stage. </summary>
         private const string UnstagingValue = "Unstaging";
 
-        /// <summary> Initializes a new instance of <see cref="WorkloadOrchestrationStage"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SolutionVersionStageName"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public WorkloadOrchestrationStage(string value)
+        public SolutionVersionStageName(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -41,50 +41,50 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Configuration stage. </summary>
-        public static WorkloadOrchestrationStage Configuration { get; } = new WorkloadOrchestrationStage(ConfigurationValue);
+        public static SolutionVersionStageName Configuration { get; } = new SolutionVersionStageName(ConfigurationValue);
 
         /// <summary> Publish stage. </summary>
-        public static WorkloadOrchestrationStage Publish { get; } = new WorkloadOrchestrationStage(PublishValue);
+        public static SolutionVersionStageName Publish { get; } = new SolutionVersionStageName(PublishValue);
 
         /// <summary> Deployment stage. </summary>
-        public static WorkloadOrchestrationStage Deployment { get; } = new WorkloadOrchestrationStage(DeploymentValue);
+        public static SolutionVersionStageName Deployment { get; } = new SolutionVersionStageName(DeploymentValue);
 
         /// <summary> Uninstallation stage. </summary>
-        public static WorkloadOrchestrationStage Uninstallation { get; } = new WorkloadOrchestrationStage(UninstallationValue);
+        public static SolutionVersionStageName Uninstallation { get; } = new SolutionVersionStageName(UninstallationValue);
 
         /// <summary> External Validation stage. </summary>
-        public static WorkloadOrchestrationStage ExternalValidation { get; } = new WorkloadOrchestrationStage(ExternalValidationValue);
+        public static SolutionVersionStageName ExternalValidation { get; } = new SolutionVersionStageName(ExternalValidationValue);
 
         /// <summary> Staging stage. </summary>
-        public static WorkloadOrchestrationStage Staging { get; } = new WorkloadOrchestrationStage(StagingValue);
+        public static SolutionVersionStageName Staging { get; } = new SolutionVersionStageName(StagingValue);
 
         /// <summary> Unstaging stage. </summary>
-        public static WorkloadOrchestrationStage Unstaging { get; } = new WorkloadOrchestrationStage(UnstagingValue);
+        public static SolutionVersionStageName Unstaging { get; } = new SolutionVersionStageName(UnstagingValue);
 
-        /// <summary> Determines if two <see cref="WorkloadOrchestrationStage"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SolutionVersionStageName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(WorkloadOrchestrationStage left, WorkloadOrchestrationStage right) => left.Equals(right);
+        public static bool operator ==(SolutionVersionStageName left, SolutionVersionStageName right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="WorkloadOrchestrationStage"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SolutionVersionStageName"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(WorkloadOrchestrationStage left, WorkloadOrchestrationStage right) => !left.Equals(right);
+        public static bool operator !=(SolutionVersionStageName left, SolutionVersionStageName right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="WorkloadOrchestrationStage"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SolutionVersionStageName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WorkloadOrchestrationStage(string value) => new WorkloadOrchestrationStage(value);
+        public static implicit operator SolutionVersionStageName(string value) => new SolutionVersionStageName(value);
 
-        /// <summary> Converts a string to a <see cref="WorkloadOrchestrationStage"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SolutionVersionStageName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WorkloadOrchestrationStage?(string value) => value == null ? (WorkloadOrchestrationStage?)null : new WorkloadOrchestrationStage(value);
+        public static implicit operator SolutionVersionStageName?(string value) => value == null ? (SolutionVersionStageName?)null : new SolutionVersionStageName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is WorkloadOrchestrationStage other && Equals(other);
+        public override bool Equals(object obj) => obj is SolutionVersionStageName other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(WorkloadOrchestrationStage other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SolutionVersionStageName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

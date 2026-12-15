@@ -13,23 +13,23 @@ using Azure.ResourceManager.WorkloadOrchestration;
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> The updatable properties of the SolutionDeploymentProperties. </summary>
-    public partial class SolutionDeploymentUpdateProperties
+    public partial class SolutionDeploymentPatchProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SolutionDeploymentUpdateProperties"/>. </summary>
-        public SolutionDeploymentUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="SolutionDeploymentPatchProperties"/>. </summary>
+        public SolutionDeploymentPatchProperties()
         {
             Input = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SolutionDeploymentUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SolutionDeploymentPatchProperties"/>. </summary>
         /// <param name="solutionTemplateProperties"> Target properties. </param>
         /// <param name="input"> Input field. </param>
         /// <param name="targetProperties"> Target properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionDeploymentUpdateProperties(SolutionTemplateMetadataPatch solutionTemplateProperties, IDictionary<string, BinaryData> input, SolutionDeploymentTargetMetadata targetProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionDeploymentPatchProperties(SolutionTemplateMetadataPatch solutionTemplateProperties, IDictionary<string, BinaryData> input, SolutionDeploymentTargetMetadata targetProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionTemplateProperties = solutionTemplateProperties;
             Input = input;

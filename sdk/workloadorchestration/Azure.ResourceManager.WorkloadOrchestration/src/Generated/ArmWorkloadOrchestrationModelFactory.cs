@@ -166,18 +166,18 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="startsOn"> Stage start time. </param>
         /// <param name="endsOn"> Stage end time. </param>
         /// <param name="childStages"> Child stages which represents more granular level stage status if any. </param>
-        /// <returns> A new <see cref="Models.SolutionStageMap"/> instance for mocking. </returns>
-        public static SolutionStageMap SolutionStageMap(string displayState = default, WorkloadOrchestrationStage stage = default, SolutionVersionStageState status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<SolutionStageMap> childStages = default)
+        /// <returns> A new <see cref="Models.SolutionVersionStage"/> instance for mocking. </returns>
+        public static SolutionVersionStage SolutionVersionStage(string displayState = default, SolutionVersionStageName stage = default, SolutionVersionStageState status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<SolutionVersionStage> childStages = default)
         {
-            childStages ??= new ChangeTrackingList<SolutionStageMap>();
+            childStages ??= new ChangeTrackingList<SolutionVersionStage>();
 
-            return new SolutionStageMap(
+            return new SolutionVersionStage(
                 displayState,
                 stage,
                 status,
                 startsOn,
                 endsOn,
-                (childStages ?? new ChangeTrackingList<SolutionStageMap>()).ToList(),
+                (childStages ?? new ChangeTrackingList<SolutionVersionStage>()).ToList(),
                 default);
         }
 
@@ -1562,7 +1562,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> The type used for update operations of the ConfigTemplateMetadata. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.ConfigTemplateMetadataPatch"/> instance for mocking. </returns>
-        public static ConfigTemplateMetadataPatch ConfigTemplateMetadataPatch(ConfigTemplateMetadataUpdateProperties properties = default)
+        public static ConfigTemplateMetadataPatch ConfigTemplateMetadataPatch(ConfigTemplateMetadataPatchProperties properties = default)
         {
             return new ConfigTemplateMetadataPatch(properties, default);
         }
@@ -1571,13 +1571,13 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="contextId"> ArmId of Context. </param>
         /// <param name="linkedHierarchies"> Hierarchy ARM Ids. </param>
         /// <param name="unlinkedHierarchies"> Hierarchy ARM Ids. </param>
-        /// <returns> A new <see cref="Models.ConfigTemplateMetadataUpdateProperties"/> instance for mocking. </returns>
-        public static ConfigTemplateMetadataUpdateProperties ConfigTemplateMetadataUpdateProperties(ResourceIdentifier contextId = default, IEnumerable<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies = default, IEnumerable<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies = default)
+        /// <returns> A new <see cref="Models.ConfigTemplateMetadataPatchProperties"/> instance for mocking. </returns>
+        public static ConfigTemplateMetadataPatchProperties ConfigTemplateMetadataPatchProperties(ResourceIdentifier contextId = default, IEnumerable<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies = default, IEnumerable<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies = default)
         {
             linkedHierarchies ??= new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
             unlinkedHierarchies ??= new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
 
-            return new ConfigTemplateMetadataUpdateProperties(contextId, (linkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>()).ToList(), (unlinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>()).ToList(), default);
+            return new ConfigTemplateMetadataPatchProperties(contextId, (linkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>()).ToList(), (unlinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>()).ToList(), default);
         }
 
         /// <summary> Hierarchy Configuration Metadata Resource attached to a Target or Site. </summary>
@@ -1717,7 +1717,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.SolutionDeploymentPatch"/> instance for mocking. </returns>
-        public static SolutionDeploymentPatch SolutionDeploymentPatch(IDictionary<string, string> tags = default, SolutionDeploymentUpdateProperties properties = default)
+        public static SolutionDeploymentPatch SolutionDeploymentPatch(IDictionary<string, string> tags = default, SolutionDeploymentPatchProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1728,12 +1728,12 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="solutionTemplateProperties"> Target properties. </param>
         /// <param name="input"> Input field. </param>
         /// <param name="targetProperties"> Target properties. </param>
-        /// <returns> A new <see cref="Models.SolutionDeploymentUpdateProperties"/> instance for mocking. </returns>
-        public static SolutionDeploymentUpdateProperties SolutionDeploymentUpdateProperties(SolutionTemplateMetadataPatch solutionTemplateProperties = default, IDictionary<string, BinaryData> input = default, SolutionDeploymentTargetMetadata targetProperties = default)
+        /// <returns> A new <see cref="Models.SolutionDeploymentPatchProperties"/> instance for mocking. </returns>
+        public static SolutionDeploymentPatchProperties SolutionDeploymentPatchProperties(SolutionTemplateMetadataPatch solutionTemplateProperties = default, IDictionary<string, BinaryData> input = default, SolutionDeploymentTargetMetadata targetProperties = default)
         {
             input ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new SolutionDeploymentUpdateProperties(solutionTemplateProperties, input ?? new ChangeTrackingDictionary<string, BinaryData>(), targetProperties, default);
+            return new SolutionDeploymentPatchProperties(solutionTemplateProperties, input ?? new ChangeTrackingDictionary<string, BinaryData>(), targetProperties, default);
         }
 
         /// <summary> Solution Template Details for update operations. </summary>

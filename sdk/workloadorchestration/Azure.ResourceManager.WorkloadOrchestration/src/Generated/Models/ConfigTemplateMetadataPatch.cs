@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> Initializes a new instance of <see cref="ConfigTemplateMetadataPatch"/>. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfigTemplateMetadataPatch(ConfigTemplateMetadataUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfigTemplateMetadataPatch(ConfigTemplateMetadataPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public ConfigTemplateMetadataUpdateProperties Properties { get; set; }
+        public ConfigTemplateMetadataPatchProperties Properties { get; set; }
     }
 }

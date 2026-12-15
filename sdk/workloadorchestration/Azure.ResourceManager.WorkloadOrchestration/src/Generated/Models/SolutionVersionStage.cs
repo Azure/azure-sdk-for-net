@@ -12,18 +12,18 @@ using Azure.ResourceManager.WorkloadOrchestration;
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> Stage Map for Solution Version. </summary>
-    public partial class SolutionStageMap
+    public partial class SolutionVersionStage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SolutionStageMap"/>. </summary>
-        internal SolutionStageMap()
+        /// <summary> Initializes a new instance of <see cref="SolutionVersionStage"/>. </summary>
+        internal SolutionVersionStage()
         {
-            ChildStages = new ChangeTrackingList<SolutionStageMap>();
+            ChildStages = new ChangeTrackingList<SolutionVersionStage>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SolutionStageMap"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SolutionVersionStage"/>. </summary>
         /// <param name="displayState"> Display State. </param>
         /// <param name="stage"> Stage name. </param>
         /// <param name="status"> Stage status. </param>
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="endsOn"> Stage end time. </param>
         /// <param name="childStages"> Child stages which represents more granular level stage status if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionStageMap(string displayState, WorkloadOrchestrationStage stage, SolutionVersionStageState status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, IReadOnlyList<SolutionStageMap> childStages, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionVersionStage(string displayState, SolutionVersionStageName stage, SolutionVersionStageState status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, IReadOnlyList<SolutionVersionStage> childStages, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayState = displayState;
             Stage = stage;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public string DisplayState { get; }
 
         /// <summary> Stage name. </summary>
-        public WorkloadOrchestrationStage Stage { get; }
+        public SolutionVersionStageName Stage { get; }
 
         /// <summary> Stage status. </summary>
         public SolutionVersionStageState Status { get; }
@@ -58,6 +58,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public DateTimeOffset? EndsOn { get; }
 
         /// <summary> Child stages which represents more granular level stage status if any. </summary>
-        public IReadOnlyList<SolutionStageMap> ChildStages { get; }
+        public IReadOnlyList<SolutionVersionStage> ChildStages { get; }
     }
 }

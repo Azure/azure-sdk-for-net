@@ -13,24 +13,24 @@ using Azure.ResourceManager.WorkloadOrchestration;
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> The updatable properties of the ConfigTemplateMetadata. </summary>
-    public partial class ConfigTemplateMetadataUpdateProperties
+    public partial class ConfigTemplateMetadataPatchProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConfigTemplateMetadataUpdateProperties"/>. </summary>
-        public ConfigTemplateMetadataUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="ConfigTemplateMetadataPatchProperties"/>. </summary>
+        public ConfigTemplateMetadataPatchProperties()
         {
             LinkedHierarchies = new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
             UnlinkedHierarchies = new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConfigTemplateMetadataUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfigTemplateMetadataPatchProperties"/>. </summary>
         /// <param name="contextId"> ArmId of Context. </param>
         /// <param name="linkedHierarchies"> Hierarchy ARM Ids. </param>
         /// <param name="unlinkedHierarchies"> Hierarchy ARM Ids. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfigTemplateMetadataUpdateProperties(ResourceIdentifier contextId, IList<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies, IList<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfigTemplateMetadataPatchProperties(ResourceIdentifier contextId, IList<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies, IList<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ContextId = contextId;
             LinkedHierarchies = linkedHierarchies;

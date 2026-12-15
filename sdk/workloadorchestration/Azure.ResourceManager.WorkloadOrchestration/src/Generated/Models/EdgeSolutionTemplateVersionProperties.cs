@@ -32,15 +32,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="configurationsData"> Config expressions for this solution version. </param>
         /// <param name="specification"> App components spec. </param>
         /// <param name="orchestratorType"> Orchestrator type. </param>
-        /// <param name="internalState"> Internal State of resource. </param>
+        /// <param name="validationState"> Internal State of resource. </param>
         /// <param name="provisioningState"> Provisioning state of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeSolutionTemplateVersionProperties(BinaryData configurationsData, IDictionary<string, BinaryData> specification, SolutionVersionOrchestratorType? orchestratorType, SolutionTemplateVersionInternalState? internalState, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeSolutionTemplateVersionProperties(BinaryData configurationsData, IDictionary<string, BinaryData> specification, SolutionVersionOrchestratorType? orchestratorType, SolutionTemplateVersionValidationState? validationState, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConfigurationsData = configurationsData;
             Specification = specification;
             OrchestratorType = orchestratorType;
-            InternalState = internalState;
+            ValidationState = validationState;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public SolutionVersionOrchestratorType? OrchestratorType { get; set; }
 
         /// <summary> Internal State of resource. </summary>
-        public SolutionTemplateVersionInternalState? InternalState { get; }
+        public SolutionTemplateVersionValidationState? ValidationState { get; }
 
         /// <summary> Provisioning state of resource. </summary>
         public WorkloadOrchestrationProvisioningState? ProvisioningState { get; }

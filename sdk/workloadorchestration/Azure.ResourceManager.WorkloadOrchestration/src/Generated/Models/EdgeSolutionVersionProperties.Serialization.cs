@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 writer.WritePropertyName("stages"u8);
                 writer.WriteStartArray();
-                foreach (SolutionStageMap item in Stages)
+                foreach (SolutionVersionStage item in Stages)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -261,8 +261,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             string reviewId = default;
             string externalValidationId = default;
             SolutionInstanceState? state = default;
-            SolutionStageMap currentStage = default;
-            IReadOnlyList<SolutionStageMap> stages = default;
+            SolutionVersionStage currentStage = default;
+            IReadOnlyList<SolutionVersionStage> stages = default;
             string solutionInstanceName = default;
             IReadOnlyList<EdgeSolutionDependency> solutionDependencies = default;
             ResponseError errorDetails = default;
@@ -352,7 +352,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     {
                         continue;
                     }
-                    currentStage = SolutionStageMap.DeserializeSolutionStageMap(prop.Value, options);
+                    currentStage = SolutionVersionStage.DeserializeSolutionVersionStage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("stages"u8))
@@ -361,10 +361,10 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     {
                         continue;
                     }
-                    List<SolutionStageMap> array = new List<SolutionStageMap>();
+                    List<SolutionVersionStage> array = new List<SolutionVersionStage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SolutionStageMap.DeserializeSolutionStageMap(item, options));
+                        array.Add(SolutionVersionStage.DeserializeSolutionVersionStage(item, options));
                     }
                     stages = array;
                     continue;
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 externalValidationId,
                 state,
                 currentStage,
-                stages ?? new ChangeTrackingList<SolutionStageMap>(),
+                stages ?? new ChangeTrackingList<SolutionVersionStage>(),
                 solutionInstanceName,
                 solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependency>(),
                 errorDetails,
