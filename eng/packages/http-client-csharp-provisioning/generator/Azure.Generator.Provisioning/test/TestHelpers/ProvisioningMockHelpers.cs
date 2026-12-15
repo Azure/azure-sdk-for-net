@@ -33,7 +33,8 @@ namespace Azure.Generator.Provisioning.Tests.TestHelpers
             string? primaryNamespace = null,
             IEnumerable<string>? customizationSources = null,
             IReadOnlyDictionary<string, bool>? modelSettableUsage = null,
-            IEnumerable<string>? lastContractSources = null)
+            IEnumerable<string>? lastContractSources = null,
+            bool? isStablePackage = true)
         {
             IReadOnlyList<string> inputNsApiVersions = apiVersions?.Invoke() ?? [];
             IReadOnlyList<InputLiteralType> inputNsLiterals = inputLiterals?.Invoke() ?? [];
@@ -92,6 +93,10 @@ namespace Azure.Generator.Provisioning.Tests.TestHelpers
                     ],
                     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
             mockGenerator.Setup(p => p.SourceInputModel).Returns(new SourceInputModel(customizationCompilation, lastContractCompilation));
+            if (isStablePackage.HasValue)
+            {
+                mockGenerator.Object.IsStablePackage = isStablePackage.Value;
+            }
             var codeModelInstance = typeof(CodeModelGenerator).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
             codeModelInstance!.SetValue(null, mockGenerator.Object);
 

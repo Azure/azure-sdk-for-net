@@ -23,11 +23,13 @@ $provisioningTypespecProjects = @(
         Name = "Provisioning-TypeSpec"
         ApiVersion = "2024-05-01"
         OutputDirectory = Join-Path $testProjectsLocalDir "Provisioning-TypeSpec"
+        NewProject = $true
     },
     @{
         Name = "Provisioning-TypeSpec-Preview"
         ApiVersion = "2024-03-01-preview"
         OutputDirectory = Join-Path $testProjectsLocalDir "Provisioning-TypeSpec-Preview"
+        NewProject = $false
     }
 )
 
@@ -37,7 +39,7 @@ foreach ($project in $provisioningTypespecProjects) {
     }
 
     Write-Host "Generating $($project.Name)" -ForegroundColor Cyan
-    Invoke (Get-Provisioning-TspCommand $provisioningTypespecSpec $project.OutputDirectory -apiVersion $project.ApiVersion -debug:$Debug)
+    Invoke (Get-Provisioning-TspCommand $provisioningTypespecSpec $project.OutputDirectory -apiVersion $project.ApiVersion -newProject:$project.NewProject -debug:$Debug)
 
     if ($LASTEXITCODE -ne 0) {
         exit $LASTEXITCODE
