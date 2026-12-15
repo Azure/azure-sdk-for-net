@@ -2,22 +2,10 @@
 
 ## 1.22.0-beta.1 (2026-12-24)
 
-### Features Added
-
-- Upgraded the default service API version from `2026-10-01` to `2026-10-15-preview`.
-- `NetAppElastic*` and `NetAppActiveDirectoryConfig*` resources and collections now call the service with `2026-10-15-preview`; in `1.21.0` they threw `NotSupportedException`.
-- Added `NetAppExternalClusterResource`, `NetAppExternalSvmResource`, `NetAppClusterPeerResource`, `NetAppSvmPeerResource`, `NetAppExternalCacheResource`, and `NetAppExternalCacheConnectionResource`, along with their collections and supporting models (including `NetAppExternalCacheConnectionSetupInformation`, `NetAppExternalClusterPatchProperties`, `NetAppKeyVaultClusterPeerPassphraseProperties`, and `NetAppKeyVaultClusterPeerPassphrasePatchProperties`), for external ONTAP clusters, storage virtual machines, peering, and external caching.
-- Added `NetAppApplicationType.Custom` and `WorkloadApplicationType` (`NetAppVolumeWorkloadApplicationType`) to `NetAppVolumeData` and `NetAppVolumeGroupVolume`.
-- Added `GeoNamespaceOriginVolume` (`NetAppOriginVolumeState`) and `AsyncDirectoryDelete` (`AsyncDirectoryDelete`) to `NetAppVolumeData`, `NetAppVolumePatch`, and `NetAppVolumeGroupVolume`.
-- Added `UserAssignedIdentity` to `CertificateKeyVaultDetails` and `CredentialsKeyVaultDetails` for user-assigned managed identity access to Key Vault-backed bucket certificates and credentials.
-
 ### Bugs Fixed
 
 - Fixed `LargeVolumeType.ExtraLargeVolume7Dot2PiB` to serialize and deserialize with the service wire value `"PremExtraLargeVolume7Dot2PiB"` instead of `"ExtraLargeVolume7Dot2PiB"`.
-
-### Other Changes
-
-- Removed redundant custom volume property overrides so `Language`, `LargeVolumeType`, `LdapServerType`, and `BreakthroughMode` use the generated TypeSpec serialization on `NetAppVolumeData` and `NetAppVolumeGroupVolume`.
+- Fixed request serialization and response deserialization for `Language`, `LargeVolumeType`, `LdapServerType`, and `BreakthroughMode` on volume and volume-group models.
 
 ## 1.21.0 (2026-12-24)
 
