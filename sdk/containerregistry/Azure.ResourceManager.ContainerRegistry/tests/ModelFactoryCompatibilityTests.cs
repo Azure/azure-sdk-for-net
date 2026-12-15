@@ -391,5 +391,85 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
             var unset = new ConnectedRegistryData();
             Assert.That(unset.Mode, Is.Null);
         }
+
+        [Test]
+        public void ConnectedRegistryModeHandlesNullAndUnsetRoundTrip()
+        {
+            var options = new ModelReaderWriterOptions("W");
+            var id = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ContainerRegistry/registries/reg/connectedRegistries/cr");
+            var parent = ArmContainerRegistryModelFactory.ConnectedRegistryParent(id: id);
+
+            var nullAssigned = new ConnectedRegistryData { Mode = null };
+            Assert.That(nullAssigned.Mode, Is.Null);
+            using (var nullJson = JsonDocument.Parse(ModelReaderWriter.Write(nullAssigned, options)))
+            {
+                Assert.That(nullJson.RootElement.TryGetProperty("properties", out _), Is.False);
+            }
+
+            var fromFactory = ArmContainerRegistryModelFactory.ConnectedRegistryData(parent: parent);
+            BinaryData factoryPayload = ModelReaderWriter.Write(fromFactory, options);
+            var factoryRoundTrip = ModelReaderWriter.Read<ConnectedRegistryData>(factoryPayload, options);
+            Assert.That(factoryRoundTrip.Mode, Is.Null);
+            Assert.That(factoryRoundTrip.Parent, Is.Not.Null);
+            Assert.That(factoryRoundTrip.Parent.Id, Is.EqualTo(id));
+
+            var direct = new ConnectedRegistryData { Parent = parent, Mode = null };
+            BinaryData directPayload = ModelReaderWriter.Write(direct, options);
+            var directRoundTrip = ModelReaderWriter.Read<ConnectedRegistryData>(directPayload, options);
+            Assert.That(directRoundTrip.Mode, Is.Null);
+            Assert.That(directRoundTrip.Parent.Id, Is.EqualTo(id));
+
+            var explicitNull = ModelReaderWriter.Read<ConnectedRegistryData>(
+                BinaryData.FromString("{\"properties\":{\"mode\":null}}"),
+                options);
+            Assert.That(explicitNull.Mode, Is.Null);
+        }
+
+        [Test]
+        public void WebhookCreateOrUpdateContentSerializesNullServiceUri()
+        {
+            var options = new ModelReaderWriterOptions("W");
+
+            var fromFactory = ArmContainerRegistryModelFactory.ContainerRegistryWebhookCreateOrUpdateContent(scope: "repository:*");
+            BinaryData factoryPayload = ModelReaderWriter.Write(fromFactory, options);
+            using (var factoryJson = JsonDocument.Parse(factoryPayload))
+            {
+                Assert.That(factoryJson.RootElement.GetProperty("properties").GetProperty("serviceUri").ValueKind, Is.EqualTo(JsonValueKind.Null));
+                Assert.That(factoryJson.RootElement.GetProperty("properties").GetProperty("scope").GetString(), Is.EqualTo("repository:*"));
+            }
+
+            var fromFactoryWithLocation = ArmContainerRegistryModelFactory.ContainerRegistryWebhookCreateOrUpdateContent(
+                location: AzureLocation.WestUS,
+                scope: "repository:*");
+            var factoryRoundTrip = ModelReaderWriter.Read<ContainerRegistryWebhookCreateOrUpdateContent>(
+                ModelReaderWriter.Write(fromFactoryWithLocation, options),
+                options);
+            Assert.That(factoryRoundTrip.Location, Is.EqualTo(AzureLocation.WestUS));
+            Assert.That(factoryRoundTrip.ServiceUri, Is.Null);
+            Assert.That(factoryRoundTrip.Scope, Is.EqualTo("repository:*"));
+
+            var direct = new ContainerRegistryWebhookCreateOrUpdateContent(AzureLocation.WestUS)
+            {
+                Scope = "repository:*"
+            };
+            BinaryData directPayload = ModelReaderWriter.Write(direct, options);
+            var directRoundTrip = ModelReaderWriter.Read<ContainerRegistryWebhookCreateOrUpdateContent>(directPayload, options);
+            Assert.That(directRoundTrip.Location, Is.EqualTo(AzureLocation.WestUS));
+            Assert.That(directRoundTrip.ServiceUri, Is.Null);
+            Assert.That(directRoundTrip.Scope, Is.EqualTo("repository:*"));
+
+            var withUri = new ContainerRegistryWebhookCreateOrUpdateContent(AzureLocation.WestUS)
+            {
+                ServiceUri = new Uri("https://example.com/webhook"),
+                Scope = "repository:*"
+            };
+            BinaryData withUriPayload = ModelReaderWriter.Write(withUri, options);
+            using (var withUriJson = JsonDocument.Parse(withUriPayload))
+            {
+                Assert.That(withUriJson.RootElement.GetProperty("properties").GetProperty("serviceUri").GetString(), Is.EqualTo("https://example.com/webhook"));
+            }
+            var withUriRoundTrip = ModelReaderWriter.Read<ContainerRegistryWebhookCreateOrUpdateContent>(withUriPayload, options);
+            Assert.That(withUriRoundTrip.ServiceUri, Is.EqualTo(new Uri("https://example.com/webhook")));
+        }
     }
 }

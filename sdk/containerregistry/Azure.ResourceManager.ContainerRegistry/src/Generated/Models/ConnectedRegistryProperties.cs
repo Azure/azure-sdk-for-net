@@ -12,7 +12,6 @@ using Azure.ResourceManager.ContainerRegistry;
 
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
-    /// <summary> The properties of a connected registry. </summary>
     internal partial class ConnectedRegistryProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -21,11 +20,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// <summary> Initializes a new instance of <see cref="ConnectedRegistryProperties"/>. </summary>
         /// <param name="mode"> The mode of the connected registry resource that indicates the permissions of the registry. </param>
         /// <param name="parent"> The parent of the connected registry. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="parent"/> is null. </exception>
         public ConnectedRegistryProperties(ConnectedRegistryMode mode, ConnectedRegistryParent parent)
         {
-            Argument.AssertNotNull(parent, nameof(parent));
-
             Mode = mode;
             Parent = parent;
             ClientTokenIds = new ChangeTrackingList<ResourceIdentifier>();

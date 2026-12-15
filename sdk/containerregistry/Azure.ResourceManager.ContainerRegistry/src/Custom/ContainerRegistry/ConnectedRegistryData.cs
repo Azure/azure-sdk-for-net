@@ -21,6 +21,10 @@ namespace Azure.ResourceManager.ContainerRegistry
             }
             set
             {
+                if (value is null && Properties is null)
+                {
+                    return;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectedRegistryProperties();

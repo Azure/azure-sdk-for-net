@@ -14,7 +14,6 @@ using Azure.ResourceManager.ContainerRegistry;
 
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
-    /// <summary> The properties of a connected registry. </summary>
     internal partial class ConnectedRegistryProperties : IJsonModel<ConnectedRegistryProperties>
     {
         /// <summary> Initializes a new instance of <see cref="ConnectedRegistryProperties"/> for deserialization. </summary>
@@ -233,7 +232,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 }
                 if (prop.NameEquals("mode"u8))
                 {
-                    mode = new ConnectedRegistryMode(prop.Value.GetString());
+                    ReadMode(prop, ref mode);
                     continue;
                 }
                 if (prop.NameEquals("version"u8))
