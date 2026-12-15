@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 {
     internal partial class MarketplaceOffers
     {
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<OfferPlanGroupData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<PaloAltoNetworksMarketplaceOfferData>
         {
             private readonly MarketplaceOffers _client;
             private readonly string _subscriptionId;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<OfferPlanGroupData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<PaloAltoNetworksMarketplaceOfferData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     }
                     MarketplaceOffersResult result = MarketplaceOffersResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<OfferPlanGroupData>.FromValues((IReadOnlyList<OfferPlanGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<PaloAltoNetworksMarketplaceOfferData>.FromValues((IReadOnlyList<PaloAltoNetworksMarketplaceOfferData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<OfferPlanGroupData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<PaloAltoNetworksMarketplaceOfferData>
         {
             private readonly MarketplaceOffers _client;
             private readonly string _subscriptionId;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<OfferPlanGroupData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<PaloAltoNetworksMarketplaceOfferData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<OfferPlanGroupData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<PaloAltoNetworksMarketplaceOfferData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     }
                     MarketplaceOffersResult result = MarketplaceOffersResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<OfferPlanGroupData>.FromValues((IReadOnlyList<OfferPlanGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<PaloAltoNetworksMarketplaceOfferData>.FromValues((IReadOnlyList<PaloAltoNetworksMarketplaceOfferData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

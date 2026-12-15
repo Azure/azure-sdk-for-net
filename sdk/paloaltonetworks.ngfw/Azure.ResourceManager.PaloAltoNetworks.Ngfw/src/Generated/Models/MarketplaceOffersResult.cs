@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <summary> Initializes a new instance of <see cref="MarketplaceOffersResult"/>. </summary>
         /// <param name="value"> The offer groups. An empty catalogue is returned as an empty list. </param>
-        internal MarketplaceOffersResult(IEnumerable<OfferPlanGroupData> value)
+        internal MarketplaceOffersResult(IEnumerable<PaloAltoNetworksMarketplaceOfferData> value)
         {
             Value = value.ToList();
         }
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// breaking change. Clients must follow it when present and stop when it is absent.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MarketplaceOffersResult(IList<OfferPlanGroupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MarketplaceOffersResult(IList<PaloAltoNetworksMarketplaceOfferData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         }
 
         /// <summary> The offer groups. An empty catalogue is returned as an empty list. </summary>
-        public IList<OfferPlanGroupData> Value { get; }
+        public IList<PaloAltoNetworksMarketplaceOfferData> Value { get; }
 
         /// <summary>
         /// The link to the next page of offer groups. The catalogue is returned in a single page today,
