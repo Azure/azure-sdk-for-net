@@ -46,7 +46,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         }
 
         /// <summary> The kind of user. </summary>
-        internal WebPubSubChatUserKind Kind { get; set; }
+        public WebPubSubChatUserKind Kind { get; internal set; }
 
         /// <summary> User identifier. </summary>
         public string Id { get; }

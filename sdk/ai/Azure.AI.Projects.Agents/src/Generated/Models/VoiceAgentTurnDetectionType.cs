@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The turn-detection strategy. Additional values may be added over time. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct VoiceAgentTurnDetectionType : IEquatable<VoiceAgentTurnDetectionType>
+    public readonly partial struct VoiceAgentTurnDetectionType : IEquatable<VoiceAgentTurnDetectionType>
     {
         private readonly string _value;
         /// <summary> Server-side voice activity detection. </summary>

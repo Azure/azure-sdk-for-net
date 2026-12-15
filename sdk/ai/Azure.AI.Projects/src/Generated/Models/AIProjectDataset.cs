@@ -50,7 +50,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Dataset type. </summary>
-        internal DatasetType Type { get; set; }
+        public DatasetType Type { get; internal set; }
 
         /// <summary> Indicates if the dataset holds a reference to the storage, or the dataset manages storage itself. If true, the underlying data will not be deleted when the dataset version is deleted. </summary>
         public bool? IsReference { get; }
