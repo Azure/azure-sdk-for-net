@@ -1,0 +1,2 @@
+dependencies:
+- Azure.Core
