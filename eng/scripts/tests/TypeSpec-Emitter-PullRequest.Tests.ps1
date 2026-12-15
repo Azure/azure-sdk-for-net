@@ -196,7 +196,8 @@ Describe "TypeSpec emitter regeneration checkout" -Tag "UnitTest" {
         $full = @(Get-FixturePackages "full-matrix")
         ($full -join ",") | Should -BeExactly "first/Azure.First,second/Azure.Second"
 
-        Invoke-FixtureGit (@("sparse-checkout", "set", "--no-cone") + ($patterns.Trim() -split '\s+'))
+        $patterns.Trim() -split '\s+' | git -C $fixture sparse-checkout set --no-cone --stdin
+        if ($LASTEXITCODE -ne 0) { throw "git sparse-checkout set failed with exit code $LASTEXITCODE" }
         foreach ($file in $requiredFiles) {
             Test-Path -LiteralPath (Join-Path $fixture $file) | Should -BeTrue -Because "$file is needed by regeneration"
         }
