@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 namespace Azure.AI.Extensions.OpenAI;
-
 public partial class GitHubCopilotToolsetDefaultConfig
 {
     /// <summary> Initializes a new instance of <see cref="GitHubCopilotToolsetDefaultConfig"/>. </summary>

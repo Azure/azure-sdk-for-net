@@ -109,7 +109,7 @@ public class ResponseItemAgentAttributionTests
         BinaryData rewritten = ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIExtensionsOpenAIContext.Default);
 
         using JsonDocument document = JsonDocument.Parse(rewritten);
-        JsonProperty[] properties = [.. document.RootElement.EnumerateObject()];
+        JsonProperty[] properties = [..document.RootElement.EnumerateObject()];
         Assert.Multiple(() =>
         {
             Assert.That(properties.Count(property => property.NameEquals("agent_reference")), Is.EqualTo(1),

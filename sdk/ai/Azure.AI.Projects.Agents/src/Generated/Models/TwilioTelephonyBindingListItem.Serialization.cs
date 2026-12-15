@@ -19,7 +19,6 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         protected override TelephonyBindingListItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
@@ -34,7 +33,6 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(TwilioTelephonyBindingListItem)} does not support reading '{options.Format}' format.");
             }
         }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
@@ -88,7 +86,6 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         protected override TelephonyBindingListItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
@@ -99,7 +96,6 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeTwilioTelephonyBindingListItem(document.RootElement, options);
         }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -113,6 +109,7 @@ namespace Azure.AI.Projects.Agents
             TelephonyProvider provider = default;
             string connectionName = default;
             string label = default;
+            TelephonyBindingStatus status = default;
             Uri incomingCallUri = default;
             string etag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -137,6 +134,11 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("label"u8))
                 {
                     label = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("status"u8))
+                {
+                    status = new TelephonyBindingStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("incoming_call_url"u8))
@@ -164,6 +166,7 @@ namespace Azure.AI.Projects.Agents
                 provider,
                 connectionName,
                 label,
+                status,
                 incomingCallUri,
                 etag,
                 additionalBinaryDataProperties,

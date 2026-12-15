@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The AgentEndpointAuthorizationScheme.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AccessBoundaryAuthorizationScheme"/>, <see cref="BotServiceAuthorizationScheme"/>, <see cref="BotServiceRbacAuthorizationScheme"/>, <see cref="BotServiceTenantAuthorizationScheme"/>, and <see cref="EntraAuthorizationScheme"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BotServiceAuthorizationScheme"/>, <see cref="BotServiceRbacAuthorizationScheme"/>, <see cref="BotServiceTenantAuthorizationScheme"/>, and <see cref="EntraAuthorizationScheme"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownAgentEndpointAuthorizationScheme))]
     public abstract partial class AgentEndpointAuthorizationScheme : IJsonModel<AgentEndpointAuthorizationScheme>
@@ -126,8 +126,6 @@ namespace Azure.AI.Projects.Agents
             {
                 switch (discriminator.GetString())
                 {
-                    case "AccessBoundary":
-                        return AccessBoundaryAuthorizationScheme.DeserializeAccessBoundaryAuthorizationScheme(element, options);
                     case "BotService":
                         return BotServiceAuthorizationScheme.DeserializeBotServiceAuthorizationScheme(element, options);
                     case "BotServiceRbac":

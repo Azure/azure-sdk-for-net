@@ -4,16 +4,18 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A deterministic greeting rendered with the voice agent's structured inputs and synthesized without model-authored generation. </summary>
+    [Experimental("AAIP001")]
     public partial class VoiceAgentTemplateGreetingConfiguration : VoiceAgentGreetingConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentTemplateGreetingConfiguration"/>. </summary>
         /// <param name="text"> The Handlebars text template spoken at session start. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="text"/> is null. </exception>
-        public VoiceAgentTemplateGreetingConfiguration(string text) : base(VoiceAgentGreetingMode.Template)
+        public VoiceAgentTemplateGreetingConfiguration(string text) : base("template")
         {
             Argument.AssertNotNull(text, nameof(text));
 
@@ -24,7 +26,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="type"> The greeting mode. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="text"> The Handlebars text template spoken at session start. </param>
-        internal VoiceAgentTemplateGreetingConfiguration(VoiceAgentGreetingMode @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string text) : base(@type, additionalBinaryDataProperties)
+        internal VoiceAgentTemplateGreetingConfiguration(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string text) : base(@type, additionalBinaryDataProperties)
         {
             Text = text;
         }

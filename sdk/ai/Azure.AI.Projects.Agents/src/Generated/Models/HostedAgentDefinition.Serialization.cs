@@ -131,11 +131,6 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("enable_memory_snapshot"u8);
                 writer.WriteBooleanValue(EnableMemorySnapshot.Value);
             }
-            if (Optional.IsDefined(EgressPolicy))
-            {
-                writer.WritePropertyName("egress_policy"u8);
-                writer.WriteObjectValue(EgressPolicy, options);
-            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -175,7 +170,6 @@ namespace Azure.AI.Projects.Agents
             TelemetryConfiguration telemetryConfig = default;
             SessionConfiguration sessionConfiguration = default;
             bool? enableMemorySnapshot = default;
-            EgressPolicy egressPolicy = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("kind"u8))
@@ -282,15 +276,6 @@ namespace Azure.AI.Projects.Agents
                     enableMemorySnapshot = prop.Value.GetBoolean();
                     continue;
                 }
-                if (prop.NameEquals("egress_policy"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    egressPolicy = EgressPolicy.DeserializeEgressPolicy(prop.Value, options);
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -308,8 +293,7 @@ namespace Azure.AI.Projects.Agents
                 codeConfiguration,
                 telemetryConfig,
                 sessionConfiguration,
-                enableMemorySnapshot,
-                egressPolicy);
+                enableMemorySnapshot);
         }
     }
 }

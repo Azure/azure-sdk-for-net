@@ -4,11 +4,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The response data for a requested list of items. </summary>
+    [Experimental("AAIP001")]
     internal partial class AgentsPagedResultTelephonyCallSummary
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -17,13 +19,11 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="AgentsPagedResultTelephonyCallSummary"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
         /// <param name="hasMore"> A value indicating whether there are additional values available not captured in this list. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         internal AgentsPagedResultTelephonyCallSummary(IEnumerable<TelephonyCallSummary> data, bool hasMore)
         {
             Data = data.ToList();
             HasMore = hasMore;
         }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
         /// <summary> Initializes a new instance of <see cref="AgentsPagedResultTelephonyCallSummary"/>. </summary>
         /// <param name="data"> The requested list of items. </param>
@@ -31,7 +31,6 @@ namespace Azure.AI.Projects.Agents
         /// <param name="lastId"> The last ID represented in this list. </param>
         /// <param name="hasMore"> A value indicating whether there are additional values available not captured in this list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         internal AgentsPagedResultTelephonyCallSummary(IList<TelephonyCallSummary> data, string firstId, string lastId, bool hasMore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Data = data;
@@ -40,12 +39,9 @@ namespace Azure.AI.Projects.Agents
             HasMore = hasMore;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         /// <summary> The requested list of items. </summary>
         public IList<TelephonyCallSummary> Data { get; }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
         /// <summary> The first ID represented in this list. </summary>
         public string FirstId { get; }

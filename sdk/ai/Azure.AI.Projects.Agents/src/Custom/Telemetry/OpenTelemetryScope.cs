@@ -302,7 +302,7 @@ namespace Azure.AI.Projects.Agents.Telemetry
                     byte[] readBuffer = new byte[Math.Max(btBoundary.Length, 1000)];
                     List<byte> arJson = [];
                     int read = memoryStream.Read(readBuffer, 0, readBuffer.Length);
-                    bool withinBoundaries = false, badContentType = false, withinContentType = false, doneReading = false;
+                    bool withinBoundaries = false, badContentType=false, withinContentType=false, doneReading=false;
                     LinkedList<byte> window = new();
                     byte symbolBeforeWindow = (byte)'\n'; // At the begin of stream, assume that the last symbol is LF.
                     while (read > 0)
@@ -336,9 +336,9 @@ namespace Azure.AI.Projects.Agents.Telemetry
                             // If it is not, wait for other boundary.
                             if (withinBoundaries && !withinContentType && window.Count > strContent.Length)
                             {
-                                string testContent = Encoding.UTF8.GetString([.. window]);
+                                string testContent = Encoding.UTF8.GetString([..window]);
                                 int contentTypeIndex = testContent.IndexOf("Content-Type: ");
-                                if (contentTypeIndex >= 0 && testContent.Length - contentTypeIndex > strContent.Length)
+                                if (contentTypeIndex >=0 && testContent.Length - contentTypeIndex > strContent.Length)
                                 {
                                     withinContentType = true;
                                     badContentType = !testContent.Contains(strContent);
@@ -364,7 +364,7 @@ namespace Azure.AI.Projects.Agents.Telemetry
                         }
                         read = memoryStream.Read(readBuffer, 0, readBuffer.Length);
                     }
-                    string jsonPart = Encoding.UTF8.GetString([.. arJson]);
+                    string jsonPart = Encoding.UTF8.GetString([..arJson]);
                     int jsonStart = jsonPart.IndexOf('{');
                     int jsonEnd = jsonPart.LastIndexOf('}');
                     if (jsonStart > 0 && jsonStart < jsonEnd)

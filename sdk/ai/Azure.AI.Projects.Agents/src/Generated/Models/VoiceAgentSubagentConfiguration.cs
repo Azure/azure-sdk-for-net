@@ -5,37 +5,37 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 
 namespace Azure.AI.Projects.Agents
 {
-    /// <summary>
-    /// Configuration for delegated background specialists or inline voice subagents. For compatibility with existing
-    /// delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentDelegateSubagentConfiguration"/> and <see cref="VoiceAgentInlineSubagentConfiguration"/>.
-    /// </summary>
+    /// <summary> Configuration for sibling Foundry text agents that a voice agent may consult. </summary>
     [Experimental("AAIP001")]
-    public abstract partial class VoiceAgentSubagentConfiguration
+    public partial class VoiceAgentSubagentConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSubagentConfiguration"/>. </summary>
-        /// <param name="subagentType"> The subagent mode. </param>
-        private protected VoiceAgentSubagentConfiguration(VoiceAgentSubagentType subagentType)
+        /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this voice agent may consult. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subagents"/> is null. </exception>
+        public VoiceAgentSubagentConfiguration(IEnumerable<VoiceAgentSubagent> subagents)
         {
-            SubagentType = subagentType;
+            Argument.AssertNotNull(subagents, nameof(subagents));
+
+            Subagents = subagents.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSubagentConfiguration"/>. </summary>
-        /// <param name="subagentType"> The subagent mode. </param>
+        /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this voice agent may consult. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentSubagentConfiguration(VoiceAgentSubagentType subagentType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceAgentSubagentConfiguration(IList<VoiceAgentSubagent> subagents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            SubagentType = subagentType;
+            Subagents = subagents;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The subagent mode. </summary>
-        public VoiceAgentSubagentType SubagentType { get; internal set; }
+        /// <summary> The sibling Foundry text agents, in the same project, that this voice agent may consult. </summary>
+        public IList<VoiceAgentSubagent> Subagents { get; }
     }
 }

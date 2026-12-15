@@ -24,8 +24,6 @@ namespace Azure.AI.Projects.Agents
         };
         private readonly string _apiVersion;
         private AgentAdministrationClient _cachedAgentAdministrationClient;
-        private AgentEndpointLiveConversations _cachedAgentEndpointLiveConversations;
-        private TelephonyCampaigns _cachedTelephonyCampaigns;
         private AgentToolboxes _cachedAgentToolboxes;
         private AgentSessionFiles _cachedAgentSessionFiles;
 
@@ -82,18 +80,6 @@ namespace Azure.AI.Projects.Agents
         public virtual AgentAdministrationClient GetAgentAdministrationClient()
         {
             return Volatile.Read(ref _cachedAgentAdministrationClient) ?? Interlocked.CompareExchange(ref _cachedAgentAdministrationClient, new AgentAdministrationClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentAdministrationClient;
-        }
-
-        /// <summary> Initializes a new instance of AgentEndpointLiveConversations. </summary>
-        public virtual AgentEndpointLiveConversations GetAgentEndpointLiveConversationsClient()
-        {
-            return Volatile.Read(ref _cachedAgentEndpointLiveConversations) ?? Interlocked.CompareExchange(ref _cachedAgentEndpointLiveConversations, new AgentEndpointLiveConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentEndpointLiveConversations;
-        }
-
-        /// <summary> Initializes a new instance of TelephonyCampaigns. </summary>
-        public virtual TelephonyCampaigns GetTelephonyCampaignsClient()
-        {
-            return Volatile.Read(ref _cachedTelephonyCampaigns) ?? Interlocked.CompareExchange(ref _cachedTelephonyCampaigns, new TelephonyCampaigns(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTelephonyCampaigns;
         }
 
         /// <summary> Initializes a new instance of AgentToolboxes. </summary>

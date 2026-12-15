@@ -117,7 +117,7 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            VoiceAgentGreetingMode @type = default;
+            string @type = "llm_generated";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string prompt = default;
             BinaryData internalToolChoice = default;
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new VoiceAgentGreetingMode(prop.Value.GetString());
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("prompt"u8))

@@ -115,7 +115,7 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            VoiceAgentToolType @type = default;
+            string @type = "function";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string description = default;
             RealtimeFunctionToolParameters parameters = default;
@@ -124,7 +124,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new VoiceAgentToolType(prop.Value.GetString());
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("description"u8))

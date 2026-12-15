@@ -102,7 +102,7 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            VoiceAgentInterimResponseType @type = default;
+            string @type = "unknown";
             IList<VoiceAgentInterimResponseTrigger> triggers = default;
             TimeSpan? latencyThreshold = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -110,7 +110,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new VoiceAgentInterimResponseType(prop.Value.GetString());
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("triggers"u8))

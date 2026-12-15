@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
@@ -11,6 +12,7 @@ namespace Azure.AI.Projects.Agents
     /// Session-start greeting configuration for a voice agent.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentLlmGeneratedGreetingConfiguration"/> and <see cref="VoiceAgentTemplateGreetingConfiguration"/>.
     /// </summary>
+    [Experimental("AAIP001")]
     public abstract partial class VoiceAgentGreetingConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -18,7 +20,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentGreetingConfiguration"/>. </summary>
         /// <param name="type"> The greeting mode. </param>
-        private protected VoiceAgentGreetingConfiguration(VoiceAgentGreetingMode @type)
+        private protected VoiceAgentGreetingConfiguration(string @type)
         {
             Type = @type;
         }
@@ -26,13 +28,13 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="VoiceAgentGreetingConfiguration"/>. </summary>
         /// <param name="type"> The greeting mode. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentGreetingConfiguration(VoiceAgentGreetingMode @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceAgentGreetingConfiguration(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The greeting mode. </summary>
-        public VoiceAgentGreetingMode Type { get; internal set; }
+        internal string Type { get; set; }
     }
 }

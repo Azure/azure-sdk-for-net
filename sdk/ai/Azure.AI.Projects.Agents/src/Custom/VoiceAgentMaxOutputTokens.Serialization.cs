@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents;
 
-public partial class VoiceAgentMaxOutputTokens : IJsonModel<VoiceAgentMaxOutputTokens>
+public partial class VoiceAgentMaxOutputTokens: IJsonModel<VoiceAgentMaxOutputTokens>
 {
     void IJsonModel<VoiceAgentMaxOutputTokens>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             => SerializeMaxResponseOutputTokensOption(this, writer, options);

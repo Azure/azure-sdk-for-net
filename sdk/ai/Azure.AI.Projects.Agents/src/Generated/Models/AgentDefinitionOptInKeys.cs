@@ -5,10 +5,8 @@
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Feature opt-in keys for agent definition operations supporting conditional preview features. </summary>
-    public enum AgentDefinitionOptInKeys
+    internal enum AgentDefinitionOptInKeys
     {
-        /// <summary> A2aAgentsV1Preview. </summary>
-        A2aAgentsV1Preview,
         /// <summary> WorkflowAgentsV1Preview. </summary>
         WorkflowAgentsV1Preview,
         /// <summary> ExternalAgentsV1Preview. </summary>
@@ -23,8 +21,6 @@ namespace Azure.AI.Projects.Agents
         GithubCopilotV1Preview,
         /// <summary> SkillsV1Preview. </summary>
         SkillsV1Preview,
-        /// <summary> Egress credential rules for hosted agents. </summary>
-        EgressCredentialRulesV1Preview,
         /// <summary> The Microsoft Copilot V1 preview feature opt-in. </summary>
         MicrosoftCopilotV1Preview
     }

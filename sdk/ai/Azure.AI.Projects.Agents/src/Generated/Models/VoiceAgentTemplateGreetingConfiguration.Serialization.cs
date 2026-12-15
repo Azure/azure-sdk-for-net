@@ -105,14 +105,14 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            VoiceAgentGreetingMode @type = default;
+            string @type = "template";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string text = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new VoiceAgentGreetingMode(prop.Value.GetString());
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("text"u8))

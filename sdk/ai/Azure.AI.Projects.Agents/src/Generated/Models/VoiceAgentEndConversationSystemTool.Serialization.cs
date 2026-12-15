@@ -98,16 +98,15 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            VoiceAgentToolType @type = default;
+            string @type = "end_conversation";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             VoiceAgentSystemToolName name = default;
             string description = default;
-            TimeSpan? timeout = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new VoiceAgentToolType(prop.Value.GetString());
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -120,21 +119,12 @@ namespace Azure.AI.Projects.Agents
                     description = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("timeout_seconds"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    timeout = TimeSpan.FromSeconds(prop.Value.GetInt32());
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VoiceAgentEndConversationSystemTool(@type, additionalBinaryDataProperties, name, description, timeout);
+            return new VoiceAgentEndConversationSystemTool(@type, additionalBinaryDataProperties, name, description);
         }
     }
 }

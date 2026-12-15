@@ -217,7 +217,7 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            VoiceAgentToolType @type = default;
+            string @type = "mcp";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string serverLabel = default;
             Uri serverUri = default;
@@ -236,7 +236,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new VoiceAgentToolType(prop.Value.GetString());
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("server_label"u8))

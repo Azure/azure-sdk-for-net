@@ -19,5 +19,5 @@ public partial class CodeInterpreterToolboxTool
     public CodeInterpreterToolContainer Container { get => ModelReaderWriter.Read<CodeInterpreterToolContainer>(InternalContainer, ModelSerializationExtensions.WireOptions, AzureAIProjectsAgentsContext.Default); set => InternalContainer = ModelReaderWriter.Write(value, ModelSerializationExtensions.WireOptions, AzureAIProjectsAgentsContext.Default); }
 
     /// <summary> Gets the AllowedCallers. </summary>
-    public IList<CallableToolAllowedCaller> AllowedCallers { get; }
+    public IList<CallableToolAllowedCaller> AllowedCallers { get;}
 }

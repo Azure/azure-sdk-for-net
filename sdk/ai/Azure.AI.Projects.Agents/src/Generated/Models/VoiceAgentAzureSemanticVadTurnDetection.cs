@@ -4,10 +4,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Azure semantic voice activity detection. </summary>
+    [Experimental("AAIP001")]
     public partial class VoiceAgentAzureSemanticVadTurnDetection : VoiceAgentTurnDetectionConfiguration
     {
         private VoiceAgentEndOfUtteranceDetection _endOfUtteranceDetection;

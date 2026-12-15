@@ -105,6 +105,21 @@ namespace Azure.AI.Projects.Agents
                 }
                 writer.WriteEndObject();
             }
+            if (Optional.IsCollectionDefined(AllowedTools))
+            {
+                writer.WritePropertyName("allowed_tools"u8);
+                writer.WriteStartArray();
+                foreach (string item in AllowedTools)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -152,6 +167,7 @@ namespace Azure.AI.Projects.Agents
             string license = default;
             string compatibility = default;
             IDictionary<string, string> metadata = default;
+            IList<string> allowedTools = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -196,6 +212,27 @@ namespace Azure.AI.Projects.Agents
                     metadata = dictionary;
                     continue;
                 }
+                if (prop.NameEquals("allowed_tools"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<string> array = new List<string>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
+                    }
+                    allowedTools = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -207,6 +244,7 @@ namespace Azure.AI.Projects.Agents
                 license,
                 compatibility,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
+                allowedTools ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }
     }

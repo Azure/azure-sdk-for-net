@@ -1,10 +1,8 @@
 directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-projects-agents
-commit: f91614b1e1e0b94200db3de3cd36e1ea2c8be71e
+commit: ead2f13b747475e8ad58d078bcda66a66d3eb476
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 - specification/ai-foundry/data-plane/Foundry/src/agents
-- specification/ai-foundry/data-plane/Foundry/src/agents-egress-credential-rules
-- specification/ai-foundry/data-plane/Foundry/src/agents-session-compute
 - specification/ai-foundry/data-plane/Foundry/src/common
 - specification/ai-foundry/data-plane/Foundry/src/memory-stores
 - specification/ai-foundry/data-plane/Foundry/src/openai

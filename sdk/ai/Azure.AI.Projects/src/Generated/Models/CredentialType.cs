@@ -16,7 +16,7 @@ namespace Azure.AI.Projects
         /// <summary> Entra ID credential (formerly known as AAD). </summary>
         private const string EntraIdValue = "AAD";
         /// <summary> Shared Access Signature (SAS) credential. </summary>
-        private const string SasValue = "SAS";
+        private const string SASValue = "SAS";
         /// <summary> Custom credential. </summary>
         private const string CustomValue = "CustomKeys";
         /// <summary> No credential. </summary>
@@ -39,9 +39,6 @@ namespace Azure.AI.Projects
 
         /// <summary> Entra ID credential (formerly known as AAD). </summary>
         public static CredentialType EntraId { get; } = new CredentialType(EntraIdValue);
-
-        /// <summary> Shared Access Signature (SAS) credential. </summary>
-        public static CredentialType Sas { get; } = new CredentialType(SasValue);
 
         /// <summary> Custom credential. </summary>
         public static CredentialType Custom { get; } = new CredentialType(CustomValue);

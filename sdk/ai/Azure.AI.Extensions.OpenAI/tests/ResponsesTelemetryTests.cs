@@ -224,7 +224,7 @@ public partial class ResponsesTelemetryTests : ProjectsOpenAITestBase
 
     #region Helpers
 
-    private static Dictionary<string, object> GetCommonExpectedAttributes() => new()
+    private static Dictionary<string, object> GetCommonExpectedAttributes()  => new()
         {
             { "gen_ai.provider.name", "microsoft.foundry" },
             { "server.address", "*" },

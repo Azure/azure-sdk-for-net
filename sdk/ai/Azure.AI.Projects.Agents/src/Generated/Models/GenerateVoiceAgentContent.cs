@@ -14,6 +14,7 @@ namespace Azure.AI.Projects.Agents
     /// The generated `instructions` and audio/voice settings are stored as separate fields on the resulting agent
     /// definition, so the caller can edit or override any of them afterward via standard agent versioning.
     /// </summary>
+    [Experimental("AAIP001")]
     public partial class GenerateVoiceAgentContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -80,7 +81,6 @@ namespace Azure.AI.Projects.Agents
         public IList<VoiceAgentTool> Tools { get; }
 
         /// <summary> (Preview) When `true`, the generated voice agent is created as a draft — an editable, unpublished version the caller can review and refine before publishing it via the standard create/version path. The service defaults to `false` if a value is not specified by the caller, in which case the agent is created and published normally. </summary>
-        [Experimental("AAIP001")]
         public bool? Draft { get; set; }
     }
 }

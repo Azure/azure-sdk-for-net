@@ -16,10 +16,10 @@ AgentOptimizationJobCandidates candidatesClient = agentsClient.GetAgentOptimizat
 
 ```C# Snippet:Sample_AgentDefinition_AgentsOptimizationCandidates
 private static DeclarativeAgentDefinition GetAgentDefinition(string modelDeploymentName) => new(model: modelDeploymentName)
-{
-    // Start from bad prompt.
-    Instructions = "You are a prompt agent, who always give wrong answers.",
-    Tools =
+    {
+        // Start from bad prompt.
+        Instructions = "You are a prompt agent, who always give wrong answers.",
+        Tools =
         {
             new FunctionTool(
                 functionName: "sum_numbers",
@@ -108,7 +108,7 @@ AgentOptimizationConfiguration conf = new(
     },
     agentOptimizationSpace: new()
     {
-        TargetAttributes = { TargetAttribute.Instructions, TargetAttribute.Tools, TargetAttribute.Model },
+        TargetAttributes = { TargetAttribute.Instructions,  TargetAttribute.Tools, TargetAttribute.Model },
         ModelSearchSpace = { modelDeploymentName, anotherModelDeploymentName }
     }
 );
