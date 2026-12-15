@@ -20,6 +20,7 @@ namespace Azure.Provisioning.Enclave
         private BicepValue<string> _subnetDelegation;
         private BicepValue<string> _addressPrefix;
         private BicepValue<ResourceIdentifier> _networkSecurityGroupResourceId;
+        private BicepValue<VirtualEnclaveSubnetPurpose> _subnetPurpose;
 
         /// <summary> Creates a new VirtualEnclaveSubnetConfiguration. </summary>
         public VirtualEnclaveSubnetConfiguration()
@@ -101,6 +102,21 @@ namespace Azure.Provisioning.Enclave
             }
         }
 
+        /// <summary> Gets or sets the SubnetPurpose. </summary>
+        public BicepValue<VirtualEnclaveSubnetPurpose> SubnetPurpose
+        {
+            get
+            {
+                Initialize();
+                return _subnetPurpose;
+            }
+            set
+            {
+                Initialize();
+                _subnetPurpose.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for VirtualEnclaveSubnetConfiguration. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -111,6 +127,7 @@ namespace Azure.Provisioning.Enclave
             _subnetDelegation = DefineProperty<string>(nameof(SubnetDelegation), new string[] { "subnetDelegation" });
             _addressPrefix = DefineProperty<string>(nameof(AddressPrefix), new string[] { "addressPrefix" }, isOutput: true);
             _networkSecurityGroupResourceId = DefineProperty<ResourceIdentifier>(nameof(NetworkSecurityGroupResourceId), new string[] { "networkSecurityGroupResourceId" }, isOutput: true);
+            _subnetPurpose = DefineProperty<VirtualEnclaveSubnetPurpose>(nameof(SubnetPurpose), new string[] { "subnetPurpose" });
             DefineAdditionalProperties();
         }
 
