@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
     {
         private readonly string _value;
         /// <summary> Direct reference to a specific agent version. </summary>
-        private const string VersionRefValue = "version_ref";
+        private const string VersionReferenceValue = "version_ref";
 
         /// <summary> Initializes a new instance of <see cref="VersionIndicatorType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -25,7 +25,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Direct reference to a specific agent version. </summary>
-        public static VersionIndicatorType VersionRef { get; } = new VersionIndicatorType(VersionRefValue);
+        public static VersionIndicatorType VersionReference { get; } = new VersionIndicatorType(VersionReferenceValue);
 
         /// <summary> Determines if two <see cref="VersionIndicatorType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

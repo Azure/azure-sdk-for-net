@@ -1319,7 +1319,7 @@ namespace Azure.AI.Projects
         public static Azure.AI.Projects.CredentialType Custom { get { throw null; } }
         public static Azure.AI.Projects.CredentialType EntraId { get { throw null; } }
         public static Azure.AI.Projects.CredentialType None { get { throw null; } }
-        public static Azure.AI.Projects.CredentialType SAS { get { throw null; } }
+        public static Azure.AI.Projects.CredentialType Sas { get { throw null; } }
         public bool Equals(Azure.AI.Projects.CredentialType other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }

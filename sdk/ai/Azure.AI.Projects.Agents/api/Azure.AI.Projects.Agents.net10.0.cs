@@ -3583,7 +3583,7 @@ namespace Azure.AI.Projects.Agents
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public TelemetryEndpointKind(string value) { throw null; }
-        public static Azure.AI.Projects.Agents.TelemetryEndpointKind OTLP { get { throw null; } }
+        public static Azure.AI.Projects.Agents.TelemetryEndpointKind Otlp { get { throw null; } }
         public bool Equals(Azure.AI.Projects.Agents.TelemetryEndpointKind other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
@@ -4810,7 +4810,7 @@ namespace Azure.AI.Projects.Agents
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public VersionIndicatorType(string value) { throw null; }
-        public static Azure.AI.Projects.Agents.VersionIndicatorType VersionRef { get { throw null; } }
+        public static Azure.AI.Projects.Agents.VersionIndicatorType VersionReference { get { throw null; } }
         public bool Equals(Azure.AI.Projects.Agents.VersionIndicatorType other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
