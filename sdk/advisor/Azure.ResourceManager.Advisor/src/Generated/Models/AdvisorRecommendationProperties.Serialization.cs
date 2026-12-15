@@ -140,10 +140,10 @@ namespace Azure.ResourceManager.Advisor.Models
                 writer.WritePropertyName("recommendationDismissReason"u8);
                 writer.WriteStringValue(RecommendationDismissReason.Value.ToString());
             }
-            if (Optional.IsDefined(PostponedUntilOn))
+            if (Optional.IsDefined(PostponementEndsOn))
             {
                 writer.WritePropertyName("postponedUntilDateTime"u8);
-                writer.WriteStringValue(PostponedUntilOn.Value, "O");
+                writer.WriteStringValue(PostponementEndsOn.Value, "O");
             }
             if (Optional.IsDefined(LastRefreshedOn))
             {
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.Advisor.Models
             RecommendationStatus? recommendationStatus = default;
             string completionType = default;
             RecommendationDismissReason? recommendationDismissReason = default;
-            DateTimeOffset? postponedUntilOn = default;
+            DateTimeOffset? postponementEndsOn = default;
             DateTimeOffset? lastRefreshedOn = default;
             DateTimeOffset? lastUpdatedOn = default;
             DateTimeOffset? createdOn = default;
@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     {
                         continue;
                     }
-                    postponedUntilOn = prop.Value.GetDateTimeOffset("O");
+                    postponementEndsOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("lastRefreshed"u8))
@@ -792,7 +792,7 @@ namespace Azure.ResourceManager.Advisor.Models
                 recommendationStatus,
                 completionType,
                 recommendationDismissReason,
-                postponedUntilOn,
+                postponementEndsOn,
                 lastRefreshedOn,
                 lastUpdatedOn,
                 createdOn,

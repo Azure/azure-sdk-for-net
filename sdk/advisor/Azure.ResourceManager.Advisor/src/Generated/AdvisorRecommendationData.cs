@@ -158,11 +158,11 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The time the Recommendation was postponed until. </summary>
-        public DateTimeOffset? PostponedUntilOn
+        public DateTimeOffset? PostponementEndsOn
         {
             get
             {
-                return Properties is null ? default : Properties.PostponedUntilOn;
+                return Properties is null ? default : Properties.PostponementEndsOn;
             }
         }
 

@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <summary> Initializes a new instance of <see cref="RecommendationStatePropertiesPayload"/>. </summary>
         /// <param name="recommendationStatus"> The state of the recommendation. </param>
         /// <param name="recommendationDismissReason"> The reason the state of the Recommendation was changed. </param>
-        /// <param name="postponedUntilOn"> The time the Recommendation was postponed until. </param>
+        /// <param name="postponementEndsOn"> The time the Recommendation was postponed until. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecommendationStatePropertiesPayload(RecommendationStatus? recommendationStatus, RecommendationDismissReason? recommendationDismissReason, DateTimeOffset? postponedUntilOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecommendationStatePropertiesPayload(RecommendationStatus? recommendationStatus, RecommendationDismissReason? recommendationDismissReason, DateTimeOffset? postponementEndsOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecommendationStatus = recommendationStatus;
             RecommendationDismissReason = recommendationDismissReason;
-            PostponedUntilOn = postponedUntilOn;
+            PostponementEndsOn = postponementEndsOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.Advisor.Models
         public RecommendationDismissReason? RecommendationDismissReason { get; set; }
 
         /// <summary> The time the Recommendation was postponed until. </summary>
-        public DateTimeOffset? PostponedUntilOn { get; set; }
+        public DateTimeOffset? PostponementEndsOn { get; set; }
     }
 }

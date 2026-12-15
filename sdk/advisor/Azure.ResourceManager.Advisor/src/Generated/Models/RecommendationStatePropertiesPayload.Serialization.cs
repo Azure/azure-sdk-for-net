@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.Advisor.Models
                 writer.WritePropertyName("recommendationDismissReason"u8);
                 writer.WriteStringValue(RecommendationDismissReason.Value.ToString());
             }
-            if (Optional.IsDefined(PostponedUntilOn))
+            if (Optional.IsDefined(PostponementEndsOn))
             {
                 writer.WritePropertyName("postponedUntilDateTime"u8);
-                writer.WriteStringValue(PostponedUntilOn.Value, "O");
+                writer.WriteStringValue(PostponementEndsOn.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.Advisor.Models
             }
             RecommendationStatus? recommendationStatus = default;
             RecommendationDismissReason? recommendationDismissReason = default;
-            DateTimeOffset? postponedUntilOn = default;
+            DateTimeOffset? postponementEndsOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     {
                         continue;
                     }
-                    postponedUntilOn = prop.Value.GetDateTimeOffset("O");
+                    postponementEndsOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecommendationStatePropertiesPayload(recommendationStatus, recommendationDismissReason, postponedUntilOn, additionalBinaryDataProperties);
+            return new RecommendationStatePropertiesPayload(recommendationStatus, recommendationDismissReason, postponementEndsOn, additionalBinaryDataProperties);
         }
     }
 }
