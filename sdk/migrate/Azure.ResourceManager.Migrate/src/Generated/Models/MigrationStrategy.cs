@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.Models
         private const string RebuildValue = "Rebuild";
         /// <summary> Replace: This strategy involves discarding the existing application and replacing it with a new Azure solution or a SaaS platform. </summary>
         private const string ReplaceValue = "Replace";
-        /// <summary> Retire: This strategy involves discarding the existing application and replacing it with a new Azure solution or a SaaS platform. </summary>
+        /// <summary> Retire: Decommissioning applications that are no longer needed. </summary>
         private const string RetireValue = "Retire";
         /// <summary> Retain: Keeping certain applications in the current environment when they are not suitable for cloud migration or when the timing is not right. </summary>
         private const string RetainValue = "Retain";
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <summary> Replace: This strategy involves discarding the existing application and replacing it with a new Azure solution or a SaaS platform. </summary>
         public static MigrationStrategy Replace { get; } = new MigrationStrategy(ReplaceValue);
 
-        /// <summary> Retire: This strategy involves discarding the existing application and replacing it with a new Azure solution or a SaaS platform. </summary>
+        /// <summary> Retire: Decommissioning applications that are no longer needed. </summary>
         public static MigrationStrategy Retire { get; } = new MigrationStrategy(RetireValue);
 
         /// <summary> Retain: Keeping certain applications in the current environment when they are not suitable for cloud migration or when the timing is not right. </summary>

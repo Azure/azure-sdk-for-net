@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Migrate.Models
     public static partial class ArmMigrateModelFactory
     {
 
-        /// <summary> Data model of Download URL for wave recommendation report. </summary>
+        /// <summary> Request body for generating a wave plan. </summary>
         /// <param name="assessmentArmId"> ARM Id of the assessment for which the wave plan report is to be generated. </param>
         /// <param name="migrationPath"> Optional. Specify the migration path for which the wave plan report is to be generated. If not specified, the default will be used. </param>
         /// <returns> A new <see cref="Models.GenerateWavePlanContent"/> instance for mocking. </returns>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Migrate.Models
             return new GenerateWavePlanContent(assessmentArmId, migrationPath, default);
         }
 
-        /// <summary> Data model of Download URL for wave recommendation report. </summary>
+        /// <summary> Response payload for generating a wave plan. </summary>
         /// <param name="wavePlanName"> The deterministic wave-plan resource name matching the persisted row's wavePlanName. </param>
         /// <param name="provisioningState"> The provisioning state of the persisted wave-plan row. </param>
         /// <param name="planSource"> The plan source (SystemGenerated for all generated runs). </param>
