@@ -5,6 +5,7 @@
 ### Features Added
 
 - Added `OnlineExperimentationClientSettings` to support creating a `OnlineExperimentationClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
+- Exposed `ExperimentMetricDefinition.Type` and its `ExperimentMetricType` enum.
 
 ### Breaking Changes
 

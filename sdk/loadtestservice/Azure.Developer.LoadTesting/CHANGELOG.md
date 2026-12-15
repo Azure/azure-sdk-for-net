@@ -6,6 +6,7 @@
 
 - Added `LoadTestAdministrationClientSettings` to support creating a `LoadTestAdministrationClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
 - Added `LoadTestRunClientSettings` to support creating a `LoadTestRunClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
+- Exposed public discriminator properties and their enum types for load testing triggers, notification rules and filters, target resource configurations, recurrence, and frequency.
 
 ### Breaking Changes
 

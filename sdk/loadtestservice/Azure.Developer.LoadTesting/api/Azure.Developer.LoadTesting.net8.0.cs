@@ -193,6 +193,27 @@ namespace Azure.Developer.LoadTesting
         public static bool operator !=(Azure.Developer.LoadTesting.FileValidationStatus left, Azure.Developer.LoadTesting.FileValidationStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct Frequency : System.IEquatable<Azure.Developer.LoadTesting.Frequency>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public Frequency(string value) { throw null; }
+        public static Azure.Developer.LoadTesting.Frequency Cron { get { throw null; } }
+        public static Azure.Developer.LoadTesting.Frequency Daily { get { throw null; } }
+        public static Azure.Developer.LoadTesting.Frequency Hourly { get { throw null; } }
+        public static Azure.Developer.LoadTesting.Frequency MonthlyByDates { get { throw null; } }
+        public static Azure.Developer.LoadTesting.Frequency MonthlyByDays { get { throw null; } }
+        public static Azure.Developer.LoadTesting.Frequency Weekly { get { throw null; } }
+        public bool Equals(Azure.Developer.LoadTesting.Frequency other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Developer.LoadTesting.Frequency left, Azure.Developer.LoadTesting.Frequency right) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.Frequency (string value) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.Frequency? (string value) { throw null; }
+        public static bool operator !=(Azure.Developer.LoadTesting.Frequency left, Azure.Developer.LoadTesting.Frequency right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class FunctionFlexConsumptionResourceConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.FunctionFlexConsumptionResourceConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.FunctionFlexConsumptionResourceConfiguration>
     {
         public FunctionFlexConsumptionResourceConfiguration(long instanceMemoryMB) { }
@@ -562,6 +583,7 @@ namespace Azure.Developer.LoadTesting
     public abstract partial class LoadTestingRecurrence : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.LoadTestingRecurrence>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.LoadTestingRecurrence>
     {
         internal LoadTestingRecurrence() { }
+        public Azure.Developer.LoadTesting.Frequency Frequency { get { throw null; } }
         public Azure.Developer.LoadTesting.RecurrenceEnd RecurrenceEnd { get { throw null; } set { } }
         protected virtual Azure.Developer.LoadTesting.LoadTestingRecurrence JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -580,6 +602,7 @@ namespace Azure.Developer.LoadTesting
         public System.DateTimeOffset? CreatedOn { get { throw null; } }
         public string Description { get { throw null; } set { } }
         public string DisplayName { get { throw null; } set { } }
+        public Azure.Developer.LoadTesting.TriggerType Kind { get { throw null; } }
         public string LastModifiedBy { get { throw null; } }
         public System.DateTimeOffset? LastModifiedOn { get { throw null; } }
         public Azure.Developer.LoadTesting.TriggerState? State { get { throw null; } set { } }
@@ -951,6 +974,25 @@ namespace Azure.Developer.LoadTesting
         string System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.NameAndDescription>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.NameAndDescription>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct NotificationEventType : System.IEquatable<Azure.Developer.LoadTesting.NotificationEventType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public NotificationEventType(string value) { throw null; }
+        public static Azure.Developer.LoadTesting.NotificationEventType TestRunEnded { get { throw null; } }
+        public static Azure.Developer.LoadTesting.NotificationEventType TestRunStarted { get { throw null; } }
+        public static Azure.Developer.LoadTesting.NotificationEventType TriggerCompleted { get { throw null; } }
+        public static Azure.Developer.LoadTesting.NotificationEventType TriggerDisabled { get { throw null; } }
+        public bool Equals(Azure.Developer.LoadTesting.NotificationEventType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Developer.LoadTesting.NotificationEventType left, Azure.Developer.LoadTesting.NotificationEventType right) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.NotificationEventType (string value) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.NotificationEventType? (string value) { throw null; }
+        public static bool operator !=(Azure.Developer.LoadTesting.NotificationEventType left, Azure.Developer.LoadTesting.NotificationEventType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public abstract partial class NotificationRule : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.NotificationRule>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.NotificationRule>
     {
         internal NotificationRule() { }
@@ -961,6 +1003,7 @@ namespace Azure.Developer.LoadTesting
         public string LastModifiedBy { get { throw null; } }
         public System.DateTimeOffset? LastModifiedOn { get { throw null; } }
         public string NotificationRuleId { get { throw null; } }
+        public Azure.Developer.LoadTesting.NotificationScopeType Scope { get { throw null; } }
         protected virtual Azure.Developer.LoadTesting.NotificationRule JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.Developer.LoadTesting.NotificationRule (Azure.Response response) { throw null; }
@@ -971,6 +1014,22 @@ namespace Azure.Developer.LoadTesting
         Azure.Developer.LoadTesting.NotificationRule System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.NotificationRule>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.NotificationRule>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.NotificationRule>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct NotificationScopeType : System.IEquatable<Azure.Developer.LoadTesting.NotificationScopeType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public NotificationScopeType(string value) { throw null; }
+        public static Azure.Developer.LoadTesting.NotificationScopeType Tests { get { throw null; } }
+        public bool Equals(Azure.Developer.LoadTesting.NotificationScopeType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Developer.LoadTesting.NotificationScopeType left, Azure.Developer.LoadTesting.NotificationScopeType right) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.NotificationScopeType (string value) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.NotificationScopeType? (string value) { throw null; }
+        public static bool operator !=(Azure.Developer.LoadTesting.NotificationScopeType left, Azure.Developer.LoadTesting.NotificationScopeType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct OperationKind : System.IEquatable<Azure.Developer.LoadTesting.OperationKind>
@@ -1301,6 +1360,22 @@ namespace Azure.Developer.LoadTesting
         public static bool operator !=(Azure.Developer.LoadTesting.RequestDataLevel left, Azure.Developer.LoadTesting.RequestDataLevel right) { throw null; }
         public override string ToString() { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ResourceKind : System.IEquatable<Azure.Developer.LoadTesting.ResourceKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ResourceKind(string value) { throw null; }
+        public static Azure.Developer.LoadTesting.ResourceKind FunctionsFlexConsumption { get { throw null; } }
+        public bool Equals(Azure.Developer.LoadTesting.ResourceKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Developer.LoadTesting.ResourceKind left, Azure.Developer.LoadTesting.ResourceKind right) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.ResourceKind (string value) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.ResourceKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Developer.LoadTesting.ResourceKind left, Azure.Developer.LoadTesting.ResourceKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class ResourceMetric : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.ResourceMetric>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.ResourceMetric>
     {
         public ResourceMetric(Azure.Core.ResourceIdentifier resourceId, string metricNamespace, string name, string aggregation, string resourceType) { }
@@ -1373,6 +1448,7 @@ namespace Azure.Developer.LoadTesting
     public abstract partial class TargetResourceConfigurations : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.TargetResourceConfigurations>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.TargetResourceConfigurations>
     {
         internal TargetResourceConfigurations() { }
+        public Azure.Developer.LoadTesting.ResourceKind Kind { get { throw null; } }
         protected virtual Azure.Developer.LoadTesting.TargetResourceConfigurations JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Developer.LoadTesting.TargetResourceConfigurations PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1892,6 +1968,7 @@ namespace Azure.Developer.LoadTesting
     public abstract partial class TestsNotificationEventFilter : System.ClientModel.Primitives.IJsonModel<Azure.Developer.LoadTesting.TestsNotificationEventFilter>, System.ClientModel.Primitives.IPersistableModel<Azure.Developer.LoadTesting.TestsNotificationEventFilter>
     {
         internal TestsNotificationEventFilter() { }
+        public Azure.Developer.LoadTesting.NotificationEventType Kind { get { throw null; } }
         protected virtual Azure.Developer.LoadTesting.TestsNotificationEventFilter JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Developer.LoadTesting.TestsNotificationEventFilter PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1995,6 +2072,22 @@ namespace Azure.Developer.LoadTesting
         public static implicit operator Azure.Developer.LoadTesting.TriggerState (string value) { throw null; }
         public static implicit operator Azure.Developer.LoadTesting.TriggerState? (string value) { throw null; }
         public static bool operator !=(Azure.Developer.LoadTesting.TriggerState left, Azure.Developer.LoadTesting.TriggerState right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TriggerType : System.IEquatable<Azure.Developer.LoadTesting.TriggerType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TriggerType(string value) { throw null; }
+        public static Azure.Developer.LoadTesting.TriggerType ScheduleTestsTrigger { get { throw null; } }
+        public bool Equals(Azure.Developer.LoadTesting.TriggerType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Developer.LoadTesting.TriggerType left, Azure.Developer.LoadTesting.TriggerType right) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.TriggerType (string value) { throw null; }
+        public static implicit operator Azure.Developer.LoadTesting.TriggerType? (string value) { throw null; }
+        public static bool operator !=(Azure.Developer.LoadTesting.TriggerType left, Azure.Developer.LoadTesting.TriggerType right) { throw null; }
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]

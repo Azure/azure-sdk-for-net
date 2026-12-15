@@ -3,6 +3,7 @@
 ## 1.1.0-beta.2 (Unreleased)
 
 ### Features Added
+- Exposed public discriminator properties and their extensible enum types for embedding data and usage.
 
 ### Breaking Changes
 

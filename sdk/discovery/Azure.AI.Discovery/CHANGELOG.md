@@ -3,6 +3,7 @@
 ## 1.0.0-beta.2 (Unreleased)
 
 ### Features Added
+- Exposed the operation type discriminator and its enum type on knowledge base operation results.
 
 ### Breaking Changes
 

@@ -3,6 +3,7 @@
 ## 1.3.0-beta.1 (Unreleased)
 
 ### Features Added
+- Exposed public discriminator properties and their extensible enum types for Azure voices, content parts, conversation items, turn detection, interim response configuration, server events, and tools.
 
 ### Breaking Changes
 

@@ -3,6 +3,7 @@
 ## 1.2.0-beta.4 (Unreleased)
 
 ### Features Added
+- Exposed public discriminator properties and their extensible enum types for analysis content, chunking strategies, document figures, and knowledge sources.
 
 ### Breaking Changes
 

@@ -3,6 +3,7 @@
 ## 12.2.0-beta.2 (Unreleased)
 
 ### Features Added
+- Exposed public discriminator properties and their extensible enum types for vector queries and thresholds, vector search compression, knowledge base models, references, and messages, knowledge source boosts, MCP server authentication and output parsing, and reasoning effort.
 
 ### Breaking Changes
 

@@ -5,6 +5,7 @@
 ### Features Added
 
 - Added `ConversationAnalysisClientSettings` to support creating a `ConversationAnalysisClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
+- Exposed public discriminator properties and their extensible enum types for conversation results, project targets, resolutions, and extra information.
 
 ### Breaking Changes
 

@@ -3,6 +3,7 @@
 ## 1.3.0-beta.3 (Unreleased)
 
 ### Features Added
+- Exposed public discriminator properties and their extensible enum types for communication messages, channels, participants, platforms, template bindings, and template values.
 
 ### Breaking Changes
 
