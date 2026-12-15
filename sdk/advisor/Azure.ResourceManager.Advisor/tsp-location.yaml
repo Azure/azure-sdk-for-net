@@ -1,5 +1,5 @@
 directory: specification/advisor/resource-manager/Microsoft.Advisor/Advisor
-commit: e0bcb77275af3f4887cf2b5cd2b2bfeaf79a4ad0
+commit: b2ac2d814887f4f66418c2960223805f1127df64
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
