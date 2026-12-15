@@ -1,5 +1,5 @@
 directory: specification/paloaltonetworks/resource-manager/PaloAltoNetworks.Cloudngfw/Cloudngfw
-commit: be452899bdbb6216c3a4869be0b3f623d5b5c79d
+commit: 72366ef0118dd89f568404c9a6d307fad9074ddd
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
