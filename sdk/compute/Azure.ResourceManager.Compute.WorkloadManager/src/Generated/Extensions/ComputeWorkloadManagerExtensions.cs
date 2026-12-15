@@ -168,6 +168,24 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// Lists workload spaces in a subscription.
         /// <item>
         /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableComputeWorkloadManagerSubscriptionResource.GetWorkloadSpacesAsync(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="WorkloadSpaceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<WorkloadSpaceResource> GetWorkloadSpacesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableComputeWorkloadManagerSubscriptionResource(subscriptionResource).GetWorkloadSpacesAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists workload spaces in a subscription.
+        /// <item>
+        /// <term> Mocking. </term>
         /// <description> To mock this method, please mock <see cref="MockableComputeWorkloadManagerSubscriptionResource.GetWorkloadSpaces(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>

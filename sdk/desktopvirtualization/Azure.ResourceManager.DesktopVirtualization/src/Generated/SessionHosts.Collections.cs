@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             private readonly int? _pageSize;
             private readonly bool? _isDescending;
             private readonly int? _initialSkip;
-            private readonly string _vmPath;
+            private readonly ResourceIdentifier _vmPath;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             /// <param name="vmPath"> The path to the VM. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(SessionHosts client, Guid subscriptionId, string resourceGroupName, string hostPoolName, int? pageSize, bool? isDescending, int? initialSkip, string vmPath, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(SessionHosts client, Guid subscriptionId, string resourceGroupName, string hostPoolName, int? pageSize, bool? isDescending, int? initialSkip, ResourceIdentifier vmPath, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             private readonly int? _pageSize;
             private readonly bool? _isDescending;
             private readonly int? _initialSkip;
-            private readonly string _vmPath;
+            private readonly ResourceIdentifier _vmPath;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             /// <param name="vmPath"> The path to the VM. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(SessionHosts client, Guid subscriptionId, string resourceGroupName, string hostPoolName, int? pageSize, bool? isDescending, int? initialSkip, string vmPath, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(SessionHosts client, Guid subscriptionId, string resourceGroupName, string hostPoolName, int? pageSize, bool? isDescending, int? initialSkip, ResourceIdentifier vmPath, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -238,17 +238,31 @@ namespace Azure.ResourceManager.DesktopVirtualization
             /// <returns> The pages of GetSingleSessionHostRegistrationTokensCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DesktopVirtualizationRegistrationTokenMinimal>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Response response = GetNextResponse(pageSizeHint, null);
-                DesktopVirtualizationRegistrationTokenList result = DesktopVirtualizationRegistrationTokenList.FromResponse(response);
-                yield return Page<DesktopVirtualizationRegistrationTokenMinimal>.FromValues((IReadOnlyList<DesktopVirtualizationRegistrationTokenMinimal>)result.Value, null, response);
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DesktopVirtualizationRegistrationTokenList result = DesktopVirtualizationRegistrationTokenList.FromResponse(response);
+                    string nextPageString = result.NextLink;
+                    nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
+                    yield return Page<DesktopVirtualizationRegistrationTokenMinimal>.FromValues((IReadOnlyList<DesktopVirtualizationRegistrationTokenMinimal>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
             }
 
             /// <summary> Get next page. </summary>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            private Response GetNextResponse(int? pageSizeHint, string continuationToken)
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = _client.CreateGetSingleSessionHostRegistrationTokensRequest(_subscriptionId, _resourceGroupName, _hostPoolName, _sessionHostName, _content, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetSingleSessionHostRegistrationTokensRequest(nextLink, _subscriptionId, _resourceGroupName, _hostPoolName, _sessionHostName, _content, _context) : _client.CreateGetSingleSessionHostRegistrationTokensRequest(_subscriptionId, _resourceGroupName, _hostPoolName, _sessionHostName, _content, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -309,18 +323,32 @@ namespace Azure.ResourceManager.DesktopVirtualization
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async IAsyncEnumerable<Page<DesktopVirtualizationRegistrationTokenMinimal>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
-                Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                DesktopVirtualizationRegistrationTokenList result = DesktopVirtualizationRegistrationTokenList.FromResponse(response);
-                yield return Page<DesktopVirtualizationRegistrationTokenMinimal>.FromValues((IReadOnlyList<DesktopVirtualizationRegistrationTokenMinimal>)result.Value, null, response);
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DesktopVirtualizationRegistrationTokenList result = DesktopVirtualizationRegistrationTokenList.FromResponse(response);
+                    string nextPageString = result.NextLink;
+                    nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
+                    yield return Page<DesktopVirtualizationRegistrationTokenMinimal>.FromValues((IReadOnlyList<DesktopVirtualizationRegistrationTokenMinimal>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
             }
 
             /// <summary> Get next page. </summary>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken, CancellationToken cancellationToken)
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = _client.CreateGetSingleSessionHostRegistrationTokensRequest(_subscriptionId, _resourceGroupName, _hostPoolName, _sessionHostName, _content, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetSingleSessionHostRegistrationTokensRequest(nextLink, _subscriptionId, _resourceGroupName, _hostPoolName, _sessionHostName, _content, _context) : _client.CreateGetSingleSessionHostRegistrationTokensRequest(_subscriptionId, _resourceGroupName, _hostPoolName, _sessionHostName, _content, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -66,6 +66,110 @@ namespace Azure.Storage.Files.DataLake.Tests
             StringAssert.Contains($"se={expectedExpiry}", query);
         }
 
+        [Test]
+        public void DataLakeSasBuilder_ToSasQueryParameters_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                FileSystemName = "filesystem",
+                Path = "path",
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential),
+                new InvalidOperationException("DataLakeSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void DataLakeSasBuilder_ToSasQueryParameters_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                FileSystemName = "filesystem",
+                Path = "path",
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential, out _),
+                new InvalidOperationException("DataLakeSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void DataLakeSasBuilder_ToSasQueryParameters_SharedKey_EmptyRequestHeadersAndQueryParametersAreIgnored()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DateTimeOffset expiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+            DataLakeSasBuilder baselineBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, expiresOn)
+            {
+                FileSystemName = "filesystem",
+                Path = "path"
+            };
+            DataLakeSasBuilder emptyBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, expiresOn)
+            {
+                FileSystemName = "filesystem",
+                Path = "path",
+                RequestHeaders = new Dictionary<string, string>(),
+                RequestQueryParameters = new Dictionary<string, string>()
+            };
+
+            string baselineSas = baselineBuilder.ToSasQueryParameters(credential, out string baselineStringToSign).ToString();
+            string emptySas = emptyBuilder.ToSasQueryParameters(credential, out string emptyStringToSign).ToString();
+
+            Assert.AreEqual(baselineStringToSign, emptyStringToSign);
+            Assert.AreEqual(baselineSas, emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestHeaders}=", emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestQueryParameters}=", emptySas);
+        }
+
+        [Test]
+        public void GenerateSasUri_File_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeFileClient fileClient = new DataLakeFileClient(new Uri("https://account.dfs.core.windows.net/filesystem/file"), credential);
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => fileClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("DataLakeSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void GenerateSasUri_Directory_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeDirectoryClient directoryClient = new DataLakeDirectoryClient(new Uri("https://account.dfs.core.windows.net/filesystem/directory"), credential);
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => directoryClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("DataLakeSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void GenerateSasUri_FileSystem_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeFileSystemClient fileSystemClient = new DataLakeFileSystemClient(new Uri("https://account.dfs.core.windows.net/filesystem"), credential);
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeFileSystemSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => fileSystemClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("DataLakeSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
         [RecordedTest]
         [ServiceVersion(Min = DataLakeClientOptions.ServiceVersion.V2020_10_02)]
         [TestCase("IFTPUCALYXDWR")]

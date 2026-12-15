@@ -260,7 +260,7 @@ Describe 'PR re-review manual-review notifications' {
     It 'rejects missing, invalid, ambiguous, or wrong-target publication receipts' -ForEach @(
         @{ Content = '' }
         @{ Content = '{invalid' }
-        @{ Content = '{"type":"resolve_pull_request_review_thread"}' }
+        @{ Content = '{"type":"reply_to_pull_request_review_comment"}' }
         @{ Content = '{"type":"submit_pull_request_review","repo":"other/repo","number":42,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"COMMENTED"}}' }
         @{ Content = '{"type":"submit_pull_request_review","repo":"Azure/azure-sdk-for-net","number":43,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"COMMENTED"}}' }
         @{ Content = '{"type":"submit_pull_request_review","repo":"Azure/azure-sdk-for-net","number":42,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"PENDING"}}' }
@@ -276,21 +276,6 @@ Describe 'PR re-review manual-review notifications' {
             $output = @{ items = @(@{ type = 'submit_pull_request_review' }, $item); errors = @() }
             (Invoke-PublicationAssessment @{ agentOutput = $output }).published | Should -BeNullOrEmpty
         }
-    }
-
-    It 'accepts published findings and replies alongside skipped thread resolutions' {
-        $output = @{ items = @(
-            @{ type = 'submit_pull_request_review' }
-            @{ type = 'create_pull_request_review_comment'; path = 'CHANGELOG.md' }
-            @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1234 }
-            @{ type = 'resolve_pull_request_review_thread' }
-        ); errors = @() }
-        $content = @(
-            '{"type":"submit_pull_request_review","provider":"github","repo":"Azure/azure-sdk-for-net","number":42,"id":123,"metadata":{"review_id":123,"review_state":"COMMENTED"}}'
-            '{"type":"create_pull_request_review_comment","metadata":{"path":"CHANGELOG.md"}}'
-            '{"type":"reply_to_pull_request_review_comment","id":1234}'
-        ) -join "`n"
-        (Invoke-PublicationAssessment @{ agentOutput = $output; content = $content }).published | Should -Be 'true'
     }
 
     It 'rejects stale, ambiguous, unavailable, or incomplete attempt evidence' {
@@ -436,7 +421,7 @@ Describe 'PR re-review manual-review notifications' {
     It 'reports the same size limit the workflow passes to the helper' {
         foreach ($text in @($script:Source, $script:Lock)) {
             $gate = Get-NotificationJob 'size_gate' $text
-            $gate | Should -Match 'MAX_CHARACTERS: [''"]?700000'
+            $gate | Should -Match 'MAX_CHARACTERS: [''"]?5000000'
             $gate | Should -Match '& \$gate -MaxCharacters \(\[long\]\$env:MAX_CHARACTERS\)'
             $gate | Should -Match 'max_characters=\$env:MAX_CHARACTERS'
             $gate | Should -Match 'max_characters: \$\{\{ steps\.measure\.outputs\.max_characters \}\}'

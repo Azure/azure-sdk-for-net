@@ -287,6 +287,34 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="WorkloadSpaceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<WorkloadSpaceResource> GetAllAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<WorkloadSpaceData, WorkloadSpaceResource>(new WorkloadSpaces.GetByResourceGroupAsyncCollectionResultOfT(_workloadSpacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "WorkloadSpaceCollection.GetAll"), data => new WorkloadSpaceResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists workload spaces in a resource group.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/workloadSpaces. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> WorkloadSpaces_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="WorkloadSpaceResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<WorkloadSpaceResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext

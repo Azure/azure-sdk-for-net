@@ -24,6 +24,10 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
     {
         private ClientDiagnostics _neuroShieldsClientDiagnostics;
         private NeuroShields _neuroShieldsRestClient;
+        private ClientDiagnostics _agentFabricsClientDiagnostics;
+        private AgentFabrics _agentFabricsRestClient;
+        private ClientDiagnostics _policyGroupsClientDiagnostics;
+        private PolicyGroups _policyGroupsRestClient;
         private ClientDiagnostics _neuroShieldOperationStatusesClientDiagnostics;
         private NeuroShieldOperationStatuses _neuroShieldOperationStatusesRestClient;
 
@@ -41,7 +45,15 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
 
         private ClientDiagnostics NeuroShieldsClientDiagnostics => _neuroShieldsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NeuroShields NeuroShieldsRestClient => _neuroShieldsRestClient ??= new NeuroShields(NeuroShieldsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkSecurity/neuroShields", out string apiVersion) ? apiVersion : "2026-10-01-preview");
+        private NeuroShields NeuroShieldsRestClient => _neuroShieldsRestClient ??= new NeuroShields(NeuroShieldsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+
+        private ClientDiagnostics AgentFabricsClientDiagnostics => _agentFabricsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private AgentFabrics AgentFabricsRestClient => _agentFabricsRestClient ??= new AgentFabrics(AgentFabricsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+
+        private ClientDiagnostics PolicyGroupsClientDiagnostics => _policyGroupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private PolicyGroups PolicyGroupsRestClient => _policyGroupsRestClient ??= new PolicyGroups(PolicyGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         private ClientDiagnostics NeuroShieldOperationStatusesClientDiagnostics => _neuroShieldOperationStatusesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -117,6 +129,118 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
                 skipToken,
                 context,
                 "MockableNetworkSecuritySubscriptionResource.GetNeuroShields"), data => new NeuroShieldResource(Client, data));
+        }
+
+        /// <summary>
+        /// List AgentFabric resources by subscription ID
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/agentFabrics. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AgentFabrics_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="AgentFabricResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AgentFabricResource> GetAgentFabricsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<AgentFabricData, AgentFabricResource>(new AgentFabrics.GetBySubscriptionAsyncCollectionResultOfT(AgentFabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSecuritySubscriptionResource.GetAgentFabrics"), data => new AgentFabricResource(Client, data));
+        }
+
+        /// <summary>
+        /// List AgentFabric resources by subscription ID
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/agentFabrics. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AgentFabrics_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="AgentFabricResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AgentFabricResource> GetAgentFabrics(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<AgentFabricData, AgentFabricResource>(new AgentFabrics.GetBySubscriptionCollectionResultOfT(AgentFabricsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSecuritySubscriptionResource.GetAgentFabrics"), data => new AgentFabricResource(Client, data));
+        }
+
+        /// <summary>
+        /// List PolicyGroup resources by subscription ID
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/policyGroups. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PolicyGroups_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="NetworkSecurityPolicyGroupResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NetworkSecurityPolicyGroupResource> GetNetworkSecurityPolicyGroupsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<NetworkSecurityPolicyGroupData, NetworkSecurityPolicyGroupResource>(new PolicyGroups.GetBySubscriptionAsyncCollectionResultOfT(PolicyGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSecuritySubscriptionResource.GetNetworkSecurityPolicyGroups"), data => new NetworkSecurityPolicyGroupResource(Client, data));
+        }
+
+        /// <summary>
+        /// List PolicyGroup resources by subscription ID
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/policyGroups. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PolicyGroups_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="NetworkSecurityPolicyGroupResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NetworkSecurityPolicyGroupResource> GetNetworkSecurityPolicyGroups(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<NetworkSecurityPolicyGroupData, NetworkSecurityPolicyGroupResource>(new PolicyGroups.GetBySubscriptionCollectionResultOfT(PolicyGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSecuritySubscriptionResource.GetNetworkSecurityPolicyGroups"), data => new NetworkSecurityPolicyGroupResource(Client, data));
         }
 
         /// <summary>

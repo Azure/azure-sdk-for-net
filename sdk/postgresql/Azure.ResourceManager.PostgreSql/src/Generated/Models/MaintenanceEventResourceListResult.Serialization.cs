@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (MaintenanceEventData item in Value)
+            foreach (PostgreSqlFlexibleServerMaintenanceEventData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -142,17 +142,17 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             {
                 return null;
             }
-            IList<MaintenanceEventData> value = default;
+            IList<PostgreSqlFlexibleServerMaintenanceEventData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<MaintenanceEventData> array = new List<MaintenanceEventData>();
+                    List<PostgreSqlFlexibleServerMaintenanceEventData> array = new List<PostgreSqlFlexibleServerMaintenanceEventData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MaintenanceEventData.DeserializeMaintenanceEventData(item, options));
+                        array.Add(PostgreSqlFlexibleServerMaintenanceEventData.DeserializePostgreSqlFlexibleServerMaintenanceEventData(item, options));
                     }
                     value = array;
                     continue;
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MaintenanceEventResourceListResult(value ?? new ChangeTrackingList<MaintenanceEventData>(), nextLink, additionalBinaryDataProperties);
+            return new MaintenanceEventResourceListResult(value ?? new ChangeTrackingList<PostgreSqlFlexibleServerMaintenanceEventData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
