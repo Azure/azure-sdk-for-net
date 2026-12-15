@@ -1,2 +1,2 @@
 name: "Azure.Messaging.WebPubSub.Chat"
-version: "beta"
+version: "1.0.0"
