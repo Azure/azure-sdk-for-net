@@ -11,6 +11,7 @@ using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
@@ -250,7 +251,17 @@ namespace Azure.Generator
             SerializationFormat format)
         {
             var statement = SerializeXmlValueCore(valueType, value, xmlWriter, mrwOptionsParameter, format);
-            return statement ?? base.SerializeXmlValue(valueType, value, xmlWriter, mrwOptionsParameter, format);
+            if (statement is not null)
+            {
+                return statement;
+            }
+
+            var underlyingType = valueType.IsNullable && valueType.Arguments.Count > 0 ? valueType.Arguments[0] : valueType;
+            // Models are written through WriteObjectValue, whose IXmlSerializable case writes them directly when the options
+            // carry no proxies.
+            return underlyingType.IsFrameworkType || underlyingType.IsEnum
+                ? base.SerializeXmlValue(valueType, value, xmlWriter, mrwOptionsParameter, format)
+                : xmlWriter.WriteObjectValue(value.As(valueType), mrwOptionsParameter);
         }
 
         private static MethodBodyStatement? SerializeXmlValueCore(

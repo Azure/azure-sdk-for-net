@@ -383,6 +383,25 @@ namespace Azure.Generator.Tests
             return statement.ToDisplayString();
         }
 
+        // Generated models are written through WriteObjectValue, whose IXmlSerializable case writes them directly when the
+        // options carry no proxies, rather than with the base generator's per-model proxy check at the call site.
+        [TestCase(false)]
+        [TestCase(true)]
+        public void XmlSerializationOfModelsUsesWriteObjectValue(bool supportsJson)
+        {
+            var usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Xml;
+            var inputModel = InputFactory.Model("NestedXmlModel", usage: supportsJson ? usage | InputModelTypeUsage.Json : usage);
+            MockHelpers.LoadMockGenerator(inputModels: () => [inputModel]);
+            var modelType = AzureClientGenerator.Instance.TypeFactory.CreateModel(inputModel)!.Type;
+            var value = new VariableExpression(modelType, "value");
+            var writer = new ParameterProvider("writer", $"", typeof(XmlWriter)).AsVariable().As<XmlWriter>();
+            var options = new ParameterProvider("options", $"", typeof(ModelReaderWriterOptions)).AsVariable().As<ModelReaderWriterOptions>();
+
+            var statement = AzureClientGenerator.Instance.TypeFactory.SerializeXmlValue(modelType, value, writer, options, SerializationFormat.Default);
+
+            Assert.AreEqual("writer.WriteObjectValue<global::Samples.Models.NestedXmlModel>(value, options);\n", statement.ToDisplayString());
+        }
+
         [TestCase(typeof(ETag), false, ExpectedResult = "new global::Azure.ETag(element.Value)")]
         [TestCase(typeof(ETag), true, ExpectedResult = "new global::Azure.ETag(element.Value)")]
         [TestCase(typeof(ResourceIdentifier), false, ExpectedResult = "new global::Azure.Core.ResourceIdentifier(element.Value)")]

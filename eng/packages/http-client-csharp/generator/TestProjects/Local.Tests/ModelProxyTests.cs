@@ -15,6 +15,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using System.Xml.Schema;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -381,8 +382,8 @@ namespace TestProjects.Local.Tests
             Assert.AreEqual(1, proxy.WriteCount);
         }
 
-        // A nested model's namespace declarations are kept, so a prefix used only in an attribute value, such as the type in
-        // xsi:type="t:Special", still resolves in the parent's XML.
+        // A prefix used only in an attribute value, such as the type in xsi:type="t:Special", still resolves to its
+        // namespace in the parent's XML.
         [Test]
         public void NestedXmlProxiesKeepNamespacesUsedInAttributeValues()
         {
@@ -391,8 +392,7 @@ namespace TestProjects.Local.Tests
             CreateClient(handler, new TypedXmlNestedModelProxy()).UpdateXmlAdvancedModel(CreateXmlAdvancedModel());
 
             var nested = XElement.Parse(handler.RequestBodies.Single()).Element("nestedModel");
-            Assert.AreEqual("t:Special", nested?.Attribute(XName.Get("type", "http://www.w3.org/2001/XMLSchema-instance"))?.Value);
-            Assert.AreEqual("urn:types", nested?.GetNamespaceOfPrefix("t")?.NamespaceName);
+            Assert.AreEqual("{urn:types}Special", nested == null ? null : ResolveQualifiedName(nested, nested.Attribute(XsiType)?.Value ?? string.Empty));
         }
 
         // Proxies added to options a caller creates, rather than to client options, apply to nested XML models too.
@@ -848,6 +848,16 @@ namespace TestProjects.Local.Tests
             var xml = Encoding.UTF8.GetString(body, 3, body.Length - 3);
             StringAssert.DoesNotStartWith("<?xml", xml);
             return xml;
+        }
+
+        private static readonly XName XsiType = XName.Get("type", XmlSchema.InstanceNamespace);
+
+        // The expanded name a qualified name such as "t:Special" refers to in the element's scope.
+        private static string ResolveQualifiedName(XElement element, string qualifiedName)
+        {
+            var separator = qualifiedName.IndexOf(':');
+            var ns = separator < 0 ? element.GetDefaultNamespace() : element.GetNamespaceOfPrefix(qualifiedName.Substring(0, separator));
+            return ns == null ? $"unresolved {qualifiedName}" : (ns + qualifiedName.Substring(separator + 1)).ToString();
         }
 
         private static XmlAdvancedModel CreateXmlAdvancedModel()
