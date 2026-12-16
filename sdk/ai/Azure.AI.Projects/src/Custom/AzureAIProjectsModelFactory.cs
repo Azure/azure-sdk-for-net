@@ -1,6 +1,9 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+// TODO: Remove this workaround once https://github.com/microsoft/typespec/issues/12854 is resolved.
+global using MemoryItemKind = Azure.AI.Projects.Memory.MemoryItemKind;
+
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Azure.AI.Projects.Evaluation;

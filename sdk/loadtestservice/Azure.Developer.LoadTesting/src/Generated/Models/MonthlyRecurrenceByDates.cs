@@ -14,7 +14,7 @@ namespace Azure.Developer.LoadTesting
     public partial class MonthlyRecurrenceByDates : LoadTestingRecurrence
     {
         /// <summary> Initializes a new instance of <see cref="MonthlyRecurrenceByDates"/>. </summary>
-        public MonthlyRecurrenceByDates() : base(Frequency.MonthlyByDates)
+        public MonthlyRecurrenceByDates() : base(RecurrenceFrequency.MonthlyByDates)
         {
             DatesInMonth = new ChangeTrackingList<int>();
         }
@@ -25,7 +25,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="datesInMonth"> Recurrence set to repeat on the specified dates of the month. Value of dates can be 1 to 31 and -1. -1 represents the last day of the month. </param>
         /// <param name="interval"> The interval at which the recurrence should repeat. It signifies the number of months between each recurrence. </param>
-        internal MonthlyRecurrenceByDates(Frequency frequency, RecurrenceEnd recurrenceEnd, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<int> datesInMonth, int? interval) : base(frequency, recurrenceEnd, additionalBinaryDataProperties)
+        internal MonthlyRecurrenceByDates(RecurrenceFrequency frequency, RecurrenceEnd recurrenceEnd, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<int> datesInMonth, int? interval) : base(frequency, recurrenceEnd, additionalBinaryDataProperties)
         {
             DatesInMonth = datesInMonth;
             Interval = interval;

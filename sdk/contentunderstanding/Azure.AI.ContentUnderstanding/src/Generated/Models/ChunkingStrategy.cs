@@ -36,6 +36,6 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <summary> The chunking strategy kind. </summary>
-        internal ChunkingStrategyKind Kind { get; set; }
+        public ChunkingStrategyKind Kind { get; internal set; }
     }
 }

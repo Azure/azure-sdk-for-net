@@ -662,6 +662,7 @@ namespace Azure.AI.Discovery
         internal KnowledgeBaseOperationResult() { }
         public Azure.ResponseError Error { get { throw null; } }
         public string Id { get { throw null; } }
+        public Azure.AI.Discovery.KnowledgeBaseOperationType OperationType { get { throw null; } }
         public Azure.AI.Discovery.OperationState Status { get { throw null; } }
         protected virtual Azure.AI.Discovery.KnowledgeBaseOperationResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -673,6 +674,25 @@ namespace Azure.AI.Discovery
         Azure.AI.Discovery.KnowledgeBaseOperationResult System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.KnowledgeBaseOperationResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.KnowledgeBaseOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Discovery.KnowledgeBaseOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct KnowledgeBaseOperationType : System.IEquatable<Azure.AI.Discovery.KnowledgeBaseOperationType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public KnowledgeBaseOperationType(string value) { throw null; }
+        public static Azure.AI.Discovery.KnowledgeBaseOperationType CancelIndexing { get { throw null; } }
+        public static Azure.AI.Discovery.KnowledgeBaseOperationType Delete { get { throw null; } }
+        public static Azure.AI.Discovery.KnowledgeBaseOperationType Indexing { get { throw null; } }
+        public static Azure.AI.Discovery.KnowledgeBaseOperationType Search { get { throw null; } }
+        public bool Equals(Azure.AI.Discovery.KnowledgeBaseOperationType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Discovery.KnowledgeBaseOperationType left, Azure.AI.Discovery.KnowledgeBaseOperationType right) { throw null; }
+        public static implicit operator Azure.AI.Discovery.KnowledgeBaseOperationType (string value) { throw null; }
+        public static implicit operator Azure.AI.Discovery.KnowledgeBaseOperationType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Discovery.KnowledgeBaseOperationType left, Azure.AI.Discovery.KnowledgeBaseOperationType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class KnowledgeBases
     {
