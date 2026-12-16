@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 throw new FormatException($"The model {nameof(ProxyAgentSettings)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(IsEnabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(Enabled.Value);
+                writer.WriteBooleanValue(IsEnabled.Value);
             }
             if (Optional.IsDefined(KeyIncarnationId))
             {
@@ -141,10 +141,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 return null;
             }
-            bool? enabled = default;
+            bool? isEnabled = default;
             int? keyIncarnationId = default;
-            HostEndpointSettings wireServer = default;
-            HostEndpointSettings imds = default;
+            ProxyAgentHostEndpointSettings wireServer = default;
+            ProxyAgentHostEndpointSettings imds = default;
             bool? shouldAddProxyAgentExtension = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    enabled = prop.Value.GetBoolean();
+                    isEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("keyIncarnationId"u8))
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    wireServer = HostEndpointSettings.DeserializeHostEndpointSettings(prop.Value, options);
+                    wireServer = ProxyAgentHostEndpointSettings.DeserializeProxyAgentHostEndpointSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imds"u8))
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    imds = HostEndpointSettings.DeserializeHostEndpointSettings(prop.Value, options);
+                    imds = ProxyAgentHostEndpointSettings.DeserializeProxyAgentHostEndpointSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("addProxyAgentExtension"u8))
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 }
             }
             return new ProxyAgentSettings(
-                enabled,
+                isEnabled,
                 keyIncarnationId,
                 wireServer,
                 imds,

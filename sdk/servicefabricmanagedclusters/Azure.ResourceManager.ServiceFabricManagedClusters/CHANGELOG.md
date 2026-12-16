@@ -4,7 +4,13 @@
 
 ### Features Added
 
+- Upgraded to API version `2026-09-01-preview`.
+- Added node-type SKU profile and data disk caching, IOPS, throughput, and write accelerator properties, plus `ReimageAllDisks` operations.
+
 ### Breaking Changes
+
+- Renamed beta-only types `HostEndpointSettings` to `ProxyAgentHostEndpointSettings`, `FaultSimulationContentWrapper` to `StartFaultSimulationContent`, and `SfmcOperationStatus` to `ServiceFabricManagedClusterOperationStatus`.
+- Renamed `ProxyAgentSettings.Enabled` to `IsEnabled`, and renamed and retyped `InVMAccessControlProfileReferenceId` to `InVmAccessControlProfileReferenceId` (`ResourceIdentifier`).
 
 ### Bugs Fixed
 

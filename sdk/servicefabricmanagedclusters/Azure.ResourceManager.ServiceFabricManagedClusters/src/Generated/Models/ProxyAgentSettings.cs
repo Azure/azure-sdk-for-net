@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ProxyAgentSettings"/>. </summary>
-        /// <param name="enabled"> Specifies whether ProxyAgent feature should be enabled on the virtual machine or virtual machine scale set. </param>
+        /// <param name="isEnabled"> Specifies whether ProxyAgent feature should be enabled on the virtual machine or virtual machine scale set. </param>
         /// <param name="keyIncarnationId"> Increasing the value of this property allows users to reset the key used for securing communication channel between guest and host. </param>
         /// <param name="wireServer"> Specifies the Wire Server endpoint settings while creating the virtual machine or virtual machine scale set. </param>
         /// <param name="imds"> Specifies the IMDS endpoint settings while creating the virtual machine or virtual machine scale set. </param>
         /// <param name="shouldAddProxyAgentExtension"> Specify whether to implicitly install the ProxyAgent Extension. This option is currently applicable only for Linux Os. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProxyAgentSettings(bool? enabled, int? keyIncarnationId, HostEndpointSettings wireServer, HostEndpointSettings imds, bool? shouldAddProxyAgentExtension, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProxyAgentSettings(bool? isEnabled, int? keyIncarnationId, ProxyAgentHostEndpointSettings wireServer, ProxyAgentHostEndpointSettings imds, bool? shouldAddProxyAgentExtension, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Enabled = enabled;
+            IsEnabled = isEnabled;
             KeyIncarnationId = keyIncarnationId;
             WireServer = wireServer;
             Imds = imds;
@@ -39,16 +39,16 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         }
 
         /// <summary> Specifies whether ProxyAgent feature should be enabled on the virtual machine or virtual machine scale set. </summary>
-        public bool? Enabled { get; set; }
+        public bool? IsEnabled { get; set; }
 
         /// <summary> Increasing the value of this property allows users to reset the key used for securing communication channel between guest and host. </summary>
         public int? KeyIncarnationId { get; set; }
 
         /// <summary> Specifies the Wire Server endpoint settings while creating the virtual machine or virtual machine scale set. </summary>
-        public HostEndpointSettings WireServer { get; set; }
+        public ProxyAgentHostEndpointSettings WireServer { get; set; }
 
         /// <summary> Specifies the IMDS endpoint settings while creating the virtual machine or virtual machine scale set. </summary>
-        public HostEndpointSettings Imds { get; set; }
+        public ProxyAgentHostEndpointSettings Imds { get; set; }
 
         /// <summary> Specify whether to implicitly install the ProxyAgent Extension. This option is currently applicable only for Linux Os. </summary>
         public bool? ShouldAddProxyAgentExtension { get; set; }

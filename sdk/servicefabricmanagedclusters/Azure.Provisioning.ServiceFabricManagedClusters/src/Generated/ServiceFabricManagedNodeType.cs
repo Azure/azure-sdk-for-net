@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -26,7 +27,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         /// <summary> Creates a new ServiceFabricManagedNodeType. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ServiceFabricManagedNodeType(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceFabric/managedClusters/nodeTypes", resourceVersion ?? "2026-02-01")
+        public ServiceFabricManagedNodeType(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceFabric/managedClusters/nodeTypes", resourceVersion ?? "2026-09-01-preview")
         {
         }
 
@@ -1022,6 +1023,108 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
             }
         }
 
+        /// <summary> Gets or sets the ProxyAgentSettings. </summary>
+        public ProxyAgentSettings ProxyAgentSettings
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ProxyAgentSettings;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.ProxyAgentSettings = value;
+            }
+        }
+
+        /// <summary> Gets or sets the SkuProfile. </summary>
+        public ServiceFabricManagedNodeTypeSkuProfile SkuProfile
+        {
+            get
+            {
+                return Properties is null ? default : Properties.SkuProfile;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.SkuProfile = value;
+            }
+        }
+
+        /// <summary> Gets or sets the DataDiskCaching. </summary>
+        public BicepValue<ServiceFabricManagedDiskCachingType> DataDiskCaching
+        {
+            get
+            {
+                return Properties is null ? default : Properties.DataDiskCaching;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.DataDiskCaching = value;
+            }
+        }
+
+        /// <summary> Gets or sets the IsDataDiskWriteAcceleratorEnabled. </summary>
+        public BicepValue<bool> IsDataDiskWriteAcceleratorEnabled
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsDataDiskWriteAcceleratorEnabled;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.IsDataDiskWriteAcceleratorEnabled = value;
+            }
+        }
+
+        /// <summary> Gets or sets the DataDiskIopsReadWrite. </summary>
+        public BicepValue<int> DataDiskIopsReadWrite
+        {
+            get
+            {
+                return Properties is null ? default : Properties.DataDiskIopsReadWrite;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.DataDiskIopsReadWrite = value;
+            }
+        }
+
+        /// <summary> Gets or sets the DataDiskMBpsReadWrite. </summary>
+        public BicepValue<int> DataDiskMBpsReadWrite
+        {
+            get
+            {
+                return Properties is null ? default : Properties.DataDiskMBpsReadWrite;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.DataDiskMBpsReadWrite = value;
+            }
+        }
+
         /// <summary> Gets or sets the UserAssignedIdentities. </summary>
         public BicepList<ResourceIdentifier> VmManagedIdentityUserAssignedIdentities
         {
@@ -1036,6 +1139,23 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
                     Properties = new ServiceFabricManagedNodeTypeProperties();
                 }
                 Properties.VmManagedIdentityUserAssignedIdentities = value;
+            }
+        }
+
+        /// <summary> Gets or sets the Mode. </summary>
+        public BicepValue<ScaleInPolicyMode> ScaleInMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ScaleInMode;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ServiceFabricManagedNodeTypeProperties();
+                }
+                Properties.ScaleInMode = value;
             }
         }
 
@@ -1069,8 +1189,26 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-09-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_09_01_PREVIEW = "2026-09-01-preview";
+            /// <summary> API version "2026-05-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_05_01_PREVIEW = "2026-05-01-preview";
             /// <summary> API version "2026-02-01". </summary>
             public static readonly string V2026_02_01 = "2026-02-01";
+            /// <summary> API version "2025-10-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_10_01_PREVIEW = "2025-10-01-preview";
+            /// <summary> API version "2025-06-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_06_01_PREVIEW = "2025-06-01-preview";
+            /// <summary> API version "2025-03-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_03_01_PREVIEW = "2025-03-01-preview";
+            /// <summary> API version "2024-11-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2024_11_01_PREVIEW = "2024-11-01-preview";
         }
     }
 }
