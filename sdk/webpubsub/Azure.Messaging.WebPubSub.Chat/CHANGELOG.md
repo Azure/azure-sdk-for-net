@@ -15,6 +15,10 @@
 - Renamed `Etag` to `ETag` across all models.
 - Made `WebPubSubChatMessage` output-only by removing its public constructor and property setters; use `UpdateMessageOptions` to update messages.
 
+### Bugs Fixed
+
+- Fixed authentication in the settings-based client constructor, which did not authenticate requests in `1.0.0-beta.2`. Clients registered with `AddWebPubSubChatServiceClient` now authenticate correctly.
+
 ## 1.0.0-beta.2 (2026-11-25)
 
 ### Features Added

@@ -295,7 +295,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Initializes a new instance of WebPubSubChatServiceClient from a <see cref="WebPubSubChatServiceClientSettings"/>. </summary>
         /// <param name="settings"> The settings for WebPubSubChatServiceClient. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="settings"/> is null, or <see cref="WebPubSubChatServiceClientSettings.Hub"/> is null, or <see cref="WebPubSubChatServiceClientSettings.Endpoint"/> is null when <see cref="WebPubSubChatServiceClientSettings.ConnectionString"/> is not set. </exception>
-        /// <exception cref="ArgumentException"> <see cref="WebPubSubChatServiceClientSettings.Hub"/> is an empty string, or neither <see cref="WebPubSubChatServiceClientSettings.ConnectionString"/> nor a <see cref="TokenCredential"/> <see cref="System.ClientModel.Primitives.ClientSettings.CredentialProvider"/> is configured. </exception>
+        /// <exception cref="ArgumentException"> <see cref="WebPubSubChatServiceClientSettings.Hub"/> is an empty string, or none of the supported authentication configurations is provided: <see cref="WebPubSubChatServiceClientSettings.ConnectionString"/>, <see cref="WebPubSubChatServiceClientSettings.Endpoint"/> with a <see cref="TokenCredential"/> <see cref="System.ClientModel.Primitives.ClientSettings.CredentialProvider"/>, or <see cref="WebPubSubChatServiceClientSettings.Endpoint"/> with <c>Credential:Key</c>. </exception>
         [Experimental("SCME0002")]
         public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings)
             : this(ResolveSettings(settings))
@@ -335,7 +335,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 return (new WebPubSubAuthenticationPolicy(credential), settings.Endpoint, settings.Hub, settings.Options, credential, null);
             }
 
-            throw new ArgumentException("Either ConnectionString or a TokenCredential CredentialProvider must be configured.", nameof(settings));
+            throw new ArgumentException("Configure ConnectionString, Endpoint with a TokenCredential CredentialProvider, or Endpoint with Credential:Key.", nameof(settings));
         }
     }
 }
