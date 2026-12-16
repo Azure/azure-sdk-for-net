@@ -846,5 +846,74 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             Assert.AreEqual("proc-kind", procInfo.Kind);
             Assert.AreEqual(t1, procInfo.StartOn);
         }
+
+        [Test]
+        public void ModelFactory_AppServiceWorkerPoolData_PreservesGaPartialDefaultsAndPrimaryNamedArgs()
+        {
+            var sku = new AppServiceSkuDescription { Name = "I1v2", Tier = "IsolatedV2" };
+
+            // GA 1.5.0 partial-default overload with 7 positional args (4 trailing defaults omitted)
+            AppServiceWorkerPoolData pool7 = ArmAppServiceModelFactory.AppServiceWorkerPoolData(
+                null, "pool7", default, null, sku, 1, ComputeModeOption.Dedicated);
+            Assert.AreEqual("pool7", pool7.Name);
+            Assert.AreEqual("I1v2", pool7.Sku?.Name);
+            Assert.AreEqual(1, pool7.WorkerSizeId);
+            Assert.AreEqual(ComputeModeOption.Dedicated, pool7.ComputeMode);
+            Assert.IsNull(pool7.WorkerSize);
+            Assert.IsNull(pool7.WorkerCount);
+            Assert.IsNull(pool7.Kind);
+
+            // GA 1.5.0 partial-default overload with 9 positional args
+            AppServiceWorkerPoolData pool9 = ArmAppServiceModelFactory.AppServiceWorkerPoolData(
+                null, "pool9", default, null, sku, 2, ComputeModeOption.Shared, "Medium", 3);
+            Assert.AreEqual("pool9", pool9.Name);
+            Assert.AreEqual("Medium", pool9.WorkerSize);
+            Assert.AreEqual(3, pool9.WorkerCount);
+            Assert.IsNull(pool9.Kind);
+
+            // GA 1.5.0 partial-default overload with all 11 positional args
+            AppServiceWorkerPoolData pool11 = ArmAppServiceModelFactory.AppServiceWorkerPoolData(
+                null, "pool11", default, null, sku, 3, ComputeModeOption.Dedicated, "Large", 4, new[] { "inst-1" }, "workerpool");
+            Assert.AreEqual("pool11", pool11.Name);
+            Assert.AreEqual("Large", pool11.WorkerSize);
+            Assert.AreEqual(4, pool11.WorkerCount);
+            Assert.AreEqual("inst-1", pool11.InstanceNames.Single());
+            Assert.AreEqual("workerpool", pool11.Kind);
+
+            // Primary all-optional overload remains callable with named args
+            AppServiceWorkerPoolData poolNamed = ArmAppServiceModelFactory.AppServiceWorkerPoolData(
+                name: "pool-named",
+                workerCount: 5,
+                sku: sku,
+                kind: "named-kind");
+            Assert.AreEqual("pool-named", poolNamed.Name);
+            Assert.AreEqual(5, poolNamed.WorkerCount);
+            Assert.AreEqual("I1v2", poolNamed.Sku?.Name);
+            Assert.AreEqual("named-kind", poolNamed.Kind);
+        }
+
+        [Test]
+        public void FunctionAppScaleAndConcurrency_ExposesSingleConcurrencyPropertyAndAlignedModelFactory()
+        {
+            Assert.IsNull(typeof(FunctionAppScaleAndConcurrency).GetProperty("TriggersConcurrentHttpPerInstanceConcurrency"));
+            Assert.IsNotNull(typeof(FunctionAppScaleAndConcurrency).GetProperty(nameof(FunctionAppScaleAndConcurrency.ConcurrentHttpPerInstanceConcurrency)));
+
+            FunctionAppScaleAndConcurrency created = ArmAppServiceModelFactory.FunctionAppScaleAndConcurrency(
+                alwaysReady: new[] { new FunctionAppAlwaysReadyConfig { Name = "http", AlwaysReadyInstanceCount = 2 } },
+                functionAppMaximumInstanceCount: 100,
+                functionAppInstanceMemoryMB: 2048,
+                concurrentHttpPerInstanceConcurrency: 16);
+            Assert.AreEqual(1, created.AlwaysReady.Count);
+            Assert.AreEqual(100, created.FunctionAppMaximumInstanceCount);
+            Assert.AreEqual(2048, created.FunctionAppInstanceMemoryMB);
+            Assert.AreEqual(16, created.ConcurrentHttpPerInstanceConcurrency);
+
+            BinaryData wireJson = ModelReaderWriter.Write(created, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            using JsonDocument doc = JsonDocument.Parse(wireJson);
+            Assert.AreEqual(16, doc.RootElement.GetProperty("triggers").GetProperty("http").GetProperty("perInstanceConcurrency").GetInt32());
+
+            FunctionAppScaleAndConcurrency roundTripped = ModelReaderWriter.Read<FunctionAppScaleAndConcurrency>(wireJson, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            Assert.AreEqual(16, roundTripped.ConcurrentHttpPerInstanceConcurrency);
+        }
     }
 }

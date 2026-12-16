@@ -634,37 +634,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new LogSpecification(name, displayName, blobDuration, logFilterPattern, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="workerSizeId"> Worker size ID for referencing this worker pool. </param>
-        /// <param name="computeMode"> Shared or dedicated app hosting. </param>
-        /// <param name="workerSize"> VM size of the worker pool instances. </param>
-        /// <param name="workerCount"> Number of instances in the worker pool. </param>
-        /// <param name="instanceNames"> Names of all instances in the worker pool (read only). </param>
-        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
-        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
-        /// <returns> A new <see cref="AppService.AppServiceWorkerPoolData"/> instance for mocking. </returns>
-        public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? workerSizeId = default, ComputeModeOption? computeMode = default, string workerSize = default, int? workerCount = default, IEnumerable<string> instanceNames = default, AppServiceSkuDescription sku = default, string kind = default)
-        {
-            return new AppServiceWorkerPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
-                    workerSizeId,
-                    computeMode,
-                    workerSize,
-                    workerCount,
-                    (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                sku,
-                kind,
-                default);
-        }
-
         /// <summary> Description of a SKU for a scalable resource. </summary>
         /// <param name="name"> Name of the resource SKU. </param>
         /// <param name="tier"> Service tier of the resource SKU. </param>
@@ -1264,18 +1233,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static FunctionAppRuntime FunctionAppRuntime(FunctionAppRuntimeName? name = default, string version = default)
         {
             return new FunctionAppRuntime(name, version, default);
-        }
-
-        /// <param name="alwaysReady"> 'Always Ready' configuration for the function app. </param>
-        /// <param name="functionAppMaximumInstanceCount"> The maximum number of on demand instances per function group. </param>
-        /// <param name="functionAppInstanceMemoryMB"> Set the amount of memory allocated to each instance of the function app in MB. CPU and network bandwidth are allocated proportionally. </param>
-        /// <param name="triggersConcurrentHttpPerInstanceConcurrency"> The maximum number of concurrent HTTP trigger invocations per instance. </param>
-        /// <returns> A new <see cref="Models.FunctionAppScaleAndConcurrency"/> instance for mocking. </returns>
-        public static FunctionAppScaleAndConcurrency FunctionAppScaleAndConcurrency(IEnumerable<FunctionAppAlwaysReadyConfig> alwaysReady = default, int? functionAppMaximumInstanceCount = default, int? functionAppInstanceMemoryMB = default, int? triggersConcurrentHttpPerInstanceConcurrency = default)
-        {
-            alwaysReady ??= new ChangeTrackingList<FunctionAppAlwaysReadyConfig>();
-
-            return new FunctionAppScaleAndConcurrency((alwaysReady ?? new ChangeTrackingList<FunctionAppAlwaysReadyConfig>()).ToList(), functionAppMaximumInstanceCount, functionAppInstanceMemoryMB, triggersConcurrentHttpPerInstanceConcurrency is null ? default : new FunctionsScaleAndConcurrencyTriggers(triggersConcurrentHttpPerInstanceConcurrency is null ? default : new FunctionsScaleAndConcurrencyTriggersHttp(triggersConcurrentHttpPerInstanceConcurrency, default), default), default);
         }
 
         /// <summary> Sets the number of 'Always Ready' instances for a function group or a specific function. </summary>
@@ -7393,39 +7350,6 @@ namespace Azure.ResourceManager.AppService.Models
                     containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
                     default,
                     default),
-                kind,
-                default);
-        }
-
-        /// <summary> Worker pool of an App Service Environment ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
-        /// <param name="workerSizeId"> Worker size ID for referencing this worker pool. </param>
-        /// <param name="computeMode"> Shared or dedicated app hosting. </param>
-        /// <param name="workerSize"> VM size of the worker pool instances. </param>
-        /// <param name="workerCount"> Number of instances in the worker pool. </param>
-        /// <param name="instanceNames"> Names of all instances in the worker pool (read only). </param>
-        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
-        /// <returns> A new <see cref="AppService.AppServiceWorkerPoolData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppServiceSkuDescription sku, int? workerSizeId, ComputeModeOption? computeMode, string workerSize, int? workerCount, IEnumerable<string> instanceNames, string kind)
-        {
-            return new AppServiceWorkerPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
-                    workerSizeId,
-                    computeMode,
-                    workerSize,
-                    workerCount,
-                    (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                sku,
                 kind,
                 default);
         }

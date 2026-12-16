@@ -39,6 +39,9 @@ namespace Azure.ResourceManager.AppService.Models
     [CodeGenSuppress("CustomDnsSuffixConfigurationData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(CustomDnsSuffixProvisioningState?), typeof(string), typeof(string), typeof(Uri), typeof(string))]
     [CodeGenSuppress("AppServiceEnvironmentData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(ProvisioningState?), typeof(HostingEnvironmentStatus?), typeof(AppServiceVirtualNetworkProfile), typeof(LoadBalancingMode?), typeof(string), typeof(int?), typeof(int?), typeof(string), typeof(int?), typeof(int?), typeof(bool?), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<string>), typeof(bool?), typeof(AppServiceEnvironmentUpgradePreference?), typeof(int?), typeof(bool?), typeof(CustomDnsSuffixConfigurationData), typeof(AseV3NetworkingConfigurationData), typeof(AppServiceEnvironmentUpgradeAvailability?), typeof(string))]
     [CodeGenSuppress("AppServiceEnvironmentData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(string), typeof(ProvisioningState?), typeof(HostingEnvironmentStatus?), typeof(AppServiceVirtualNetworkProfile), typeof(LoadBalancingMode?), typeof(string), typeof(int?), typeof(int?), typeof(string), typeof(int?), typeof(int?), typeof(bool?), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<string>), typeof(bool?), typeof(AppServiceEnvironmentUpgradePreference?), typeof(int?), typeof(bool?), typeof(CustomDnsSuffixConfigurationData), typeof(AseV3NetworkingConfigurationData), typeof(AppServiceEnvironmentUpgradeAvailability?))]
+    [CodeGenSuppress("AppServiceWorkerPoolData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(AppServiceSkuDescription), typeof(int?), typeof(ComputeModeOption?), typeof(string), typeof(int?), typeof(IEnumerable<string>), typeof(string))]
+    [CodeGenSuppress("AppServiceWorkerPoolData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(int?), typeof(ComputeModeOption?), typeof(string), typeof(int?), typeof(IEnumerable<string>), typeof(AppServiceSkuDescription), typeof(string))]
+    [CodeGenSuppress("FunctionAppScaleAndConcurrency", typeof(IEnumerable<FunctionAppAlwaysReadyConfig>), typeof(int?), typeof(int?), typeof(int?))]
     [CodeGenSuppress("ApplicationStackResource", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(string), typeof(string), typeof(IEnumerable<StackMajorVersion>), typeof(IEnumerable<ApplicationStack>), typeof(IEnumerable<ApplicationStack>), typeof(string))]
     [CodeGenSuppress("SiteExtensionInfoData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(string), typeof(SiteExtensionType?), typeof(string), typeof(string), typeof(string), typeof(Uri), typeof(Uri), typeof(Uri), typeof(Uri), typeof(Uri), typeof(IEnumerable<string>), typeof(string), typeof(DateTimeOffset?), typeof(int?), typeof(bool?), typeof(string), typeof(DateTimeOffset?), typeof(string), typeof(string), typeof(string))]
     [CodeGenSuppress("AppCertificateData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(string), typeof(string), typeof(string), typeof(IEnumerable<string>), typeof(byte[]), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(byte[]), typeof(string), typeof(HostingEnvironmentProfile), typeof(ResourceIdentifier), typeof(string), typeof(KeyVaultSecretStatus?), typeof(ResourceIdentifier), typeof(string), typeof(string), typeof(string))]
@@ -77,6 +80,64 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Creates an App Service virtual network gateway using the GA parameter optionality. </summary>
         public static AppServiceVirtualNetworkGatewayData AppServiceVirtualNetworkGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string vnetName, Uri vpnPackageUri, string kind = default)
             => AppServiceVirtualNetworkGatewayData(id, name, resourceType, systemData, kind, vnetName, vpnPackageUri);
+
+        /// <summary> Creates App Service worker pool data using the GA parameter optionality. </summary>
+        public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppServiceSkuDescription sku, int? workerSizeId, ComputeModeOption? computeMode, string workerSize = default, int? workerCount = default, IEnumerable<string> instanceNames = default, string kind = default)
+            => AppServiceWorkerPoolData(id, name, resourceType, systemData, workerSizeId, computeMode, workerSize, workerCount, instanceNames, sku, kind);
+
+        // Defining the GA partial-default AppServiceWorkerPoolData overload above causes the generator to strip
+        // default parameter values from the primary generated overload. Suppress the generated primary overload
+        // and preserve it here with all parameters optional.
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="workerSizeId"> Worker size ID for referencing this worker pool. </param>
+        /// <param name="computeMode"> Shared or dedicated app hosting. </param>
+        /// <param name="workerSize"> VM size of the worker pool instances. </param>
+        /// <param name="workerCount"> Number of instances in the worker pool. </param>
+        /// <param name="instanceNames"> Names of all instances in the worker pool (read only). </param>
+        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.AppServiceWorkerPoolData"/> instance for mocking. </returns>
+        public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? workerSizeId = default, ComputeModeOption? computeMode = default, string workerSize = default, int? workerCount = default, IEnumerable<string> instanceNames = default, AppServiceSkuDescription sku = default, string kind = default)
+        {
+            return new AppServiceWorkerPoolData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
+                    workerSizeId,
+                    computeMode,
+                    workerSize,
+                    workerCount,
+                    (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
+                    default),
+                sku,
+                kind,
+                default);
+        }
+
+        // Suppressing TriggersConcurrentHttpPerInstanceConcurrency on FunctionAppScaleAndConcurrency leaves the
+        // generated factory parameter named triggersConcurrentHttpPerInstanceConcurrency. Align the new 1.6.0
+        // factory parameter name with the GA 1.5.0 ConcurrentHttpPerInstanceConcurrency property.
+        /// <param name="alwaysReady"> 'Always Ready' configuration for the function app. </param>
+        /// <param name="functionAppMaximumInstanceCount"> The maximum number of on demand instances per function group. </param>
+        /// <param name="functionAppInstanceMemoryMB"> Set the amount of memory allocated to each instance of the function app in MB. CPU and network bandwidth are allocated proportionally. </param>
+        /// <param name="concurrentHttpPerInstanceConcurrency"> The maximum number of concurrent HTTP trigger invocations per instance. </param>
+        /// <returns> A new <see cref="Models.FunctionAppScaleAndConcurrency"/> instance for mocking. </returns>
+        public static FunctionAppScaleAndConcurrency FunctionAppScaleAndConcurrency(IEnumerable<FunctionAppAlwaysReadyConfig> alwaysReady = default, int? functionAppMaximumInstanceCount = default, int? functionAppInstanceMemoryMB = default, int? concurrentHttpPerInstanceConcurrency = default)
+        {
+            alwaysReady ??= new ChangeTrackingList<FunctionAppAlwaysReadyConfig>();
+
+            return new FunctionAppScaleAndConcurrency(
+                alwaysReady.ToList(),
+                functionAppMaximumInstanceCount,
+                functionAppInstanceMemoryMB,
+                concurrentHttpPerInstanceConcurrency is null ? default : new FunctionsScaleAndConcurrencyTriggers(new FunctionsScaleAndConcurrencyTriggersHttp(concurrentHttpPerInstanceConcurrency, default), default),
+                default);
+        }
 
         /// <summary> Creates a continuous web job using the GA parameter optionality. </summary>
         public static ContinuousWebJobData ContinuousWebJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContinuousWebJobStatus? status, string detailedStatus = default, Uri logUri = default, string runCommand = default, Uri uri = default, Uri extraInfoUri = default, WebJobType? webJobType = default, string error = default, bool? isUsingSdk = default, IDictionary<string, BinaryData> settings = default, string kind = default)
