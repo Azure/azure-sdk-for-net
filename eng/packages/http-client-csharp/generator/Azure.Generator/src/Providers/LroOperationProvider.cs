@@ -14,6 +14,7 @@ using Azure.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
+using Microsoft.TypeSpec.Generator.Input.Extensions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Snippets;
@@ -28,19 +29,22 @@ namespace Azure.Generator.Providers
     /// protocol operation and overrides <see cref="Operation.Id"/> to read the selected status-monitor property or polling URI
     /// path parameter, so generated method signatures are unchanged.
     /// </summary>
-    internal sealed class LroOperationProvider : TypeProvider
+    public class LroOperationProvider : TypeProvider
     {
         private readonly InputLongRunningServiceMethod _method;
         private readonly ClientProvider _client;
-        private readonly string _name;
         private readonly FieldProvider _operation;
         private readonly FieldProvider _getResponse;
 
-        internal LroOperationProvider(InputLongRunningServiceMethod method, ClientProvider client, string name)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LroOperationProvider"/> class.
+        /// </summary>
+        /// <param name="method">The long-running service method that selects an operation ID.</param>
+        /// <param name="client">The client that contains the method's protocol methods.</param>
+        public LroOperationProvider(InputLongRunningServiceMethod method, ClientProvider client)
         {
             _method = method;
             _client = client;
-            _name = name;
             ResultType = method.Response.Type is null ? null : new CSharpType(typeof(BinaryData));
             _operation = new FieldProvider(FieldModifiers.Private | FieldModifiers.ReadOnly,
                 ResultType is null ? typeof(Operation) : new CSharpType(typeof(Operation<>), ResultType),
@@ -50,14 +54,88 @@ namespace Azure.Generator.Providers
         }
 
         internal CSharpType? ResultType { get; }
-        protected override string BuildName() => _name;
+
+        /// <summary>
+        /// Uses <c>{Method}Operation</c>, qualified with the client name when that name is used by an input model, enum or client,
+        /// or by another client's operation type for a method with the same name.
+        /// </summary>
+        protected override string BuildName()
+        {
+            var input = AzureClientGenerator.Instance.InputLibrary.InputNamespace;
+            var methodName = _method.Name.ToIdentifierName();
+            var name = $"{methodName}Operation";
+            if (!IsTypeName(input, name) && !HasOperationForMethod(input.Clients, methodName))
+            {
+                return name;
+            }
+            name = $"{_client.Name}{methodName}Operation";
+            for (int suffix = 2; IsTypeName(input, name); suffix++)
+            {
+                name = $"{_client.Name}{methodName}{suffix}Operation";
+            }
+            return name;
+        }
+
+        private static bool IsTypeName(InputNamespace input, string name)
+            => input.Models.Any(model => IsSameName(model.Name, name)) ||
+                input.Enums.Any(inputEnum => IsSameName(inputEnum.Name, name)) ||
+                IsClientName(input.Clients, name);
+
+        private static bool IsClientName(IReadOnlyList<InputClient> clients, string name)
+        {
+            foreach (var client in clients)
+            {
+                if (IsSameName(client.Name, name) || IsClientName(client.Children, name))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private bool HasOperationForMethod(IReadOnlyList<InputClient> clients, string methodName)
+        {
+            foreach (var client in clients)
+            {
+                foreach (var method in client.Methods)
+                {
+                    if (method != _method &&
+                        method is InputLongRunningServiceMethod lro && lro.LongRunningServiceMetadata.OperationIds.Count > 0 &&
+                        IsSameName(method.Name, methodName))
+                    {
+                        return true;
+                    }
+                }
+                if (HasOperationForMethod(client.Children, methodName))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool IsSameName(string inputName, string name)
+            => string.Equals(inputName.ToIdentifierName(), name, StringComparison.OrdinalIgnoreCase);
+
+        /// <inheritdoc/>
         protected override string BuildNamespace() => _client.Type.Namespace;
+
+        /// <inheritdoc/>
         protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{Name}.cs");
+
+        /// <inheritdoc/>
         protected override FormattableString BuildDescription() => $"Tracks the long-running {_method.Name} operation and exposes its selected operation ID.";
+
+        /// <inheritdoc/>
         protected override TypeSignatureModifiers BuildDeclarationModifiers() => TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial;
+
+        /// <inheritdoc/>
         protected override CSharpType BuildBaseType() => _operation.Type;
+
+        /// <inheritdoc/>
         protected override FieldProvider[] BuildFields() => [_operation, _getResponse];
 
+        /// <inheritdoc/>
         protected override ConstructorProvider[] BuildConstructors()
         {
             var operation = new ParameterProvider("operation", $"The underlying operation.", _operation.Type);
@@ -73,6 +151,7 @@ namespace Azure.Generator.Providers
             ];
         }
 
+        /// <inheritdoc/>
         protected override PropertyProvider[] BuildProperties()
         {
             var modifiers = MethodSignatureModifiers.Public | MethodSignatureModifiers.Override;
@@ -191,6 +270,7 @@ namespace Azure.Generator.Providers
             return new FuncExpression([operation.Declaration, monitor.Declaration], New.Instance(Type, operation, monitor));
         }
 
+        /// <inheritdoc/>
         protected override MethodProvider[] BuildMethods()
         {
             var cancellationToken = new ParameterProvider("cancellationToken", $"The cancellation token.", typeof(CancellationToken), Default);

@@ -93,7 +93,8 @@ namespace Azure.Generator.Tests.Visitors
             protected override MethodProvider[] BuildMethods() => _methods;
         }
 
-        private static (AzureOutputLibrary Output, ClientProvider Client, InputLongRunningServiceMethod Lro, InputLongRunningServiceMethod Ordinary) CreateOperationIdClient(bool hasResult)
+        private static (AzureOutputLibrary Output, ClientProvider Client, InputLongRunningServiceMethod Lro, InputLongRunningServiceMethod Ordinary) CreateOperationIdClient(
+            bool hasResult, Func<InputLongRunningServiceMethod, ClientProvider, LroOperationProvider?>? createLroOperationCore = null)
         {
             var id = InputFactory.Property("id", InputPrimitiveType.String, wireName: "jobId");
             var pathParameter = InputFactory.PathParameter("operationId", InputPrimitiveType.String, isRequired: true);
@@ -109,10 +110,34 @@ namespace Azure.Generator.Tests.Visitors
                 response: InputFactory.ServiceMethodResponse(response, null), longRunningServiceMetadata: metadata);
             var ordinary = InputFactory.LongRunningServiceMethod("ordinary", InputFactory.Operation("ordinary"));
             var inputClient = InputFactory.Client("TestClient", methods: [lro, ordinary]);
-            var generator = MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+            var generator = MockHelpers.LoadMockGenerator(clients: () => [inputClient], createLroOperationCore: createLroOperationCore);
             var output = (AzureOutputLibrary)generator.Object.OutputLibrary;
             new TestLroVisitor().InvokeVisitLibrary(output);
             return (output, output.TypeProviders.OfType<ClientProvider>().Single(), lro, ordinary);
+        }
+
+        [Test]
+        public void CreateLroOperationCoreCanSuppressCachedOperation()
+        {
+            var calls = new List<(InputLongRunningServiceMethod Method, ClientProvider Client)>();
+            var (output, client, lro, _) = CreateOperationIdClient(true, (requestedMethod, requestedClient) =>
+            {
+                calls.Add((requestedMethod, requestedClient));
+                return null;
+            });
+
+            Assert.IsEmpty(output.TypeProviders.OfType<LroOperationProvider>());
+            var protocolMethods = client.Methods.OfType<ScmMethodProvider>()
+                .Where(m => m.ServiceMethod == lro && m.Kind == ScmMethodKind.Protocol).ToList();
+            Assert.AreEqual(2, protocolMethods.Count);
+            foreach (var method in protocolMethods)
+            {
+                StringAssert.DoesNotContain("ProcessMessageWithMonitor", method.BodyStatements!.ToDisplayString());
+            }
+            // The output library and both protocol methods request the operation, but the null result is cached.
+            Assert.AreEqual(1, calls.Count);
+            Assert.AreSame(lro, calls[0].Method);
+            Assert.AreSame(client, calls[0].Client);
         }
 
         [TestCase(InputPathParameterStyle.Unknown, false, "/jobs{wireId}/status")]
@@ -197,24 +222,28 @@ namespace Azure.Generator.Tests.Visitors
             return operation;
         }
 
-        [Test]
-        public void OperationNamesAvoidExistingTypesAndOtherOperations()
+        [TestCase(false, "CancelOperation")]
+        [TestCase(true, "FirstClientCancel2Operation")]
+        public void OperationNamesAvoidExistingTypesAndOtherOperations(bool hasExistingModels, string expectedCancelName)
         {
             var id = InputFactory.Property("id", InputPrimitiveType.String);
             var metadata = new InputLongRunningServiceMetadata(1, InputFactory.OperationResponse(), null,
                 [new InputLroOperationIdPropertyMetadata(id, [id])]);
             var first = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"), longRunningServiceMetadata: metadata);
+            var cancel = InputFactory.LongRunningServiceMethod("cancel", InputFactory.Operation("cancel"), longRunningServiceMetadata: metadata);
             var second = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"), longRunningServiceMetadata: metadata);
-            var firstClient = InputFactory.Client("FirstClient", methods: [first]);
+            var firstClient = InputFactory.Client("FirstClient", methods: [first, cancel]);
             var secondClient = InputFactory.Client("SecondClient", methods: [second]);
-            var existing = InputFactory.Model("StartOperation");
-            MockHelpers.LoadMockGenerator(clients: () => [firstClient, secondClient], inputModels: () => [existing]);
+            InputModelType[] models = hasExistingModels
+                ? [InputFactory.Model("CancelOperation"), InputFactory.Model("FirstClientCancelOperation")]
+                : [];
+            MockHelpers.LoadMockGenerator(clients: () => [firstClient, secondClient], inputModels: () => models);
             var typeFactory = AzureClientGenerator.Instance.TypeFactory;
-            var firstOperation = typeFactory.CreateLroOperation(first, typeFactory.CreateClient(firstClient)!)!;
-            var secondOperation = typeFactory.CreateLroOperation(second, typeFactory.CreateClient(secondClient)!)!;
 
-            Assert.AreEqual("FirstClientStartOperation", firstOperation.Name);
-            Assert.AreEqual("SecondClientStartOperation", secondOperation.Name);
+            // Names don't depend on creation order: both "start" methods are qualified because of each other.
+            Assert.AreEqual("SecondClientStartOperation", typeFactory.CreateLroOperation(second, typeFactory.CreateClient(secondClient)!)!.Name);
+            Assert.AreEqual("FirstClientStartOperation", typeFactory.CreateLroOperation(first, typeFactory.CreateClient(firstClient)!)!.Name);
+            Assert.AreEqual(expectedCancelName, typeFactory.CreateLroOperation(cancel, typeFactory.CreateClient(firstClient)!)!.Name);
         }
 
         [TestCase(false)]

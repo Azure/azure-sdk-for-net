@@ -145,7 +145,8 @@ namespace Azure.Core
                 }
             }
 
-            // A reserved expansion ("{+id}") can span several segments; it starts at the first position the preceding route segments match.
+            // A reserved expansion ("{+id}") can span several segments; it starts at the first position where the preceding route
+            // segments and the value's literal prefix match.
             for (int first = expansion == '+' ? firstPossible : last; first <= last; first++)
             {
                 if (!PrecedingSegmentsMatch(before, segments, first))
@@ -153,13 +154,12 @@ namespace Azure.Core
                     continue;
                 }
                 string value = string.Join("/", segments, first, last - first + 1);
-                if (value.Length < leading.Length + trailing.Length ||
-                    !value.StartsWith(leading, StringComparison.Ordinal) ||
-                    !value.EndsWith(trailing, StringComparison.Ordinal))
+                if (value.Length >= leading.Length + trailing.Length &&
+                    value.StartsWith(leading, StringComparison.Ordinal) &&
+                    value.EndsWith(trailing, StringComparison.Ordinal))
                 {
-                    return null;
+                    return Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name);
                 }
-                return Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name);
             }
             return null;
         }

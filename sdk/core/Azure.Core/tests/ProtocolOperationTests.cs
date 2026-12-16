@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Azure.Core.Pipeline;
@@ -105,6 +107,19 @@ namespace Azure.Core.Tests
         [TestCase("/jobs{region}/{id}/status", "/jobs/abc/status", "abc")]
         [TestCase("/models/{modelId}/results/{id}", "/models/m1/results/abc", "abc")]
         [TestCase("/jobs/{region}{id}", "/jobs/westabc", "NOT_SET")]
+        // Route shapes and URI normalization.
+        [TestCase("/jobs/{jobId}/status/", "/jobs/abc/status/", "abc")]
+        [TestCase("jobs/{jobId}", "/base/jobs/abc", "abc")]
+        [TestCase("/jobs/{jobId}/copies/{jobId}", "/jobs/abc/copies/def", "abc")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/jobs/abc/status", "abc")]
+        [TestCase("/models/{modelId}:analyze/results/{id}", "/models/m1:analyze/results/abc", "abc")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/x/../abc/status", "abc")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/./status", "NOT_SET")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/%61bc/status", "abc")]
+        [TestCase("/jobs/{jobId}/status", "/Jobs/abc/status", "NOT_SET")]
+        // A reserved value starts at the first position where the preceding route segments match.
+        [TestCase("/files/{+path}/content", "/x/files/a/files/b/content", "a/files/b")]
+        [TestCase("/{+path}", "/a/b/c", "a/b/c")]
         public void OperationIdMatchesPollingRoute(string route, string path, string expected)
         {
             var parameter = route.Contains("jobId") ? "jobId" : route.Contains("{+path}") ? "path" : "id";
@@ -112,6 +127,100 @@ namespace Azure.Core.Tests
 
             Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
                 operation, monitor(), null, "Operation-Location", route, parameter));
+        }
+
+        [TestCaseSource(nameof(ExpandedRouteCases))]
+        public void OperationIdReadsExpandedPollingRoute(string route, string pollingUri, string expected)
+        {
+            var (operation, monitor, _) = Start("{}", "Operation-Location", pollingUri + "?api-version=1");
+
+            Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
+                operation, monitor(), null, "Operation-Location", route, "jobId"));
+        }
+
+        // Polling URIs built by RFC 6570 expansion of the selected parameter, which GetOperationId must read back.
+        private static IEnumerable<TestCaseData> ExpandedRouteCases()
+        {
+            // "@" marks the selected parameter; other placeholders are filled with fixed values.
+            string[] shapes = ["/jobs/@", "/jobs/@/status", "/@", "/jobs@/status", "/jobs/job-@.json", "/models/{modelId}/jobs/@/results/{resultId}"];
+            string[] prefixes = ["", "/language", "/base/v1/x"];
+            string[] values =
+            [
+                "abc", "a b", "a/b", "a;b", "a.b", "a=b", "a%b", "a+b", "a:b@c", "a,b&c", "(a)!*$'", "_~-.", "a?b", "a#b",
+                "\u00FC\u00E9", "\U0001F600", string.Concat(Enumerable.Repeat("seg/", 50)) + "end"
+            ];
+            foreach (string expansion in new[] { "", "+", ".", "/", ";" })
+            {
+                foreach (string shape in shapes)
+                {
+                    foreach (string prefix in prefixes)
+                    {
+                        // Nothing separates the endpoint's segments from a reserved value at the route root.
+                        if (expansion == "+" && shape == "/@" && prefix.Length > 0)
+                        {
+                            continue;
+                        }
+                        foreach (string value in values)
+                        {
+                            // A reserved expansion leaves '?' and '#' unencoded, so they end the path.
+                            if (expansion == "+" && (value.Contains("?") || value.Contains("#")))
+                            {
+                                continue;
+                            }
+                            string route = shape.Replace("@", "{" + expansion + "jobId}");
+                            string path = shape.Replace("{modelId}", "m1").Replace("{resultId}", "r1").Replace("@", Expand(expansion, "jobId", value));
+                            yield return new TestCaseData(route, "https://test" + prefix + path, value)
+                                .SetArgDisplayNames(route, prefix, value.Length > 20 ? "long" : value);
+                        }
+                    }
+                }
+            }
+        }
+
+        private static string Expand(string expansion, string name, string value)
+        {
+            string encoded = Encode(value, allowReserved: expansion == "+");
+            return expansion switch
+            {
+                "." or "/" => expansion + encoded,
+                ";" => value.Length == 0 ? ";" + name : ";" + name + "=" + encoded,
+                _ => encoded
+            };
+        }
+
+        private static string Encode(string value, bool allowReserved)
+        {
+            var builder = new StringBuilder();
+            foreach (byte b in Encoding.UTF8.GetBytes(value))
+            {
+                char c = (char)b;
+                bool unreserved = b < 0x80 && (char.IsLetterOrDigit(c) || "-._~".IndexOf(c) >= 0);
+                bool reserved = b < 0x80 && ":/?#[]@!$&'()*+,;=".IndexOf(c) >= 0;
+                builder.Append(unreserved || (allowReserved && reserved) ? c.ToString() : "%" + b.ToString("X2"));
+            }
+            return builder.ToString();
+        }
+
+        [Test]
+        public void OperationIdNeverThrowsForMalformedRoutesOrPaths()
+        {
+            string[] routes =
+            [
+                "", "/", "{", "}", "{jobId", "jobId}", "{{jobId}}", "{jobId}", "/{jobId}{jobId}", "/jobs/{jobId}/{jobId}", "{+jobId}", "{.jobId}",
+                "{/jobId}", "{;jobId}", "{#jobId}", "?{jobId}", "/jobs/{jobId}?x={y}", "//{jobId}//", "/a/b/c/d/e/f/{+jobId}/g", "/{jobId}.{jobId}"
+            ];
+            string[] paths = ["/", "//", "///", "/jobs", "/jobs/", "/a/b/c", "/jobs/abc/status", "/;jobId", "/.x", "/%", "/%2", "/%zz", "/" + new string('/', 50)];
+            foreach (string route in routes)
+            {
+                foreach (string path in paths)
+                {
+                    var (operation, monitor, _) = Start("{}", "Operation-Location", "https://test" + path);
+                    string id = null;
+                    Assert.DoesNotThrow(() => id = ProtocolOperationHelpers.GetOperationId(
+                        operation, monitor(), null, "Operation-Location", route, "jobId"), $"{route} {path}");
+                    Assert.IsNotNull(id, $"{route} {path}");
+                }
+            }
         }
 
         [Test]

@@ -13,7 +13,6 @@ using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
-using Microsoft.TypeSpec.Generator.Input.Extensions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.Statements;
@@ -82,8 +81,7 @@ namespace Azure.Generator
             => client.Methods.Any(method => method.Response.Type is InputStreamingType)
                 || client.Children.Any(HasStreamingOperation);
 
-        private Dictionary<(InputLongRunningServiceMethod Method, ClientProvider Client), LroOperationProvider>? _lroOperationCache;
-        private HashSet<string>? _lroOperationNames;
+        private Dictionary<LroOperationCacheKey, LroOperationProvider?> LroOperationCache { get; } = [];
 
         /// <summary>
         /// Creates the internal operation type that the protocol method of <paramref name="method"/> returns so that
@@ -91,39 +89,45 @@ namespace Azure.Generator
         /// </summary>
         internal LroOperationProvider? CreateLroOperation(InputServiceMethod method, ClientProvider client)
         {
+            // Checked before the overridable CreateLroOperationCore so all generators share it.
             if (method is not InputLongRunningServiceMethod lro || lro.LongRunningServiceMetadata.OperationIds.Count == 0)
             {
                 return null;
             }
-            _lroOperationCache ??= [];
-            if (!_lroOperationCache.TryGetValue((lro, client), out var operation))
+
+            var cacheKey = new LroOperationCacheKey(lro, client);
+            if (LroOperationCache.TryGetValue(cacheKey, out var operation))
             {
-                operation = new LroOperationProvider(lro, client, CreateLroOperationName(lro, client));
-                _lroOperationCache.Add((lro, client), operation);
+                return operation;
             }
+
+            operation = CreateLroOperationCore(lro, client);
+            LroOperationCache.Add(cacheKey, operation);
             return operation;
         }
 
-        // Uses "{Method}Operation", qualified with the client name when that collides with an input model, enum, client or another operation type.
-        private string CreateLroOperationName(InputLongRunningServiceMethod method, ClientProvider client)
+        /// <summary>
+        /// Factory method for creating the <see cref="LroOperationProvider"/> of a long-running method that selects an operation ID.
+        /// </summary>
+        /// <param name="method">The long-running service method.</param>
+        /// <param name="client">The client that contains the method's protocol methods.</param>
+        /// <returns>An instance of <see cref="LroOperationProvider"/>, or null to return the protocol operation without an operation ID.</returns>
+        protected virtual LroOperationProvider? CreateLroOperationCore(InputLongRunningServiceMethod method, ClientProvider client)
+            => new LroOperationProvider(method, client);
+
+        private readonly struct LroOperationCacheKey : IEquatable<LroOperationCacheKey>
         {
-            if (_lroOperationNames is null)
+            public InputLongRunningServiceMethod Method { get; }
+            public ClientProvider Client { get; }
+            public LroOperationCacheKey(InputLongRunningServiceMethod method, ClientProvider client)
             {
-                var input = AzureClientGenerator.Instance.InputLibrary.InputNamespace;
-                _lroOperationNames = new HashSet<string>(
-                    input.Models.Select(m => m.Name).Concat(input.Enums.Select(e => e.Name)).Concat(input.Clients.Select(c => c.Name))
-                        .Select(name => name.ToIdentifierName()),
-                    StringComparer.OrdinalIgnoreCase);
+                Method = method;
+                Client = client;
             }
 
-            var methodName = method.Name.ToIdentifierName();
-            var name = $"{methodName}Operation";
-            for (int suffix = 1; _lroOperationNames.Contains(name); suffix++)
-            {
-                name = suffix == 1 ? $"{client.Name}{methodName}Operation" : $"{client.Name}{methodName}{suffix}Operation";
-            }
-            _lroOperationNames.Add(name);
-            return name;
+            public bool Equals(LroOperationCacheKey other) => Method == other.Method && Client == other.Client;
+            public override bool Equals(object? obj) => obj is LroOperationCacheKey other && Equals(other);
+            public override int GetHashCode() => HashCode.Combine(Method, Client);
         }
 
         /// <inheritdoc/>
