@@ -249,7 +249,7 @@ namespace Azure.Generator.Tests.Visitors
 
         // Options that can't carry model proxies keep the IXmlSerializable serialization; options that may carry proxies fall
         // through to the IPersistableModel case, which writes the model through ModelReaderWriter and copies its XML. The
-        // visitor adds ShouldWriteThroughProxy next to ShouldReadThroughProxy, which makes the same decision for reads.
+        // visitor also adds ShouldWriteThroughProxy, which makes for writes the decision ShouldReadThroughProxy makes for reads.
         [Test]
         public void UpdatesModelSerializationExtensionsForModelProxies()
         {

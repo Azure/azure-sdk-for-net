@@ -51,7 +51,7 @@ namespace Azure.Generator.Visitors
     {
         private const string IXmlSerializableWriteMethodName = nameof(IXmlSerializable.Write);
         private const string WriteMethodName = "WriteXml";
-        private const string WriteObjectValueMethodName = AzureModelSerializationExtensionsSnippets.WriteObjectValueMethodName;
+        private const string WriteObjectValueMethodName = "WriteObjectValue";
         private const string ToRequestContentMethodName = "ToRequestContent";
         private const string NameHintParameterName = "nameHint";
         private const string FromEnumerableMethodName = "FromEnumerable";
@@ -244,29 +244,7 @@ namespace Azure.Generator.Visitors
                 .And(options.NotEqual(ModelReaderWriterOptionsSnippets.JsonFormatProperty))
                 .And(options.NotEqual(ModelReaderWriterOptionsSnippets.XmlFormatProperty));
             var shouldWriteThroughProxy = new MethodProvider(signature, Return(mayHaveProxies), type, XmlDocProvider.Empty);
-
-            // Place it next to ShouldReadThroughProxy.
-            var methods = new List<MethodProvider>(type.Methods.Count + 1);
-            bool added = false;
-            foreach (var method in type.Methods)
-            {
-                if (method.Signature.Name == AzureModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName)
-                {
-                    return;
-                }
-
-                methods.Add(method);
-                if (!added && method.Signature.Name == AzureModelSerializationExtensionsSnippets.ShouldReadThroughProxyMethodName)
-                {
-                    methods.Add(shouldWriteThroughProxy);
-                    added = true;
-                }
-            }
-            if (!added)
-            {
-                methods.Add(shouldWriteThroughProxy);
-            }
-            type.Update(methods: methods);
+            type.Update(methods: [.. type.Methods, shouldWriteThroughProxy]);
         }
 
         private static void UpdateFromEnumerableMethod(TypeProvider type)
@@ -329,7 +307,7 @@ namespace Azure.Generator.Visitors
                 content.As<XmlWriterContent>().XmlWriter().WriteStartElement(rootNameHintParameter!),
                 new ForEachStatement("item", enumerableParameter!.As(enumerableParameter!.Type), out var itemVariable)
                 {
-                    content.As<XmlWriterContent>().XmlWriter().WriteObjectValue(itemVariable, writeOptions, childNameHintParameter!)
+                    content.As<XmlWriterContent>().XmlWriter().WriteObjectValue(itemVariable.As(itemVariable.Type), writeOptions, childNameHintParameter!)
                 },
                 content.As<XmlWriterContent>().XmlWriter().WriteEndElement(),
                 Return(content)

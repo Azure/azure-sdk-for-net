@@ -361,11 +361,6 @@ namespace Samples
             return ((((options != WireOptions) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Json)) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Xml)) && context.TryGetTypeBuilder(typeof(T), out _));
         }
 
-        public static bool ShouldWriteThroughProxy(this global::System.ClientModel.Primitives.ModelReaderWriterOptions options)
-        {
-            return (((options != global::Samples.ModelSerializationExtensions.WireOptions) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Json)) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Xml));
-        }
-
         public static global::System.ClientModel.Primitives.ModelReaderWriterOptions ToWireOptions(this global::Azure.Core.ClientOptions clientOptions)
         {
 #pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -449,9 +444,10 @@ namespace Samples
                             }
                             else
                             {
+                                string elementPrefix = reader.Prefix;
                                 while (reader.MoveToNextAttribute())
                                 {
-                                    if ((reader.NamespaceURI != global::System.Xml.Linq.XNamespace.Xmlns.NamespaceName))
+                                    if (((reader.NamespaceURI != global::System.Xml.Linq.XNamespace.Xmlns.NamespaceName) || ((reader.Prefix == "xmlns") && (reader.LocalName != elementPrefix))))
                                     {
                                         writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
                                     }
@@ -476,6 +472,11 @@ namespace Samples
                 default:
                     throw new global::System.NotSupportedException($"Not supported type {typeof(T)}");
             }
+        }
+
+        public static bool ShouldWriteThroughProxy(this global::System.ClientModel.Primitives.ModelReaderWriterOptions options)
+        {
+            return (((options != global::Samples.ModelSerializationExtensions.WireOptions) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Json)) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Xml));
         }
     }
 }

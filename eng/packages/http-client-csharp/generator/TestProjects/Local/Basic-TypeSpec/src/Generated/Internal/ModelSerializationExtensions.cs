@@ -361,11 +361,6 @@ namespace BasicTypeSpec
             return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && context.TryGetTypeBuilder(typeof(T), out _);
         }
 
-        public static bool ShouldWriteThroughProxy(this ModelReaderWriterOptions options)
-        {
-            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
-        }
-
         public static ModelReaderWriterOptions ToWireOptions(this ClientOptions clientOptions)
         {
 #pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -550,9 +545,10 @@ namespace BasicTypeSpec
                             }
                             else
                             {
+                                string elementPrefix = reader.Prefix;
                                 while (reader.MoveToNextAttribute())
                                 {
-                                    if (reader.NamespaceURI != XNamespace.Xmlns.NamespaceName)
+                                    if (reader.NamespaceURI != XNamespace.Xmlns.NamespaceName || reader.Prefix == "xmlns" && reader.LocalName != elementPrefix)
                                     {
                                         writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
                                     }
@@ -577,6 +573,11 @@ namespace BasicTypeSpec
                 default:
                     throw new NotSupportedException($"Not supported type {typeof(T)}");
             }
+        }
+
+        public static bool ShouldWriteThroughProxy(this ModelReaderWriterOptions options)
+        {
+            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
         }
     }
 }
