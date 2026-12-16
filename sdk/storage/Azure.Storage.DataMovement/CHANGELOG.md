@@ -1,6 +1,6 @@
 # Release History
 
-## 12.4.0 (2026-12-07)
+## 12.4.0 (2027-01-05)
 
 ### Bugs Fixed
 - Fixed bug where `StorageResourceCreationMode.SkipIfExists` failed on existing destination directories during container transfers. Existing directories are now skipped without error.
