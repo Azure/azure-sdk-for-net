@@ -263,6 +263,13 @@ entries that no longer match a real diff accumulate silently and nothing will fl
      tests it reruns
   3. **Schema** — every new setting appears in the package's `ConfigurationSchema.json` with its
      bound name, type, and allowed values
+- <a name="client-configuration-removal" href="#client-configuration-removal">§</a> **A broken configuration path gets fixed, not hidden** 🔴. Making the `*ClientSettings` type, its
+  settings constructor, or its host extensions non-public or suppressed, or keeping
+  `ConfigurationSchema.json` out of the package, removes the configuration and DI equivalent of the
+  code constructors that [client-configuration-parity](#client-configuration-parity) requires.
+  Replace a suppressed generated settings constructor with a public hand-written one, with the
+  configuration tests that rule asks for. `*ClientBuilderExtensions` don't substitute for it
+  ([client-settings](#client-settings))
 
 ## Naming — Review-Only
 
@@ -810,3 +817,8 @@ or in-repo path. Entries that map to no service directory are owned by `sdk/core
   report's "Not looked up" list or a comment on the pull request; a skip with no such record makes
   a partial review look complete 🔴. A rule that reads the input and finds nothing to report is
   not a skip.
+- <a name="skill-package-decision-entries" href="#skill-package-decision-entries">§</a> **A `package-decisions.md` entry states what to check, its severity, the fix, a public
+  source, and when to remove it** 🟡. An entry without a check reviewers can apply goes unenforced,
+  and one without a removal condition outlives its reason. This repository is public: cite a pull
+  request, issue, or APIView review, and summarize a decision reached in a meeting or chat rather
+  than quoting it.

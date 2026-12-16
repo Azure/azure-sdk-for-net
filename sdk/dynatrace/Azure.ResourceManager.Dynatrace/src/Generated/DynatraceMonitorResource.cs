@@ -719,7 +719,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new DynatraceOneAgentEnabledAppServiceInfoAsyncCollectionResultOfT(
+            return new Monitors.GetAppServicesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -757,7 +757,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new DynatraceOneAgentEnabledAppServiceInfoCollectionResultOfT(
+            return new Monitors.GetAppServicesCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -795,7 +795,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new DynatraceMonitorVmInfoAsyncCollectionResultOfT(
+            return new Monitors.GetHostsAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -833,7 +833,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new DynatraceMonitorVmInfoCollectionResultOfT(
+            return new Monitors.GetHostsCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -875,7 +875,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new LinkableEnvironmentResultAsyncCollectionResultOfT(
+            return new Monitors.GetLinkableEnvironmentsAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -918,7 +918,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new LinkableEnvironmentResultCollectionResultOfT(
+            return new Monitors.GetLinkableEnvironmentsCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -958,7 +958,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new DynatraceMonitoredResourceDetailsAsyncCollectionResultOfT(
+            return new Monitors.GetMonitoredResourcesAsyncCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -998,7 +998,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new DynatraceMonitoredResourceDetailsCollectionResultOfT(
+            return new Monitors.GetMonitoredResourcesCollectionResultOfT(
                 _monitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

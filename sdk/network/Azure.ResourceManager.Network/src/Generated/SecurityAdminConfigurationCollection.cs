@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityAdminConfigurationData, SecurityAdminConfigurationResource>(new SecurityAdminConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityAdminConfigurationData, SecurityAdminConfigurationResource>(new SecurityAdminConfigurations.GetAllAsyncCollectionResultOfT(
                 _securityAdminConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityAdminConfigurationData, SecurityAdminConfigurationResource>(new SecurityAdminConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<SecurityAdminConfigurationData, SecurityAdminConfigurationResource>(new SecurityAdminConfigurations.GetAllCollectionResultOfT(
                 _securityAdminConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

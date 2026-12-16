@@ -34,7 +34,7 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Kind. </summary>
-        internal ProjectsAgentKind Kind { get; set; }
+        /// <summary> Gets the Kind. </summary>
+        public ProjectsAgentKind Kind { get; internal set; }
     }
 }

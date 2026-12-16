@@ -74,6 +74,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> The requested deadline for the operation. </summary>
         public DateTimeOffset? DeadlineOn { get; }
 
+        /// <summary> Specifies whether the deadline time indicates the time at which the operation should start or should be complete. </summary>
+        public BulkActionDeadlineKind? DeadlineKind { get; }
+
         /// <summary> The current state of the operation. </summary>
         public BulkActionOperationState? State { get; }
 

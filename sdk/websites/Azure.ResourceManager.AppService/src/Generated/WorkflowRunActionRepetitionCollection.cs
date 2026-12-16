@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkflowRunActionRepetitionDefinitionData, WorkflowRunActionRepetitionResource>(new WorkflowRunActionRepetitionDefinitionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkflowRunActionRepetitionDefinitionData, WorkflowRunActionRepetitionResource>(new WorkflowRunActionRepetitionDefinitions.GetAllAsyncCollectionResultOfT(
                 _workflowRunActionRepetitionDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkflowRunActionRepetitionDefinitionData, WorkflowRunActionRepetitionResource>(new WorkflowRunActionRepetitionDefinitionDataCollectionResultOfT(
+            return new PageableWrapper<WorkflowRunActionRepetitionDefinitionData, WorkflowRunActionRepetitionResource>(new WorkflowRunActionRepetitionDefinitions.GetAllCollectionResultOfT(
                 _workflowRunActionRepetitionDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

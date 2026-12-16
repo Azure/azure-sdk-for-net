@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.PrivateDns
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkLinkData, VirtualNetworkLinkResource>(new VirtualNetworkLinkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualNetworkLinkData, VirtualNetworkLinkResource>(new VirtualNetworkLinks.GetAllAsyncCollectionResultOfT(
                 _virtualNetworkLinksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.PrivateDns
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkLinkData, VirtualNetworkLinkResource>(new VirtualNetworkLinkDataCollectionResultOfT(
+            return new PageableWrapper<VirtualNetworkLinkData, VirtualNetworkLinkResource>(new VirtualNetworkLinks.GetAllCollectionResultOfT(
                 _virtualNetworkLinksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

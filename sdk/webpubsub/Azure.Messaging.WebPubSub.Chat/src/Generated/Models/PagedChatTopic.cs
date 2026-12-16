@@ -19,7 +19,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Initializes a new instance of <see cref="PagedChatTopic"/>. </summary>
         /// <param name="value"> The ChatTopic items on this page. </param>
-        internal PagedChatTopic(IEnumerable<ChatTopic> value)
+        internal PagedChatTopic(IEnumerable<WebPubSubChatTopic> value)
         {
             Value = value.ToList();
         }
@@ -28,7 +28,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="value"> The ChatTopic items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedChatTopic(IList<ChatTopic> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedChatTopic(IList<WebPubSubChatTopic> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         }
 
         /// <summary> The ChatTopic items on this page. </summary>
-        public IList<ChatTopic> Value { get; }
+        public IList<WebPubSubChatTopic> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

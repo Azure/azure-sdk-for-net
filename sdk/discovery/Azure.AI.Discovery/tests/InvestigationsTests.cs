@@ -43,7 +43,7 @@ namespace Azure.AI.Discovery.Tests
         public async Task ListInvestigations()
         {
             DiscoveryInvestigationsClient client = CreateInvestigationsClient();
-            PagedInvestigation page = await client.GetAllAsync(Project);
+            PagedDiscoveryInvestigation page = await client.GetAllAsync(Project);
 
             Assert.That(page.Value, Is.Not.Null);
             Assert.That(page.Value.Count, Is.GreaterThan(0));

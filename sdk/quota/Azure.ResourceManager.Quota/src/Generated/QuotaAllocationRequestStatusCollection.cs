@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<QuotaAllocationRequestStatusData, QuotaAllocationRequestStatusResource>(new QuotaAllocationRequestStatusDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<QuotaAllocationRequestStatusData, QuotaAllocationRequestStatusResource>(new QuotaAllocationRequestStatuses.GetAllAsyncCollectionResultOfT(
                 _quotaAllocationRequestStatusesRestClient,
                 Id.Parent.Name,
                 Guid.Parse(Id.Name),
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<QuotaAllocationRequestStatusData, QuotaAllocationRequestStatusResource>(new QuotaAllocationRequestStatusDataCollectionResultOfT(
+            return new PageableWrapper<QuotaAllocationRequestStatusData, QuotaAllocationRequestStatusResource>(new QuotaAllocationRequestStatuses.GetAllCollectionResultOfT(
                 _quotaAllocationRequestStatusesRestClient,
                 Id.Parent.Name,
                 Guid.Parse(Id.Name),

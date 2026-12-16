@@ -76,7 +76,7 @@ namespace Azure.AI.Projects
         public DataGenerationJobConfiguration GenerationConfiguration { get; }
 
         /// <summary> The scenario of the data generation job. Either for fine-tuning or evaluation. </summary>
-        internal DataGenerationJobScenario Scenario { get; set; }
+        public DataGenerationJobScenario Scenario { get; internal set; }
 
         /// <summary> The timestamp when the job was created, represented in Unix time (seconds since January 1, 1970). </summary>
         public DateTimeOffset CreatedAt { get; }

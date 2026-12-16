@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroups.GetAllAsyncCollectionResultOfT(
                 _failoverGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroupDataCollectionResultOfT(
+            return new PageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroups.GetAllCollectionResultOfT(
                 _failoverGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

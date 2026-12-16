@@ -1070,7 +1070,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifactListOverviewAsyncCollectionResultOfT(
+            return new ProxyArtifact.GetProxyArtifactsAsyncCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1109,7 +1109,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifactListOverviewCollectionResultOfT(
+            return new ProxyArtifact.GetProxyArtifactsCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1153,7 +1153,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifactVersionsListOverviewAsyncCollectionResultOfT(
+            return new ProxyArtifact.GetProxyArtifactVersionsAsyncCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1198,7 +1198,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new ProxyArtifactVersionsListOverviewCollectionResultOfT(
+            return new ProxyArtifact.GetProxyArtifactVersionsCollectionResultOfT(
                 _proxyArtifactRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

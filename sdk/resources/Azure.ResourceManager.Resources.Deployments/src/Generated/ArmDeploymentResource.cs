@@ -506,7 +506,7 @@ namespace Azure.ResourceManager.Resources.Deployments
             {
                 CancellationToken = cancellationToken
             };
-            return new ArmDeploymentOperationAsyncCollectionResultOfT(
+            return new ArmDeployments.GetDeploymentOperationsAsyncCollectionResultOfT(
                 _armDeploymentsRestClient,
                 Id.Parent.ToString(),
                 Id.Name,
@@ -545,7 +545,7 @@ namespace Azure.ResourceManager.Resources.Deployments
             {
                 CancellationToken = cancellationToken
             };
-            return new ArmDeploymentOperationCollectionResultOfT(
+            return new ArmDeployments.GetDeploymentOperationsCollectionResultOfT(
                 _armDeploymentsRestClient,
                 Id.Parent.ToString(),
                 Id.Name,

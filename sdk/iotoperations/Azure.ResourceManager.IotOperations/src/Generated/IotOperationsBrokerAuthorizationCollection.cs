@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotOperationsBrokerAuthorizationData, IotOperationsBrokerAuthorizationResource>(new IotOperationsBrokerAuthorizationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IotOperationsBrokerAuthorizationData, IotOperationsBrokerAuthorizationResource>(new BrokerAuthorization.GetByResourceGroupAsyncCollectionResultOfT(
                 _brokerAuthorizationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotOperationsBrokerAuthorizationData, IotOperationsBrokerAuthorizationResource>(new IotOperationsBrokerAuthorizationDataCollectionResultOfT(
+            return new PageableWrapper<IotOperationsBrokerAuthorizationData, IotOperationsBrokerAuthorizationResource>(new BrokerAuthorization.GetByResourceGroupCollectionResultOfT(
                 _brokerAuthorizationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
