@@ -303,7 +303,9 @@ function Export-PrReReviewInput {
             previousPath = $file.previous_filename
             readFiles = $readFiles.ToArray()
         })
-        $markers.Add([ordered]@{ path = [string]$file.filename; marker = $marker; chunks = $chunks.ToArray() })
+        $markerEntry = [ordered]@{ path = [string]$file.filename; marker = $marker; chunks = $chunks.ToArray() }
+        if ($olderListing) { $markerEntry.optional = $true }
+        $markers.Add($markerEntry)
     }
 
     # The read set's size comes before the file list so that a partial read of files.json shows it.
