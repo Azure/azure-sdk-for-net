@@ -4,12 +4,16 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
+using System.Text.Json;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    // Preserve the 1.21.0 GA null-accepting constructor signature that the TypeSpec generator now guards with Argument.AssertNotNull.
+    // Preserve the 1.21.0 GA null-accepting constructor signature that the TypeSpec generator now guards with Argument.AssertNotNull,
+    // and guard KeyVaultUri serialization so null values do not throw NullReferenceException.
     [CodeGenSuppress("NetAppSecretPasswordKeyVaultPatchProperties", typeof(Uri), typeof(string))]
+    [CodeGenSerialization(nameof(KeyVaultUri), SerializationValueHook = nameof(SerializeKeyVaultUriValue))]
     public partial class NetAppSecretPasswordKeyVaultPatchProperties
     {
         // Preserve 1.21.0 GA null-accepting initialization behavior.
@@ -20,6 +24,19 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             KeyVaultUri = keyVaultUri;
             SecretName = secretName;
+        }
+
+        // Write JSON null when KeyVaultUri is null instead of dereferencing KeyVaultUri.AbsoluteUri.
+        private void SerializeKeyVaultUriValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            if (KeyVaultUri is null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStringValue(KeyVaultUri.AbsoluteUri);
+            }
         }
     }
 }

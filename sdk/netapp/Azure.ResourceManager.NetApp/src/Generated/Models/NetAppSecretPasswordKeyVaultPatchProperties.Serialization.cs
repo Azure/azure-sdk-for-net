@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 throw new FormatException($"The model {nameof(NetAppSecretPasswordKeyVaultPatchProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("keyVaultUri"u8);
-            writer.WriteStringValue(KeyVaultUri.AbsoluteUri);
+            SerializeKeyVaultUriValue(writer, options);
             writer.WritePropertyName("secretName"u8);
             writer.WriteStringValue(SecretName);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
