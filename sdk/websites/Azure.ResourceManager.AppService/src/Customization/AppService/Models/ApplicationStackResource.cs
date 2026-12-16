@@ -7,14 +7,14 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    [CodeGenSuppress("Name")]
     public partial class ApplicationStackResource
     {
         // ApplicationStackResource inherits ResourceData (which defines Name) and flattens
-        // ApplicationStack (whose Name property is preserved for GA 1.5.0 compatibility).
-        // Suppress the flattened Name property to avoid CS0108 hiding ResourceData.Name and
-        // expose the GA 1.5.0 StackName property forwarding to Properties.Name.
+        // ApplicationStack (whose Name property must remain ApplicationStack.Name for GA 1.5.0 compatibility,
+        // so @@clientName(ApplicationStack.name, "StackName", "csharp") cannot be used).
+        // Rename the flattened Name property to StackName via [CodeGenMember] to avoid CS0108 hiding ResourceData.Name.
         /// <summary> Application stack name. </summary>
+        [CodeGenMember("Name")]
         [WirePath("properties.name")]
         public string StackName
         {

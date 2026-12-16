@@ -119,8 +119,8 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        // Suppressing TriggersConcurrentHttpPerInstanceConcurrency on FunctionAppScaleAndConcurrency leaves the
-        // generated factory parameter named triggersConcurrentHttpPerInstanceConcurrency. Align the new 1.6.0
+        // Renaming TriggersConcurrentHttpPerInstanceConcurrency on FunctionAppScaleAndConcurrency via [CodeGenMember]
+        // leaves the generated factory parameter named triggersConcurrentHttpPerInstanceConcurrency. Align the new 1.6.0
         // factory parameter name with the GA 1.5.0 ConcurrentHttpPerInstanceConcurrency property.
         /// <param name="alwaysReady"> 'Always Ready' configuration for the function app. </param>
         /// <param name="functionAppMaximumInstanceCount"> The maximum number of on demand instances per function group. </param>
@@ -263,7 +263,7 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        // Suppressing the flattened Name property on ApplicationStackResource causes the generated
+        // Renaming the flattened Name property on ApplicationStackResource via [CodeGenMember] causes the generated
         // factory method to drop stackName (passing default to ApplicationStack). Hand-write the
         // factory overload so stackName participates in the properties null check and populates
         // ApplicationStack.Name (exposed via ApplicationStackResource.StackName) as in GA 1.5.0.

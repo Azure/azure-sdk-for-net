@@ -557,7 +557,8 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 Assert.AreEqual("mutated-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
             }
 
-            // AppCertificatePatch wire ("W") and JSON ("J") serialization round-trip and deserialization
+            // AppCertificatePatch honors @visibility(Lifecycle.Read) on password: wire ("W") omits password (matching GA 1.5.0),
+            // while JSON ("J") round-trips password and deserialization populates Password.
             var certPatch = new AppCertificatePatch
             {
                 PfxBlob = pfxBytes,
@@ -566,7 +567,8 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             BinaryData wirePatch = ModelReaderWriter.Write(certPatch, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
             using (JsonDocument doc = JsonDocument.Parse(wirePatch))
             {
-                Assert.AreEqual("patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
+                Assert.IsFalse(doc.RootElement.GetProperty("properties").TryGetProperty("password", out _));
+                Assert.IsTrue(doc.RootElement.GetProperty("properties").TryGetProperty("pfxBlob", out _));
             }
 
             BinaryData patchJson = ModelReaderWriter.Write(certPatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
@@ -575,7 +577,7 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 Assert.AreEqual("patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
             }
 
-            AppCertificatePatch roundTrippedPatch = ModelReaderWriter.Read<AppCertificatePatch>(wirePatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            AppCertificatePatch roundTrippedPatch = ModelReaderWriter.Read<AppCertificatePatch>(patchJson, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
             Assert.AreEqual("patch-password", roundTrippedPatch.Password);
             CollectionAssert.AreEqual(pfxBytes, roundTrippedPatch.PfxBlob);
 
@@ -603,8 +605,8 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 password: "initial-patch-password");
             Assert.AreEqual("initial-patch-password", factoryPatch.Password);
             factoryPatch.Password = "mutated-patch-password";
-            BinaryData mutatedWirePatch = ModelReaderWriter.Write(factoryPatch, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
-            using (JsonDocument doc = JsonDocument.Parse(mutatedWirePatch))
+            BinaryData mutatedPatchJson = ModelReaderWriter.Write(factoryPatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(mutatedPatchJson))
             {
                 Assert.AreEqual("mutated-patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
             }

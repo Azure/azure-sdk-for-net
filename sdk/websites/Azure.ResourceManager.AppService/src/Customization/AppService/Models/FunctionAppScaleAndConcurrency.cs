@@ -10,9 +10,6 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    // Suppress the redundant generated TriggersConcurrentHttpPerInstanceConcurrency property so only the GA 1.5.0
-    // ConcurrentHttpPerInstanceConcurrency property is exposed for the triggers.http.perInstanceConcurrency wire path.
-    [CodeGenSuppress("TriggersConcurrentHttpPerInstanceConcurrency")]
     public partial class FunctionAppScaleAndConcurrency
     {
         /// <summary> The maximum number of instances for the function app. </summary>
@@ -48,9 +45,9 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         // GA 1.5.0 exposed this triggers.http.perInstanceConcurrency value directly as ConcurrentHttpPerInstanceConcurrency.
-        // The generator auto-prefixes flattened paths with the parent property name, producing TriggersConcurrentHttpPerInstanceConcurrency,
-        // which is suppressed above; serialization accesses Triggers directly.
+        // Rename the generated flattened property TriggersConcurrentHttpPerInstanceConcurrency via [CodeGenMember] so only the GA property name is exposed.
         /// <summary> The maximum number of concurrent HTTP trigger invocations per instance. </summary>
+        [CodeGenMember("TriggersConcurrentHttpPerInstanceConcurrency")]
         [WirePath("triggers.http.perInstanceConcurrency")]
         public int? ConcurrentHttpPerInstanceConcurrency
         {
