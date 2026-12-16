@@ -104,7 +104,9 @@ public partial class CosmosContainer
     private async Task<T> WithFeedContainerAsync<T>(Func<NativeCosmosClient, nint, Task<T>> run, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        using IDisposable lease = Database.Client.AcquireLease(out var native);
+        using var lease = await Database.Client.AcquireLeaseAsync(token).ConfigureAwait(false);
+        var native = lease.Native;
+        token.ThrowIfCancellationRequested();
         nint container = await native.ResolveFeedContainerAsync(Database.Id, Id).ConfigureAwait(false);
         try
         {

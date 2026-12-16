@@ -178,7 +178,7 @@ public class DiagnosticsParityTests
         CosmosClient client = null;
         CosmosOperationDiagnostic observed = null;
         int calls = 0;
-        client = await CosmosClient.CreateAsync(new Uri(endpoint), new AzureKeyCredential(key), new CosmosClientOptions
+        client = new CosmosClient(new Uri(endpoint), new AzureKeyCredential(key), new CosmosClientOptions
         {
             DiagnosticsVerbosity = CosmosDiagnosticsVerbosity.Detailed,
             DiagnosticsHandler = d => { client.Dispose(); observed = d; Interlocked.Increment(ref calls); },

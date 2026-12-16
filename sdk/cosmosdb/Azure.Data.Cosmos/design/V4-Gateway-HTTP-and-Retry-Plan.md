@@ -1,0 +1,42 @@
+# Cosmos V4: Gateway HTTP and retry ownership
+
+**Status:** Proposed follow-up to [PR #64393, HTTP pipeline review](https://github.com/Azure/azure-sdk-for-net/pull/64393#discussion_r4621797522), 2026-12-01. Scope: Cosmos V4 **data-plane Gateway requests**. This note records a recommendation and planned tests, not a shipped API, a test result, or reviewer sign-off.
+
+## Decision to take to API review
+
+**Keep Gateway HTTP and retry decisions in Rust. Let .NET customers tune supported Rust retry settings, but do not offer a pluggable .NET `RetryPolicy` or run a second retry loop.** A logical Cosmos operation can already produce several wire requests. Retrying the whole operation again in .NET could multiply attempts and latency, or replay a write whose outcome is unknown.
+
+[Design decision C-2](V4-RustInterop-Design.md#13-clarifications-from-central-team) records that V4 may bypass `Azure.Core.HttpPipeline`; it does not settle the customer-facing options contract. .NET submits a Cosmos operation; the [Rust HTTP transport sends the Gateway request](https://github.com/Azure/azure-sdk-for-rust/blob/62192bf69dac1a3384505971d7deef19eb8282df/sdk/cosmos/azure_data_cosmos_driver/src/driver/transport/reqwest_transport_client.rs#L36-L55). [Gateway V2 uses Cosmos RNTBD message encoding over HTTP/2](https://github.com/Azure/azure-sdk-for-rust/blob/62192bf69dac1a3384505971d7deef19eb8282df/sdk/cosmos/docs/specs/0011-gateway-v2.md#L29-L35), not ordinary REST/JSON or Direct TCP. Putting a managed pipeline around one operation submission does not let a policy inspect each outgoing exchange. See the [transcript-validated prototype plan](V4-Pipeline-Prototype-Plan.md#what-the-meeting-established) for what remained open after the December 2 meeting.
+
+Take the reviewer's second option: replace the blanket statement in [§6.10, Configuration Mapping](V4-RustInterop-Design.md#610-configuration-mapping) with an explicit account of what customers can configure and how we know it works. The [.NET pipeline guideline](https://azure.github.io/azure-sdk/dotnet_introduction.html#dotnet-general-use-http-pipeline) still requires the SDK to meet the [general Azure Core requirements](https://azure.github.io/azure-sdk/general_azurecore.html) when it does not use the managed pipeline. Documenting a gap does not close it.
+
+## Proposed customer contract
+
+| Area | Owner and proposed behavior | Evidence required before promising support |
+|---|---|---|
+| Throttling (`429`) | Rust decides **whether and when** to retry. Expose a maximum throttle retry count and cumulative throttle retry wait only after binding both to the native fields. Unset means inherit; zero is an explicit value. Neither setting replaces the algorithm or controls every kind of retry. | Count actual item requests and observe retry delays using the cases below. Document units, scope, defaults, and precedence. |
+| Timeouts and cancellation | Distinguish the throttle wait budget, the end-to-end operation deadline, and cancellation of the caller's wait. Do not promise that cancelling a .NET task prevents a write already submitted to Rust. | Exercise timeout and cancellation separately; check the task result and what the Gateway actually received. |
+| Custom transport, policies, and proxy | Do not offer `HttpPipelineTransport`, `AddPolicy`, or custom `RetryPolicy` as supported on this path. Proxy configuration is separate: the inspected driver [defaults proxy use to off](https://github.com/Azure/azure-sdk-for-rust/blob/62192bf69dac1a3384505971d7deef19eb8282df/sdk/cosmos/azure_data_cosmos_driver/src/options/connection_pool.rs#L295). A .NET proxy handler does not configure Rust. | Agree on an options type that cannot silently accept ignored settings. Before documenting a proxy mechanism, route a request through a controlled proxy and verify receipt there. |
+| Authentication | Rust sends the authenticated Cosmos request. The native ABI has a dedicated host token-provider contract; the local managed POC uses account-key auth, not that bridge. | Test token acquisition/renewal separately; do not infer CAE/claims-challenge support from token refresh. Verify that neither credentials nor authorization headers appear in logs. |
+| Diagnostics, logging, and tracing | .NET should report the logical operation using native completion/attempt data. A managed span does not prove that trace context was sent to the Gateway. | Capture an operation that retries; correlate the reported attempts with observed requests. Inspect outgoing trace headers before claiming propagation. Verify redaction. |
+| Telemetry headers | Pass the wrapper SDK identifier and supported application identifier to Rust. Rust constructs the outgoing headers. | Inspect the actual `User-Agent` for both identifiers on initial and retried requests. A value present in managed options is not evidence that it reached the wire. |
+
+## Retry acceptance tests
+
+Use the **packed .NET client with the selected native binary** and a controlled Gateway endpoint that records requests and can return scripted responses. Do not use a mock .NET transport: it is not on this path. Isolate one item operation, exclude account/metadata requests from the count, and disable hedging and failover for these cases.
+
+| Case | Expected observation |
+|---|---|
+| Retry count `0`; endpoint returns `429` | One item request, no retry. The caller receives the throttle failure and available retry-after information. |
+| Retry count `2`; endpoint always returns `429`; ample wait budget and deadline | Three item requests: the initial attempt plus two retries. No fourth request from Rust or from the .NET wrapper. |
+| First request returns `429` with `x-ms-retry-after-ms`, second succeeds | Two requests and one successful managed operation. Verify the retry delay using driver timing or a controlled clock, rather than a brittle exact elapsed-time assertion. |
+| Wait budget is exhausted before retry count | Verify the behavior of the **pinned release**, including final-attempt timing. In 0.2.0 the budget is **per transport invocation**, not an operation deadline. Rust can make a [one-shot final retry when the wait budget, but not the count, is exhausted](https://github.com/Azure/azure-sdk-for-rust/blob/62192bf69dac1a3384505971d7deef19eb8282df/sdk/cosmos/azure_data_cosmos_driver/src/driver/transport/transport_pipeline.rs#L450-L484). Do not promise that budget exhaustion immediately ends the operation. |
+
+## Implementation and review checklist
+
+- [ ] **Design PR — .NET SDK owner:** Update §6.10 with the contract above. Map each applicable Azure Core requirement to an owner, customer-visible behavior, and test; call out unresolved gaps for review. Do not mark the review comment resolved on the strength of C-2 alone.
+- [ ] **API review — .NET SDK and Azure SDK reviewers:** Decide the shape of `CosmosClientOptions` before shipping. Prefer Cosmos-specific settings over inheriting `ClientOptions` members that do nothing. If inheritance is required, agree on enforceable behavior for unsupported settings; hiding a member from IntelliSense is not enough.
+- [ ] **Interop — .NET and Rust owners:** Recheck the release selected for V4 against the [0.2.0 throttle fields](https://github.com/Azure/azure-sdk-for-rust/blob/62192bf69dac1a3384505971d7deef19eb8282df/sdk/cosmos/azure_data_cosmos_driver_native/include/azurecosmosdriver.h#L1645-L1654) and [runtime options](https://github.com/Azure/azure-sdk-for-rust/blob/62192bf69dac1a3384505971d7deef19eb8282df/sdk/cosmos/azure_data_cosmos_driver_native/include/azurecosmosdriver.h#L2077-L2119). Use the native defaults initializer, not a zero-filled operation-options struct. The [local proof of concept passes null runtime/driver options](../src/Interop/NativeCosmosClient.cs#L35-L50); that does not validate customer configuration.
+- [ ] **Release gate — SDK test owner:** Run the retry cases and the proxy, diagnostics, auth, and header checks for the features advertised. Repeat on native driver upgrades. Publish the verified settings and explicit limitations alongside the package.
+
+**When to reopen the decision:** Revisit a per-request transport bridge if a customer must run a .NET policy or transport on each actual Gateway request, or if a required behavior cannot be delivered through the native API. First check whether a narrower native option would satisfy it. If a bridge is needed, keep retry ownership explicit; the bridge is not a reason to run both retry policies.

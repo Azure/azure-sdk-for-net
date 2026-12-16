@@ -94,7 +94,7 @@ public sealed class CosmosOperationOptions
         get => _excludedRegions;
         init => _excludedRegions = value == null ? null : Array.AsReadOnly(value.ToArray());
     }
-    /// <summary>The operation budget (not account construction). Null inherits; zero or a positive value below one second uses one second.</summary>
+    /// <summary>The operation budget, excluding initial account discovery. Null inherits; zero or a positive value below one second uses one second.</summary>
     public TimeSpan? EndToEndTimeout { get; init; }
     /// <summary>Patch strategy. A patch-specific strategy takes precedence.</summary>
     public CosmosPatchStrategy PatchStrategy { get; init; }

@@ -48,7 +48,7 @@ public sealed class CosmosClientOptions
     /// <summary>Execution resources shared by attached clients. Null selects the process-wide runtime.</summary>
     /// <remarks>Same-account clients on one runtime can share cached credentials. Supply separate runtimes for identity isolation.</remarks>
     public CosmosRuntime Runtime { get; init; }
-    /// <summary>Client operation defaults, below request overrides and above runtime defaults. These do not bound account construction.</summary>
+    /// <summary>Client operation defaults, below request overrides and above runtime defaults. These do not bound initial account discovery.</summary>
     public CosmosOperationOptions Operation { get; init; }
     /// <summary>Preferred region order, not an allowlist. Null leaves the order to the account.</summary>
     public CosmosRoutingStrategy Routing { get; init; }

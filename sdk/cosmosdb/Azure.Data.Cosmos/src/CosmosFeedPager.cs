@@ -34,7 +34,7 @@ public sealed class CosmosFeedPager<T> : CosmosFeedReader<T>
     public Task<string> GetContinuationTokenAsync(CancellationToken cancellationToken = default) => _state.CheckpointAsync(cancellationToken);
 }
 
-internal delegate IDisposable FeedLease(out NativeCosmosClient native);
+internal delegate ValueTask<NativeClientLease> FeedLease(CancellationToken token);
 internal delegate Task<(IFeedCursor Cursor, CosmosFeedMetadata Setup)> FeedOpen(NativeCosmosClient native, FeedRequest spec, byte[] body, NativeFeedBudget budget);
 
 internal sealed class FeedPagerState<T> : IDisposable
@@ -52,7 +52,7 @@ internal sealed class FeedPagerState<T> : IDisposable
     private IFeedCursor _cursor;
 
     internal FeedPagerState(FeedRequest spec, CosmosClient client, Func<BinaryData, T> decode)
-        : this(spec, client.AcquireLease, decode, NativeFeedScope.OpenAsync,
+        : this(spec, client.AcquireLeaseAsync, decode, NativeFeedScope.OpenAsync,
             (native, token) => native.CaptureFeedBudget(client.Options.Operation, spec.Operation, token)) { }
 
     internal FeedPagerState(FeedRequest spec, FeedLease lease, Func<BinaryData, T> decode, FeedOpen open = null,
@@ -150,7 +150,8 @@ internal sealed class FeedPagerState<T> : IDisposable
     private async Task<TResult> CallAsync<TNative, TResult>(CancellationToken token, bool checkpoint,
         Func<NativeCosmosClient, NativeFeedBudget, Task<TNative>> submit, Func<TNative, NativeFeedBudget, Task<TResult>> convert)
     {
-        IDisposable lease = _lease(out var native);
+        var lease = await _lease(token).ConfigureAwait(false);
+        var native = lease.Native;
         NativeFeedBudget budget;
         try
         {

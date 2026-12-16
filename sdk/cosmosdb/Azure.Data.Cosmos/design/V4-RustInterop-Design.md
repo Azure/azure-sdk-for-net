@@ -95,22 +95,25 @@
 
 ## 4. Public API Surface (V4)
 
-The public surface stays close to V3 to minimize migration cost, but cleans up legacy debt. Indicative shape:
+**Account client in this checkout.** Given a `Uri endpoint`, either a `TokenCredential` or an `AzureKeyCredential`, and optional `CosmosClientOptions`:
 
 ```csharp
-namespace Azure.Data.Cosmos;
+using var client = new CosmosClient(endpoint, credential, options);
+CosmosDatabase database = client.GetDatabase("sales"); // Local reference; no request yet.
+CosmosContainer container = await database.GetContainerAsync("orders", cancellationToken);
+```
 
-public sealed class CosmosClient : IAsyncDisposable
+Construction validates the endpoint and captures the options without fetching a token or contacting the service. In this example the container lookup is the first service operation and triggers account discovery. `CosmosClient` implements `IDisposable`. For **optional eager initialization**, `await CosmosClient.CreateAsync(endpoint, credential, options, cancellationToken)` waits for discovery before returning; the token bounds the caller's wait. There is no public connection-string or string-endpoint overload in this checkout.
+
+**Proposed resource API sketch (not the current API listing).** The following sketch illustrates the original V3 migration goals for database and container operations. For implemented signatures see the [public API listing](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/api/Azure.Data.Cosmos.net10.0.cs).
+
+```csharp
+public partial class CosmosClient
 {
-    public CosmosClient(string connectionString, CosmosClientOptions? options = null);
-    public CosmosClient(string accountEndpoint, TokenCredential credential, CosmosClientOptions? options = null);
-    public CosmosClient(string accountEndpoint, AzureKeyCredential credential, CosmosClientOptions? options = null);
-
-    public Database GetDatabase(string id);
-    public Task<DatabaseResponse> CreateDatabaseAsync(string id, ThroughputProperties? throughput = null, RequestOptions? options = null, CancellationToken ct = default);
-    public Task<DatabaseResponse> CreateDatabaseIfNotExistsAsync(...);
-    public AsyncPageable<DatabaseProperties> GetDatabaseQueryIterator(...);
-    public ValueTask DisposeAsync();
+   public Database GetDatabase(string id);
+   public Task<DatabaseResponse> CreateDatabaseAsync(string id, ThroughputProperties? throughput = null, RequestOptions? options = null, CancellationToken ct = default);
+   public Task<DatabaseResponse> CreateDatabaseIfNotExistsAsync(...);
+   public AsyncPageable<DatabaseProperties> GetDatabaseQueryIterator(...);
 }
 
 public sealed class Container
@@ -420,14 +423,15 @@ Upstream `main` has since removed on-demand cancellation (5.4). Until it returns
 
 ### 6.9 Authentication
 
-- **Account key / connection string:** `cosmos_account_ref_with_master_key` (as in the POC).
-- **AAD (`TokenCredential`):** upstream `main` adds `cosmos_account_ref_with_credential` with a host token provider. Rust asks the host for a token through a callback; managed code calls `TokenCredential.GetTokenAsync` off that thread and answers with `cosmos_token_request_complete`. This is the only callback into managed code, so it must do minimal work and never block the Rust thread. Not in the POC.
+- **Account key:** pass `AzureKeyCredential` to the `Uri` constructor. It captures the current key; native initialization later creates the account reference with `cosmos_account_ref_with_master_key`.
+- **Microsoft Entra ID:** pass `TokenCredential` to the `Uri` constructor. On native initialization the SDK registers the host token provider with `cosmos_account_ref_with_credential`. When Rust requests a token, managed code calls `TokenCredential.GetTokenAsync` off the native thread and replies via `cosmos_token_request_complete`.
 - **Resource tokens:** not supported upstream yet.
 
 ### 6.10 Configuration Mapping
 
 - `CosmosClientOptions` → runtime options (`cosmos_runtime_options_default` + overrides such as the user-agent suffix, as in the POC) and, on upstream `main`, driver options (`cosmos_driver_options_*`): preferred regions, consistency, timeouts, retries.
 - Request options → the flat `CosmosOperationOptions`, where 0 means "inherit from the client".
+- The internal [pipeline POC](V4-Pipeline-Prototype-Plan.md#implemented-poc-slice-2026-12-11) snapshots declarative throttle/time-out settings through `ClientSettings`, routes `IHostApplicationBuilder` registration through `AddAzureClient`, and submits directly to the native transport. It demonstrates explicit zero versus inherit without exposing an ignored managed `Transport` or `RetryPolicy`.
 - The field-by-field mapping is defined against the pinned header in `V4-NativeAbi.md` (Part 2).
 - Azure.Core's `HttpPipeline` is bypassed (C-2): the Rust driver sends all HTTP requests, so Azure.Core pipeline settings (transport, retry policy, custom policies) have no effect. Their equivalents are configured through the driver options.
 
@@ -744,15 +748,14 @@ This section converts the phased plan in Section 11 into concrete, ordered imple
 
 **What will be built:**
 1. Public types: `CosmosClient`, `CosmosClientOptions`, `CosmosClientBuilder` (if kept), `Database`, `DatabaseProperties`, `DatabaseResponse`, `ThroughputProperties`, `Headers`, `RequestOptions`.
-2. Constructors:
-   - `CosmosClient(string connectionString, CosmosClientOptions?)`.
-   - `CosmosClient(string accountEndpoint, TokenCredential, CosmosClientOptions?)`.
-   - `CosmosClient(string accountEndpoint, AzureKeyCredential, CosmosClientOptions?)`.
-3. Internally, as in the POC: each constructor parses options, builds the runtime (`cosmos_runtime_build`) and account reference (`cosmos_account_ref_with_master_key`; AAD uses `cosmos_account_ref_with_credential` upstream), gets or creates the driver (`cosmos_driver_get_or_create_*`), creates the completion queue, and stores the handles.
-4. `IAsyncDisposable` semantics — releases the handle and the runtime ref-count.
+2. Implemented credential constructors:
+   - `CosmosClient(Uri endpoint, TokenCredential credential, CosmosClientOptions options = null)`.
+   - `CosmosClient(Uri endpoint, AzureKeyCredential credential, CosmosClientOptions options = null)`.
+3. Construction validates arguments, snapshots options, and attaches to an explicitly supplied runtime. The first service operation initializes the native account, driver, and completion queue. Concurrent first operations share that initialization. The eager factory described in §4 uses the same path.
+4. `Dispose()` waits for admitted native work and releases client-owned resources and its runtime reference. Disposing an unused client does not start discovery.
 5. `ConnectionMode` validated to `Gateway` only; throw `NotSupportedException` otherwise with a clear message.
 6. Account management surface: create/read/delete/list databases and containers, throughput operations.
-7. Authentication (6.9): key and connection string via `cosmos_account_ref_with_master_key`; `TokenCredential` via the token-provider bridge; resource tokens once supported upstream.
+7. Authentication (6.9): account key via `cosmos_account_ref_with_master_key`; `TokenCredential` via the token-provider bridge. Connection-string and resource-token conveniences are not part of the current constructor API.
 8. Client options mapped onto runtime, driver, and operation options (6.10).
 
 **Verification:**
@@ -990,7 +993,7 @@ The original answer listed November 2028, 2030, and 2032; the dates above follow
 7. **Resolved — Rust source location & release cadence:** source is [`azure-sdk-for-rust/sdk/cosmos`](https://github.com/Azure/azure-sdk-for-rust/tree/main/sdk/cosmos); releases every 1–2 months, about every 3 months once stable (see D-11).
 8. **Version check and upstream drift:** this doc follows the POC's binding model (Section 5, D-12). Remaining: whether to check `cosmos_version()` against the pinned release at load, and how to absorb the upstream changes in 5.4 (notably the removal of on-demand cancellation).
 9. **Native binaries for .NET:** who builds, signs (Authenticode, notarization), and publishes `azurecosmosdriver` shared libraries for all six RIDs, and where `azure-sdk-for-net` downloads them from. The current native release pipeline only produces Go-oriented static libraries and defers Windows.
-10. **Mockability:** the Section 4 sketch uses `sealed` classes, but Azure SDK guidelines expect mockable clients (non-sealed, protected constructor, virtual methods). Decide at API review.
+10. **Mockability:** the implemented account client is non-sealed and has a protected parameterless constructor for mocks, not for authenticating to an account. Review mockability of the proposed child-resource APIs separately.
 11. **AOT motivation (C-7):** is AOT support driven by Azure.Identity reflection concerns? For reference: V4 takes the `TokenCredential` abstraction and doesn't reference Azure.Identity; in this repository Azure.Identity doesn't opt out of the AOT compatibility check and has no `RequiresUnreferencedCode` / `RequiresDynamicCode` annotations.
 12. **Dropping out-of-support .NET versions (C-1):** drop a version when it reaches end of support, or keep the N/N−2 window (about a year past end of support)?
 

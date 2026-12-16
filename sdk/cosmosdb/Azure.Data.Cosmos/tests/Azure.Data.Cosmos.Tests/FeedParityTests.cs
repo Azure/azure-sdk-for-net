@@ -184,7 +184,7 @@ public class FeedParityTests
     public async Task EmptyReadManyNeverAcquiresTransport()
     {
         var spec = new FeedRequest { Kind = FeedKind.ReadMany, Selection = CosmosReadManySelection.ForItems() };
-        using var state = new FeedPagerState<int>(spec, (out NativeCosmosClient _) => throw new AssertionException("Unexpected native open"), Decode);
+        using var state = new FeedPagerState<int>(spec, _ => throw new AssertionException("Unexpected native open"), Decode);
         Assert.That((await state.NextAsync(default)).Items, Is.Empty);
         Assert.That(state.More, Is.False);
     }
@@ -247,7 +247,7 @@ public class FeedParityTests
     private static int Decode(BinaryData data) => data.ToObjectFromJson(SerializationTestContext.Default.Int32);
     private static FeedPagerState<int> QueryState(TestCursor cursor, Action release = null) => new(
         new FeedRequest { Kind = FeedKind.Items, Scope = CosmosFeedScope.FullContainer, Query = new CosmosQuery("SELECT VALUE 1") },
-        (out NativeCosmosClient native) => { native = null; return new Lease(release); }, Decode,
+        _ => ValueTask.FromResult(new NativeClientLease(null, new Lease(release))), Decode,
         (_, _, _, _) => Task.FromResult(((IFeedCursor)cursor, new CosmosFeedMetadata { RequestCharge = 3 })));
 
     private static NativeFeedAbi.CursorCompletion Completion(uint result, uint body) => new()

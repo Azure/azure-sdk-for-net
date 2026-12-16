@@ -31,6 +31,7 @@ Append `--detailed` to either data mode to print retained diagnostic attempts. `
 
 ## What the options demonstrate
 
+- `new CosmosClient(endpoint, credential, options)` validates and snapshots the options without I/O. Use a `TokenCredential` in Azure or an `AzureKeyCredential` for the emulator. The first service operation (`GetContainerAsync` in Azure or `CreateDatabaseAsync` in the emulator) loads account metadata and initializes routing. To do this eagerly, use `CosmosClient.CreateAsync`. In either case, the cancellation token bounds the wait for bootstrap, independently of the item deadline.
 - The client uses session consistency, an eight-second item deadline, and up to three retries after the initial attempt for a throttled transport invocation. The cumulative throttle-wait budget is four seconds. The native driver owns retries.
 - The create suppresses the response body but still returns status, request charge, and session token. The read passes that session token explicitly (normally optional on the same client) and overrides **only that call** to use a two-second deadline and no 429 retries.
 - The diagnostics handler prints operation, HTTP status, RU charge, attempts, and elapsed time. Each verified document also prints its ID, tenant, total, and the create/read status codes. Cancellation or timeout does not roll back an admitted write; the example prints its item ID before submitting it.

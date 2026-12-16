@@ -19,6 +19,7 @@ namespace Azure.Data.Cosmos.Interop
     internal sealed unsafe partial class NativeCosmosClient : INativeOperationTransport
     {
         private readonly IntPtr _runtime;
+        private readonly bool _ownsRuntime;
         private readonly IDisposable _runtimeLease;
         private readonly IntPtr _account;
         private readonly IntPtr _driver;
@@ -41,7 +42,7 @@ namespace Azure.Data.Cosmos.Interop
         }
 
         public NativeCosmosClient(Uri endpoint, string key, Azure.Core.TokenCredential credential,
-            GatewaySettings clientOptions, CosmosClientOptions publicOptions)
+            GatewaySettings clientOptions, CosmosClientOptions publicOptions, IntPtr attachedRuntime = default)
         {
             ArgumentNullException.ThrowIfNull(endpoint);
             if (credential == null)
@@ -72,6 +73,10 @@ namespace Azure.Data.Cosmos.Interop
                 {
                     status = NativeMethods.RuntimeBuild(IntPtr.Zero, out runtime, out error);
                     ThrowIfFailed(status, error, "cosmos_runtime_build");
+                }
+                else if (attachedRuntime != IntPtr.Zero)
+                {
+                    runtime = attachedRuntime; // Borrowed from the owning CosmosClient until its Dispose completes.
                 }
                 else
                 {
@@ -128,6 +133,7 @@ namespace Azure.Data.Cosmos.Interop
                 queue = new CompletionQueueLoop(runtime, publicOptions?.DiagnosticsVerbosity ?? default);
 
                 _runtime = runtime;
+                _ownsRuntime = publicOptions == null;
                 _runtimeLease = runtimeLease;
                 runtimeLease = null;
                 _account = account;
@@ -151,7 +157,7 @@ namespace Azure.Data.Cosmos.Interop
                 {
                     runtimeLease.Dispose();
                 }
-                else if (runtime != IntPtr.Zero)
+                else if (publicOptions == null && runtime != IntPtr.Zero)
                 {
                     NativeMethods.RuntimeFree(runtime);
                 }
@@ -313,8 +319,8 @@ namespace Azure.Data.Cosmos.Interop
             }
             NativeMethods.DriverFree(_driver);
             NativeMethods.AccountRefFree(_account);
-            if (_runtimeLease == null) NativeMethods.RuntimeFree(_runtime);
-            else _runtimeLease.Dispose();
+            if (_ownsRuntime) NativeMethods.RuntimeFree(_runtime);
+            _runtimeLease?.Dispose();
         }
 
         private Task<NativeResponse> SubmitWithBody(

@@ -289,8 +289,11 @@ public class NativeDriverParityTests
         Assert.That(gets, Is.Zero, "Reference construction is not a token or HTTP request.");
     }
 
-    [Test]
-    public async Task TokenBootstrapSendsAnAuthenticatedGetOverLoopbackTls()
+    [TestCase("eager")]
+    [TestCase("constructor")]
+    [TestCase("dispose")]
+    [TestCase("retry")]
+    public async Task TokenBootstrapSendsAnAuthenticatedGetOverLoopbackTls(string scenario)
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
@@ -308,7 +311,7 @@ public class NativeDriverParityTests
             ? X509CertificateLoader.LoadPkcs12(cert.Export(X509ContentType.Pkcs12), null, X509KeyStorageFlags.UserKeySet) : null;
         using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var serve = ServeDiscoveryAsync(listener, endpoint, schannelCert ?? cert, stop.Token);
-        var bootstrap = TokenBootstrapProbe.RunAsync(port, _driverPath, stop.Token);
+        var bootstrap = TokenBootstrapProbe.RunAsync(port, scenario, _driverPath, stop.Token);
         try
         {
             // Report the first failing side (including server-side TLS errors), without waiting for its peer to time out.

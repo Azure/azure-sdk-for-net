@@ -76,6 +76,8 @@ namespace Azure.Data.Cosmos
     public partial class CosmosClient : System.IDisposable
     {
         protected CosmosClient() { }
+        public CosmosClient(System.Uri endpoint, Azure.AzureKeyCredential credential, Azure.Data.Cosmos.CosmosClientOptions options = null) { }
+        public CosmosClient(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Data.Cosmos.CosmosClientOptions options = null) { }
         public System.Uri Endpoint { get { throw null; } }
         public static System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosClient> CreateAsync(System.Uri endpoint, Azure.AzureKeyCredential credential, Azure.Data.Cosmos.CosmosClientOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosClient> CreateAsync(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Data.Cosmos.CosmosClientOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }

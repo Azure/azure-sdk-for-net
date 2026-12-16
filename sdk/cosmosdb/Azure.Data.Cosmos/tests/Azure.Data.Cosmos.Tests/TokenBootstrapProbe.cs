@@ -18,13 +18,13 @@ internal static class TokenBootstrapProbe
 {
     internal const string Marker = "offline-parity-token";
 
-    internal static async Task RunAsync(int port, string driverPath, CancellationToken cancellationToken)
+    internal static async Task RunAsync(int port, string scenario, string driverPath, CancellationToken cancellationToken)
     {
         var start = new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet")
         {
             UseShellExecute = false,
             RedirectStandardError = true,
-            ArgumentList = { typeof(TokenBootstrapProbe).Assembly.Location, port.ToString(CultureInfo.InvariantCulture) },
+            ArgumentList = { typeof(TokenBootstrapProbe).Assembly.Location, port.ToString(CultureInfo.InvariantCulture), scenario },
         };
         if (driverPath != null) start.ArgumentList.Add(driverPath);
 
@@ -54,17 +54,68 @@ internal static class TokenBootstrapProbe
     // Executed directly with dotnet, not via a nested test runner. Only a loopback port is accepted.
     private static async Task<int> Main(string[] args)
     {
-        if (args.Length is not (1 or 2) || !ushort.TryParse(args[0], NumberStyles.None, CultureInfo.InvariantCulture, out ushort port) || port == 0)
+        if (args.Length is not (2 or 3) || !ushort.TryParse(args[0], NumberStyles.None, CultureInfo.InvariantCulture, out ushort port) || port == 0 ||
+            args[1] is not ("eager" or "constructor" or "dispose" or "retry"))
             return 2;
         try
         {
-            if (args.Length == 2)
+            if (args.Length == 3)
             {
-                nint driver = NativeLibrary.Load(args[1]);
+                nint driver = NativeLibrary.Load(args[2]);
                 NativeLibrary.SetDllImportResolver(typeof(CosmosClient).Assembly, (name, _, _) => name == NativeMethods.LibraryName ? driver : 0);
             }
+            var endpoint = new Uri($"https://127.0.0.1:{port}/");
             var credential = new OfflineCredential();
-            using var client = await CosmosClient.CreateAsync(new Uri($"https://127.0.0.1:{port}/"), credential).ConfigureAwait(false);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            if (args[1] == "eager")
+            {
+                credential.Release.TrySetResult();
+                using var ready = await CosmosClient.CreateAsync(endpoint, credential, cancellationToken: timeout.Token).ConfigureAwait(false);
+            }
+            else
+            {
+                using var runtime = new CosmosRuntime();
+                using var client = new CosmosClient(endpoint, credential, new CosmosClientOptions { Runtime = runtime });
+                runtime.Dispose(); // The client must retain its own attachment, even before first use.
+                Assert.That(credential.Entered.Task.IsCompleted, Is.False);
+                try
+                {
+                    if (args[1] == "retry")
+                    {
+                        credential.Fail = true;
+                        credential.Release.TrySetResult();
+                        await AssertFailureAsync(client, timeout.Token).ConfigureAwait(false);
+                        credential.Fail = false;
+                        using var lease = await client.AcquireLeaseAsync(timeout.Token).ConfigureAwait(false);
+                    }
+                    else
+                    {
+                        using var abandon = new CancellationTokenSource();
+                        Task<CosmosContainer> cancelled = client.GetContainerAsync("db", "container", abandon.Token);
+                        await credential.Entered.Task.WaitAsync(timeout.Token).ConfigureAwait(false);
+                        abandon.Cancel();
+                        try { await cancelled.ConfigureAwait(false); Assert.Fail("Cancellation must not wait for account discovery."); }
+                        catch (OperationCanceledException ex) { Assert.That(ex.CancellationToken, Is.EqualTo(abandon.Token)); }
+                        if (args[1] == "dispose")
+                        {
+                            var closing = Task.Run(client.Dispose);
+                            credential.Release.TrySetResult();
+                            await closing.WaitAsync(timeout.Token).ConfigureAwait(false);
+                            Assert.ThrowsAsync<ObjectDisposedException>(async () => await client.GetContainerAsync("db", "container"));
+                        }
+                        else
+                        {
+                            Task<NativeClientLease> first = client.AcquireLeaseAsync(timeout.Token).AsTask();
+                            Task<NativeClientLease> second = client.AcquireLeaseAsync(timeout.Token).AsTask();
+                            credential.Release.TrySetResult();
+                            using var a = await first.ConfigureAwait(false);
+                            using var b = await second.ConfigureAwait(false);
+                            Assert.That(a.Native, Is.SameAs(b.Native));
+                        }
+                    }
+                }
+                finally { credential.Release.TrySetResult(); }
+            }
             Assert.That(credential.Scope, Is.EqualTo("https://cosmos.azure.com/.default"));
             return 0;
         }
@@ -75,15 +126,27 @@ internal static class TokenBootstrapProbe
         }
     }
 
+    private static async Task AssertFailureAsync(CosmosClient client, CancellationToken token)
+    {
+        try { using var lease = await client.AcquireLeaseAsync(token).ConfigureAwait(false); Assert.Fail("Expected a credential failure."); }
+        catch (CosmosException) { }
+    }
+
     private sealed class OfflineCredential : TokenCredential
     {
         internal string Scope;
+        internal readonly TaskCompletionSource Entered = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        internal readonly TaskCompletionSource Release = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        internal volatile bool Fail;
         public override AccessToken GetToken(TokenRequestContext context, CancellationToken cancellationToken) =>
             throw new NotSupportedException("The production bridge uses asynchronous acquisition.");
-        public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext context, CancellationToken cancellationToken)
+        public override async ValueTask<AccessToken> GetTokenAsync(TokenRequestContext context, CancellationToken cancellationToken)
         {
             Scope = context.Scopes.Single();
-            return ValueTask.FromResult(new AccessToken(Marker, DateTimeOffset.UtcNow.AddHours(1)));
+            Entered.TrySetResult();
+            await Release.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
+            if (Fail) throw new InvalidOperationException("synthetic credential failure");
+            return new AccessToken(Marker, DateTimeOffset.UtcNow.AddHours(1));
         }
     }
 }

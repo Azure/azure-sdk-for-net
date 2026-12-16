@@ -19,7 +19,11 @@ The package isn't published to NuGet yet.
 
 ### Authenticate the client
 
-Pass a `TokenCredential` to `CosmosClient.CreateAsync`. The [runnable create and point-read example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/README.md) shows how to use a developer credential or a managed identity. In Azure, the example uses Azure Resource Manager to create the database and container, then the native data-plane client to create and read items.
+Use `new CosmosClient(endpoint, credential, options)` with the account endpoint (`Uri`) and either a `TokenCredential` for Microsoft Entra authentication or an `AzureKeyCredential` for account-key authentication. Both constructors validate and snapshot the optional `CosmosClientOptions` without performing I/O.
+
+The first service operation loads account metadata and initializes routing. To do this at startup instead, await `CosmosClient.CreateAsync` with either credential type. In either case, cancellation bounds the caller's wait; native initialization can continue after cancellation.
+
+The [runnable create and point-read example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/README.md) shows how to use a developer credential or a managed identity. In Azure, the example uses Azure Resource Manager to create the database and container, then the native data-plane client to create and read items.
 
 ## Key concepts
 

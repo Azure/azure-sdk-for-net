@@ -80,29 +80,44 @@ public partial class CosmosContainer
         return await ExecuteItemAsync(spec, body, cancellationToken).ConfigureAwait(false);
     }
 
-    private Task<CosmosItemResponse> ExecuteItemAsync(NativeItemRequest spec, byte[] body, CancellationToken token)
+    private async Task<CosmosItemResponse> ExecuteItemAsync(NativeItemRequest spec, byte[] body, CancellationToken token)
     {
         var client = Database.Client;
+        var handler = client.Options?.DiagnosticsHandler;
         ItemDeadline deadline = default;
-        Action<CosmosOperationDiagnostic> handler = null;
-
-        // ExecuteAsync enters the lease synchronously. Capture the effective budget before the first await.
-        // Never pass the caller's token to ExecuteAsync: work must represent *release*, not a detached wait.
-        Task<CosmosItemResponse> work = client.ExecuteAsync(async native =>
+        Task<CosmosItemResponse> work;
+        try
         {
-            handler = client.Options.DiagnosticsHandler;
-            token.ThrowIfCancellationRequested();
-            nint snapshot = native.CaptureItemOptions(client.Options.Operation, spec, out long timeoutMs);
+            // Bootstrap has no item deadline; the caller can still cancel its wait. Start the native
+            // item budget only once the transport is ready and hold the lease through late completion.
+            var lease = await client.AcquireLeaseAsync(token).ConfigureAwait(false);
             try
             {
+                token.ThrowIfCancellationRequested();
+                nint snapshot = lease.Native.CaptureItemOptions(client.Options.Operation, spec, out long timeoutMs);
                 deadline = new ItemDeadline(timeoutMs);
-                deadline.CheckAdmission(token);
+                work = SubmitAsync(lease, snapshot, deadline);
+            }
+            catch { lease.Dispose(); throw; }
+        }
+        catch (ObjectDisposedException) { throw; } // A closed client did not admit an item operation to observe.
+        catch (Exception ex) { work = Task.FromException<CosmosItemResponse>(ex); }
+
+        return await WaitForItemAsync(work, deadline, token, spec, Database.Id, Id, handler).ConfigureAwait(false);
+
+        async Task<CosmosItemResponse> SubmitAsync(NativeClientLease lease, nint snapshot, ItemDeadline itemDeadline)
+        {
+            using var owned = lease;
+            var native = lease.Native;
+            try
+            {
+                itemDeadline.CheckAdmission(token);
                 var (container, failure) = await native.ResolveItemContainerAsync(Database.Id, Id).ConfigureAwait(false);
                 if (failure != null) throw failure;
                 try
                 {
                     // A late resolution still owns a container, but must not start a write after abandonment.
-                    deadline.CheckAdmission(token);
+                    itemDeadline.CheckAdmission(token);
                     if (spec.Kind == ItemKind.Patch)
                         return await native.SubmitPatchAsync(container, spec, body, snapshot).ConfigureAwait(false);
 
@@ -112,9 +127,7 @@ public partial class CosmosContainer
                 finally { NativeMethods.ContainerRefFree(container); }
             }
             finally { NativeMethods.OperationOptionsSnapshotFree(snapshot); }
-        }, CancellationToken.None);
-
-        return WaitForItemAsync(work, deadline, token, spec, Database.Id, Id, handler);
+        }
     }
 
     internal static async Task<CosmosItemResponse> WaitForItemAsync(Task<CosmosItemResponse> work, ItemDeadline deadline,

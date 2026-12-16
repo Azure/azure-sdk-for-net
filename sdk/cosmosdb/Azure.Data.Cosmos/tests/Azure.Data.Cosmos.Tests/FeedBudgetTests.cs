@@ -31,7 +31,7 @@ public class FeedBudgetTests
         bool blocking = false;
         int captures = 0;
         using var state = new FeedPagerState<int>(spec,
-            (out NativeCosmosClient native) => { native = null; return new Lease(() => { if (blocking) release.TrySetResult(); }); },
+            _ => ValueTask.FromResult(new NativeClientLease(null, new Lease(() => { if (blocking) release.TrySetResult(); }))),
             _ => 0, (_, _, _, _) => Task.FromResult(((IFeedCursor)cursor, (CosmosFeedMetadata)null)),
             (_, token) => { ++captures; return new NativeFeedBudget(token, blocking ? 80 : -1); });
         await state.NextAsync(default);
@@ -115,7 +115,7 @@ public class FeedBudgetTests
         var opened = new TaskCompletionSource<(IFeedCursor, CosmosFeedMetadata)>(TaskCreationOptions.RunContinuationsAsynchronously);
         var released = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         using var state = new FeedPagerState<int>(Spec(FeedKind.Change),
-            (out NativeCosmosClient native) => { native = null; return new Lease(() => released.TrySetResult()); }, _ => 0,
+            _ => ValueTask.FromResult(new NativeClientLease(null, new Lease(() => released.TrySetResult()))), _ => 0,
             (_, _, _, budget) => { budget.Admit(); return opened.Task; });
         var first = state.NextAsync(cancel.Token);
         cancel.Cancel();
@@ -155,7 +155,7 @@ public class FeedBudgetTests
         var selection = partitions ? CosmosReadManySelection.ForPartitions() : CosmosReadManySelection.ForItems();
         FeedPagerState<int> Empty(CosmosOperationOptions operation) => new(
             new FeedRequest { Kind = FeedKind.ReadMany, Selection = selection, Operation = operation },
-            (out NativeCosmosClient _) => throw new AssertionException("Unexpected native execution"), _ => 0);
+            _ => throw new AssertionException("Unexpected native execution"), _ => 0);
         using var invalid = Empty(new() { EndToEndTimeout = TimeSpan.FromTicks(-1) });
         Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await invalid.NextAsync(default));
         using var empty = Empty(new() { EndToEndTimeout = TimeSpan.Zero });
@@ -173,7 +173,7 @@ public class FeedBudgetTests
         Selection = CosmosReadManySelection.ForPartitions(new CosmosPartitionKey("pk")),
     };
 
-    private static IDisposable NoopLease(out NativeCosmosClient native) { native = null; return new Lease(null); }
+    private static ValueTask<NativeClientLease> NoopLease(CancellationToken _) => ValueTask.FromResult(new NativeClientLease(null, new Lease(null)));
     private sealed class Lease(Action release) : IDisposable { public void Dispose() => release?.Invoke(); }
     private sealed class Cursor : IFeedCursor
     {
