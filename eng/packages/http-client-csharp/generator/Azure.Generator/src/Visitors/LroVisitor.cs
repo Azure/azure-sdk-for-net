@@ -358,7 +358,7 @@ namespace Azure.Generator.Visitors
                 if (operation is not null)
                 {
                     // Wrap the protocol operation so that Operation.Id returns the selected @lroOperationId value.
-                    return ProtocolOperationHelpersSnippets.ProcessMessageWithMonitor(expression, operation.ResultType, operation.Type, operation.CreateFactory());
+                    return ProtocolOperationHelpersSnippets.ProcessMessageWithMonitor(expression, operation.ResultType, operation.Type, operation.Factory);
                 }
             }
 

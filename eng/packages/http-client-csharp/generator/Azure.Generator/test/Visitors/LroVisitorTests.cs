@@ -148,6 +148,49 @@ namespace Azure.Generator.Tests.Visitors
             Assert.AreSame(client, calls[0].Client);
         }
 
+        [Test]
+        public void CreateLroOperationCachesPerMethodAndClient()
+        {
+            var id = InputFactory.Property("id", InputPrimitiveType.String);
+            var metadata = new InputLongRunningServiceMetadata(1, InputFactory.OperationResponse(), null,
+                [new InputLroOperationIdPropertyMetadata(id, [id])]);
+            var start = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"), longRunningServiceMetadata: metadata);
+            var cancel = InputFactory.LongRunningServiceMethod("cancel", InputFactory.Operation("cancel"), longRunningServiceMetadata: metadata);
+            var ordinary = InputFactory.LongRunningServiceMethod("ordinary", InputFactory.Operation("ordinary"));
+            var firstInput = InputFactory.Client("FirstClient", methods: [start, cancel, ordinary]);
+            var secondInput = InputFactory.Client("SecondClient");
+            var calls = 0;
+            MockHelpers.LoadMockGenerator(clients: () => [firstInput, secondInput], createLroOperationCore: (method, client) =>
+            {
+                calls++;
+                return new LroOperationProvider(method, client);
+            });
+            var typeFactory = AzureClientGenerator.Instance.TypeFactory;
+            var first = typeFactory.CreateClient(firstInput)!;
+            var second = typeFactory.CreateClient(secondInput)!;
+
+            // A key created again from the same method and client finds the cached operation.
+            var operation = typeFactory.CreateLroOperation(start, first);
+            Assert.IsNotNull(operation);
+            Assert.AreSame(operation, typeFactory.CreateLroOperation(start, first));
+            Assert.AreEqual(1, calls);
+
+            // The key distinguishes both the method and the client.
+            var otherMethod = typeFactory.CreateLroOperation(cancel, first);
+            var otherClient = typeFactory.CreateLroOperation(start, second);
+            Assert.AreNotSame(operation, otherMethod);
+            Assert.AreNotSame(operation, otherClient);
+            Assert.AreNotSame(otherMethod, otherClient);
+            Assert.AreEqual(3, calls);
+            Assert.AreSame(otherMethod, typeFactory.CreateLroOperation(cancel, first));
+            Assert.AreSame(otherClient, typeFactory.CreateLroOperation(start, second));
+            Assert.AreEqual(3, calls);
+
+            // A method that selects no operation ID never reaches CreateLroOperationCore.
+            Assert.IsNull(typeFactory.CreateLroOperation(ordinary, first));
+            Assert.AreEqual(3, calls);
+        }
+
         // Path styles, using a lowercase header name to cover its normalization.
         [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Unknown, false, null, "Simple", null)]
         [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Simple, false, null, "Simple", null)]

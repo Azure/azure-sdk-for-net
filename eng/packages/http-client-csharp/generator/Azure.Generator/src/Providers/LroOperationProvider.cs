@@ -257,7 +257,12 @@ namespace Azure.Generator.Providers
             return header is not null;
         }
 
-        internal FuncExpression CreateFactory()
+        private FuncExpression? _factory;
+
+        // The (operation, monitor) => new {Name}(operation, monitor) argument of ProcessMessageWithMonitor[Async].
+        internal FuncExpression Factory => _factory ??= BuildFactory();
+
+        private FuncExpression BuildFactory()
         {
             var operation = new VariableExpression(new CSharpType(typeof(Operation<>), ResultType ?? typeof(VoidValue)), "operation");
             var monitor = new VariableExpression(typeof(Func<Response>), "monitor");

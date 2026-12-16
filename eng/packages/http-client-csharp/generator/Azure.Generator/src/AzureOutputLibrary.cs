@@ -22,8 +22,6 @@ namespace Azure.Generator
             var types = base.BuildTypeProviders();
             var publicClients = types.OfType<ClientProvider>().Where(
                 client => client.DeclarationModifiers.HasFlag(TypeSignatureModifiers.Public)).ToList();
-            var lroOperations = new List<TypeProvider>();
-            AddLroOperations(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients, lroOperations);
 
             // Only emit ClientBuilderExtensions for libraries that already ship it (backcompat).
             // Newly generated libraries do not get this Microsoft.Extensions.Azure integration type.
@@ -40,7 +38,7 @@ namespace Azure.Generator
             return
             [
                 .. types,
-                .. lroOperations,
+                .. BuildLroOperations(),
                 new RequestContextExtensionsDefinition(),
                 AzureClientGenerator.Instance.RawRequestUriBuilderExtensionsDefinition,
                 AzureClientGenerator.Instance.RequestHeaderExtensionsDefinition,
@@ -51,21 +49,28 @@ namespace Azure.Generator
 
         // Like the collection results in ScmOutputLibrary, an operation type is added even when its protocol method is
         // customized or suppressed; the post processor removes it if it is not referenced.
-        private static void AddLroOperations(IReadOnlyList<InputClient> inputClients, List<TypeProvider> operations)
+        private static List<LroOperationProvider> BuildLroOperations()
         {
             var typeFactory = AzureClientGenerator.Instance.TypeFactory;
-            foreach (var inputClient in inputClients)
+            var operations = new List<LroOperationProvider>();
+            AddOperations(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients);
+            return operations;
+
+            void AddOperations(IReadOnlyList<InputClient> inputClients)
             {
-                AddLroOperations(inputClient.Children, operations);
-                if (typeFactory.CreateClient(inputClient) is not { } client)
+                foreach (var inputClient in inputClients)
                 {
-                    continue;
-                }
-                foreach (var method in inputClient.Methods)
-                {
-                    if (typeFactory.CreateLroOperation(method, client) is { } operation)
+                    AddOperations(inputClient.Children);
+                    if (typeFactory.CreateClient(inputClient) is not { } client)
                     {
-                        operations.Add(operation);
+                        continue;
+                    }
+                    foreach (var method in inputClient.Methods)
+                    {
+                        if (typeFactory.CreateLroOperation(method, client) is { } operation)
+                        {
+                            operations.Add(operation);
+                        }
                     }
                 }
             }
