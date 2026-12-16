@@ -444,6 +444,32 @@ and should match the Bicep resource versions that exist for that resource type.
 The default version should follow the provisioning library's version policy,
 including preview filtering when a stable default is available.
 
+Resources, models, enum types, and properties available only in preview API
+versions receive `[Experimental("AZPROVISION001")]` when the target package's
+`.csproj` `<Version>` is a stable (non-prerelease) version. Availability is evaluated through the selected
+generation API version: a type or property introduced in preview remains
+experimental in that preview's output even if a later stable API retains it.
+Generating that later stable API removes the attribute. An API available in any
+stable version through the selected version is not experimental. Individual
+preview `ResourceVersions` fields follow the same stable-package gate: they
+receive `[Experimental("AZPROVISION001")]` only in stable packages. Prerelease
+packages (such as `1.0.0-beta.1` or `1.2.0-beta.3`, or projects with a missing
+or unexpanded `<Version>`) emit no inferred `[Experimental("AZPROVISION001")]`
+attributes.
+
+Custom partial types with an existing `Experimental` annotation retain their
+diagnostic ID; the generator does not add a second inferred annotation.
+Members (properties, flattened properties, and `ResourceVersions` fields) of
+types already marked `[Experimental]` — whether inferred or custom-annotated —
+do not repeat `[Experimental]`.
+Flattened properties on non-experimental types retain preview restrictions from
+every wrapper property and enclosing model along their forwarding path. A shared
+stable leaf is not marked globally merely because one flattened path is
+preview-only.
+
+Enum types carry API-version metadata, but individual enum values do not.
+Experimental marking therefore applies to enum types, not individual values.
+
 If a candidate's body shape cannot be matched to the Bicep shape for its API
 version, the safer result is to skip that candidate or that version.
 
