@@ -13,6 +13,7 @@
 - Fixed `CheckContainerRegistryNameAvailability` to honor `ArmClientOptions.SetApiVersion(ContainerRegistryResource.ResourceType, ...)` again (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
 - Fixed `ContainerRegistryImportSource.RegistryAddress` to accept and serialize bare hostnames such as `"mcr.microsoft.com"` and preserve absolute addresses as written. Assigning a bare hostname threw `UriFormatException` in `1.5.0-beta.3` and `1.5.0-beta.4`, and serializing it threw `InvalidOperationException` in `1.5.0-beta.5`.
 - Fixed `ContainerRegistryPrivateLinkResourceData.RequiredZoneNames` and `RequiredMembers` to return an empty list instead of throwing `NullReferenceException` or returning `null` when `properties` is omitted or all optional factory arguments are null (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
+- Fixed `ContainerRegistryWebhookCreateOrUpdateContent` serialization throwing `NullReferenceException` when `ServiceUri` is not set (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
 
 ### Other Changes
 
