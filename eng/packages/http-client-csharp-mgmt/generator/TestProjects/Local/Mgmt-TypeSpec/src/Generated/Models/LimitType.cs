@@ -12,7 +12,7 @@ using Azure.Generator.MgmtTypeSpec.Tests;
 namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 {
     /// <summary> The limit object type. </summary>
-    public readonly partial struct LimitType : IEquatable<LimitType>
+    internal readonly partial struct LimitType : IEquatable<LimitType>
     {
         private readonly string _value;
         private const string LimitValueValue = "LimitValue";
