@@ -1,5 +1,5 @@
 directory: specification/iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations
-commit: 16eb41c4d3fd1c1009ccab24944e344452ffa29e
+commit: ed662547ccd63e10fe005a53d85f80cb789b1c57
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
