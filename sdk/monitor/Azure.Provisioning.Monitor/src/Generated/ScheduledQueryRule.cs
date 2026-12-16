@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -16,6 +17,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> The scheduled query rule resource. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class ScheduledQueryRule : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;

@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -13,6 +14,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> An action group resource. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class ActionGroup : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;

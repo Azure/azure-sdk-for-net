@@ -6,12 +6,14 @@
 #nullable disable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A condition of the scheduled query rule. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class ScheduledQueryRuleCondition : ProvisionableConstruct
     {
         private BicepValue<ScheduledQueryRuleCriterionType> _criterionType;

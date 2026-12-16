@@ -6,12 +6,14 @@
 #nullable disable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Part of MultiTenantDiagnosticSettings. Specifies the settings for a particular metric. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class DiagnosticsMetricSettings : ProvisionableConstruct
     {
         private BicepValue<TimeSpan> _timeGrain;

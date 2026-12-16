@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -12,6 +13,7 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> An Itsm receiver. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorItsmReceiver : ProvisionableConstruct
     {
         private BicepValue<string> _name;

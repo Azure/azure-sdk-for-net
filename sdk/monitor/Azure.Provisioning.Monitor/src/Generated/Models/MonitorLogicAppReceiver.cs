@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -13,6 +14,7 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A logic app receiver. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorLogicAppReceiver : ProvisionableConstruct
     {
         private BicepValue<string> _name;

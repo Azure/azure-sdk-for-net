@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Information about a Log Analytics Workspace. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class WorkspaceInfo : ProvisionableConstruct
     {
         private BicepValue<string> _id;

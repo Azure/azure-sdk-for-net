@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Actions to invoke when the alert fires. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class ScheduledQueryRuleActions : ProvisionableConstruct
     {
         private BicepList<string> _actionGroups;

@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Properties that define a Azure Monitor PrivateLinkScope resource. </summary>
+    [Experimental("AZPROVISION001")]
     internal partial class AzureMonitorPrivateLinkScopeProperties : ProvisionableConstruct
     {
         private BicepValue<MonitorPrivateLinkScopeProvisioningState> _privateLinkScopeProvisioningState;

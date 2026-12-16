@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Dimension splitting and filtering definition. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorDimension : ProvisionableConstruct
     {
         private BicepValue<string> _name;

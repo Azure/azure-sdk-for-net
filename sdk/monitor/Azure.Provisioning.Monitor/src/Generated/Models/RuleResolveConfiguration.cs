@@ -6,12 +6,14 @@
 #nullable disable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> TBD. Relevant only for rules of the kind LogAlert. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class RuleResolveConfiguration : ProvisionableConstruct
     {
         private BicepValue<bool> _isAutoResolved;

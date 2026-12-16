@@ -6,12 +6,14 @@
 #nullable disable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> An Event hub receiver. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorEventHubReceiver : ProvisionableConstruct
     {
         private BicepValue<string> _name;

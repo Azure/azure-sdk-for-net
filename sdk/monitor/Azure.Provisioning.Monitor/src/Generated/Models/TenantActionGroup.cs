@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A tenant  action group. </summary>
+    [Experimental("AZPROVISION001")]
     internal partial class TenantActionGroup : ProvisionableConstruct
     {
         private BicepValue<string> _groupShortName;

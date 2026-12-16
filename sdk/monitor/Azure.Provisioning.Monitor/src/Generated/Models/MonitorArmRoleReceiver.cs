@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> An arm role receiver. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorArmRoleReceiver : ProvisionableConstruct
     {
         private BicepValue<string> _name;

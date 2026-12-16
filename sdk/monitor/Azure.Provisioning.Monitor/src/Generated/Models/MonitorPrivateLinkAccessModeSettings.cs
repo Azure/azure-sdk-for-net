@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Properties that define the scope private link mode settings. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorPrivateLinkAccessModeSettings : ProvisionableConstruct
     {
         private BicepValue<MonitorPrivateLinkAccessMode> _queryAccessMode;

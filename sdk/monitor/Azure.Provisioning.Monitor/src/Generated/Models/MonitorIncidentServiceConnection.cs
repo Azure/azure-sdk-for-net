@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> The connection info for Incident Receiver. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class MonitorIncidentServiceConnection : ProvisionableConstruct
     {
         private BicepValue<string> _name;

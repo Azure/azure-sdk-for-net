@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A webhook receiver. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class WebhookReceiver : ProvisionableConstruct
     {
         private BicepValue<string> _name;

@@ -5,12 +5,14 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> An Azure Activity Log Alert rule. </summary>
+    [Experimental("AZPROVISION001")]
     internal partial class AlertRuleProperties : ProvisionableConstruct
     {
         private BicepValue<string> _tenantScope;

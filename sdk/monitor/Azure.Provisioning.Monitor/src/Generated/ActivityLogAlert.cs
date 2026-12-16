@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -14,6 +15,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> An Activity Log Alert rule resource. </summary>
+    [Experimental("AZPROVISION001")]
     public partial class ActivityLogAlert : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
