@@ -7,7 +7,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -674,7 +673,6 @@ namespace Azure.Provisioning.ApplicationInsights
         public static partial class ResourceVersions
         {
             /// <summary> API version "2025-01-23-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2025_01_23_PREVIEW = "2025-01-23-preview";
             /// <summary> API version "2020-02-02". </summary>
             public static readonly string V2020_02_02 = "2020-02-02";

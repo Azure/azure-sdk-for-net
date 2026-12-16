@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -163,10 +162,8 @@ namespace Azure.Provisioning.AppNetwork
         public static partial class ResourceVersions
         {
             /// <summary> API version "2026-08-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2026_08_01_PREVIEW = "2026-08-01-preview";
             /// <summary> API version "2025-08-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
         }
     }
