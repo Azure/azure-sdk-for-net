@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -163,10 +162,8 @@ namespace Azure.Provisioning.SecretsStoreExtension
         public static partial class ResourceVersions
         {
             /// <summary> API version "2026-09-25-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2026_09_25_PREVIEW = "2026-09-25-preview";
             /// <summary> API version "2024-08-21-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2024_08_21_PREVIEW = "2024-08-21-preview";
         }
     }
