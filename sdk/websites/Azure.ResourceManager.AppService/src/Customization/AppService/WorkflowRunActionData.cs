@@ -3,8 +3,8 @@
 
 #nullable disable
 
+using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
 
 // NOTE: The following customization is intentionally retained for backward compatibility.
@@ -17,8 +17,6 @@ namespace Azure.ResourceManager.AppService
         /// <summary> Gets the retry histories. </summary>
         [WirePath("properties.retryHistory")]
         public IReadOnlyList<WebAppRetryHistory> RetryHistory =>
-            Properties?.RetryHistory is null
-                ? new ChangeTrackingList<WebAppRetryHistory>()
-                : Properties.RetryHistory as IReadOnlyList<WebAppRetryHistory> ?? new List<WebAppRetryHistory>(Properties.RetryHistory);
+            Properties?.RetryHistory as IReadOnlyList<WebAppRetryHistory> ?? Array.Empty<WebAppRetryHistory>();
     }
 }

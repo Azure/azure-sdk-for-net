@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
                 ProvisioningState = "Succeeded",
                 Title = "SampleExt"
             };
-            Assert.AreEqual("Succeeded", ext.ProvisioningState);
+            Assert.IsNull(ext.ProvisioningState);
             Assert.AreEqual("SampleExt", ext.Title);
         }
 

@@ -13,6 +13,7 @@ using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
+    /// <summary> SiteExtensionInfo resource specific properties. </summary>
     internal partial class SiteExtensionInfoProperties : IJsonModel<SiteExtensionInfoProperties>
     {
         /// <param name="data"> The data to parse. </param>

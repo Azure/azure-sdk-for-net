@@ -11,25 +11,17 @@ namespace Azure.ResourceManager.AppService
     [CodeGenSuppress("ProvisioningState")]
     public partial class SiteExtensionInfoData
     {
-        // TypeSpec added @visibility(Lifecycle.Read) to SiteExtensionInfoProperties.provisioningState,
-        // which removes the setter from generated code. GA 1.5.0 exposed a public setter on
-        // SiteExtensionInfoData.ProvisioningState, so restore the setter for backward compatibility.
-        /// <summary> Provisioning state. </summary>
+        /// <summary>
+        /// Provisioning state.
+        /// <para>
+        /// This property is read-only according to the service specification; the setter is a no-op retained for backward API compatibility.
+        /// </para>
+        /// </summary>
         [WirePath("properties.provisioningState")]
         public string ProvisioningState
         {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new SiteExtensionInfoProperties();
-                }
-                Properties.ProvisioningState = value;
-            }
+            get => Properties is null ? default : Properties.ProvisioningState;
+            set { }
         }
     }
 }
