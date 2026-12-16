@@ -931,6 +931,37 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
         }
 
         [Fact]
+        public void VerifyExceptionProblemId_OverridesComputedProblemId_WithAvailabilityAttributes()
+        {
+            // Arrange.
+            var logRecords = new List<LogRecord>(1);
+            using var loggerFactory = LoggerFactory.Create(builder =>
+            {
+                builder.AddOpenTelemetry(options =>
+                {
+                    options.AddInMemoryExporter(logRecords);
+                });
+            });
+
+            var logger = loggerFactory.CreateLogger("Some category");
+            logger.LogError(new InvalidOperationException("Test"), "{microsoft.availability.name} {microsoft.exception.problem_id}", "AvailabilityTest", "custom-problem-id");
+
+            var logResource = new AzureMonitorResource(
+                roleName: "testRoleName",
+                roleInstance: "testRoleInstance",
+                serviceVersion: null,
+                monitorBaseData: null);
+
+            // Act.
+            (var telemetryItems, _) = LogsHelper.OtelToAzureMonitorLogs(new Batch<LogRecord>(logRecords.ToArray(), logRecords.Count), logResource, "Ikey");
+
+            // Assert.
+            var exceptionData = Assert.IsType<TelemetryExceptionData>(telemetryItems[0].Data.BaseData);
+            Assert.Equal("custom-problem-id", exceptionData.ProblemId);
+            Assert.False(exceptionData.Properties.ContainsKey("microsoft.exception.problem_id"), "microsoft.exception.problem_id should not appear in customDimensions");
+        }
+
+        [Fact]
         public void VerifyExceptionProblemId_Truncated()
         {
             // Arrange.

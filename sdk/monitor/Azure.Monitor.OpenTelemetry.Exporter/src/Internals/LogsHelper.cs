@@ -508,6 +508,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                     case UserAccountIdAttributeName:
                         logContext.UserAccountId = item.Value?.ToString();
                         break;
+                    case ExceptionProblemIdAttributeName:
+                        logContext.ExceptionProblemId = item.Value?.ToString();
+                        break;
                     case SampleRateAttributeName:
                         if (applySampleRate && SampleRateHelper.TryGetSampleRate(item.Value, out var sampleRate))
                         {
