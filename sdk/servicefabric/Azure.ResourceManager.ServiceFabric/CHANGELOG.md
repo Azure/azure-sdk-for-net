@@ -2,9 +2,13 @@
 
 ## 1.2.0-beta.5 (2026-12-16)
 
+### Breaking Changes
+
+- Removed the beta-only `ArmServiceFabricModelFactory` overloads `ServiceFabricApplicationData(..., ETag? eTag, ManagedServiceIdentity identity)`, the 14-parameter `ServiceFabricApplicationPatch`, and the 40-parameter `ServiceFabricClusterData` that ended in `maxUnusedVersionsToKeep, eTag`. Use the `1.1.0`-ordered signatures instead.
+
 ### Bugs Fixed
 
-- Fixed `ArmServiceFabricModelFactory.ServiceFabricClusterData` (`1.1.0` compatibility overload) dropping `upgradePauseStartOn` and `upgradePauseEndOn`, and restored GA `1.1.0` optional parameter defaults and ordering on `ArmServiceFabricModelFactory.ServiceFabricClusterData`, `ArmServiceFabricModelFactory.ServiceFabricApplicationData`, and `ArmServiceFabricModelFactory.ServiceFabricApplicationPatch`.
+- Resolved `CS0121` overload ambiguity on `ArmServiceFabricModelFactory.ServiceFabricClusterData`, `ArmServiceFabricModelFactory.ServiceFabricApplicationData`, and `ArmServiceFabricModelFactory.ServiceFabricApplicationPatch` by consolidating to single visible GA `1.1.0`-ordered overloads with optional defaults, and fixed `ArmServiceFabricModelFactory.ServiceFabricApplicationPatch` to populate `ETag` from the `etag` parameter.
 - Fixed `SetTags`/`SetTagsAsync` on `ServiceFabricClusterResource`, `ServiceFabricApplicationResource`, `ServiceFabricApplicationTypeResource`, `ServiceFabricApplicationTypeVersionResource`, and `ServiceFabricServiceResource` to replace tags in a single PUT instead of deleting and re-reading the tag resource.
 - Fixed `SubscriptionResource.GetServiceFabricVmSizeResources(AzureLocation)` so it no longer caches the collection across locations.
 - Fixed `SubscriptionResource.GetServiceFabricClusters` to honor `ArmClientOptions.SetApiVersion` for `Microsoft.ServiceFabric/clusters`.
@@ -12,7 +16,7 @@
 
 ### Other Changes
 
-- Upgraded dependent `Azure.Core` from `1.59.0` to `1.65.1`.
+- Upgraded dependent `Azure.Core` to `1.65.1`.
 
 ## 1.2.0-beta.4 (2026-06-30)
 
