@@ -1,16 +1,11 @@
 # Release History
 
-## 1.8.0-beta.2 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
-
-### Bugs Fixed
+## 1.8.0-beta.2 (2026-12-16)
 
 ### Other Changes
 
 - Changed `Exists` and `ExistsAsync` on `CognitiveServicesAccountCostControlCollection` and `CognitiveServicesProjectCostControlCollection` to use HEAD instead of GET.
+- Updated `CostControlPatch` and cost-control `Update` documentation to clarify that omitting `properties` returns HTTP 400 and that `null` or empty `properties` resets optional settings while preserving required budget properties.
 
 ## 1.8.0-beta.1 (2026-11-25)
 
