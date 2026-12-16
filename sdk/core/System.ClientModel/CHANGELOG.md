@@ -1,6 +1,6 @@
 # Release History
 
-## 1.18.0 (2027-01-05)
+## 1.18.0 (2026-12-16)
 
 ### Features Added
 
