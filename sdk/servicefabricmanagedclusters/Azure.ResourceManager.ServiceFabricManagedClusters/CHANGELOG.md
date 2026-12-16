@@ -1,6 +1,6 @@
 # Release History
 
-## 1.4.0-beta.2 (Unreleased)
+## 1.4.0-beta.2 (2026-12-16)
 
 ### Features Added
 - Upgraded to API version `2026-09-01-preview`.
