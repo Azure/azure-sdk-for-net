@@ -1,14 +1,12 @@
-// Copyright (c) Microsoft Corporation. All rights reserved.
+﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
 #nullable enable
 
 using System;
-using System.Collections.Concurrent;
+using System.IO;
 using System.Runtime.CompilerServices;
-using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.Pipeline;
@@ -38,7 +36,7 @@ namespace Azure.Core
             var operation = createOperation(innerOperation, () => monitorResponse);
             if (waitUntil == WaitUntil.Completed)
             {
-                await operation.WaitForCompletionResponseAsync(requestContext?.CancellationToken ?? default).ConfigureAwait(false);
+                await innerOperation.WaitForCompletionAsync(requestContext?.CancellationToken ?? default).ConfigureAwait(false);
             }
             return operation;
         }
@@ -61,49 +59,172 @@ namespace Azure.Core
             var operation = createOperation(innerOperation, () => monitorResponse);
             if (waitUntil == WaitUntil.Completed)
             {
-                operation.WaitForCompletionResponse(requestContext?.CancellationToken ?? default);
+                innerOperation.WaitForCompletion(requestContext?.CancellationToken ?? default);
             }
             return operation;
         }
 
         // Monitor responses are immutable once received, so parse each one at most once instead of on every Id access.
         private static readonly ConditionalWeakTable<Response, ParsedMonitorResponse> s_parsedResponses = new();
-        private static readonly ConcurrentDictionary<string, Regex> s_pollingPathPatterns = new();
 
         /// <summary>
         /// Gets the operation ID selected with <c>@lroOperationId</c>. A string monitor-body property takes precedence;
-        /// otherwise the path parameter is extracted from the polling URI when that URI came from the selected link.
+        /// otherwise the path parameter is read from the polling URI when that URI came from the selected link.
         /// Returns <c>NOT_SET</c> when neither is available.
         /// </summary>
+        /// <param name="operation">The operation whose polling URI is read.</param>
+        /// <param name="monitorResponse">The latest status-monitor response, or null before the first poll.</param>
+        /// <param name="propertySegments">The wire names leading to the selected monitor-body property, or null.</param>
+        /// <param name="pollingLinkHeader">The header that supplies the polling URI, or null when the operation polls its request URI.</param>
+        /// <param name="pollingRoute">
+        /// The polling operation's route, in which the selected parameter keeps its RFC 6570 expansion operator,
+        /// for example <c>/jobs/{+jobId}/status</c> for a reserved expansion.
+        /// </param>
+        /// <param name="pathParameter">The serialized name of the selected route parameter, or null.</param>
         public static string GetOperationId(
             Operation operation, Response? monitorResponse, string[]? propertySegments,
-            string? pollingLinkHeader, string? pollingPath, string? pathParameter, string? pathStyle)
+            string? pollingLinkHeader, string? pollingRoute, string? pathParameter)
         {
             if (propertySegments is not null &&
                 GetMonitorProperty(monitorResponse, propertySegments) is { ValueKind: JsonValueKind.String } property)
             {
                 return property.GetString() ?? NextLinkOperationImplementation.NotSet;
             }
-            if (pollingPath is null || pathParameter is null ||
-                GetPollingUri(operation, pollingLinkHeader) is not { } pollingUri)
-            {
-                return NextLinkOperationImplementation.NotSet;
-            }
-            var style = NormalizePathStyle(pathStyle);
-            var pattern = s_pollingPathPatterns.GetOrAdd($"{style}\n{pathParameter}\n{pollingPath}", _ => CreatePollingPathPattern(pollingPath, pathParameter, style));
-            var target = style == "fragment" ? pollingUri.AbsolutePath + pollingUri.Fragment : pollingUri.AbsolutePath;
-            var match = pattern.Match(target);
-            if (!match.Success || !match.Groups["operationId"].Success)
-            {
-                return NextLinkOperationImplementation.NotSet;
-            }
-            return ExpandedValue(match.Groups["operationId"].Value, pathParameter, style) is { } value
-                ? Uri.UnescapeDataString(value)
+            return pollingRoute is not null && pathParameter is not null &&
+                GetPollingUri(operation, pollingLinkHeader) is { } pollingUri &&
+                GetPathParameter(pollingUri.AbsolutePath, pollingRoute, pathParameter) is { } value
+                ? value
                 : NextLinkOperationImplementation.NotSet;
         }
 
         private static Uri? GetPollingUri(Operation operation, string? pollingLinkHeader)
             => (operation as IPollingUriOperation)?.GetPollingUri(pollingLinkHeader);
+
+        /// <summary>
+        /// Reads a path parameter from a URI path by aligning the route's '/'-separated segments with the end of the path,
+        /// because the client endpoint can contribute leading segments. Only the selected parameter's expansion is known,
+        /// so a route segment containing any other placeholder matches any path segment. Returns null when the path does not match.
+        /// </summary>
+        private static string? GetPathParameter(string path, string route, string name)
+        {
+            int query = route.IndexOf('?');
+            if (query >= 0)
+            {
+                route = route.Substring(0, query);
+            }
+            // A fragment is never sent to the service, so it cannot carry the operation ID.
+            if (!TryFindPlaceholder(route, name, out int start, out int end, out char expansion) || expansion == '#')
+            {
+                return null;
+            }
+
+            // A path expansion ("{/id}") starts a new segment.
+            string[] before = (route.Substring(0, start) + (expansion == '/' ? "/" : string.Empty)).Split('/');
+            string[] after = route.Substring(end).Split('/');
+            string[] segments = path.Split('/');
+            string leading = before[before.Length - 1];
+            string trailing = after[0];
+            // Another placeholder in the value's own segment makes the value's boundary ambiguous.
+            if (leading.IndexOf('{') >= 0 || trailing.IndexOf('{') >= 0)
+            {
+                return null;
+            }
+
+            // The value ends in this segment; every route segment before the value needs a path segment.
+            int last = segments.Length - after.Length;
+            int firstPossible = before.Length - 1;
+            if (last < firstPossible)
+            {
+                return null;
+            }
+            for (int i = 1; i < after.Length; i++)
+            {
+                if (!SegmentMatches(after[i], segments[last + i]))
+                {
+                    return null;
+                }
+            }
+
+            // A reserved expansion ("{+id}") can span several segments; it starts at the first position the preceding route segments match.
+            for (int first = expansion == '+' ? firstPossible : last; first <= last; first++)
+            {
+                if (!PrecedingSegmentsMatch(before, segments, first))
+                {
+                    continue;
+                }
+                string value = string.Join("/", segments, first, last - first + 1);
+                if (value.Length < leading.Length + trailing.Length ||
+                    !value.StartsWith(leading, StringComparison.Ordinal) ||
+                    !value.EndsWith(trailing, StringComparison.Ordinal))
+                {
+                    return null;
+                }
+                return Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name);
+            }
+            return null;
+        }
+
+        private static bool TryFindPlaceholder(string route, string name, out int start, out int end, out char expansion)
+        {
+            // '\0' is a simple expansion ("{id}"); the others are RFC 6570 operators.
+            foreach (char candidate in "\0+./;#")
+            {
+                string placeholder = candidate == '\0' ? "{" + name + "}" : "{" + candidate + name + "}";
+                start = route.IndexOf(placeholder, StringComparison.Ordinal);
+                if (start >= 0)
+                {
+                    end = start + placeholder.Length;
+                    expansion = candidate;
+                    return true;
+                }
+            }
+            start = end = -1;
+            expansion = '\0';
+            return false;
+        }
+
+        // before[0] is the route root, which the client endpoint can extend, so it matches any leading path segments.
+        private static bool PrecedingSegmentsMatch(string[] before, string[] segments, int first)
+        {
+            int rootIndex = before[0].Length == 0 ? 1 : 0;
+            for (int i = before.Length - 2; i >= rootIndex; i--)
+            {
+                if (!SegmentMatches(before[i], segments[first - (before.Length - 1 - i)]))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static bool SegmentMatches(string routeSegment, string pathSegment)
+            => routeSegment.IndexOf('{') >= 0 || string.Equals(routeSegment, pathSegment, StringComparison.Ordinal);
+
+        // Removes the expansion operator's prefix: ".value" for a label, ";name" or ";name=value" for a matrix parameter.
+        private static string? Unexpand(string value, char expansion, string name)
+        {
+            switch (expansion)
+            {
+                case '.':
+                    return value.StartsWith(".", StringComparison.Ordinal) ? Uri.UnescapeDataString(value.Substring(1)) : null;
+                case ';':
+                    string prefix = ";" + name;
+                    if (!value.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        return null;
+                    }
+                    if (value.Length == prefix.Length)
+                    {
+                        return string.Empty;
+                    }
+                    // A further ';' would start another matrix parameter.
+                    return value[prefix.Length] == '=' && value.IndexOf(';', prefix.Length) < 0
+                        ? Uri.UnescapeDataString(value.Substring(prefix.Length + 1))
+                        : null;
+                default:
+                    return value.Length == 0 ? null : Uri.UnescapeDataString(value);
+            }
+        }
 
         private static JsonElement? GetMonitorProperty(Response? response, string[] propertySegments)
         {
@@ -128,87 +249,34 @@ namespace Azure.Core
 
         private static JsonElement? Parse(Response response)
         {
-            if (response.Content is not { } content || content.ToMemory().IsEmpty)
-            {
-                return null;
-            }
-
             try
             {
-                using var document = JsonDocument.Parse(content);
-                return document.RootElement.Clone();
+                // The pipeline leaves seekable streams unbuffered, so only a MemoryStream is available through Content.
+                if (response.ContentStream is MemoryStream)
+                {
+                    using var document = JsonDocument.Parse(response.Content);
+                    return document.RootElement.Clone();
+                }
+                if (response.ContentStream is not { CanSeek: true } stream || stream.Length == 0)
+                {
+                    return null;
+                }
+                long position = stream.Position;
+                try
+                {
+                    stream.Position = 0;
+                    using var document = JsonDocument.Parse(stream);
+                    return document.RootElement.Clone();
+                }
+                finally
+                {
+                    stream.Position = position;
+                }
             }
             catch (JsonException)
             {
                 return null;
             }
-        }
-
-        // PollingPath normalizes RFC 6570 operators away (for example `{.id}` and `{;id}` both become `{id}`),
-        // so the path parameter's expansion style determines the prefix that precedes the captured value.
-        private static string NormalizePathStyle(string? pathStyle)
-            => pathStyle?.ToLowerInvariant() switch
-            {
-                "label" => "label",
-                "matrix" => "matrix",
-                "fragment" => "fragment",
-                "path" => "path",
-                _ => "simple"
-            };
-
-        private static string StyleCapturePattern(string style, bool allowReserved)
-            => style switch
-            {
-                "label" => @"\.[^/]*",
-                "matrix" => ";[^/;]*",
-                "path" => "/[^/]*",
-                "fragment" => "#.*",
-                _ => allowReserved ? ".+?" : "[^/]+"
-            };
-
-        private static string? ExpandedValue(string captured, string parameterName, string style)
-        {
-            switch (style)
-            {
-                case "label":
-                case "path":
-                case "fragment":
-                    return captured.Substring(1);
-                case "matrix":
-                    var name = ";" + parameterName;
-                    if (!captured.StartsWith(name, StringComparison.Ordinal))
-                    {
-                        return null;
-                    }
-                    if (captured.Length == name.Length)
-                    {
-                        return string.Empty;
-                    }
-                    return captured[name.Length] == '=' ? captured.Substring(name.Length + 1) : null;
-                default:
-                    return captured;
-            }
-        }
-
-        private static Regex CreatePollingPathPattern(string pollingPath, string pathParameter, string style)
-        {
-            var pattern = new StringBuilder();
-            int position = 0;
-            foreach (Match parameter in Regex.Matches(pollingPath, @"\{(\+?)([^}]+)\}"))
-            {
-                pattern.Append(Regex.Escape(pollingPath.Substring(position, parameter.Index - position)));
-                var capture = parameter.Groups[2].Value == pathParameter;
-                var allowReserved = parameter.Groups[1].Success && parameter.Groups[1].Length > 0;
-                pattern.Append(capture ? "(?<operationId>" : "(?:");
-                // Only the ID parameter's expansion style is known, so any other placeholder may carry a
-                // path-style ("/value"), label (".value"), matrix (";name=value") or simple expansion.
-                pattern.Append(capture ? StyleCapturePattern(style, allowReserved) : allowReserved ? ".+?" : "/?[^/]*");
-                pattern.Append(')');
-                position = parameter.Index + parameter.Length;
-            }
-            pattern.Append(Regex.Escape(pollingPath.Substring(position)));
-            pattern.Append('$');
-            return new Regex(pattern.ToString(), RegexOptions.CultureInvariant);
         }
 
         private sealed class ParsedMonitorResponse

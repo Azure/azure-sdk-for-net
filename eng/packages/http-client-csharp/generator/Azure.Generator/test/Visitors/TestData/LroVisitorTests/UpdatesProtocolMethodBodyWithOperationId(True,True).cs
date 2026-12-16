@@ -1,2 +1,0 @@
-using global::Azure.Core.HttpMessage message = this.CreateStartRequest(context);
-return await global::Azure.Core.ProtocolOperationHelpers.ProcessMessageWithMonitorAsync<global::System.BinaryData, global::Samples.StartOperation>(Pipeline, message, ClientDiagnostics, "TestClient.Start", global::Azure.Core.OperationFinalStateVia.Location, context, waitUntil, response => response.Content, (operation, monitor) => new global::Samples.StartOperation(operation, monitor)).ConfigureAwait(false);

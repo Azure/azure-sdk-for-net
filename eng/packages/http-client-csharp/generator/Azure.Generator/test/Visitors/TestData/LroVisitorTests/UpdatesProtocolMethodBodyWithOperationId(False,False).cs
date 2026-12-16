@@ -1,2 +1,0 @@
-using global::Azure.Core.HttpMessage message = this.CreateStartRequest(context);
-return global::Azure.Core.ProtocolOperationHelpers.ProcessMessageWithMonitor<global::Azure.Core.VoidValue, global::Samples.StartOperation>(Pipeline, message, ClientDiagnostics, "TestClient.Start", global::Azure.Core.OperationFinalStateVia.Location, context, waitUntil, response => new global::Azure.Core.VoidValue(), (operation, monitor) => new global::Samples.StartOperation(operation, monitor));

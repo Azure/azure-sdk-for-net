@@ -26,9 +26,23 @@ namespace Azure.Core.Tests
             monitorResponse.SetContent(body);
 
             Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
-                operation, monitorResponse, ["details", "wire_id"], "Operation-Location", JobPath, "jobId", null));
+                operation, monitorResponse, ["details", "wire_id"], "Operation-Location", JobPath, "jobId"));
             Assert.AreEqual(body.Contains("body-id") ? "body-id" : "NOT_SET", ProtocolOperationHelpers.GetOperationId(
-                operation, monitorResponse, ["details", "wire_id"], null, null, null, null));
+                operation, monitorResponse, ["details", "wire_id"], null, null, null));
+        }
+
+        [Test]
+        public void OperationIdReadsMonitorBodyFromUnbufferedSeekableStream()
+        {
+            var (operation, _, _) = Start("{}", "Operation-Location", "https://test/jobs/path-id/status");
+            using var monitorResponse = new MockResponse(200);
+            // The pipeline does not buffer a seekable stream into a MemoryStream, so Response.Content would throw.
+            monitorResponse.ContentStream = new BufferedStream(new MemoryStream(Encoding.UTF8.GetBytes("""{"id":"body-id"}""")));
+            monitorResponse.ContentStream.Position = 3;
+
+            Assert.AreEqual("body-id", ProtocolOperationHelpers.GetOperationId(
+                operation, monitorResponse, ["id"], "Operation-Location", JobPath, "jobId"));
+            Assert.AreEqual(3, monitorResponse.ContentStream.Position);
         }
 
         [TestCase("Operation-Location", "Operation-Location", "job")]
@@ -45,49 +59,79 @@ namespace Azure.Core.Tests
             var (operation, monitor, _) = Start("{}", responseHeader, "https://test/jobs/job/status", requestUri: "https://test/jobs/job/status");
 
             Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
-                operation, monitor(), null, selectedHeader, JobPath, "jobId", null));
+                operation, monitor(), null, selectedHeader, JobPath, "jobId"));
         }
 
-        [TestCase("/primitive.a", null, ".a")]
-        [TestCase("/primitive.a", "Simple", ".a")]
-        [TestCase("/primitive.a", "Label", "a")]
-        [TestCase("/primitive;id=a", "Matrix", "a")]
-        [TestCase("/primitive;id=a%3Bb", "Matrix", "a;b")]
-        [TestCase("/primitive;id", "Matrix", "")]
-        [TestCase("/primitive;other=a", "Matrix", "NOT_SET")]
-        [TestCase("/primitive;id=a;other=b", "Matrix", "NOT_SET")]
-        [TestCase("/primitive;id=a", "Simple", ";id=a")]
-        [TestCase("/primitive/a%20b", "Path", "a b")]
-        [TestCase("/primitive#a", "Fragment", "a")]
-        [TestCase("/primitivea", "Label", "NOT_SET")]
-        public void OperationIdUsesPathParameterStyle(string path, string style, string expected)
+        // Whole segments, including the endpoint's own leading segments.
+        [TestCase("/jobs/{jobId}/status", "/jobs/abc/status", "abc")]
+        [TestCase("/jobs/{jobId}", "/jobs/abc", "abc")]
+        [TestCase("/jobs/{jobId}/status", "/language/v1/jobs/abc/status", "abc")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/a%20b/status", "a b")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/a%2Fb/status", "a/b")]
+        [TestCase("/jobs/{jobId}/status?fixed=true", "/jobs/abc/status", "abc")]
+        [TestCase("/jobs/{jobId}.json", "/jobs/abc.json", "abc")]
+        [TestCase("/jobs-{jobId}/status", "/jobs-abc/status", "abc")]
+        // Paths that do not match the route.
+        [TestCase("/jobs/{jobId}/status", "/other/abc/status", "NOT_SET")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/abc/result", "NOT_SET")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/status", "NOT_SET")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/abc/status/", "NOT_SET")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/a/b/status", "NOT_SET")]
+        [TestCase("/jobs/{jobId}/status", "/jobs//status", "NOT_SET")]
+        [TestCase("/jobs/{jobId}.json", "/jobs/abc.xml", "NOT_SET")]
+        [TestCase("/jobs/{otherId}/status", "/jobs/abc/status", "NOT_SET")]
+        // Expansion operators of the selected parameter.
+        [TestCase("/primitive{id}", "/primitive.a", ".a")]
+        [TestCase("/primitive{.id}", "/primitive.a", "a")]
+        [TestCase("/primitive{.id}", "/primitivea", "NOT_SET")]
+        [TestCase("/primitive{;id}", "/primitive;id=a", "a")]
+        [TestCase("/primitive{;id}", "/primitive;id=a%3Bb", "a;b")]
+        [TestCase("/primitive{;id}", "/primitive;id", "")]
+        [TestCase("/primitive{;id}", "/primitive;other=a", "NOT_SET")]
+        [TestCase("/primitive{;id}", "/primitive;idx=a", "NOT_SET")]
+        [TestCase("/primitive{;id}", "/primitive;id=a;other=b", "NOT_SET")]
+        [TestCase("/primitive{/id}", "/primitive/a%20b", "a b")]
+        [TestCase("/primitive{#id}", "/primitive", "NOT_SET")]
+        // A reserved expansion can span segments.
+        [TestCase("/jobs/{+jobId}/status", "/jobs/a/b%2Fc/status", "a/b/c")]
+        [TestCase("/jobs/{+jobId}/status", "/base/jobs/a/b/status", "a/b")]
+        [TestCase("/files/{+path}", "/files/a/b/c", "a/b/c")]
+        [TestCase("/jobs/{jobId}/status", "/jobs/a/b%2Fc/status", "NOT_SET")]
+        // Other placeholders can use any expansion, but must not share the selected parameter's segment.
+        [TestCase("/jobs{region}/{id}/status", "/jobs/west/abc/status", "abc")]
+        [TestCase("/jobs{region}/{id}/status", "/jobs.west/abc/status", "abc")]
+        [TestCase("/jobs{region}/{id}/status", "/jobs;region=west/abc/status", "abc")]
+        [TestCase("/jobs{region}/{id}/status", "/jobswest/abc/status", "abc")]
+        [TestCase("/jobs{region}/{id}/status", "/jobs/abc/status", "abc")]
+        [TestCase("/models/{modelId}/results/{id}", "/models/m1/results/abc", "abc")]
+        [TestCase("/jobs/{region}{id}", "/jobs/westabc", "NOT_SET")]
+        public void OperationIdMatchesPollingRoute(string route, string path, string expected)
         {
-            var (operation, monitor, _) = Start("{}", "Operation-Location", "https://test" + path);
+            var parameter = route.Contains("jobId") ? "jobId" : route.Contains("{+path}") ? "path" : "id";
+            var (operation, monitor, _) = Start("{}", "Operation-Location", "https://test" + path + "?api-version=1");
 
             Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
-                operation, monitor(), null, "Operation-Location", "/primitive{id}", "id", style));
-        }
-
-        [TestCase("/jobs/west/abc/status", "abc")]
-        [TestCase("/jobs.west/abc/status", "abc")]
-        [TestCase("/jobs;region=west/abc/status", "abc")]
-        [TestCase("/jobswest/abc/status", "abc")]
-        [TestCase("/jobs/abc/status", "abc")]
-        public void OperationIdAllowsAnyExpansionOfOtherPlaceholders(string path, string expected)
-        {
-            var (operation, monitor, _) = Start("{}", "Operation-Location", "https://test" + path);
-
-            Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
-                operation, monitor(), null, "Operation-Location", "/jobs{region}/{id}/status", "id", "Simple"));
+                operation, monitor(), null, "Operation-Location", route, parameter));
         }
 
         [Test]
-        public void OperationIdSupportsReservedPathExpansion()
+        public async Task ProcessMessageWithMonitorAsyncCreatesWaitForCompletionScope()
         {
-            var (operation, monitor, _) = Start("{}", "Operation-Location", "https://test/jobs/a/b%2Fc/status?opaque=retained");
+            using var testListener = new ClientDiagnosticListener("Azure.Core.TestFramework");
+            using var initial = new MockResponse(202);
+            initial.AddHeader("Operation-Location", "https://test/jobs/job/status");
+            using var completed = new MockResponse(200);
+            completed.SetContent("""{"status":"Succeeded"}""");
+            var pipeline = new HttpPipeline(new MockTransport(initial, completed), default);
+            using var message = pipeline.CreateMessage();
+            message.Request.Method = RequestMethod.Post;
+            message.Request.Uri.Reset(new Uri("https://test/jobs"));
 
-            Assert.AreEqual("a/b/c", ProtocolOperationHelpers.GetOperationId(
-                operation, monitor(), null, "Operation-Location", "/jobs/{+jobId}/status", "jobId", null));
+            await ProtocolOperationHelpers.ProcessMessageWithMonitorAsync<BinaryData, Operation<BinaryData>>(
+                pipeline, message, new ClientDiagnostics(new TestClientOptions()), "TestClient.Start", OperationFinalStateVia.OperationLocation,
+                null, WaitUntil.Completed, response => response.Content, (inner, _) => inner);
+
+            testListener.AssertScope("TestClient.Start.WaitForCompletion");
         }
 
         [TestCase(true, WaitUntil.Started)]
@@ -125,9 +169,9 @@ namespace Azure.Core.Tests
             Assert.AreEqual(waitUntil == WaitUntil.Completed, operation.HasCompleted);
             // The initial response body also has "id", but it is not a status-monitor response.
             Assert.AreEqual(waitUntil == WaitUntil.Completed ? "latest" : "NOT_SET",
-                ProtocolOperationHelpers.GetOperationId(operation, monitor(), ["id"], null, null, null, null));
+                ProtocolOperationHelpers.GetOperationId(operation, monitor(), ["id"], null, null, null));
             Assert.AreEqual("job", ProtocolOperationHelpers.GetOperationId(
-                operation, null, null, "Operation-Location", JobPath, "jobId", null));
+                operation, null, null, "Operation-Location", JobPath, "jobId"));
             Assert.AreEqual(waitUntil == WaitUntil.Completed ? 2 : 1, transport.Requests.Count);
             if (waitUntil == WaitUntil.Completed)
             {

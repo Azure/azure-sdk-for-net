@@ -30,7 +30,7 @@ namespace Samples
         public override bool HasCompleted => _operation.HasCompleted;
 
         /// <summary> Gets the selected server-issued operation identifier, or NOT_SET until available. </summary>
-        public override string Id => global::Azure.Core.ProtocolOperationHelpers.GetOperationId(_operation, _getStatusMonitorResponse.Invoke(), new string[] { "jobId" }, "Operation-Location", "/operations/{operationId}", "operationId", "Unknown");
+        public override string Id => global::Azure.Core.ProtocolOperationHelpers.GetOperationId(_operation, _getStatusMonitorResponse.Invoke(), new string[] { "jobId" }, "Operation-Location", "/operations/{operationId}", "operationId");
 
         /// <summary> Gets the Value. </summary>
         public override global::System.BinaryData Value => _operation.Value;

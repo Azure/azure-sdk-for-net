@@ -11,6 +11,7 @@ using Azure.Core;
 using Azure.Generator.Extensions;
 using Azure.Generator.Primitives;
 using Azure.Generator.Providers;
+using Azure.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
@@ -353,22 +354,11 @@ namespace Azure.Generator.Visitors
                         expression.Arguments[1],
                         scmMethod.Signature.Parameters[0]
                     ]);
-                var operation = ((AzureOutputLibrary)AzureClientGenerator.Instance.OutputLibrary).GetLroOperation(serviceMethod, client);
+                var operation = AzureClientGenerator.Instance.TypeFactory.CreateLroOperation(serviceMethod, client);
                 if (operation is not null)
                 {
                     // Wrap the protocol operation so that Operation.Id returns the selected @lroOperationId value.
-                    var response = new VariableExpression(typeof(Response), "response");
-                    expression.Update(
-                        methodName: expression.CallAsAsync ? "ProcessMessageWithMonitorAsync" : "ProcessMessageWithMonitor",
-                        arguments:
-                        [
-                            .. expression.Arguments,
-                            new FuncExpression([response.Declaration], operation.ResultType is null
-                                ? New.Instance(typeof(VoidValue))
-                                : response.Property(nameof(Response.Content))),
-                            operation.CreateFactory()
-                        ],
-                        typeArguments: [operation.ResultType ?? typeof(VoidValue), operation.Type]);
+                    return ProtocolOperationHelpersSnippets.ProcessMessageWithMonitor(expression, operation.ResultType, operation.Type, operation.CreateFactory());
                 }
             }
 

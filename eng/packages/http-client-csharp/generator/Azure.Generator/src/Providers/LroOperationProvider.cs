@@ -3,12 +3,14 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
@@ -20,6 +22,12 @@ using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Providers
 {
+    /// <summary>
+    /// Builds the internal <see cref="Operation"/> or <see cref="Operation{T}"/> subclass that a protocol method returns when its
+    /// long-running operation selects an operation ID with <c>@lroOperationId</c>. The generated type delegates to the wrapped
+    /// protocol operation and overrides <see cref="Operation.Id"/> to read the selected status-monitor property or polling URI
+    /// path parameter, so generated method signatures are unchanged.
+    /// </summary>
     internal sealed class LroOperationProvider : TypeProvider
     {
         private readonly InputLongRunningServiceMethod _method;
@@ -34,9 +42,8 @@ namespace Azure.Generator.Providers
             _client = client;
             _name = name;
             ResultType = method.Response.Type is null ? null : new CSharpType(typeof(BinaryData));
-            var resultType = ResultType;
             _operation = new FieldProvider(FieldModifiers.Private | FieldModifiers.ReadOnly,
-                resultType is null ? typeof(Operation) : new CSharpType(typeof(Operation<>), resultType),
+                ResultType is null ? typeof(Operation) : new CSharpType(typeof(Operation<>), ResultType),
                 "_operation", this);
             _getResponse = new FieldProvider(FieldModifiers.Private | FieldModifiers.ReadOnly,
                 typeof(Func<Response>), "_getStatusMonitorResponse", this);
@@ -45,7 +52,7 @@ namespace Azure.Generator.Providers
         internal CSharpType? ResultType { get; }
         protected override string BuildName() => _name;
         protected override string BuildNamespace() => _client.Type.Namespace;
-        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", "LongRunningOperation", $"{Name}.cs");
+        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{Name}.cs");
         protected override FormattableString BuildDescription() => $"Tracks the long-running {_method.Name} operation and exposes its selected operation ID.";
         protected override TypeSignatureModifiers BuildDeclarationModifiers() => TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial;
         protected override CSharpType BuildBaseType() => _operation.Type;
@@ -68,49 +75,95 @@ namespace Azure.Generator.Providers
 
         protected override PropertyProvider[] BuildProperties()
         {
-            var properties = new List<PropertyProvider>
+            var modifiers = MethodSignatureModifiers.Public | MethodSignatureModifiers.Override;
+            var hasCompleted = new PropertyProvider(null, modifiers, typeof(bool), nameof(Operation.HasCompleted),
+                new ExpressionPropertyBody(_operation.Property(nameof(Operation.HasCompleted))), this);
+            var id = new PropertyProvider($"Gets the selected server-issued operation identifier, or NOT_SET until available.",
+                modifiers, typeof(string), nameof(Operation.Id), new ExpressionPropertyBody(BuildId()), this);
+            if (ResultType is null)
             {
-                DelegatedProperty("HasCompleted", typeof(bool)),
-                new PropertyProvider($"Gets the selected server-issued operation identifier, or NOT_SET until available.",
-                    MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(string), "Id",
-                    new ExpressionPropertyBody(BuildId()), this)
-            };
-            if (ResultType is not null)
-            {
-                properties.Add(DelegatedProperty("Value", ResultType));
-                properties.Add(DelegatedProperty("HasValue", typeof(bool)));
+                return [hasCompleted, id];
             }
-            return properties.ToArray();
+            return
+            [
+                hasCompleted,
+                id,
+                new PropertyProvider(null, modifiers, ResultType, nameof(Operation<BinaryData>.Value),
+                    new ExpressionPropertyBody(_operation.Property(nameof(Operation<BinaryData>.Value))), this),
+                new PropertyProvider(null, modifiers, typeof(bool), nameof(Operation<BinaryData>.HasValue),
+                    new ExpressionPropertyBody(_operation.Property(nameof(Operation<BinaryData>.HasValue))), this)
+            ];
         }
-
-        private PropertyProvider DelegatedProperty(string name, CSharpType type) =>
-            new(null, MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, type, name,
-                new ExpressionPropertyBody(_operation.Property(name)), this);
 
         private ValueExpression BuildId()
         {
-            var metadata = _method.LongRunningServiceMetadata.OperationIds;
-            var path = metadata.OfType<InputLroOperationIdPathMetadata>().SingleOrDefault();
-            var body = metadata.OfType<InputLroOperationIdPropertyMetadata>().SingleOrDefault();
-            string? pollingLinkHeader = null;
-            if (path is not null && !TryGetPollingLinkHeader(path.Source, out pollingLinkHeader))
+            var operationIds = _method.LongRunningServiceMetadata.OperationIds;
+            var property = operationIds.OfType<InputLroOperationIdPropertyMetadata>().SingleOrDefault();
+            var path = operationIds.OfType<InputLroOperationIdPathMetadata>().SingleOrDefault();
+
+            ValueExpression propertySegments = property is null
+                ? Null
+                : New.Array(typeof(string), [.. property.PropertySegments.Select(p => Literal(p.SerializationOptions?.Json?.Name ?? p.SerializedName))]);
+            ValueExpression pollingLinkHeader = Null;
+            ValueExpression pollingRoute = Null;
+            ValueExpression pathParameter = Null;
+            if (path is not null && TryGetPollingUriSelection(path, out var header, out var route))
             {
-                AzureClientGenerator.Instance.Emitter.ReportDiagnostic(
-                    "unsupported-lro-operation-id-source",
-                    $"The polling link of operation '{_method.Name}' comes from '{path.Source.Location}' '{path.Source.Property.SerializedName}', which the generated operation does not poll. The operation ID is not extracted from the polling URI.",
-                    _method.CrossLanguageDefinitionId);
-                path = null;
+                pollingLinkHeader = header is null ? Null : Literal(header);
+                pollingRoute = Literal(route);
+                pathParameter = Literal(path.PathParameter.SerializedName);
             }
-            return Static(typeof(ProtocolOperationHelpers)).Invoke("GetOperationId",
-            [
-                _operation,
-                _getResponse.AsValueExpression.Invoke("Invoke"),
-                body is null ? Null : New.Array(typeof(string), body.PropertySegments.Select(p => Literal(p.SerializationOptions?.Json?.Name ?? p.SerializedName)).ToArray()),
-                pollingLinkHeader is null ? Null : Literal(pollingLinkHeader),
-                path is null ? Null : Literal(path.PollingPath),
-                path is null ? Null : Literal(path.PathParameter.SerializedName),
-                path is null ? Null : Literal(path.PathParameter.Style.ToString())
-            ]);
+            return ProtocolOperationHelpersSnippets.GetOperationId(
+                _operation, _getResponse.AsValueExpression.Invoke("Invoke"), propertySegments, pollingLinkHeader, pollingRoute, pathParameter);
+        }
+
+        /// <summary>
+        /// Gets the polling link header and route from which the selected path parameter is read, or reports why it cannot be read
+        /// from the URI the generated operation polls.
+        /// </summary>
+        private bool TryGetPollingUriSelection(InputLroOperationIdPathMetadata path, out string? pollingLinkHeader, [NotNullWhen(true)] out string? pollingRoute)
+        {
+            pollingRoute = null;
+            if (!TryGetPollingLinkHeader(path.Source, out pollingLinkHeader))
+            {
+                ReportUnsupportedPathSelection("unsupported-lro-operation-id-source",
+                    $"The polling link of operation '{_method.Name}' comes from '{path.Source.Location}' '{path.Source.Property.SerializedName}', which the generated operation does not poll.");
+                return false;
+            }
+            pollingRoute = GetPollingRoute(path);
+            if (pollingRoute is null)
+            {
+                ReportUnsupportedPathSelection("unsupported-lro-operation-id-path",
+                    $"The operation ID parameter '{path.PathParameter.SerializedName}' of operation '{_method.Name}' cannot be read from the polling route '{path.PollingPath}'.");
+                return false;
+            }
+            return true;
+        }
+
+        private void ReportUnsupportedPathSelection(string code, string message)
+            => AzureClientGenerator.Instance.Emitter.ReportDiagnostic(code,
+                $"{message} The operation ID is not extracted from the polling URI.", _method.CrossLanguageDefinitionId);
+
+        /// <summary>
+        /// TCGC removes RFC 6570 expansion operators from the polling route, so this restores the selected parameter's operator,
+        /// for example <c>{+jobId}</c> for a reserved expansion. Returns null for a fragment expansion, which is never sent to the service.
+        /// </summary>
+        private static string? GetPollingRoute(InputLroOperationIdPathMetadata path)
+        {
+            var parameter = path.PathParameter;
+            string? expansion = parameter.Style switch
+            {
+                InputPathParameterStyle.Label => ".",
+                InputPathParameterStyle.Matrix => ";",
+                InputPathParameterStyle.Path => "/",
+                InputPathParameterStyle.Fragment => null,
+                _ => parameter.AllowReserved ? "+" : string.Empty
+            };
+            var placeholder = $"{{{parameter.SerializedName}}}";
+            var index = path.PollingPath.IndexOf(placeholder, StringComparison.Ordinal);
+            return expansion is null || index < 0
+                ? null
+                : $"{path.PollingPath.Substring(0, index)}{{{expansion}{parameter.SerializedName}}}{path.PollingPath.Substring(index + placeholder.Length)}";
         }
 
         // Azure.Core polls the initial request URI or the first of these headers present on the initial response.
@@ -143,7 +196,8 @@ namespace Azure.Generator.Providers
             var cancellationToken = new ParameterProvider("cancellationToken", $"The cancellation token.", typeof(CancellationToken), Default);
             var pollingInterval = new ParameterProvider("pollingInterval", $"The polling interval.", typeof(TimeSpan));
             var delayStrategy = new ParameterProvider("delayStrategy", $"The polling delay strategy.", typeof(DelayStrategy));
-            var methods = new List<MethodProvider>
+            // Four status members plus two or four wait methods for each of the three wait overloads.
+            var methods = new List<MethodProvider>(ResultType is null ? 10 : 16)
             {
                 new MethodProvider(new MethodSignature("GetRawResponse", null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(Response), null, []),
