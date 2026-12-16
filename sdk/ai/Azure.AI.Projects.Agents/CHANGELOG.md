@@ -75,6 +75,7 @@
   | --- | --- | --- |
   | `VoiceAgentVoiceConfiguration` | `CustomLexiconUri` | `CustomLexiconUri` |
   | `VoiceAgentVoiceConfiguration` | `CustomTextNormalizationUrl` | `CustomTextNormalizationUri` |
+ - Agent Insight do not need the `Foundry-Features: AgentInsights=V1Preview` header and warning suppression anymore.
 
 ### Bugs Fixed
 - Removed blanket Voice Agents preview headers from GA generation, conversation/audio reads, and non-SIP telephony. Conditional operations now preserve explicit caller opt-ins; native GPT Live history and telephony campaigns retain their required preview header.

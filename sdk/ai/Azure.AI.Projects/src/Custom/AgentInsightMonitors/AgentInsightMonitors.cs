@@ -4,13 +4,11 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure.AI.Projects.Memory;
 
 namespace Azure.AI.Projects;
 
-[Experimental("AAIP001")]
 [CodeGenSuppress("GetAll", typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetAllAsync", typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetAll", typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(RequestOptions))]

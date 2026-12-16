@@ -187,8 +187,6 @@ public class AgentInsightFilterContractTests
             Assert.That(query.ContainsKey("category"), Is.False);
             Assert.That(query.ContainsKey("severity"), Is.False);
             Assert.That(query.ContainsKey("status"), Is.False);
-            Assert.That(request.Headers.TryGetValue("Foundry-Features", out string features), Is.True);
-            Assert.That(features, Does.Contain("AgentInsights=V1Preview"));
         });
     }
 
