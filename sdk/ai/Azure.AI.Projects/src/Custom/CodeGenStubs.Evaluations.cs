@@ -124,7 +124,7 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("InsightScheduleTask")] public partial class InsightScheduleTask { }
 [CodeGenType("InsightsMetadata")] public partial class InsightsMetadata { }
 [CodeGenType("InsightSummary")] public partial class InsightSummary { }
-[CodeGenType("InsightType")] public readonly partial struct InsightType { }
+[CodeGenType("InsightType")][Experimental("AAIP001")] public readonly partial struct InsightType { }
 [CodeGenType("JsonlEvalRunDataSource")] public partial class JsonlEvalRunDataSource { }
 [CodeGenType("JsonObjectResponseFormat")] public partial class JsonObjectResponseFormat { }
 [CodeGenType("JsonSchemaDefinition")] public partial class JsonSchemaDefinition { }

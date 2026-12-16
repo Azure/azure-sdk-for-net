@@ -3592,6 +3592,7 @@ namespace Azure.AI.Projects
         /// <param name="maxSamples"> Maximum number of samples to generate, up to service-defined limits. </param>
         /// <param name="questionTypes"> The question types to generate. Used only for fine-tuning scenarios. </param>
         /// <returns> A new <see cref="Projects.SimpleQnADataGenerationJobConfiguration"/> instance for mocking. </returns>
+#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         public static SimpleQnADataGenerationJobConfiguration SimpleQnADataGenerationJobConfiguration(float? trainSplit = default, DataGenerationModelOptions modelOptions = default, int maxSamples = default, IEnumerable<SimpleQnAFineTuningQuestionType> questionTypes = default)
         {
             questionTypes ??= new ChangeTrackingList<SimpleQnAFineTuningQuestionType>();
@@ -3604,6 +3605,7 @@ namespace Azure.AI.Projects
                 maxSamples,
                 questionTypes.ToList());
         }
+#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
         /// <summary> The configuration for a data generation job with Traces type. </summary>
         /// <param name="trainSplit"> The proportion of the generated data to be used for training when the data is used for fine-tuning. The rest will be used for validation. Value should be between 0 and 1. </param>
