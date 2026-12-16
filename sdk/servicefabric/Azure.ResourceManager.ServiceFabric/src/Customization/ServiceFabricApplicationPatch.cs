@@ -7,7 +7,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
     // which loses the etag property. Adding it back for backward compatibility.
     public partial class ServiceFabricApplicationPatch
     {
+        // Internal setter enables ArmServiceFabricModelFactory.ServiceFabricApplicationPatch to populate ETag for mocking.
         /// <summary> Azure resource etag. </summary>
-        public ETag? ETag { get; }
+        public ETag? ETag { get; internal set; }
     }
 }

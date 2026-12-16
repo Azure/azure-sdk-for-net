@@ -1,14 +1,18 @@
 # Release History
 
-## 1.2.0-beta.5 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 1.2.0-beta.5 (2026-12-16)
 
 ### Bugs Fixed
 
+- Fixed `ArmServiceFabricModelFactory.ServiceFabricClusterData` (`1.1.0` compatibility overload) dropping `upgradePauseStartOn` and `upgradePauseEndOn`, and restored GA `1.1.0` optional parameter defaults and ordering on `ArmServiceFabricModelFactory.ServiceFabricClusterData`, `ArmServiceFabricModelFactory.ServiceFabricApplicationData`, and `ArmServiceFabricModelFactory.ServiceFabricApplicationPatch`.
+- Fixed `SetTags`/`SetTagsAsync` on `ServiceFabricClusterResource`, `ServiceFabricApplicationResource`, `ServiceFabricApplicationTypeResource`, `ServiceFabricApplicationTypeVersionResource`, and `ServiceFabricServiceResource` to replace tags in a single PUT instead of deleting and re-reading the tag resource.
+- Fixed `SubscriptionResource.GetServiceFabricVmSizeResources(AzureLocation)` so it no longer caches the collection across locations.
+- Fixed `SubscriptionResource.GetServiceFabricClusters` to honor `ArmClientOptions.SetApiVersion` for `Microsoft.ServiceFabric/clusters`.
+- Fixed async paging to propagate `WithCancellation(cancellationToken)`.
+
 ### Other Changes
+
+- Upgraded dependent `Azure.Core` from `1.59.0` to `1.65.1`.
 
 ## 1.2.0-beta.4 (2026-06-30)
 
