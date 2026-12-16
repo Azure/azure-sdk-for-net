@@ -14,51 +14,51 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Represents the GPU partition details. </summary>
-    public partial class GpuPartition : IJsonModel<GpuPartition>
+    public partial class PartitionDetails : IJsonModel<PartitionDetails>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual GpuPartition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PartitionDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GpuPartition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PartitionDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeGpuPartition(document.RootElement, options);
+                        return DeserializePartitionDetails(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(GpuPartition)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PartitionDetails)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GpuPartition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PartitionDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerHciContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(GpuPartition)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PartitionDetails)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GpuPartition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PartitionDetails>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GpuPartition IPersistableModel<GpuPartition>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PartitionDetails IPersistableModel<PartitionDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<GpuPartition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PartitionDetails>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<GpuPartition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PartitionDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GpuPartition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PartitionDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(GpuPartition)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PartitionDetails)} does not support writing '{format}' format.");
             }
             if (options.Format != "W" && Optional.IsDefined(UniqueId))
             {
@@ -123,24 +123,24 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GpuPartition IJsonModel<GpuPartition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PartitionDetails IJsonModel<PartitionDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual GpuPartition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PartitionDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GpuPartition>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PartitionDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(GpuPartition)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PartitionDetails)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeGpuPartition(document.RootElement, options);
+            return DeserializePartitionDetails(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static GpuPartition DeserializeGpuPartition(JsonElement element, ModelReaderWriterOptions options)
+        internal static PartitionDetails DeserializePartitionDetails(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.Hci.Models
             string currentVram = default;
             string currentEncode = default;
             string currentDecode = default;
-            GpuWorkloadDetails workloadDetail = default;
+            WorkloadDetails workloadDetail = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    workloadDetail = GpuWorkloadDetails.DeserializeGpuWorkloadDetails(prop.Value, options);
+                    workloadDetail = WorkloadDetails.DeserializeWorkloadDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.Hci.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GpuPartition(
+            return new PartitionDetails(
                 uniqueId,
                 partitionId,
                 currentVram,

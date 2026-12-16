@@ -117,10 +117,10 @@ namespace Azure.ResourceManager.Hci.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(LastUpdatedOn))
+            if (options.Format != "W" && Optional.IsDefined(LastUpdated))
             {
                 writer.WritePropertyName("lastUpdated"u8);
-                writer.WriteStringValue(LastUpdatedOn.Value, "O");
+                writer.WriteStringValue(LastUpdated.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Hci.Models
             int? consumedPartitionCount = default;
             int? effectiveAvailablePartitionCount = default;
             IReadOnlyList<CapacityGpuGroup> groups = default;
-            DateTimeOffset? lastUpdatedOn = default;
+            DateTimeOffset? lastUpdated = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    lastUpdatedOn = prop.Value.GetDateTimeOffset("O");
+                    lastUpdated = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.Hci.Models
                 consumedPartitionCount,
                 effectiveAvailablePartitionCount,
                 groups ?? new ChangeTrackingList<CapacityGpuGroup>(),
-                lastUpdatedOn,
+                lastUpdated,
                 additionalBinaryDataProperties);
         }
     }

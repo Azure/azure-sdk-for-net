@@ -15,20 +15,20 @@ namespace Azure.ResourceManager.Hci.Models
     /// Patch shape for Day N edits to Capacity Settings. Only appliedPolicy fields are
     /// updatable; reportedCapacity, provisioningState, and lastUpdated remain service-owned.
     /// </summary>
-    public partial class HciClusterCapacitySettingPatch
+    public partial class CapacitySettingPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="HciClusterCapacitySettingPatch"/>. </summary>
-        public HciClusterCapacitySettingPatch()
+        /// <summary> Initializes a new instance of <see cref="CapacitySettingPatch"/>. </summary>
+        public CapacitySettingPatch()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="HciClusterCapacitySettingPatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CapacitySettingPatch"/>. </summary>
         /// <param name="properties"> The patchable properties of the Capacity Settings resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciClusterCapacitySettingPatch(CapacitySettingPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacitySettingPatch(CapacitySettingPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -37,5 +37,23 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> The patchable properties of the Capacity Settings resource. </summary>
         [WirePath("properties")]
         internal CapacitySettingPatchProperties Properties { get; set; }
+
+        /// <summary> Updated placement policy to apply to capacity calculations. </summary>
+        [WirePath("properties.appliedPolicy")]
+        public AppliedCapacityPolicy CapacitySettingPatchAppliedPolicy
+        {
+            get
+            {
+                return Properties is null ? default : Properties.AppliedPolicy;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CapacitySettingPatchProperties();
+                }
+                Properties.AppliedPolicy = value;
+            }
+        }
     }
 }

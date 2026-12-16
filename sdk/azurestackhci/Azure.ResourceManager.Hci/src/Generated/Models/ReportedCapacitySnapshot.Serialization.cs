@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.Hci.Models
             {
                 throw new FormatException($"The model {nameof(ReportedCapacitySnapshot)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(LastUpdatedOn))
+            if (options.Format != "W" && Optional.IsDefined(LastUpdated))
             {
                 writer.WritePropertyName("lastUpdated"u8);
-                writer.WriteStringValue(LastUpdatedOn.Value, "O");
+                writer.WriteStringValue(LastUpdated.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(Storage))
             {
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Hci.Models
             {
                 return null;
             }
-            DateTimeOffset? lastUpdatedOn = default;
+            DateTimeOffset? lastUpdated = default;
             CapacityStorageSnapshot storage = default;
             CapacityCpuSnapshot cpu = default;
             CapacityMemorySnapshot memory = default;
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    lastUpdatedOn = prop.Value.GetDateTimeOffset("O");
+                    lastUpdated = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("storage"u8))
@@ -268,7 +268,7 @@ namespace Azure.ResourceManager.Hci.Models
                 }
             }
             return new ReportedCapacitySnapshot(
-                lastUpdatedOn,
+                lastUpdated,
                 storage,
                 cpu,
                 memory,

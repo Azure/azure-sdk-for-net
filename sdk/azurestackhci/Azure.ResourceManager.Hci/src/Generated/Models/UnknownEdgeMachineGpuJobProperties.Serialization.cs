@@ -119,8 +119,8 @@ namespace Azure.ResourceManager.Hci.Models
             EceDeploymentMode? deploymentMode = default;
             HciProvisioningState? provisioningState = default;
             string jobId = default;
-            DateTimeOffset? startsOn = default;
-            DateTimeOffset? endsOn = default;
+            DateTimeOffset? startTimeUtc = default;
+            DateTimeOffset? endTimeUtc = default;
             HciJobStatus? status = default;
             ResponseError error = default;
             HciClusterJobReportedProperties reportedProperties = default;
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    startsOn = prop.Value.GetDateTimeOffset("O");
+                    startTimeUtc = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("endTimeUtc"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    endsOn = prop.Value.GetDateTimeOffset("O");
+                    endTimeUtc = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -216,8 +216,8 @@ namespace Azure.ResourceManager.Hci.Models
                 deploymentMode,
                 provisioningState,
                 jobId,
-                startsOn,
-                endsOn,
+                startTimeUtc,
+                endTimeUtc,
                 status,
                 error,
                 reportedProperties,

@@ -12,16 +12,16 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Properties for creating GPU partitions for virtualization and workload isolation. </summary>
-    public partial class HciGpuCreatePartitionJobProperties : ClusterJobProperties
+    public partial class GpuCreatePartitionJobProperties : ClusterJobProperties
     {
-        /// <summary> Initializes a new instance of <see cref="HciGpuCreatePartitionJobProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="GpuCreatePartitionJobProperties"/>. </summary>
         /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
-        public HciGpuCreatePartitionJobProperties(int partitionCount) : base(HciJobType.GpuCreatePartition)
+        public GpuCreatePartitionJobProperties(int partitionCount) : base(HciJobType.GpuCreatePartition)
         {
             PartitionCount = partitionCount;
         }
 
-        /// <summary> Initializes a new instance of <see cref="HciGpuCreatePartitionJobProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="GpuCreatePartitionJobProperties"/>. </summary>
         /// <param name="jobType"> Job Type to support polymorphic resource. </param>
         /// <param name="deploymentMode"> Deployment mode to trigger job. </param>
         /// <param name="provisioningState"> Job provisioning state. </param>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="reportedProperties"> Reported properties for job. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
-        internal HciGpuCreatePartitionJobProperties(HciJobType jobType, EceDeploymentMode? deploymentMode, HciProvisioningState? provisioningState, string jobId, DateTimeOffset? startsOn, DateTimeOffset? endsOn, HciJobStatus? status, HciClusterJobReportedProperties reportedProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties, int partitionCount) : base(jobType, deploymentMode, provisioningState, jobId, startsOn, endsOn, status, reportedProperties, additionalBinaryDataProperties)
+        internal GpuCreatePartitionJobProperties(HciJobType jobType, EceDeploymentMode? deploymentMode, HciProvisioningState? provisioningState, string jobId, DateTimeOffset? startsOn, DateTimeOffset? endsOn, HciJobStatus? status, HciClusterJobReportedProperties reportedProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties, int partitionCount) : base(jobType, deploymentMode, provisioningState, jobId, startsOn, endsOn, status, reportedProperties, additionalBinaryDataProperties)
         {
             PartitionCount = partitionCount;
         }

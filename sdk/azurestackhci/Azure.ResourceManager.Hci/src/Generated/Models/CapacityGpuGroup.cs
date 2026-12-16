@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="reservedPartitionableGpuCount"> Number of partitionable GPUs reserved by policy, represented as a decimal string. </param>
         /// <param name="consumedPartitionableGpuCount"> Number of partitionable GPUs consumed by workloads, represented as a decimal string. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityGpuGroup(string @type, GpuMode? mode, int? partitionSizeInMB, int? totalAssignableGpuCount, int? reservedAssignableGpuCount, int? consumedAssignableGpuCount, int? totalPartitionableGpuCount, int? reservedPartitionableGpuCount, int? consumedPartitionableGpuCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityGpuGroup(string @type, string mode, string partitionSizeInMB, string totalAssignableGpuCount, string reservedAssignableGpuCount, string consumedAssignableGpuCount, string totalPartitionableGpuCount, string reservedPartitionableGpuCount, string consumedPartitionableGpuCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Mode = mode;
@@ -53,34 +53,34 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> GPU assignment mode represented by the group. </summary>
         [WirePath("mode")]
-        public GpuMode? Mode { get; }
+        public string Mode { get; }
 
         /// <summary> Partition size in megabytes, represented as a decimal string. </summary>
         [WirePath("partitionSizeInMB")]
-        public int? PartitionSizeInMB { get; }
+        public string PartitionSizeInMB { get; }
 
         /// <summary> Total number of assignable GPUs, represented as a decimal string. </summary>
         [WirePath("totalAssignableGpuCount")]
-        public int? TotalAssignableGpuCount { get; }
+        public string TotalAssignableGpuCount { get; }
 
         /// <summary> Number of assignable GPUs reserved by policy, represented as a decimal string. </summary>
         [WirePath("reservedAssignableGpuCount")]
-        public int? ReservedAssignableGpuCount { get; }
+        public string ReservedAssignableGpuCount { get; }
 
         /// <summary> Number of assignable GPUs consumed by workloads, represented as a decimal string. </summary>
         [WirePath("consumedAssignableGpuCount")]
-        public int? ConsumedAssignableGpuCount { get; }
+        public string ConsumedAssignableGpuCount { get; }
 
         /// <summary> Total number of partitionable GPUs, represented as a decimal string. </summary>
         [WirePath("totalPartitionableGpuCount")]
-        public int? TotalPartitionableGpuCount { get; }
+        public string TotalPartitionableGpuCount { get; }
 
         /// <summary> Number of partitionable GPUs reserved by policy, represented as a decimal string. </summary>
         [WirePath("reservedPartitionableGpuCount")]
-        public int? ReservedPartitionableGpuCount { get; }
+        public string ReservedPartitionableGpuCount { get; }
 
         /// <summary> Number of partitionable GPUs consumed by workloads, represented as a decimal string. </summary>
         [WirePath("consumedPartitionableGpuCount")]
-        public int? ConsumedPartitionableGpuCount { get; }
+        public string ConsumedPartitionableGpuCount { get; }
     }
 }

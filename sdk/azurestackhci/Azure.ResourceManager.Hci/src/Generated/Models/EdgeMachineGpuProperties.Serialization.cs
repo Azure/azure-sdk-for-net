@@ -104,15 +104,15 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("pciLocation"u8);
                 writer.WriteStringValue(PciLocation);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsAssignable))
+            if (options.Format != "W" && Optional.IsDefined(Assignable))
             {
                 writer.WritePropertyName("assignable"u8);
-                writer.WriteBooleanValue(IsAssignable.Value);
+                writer.WriteBooleanValue(Assignable.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsPartitionable))
+            if (options.Format != "W" && Optional.IsDefined(Partitionable))
             {
                 writer.WritePropertyName("partitionable"u8);
-                writer.WriteBooleanValue(IsPartitionable.Value);
+                writer.WriteBooleanValue(Partitionable.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(HostDriverVersion))
             {
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("assignmentStatus"u8);
                 writer.WriteStringValue(AssignmentStatus);
             }
-            if (options.Format != "W" && Optional.IsDefined(GpuMode))
+            if (Optional.IsDefined(GpuMode))
             {
                 writer.WritePropertyName("gpuMode"u8);
                 writer.WriteStringValue(GpuMode.Value.ToString());
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.Hci.Models
             if (options.Format != "W" && Optional.IsDefined(TotalMemoryInBytes))
             {
                 writer.WritePropertyName("totalMemoryInBytes"u8);
-                writer.WriteStringValue(TotalMemoryInBytes.Value.ToString());
+                writer.WriteStringValue(TotalMemoryInBytes);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -202,8 +202,8 @@ namespace Azure.ResourceManager.Hci.Models
             string model = default;
             string status = default;
             string pciLocation = default;
-            bool? isAssignable = default;
-            bool? isPartitionable = default;
+            bool? assignable = default;
+            bool? partitionable = default;
             string hostDriverVersion = default;
             string assignmentStatus = default;
             GpuMode? gpuMode = default;
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Hci.Models
             GpuPartitionDetails partitionDetails = default;
             string acceleratorType = default;
             string memoryModel = default;
-            long? totalMemoryInBytes = default;
+            string totalMemoryInBytes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    isAssignable = prop.Value.GetBoolean();
+                    assignable = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("partitionable"u8))
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    isPartitionable = prop.Value.GetBoolean();
+                    partitionable = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("hostDriverVersion"u8))
@@ -316,11 +316,7 @@ namespace Azure.ResourceManager.Hci.Models
                 }
                 if (prop.NameEquals("totalMemoryInBytes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    totalMemoryInBytes = long.Parse(prop.Value.GetString());
+                    totalMemoryInBytes = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -335,8 +331,8 @@ namespace Azure.ResourceManager.Hci.Models
                 model,
                 status,
                 pciLocation,
-                isAssignable,
-                isPartitionable,
+                assignable,
+                partitionable,
                 hostDriverVersion,
                 assignmentStatus,
                 gpuMode,

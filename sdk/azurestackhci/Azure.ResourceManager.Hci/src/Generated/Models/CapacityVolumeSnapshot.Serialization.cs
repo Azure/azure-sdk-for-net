@@ -87,17 +87,17 @@ namespace Azure.ResourceManager.Hci.Models
             if (options.Format != "W" && Optional.IsDefined(SizeInBytes))
             {
                 writer.WritePropertyName("sizeInBytes"u8);
-                writer.WriteStringValue(SizeInBytes.Value.ToString());
+                writer.WriteStringValue(SizeInBytes);
             }
             if (options.Format != "W" && Optional.IsDefined(SizeRemainingInBytes))
             {
                 writer.WritePropertyName("sizeRemainingInBytes"u8);
-                writer.WriteStringValue(SizeRemainingInBytes.Value.ToString());
+                writer.WriteStringValue(SizeRemainingInBytes);
             }
             if (options.Format != "W" && Optional.IsDefined(SizeConsumedInBytes))
             {
                 writer.WritePropertyName("sizeConsumedInBytes"u8);
-                writer.WriteStringValue(SizeConsumedInBytes.Value.ToString());
+                writer.WriteStringValue(SizeConsumedInBytes);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.Hci.Models
             }
             string id = default;
             string path = default;
-            long? sizeInBytes = default;
-            long? sizeRemainingInBytes = default;
-            long? sizeConsumedInBytes = default;
+            string sizeInBytes = default;
+            string sizeRemainingInBytes = default;
+            string sizeConsumedInBytes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,29 +161,17 @@ namespace Azure.ResourceManager.Hci.Models
                 }
                 if (prop.NameEquals("sizeInBytes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sizeInBytes = long.Parse(prop.Value.GetString());
+                    sizeInBytes = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sizeRemainingInBytes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sizeRemainingInBytes = long.Parse(prop.Value.GetString());
+                    sizeRemainingInBytes = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sizeConsumedInBytes"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sizeConsumedInBytes = long.Parse(prop.Value.GetString());
+                    sizeConsumedInBytes = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

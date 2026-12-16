@@ -105,15 +105,15 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("jobId"u8);
                 writer.WriteStringValue(JobId);
             }
-            if (options.Format != "W" && Optional.IsDefined(StartsOn))
+            if (options.Format != "W" && Optional.IsDefined(StartTimeUtc))
             {
                 writer.WritePropertyName("startTimeUtc"u8);
-                writer.WriteStringValue(StartsOn.Value, "O");
+                writer.WriteStringValue(StartTimeUtc.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(EndsOn))
+            if (options.Format != "W" && Optional.IsDefined(EndTimeUtc))
             {
                 writer.WritePropertyName("endTimeUtc"u8);
-                writer.WriteStringValue(EndsOn.Value, "O");
+                writer.WriteStringValue(EndTimeUtc.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(Status))
             {

@@ -40,16 +40,16 @@ namespace Azure.ResourceManager.Hci.Models
         /// Total remaining memory across nodes after workload allocation and
         /// policy/platform reservation. Summed value; not a per-node fit guarantee.
         /// </param>
-        /// <param name="lastUpdatedOn"> Last memory update time. </param>
+        /// <param name="lastUpdated"> Last memory update time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityMemorySnapshot(long? totalBytes, long? workloadAllocatedBytes, long? policyReservedBytes, long? systemReservedBytes, long? aggregateAvailableBytes, DateTimeOffset? lastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityMemorySnapshot(long? totalBytes, long? workloadAllocatedBytes, long? policyReservedBytes, long? systemReservedBytes, long? aggregateAvailableBytes, DateTimeOffset? lastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TotalBytes = totalBytes;
             WorkloadAllocatedBytes = workloadAllocatedBytes;
             PolicyReservedBytes = policyReservedBytes;
             SystemReservedBytes = systemReservedBytes;
             AggregateAvailableBytes = aggregateAvailableBytes;
-            LastUpdatedOn = lastUpdatedOn;
+            LastUpdated = lastUpdated;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -84,6 +84,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last memory update time. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdatedOn { get; }
+        public DateTimeOffset? LastUpdated { get; }
     }
 }

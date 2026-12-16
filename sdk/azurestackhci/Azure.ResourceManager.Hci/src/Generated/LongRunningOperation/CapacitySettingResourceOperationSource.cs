@@ -15,13 +15,13 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.Hci
 {
     /// <summary></summary>
-    internal partial class HciClusterCapacitySettingResourceOperationSource : IOperationSource<HciClusterCapacitySettingResource>
+    internal partial class CapacitySettingResourceOperationSource : IOperationSource<CapacitySettingResource>
     {
         private readonly ArmClient _client;
 
         /// <summary></summary>
         /// <param name="client"></param>
-        internal HciClusterCapacitySettingResourceOperationSource(ArmClient client)
+        internal CapacitySettingResourceOperationSource(ArmClient client)
         {
             _client = client;
         }
@@ -29,21 +29,21 @@ namespace Azure.ResourceManager.Hci
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        HciClusterCapacitySettingResource IOperationSource<HciClusterCapacitySettingResource>.CreateResult(Response response, CancellationToken cancellationToken)
+        CapacitySettingResource IOperationSource<CapacitySettingResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            HciClusterCapacitySettingData data = HciClusterCapacitySettingData.DeserializeHciClusterCapacitySettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new HciClusterCapacitySettingResource(_client, data);
+            CapacitySettingData data = CapacitySettingData.DeserializeCapacitySettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new CapacitySettingResource(_client, data);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<HciClusterCapacitySettingResource> IOperationSource<HciClusterCapacitySettingResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<CapacitySettingResource> IOperationSource<CapacitySettingResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            HciClusterCapacitySettingData data = HciClusterCapacitySettingData.DeserializeHciClusterCapacitySettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new HciClusterCapacitySettingResource(_client, data);
+            CapacitySettingData data = CapacitySettingData.DeserializeCapacitySettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new CapacitySettingResource(_client, data);
         }
     }
 }

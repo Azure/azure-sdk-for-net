@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Hci
 {
     internal partial class CapacitySettings
     {
-        internal partial class GetByClustersCollectionResultOfT : Pageable<HciClusterCapacitySettingData>
+        internal partial class GetByClustersCollectionResultOfT : Pageable<CapacitySettingData>
         {
             private readonly CapacitySettings _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Hci
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClustersCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<HciClusterCapacitySettingData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CapacitySettingData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Hci
                     }
                     CapacitySettingListResult result = CapacitySettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<HciClusterCapacitySettingData>.FromValues((IReadOnlyList<HciClusterCapacitySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CapacitySettingData>.FromValues((IReadOnlyList<CapacitySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Hci
             }
         }
 
-        internal partial class GetByClustersAsyncCollectionResultOfT : AsyncPageable<HciClusterCapacitySettingData>
+        internal partial class GetByClustersAsyncCollectionResultOfT : AsyncPageable<CapacitySettingData>
         {
             private readonly CapacitySettings _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Hci
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClustersAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<HciClusterCapacitySettingData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CapacitySettingData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Hci
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<HciClusterCapacitySettingData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CapacitySettingData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Hci
                     }
                     CapacitySettingListResult result = CapacitySettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<HciClusterCapacitySettingData>.FromValues((IReadOnlyList<HciClusterCapacitySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CapacitySettingData>.FromValues((IReadOnlyList<CapacitySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

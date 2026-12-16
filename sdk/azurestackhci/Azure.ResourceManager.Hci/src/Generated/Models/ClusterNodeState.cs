@@ -18,13 +18,13 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> The cluster agent did not report a state, or reported a state that is not recognized by the service. </summary>
         private const string UnknownValue = "Unknown";
         /// <summary> The node is up and participating in the cluster. </summary>
-        private const string UpValue = "NodeUp";
+        private const string NodeUpValue = "NodeUp";
         /// <summary> The node is down and not participating in the cluster. </summary>
-        private const string DownValue = "NodeDown";
+        private const string NodeDownValue = "NodeDown";
         /// <summary> The node is paused and is not hosting workloads. </summary>
-        private const string PausedValue = "NodePaused";
+        private const string NodePausedValue = "NodePaused";
         /// <summary> The node is in the process of joining the cluster. </summary>
-        private const string JoiningValue = "NodeJoining";
+        private const string NodeJoiningValue = "NodeJoining";
 
         /// <summary> Initializes a new instance of <see cref="ClusterNodeState"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -40,16 +40,16 @@ namespace Azure.ResourceManager.Hci.Models
         public static ClusterNodeState Unknown { get; } = new ClusterNodeState(UnknownValue);
 
         /// <summary> The node is up and participating in the cluster. </summary>
-        public static ClusterNodeState Up { get; } = new ClusterNodeState(UpValue);
+        public static ClusterNodeState NodeUp { get; } = new ClusterNodeState(NodeUpValue);
 
         /// <summary> The node is down and not participating in the cluster. </summary>
-        public static ClusterNodeState Down { get; } = new ClusterNodeState(DownValue);
+        public static ClusterNodeState NodeDown { get; } = new ClusterNodeState(NodeDownValue);
 
         /// <summary> The node is paused and is not hosting workloads. </summary>
-        public static ClusterNodeState Paused { get; } = new ClusterNodeState(PausedValue);
+        public static ClusterNodeState NodePaused { get; } = new ClusterNodeState(NodePausedValue);
 
         /// <summary> The node is in the process of joining the cluster. </summary>
-        public static ClusterNodeState Joining { get; } = new ClusterNodeState(JoiningValue);
+        public static ClusterNodeState NodeJoining { get; } = new ClusterNodeState(NodeJoiningValue);
 
         /// <summary> Determines if two <see cref="ClusterNodeState"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
