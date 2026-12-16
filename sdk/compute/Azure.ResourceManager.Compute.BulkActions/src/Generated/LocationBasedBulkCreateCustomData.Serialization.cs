@@ -62,16 +62,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<LocationBasedBulkCreateCustomData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="locationBasedBulkCreateCustomData"> The <see cref="LocationBasedBulkCreateCustomData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(LocationBasedBulkCreateCustomData locationBasedBulkCreateCustomData)
-        {
-            if (locationBasedBulkCreateCustomData == null)
-            {
-                return null;
-            }
-            return RequestContent.Create(locationBasedBulkCreateCustomData, ModelSerializationExtensions.WireOptions);
-        }
-
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LocationBasedBulkCreateCustomData"/> from. </param>
         internal static LocationBasedBulkCreateCustomData FromResponse(Response response)
         {
