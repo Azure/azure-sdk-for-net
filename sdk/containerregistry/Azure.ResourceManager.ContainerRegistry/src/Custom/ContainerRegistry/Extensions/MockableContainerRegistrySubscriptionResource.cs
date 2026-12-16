@@ -7,11 +7,19 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ContainerRegistry.Mocking
 {
-    // The subscription-level CheckContainerRegistryNameAvailability provider action uses the client's fixed
-    // _apiVersion instead of _getApiVersion, ignoring ArmClientOptions.SetApiVersion(ContainerRegistryResource.ResourceType, ...).
-    // Preserve the GA 1.4.0 API-version override lookup on RegistriesRestClient until MockableResourceProvider
-    // resolves resource-type API-version overrides for mixed REST clients with non-resource provider actions
-    // (see https://github.com/Azure/azure-sdk-for-net/issues/65629).
+    // CheckContainerRegistryNameAvailability (POST /subscriptions/{subscriptionId}/providers/Microsoft.ContainerRegistry/checkNameAvailability)
+    // is an RP-level provider action (ArmProviderActionSync) whose URL path contains only the provider namespace;
+    // the target resource type is specified in the request body's "type" property (ContainerRegistryNameAvailabilityContent.ResourceType),
+    // which allows the same endpoint to check names for any resource type the service supports.
+    //
+    // Because the operation is not bound to a specific resource path, the management generator intentionally passes
+    // a fixed default _apiVersion literal rather than looking up a resource-type override via ArmClientOptions.SetApiVersion(...).
+    //
+    // However, GA 1.4.0 (AutoRest) shared GetApiVersionOrNull(ContainerRegistryResource.ResourceType) across all operations
+    // on RegistriesRestOperations, so CheckContainerRegistryNameAvailability historically honored
+    // ArmClientOptions.SetApiVersion(ContainerRegistryResource.ResourceType, ...). Removing that lookup would be a
+    // behavioral breaking change for 1.4.0 callers who pin the registry API version, so this custom override is
+    // intentionally retained for backward compatibility.
     [CodeGenSuppress(nameof(RegistriesRestClient))]
     public partial class MockableContainerRegistrySubscriptionResource
     {
