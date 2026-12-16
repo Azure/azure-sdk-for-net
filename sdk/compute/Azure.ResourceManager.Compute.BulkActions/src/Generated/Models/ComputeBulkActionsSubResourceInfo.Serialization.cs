@@ -15,7 +15,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> A reference to an Azure resource. </summary>
-    public partial class ComputeBulkActionsSubResourceInfo : IJsonModel<ComputeBulkActionsSubResourceInfo>
+    internal partial class ComputeBulkActionsSubResourceInfo : IJsonModel<ComputeBulkActionsSubResourceInfo>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

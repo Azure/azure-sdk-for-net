@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="billingProfile"> Specifies the billing related details of the Azure Spot virtual machines. Mirrors the billingProfile property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <param name="evictionPolicy"> Specifies the eviction policy for the Azure Spot virtual machines. Both Deallocate and Delete are supported. Mirrors the evictionPolicy property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy, BulkActionsVirtualMachineStorageProfile storageProfile, VirtualMachineHardwareProfile hardwareProfile, BulkActionsAdditionalCapabilities additionalCapabilities, OSProfile osProfile, NetworkProfile networkProfile, BulkActionSecurityProfile securityProfile, DiagnosticsProfile diagnosticsProfile, string licenseType, string extensionsTimeBudget, ScheduledEventsProfile scheduledEventsProfile, string userData, CapacityReservationProfile capacityReservation, ApplicationProfile applicationProfile, IList<BulkActionVMExtension> vmExtensions, BulkActionsVirtualMachinePriorityType? priority, BillingProfile billingProfile, EvictionPolicy? evictionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy, VirtualMachineStorageProfile storageProfile, VirtualMachineHardwareProfile hardwareProfile, AdditionalCapabilities additionalCapabilities, OSProfile osProfile, NetworkProfile networkProfile, SecurityProfile securityProfile, DiagnosticsProfile diagnosticsProfile, string licenseType, string extensionsTimeBudget, ComputeScheduledEventsProfile scheduledEventsProfile, string userData, CapacityReservationProfile capacityReservation, ApplicationProfile applicationProfile, IList<BulkActionVMExtension> vmExtensions, VirtualMachinePriorityType? priority, BillingProfile billingProfile, VirtualMachineEvictionPolicyType? evictionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ScheduledEventsPolicy = scheduledEventsPolicy;
             StorageProfile = storageProfile;
@@ -72,13 +72,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public ScheduledEventsPolicy ScheduledEventsPolicy { get; set; }
 
         /// <summary> Specifies the storage settings for the virtual machine disks. </summary>
-        public BulkActionsVirtualMachineStorageProfile StorageProfile { get; set; }
+        public VirtualMachineStorageProfile StorageProfile { get; set; }
 
         /// <summary> Specifies the hardware profile for the virtual machine. </summary>
         public VirtualMachineHardwareProfile HardwareProfile { get; set; }
 
         /// <summary> Specifies additional capabilities enabled or disabled on the virtual machine. </summary>
-        public BulkActionsAdditionalCapabilities AdditionalCapabilities { get; set; }
+        public AdditionalCapabilities AdditionalCapabilities { get; set; }
 
         /// <summary> Specifies the operating system settings used while creating the virtual machine. Some of the settings cannot be changed once VM is provisioned. </summary>
         public OSProfile OSProfile { get; set; }
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public NetworkProfile NetworkProfile { get; set; }
 
         /// <summary> Specifies the Security related profile settings for the virtual machine. </summary>
-        public BulkActionSecurityProfile SecurityProfile { get; set; }
+        public SecurityProfile SecurityProfile { get; set; }
 
         /// <summary> Specifies the boot diagnostic settings state. Minimum compute api-version: 2015-06-15. </summary>
         internal DiagnosticsProfile DiagnosticsProfile { get; set; }
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public string ExtensionsTimeBudget { get; set; }
 
         /// <summary> Specifies Scheduled Event related configurations. </summary>
-        public ScheduledEventsProfile ScheduledEventsProfile { get; set; }
+        public ComputeScheduledEventsProfile ScheduledEventsProfile { get; set; }
 
         /// <summary> UserData for the VM, which must be base-64 encoded. Customer should not pass any secrets in here. Minimum compute api-version: 2021-03-01. </summary>
         public string UserData { get; set; }
@@ -114,13 +114,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public IList<BulkActionVMExtension> VmExtensions { get; }
 
         /// <summary> Specifies the priority for the virtual machines. Mirrors the priority property on Microsoft.Compute/virtualMachines. </summary>
-        public BulkActionsVirtualMachinePriorityType? Priority { get; set; }
+        public VirtualMachinePriorityType? Priority { get; set; }
 
         /// <summary> Specifies the billing related details of the Azure Spot virtual machines. Mirrors the billingProfile property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </summary>
         internal BillingProfile BillingProfile { get; set; }
 
         /// <summary> Specifies the eviction policy for the Azure Spot virtual machines. Both Deallocate and Delete are supported. Mirrors the evictionPolicy property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </summary>
-        public EvictionPolicy? EvictionPolicy { get; set; }
+        public VirtualMachineEvictionPolicyType? EvictionPolicy { get; set; }
 
         /// <summary> Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status. <b>NOTE</b>: If storageUri is being specified then ensure that the storage account is in the same region and subscription as the VM. You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the hypervisor. </summary>
         public BootDiagnostics BootDiagnostics

@@ -14,51 +14,51 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies additional XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. Contents are defined by setting name, component name, and the pass in which the content is applied. </summary>
-    public partial class BulkActionsAdditionalUnattendContent : IJsonModel<BulkActionsAdditionalUnattendContent>
+    public partial class BulkActionAdditionalUnattendContent : IJsonModel<BulkActionAdditionalUnattendContent>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BulkActionsAdditionalUnattendContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual BulkActionAdditionalUnattendContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BulkActionsAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BulkActionAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBulkActionsAdditionalUnattendContent(document.RootElement, options);
+                        return DeserializeBulkActionAdditionalUnattendContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BulkActionsAdditionalUnattendContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(BulkActionAdditionalUnattendContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BulkActionsAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BulkActionAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerComputeBulkActionsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(BulkActionsAdditionalUnattendContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(BulkActionAdditionalUnattendContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BulkActionsAdditionalUnattendContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BulkActionAdditionalUnattendContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BulkActionsAdditionalUnattendContent IPersistableModel<BulkActionsAdditionalUnattendContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BulkActionAdditionalUnattendContent IPersistableModel<BulkActionAdditionalUnattendContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<BulkActionsAdditionalUnattendContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<BulkActionAdditionalUnattendContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<BulkActionsAdditionalUnattendContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<BulkActionAdditionalUnattendContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BulkActionsAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BulkActionAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(BulkActionsAdditionalUnattendContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(BulkActionAdditionalUnattendContent)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(PassName))
             {
@@ -113,32 +113,32 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BulkActionsAdditionalUnattendContent IJsonModel<BulkActionsAdditionalUnattendContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        BulkActionAdditionalUnattendContent IJsonModel<BulkActionAdditionalUnattendContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BulkActionsAdditionalUnattendContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual BulkActionAdditionalUnattendContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BulkActionsAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BulkActionAdditionalUnattendContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(BulkActionsAdditionalUnattendContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(BulkActionAdditionalUnattendContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBulkActionsAdditionalUnattendContent(document.RootElement, options);
+            return DeserializeBulkActionAdditionalUnattendContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static BulkActionsAdditionalUnattendContent DeserializeBulkActionsAdditionalUnattendContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static BulkActionAdditionalUnattendContent DeserializeBulkActionAdditionalUnattendContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            BulkActionsAdditionalUnattendContentPassName? passName = default;
-            BulkActionsAdditionalUnattendContentComponentName? componentName = default;
-            BulkActionsSettingName? settingName = default;
+            BulkActionAdditionalUnattendContentPassName? passName = default;
+            BulkActionAdditionalUnattendContentComponentName? componentName = default;
+            BulkActionSettingName? settingName = default;
             string content = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    passName = new BulkActionsAdditionalUnattendContentPassName(prop.Value.GetString());
+                    passName = new BulkActionAdditionalUnattendContentPassName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("componentName"u8))
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    componentName = new BulkActionsAdditionalUnattendContentComponentName(prop.Value.GetString());
+                    componentName = new BulkActionAdditionalUnattendContentComponentName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("settingName"u8))
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    settingName = new BulkActionsSettingName(prop.Value.GetString());
+                    settingName = new BulkActionSettingName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("content"u8))
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BulkActionsAdditionalUnattendContent(passName, componentName, settingName, content, additionalBinaryDataProperties);
+            return new BulkActionAdditionalUnattendContent(passName, componentName, settingName, content, additionalBinaryDataProperties);
         }
     }
 }

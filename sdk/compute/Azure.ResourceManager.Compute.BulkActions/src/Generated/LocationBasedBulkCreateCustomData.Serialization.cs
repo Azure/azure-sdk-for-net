@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
-                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
+                WriteIdentity(writer, options);
             }
             if (Optional.IsDefined(Plan))
             {

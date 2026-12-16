@@ -11,23 +11,23 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies additional XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. Contents are defined by setting name, component name, and the pass in which the content is applied. </summary>
-    public partial class BulkActionsAdditionalUnattendContent
+    public partial class BulkActionAdditionalUnattendContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BulkActionsAdditionalUnattendContent"/>. </summary>
-        public BulkActionsAdditionalUnattendContent()
+        /// <summary> Initializes a new instance of <see cref="BulkActionAdditionalUnattendContent"/>. </summary>
+        public BulkActionAdditionalUnattendContent()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="BulkActionsAdditionalUnattendContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="BulkActionAdditionalUnattendContent"/>. </summary>
         /// <param name="passName"> The pass name. Currently, the only allowable value is OobeSystem. </param>
         /// <param name="componentName"> The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup. </param>
         /// <param name="settingName"> Specifies the name of the setting to which the content applies. Possible values are: FirstLogonCommands and AutoLogon. </param>
         /// <param name="content"> Specifies the XML formatted content that is added to the unattend.xml file for the specified path and component. The XML must be less than 4KB and must include the root element for the setting or feature that is being inserted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionsAdditionalUnattendContent(BulkActionsAdditionalUnattendContentPassName? passName, BulkActionsAdditionalUnattendContentComponentName? componentName, BulkActionsSettingName? settingName, string content, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionAdditionalUnattendContent(BulkActionAdditionalUnattendContentPassName? passName, BulkActionAdditionalUnattendContentComponentName? componentName, BulkActionSettingName? settingName, string content, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PassName = passName;
             ComponentName = componentName;
@@ -37,13 +37,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> The pass name. Currently, the only allowable value is OobeSystem. </summary>
-        public BulkActionsAdditionalUnattendContentPassName? PassName { get; set; }
+        public BulkActionAdditionalUnattendContentPassName? PassName { get; set; }
 
         /// <summary> The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup. </summary>
-        public BulkActionsAdditionalUnattendContentComponentName? ComponentName { get; set; }
+        public BulkActionAdditionalUnattendContentComponentName? ComponentName { get; set; }
 
         /// <summary> Specifies the name of the setting to which the content applies. Possible values are: FirstLogonCommands and AutoLogon. </summary>
-        public BulkActionsSettingName? SettingName { get; set; }
+        public BulkActionSettingName? SettingName { get; set; }
 
         /// <summary> Specifies the XML formatted content that is added to the unattend.xml file for the specified path and component. The XML must be less than 4KB and must include the root element for the setting or feature that is being inserted. </summary>
         public string Content { get; set; }

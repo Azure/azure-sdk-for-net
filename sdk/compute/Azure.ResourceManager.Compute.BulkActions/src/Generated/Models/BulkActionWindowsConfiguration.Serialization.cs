@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("additionalUnattendContent"u8);
                 writer.WriteStartArray();
-                foreach (BulkActionsAdditionalUnattendContent item in AdditionalUnattendContent)
+                foreach (BulkActionAdditionalUnattendContent item in AdditionalUnattendContent)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             bool? isProvisionVMAgent = default;
             bool? enableAutomaticUpdates = default;
             string timeZone = default;
-            IList<BulkActionsAdditionalUnattendContent> additionalUnattendContent = default;
+            IList<BulkActionAdditionalUnattendContent> additionalUnattendContent = default;
             PatchSettings patchSettings = default;
             WinRMConfiguration winRM = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -190,10 +190,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    List<BulkActionsAdditionalUnattendContent> array = new List<BulkActionsAdditionalUnattendContent>();
+                    List<BulkActionAdditionalUnattendContent> array = new List<BulkActionAdditionalUnattendContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BulkActionsAdditionalUnattendContent.DeserializeBulkActionsAdditionalUnattendContent(item, options));
+                        array.Add(BulkActionAdditionalUnattendContent.DeserializeBulkActionAdditionalUnattendContent(item, options));
                     }
                     additionalUnattendContent = array;
                     continue;
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 isProvisionVMAgent,
                 enableAutomaticUpdates,
                 timeZone,
-                additionalUnattendContent ?? new ChangeTrackingList<BulkActionsAdditionalUnattendContent>(),
+                additionalUnattendContent ?? new ChangeTrackingList<BulkActionAdditionalUnattendContent>(),
                 patchSettings,
                 winRM,
                 additionalBinaryDataProperties);

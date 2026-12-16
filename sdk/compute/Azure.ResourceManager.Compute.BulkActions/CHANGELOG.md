@@ -24,12 +24,14 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 - Removed the single-argument constructors and the `Resources` setters from `ExecuteStartContent`, `ExecuteDeallocateContent`, `ExecuteHibernateContent`, and `ExecuteDeleteContent`. Supply both `executionParameters` and `resources` when constructing these models.
 - Removed the `ResourcesWithContext` properties from the execute-content models and the `ResourceWithContext` and `ResourcesWithContext` models. Use `UserRequestResources` through the execute-content models' `Resources` property instead.
 - Updated the corresponding `ArmComputeBulkActionsModelFactory` methods to reflect the removed models and properties.
-- Renamed bulk-create enum types to use singular names and normalized storage-account, disk-controller, and security-encryption enum member casing.
+- Replaced BulkActions-specific storage, disk, image, security, additional capabilities, and NIC configuration models with shared Compute models. Bulk-create requests also use the shared Compute priority and eviction enums, scheduled events profile, and existing NIC reference. Set `VirtualMachineNetworkInterfaceReference.Primary` directly instead of `NetworkInterfaceReference.Properties.IsPrimary`.
+- Renamed local bulk-create enum types to use singular names.
 - Renamed `UefiSettings.IsVTpmEnabled` to `IsVirtualTpmEnabled` and bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`.
 
 ### Other Changes
 
 - Updated the client to target the stable service API version `2026-10-16` instead of `2026-10-06-preview`.
+- Bulk-create requests send `SystemAssigned, UserAssigned` for combined managed identities so that VMs receive both identities.
 
 ## 1.2.0-beta.5 (2026-10-14)
 

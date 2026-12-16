@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="BulkActionWindowsConfiguration"/>. </summary>
         public BulkActionWindowsConfiguration()
         {
-            AdditionalUnattendContent = new ChangeTrackingList<BulkActionsAdditionalUnattendContent>();
+            AdditionalUnattendContent = new ChangeTrackingList<BulkActionAdditionalUnattendContent>();
         }
 
         /// <summary> Initializes a new instance of <see cref="BulkActionWindowsConfiguration"/>. </summary>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </param>
         /// <param name="winRM"> Specifies the Windows Remote Management listeners. This enables remote Windows PowerShell. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionWindowsConfiguration(bool? isProvisionVMAgent, bool? enableAutomaticUpdates, string timeZone, IList<BulkActionsAdditionalUnattendContent> additionalUnattendContent, PatchSettings patchSettings, WinRMConfiguration winRM, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionWindowsConfiguration(bool? isProvisionVMAgent, bool? enableAutomaticUpdates, string timeZone, IList<BulkActionAdditionalUnattendContent> additionalUnattendContent, PatchSettings patchSettings, WinRMConfiguration winRM, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsProvisionVMAgent = isProvisionVMAgent;
             EnableAutomaticUpdates = enableAutomaticUpdates;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public string TimeZone { get; set; }
 
         /// <summary> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </summary>
-        public IList<BulkActionsAdditionalUnattendContent> AdditionalUnattendContent { get; }
+        public IList<BulkActionAdditionalUnattendContent> AdditionalUnattendContent { get; }
 
         /// <summary> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </summary>
         public PatchSettings PatchSettings { get; set; }

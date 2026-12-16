@@ -213,23 +213,23 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             ScheduledEventsPolicy scheduledEventsPolicy = default;
-            BulkActionsVirtualMachineStorageProfile storageProfile = default;
+            VirtualMachineStorageProfile storageProfile = default;
             VirtualMachineHardwareProfile hardwareProfile = default;
-            BulkActionsAdditionalCapabilities additionalCapabilities = default;
+            AdditionalCapabilities additionalCapabilities = default;
             OSProfile osProfile = default;
             NetworkProfile networkProfile = default;
-            BulkActionSecurityProfile securityProfile = default;
+            SecurityProfile securityProfile = default;
             DiagnosticsProfile diagnosticsProfile = default;
             string licenseType = default;
             string extensionsTimeBudget = default;
-            ScheduledEventsProfile scheduledEventsProfile = default;
+            ComputeScheduledEventsProfile scheduledEventsProfile = default;
             string userData = default;
             CapacityReservationProfile capacityReservation = default;
             ApplicationProfile applicationProfile = default;
             IList<BulkActionVMExtension> vmExtensions = default;
-            BulkActionsVirtualMachinePriorityType? priority = default;
+            VirtualMachinePriorityType? priority = default;
             BillingProfile billingProfile = default;
-            EvictionPolicy? evictionPolicy = default;
+            VirtualMachineEvictionPolicyType? evictionPolicy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    storageProfile = BulkActionsVirtualMachineStorageProfile.DeserializeBulkActionsVirtualMachineStorageProfile(prop.Value, options);
+                    storageProfile = ModelReaderWriter.Read<VirtualMachineStorageProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("hardwareProfile"u8))
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    additionalCapabilities = BulkActionsAdditionalCapabilities.DeserializeBulkActionsAdditionalCapabilities(prop.Value, options);
+                    additionalCapabilities = ModelReaderWriter.Read<AdditionalCapabilities>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("osProfile"u8))
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    securityProfile = BulkActionSecurityProfile.DeserializeBulkActionSecurityProfile(prop.Value, options);
+                    securityProfile = ModelReaderWriter.Read<SecurityProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("diagnosticsProfile"u8))
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    scheduledEventsProfile = ScheduledEventsProfile.DeserializeScheduledEventsProfile(prop.Value, options);
+                    scheduledEventsProfile = ModelReaderWriter.Read<ComputeScheduledEventsProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("userData"u8))
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    priority = new BulkActionsVirtualMachinePriorityType(prop.Value.GetString());
+                    priority = new VirtualMachinePriorityType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingProfile"u8))
@@ -385,7 +385,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    evictionPolicy = new EvictionPolicy(prop.Value.GetString());
+                    evictionPolicy = new VirtualMachineEvictionPolicyType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -12,7 +12,7 @@ using Azure.Core;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> A reference to an Azure resource. </summary>
-    public partial class ComputeBulkActionsSubResourceInfo
+    internal partial class ComputeBulkActionsSubResourceInfo
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

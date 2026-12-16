@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            BulkActionsWinRMListenerProtocolType? protocol = default;
+            BulkActionWinRMListenerProtocolType? protocol = default;
             Uri certificateUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    protocol = new BulkActionsWinRMListenerProtocolType(prop.Value.GetString());
+                    protocol = new BulkActionWinRMListenerProtocolType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("certificateUrl"u8))

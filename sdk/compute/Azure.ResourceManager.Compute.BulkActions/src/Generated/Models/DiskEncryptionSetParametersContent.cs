@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
     internal partial class DiskEncryptionSetParametersContent : ComputeBulkActionsSubResourceInfo
     {
         /// <summary> Initializes a new instance of <see cref="DiskEncryptionSetParametersContent"/>. </summary>
-        public DiskEncryptionSetParametersContent()
+        internal DiskEncryptionSetParametersContent()
         {
         }
 
