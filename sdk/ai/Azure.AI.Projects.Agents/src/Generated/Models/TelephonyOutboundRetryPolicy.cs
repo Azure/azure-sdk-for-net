@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The retry strategy. Only fixed-interval retries are currently supported. </summary>
-        internal TelephonyOutboundRetryPolicyType Type { get; set; }
+        public TelephonyOutboundRetryPolicyType Type { get; internal set; }
 
         /// <summary> The maximum number of provider attempts, including the first attempt. Defaults to 1. </summary>
         public int? MaxAttempts { get; set; }

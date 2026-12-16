@@ -75,6 +75,81 @@ BeforeAll {
     }
 }
 
+Describe 'Export-PrReReviewSource' {
+    BeforeAll {
+        $script:SourceFixture = Join-Path $TestDrive 'source-fixture'
+        $null = & git init --template= $script:SourceFixture
+        $fixtureArguments = @('-C', $script:SourceFixture, '-c', 'user.name=Review Test', '-c', 'user.email=review@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false')
+        foreach ($path in 'src', 'sdk/widgets/Azure.Widgets/api') {
+            [void][IO.Directory]::CreateDirectory((Join-Path $script:SourceFixture $path))
+        }
+        [IO.File]::WriteAllText((Join-Path $script:SourceFixture 'src/Changed.cs'), 'base content')
+        [IO.File]::WriteAllText((Join-Path $script:SourceFixture 'src/Context.cs'), 'context at the target head')
+        [IO.File]::WriteAllText((Join-Path $script:SourceFixture 'src/Deleted.cs'), 'removed content')
+        [IO.File]::WriteAllText((Join-Path $script:SourceFixture 'sdk/widgets/Azure.Widgets/api/Azure.Widgets.netstandard2.0.cs'), 'older framework listing')
+        $null = & git @fixtureArguments add .
+        $null = & git @fixtureArguments commit -m base
+        $script:SourceBase = & git @fixtureArguments rev-parse HEAD
+        [IO.File]::WriteAllText((Join-Path $script:SourceFixture 'src/Changed.cs'), 'target head content')
+        Remove-Item -LiteralPath (Join-Path $script:SourceFixture 'src/Deleted.cs')
+        $null = & git @fixtureArguments add -A
+        $null = & git @fixtureArguments commit -m head
+        $script:SourceHead = & git @fixtureArguments rev-parse HEAD
+        # Current main is intentionally different from the commits a live review or historical replay targets.
+        [IO.File]::WriteAllText((Join-Path $script:SourceFixture 'src/Context.cs'), 'later main content')
+        $null = & git @fixtureArguments add .
+        $null = & git @fixtureArguments commit -m later
+        if ($LASTEXITCODE -ne 0) { throw 'Could not create source fixture.' }
+    }
+
+    BeforeEach {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGit -ParameterFilter { $Arguments -contains 'fetch' } {
+            $localArguments = @($Arguments | ForEach-Object { if ($_ -ceq 'https://github.com/Azure/azure-sdk-for-net.git') { $script:SourceFixture } else { $_ } })
+            $output = & git @localArguments 2>&1
+            if ($LASTEXITCODE -ne 0) { throw "Fixture fetch failed: $output" }
+            return ($output -join "`n")
+        }
+    }
+
+    It 'exports complete offline head and base trees without substituting current main or checking out files' {
+        $directory = Join-Path $TestDrive ([guid]::NewGuid())
+        Export-PrReReviewSource -Repository 'Azure/azure-sdk-for-net' -HeadSha $script:SourceHead -BaseSha $script:SourceBase -InputDirectory $directory
+        $metadata = Get-Content (Join-Path $directory 'source.json') -Raw | ConvertFrom-Json
+        $metadata.headSha | Should -BeExactly $script:SourceHead
+        $metadata.baseSha | Should -BeExactly $script:SourceBase
+        $gitDirectory = Join-Path $directory $metadata.gitDirectory
+        & git "--git-dir=$gitDirectory" show 'refs/review/head:src/Changed.cs' | Should -BeExactly 'target head content'
+        & git "--git-dir=$gitDirectory" show 'refs/review/head:src/Context.cs' | Should -BeExactly 'context at the target head'
+        & git "--git-dir=$gitDirectory" show 'refs/review/head:sdk/widgets/Azure.Widgets/api/Azure.Widgets.netstandard2.0.cs' | Should -BeExactly 'older framework listing'
+        & git "--git-dir=$gitDirectory" show 'refs/review/base:src/Deleted.cs' | Should -BeExactly 'removed content'
+        @(& git "--git-dir=$gitDirectory" ls-tree -r --name-only refs/review/head) | Should -Not -Contain 'src/Deleted.cs'
+        & git "--git-dir=$gitDirectory" rev-parse --is-bare-repository | Should -BeExactly 'true'
+        & git "--git-dir=$gitDirectory" remote | Should -BeNullOrEmpty
+        & git "--git-dir=$gitDirectory" fsck --connectivity-only
+        $LASTEXITCODE | Should -Be 0
+        Test-Path (Join-Path $directory 'src') | Should -BeFalse
+        (Get-Content (Join-Path $gitDirectory 'config') -Raw) | Should -Not -Match '(?i)credential|authorization|promisor|url\s*='
+        { Export-PrReReviewSource -Repository 'Azure/azure-sdk-for-net' -HeadSha $script:SourceHead -BaseSha $script:SourceBase -InputDirectory $directory } | Should -Throw '*already exists*'
+        Assert-MockCalled Invoke-PrReReviewGit -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains 'fetch' }
+    }
+
+    It 'fails explicitly when the pinned source cannot be exported' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGit -ParameterFilter { $Arguments -contains 'fetch' } { throw 'source fetch failed' }
+        $directory = Join-Path $TestDrive ([guid]::NewGuid())
+        { Export-PrReReviewSource -Repository 'Azure/azure-sdk-for-net' -HeadSha $script:SourceHead -BaseSha $script:SourceBase -InputDirectory $directory } | Should -Throw '*source fetch failed*'
+        Test-Path (Join-Path $directory 'source.json') | Should -BeFalse
+    }
+
+    It 'rejects unpinned or malformed source requests before fetching (<Label>)' -ForEach @(
+        @{ Label = 'a branch name'; Repository = 'Azure/azure-sdk-for-net'; Head = 'main'; Base = 'b' * 40 }
+        @{ Label = 'an abbreviated base'; Repository = 'Azure/azure-sdk-for-net'; Head = 'a' * 40; Base = 'bbbbbbb' }
+        @{ Label = 'an extra URL segment'; Repository = 'Azure/azure-sdk-for-net/other'; Head = 'a' * 40; Base = 'b' * 40 }
+    ) {
+        { Export-PrReReviewSource -Repository $Repository -HeadSha $Head -BaseSha $Base -InputDirectory (Join-Path $TestDrive ([guid]::NewGuid())) } | Should -Throw '*full head and base commit SHAs*'
+        Assert-MockCalled Invoke-PrReReviewGit -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -contains 'fetch' }
+    }
+}
+
 Describe 'Export-PrReReviewInput' {
     It 'writes each changed file''s patch to its own file, ending with that file''s marker' {
         $export = Invoke-Export @(
@@ -582,14 +657,35 @@ Describe 'Export-PrReReviewConversation' {
 
         $conversation = Invoke-ConversationExport
 
-        @($conversation.comments.id) | Should -Be @(1, 3, 5, 6)
-        @($conversation.comments.body) | Should -Be @('comment 1', 'comment 3', 'comment 5', 'comment 6')
-        @($conversation.withheld.id) | Should -Be @(2, 4, 7)
-        @($conversation.withheld.author) | Should -Be @('azure-pipelines[bot]', 'reader', 'newcomer')
+        @($conversation.comments.id) | Should -Be @(1, 2, 3, 5, 6)
+        @($conversation.comments.body) | Should -Be @('comment 1', 'comment 2', 'comment 3', 'comment 5', 'comment 6')
+        @($conversation.withheld.id) | Should -Be @(4, 7)
+        @($conversation.withheld.author) | Should -Be @('reader', 'newcomer')
         @($conversation.withheld | Where-Object { $_.ContainsKey('body') }) | Should -BeNullOrEmpty
-        $conversation.withheld[0].html_url | Should -BeExactly 'https://github.com/Azure/azure-sdk-for-net/pull/1#issuecomment-2'
+        $conversation.withheld[0].html_url | Should -BeExactly 'https://github.com/Azure/azure-sdk-for-net/pull/1#issuecomment-4'
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/collaborators/writer/permission' }
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/collaborators/JonathanGiles/*' -or $Arguments -like '*/collaborators/GitHub-Actions*' }
+    }
+
+    It 'trusts every configured gateway bot without trusting the automation bot or querying bot permissions' {
+        $lock = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..' 'pr-re-review.lock.yml'))
+        $match = [regex]::Match($lock, '"trustedBots": (\[[^\r\n]*\])')
+        $match.Success | Should -BeTrue
+        $script:ConfiguredBots = @($match.Groups[1].Value | ConvertFrom-Json)
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } {
+            $id = 0
+            $comments = @($script:ConfiguredBots | ForEach-Object { New-IssueComment (++$id) $_ 'CONTRIBUTOR' })
+            $comments += New-IssueComment (++$id) 'azure-sdk-automation[bot]' 'CONTRIBUTOR'
+            ConvertTo-PagesJson @(, $comments)
+        }
+
+        $conversation = Invoke-ConversationExport
+
+        @($conversation.comments.author) | Should -Be $script:ConfiguredBots
+        @($conversation.comments.body).Count | Should -Be $script:ConfiguredBots.Count
+        @($conversation.withheld.author) | Should -Be @('azure-sdk-automation[bot]')
+        $conversation.withheld[0].ContainsKey('body') | Should -BeFalse
+        Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -like '*/collaborators/*' }
     }
 
     It 'leaves out comments published after a replay''s cutoff' {
@@ -617,6 +713,29 @@ Describe 'Export-PrReReviewDependencyReport' {
             $path = Join-Path $directory 'dependency-report.md'
             if (Test-Path -LiteralPath $path) { return [IO.File]::ReadAllText($path) }
             return $null
+        }
+
+        # Runs a report on a quarter of an input and on all of it, keeping the faster of two runs of each after a warm-up, and
+        # checks the time grew linearly: linear work takes about 4 times as long on the whole input, quadratic work about 16
+        # times, whatever the machine's speed.
+        function Assert-LinearDependencyReport {
+            param([Parameter(Mandatory)][int]$Size, [Parameter(Mandatory)][scriptblock]$Build, [Parameter(Mandatory)][scriptblock]$Report)
+
+            $quarter = & $Build ([int]($Size / 4))
+            $whole = & $Build $Size
+            $null = & $Report (& $Build ([int]($Size / 16)))
+            $quarterTime = $wholeTime = [double]::MaxValue
+            foreach ($run in 1..2) {
+                $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+                $null = & $Report $quarter
+                $quarterTime = [Math]::Min($quarterTime, $stopwatch.Elapsed.TotalMilliseconds)
+                $stopwatch.Restart()
+                $output = & $Report $whole
+                $wholeTime = [Math]::Min($wholeTime, $stopwatch.Elapsed.TotalMilliseconds)
+            }
+            # The 100 ms allowance keeps timer and garbage-collection noise on short runs from failing a linear report.
+            $wholeTime | Should -BeLessThan (8 * $quarterTime + 100) -Because "the report took $([int]$quarterTime) ms on a quarter of the input"
+            return $output
         }
     }
 
@@ -893,27 +1012,51 @@ Describe 'Export-PrReReviewDependencyReport' {
         $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 2 (was 3.0.0-alpha.20261027.4)'))
     }
 
-    It 'reads a changed line of unfinished package items within seconds' {
-        $patch = "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * 10000)
-
-        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
-
-        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+    It 'reads a changed line of unfinished package items in linear time' {
+        Assert-LinearDependencyReport -Size 10000 -Build { param($n) "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * $n) } -Report {
+            param($patch)
+            Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
+        }
     }
 
-    It 'reads a file of <Label> within seconds' -ForEach @(
-        @{ Label = 'package items that never close'; Head = '<PackageVersion Include="A" Version="1.0.0" ' * 60000 }
-        @{ Label = 'unclosed comments'; Head = '<!-- ' * 20000 }
-        @{ Label = 'item groups that never close'; Head = '<ItemGroup ' * 6000 }
+    It 'pairs changed pins with the pins they replaced in linear time when <Label>' -ForEach @(
+        @{ Label = 'thousands of packages are repinned'; Id = 'Pkg.N{0}'; Removed = '1.0.0'; Added = '1.0.1' }
+        @{ Label = 'one package is pinned thousands of times'; Id = 'Pkg'; Removed = '1.0.{0}'; Added = '2.0.{0}' }
     ) {
-        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $Head }
+        $build = {
+            param($n)
+            (@("@@ -1,$n +1,$n @@") +
+                (0..($n - 1) | ForEach-Object { "-    <PackageVersion Include=`"$($Id -f $_)`" Version=`"$($Removed -f $_)`" />" }) +
+                (0..($n - 1) | ForEach-Object { "+    <PackageVersion Include=`"$($Id -f $_)`" Version=`"$($Added -f $_)`" />" })) -join "`n"
+        }
 
-        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+        $report = Assert-LinearDependencyReport -Size 3000 -Build $build -Report {
+            param($patch)
+            Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch) -MaxLookups 0
+        }
 
-        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
-        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/Directory.Packages.props` line 3000: not looked up, because the report reached its lookup limit'))
+    }
+
+    It 'reads a file of <Label> in linear time' -ForEach @(
+        @{ Label = 'package items that never close'; Size = 60000; Build = { param($n) '<PackageVersion Include="A" Version="1.0.0" ' * $n } }
+        @{ Label = 'unclosed comments'; Size = 20000; Build = { param($n) '<!-- ' * $n } }
+        @{ Label = 'item groups that never close'; Size = 6000; Build = { param($n) '<ItemGroup ' * $n } }
+        @{ Label = 'pins inside deeply nested item groups'; Size = 2000; Build = {
+            param($n)
+            ('<ItemGroup>' * $n) + ((0..($n - 1) | ForEach-Object { "<PackageVersion Include=`"Pkg.N$_`" Version=`"1.0.0`" />" }) -join '') + ('</ItemGroup>' * $n)
+        } }
+    ) {
+        $head = @{ Text = $null }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $head.Text }
+
+        $null = Assert-LinearDependencyReport -Size $Size -Build $Build -Report {
+            param($text)
+            $head.Text = $text
+            Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+        }
+
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1
     }
 }
 
@@ -926,6 +1069,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         # A call no test expects fails here instead of reaching GitHub.
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } { '[[]]' }
+        Mock -CommandName Export-PrReReviewSource {}
     }
 
     AfterEach {
@@ -956,6 +1100,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
 
         $conversation = ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $env:REVIEW_INPUT_DIR 'conversation-comments.json')))
         @($conversation.comments.body) | Should -Be @('Please add a test.')
+        Assert-MockCalled Export-PrReReviewSource -Times 1 -Exactly -ParameterFilter { $HeadSha -ceq 'abc1234' -and $BaseSha -ceq 'base' -and $InputDirectory -ceq $env:REVIEW_INPUT_DIR }
     }
 
     It 'writes the .NET SDK owners for the agent and, beside the markers, for the publication guard' {
@@ -1169,12 +1314,14 @@ Describe 'Invoke-PrReReviewSizeGate.ps1' {
         }
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/comments*' } { throw 'unexpected conversation lookup' }
         Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText { throw 'unexpected package lookup' }
+        Mock -CommandName Export-PrReReviewSource { throw 'unexpected source export' }
 
         & (Join-Path $PSScriptRoot 'Invoke-PrReReviewSizeGate.ps1')
 
         (Get-Content $env:GITHUB_OUTPUT)[-1] | Should -Be 'within_cap=true'
         Assert-MockCalled Get-PrReReviewFeedText -ModuleName PrReReviewInput -Times 0 -Exactly
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/comments*' }
+        Assert-MockCalled Export-PrReReviewSource -Times 0 -Exactly
     }
 }
 

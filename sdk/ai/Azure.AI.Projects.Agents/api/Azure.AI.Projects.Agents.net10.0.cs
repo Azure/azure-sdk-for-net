@@ -242,6 +242,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentBlueprintReference : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentBlueprintReference>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentBlueprintReference>
     {
         internal AgentBlueprintReference() { }
+        public Azure.AI.Projects.Agents.AgentBlueprintReferenceType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentBlueprintReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentBlueprintReference PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -251,6 +252,22 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.AgentBlueprintReference System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentBlueprintReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentBlueprintReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentBlueprintReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AgentBlueprintReferenceType : System.IEquatable<Azure.AI.Projects.Agents.AgentBlueprintReferenceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AgentBlueprintReferenceType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.AgentBlueprintReferenceType ManagedAgentIdentityBlueprint { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.AgentBlueprintReferenceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.AgentBlueprintReferenceType left, Azure.AI.Projects.Agents.AgentBlueprintReferenceType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentBlueprintReferenceType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentBlueprintReferenceType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.AgentBlueprintReferenceType left, Azure.AI.Projects.Agents.AgentBlueprintReferenceType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AgentCard : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentCard>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentCard>
     {
@@ -289,6 +306,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentEndpointAuthorizationScheme : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme>
     {
         internal AgentEndpointAuthorizationScheme() { }
+        public Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -298,6 +316,25 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentEndpointAuthorizationScheme>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AgentEndpointAuthorizationSchemeType : System.IEquatable<Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AgentEndpointAuthorizationSchemeType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType BotService { get { throw null; } }
+        public static Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType BotServiceRbac { get { throw null; } }
+        public static Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType BotServiceTenant { get { throw null; } }
+        public static Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType Entra { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType left, Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType left, Azure.AI.Projects.Agents.AgentEndpointAuthorizationSchemeType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AgentEndpointConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentEndpointConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentEndpointConfiguration>
     {
@@ -511,6 +548,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationCandidateOutput : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationCandidateOutput>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationCandidateOutput>
     {
         internal AgentOptimizationCandidateOutput() { }
+        public Azure.AI.Projects.Agents.AgentOptimizationConfigurationType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationCandidateOutput JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationCandidateOutput PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -590,6 +628,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationConfigurationBase : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase>
     {
         internal AgentOptimizationConfigurationBase() { }
+        public Azure.AI.Projects.Agents.AgentOptimizationConfigurationType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -599,6 +638,23 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationConfigurationBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AgentOptimizationConfigurationType : System.IEquatable<Azure.AI.Projects.Agents.AgentOptimizationConfigurationType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AgentOptimizationConfigurationType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.AgentOptimizationConfigurationType AgentOptimization { get { throw null; } }
+        public static Azure.AI.Projects.Agents.AgentOptimizationConfigurationType PromptOptimization { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.AgentOptimizationConfigurationType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.AgentOptimizationConfigurationType left, Azure.AI.Projects.Agents.AgentOptimizationConfigurationType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationConfigurationType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationConfigurationType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.AgentOptimizationConfigurationType left, Azure.AI.Projects.Agents.AgentOptimizationConfigurationType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AgentOptimizationCostEstimate : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationCostEstimate>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationCostEstimate>
     {
@@ -616,6 +672,23 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.AgentOptimizationCostEstimate System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationCostEstimate>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationCostEstimate>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationCostEstimate>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AgentOptimizationDataSourceType : System.IEquatable<Azure.AI.Projects.Agents.AgentOptimizationDataSourceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AgentOptimizationDataSourceType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.AgentOptimizationDataSourceType DatasetReference { get { throw null; } }
+        public static Azure.AI.Projects.Agents.AgentOptimizationDataSourceType Inline { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.AgentOptimizationDataSourceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.AgentOptimizationDataSourceType left, Azure.AI.Projects.Agents.AgentOptimizationDataSourceType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationDataSourceType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationDataSourceType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.AgentOptimizationDataSourceType left, Azure.AI.Projects.Agents.AgentOptimizationDataSourceType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AgentOptimizationEstimateBand : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationEstimateBand>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationEstimateBand>
     {
@@ -688,6 +761,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationEvaluationSet : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet>
     {
         internal AgentOptimizationEvaluationSet() { }
+        public Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -697,6 +771,23 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluationSet>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AgentOptimizationEvaluationSetType : System.IEquatable<Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AgentOptimizationEvaluationSetType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType TargetCompletion { get { throw null; } }
+        public static Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType UserConversationSimulation { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType left, Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType left, Azure.AI.Projects.Agents.AgentOptimizationEvaluationSetType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AgentOptimizationEvaluator : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluator>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationEvaluator>
     {
@@ -920,6 +1011,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationMutation : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationMutation>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationMutation>
     {
         internal AgentOptimizationMutation() { }
+        public Azure.AI.Projects.Agents.TargetAttribute Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationMutation JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationMutation PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1060,6 +1152,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationTargetCompletionDataSource : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionDataSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionDataSource>
     {
         internal AgentOptimizationTargetCompletionDataSource() { }
+        public Azure.AI.Projects.Agents.AgentOptimizationDataSourceType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionDataSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionDataSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1116,6 +1209,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationTargetConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration>
     {
         internal AgentOptimizationTargetConfiguration() { }
+        public Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1125,6 +1219,22 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationTargetConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AgentOptimizationTargetConfigurationType : System.IEquatable<Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AgentOptimizationTargetConfigurationType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType FoundryAgent { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType left, Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType left, Azure.AI.Projects.Agents.AgentOptimizationTargetConfigurationType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct AgentOptimizationTerminationReason : System.IEquatable<Azure.AI.Projects.Agents.AgentOptimizationTerminationReason>
@@ -1176,6 +1286,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class AgentOptimizationUserConversationSimulationDataSource : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationDataSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationDataSource>
     {
         internal AgentOptimizationUserConversationSimulationDataSource() { }
+        public Azure.AI.Projects.Agents.AgentOptimizationDataSourceType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationDataSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.AgentOptimizationUserConversationSimulationDataSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1739,6 +1850,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class ContainerSkill : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.ContainerSkill>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ContainerSkill>
     {
         internal ContainerSkill() { }
+        public Azure.AI.Projects.Agents.ContainerSkillType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.ContainerSkill JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.ContainerSkill PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1748,6 +1860,23 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.ContainerSkill System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ContainerSkill>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ContainerSkill>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ContainerSkill>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ContainerSkillType : System.IEquatable<Azure.AI.Projects.Agents.ContainerSkillType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ContainerSkillType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.ContainerSkillType Inline { get { throw null; } }
+        public static Azure.AI.Projects.Agents.ContainerSkillType SkillReference { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.ContainerSkillType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.ContainerSkillType left, Azure.AI.Projects.Agents.ContainerSkillType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.ContainerSkillType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.ContainerSkillType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.ContainerSkillType left, Azure.AI.Projects.Agents.ContainerSkillType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ContentFilterConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.ContentFilterConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ContentFilterConfiguration>
     {
@@ -2287,6 +2416,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class OptimizationContext : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.OptimizationContext>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.OptimizationContext>
     {
         internal OptimizationContext() { }
+        public Azure.AI.Projects.Agents.OptimizationContextType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.OptimizationContext JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.OptimizationContext PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2296,6 +2426,22 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.OptimizationContext System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.OptimizationContext>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.OptimizationContext>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.OptimizationContext>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct OptimizationContextType : System.IEquatable<Azure.AI.Projects.Agents.OptimizationContextType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public OptimizationContextType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.OptimizationContextType SteeringPrompt { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.OptimizationContextType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.OptimizationContextType left, Azure.AI.Projects.Agents.OptimizationContextType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.OptimizationContextType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.OptimizationContextType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.OptimizationContextType left, Azure.AI.Projects.Agents.OptimizationContextType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class OtlpTelemetryEndpoint : Azure.AI.Projects.Agents.TelemetryEndpoint, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.OtlpTelemetryEndpoint>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.OtlpTelemetryEndpoint>
     {
@@ -2402,6 +2548,7 @@ namespace Azure.AI.Projects.Agents
     {
         internal ProjectsAgentDefinition() { }
         public Azure.AI.Projects.Agents.ContentFilterConfiguration ContentFilterConfiguration { get { throw null; } set { } }
+        public Azure.AI.Projects.Agents.ProjectsAgentKind Kind { get { throw null; } }
         public static Azure.AI.Projects.Agents.HostedAgentDefinition CreateHostedAgentDefinition(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.ProtocolVersionRecord> containerProtocolVersions, string cpuConfiguration, string memoryConfiguration) { throw null; }
         public static Azure.AI.Projects.Agents.DeclarativeAgentDefinition CreatePromptAgentDefinition(string model) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
@@ -3389,6 +3536,7 @@ namespace Azure.AI.Projects.Agents
         internal TelemetryEndpoint() { }
         public Azure.AI.Projects.Agents.TelemetryEndpointAuthentication Authentication { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.AI.Projects.Agents.ExportedDataTypes> ExportedDataTypes { get { throw null; } }
+        public Azure.AI.Projects.Agents.TelemetryEndpointKind Kind { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.TelemetryEndpoint JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.TelemetryEndpoint PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3402,6 +3550,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class TelemetryEndpointAuthentication : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.TelemetryEndpointAuthentication>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelemetryEndpointAuthentication>
     {
         internal TelemetryEndpointAuthentication() { }
+        public Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.TelemetryEndpointAuthentication JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.TelemetryEndpointAuthentication PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3411,6 +3560,38 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.TelemetryEndpointAuthentication System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelemetryEndpointAuthentication>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelemetryEndpointAuthentication>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelemetryEndpointAuthentication>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TelemetryEndpointAuthenticationKind : System.IEquatable<Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TelemetryEndpointAuthenticationKind(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind Header { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind left, Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind left, Azure.AI.Projects.Agents.TelemetryEndpointAuthenticationKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TelemetryEndpointKind : System.IEquatable<Azure.AI.Projects.Agents.TelemetryEndpointKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TelemetryEndpointKind(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.TelemetryEndpointKind Otlp { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.TelemetryEndpointKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.TelemetryEndpointKind left, Azure.AI.Projects.Agents.TelemetryEndpointKind right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelemetryEndpointKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelemetryEndpointKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.TelemetryEndpointKind left, Azure.AI.Projects.Agents.TelemetryEndpointKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct TelemetryTransportProtocol : System.IEquatable<Azure.AI.Projects.Agents.TelemetryTransportProtocol>
@@ -3437,6 +3618,7 @@ namespace Azure.AI.Projects.Agents
         public string Id { get { throw null; } }
         public System.Uri IncomingCallUri { get { throw null; } }
         public string Label { get { throw null; } }
+        public Azure.AI.Projects.Agents.TelephonyProvider Provider { get { throw null; } }
         public Azure.AI.Projects.Agents.TelephonyBindingStatus Status { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.TelephonyBinding JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -3458,6 +3640,7 @@ namespace Azure.AI.Projects.Agents
         public string Id { get { throw null; } }
         public System.Uri IncomingCallUri { get { throw null; } }
         public string Label { get { throw null; } }
+        public Azure.AI.Projects.Agents.TelephonyProvider Provider { get { throw null; } }
         public Azure.AI.Projects.Agents.TelephonyBindingStatus Status { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.TelephonyBindingListItem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -4095,6 +4278,7 @@ namespace Azure.AI.Projects.Agents
     {
         internal TelephonyOutboundRetryPolicy() { }
         public int? MaxAttempts { get { throw null; } set { } }
+        public Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4104,6 +4288,23 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TelephonyOutboundRetryPolicyType : System.IEquatable<Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TelephonyOutboundRetryPolicyType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType FixedInterval { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType left, Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType left, Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicyType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -4127,6 +4328,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class TelephonyTransferDestination : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.TelephonyTransferDestination>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyTransferDestination>
     {
         internal TelephonyTransferDestination() { }
+        public Azure.AI.Projects.Agents.TelephonyTransferDestinationKind Kind { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.TelephonyTransferDestination JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.TelephonyTransferDestination PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4136,6 +4338,25 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.TelephonyTransferDestination System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyTransferDestination>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyTransferDestination>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyTransferDestination>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TelephonyTransferDestinationKind : System.IEquatable<Azure.AI.Projects.Agents.TelephonyTransferDestinationKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TelephonyTransferDestinationKind(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.TelephonyTransferDestinationKind Pstn { get { throw null; } }
+        public static Azure.AI.Projects.Agents.TelephonyTransferDestinationKind Sip { get { throw null; } }
+        public static Azure.AI.Projects.Agents.TelephonyTransferDestinationKind Teams { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.TelephonyTransferDestinationKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.TelephonyTransferDestinationKind left, Azure.AI.Projects.Agents.TelephonyTransferDestinationKind right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelephonyTransferDestinationKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.TelephonyTransferDestinationKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.TelephonyTransferDestinationKind left, Azure.AI.Projects.Agents.TelephonyTransferDestinationKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class TelephonyTransferTarget : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.TelephonyTransferTarget>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.TelephonyTransferTarget>
@@ -4572,6 +4793,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class VersionIndicator : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.VersionIndicator>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionIndicator>
     {
         internal VersionIndicator() { }
+        public Azure.AI.Projects.Agents.VersionIndicatorType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.VersionIndicator JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.VersionIndicator PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4581,6 +4803,22 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.VersionIndicator System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionIndicator>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionIndicator>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionIndicator>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VersionIndicatorType : System.IEquatable<Azure.AI.Projects.Agents.VersionIndicatorType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VersionIndicatorType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.VersionIndicatorType VersionReference { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.VersionIndicatorType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.VersionIndicatorType left, Azure.AI.Projects.Agents.VersionIndicatorType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VersionIndicatorType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VersionIndicatorType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.VersionIndicatorType left, Azure.AI.Projects.Agents.VersionIndicatorType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class VersionReferenceIndicator : Azure.AI.Projects.Agents.VersionIndicator, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.VersionReferenceIndicator>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionReferenceIndicator>
     {
@@ -4600,6 +4838,7 @@ namespace Azure.AI.Projects.Agents
     {
         internal VersionSelectionRule() { }
         public string AgentVersion { get { throw null; } set { } }
+        public Azure.AI.Projects.Agents.VersionSelectorType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.VersionSelectionRule JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.VersionSelectionRule PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4623,6 +4862,22 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.VersionSelector System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionSelector>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionSelector>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VersionSelector>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VersionSelectorType : System.IEquatable<Azure.AI.Projects.Agents.VersionSelectorType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VersionSelectorType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.VersionSelectorType FixedRatio { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.VersionSelectorType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.VersionSelectorType left, Azure.AI.Projects.Agents.VersionSelectorType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VersionSelectorType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VersionSelectorType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.VersionSelectorType left, Azure.AI.Projects.Agents.VersionSelectorType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentAudioConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.VoiceAgentAudioConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentAudioConfiguration>
@@ -5343,6 +5598,7 @@ namespace Azure.AI.Projects.Agents
     public abstract partial class VoiceAgentPostCallDestination : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.VoiceAgentPostCallDestination>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentPostCallDestination>
     {
         internal VoiceAgentPostCallDestination() { }
+        public Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.VoiceAgentPostCallDestination JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.VoiceAgentPostCallDestination PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -5352,6 +5608,24 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.VoiceAgentPostCallDestination System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentPostCallDestination>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentPostCallDestination>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentPostCallDestination>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VoiceAgentPostCallDestinationType : System.IEquatable<Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VoiceAgentPostCallDestinationType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType EventGrid { get { throw null; } }
+        public static Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType Routine { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType left, Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType left, Azure.AI.Projects.Agents.VoiceAgentPostCallDestinationType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -5628,6 +5902,7 @@ namespace Azure.AI.Projects.Agents
     {
         public VoiceAgentSystemTool(Azure.AI.Projects.Agents.VoiceAgentSystemToolName name) { }
         public string Description { get { throw null; } set { } }
+        public Azure.AI.Projects.Agents.VoiceAgentSystemToolName Name { get { throw null; } }
         protected override Azure.AI.Projects.Agents.VoiceAgentTool JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected override Azure.AI.Projects.Agents.VoiceAgentTool PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -5744,6 +6019,7 @@ namespace Azure.AI.Projects.Agents
     {
         internal VoiceAgentTurnDetectionConfiguration() { }
         public bool? AutoTruncate { get { throw null; } set { } }
+        public Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Agents.VoiceAgentTurnDetectionConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Agents.VoiceAgentTurnDetectionConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -5753,6 +6029,27 @@ namespace Azure.AI.Projects.Agents
         Azure.AI.Projects.Agents.VoiceAgentTurnDetectionConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentTurnDetectionConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentTurnDetectionConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentTurnDetectionConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VoiceAgentTurnDetectionType : System.IEquatable<Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VoiceAgentTurnDetectionType(string value) { throw null; }
+        public static Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType AzureSemanticVad { get { throw null; } }
+        public static Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType AzureSemanticVadEn { get { throw null; } }
+        public static Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType AzureSemanticVadMultilingual { get { throw null; } }
+        public static Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType SemanticVad { get { throw null; } }
+        public static Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType ServerVad { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType left, Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType left, Azure.AI.Projects.Agents.VoiceAgentTurnDetectionType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]

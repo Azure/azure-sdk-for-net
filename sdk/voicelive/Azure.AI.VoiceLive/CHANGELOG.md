@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Exposed `AzureVoice.Type` (`AzureVoiceType`), `ConversationRequestItem.Type` / `SessionResponseItem.Type` (`ItemType`), `EouDetection.Model` (`EouDetectionModel`), `InterimResponseConfigBase.Type` (`InterimResponseConfigType`), `MessageContentPart.Type` / `VoiceLiveContentPart.Type` (`ContentPartType`), and `ResponseStatusDetails.Type` (`SessionResponseStatus`).
+- Exposed `MessageItem.Role` (`ResponseMessageRole`), `SessionUpdate.Type` (`ServerEventType`), `TurnDetection.Type` (`TurnDetectionType`), and `VoiceLiveToolDefinition.Type` (`ToolType`).
+
 ### Breaking Changes
 
 ### Bugs Fixed
