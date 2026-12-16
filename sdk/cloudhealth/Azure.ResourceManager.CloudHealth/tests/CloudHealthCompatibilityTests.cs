@@ -21,6 +21,24 @@ namespace Azure.ResourceManager.CloudHealth.Tests
             "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.CloudHealth/healthmodels/model/entities/entity");
         private static readonly ModelReaderWriterOptions WireOptions = new ModelReaderWriterOptions("W");
 
+        [Test]
+        public void GenevaDimensionFilterOperatorRoundTripsUsingOperatorWireName()
+        {
+            GenevaMetricDimension dimension = ArmCloudHealthModelFactory.GenevaMetricDimension(
+                name: "region", filterOperator: GenevaMetricDimensionFilterOperator.Exclude, values: new[] { "westus" });
+
+            BinaryData json = ModelReaderWriter.Write(dimension, WireOptions);
+            using JsonDocument document = JsonDocument.Parse(json);
+            GenevaMetricDimension restored = ModelReaderWriter.Read<GenevaMetricDimension>(json, WireOptions);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(document.RootElement.GetProperty("operator").GetString(), Is.EqualTo("Exclude"));
+                Assert.That(document.RootElement.TryGetProperty("filterOperator", out _), Is.False);
+                Assert.That(restored.FilterOperator, Is.EqualTo(GenevaMetricDimensionFilterOperator.Exclude));
+            });
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public async Task LegacyEntityUpdateUsesPutAndPreservesSignalGroups(bool isAsync)

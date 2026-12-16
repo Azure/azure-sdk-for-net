@@ -244,14 +244,14 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary> A dimension retained or filtered in a Geneva Metrics query. </summary>
         /// <param name="name"> The Geneva metric dimension name. </param>
-        /// <param name="operator"> The dimension filter behavior. Defaults to Include. </param>
+        /// <param name="filterOperator"> The dimension filter behavior. Defaults to Include. </param>
         /// <param name="values"> Dimension values to include or exclude. Omit for Include wildcard/fan-out behavior. </param>
         /// <returns> A new <see cref="Models.GenevaMetricDimension"/> instance for mocking. </returns>
-        public static GenevaMetricDimension GenevaMetricDimension(string name = default, GenevaMetricDimensionFilterOperator? @operator = default, IEnumerable<string> values = default)
+        public static GenevaMetricDimension GenevaMetricDimension(string name = default, GenevaMetricDimensionFilterOperator? filterOperator = default, IEnumerable<string> values = default)
         {
             values ??= new ChangeTrackingList<string>();
 
-            return new GenevaMetricDimension(name, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new GenevaMetricDimension(name, filterOperator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> An authentication setting in a health model. </summary>

@@ -81,10 +81,10 @@ namespace Azure.ResourceManager.CloudHealth.Models
             }
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
-            if (Optional.IsDefined(Operator))
+            if (Optional.IsDefined(FilterOperator))
             {
                 writer.WritePropertyName("operator"u8);
-                writer.WriteStringValue(Operator.Value.ToString());
+                writer.WriteStringValue(FilterOperator.Value.ToString());
             }
             if (Optional.IsCollectionDefined(Values))
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 return null;
             }
             string name = default;
-            GenevaMetricDimensionFilterOperator? @operator = default;
+            GenevaMetricDimensionFilterOperator? filterOperator = default;
             IList<string> values = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     {
                         continue;
                     }
-                    @operator = new GenevaMetricDimensionFilterOperator(prop.Value.GetString());
+                    filterOperator = new GenevaMetricDimensionFilterOperator(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("values"u8))
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GenevaMetricDimension(name, @operator, values ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new GenevaMetricDimension(name, filterOperator, values ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
         }
     }
 }

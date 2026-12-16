@@ -30,13 +30,13 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary> Initializes a new instance of <see cref="GenevaMetricDimension"/>. </summary>
         /// <param name="name"> The Geneva metric dimension name. </param>
-        /// <param name="operator"> The dimension filter behavior. Defaults to Include. </param>
+        /// <param name="filterOperator"> The dimension filter behavior. Defaults to Include. </param>
         /// <param name="values"> Dimension values to include or exclude. Omit for Include wildcard/fan-out behavior. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GenevaMetricDimension(string name, GenevaMetricDimensionFilterOperator? @operator, IList<string> values, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GenevaMetricDimension(string name, GenevaMetricDimensionFilterOperator? filterOperator, IList<string> values, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
-            Operator = @operator;
+            FilterOperator = filterOperator;
             Values = values;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public string Name { get; set; }
 
         /// <summary> The dimension filter behavior. Defaults to Include. </summary>
-        public GenevaMetricDimensionFilterOperator? Operator { get; set; }
+        public GenevaMetricDimensionFilterOperator? FilterOperator { get; set; }
 
         /// <summary> Dimension values to include or exclude. Omit for Include wildcard/fan-out behavior. </summary>
         public IList<string> Values { get; }
