@@ -4,7 +4,27 @@
 
 ### Features Added
 
-- Upgraded to Microsoft.NetApp API version 2026-10-15-preview.
+- Upgraded the default service API version from `2026-10-01` to `2026-10-15-preview`.
+- `NetAppElastic*` and `NetAppActiveDirectoryConfig*` resources and collections now call the service with `2026-10-15-preview`; in `1.21.0-beta.1` and `1.21.0` they threw `NotSupportedException`.
+- Added `NetAppExternalClusterResource`, `NetAppExternalSvmResource`, `NetAppClusterPeerResource`, `NetAppSvmPeerResource`, `NetAppExternalCacheResource`, and `NetAppExternalCacheConnectionResource`, along with their collections and supporting models (including `NetAppExternalCacheConnectionSetupInformation`, `NetAppExternalClusterPatchProperties`, `NetAppKeyVaultClusterPeerPassphraseProperties`, and `NetAppKeyVaultClusterPeerPassphrasePatchProperties`), for external ONTAP clusters, storage virtual machines, peering, and external caching.
+- Added `NetAppApplicationType.Custom` and `WorkloadApplicationType` (`NetAppVolumeWorkloadApplicationType`) to `NetAppVolumeData` and `NetAppVolumeGroupVolume`.
+- Added `GeoNamespaceOriginVolume` (`NetAppOriginVolumeState`) and `AsyncDirectoryDelete` (`AsyncDirectoryDelete`) to `NetAppVolumeData`, `NetAppVolumePatch`, and `NetAppVolumeGroupVolume`.
+- Added `UserAssignedIdentity` to `CertificateKeyVaultDetails` and `CredentialsKeyVaultDetails` for user-assigned managed identity access to Key Vault-backed bucket certificates and credentials.
+
+### Breaking Changes
+
+- Renamed preview types shipped in `1.21.0-beta.1` to align with Azure SDK naming conventions:
+  - `ExternalSvmCollection`, `ExternalSvmData`, `ExternalSvmPatch`, `ExternalSvmProperties`, and `ExternalSvmResource` → `NetAppExternalSvmCollection`, `NetAppExternalSvmData`, `NetAppExternalSvmPatch`, `NetAppExternalSvmProperties`, and `NetAppExternalSvmResource`.
+  - `SvmPeerCollection`, `SvmPeerData`, `SvmPeerProperties`, `SvmPeerResource`, `SvmPeerStatus`, and `SvmPeerType` → `NetAppSvmPeerCollection`, `NetAppSvmPeerData`, `NetAppSvmPeerProperties`, `NetAppSvmPeerResource`, `NetAppSvmPeerStatus`, and `NetAppSvmPeerType`.
+  - `OriginVolume` → `NetAppOriginVolumeState` (updating `GeoNamespaceOriginVolume` on `NetAppVolumeData`, `NetAppVolumePatch`, and `NetAppVolumeGroupVolume`).
+  - `NetAppExternalCacheConnectionSetupInfo` → `NetAppExternalCacheConnectionSetupInformation` (updating `SetupInformation` on `NetAppExternalCacheConnectionProperties`).
+  - `NetAppExternalClusterUpdateProperties` → `NetAppExternalClusterPatchProperties` (updating `Properties` on `NetAppExternalClusterPatch`).
+- Renamed preview resource accessors and extension methods shipped in `1.21.0-beta.1` to match the renamed types:
+  - `GetExternalSvms`, `GetExternalSvm`, and `GetExternalSvmAsync` on `NetAppExternalClusterResource` → `GetNetAppExternalSvms`, `GetNetAppExternalSvm`, and `GetNetAppExternalSvmAsync`.
+  - `GetSvmPeers`, `GetSvmPeer`, and `GetSvmPeerAsync` on `NetAppClusterPeerResource` → `GetNetAppSvmPeers`, `GetNetAppSvmPeer`, and `GetNetAppSvmPeerAsync`.
+  - `GetExternalSvmResource` and `GetSvmPeerResource` on `NetAppExtensions` and `MockableNetAppArmClient` → `GetNetAppExternalSvmResource` and `GetNetAppSvmPeerResource`.
+  - Updated the corresponding `ArmNetAppModelFactory` factory methods to match the renamed types and parameters.
+- Renamed `UserAssignedIdentityResourceId` to `UserAssignedIdentity` on `NetAppKeyVaultClusterPeerPassphraseProperties` and `NetAppKeyVaultClusterPeerPassphrasePatchProperties` (and their `ArmNetAppModelFactory` factory methods).
 
 ### Bugs Fixed
 
