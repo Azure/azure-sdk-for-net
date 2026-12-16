@@ -15,7 +15,7 @@ using Azure.ResourceManager.Migrate;
 
 namespace Azure.ResourceManager.Migrate.Models
 {
-    /// <summary> Response payload for generating a wave plan. </summary>
+    /// <summary> Data model of Download URL for wave recommendation report. </summary>
     public partial class GenerateWavePlanResult : IJsonModel<GenerateWavePlanResult>
     {
         /// <param name="data"> The data to parse. </param>

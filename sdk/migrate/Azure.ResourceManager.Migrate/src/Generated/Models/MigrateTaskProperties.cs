@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Initializes a new instance of <see cref="MigrateTaskProperties"/>. </summary>
         /// <param name="scopeId"> associated Wave Id. </param>
-        /// <param name="displayName"> Task Display Name. </param>
+        /// <param name="displayName"> Task Dislay Name . </param>
         /// <param name="status"> Task Status. </param>
         /// <param name="scope"> Task Scope. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scopeId"/>, <paramref name="displayName"/> or <paramref name="status"/> is null. </exception>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="scopeId"> associated Wave Id. </param>
         /// <param name="stage"> Task Stage. </param>
         /// <param name="taskType"> Task Type. </param>
-        /// <param name="displayName"> Task Display Name. </param>
+        /// <param name="displayName"> Task Dislay Name . </param>
         /// <param name="isEditable"> Indicates whether the task is editable. </param>
         /// <param name="status"> Task Status. </param>
         /// <param name="scope"> Task Scope. </param>
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <summary> Task Type. </summary>
         public MigrateTaskType TaskType { get; }
 
-        /// <summary> Task Display Name. </summary>
+        /// <summary> Task Dislay Name . </summary>
         public string DisplayName { get; set; }
 
         /// <summary> Indicates whether the task is editable. </summary>

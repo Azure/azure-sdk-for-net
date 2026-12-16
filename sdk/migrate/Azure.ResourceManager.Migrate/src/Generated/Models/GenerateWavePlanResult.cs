@@ -11,7 +11,7 @@ using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.Models
 {
-    /// <summary> Response payload for generating a wave plan. </summary>
+    /// <summary> Data model of Download URL for wave recommendation report. </summary>
     public partial class GenerateWavePlanResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
