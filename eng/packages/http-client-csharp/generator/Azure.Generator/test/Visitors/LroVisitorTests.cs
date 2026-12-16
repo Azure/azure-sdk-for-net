@@ -76,21 +76,29 @@ namespace Azure.Generator.Tests.Visitors
             var protocolMethods = client.Methods.OfType<ScmMethodProvider>()
                 .Where(m => m.ServiceMethod == lro && m.Kind == ScmMethodKind.Protocol);
 
-            var file = new TypeProviderWriter(new MethodsProvider(protocolMethods)).Write();
+            var file = new TypeProviderWriter(new MembersProvider("TestClient", methods: protocolMethods)).Write();
             Assert.AreEqual(Helpers.GetExpectedFromFile(hasResult.ToString()), file.Content);
         }
 
-        // Renders a focused set of methods so that a TestData baseline shows their signatures and bodies.
-        private sealed class MethodsProvider : TypeProvider
+        // Renders a focused set of members so that a TestData baseline shows their full signatures and bodies.
+        private sealed class MembersProvider : TypeProvider
         {
+            private readonly string _name;
             private readonly MethodProvider[] _methods;
+            private readonly PropertyProvider[] _properties;
 
-            public MethodsProvider(IEnumerable<MethodProvider> methods) => _methods = [.. methods];
+            public MembersProvider(string name, IEnumerable<MethodProvider>? methods = null, IEnumerable<PropertyProvider>? properties = null)
+            {
+                _name = name;
+                _methods = [.. methods ?? []];
+                _properties = [.. properties ?? []];
+            }
 
             protected override string BuildRelativeFilePath() => $"{Name}.cs";
-            protected override string BuildName() => "TestClient";
+            protected override string BuildName() => _name;
             protected override string BuildNamespace() => "Samples";
             protected override MethodProvider[] BuildMethods() => _methods;
+            protected override PropertyProvider[] BuildProperties() => _properties;
         }
 
         private static (AzureOutputLibrary Output, ClientProvider Client, InputLongRunningServiceMethod Lro, InputLongRunningServiceMethod Ordinary) CreateOperationIdClient(
@@ -140,65 +148,40 @@ namespace Azure.Generator.Tests.Visitors
             Assert.AreSame(client, calls[0].Client);
         }
 
-        [TestCase(InputPathParameterStyle.Unknown, false, "/jobs{wireId}/status")]
-        [TestCase(InputPathParameterStyle.Simple, false, "/jobs{wireId}/status")]
-        [TestCase(InputPathParameterStyle.Simple, true, "/jobs{+wireId}/status")]
-        [TestCase(InputPathParameterStyle.Label, false, "/jobs{.wireId}/status")]
-        [TestCase(InputPathParameterStyle.Matrix, false, "/jobs{;wireId}/status")]
-        [TestCase(InputPathParameterStyle.Path, false, "/jobs{/wireId}/status")]
-        [TestCase(InputPathParameterStyle.Fragment, false, null)]
-        public void OperationIdPathRestoresExpansionOperator(InputPathParameterStyle style, bool allowReserved, string? expectedRoute)
+        // Path styles, using a lowercase header name to cover its normalization.
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Unknown, false, null, "Simple", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Simple, false, null, "Simple", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Simple, true, null, "Reserved", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Label, false, null, "Label", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Matrix, false, null, "Matrix", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Path, false, null, "Path", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Fragment, false, null, "Unsupported", "unsupported-lro-operation-id-path")]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "Operation-Location", InputPathParameterStyle.Simple, false, "/jobs/{other}/status", "Unsupported", "unsupported-lro-operation-id-path")]
+        // Polling link sources: only the headers Azure.Core polls are supported.
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "azure-asyncoperation", InputPathParameterStyle.Simple, false, null, "AzureAsyncOperation", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "Location", InputPathParameterStyle.Simple, false, null, "Location", null)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "custom-link", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
+        [TestCase(InputOperationLinkLocation.ResponseBody, "status_url", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
+        [TestCase(InputOperationLinkLocation.Self, "status_url", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
+        [TestCase(InputOperationLinkLocation.Unknown, "status_url", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
+        public void WritesOperationIdForPollingLink(
+            InputOperationLinkLocation linkLocation, string linkName, InputPathParameterStyle style, bool allowReserved,
+            string? pollingPath, string expected, string? diagnostic)
         {
             var parameter = InputFactory.PathParameter("id", InputPrimitiveType.String, serializedName: "wireId", allowReserved: allowReserved);
             typeof(InputPathParameter).GetProperty(nameof(InputPathParameter.Style))!.SetValue(parameter, style);
-            var location = new InputOperationLink(InputOperationLinkLocation.ResponseHeader,
-                InputFactory.Property("operationLocation", InputPrimitiveType.String, serializedName: "operation-location"));
-            var operation = CreateOperationWithPollingLink(location, parameter, out var diagnostics);
-            var id = ((ExpressionPropertyBody)operation.Properties.Single(p => p.Name == "Id").Body).Getter.ToDisplayString();
-            if (expectedRoute is null)
-            {
-                StringAssert.Contains("null, null, null, null)", id);
-                StringAssert.Contains("unsupported-lro-operation-id-path", diagnostics());
-            }
-            else
-            {
-                StringAssert.Contains($"null, \"Operation-Location\", \"{expectedRoute}\", \"wireId\")", id);
-                Assert.IsEmpty(diagnostics());
-            }
-        }
+            var link = new InputOperationLink(linkLocation, InputFactory.Property("link", InputPrimitiveType.String, serializedName: linkName));
+            var operation = CreateOperationWithPollingLink(link, parameter, out var diagnostics, pollingPath);
 
-        [Test]
-        public void OperationIdPathRequiresPlaceholderInPollingRoute()
-        {
-            var parameter = InputFactory.PathParameter("id", InputPrimitiveType.String);
-            var location = new InputOperationLink(InputOperationLinkLocation.Self, InputFactory.Property("next", InputPrimitiveType.String));
-            var operation = CreateOperationWithPollingLink(location, parameter, out var diagnostics, pollingPath: "/jobs/{other}/status");
-            var id = ((ExpressionPropertyBody)operation.Properties.Single(p => p.Name == "Id").Body).Getter.ToDisplayString();
-
-            StringAssert.Contains("null, null, null, null)", id);
-            StringAssert.Contains("unsupported-lro-operation-id-path", diagnostics());
-        }
-
-        [TestCase(InputOperationLinkLocation.Self, null)]
-        [TestCase(InputOperationLinkLocation.ResponseBody, "unsupported")]
-        [TestCase(InputOperationLinkLocation.ResponseHeader, "unsupported")]
-        [TestCase(InputOperationLinkLocation.Unknown, "unsupported")]
-        public void OperationIdPathOnlyUsesPolledLink(InputOperationLinkLocation linkLocation, string? diagnostic)
-        {
-            var parameter = InputFactory.PathParameter("id", InputPrimitiveType.String);
-            var location = new InputOperationLink(linkLocation,
-                InputFactory.Property("next", InputPrimitiveType.String, serializedName: "custom-link"));
-            var operation = CreateOperationWithPollingLink(location, parameter, out var diagnostics);
-            var id = ((ExpressionPropertyBody)operation.Properties.Single(p => p.Name == "Id").Body).Getter.ToDisplayString();
+            var file = new TypeProviderWriter(new MembersProvider(operation.Name, properties: operation.Properties.Where(p => p.Name == "Id"))).Write();
+            Assert.AreEqual(Helpers.GetExpectedFromFile(expected), file.Content);
             if (diagnostic is null)
             {
-                StringAssert.Contains("null, null, \"/jobs{id}/status\", \"id\")", id);
                 Assert.IsEmpty(diagnostics());
             }
             else
             {
-                StringAssert.Contains("null, null, null, null)", id);
-                StringAssert.Contains("unsupported-lro-operation-id-source", diagnostics());
+                StringAssert.Contains(diagnostic, diagnostics());
                 StringAssert.Contains("Start", diagnostics());
             }
         }
@@ -244,6 +227,21 @@ namespace Azure.Generator.Tests.Visitors
             Assert.AreEqual("SecondClientStartOperation", typeFactory.CreateLroOperation(second, typeFactory.CreateClient(secondClient)!)!.Name);
             Assert.AreEqual("FirstClientStartOperation", typeFactory.CreateLroOperation(first, typeFactory.CreateClient(firstClient)!)!.Name);
             Assert.AreEqual(expectedCancelName, typeFactory.CreateLroOperation(cancel, typeFactory.CreateClient(firstClient)!)!.Name);
+        }
+
+        [Test]
+        public void OperationNameAvoidsNestedClientName()
+        {
+            var id = InputFactory.Property("id", InputPrimitiveType.String);
+            var metadata = new InputLongRunningServiceMetadata(1, InputFactory.OperationResponse(), null,
+                [new InputLroOperationIdPropertyMetadata(id, [id])]);
+            var start = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"), longRunningServiceMetadata: metadata);
+            var parent = InputFactory.Client("TestClient", methods: [start]);
+            InputFactory.Client("StartOperation", parent: parent);
+            MockHelpers.LoadMockGenerator(clients: () => [parent]);
+            var typeFactory = AzureClientGenerator.Instance.TypeFactory;
+
+            Assert.AreEqual("TestClientStartOperation", typeFactory.CreateLroOperation(start, typeFactory.CreateClient(parent)!)!.Name);
         }
 
         [TestCase(false)]

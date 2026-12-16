@@ -188,7 +188,7 @@ namespace Azure.Generator.Providers
             ValueExpression pathParameter = Null;
             if (path is not null && TryGetPollingUriSelection(path, out var header, out var route))
             {
-                pollingLinkHeader = header is null ? Null : Literal(header);
+                pollingLinkHeader = Literal(header);
                 pollingRoute = Literal(route);
                 pathParameter = Literal(path.PathParameter.SerializedName);
             }
@@ -200,7 +200,7 @@ namespace Azure.Generator.Providers
         /// Gets the polling link header and route from which the selected path parameter is read, or reports why it cannot be read
         /// from the URI the generated operation polls.
         /// </summary>
-        private bool TryGetPollingUriSelection(InputLroOperationIdPathMetadata path, out string? pollingLinkHeader, [NotNullWhen(true)] out string? pollingRoute)
+        private bool TryGetPollingUriSelection(InputLroOperationIdPathMetadata path, [NotNullWhen(true)] out string? pollingLinkHeader, [NotNullWhen(true)] out string? pollingRoute)
         {
             pollingRoute = null;
             if (!TryGetPollingLinkHeader(path.Source, out pollingLinkHeader))
@@ -245,22 +245,16 @@ namespace Azure.Generator.Providers
                 : $"{path.PollingPath.Substring(0, index)}{{{expansion}{parameter.SerializedName}}}{path.PollingPath.Substring(index + placeholder.Length)}";
         }
 
-        // Azure.Core polls the initial request URI or the first of these headers present on the initial response.
+        // Azure.Core polls the first of these headers present on the initial response. A link in the response body,
+        // including a body that is itself the link (Self), is never polled.
         private static readonly string[] SupportedPollingLinkHeaders = ["Operation-Location", "Azure-AsyncOperation", "Location"];
 
-        private static bool TryGetPollingLinkHeader(InputOperationLink source, out string? header)
+        private static bool TryGetPollingLinkHeader(InputOperationLink source, [NotNullWhen(true)] out string? header)
         {
-            header = null;
-            switch (source.Location)
-            {
-                case InputOperationLinkLocation.Self:
-                    return true;
-                case InputOperationLinkLocation.ResponseHeader:
-                    header = SupportedPollingLinkHeaders.FirstOrDefault(h => string.Equals(h, source.Property.SerializedName, StringComparison.OrdinalIgnoreCase));
-                    return header is not null;
-                default:
-                    return false;
-            }
+            header = source.Location == InputOperationLinkLocation.ResponseHeader
+                ? SupportedPollingLinkHeaders.FirstOrDefault(h => string.Equals(h, source.Property.SerializedName, StringComparison.OrdinalIgnoreCase))
+                : null;
+            return header is not null;
         }
 
         internal FuncExpression CreateFactory()

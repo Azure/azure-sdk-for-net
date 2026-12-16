@@ -103,7 +103,8 @@ namespace Azure.Core
         /// <summary>
         /// Reads a path parameter from a URI path by aligning the route's '/'-separated segments with the end of the path,
         /// because the client endpoint can contribute leading segments. Only the selected parameter's expansion is known,
-        /// so a route segment containing any other placeholder matches any path segment. Returns null when the path does not match.
+        /// so another parameter's placeholder matches any text within its segment. Returns null when the path does not match,
+        /// or when a reserved expansion could start at more than one position.
         /// </summary>
         private static string? GetPathParameter(string path, string route, string name)
         {
@@ -145,8 +146,9 @@ namespace Azure.Core
                 }
             }
 
-            // A reserved expansion ("{+id}") can span several segments; it starts at the first position where the preceding route
-            // segments and the value's literal prefix match.
+            // A reserved expansion ("{+id}") can span several segments, so it can start at any position where the preceding route
+            // segments and the value's literal prefix match. Without the endpoint's path, several such positions are ambiguous.
+            string? result = null;
             for (int first = expansion == '+' ? firstPossible : last; first <= last; first++)
             {
                 if (!PrecedingSegmentsMatch(before, segments, first))
@@ -154,14 +156,20 @@ namespace Azure.Core
                     continue;
                 }
                 string value = string.Join("/", segments, first, last - first + 1);
-                if (value.Length >= leading.Length + trailing.Length &&
-                    value.StartsWith(leading, StringComparison.Ordinal) &&
-                    value.EndsWith(trailing, StringComparison.Ordinal))
+                if (value.Length < leading.Length + trailing.Length ||
+                    !value.StartsWith(leading, StringComparison.Ordinal) ||
+                    !value.EndsWith(trailing, StringComparison.Ordinal) ||
+                    Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name) is not { } candidate)
                 {
-                    return Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name);
+                    continue;
                 }
+                if (result is not null)
+                {
+                    return null;
+                }
+                result = candidate;
             }
-            return null;
+            return result;
         }
 
         private static bool TryFindPlaceholder(string route, string name, out int start, out int end, out char expansion)
@@ -197,8 +205,48 @@ namespace Azure.Core
             return true;
         }
 
+        // Another parameter's placeholder matches any text within the segment, but the literal text around and between placeholders must match.
+        // A placeholder never matches a '/', so another parameter's path expansion ("{/region}") is not supported.
         private static bool SegmentMatches(string routeSegment, string pathSegment)
-            => routeSegment.IndexOf('{') >= 0 || string.Equals(routeSegment, pathSegment, StringComparison.Ordinal);
+        {
+            int open = routeSegment.IndexOf('{');
+            if (open < 0)
+            {
+                return string.Equals(routeSegment, pathSegment, StringComparison.Ordinal);
+            }
+            if (pathSegment.Length < open || string.CompareOrdinal(routeSegment, 0, pathSegment, 0, open) != 0)
+            {
+                return false;
+            }
+
+            int position = open;
+            while (true)
+            {
+                int close = routeSegment.IndexOf('}', open);
+                if (close < 0)
+                {
+                    return false;
+                }
+                int literalStart = close + 1;
+                open = routeSegment.IndexOf('{', literalStart);
+                if (open < 0)
+                {
+                    int trailingLength = routeSegment.Length - literalStart;
+                    return pathSegment.Length - trailingLength >= position &&
+                        string.CompareOrdinal(routeSegment, literalStart, pathSegment, pathSegment.Length - trailingLength, trailingLength) == 0;
+                }
+                // Matching each literal between placeholders at its first occurrence leaves the most room for the rest.
+                if (open > literalStart)
+                {
+                    int found = pathSegment.IndexOf(routeSegment.Substring(literalStart, open - literalStart), position, StringComparison.Ordinal);
+                    if (found < 0)
+                    {
+                        return false;
+                    }
+                    position = found + open - literalStart;
+                }
+            }
+        }
 
         // Removes the expansion operator's prefix: ".value" for a label, ";name" or ";name=value" for a matrix parameter.
         private static string? Unexpand(string value, char expansion, string name)

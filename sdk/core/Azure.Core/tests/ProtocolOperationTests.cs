@@ -98,28 +98,42 @@ namespace Azure.Core.Tests
         [TestCase("/jobs/{+jobId}/status", "/jobs/a/b%2Fc/status", "a/b/c")]
         [TestCase("/jobs/{+jobId}/status", "/base/jobs/a/b/status", "a/b")]
         [TestCase("/files/{+path}", "/files/a/b/c", "a/b/c")]
+        [TestCase("/jobs-{+jobId}/status", "/base/jobs-a/b/status", "a/b")]
         [TestCase("/jobs/{jobId}/status", "/jobs/a/b%2Fc/status", "NOT_SET")]
-        // Other placeholders can use any expansion, but must not share the selected parameter's segment.
-        [TestCase("/jobs{region}/{id}/status", "/jobs/west/abc/status", "abc")]
+        // Without the endpoint's path, a reserved value that could start at more than one position is ambiguous.
+        [TestCase("/jobs/{+jobId}/status", "/jobs/acme/jobs/op/status", "NOT_SET")]
+        [TestCase("/files/{+path}/content", "/x/files/a/files/b/content", "NOT_SET")]
+        [TestCase("/{+path}", "/a/b/c", "NOT_SET")]
+        [TestCase("/{+path}", "/abc", "abc")]
+        // Other placeholders match any text within their segment, but not the selected parameter's segment or a '/'.
         [TestCase("/jobs{region}/{id}/status", "/jobs.west/abc/status", "abc")]
         [TestCase("/jobs{region}/{id}/status", "/jobs;region=west/abc/status", "abc")]
         [TestCase("/jobs{region}/{id}/status", "/jobswest/abc/status", "abc")]
         [TestCase("/jobs{region}/{id}/status", "/jobs/abc/status", "abc")]
+        [TestCase("/jobs{region}/{id}/status", "/jobs/west/abc/status", "NOT_SET")]
+        [TestCase("/jobs/{id}/status{region}", "/jobs/abc/statuswest", "abc")]
+        [TestCase("/jobs/{id}/status{region}", "/jobs/abc/status/west", "NOT_SET")]
         [TestCase("/models/{modelId}/results/{id}", "/models/m1/results/abc", "abc")]
         [TestCase("/jobs/{region}{id}", "/jobs/westabc", "NOT_SET")]
+        // The literal text around and between other placeholders must match.
+        [TestCase("/v1/jobs-{region}/{id}/status", "/v1/jobs-west/abc/status", "abc")]
+        [TestCase("/v1/jobs-{region}/{id}/status", "/v1/workflows/abc/status", "NOT_SET")]
+        [TestCase("/jobs/{id}/status{region}", "/jobs/abc/other", "NOT_SET")]
+        [TestCase("/jobs/{a}-x-{b}/{id}", "/jobs/1-x-2/abc", "abc")]
+        [TestCase("/jobs/{a}-x-{b}/{id}", "/jobs/-x-/abc", "abc")]
+        [TestCase("/jobs/{a}-x-{b}/{id}", "/jobs/1-y-2/abc", "NOT_SET")]
+        [TestCase("/jobs/{a}-x-{b}.json/{id}", "/jobs/1-x.json/abc", "NOT_SET")]
         // Route shapes and URI normalization.
         [TestCase("/jobs/{jobId}/status/", "/jobs/abc/status/", "abc")]
         [TestCase("jobs/{jobId}", "/base/jobs/abc", "abc")]
         [TestCase("/jobs/{jobId}/copies/{jobId}", "/jobs/abc/copies/def", "abc")]
         [TestCase("/jobs/{jobId}/status", "/jobs/jobs/abc/status", "abc")]
         [TestCase("/models/{modelId}:analyze/results/{id}", "/models/m1:analyze/results/abc", "abc")]
+        [TestCase("/models/{modelId}:analyze/results/{id}", "/models/m1:cancel/results/abc", "NOT_SET")]
         [TestCase("/jobs/{jobId}/status", "/jobs/x/../abc/status", "abc")]
         [TestCase("/jobs/{jobId}/status", "/jobs/./status", "NOT_SET")]
         [TestCase("/jobs/{jobId}/status", "/jobs/%61bc/status", "abc")]
         [TestCase("/jobs/{jobId}/status", "/Jobs/abc/status", "NOT_SET")]
-        // A reserved value starts at the first position where the preceding route segments match.
-        [TestCase("/files/{+path}/content", "/x/files/a/files/b/content", "a/files/b")]
-        [TestCase("/{+path}", "/a/b/c", "a/b/c")]
         public void OperationIdMatchesPollingRoute(string route, string path, string expected)
         {
             var parameter = route.Contains("jobId") ? "jobId" : route.Contains("{+path}") ? "path" : "id";
@@ -155,15 +169,15 @@ namespace Azure.Core.Tests
                 {
                     foreach (string prefix in prefixes)
                     {
-                        // Nothing separates the endpoint's segments from a reserved value at the route root.
-                        if (expansion == "+" && shape == "/@" && prefix.Length > 0)
-                        {
-                            continue;
-                        }
                         foreach (string value in values)
                         {
                             // A reserved expansion leaves '?' and '#' unencoded, so they end the path.
                             if (expansion == "+" && (value.Contains("?") || value.Contains("#")))
+                            {
+                                continue;
+                            }
+                            // A reserved value at the route root can't be told apart from the endpoint's segments, so it is ambiguous.
+                            if (expansion == "+" && shape == "/@" && (prefix.Length > 0 || value.Contains("/")))
                             {
                                 continue;
                             }
