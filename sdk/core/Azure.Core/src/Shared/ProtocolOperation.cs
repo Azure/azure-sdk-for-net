@@ -47,7 +47,7 @@ namespace Azure.Core
         /// <inheritdoc />
         public override Response GetRawResponse() => _operation.RawResponse;
 
-        Uri? IPollingUriOperation.GetPollingUri(string? pollingLinkHeader) => NextLinkOperationImplementation.GetPollingUri(_nextLinkOperation, pollingLinkHeader);
+        Uri? IPollingUriOperation.GetPollingUri(string pollingLinkHeader) => NextLinkOperationImplementation.GetPollingUri(_nextLinkOperation, pollingLinkHeader);
 
         /// <inheritdoc />
         public override Response UpdateStatus(CancellationToken cancellationToken = default) => _operation.UpdateStatus(cancellationToken);

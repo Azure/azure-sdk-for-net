@@ -54,7 +54,7 @@ namespace Azure.Core.Tests
         [TestCase("Operation-Location", "Custom-Link", "NOT_SET")]
         [TestCase("Azure-AsyncOperation", "Azure-AsyncOperation", "job")]
         [TestCase("Location", "Location", "job")]
-        [TestCase(null, null, "job")]
+        [TestCase(null, null, "NOT_SET")]
         [TestCase(null, "Operation-Location", "NOT_SET")]
         public void OperationIdOnlyUsesSelectedPollingLink(string responseHeader, string selectedHeader, string expected)
         {

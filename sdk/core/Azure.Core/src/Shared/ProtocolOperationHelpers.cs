@@ -75,10 +75,13 @@ namespace Azure.Core
         /// <param name="operation">The operation whose polling URI is read.</param>
         /// <param name="monitorResponse">The latest status-monitor response, or null before the first poll.</param>
         /// <param name="propertySegments">The wire names leading to the selected monitor-body property, or null.</param>
-        /// <param name="pollingLinkHeader">The header that supplies the polling URI, or null when the operation polls its request URI.</param>
+        /// <param name="pollingLinkHeader">
+        /// The response header that supplies the polling URI (<c>Operation-Location</c>, <c>Azure-AsyncOperation</c> or <c>Location</c>),
+        /// or null when the operation ID is not read from the polling URI.
+        /// </param>
         /// <param name="pollingRoute">
         /// The polling operation's route, in which the selected parameter keeps its RFC 6570 expansion operator,
-        /// for example <c>/jobs/{+jobId}/status</c> for a reserved expansion.
+        /// for example <c>/jobs/{+jobId}/status</c> for a reserved expansion, or null.
         /// </param>
         /// <param name="pathParameter">The serialized name of the selected route parameter, or null.</param>
         public static string GetOperationId(
@@ -90,14 +93,14 @@ namespace Azure.Core
             {
                 return property.GetString() ?? NextLinkOperationImplementation.NotSet;
             }
-            return pollingRoute is not null && pathParameter is not null &&
+            return pollingLinkHeader is not null && pollingRoute is not null && pathParameter is not null &&
                 GetPollingUri(operation, pollingLinkHeader) is { } pollingUri &&
                 GetPathParameter(pollingUri.AbsolutePath, pollingRoute, pathParameter) is { } value
                 ? value
                 : NextLinkOperationImplementation.NotSet;
         }
 
-        private static Uri? GetPollingUri(Operation operation, string? pollingLinkHeader)
+        private static Uri? GetPollingUri(Operation operation, string pollingLinkHeader)
             => (operation as IPollingUriOperation)?.GetPollingUri(pollingLinkHeader);
 
         /// <summary>
@@ -544,7 +547,7 @@ namespace Azure.Core
     /// <summary>Exposes the URI a long-running operation polls.</summary>
     internal interface IPollingUriOperation
     {
-        /// <summary>Gets the polling URI when it was obtained from <paramref name="pollingLinkHeader"/>, or from the initial request when null.</summary>
-        Uri? GetPollingUri(string? pollingLinkHeader);
+        /// <summary>Gets the polling URI when it was obtained from the <paramref name="pollingLinkHeader"/> response header, or null otherwise.</summary>
+        Uri? GetPollingUri(string pollingLinkHeader);
     }
 }

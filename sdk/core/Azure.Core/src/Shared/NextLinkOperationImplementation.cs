@@ -41,10 +41,10 @@ namespace Azure.Core
         public RequestMethod RequestMethod { get; }
 
         /// <summary>
-        /// Gets the URI the operation polls, or null when it was not obtained from <paramref name="pollingLinkHeader"/>.
-        /// A null header name selects the initial request URI, as used by operations that poll their own resource.
+        /// Gets the URI the operation polls when it was obtained from the <paramref name="pollingLinkHeader"/> response header,
+        /// or null otherwise, including when the operation polls its initial request URI.
         /// </summary>
-        internal static Uri? GetPollingUri(IOperation operation, string? pollingLinkHeader)
+        internal static Uri? GetPollingUri(IOperation operation, string pollingLinkHeader)
         {
             var nextLink = operation switch
             {
@@ -52,15 +52,14 @@ namespace Azure.Core
                 CompletedOperation completed => completed._operation,
                 _ => null
             };
-            var expectedSource = pollingLinkHeader?.ToLowerInvariant() switch
+            var expectedSource = pollingLinkHeader.ToLowerInvariant() switch
             {
-                null => HeaderSource.None,
                 "operation-location" => HeaderSource.OperationLocation,
                 "azure-asyncoperation" => HeaderSource.AzureAsyncOperation,
                 "location" => HeaderSource.Location,
                 _ => (HeaderSource?)null
             };
-            return nextLink is null || nextLink._headerSource != expectedSource
+            return nextLink is null || expectedSource is null || nextLink._headerSource != expectedSource
                 ? null
                 : new Uri(nextLink._startRequestUri, nextLink._nextRequestUri);
         }
