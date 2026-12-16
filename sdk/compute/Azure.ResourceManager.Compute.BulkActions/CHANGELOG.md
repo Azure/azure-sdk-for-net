@@ -33,9 +33,6 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 
 - Updated the client to target the stable service API version `2026-10-16` instead of `2026-10-06-preview`.
 - Bulk-create requests send `SystemAssigned, UserAssigned` for combined managed identities so that VMs receive both identities.
-- Bulk-create requests reject Compute-only fields that are not part of the BulkActions request contract, including entries in `VmSizeProperties.AdditionalProperties` and fields set on per-VM overrides.
-- Leave `WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled` and `VirtualMachineNetworkProfile.InterconnectGroupProfile` unset for bulk create. The SDK rejects them before sending the request. Linux VM agent platform updates remain supported.
-- Bulk-create requests reject `Low` and `SpotPlus` priority and the `Standard` security type. Leave `SecurityType` unset to use the service default.
 
 ## 1.2.0-beta.5 (2026-10-14)
 

@@ -11,54 +11,39 @@ using NUnit.Framework;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Tests
 {
-    public class BulkCreateProfileValidationTests
+    public class BulkCreateProfileSerializationTests
     {
-        [TestCase("""{"priority":"Low"}""", "Priority", "Low")]
-        [TestCase("""{"priority":"SpotPlus"}""", "Priority", "SpotPlus")]
-        [TestCase("""{"securityProfile":{"securityType":"Standard"}}""", "SecurityProfile.SecurityType", "Standard")]
-        [TestCase("""{"storageProfile":{"osDisk":{"createOption":"FromImage","managedDisk":{"additionalDiskProperties":{"managedDiskProperties":{}}}}}}""", "StorageProfile.OSDisk.ManagedDisk.ManagedDiskProperties")]
-        [TestCase("""{"storageProfile":{"dataDisks":[{"lun":0,"createOption":"Empty","managedDisk":{"additionalDiskProperties":{"managedDiskProperties":{}}}}]}}""", "StorageProfile.DataDisks[0].ManagedDisk.ManagedDiskProperties")]
-        [TestCase("""{"storageProfile":{"osDisk":{"createOption":"FromImage","diffDiskSettings":{"enableFullCaching":false}}}}""", "StorageProfile.OSDisk.DiffDiskSettings.EnableFullCaching")]
-        [TestCase("""{"additionalCapabilities":{"enableFips1403Encryption":false}}""", "AdditionalCapabilities.EnableFips1403Encryption")]
-        [TestCase("""{"hardwareProfile":{"processorMode":"Deterministic"}}""", "HardwareProfile.ProcessorMode")]
-        [TestCase("""{"hardwareProfile":{"vmSizeProperties":{"sdkAuditUnknown":false}}}""", "HardwareProfile.VmSizeProperties.AdditionalProperties")]
-        [TestCase("""{"securityProfile":{"proxyAgentSettings":{"wireServer":{"useLocalFileRules":false}}}}""", "SecurityProfile.ProxyAgentSettings.WireServer.UseLocalFileRules")]
-        [TestCase("""{"securityProfile":{"proxyAgentSettings":{"imds":{"useLocalFileRules":true}}}}""", "SecurityProfile.ProxyAgentSettings.Imds.UseLocalFileRules")]
-        [TestCase("""{"osProfile":{"windowsConfiguration":{"enableVMAgentPlatformUpdates":true}}}""", "OSProfile.WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled")]
-        [TestCase("""{"osProfile":{"windowsConfiguration":{"enableVMAgentPlatformUpdates":false}}}""", "OSProfile.WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled")]
-        [TestCase("""{"networkProfile":{"interconnectGroupProfile":{}}}""", "NetworkProfile.InterconnectGroupProfile")]
-        [TestCase("""{"networkProfile":{"networkInterfaceConfigurations":[{"name":"nic","properties":{"ipConfigurations":[{"name":"ip","properties":{"privateIPAddressPrefixLength":0}}]}}]}}""", "NetworkProfile.NetworkInterfaceConfigurations[0].IPConfigurations[0].PrivateIPAddressPrefixLength")]
-        [TestCase("""{"networkProfile":{"networkInterfaceConfigurations":[{"name":"nic","properties":{"ipConfigurations":[{"name":"ip","properties":{"publicIPAddressConfiguration":{"name":"public","properties":{"ipTags":[{"firstPartyServiceTagId":"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Network/serviceTags/test"}]}}}}]}}]}}""", "NetworkProfile.NetworkInterfaceConfigurations[0].IPConfigurations[0].PublicIPAddressConfiguration.IPTags[0].FirstPartyServiceTagId")]
-        public void CreateRejectsUnsupportedFieldsBeforeWritingRequest(string json, string expectedPath, string rejectedValue = null)
+        [Test]
+        public void CustomCreateSerializesComputeProfileAndOverridesWithoutServiceValidation()
         {
-            var profile = ModelReaderWriter.Read<BulkActionVMProperties>(BinaryData.FromString(json));
-            var shared = new ComputeProfile(profile);
-            var basic = new LocationBasedBulkCreateData { Properties = new BulkCreateProperties(1, shared) };
-            var custom = new LocationBasedBulkCreateCustomData { Properties = new BulkCreateCustomProperties(1, shared) };
-
-            var basicError = Assert.Throws<ArgumentException>(() => LocationBasedBulkCreateData.ToRequestContent(basic));
-            var customError = Assert.Throws<ArgumentException>(() => LocationBasedBulkCreateCustomData.ToRequestContent(custom));
-            Assert.That(basicError.Message, Does.Contain($"'Properties.ComputeProfile.VirtualMachineProfile.{expectedPath}'"));
-            Assert.That(customError.Message, Is.EqualTo(basicError.Message));
-
-            custom.Properties.ComputeProfile = new ComputeProfile(new BulkActionVMProperties());
-            custom.Properties.OverridesProfile = new BulkCreateCustomOverridesProfile();
-            custom.Properties.OverridesProfile.Overrides.Add(new BulkCreateCustomOverride { VirtualMachineName = "first" });
-            custom.Properties.OverridesProfile.Overrides.Add(new BulkCreateCustomOverride { VirtualMachineName = "second", VirtualMachineProfile = profile });
-
-            var overrideError = Assert.Throws<ArgumentException>(() => LocationBasedBulkCreateCustomData.ToRequestContent(custom));
-            Assert.That(overrideError.Message, Does.Contain($"'Properties.OverridesProfile.Overrides[1].VirtualMachineProfile.{expectedPath}'"));
-            if (rejectedValue is not null)
+            var data = new LocationBasedBulkCreateCustomData
             {
-                Assert.That(basicError.Message, Does.Contain($"'{rejectedValue}'"));
-                Assert.That(overrideError.Message, Does.Contain($"'{rejectedValue}'"));
-            }
+                Properties = new BulkCreateCustomProperties(1, new ComputeProfile(new BulkActionVMProperties { Priority = "Low" }))
+                {
+                    OverridesProfile = new BulkCreateCustomOverridesProfile()
+                }
+            };
+            data.Properties.OverridesProfile.Overrides.Add(new BulkCreateCustomOverride
+            {
+                VirtualMachineName = "vm",
+                VirtualMachineProfile = new BulkActionVMProperties { Priority = "SpotPlus" }
+            });
+
+            using RequestContent content = LocationBasedBulkCreateCustomData.ToRequestContent(data);
+            using var stream = new MemoryStream();
+            content.WriteTo(stream, default);
+            stream.Position = 0;
+            using var request = JsonDocument.Parse(stream);
+            var properties = request.RootElement.GetProperty("properties");
+            Assert.That(properties.GetProperty("computeProfile").GetProperty("virtualMachineProfile").GetProperty("priority").GetString(), Is.EqualTo("Low"));
+            Assert.That(properties.GetProperty("overridesProfile").GetProperty("overrides")[0].GetProperty("virtualMachineProfile").GetProperty("priority").GetString(), Is.EqualTo("SpotPlus"));
         }
 
         [TestCase("Regular", "TrustedLaunch")]
         [TestCase("Spot", "ConfidentialVM")]
         [TestCase("FuturePriority", "FutureSecurityType")]
-        public void CreatePreservesOtherPriorityAndSecurityValues(string priority, string securityType)
+        [TestCase("Low", "Standard")]
+        public void CreatePreservesPriorityAndSecurityValues(string priority, string securityType)
         {
             var profile = new BulkActionVMProperties
             {
