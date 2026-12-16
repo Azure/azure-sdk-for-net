@@ -1228,42 +1228,41 @@ namespace Azure.Provisioning.CognitiveServices
         ODataRest = 67,
         Odbc = 68,
         GenericRest = 69,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="OpenAPI")]
-        OpenApi = 70,
-        AmazonMws = 71,
-        Concur = 72,
-        Dynamics = 73,
-        DynamicsAx = 74,
-        DynamicsCrm = 75,
-        GoogleAdWords = 76,
-        Hubspot = 77,
-        Jira = 78,
-        Magento = 79,
-        Marketo = 80,
-        Office365 = 81,
-        Eloqua = 82,
-        Responsys = 83,
-        OracleServiceCloud = 84,
-        PayPal = 85,
-        QuickBooks = 86,
-        Salesforce = 87,
-        SalesforceServiceCloud = 88,
-        SalesforceMarketingCloud = 89,
-        SapCloudForCustomer = 90,
-        SapEcc = 91,
-        ServiceNow = 92,
-        SharePointOnlineList = 93,
-        Shopify = 94,
-        Square = 95,
-        WebTable = 96,
-        Xero = 97,
-        Zoho = 98,
-        GenericContainerRegistry = 99,
-        Elasticsearch = 100,
-        OpenAI = 101,
-        Serp = 102,
-        BingLLMSearch = 103,
-        Serverless = 104,
+        AmazonMws = 70,
+        Concur = 71,
+        Dynamics = 72,
+        DynamicsAx = 73,
+        DynamicsCrm = 74,
+        GoogleAdWords = 75,
+        Hubspot = 76,
+        Jira = 77,
+        Magento = 78,
+        Marketo = 79,
+        Office365 = 80,
+        Eloqua = 81,
+        Responsys = 82,
+        OracleServiceCloud = 83,
+        PayPal = 84,
+        QuickBooks = 85,
+        Salesforce = 86,
+        SalesforceServiceCloud = 87,
+        SalesforceMarketingCloud = 88,
+        SapCloudForCustomer = 89,
+        SapEcc = 90,
+        ServiceNow = 91,
+        SharePointOnlineList = 92,
+        Shopify = 93,
+        Square = 94,
+        WebTable = 95,
+        Xero = 96,
+        Zoho = 97,
+        GenericContainerRegistry = 98,
+        Elasticsearch = 99,
+        OpenAI = 100,
+        Serp = 101,
+        BingLLMSearch = 102,
+        Serverless = 103,
+        ManagedOnlineEndpoint = 104,
         AzureKeyVault = 105,
         AzureContainerAppEnvironment = 106,
         AzureStorageAccount = 107,
@@ -1271,15 +1270,16 @@ namespace Azure.Provisioning.CognitiveServices
         RemoteTool = 109,
         AppInsights = 110,
         AppConfig = 111,
-        ManagedOnlineEndpoint = 112,
-        ApiManagement = 113,
-        ModelGateway = 114,
-        GroundingWithBingSearch = 115,
-        GroundingWithCustomSearch = 116,
-        Sharepoint = 117,
-        MicrosoftFabric = 118,
-        PowerPlatformEnvironment = 119,
-        RemoteA2A = 120,
+        ApiManagement = 112,
+        ModelGateway = 113,
+        GroundingWithBingSearch = 114,
+        GroundingWithCustomSearch = 115,
+        Sharepoint = 116,
+        MicrosoftFabric = 117,
+        PowerPlatformEnvironment = 118,
+        RemoteA2A = 119,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="OpenAPI")]
+        OpenApi = 120,
     }
     public enum CognitiveServicesConnectionGroup
     {
@@ -2296,6 +2296,12 @@ namespace Azure.Provisioning.CognitiveServices
         public static partial class ResourceVersions
         {
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_03_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_05_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_07_15_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2026_09_15_PREVIEW;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2026_11_15_PREVIEW;
@@ -2488,18 +2494,20 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TargetClusterId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class CostControlAction : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class CostControlAction : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public CostControlAction() { }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Operator { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<double> Threshold { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlThresholdType> ThresholdType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Type { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class CostControlAdditionalInfoFilter : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class CostControlAdditionalInfoFilter : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public CostControlAdditionalInfoFilter() { }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlFilterName> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Operator { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> Values { get { throw null; } set { } }
@@ -2530,9 +2538,10 @@ namespace Azure.Provisioning.CognitiveServices
         [System.Runtime.Serialization.DataMemberAttribute(Name="tokenType")]
         TokenType = 4,
     }
-    public partial class CostControlGrouping : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class CostControlGrouping : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public CostControlGrouping() { }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.CognitiveServices.CostControlGroupingName> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Type { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -2546,9 +2555,10 @@ namespace Azure.Provisioning.CognitiveServices
         [System.Runtime.Serialization.DataMemberAttribute(Name="sessionId")]
         SessionId = 2,
     }
-    public partial class CostControlNotification : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class CostControlNotification : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public CostControlNotification() { }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> EventGridConnectionId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Operator { get { throw null; } set { } }
@@ -2694,9 +2704,9 @@ namespace Azure.Provisioning.CognitiveServices
         Disabled = 0,
         Enabled = 1,
     }
-    public partial class FoundryAgentHostingConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public abstract partial class FoundryAgentHostingConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
-        public FoundryAgentHostingConfiguration() { }
+        protected FoundryAgentHostingConfiguration() { }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -2893,19 +2903,21 @@ namespace Azure.Provisioning.CognitiveServices
         public Azure.Provisioning.BicepValue<string> UpgradeUnavailabilityReason { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class RaiAcsAgentShutdownInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class RaiAcsAgentShutdownInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public RaiAcsAgentShutdownInterventionPoint() { }
         public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class RaiAcsAgentStartupInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class RaiAcsAgentStartupInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public RaiAcsAgentStartupInterventionPoint() { }
         public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
@@ -3047,19 +3059,21 @@ namespace Azure.Provisioning.CognitiveServices
         [System.Runtime.Serialization.DataMemberAttribute(Name="agent_summary")]
         AgentSummary = 7,
     }
-    public partial class RaiAcsPostModelCallInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class RaiAcsPostModelCallInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public RaiAcsPostModelCallInterventionPoint() { }
         public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class RaiAcsPreModelCallInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class RaiAcsPreModelCallInterventionPoint : Azure.Provisioning.Primitives.ProvisionableConstruct, Azure.Provisioning.IBicepValue
     {
         public RaiAcsPreModelCallInterventionPoint() { }
         public Azure.Provisioning.BicepDictionary<Azure.Provisioning.CognitiveServices.RaiAcsAnnotationBinding> Annotations { get { throw null; } set { } }
+        bool Azure.Provisioning.IBicepValue.IsEmpty { get { throw null; } }
         public Azure.Provisioning.CognitiveServices.RaiAcsPolicyBinding Policy { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTarget { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyTargetKind { get { throw null; } set { } }
@@ -3478,6 +3492,21 @@ namespace Azure.Provisioning.CognitiveServices
             public static readonly string V2024_10_01;
             public static readonly string V2025_06_01;
             public static readonly string V2025_09_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2025_10_01_PREVIEW;
+            public static readonly string V2025_12_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_01_15_PREVIEW;
+            public static readonly string V2026_03_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_03_15_PREVIEW;
+            public static readonly string V2026_05_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_05_15_PREVIEW;
+            public static readonly string V2026_07_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_07_15_PREVIEW;
+            public static readonly string V2026_09_01;
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2026_09_15_PREVIEW;
             public static readonly string V2026_11_01;

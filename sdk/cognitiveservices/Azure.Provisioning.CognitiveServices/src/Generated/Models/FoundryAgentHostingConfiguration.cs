@@ -12,17 +12,12 @@ namespace Azure.Provisioning.CognitiveServices
 {
     /// <summary>
     /// Base configuration for hosting Foundry agents.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="ManagedClusterFoundryAgentHostingConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ManagedClusterFoundryAgentHostingConfiguration"/>.
     /// </summary>
-    public partial class FoundryAgentHostingConfiguration : ProvisionableConstruct
+    public abstract partial class FoundryAgentHostingConfiguration : ProvisionableConstruct
     {
         private BicepValue<string> _name;
         private BicepValue<AgentHostingType> _hostingType;
-
-        /// <summary> Creates a new FoundryAgentHostingConfiguration. </summary>
-        public FoundryAgentHostingConfiguration()
-        {
-        }
 
         /// <summary> Gets or sets the Name. </summary>
         public BicepValue<string> Name
