@@ -213,11 +213,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             ScheduledEventsPolicy scheduledEventsPolicy = default;
-            VirtualMachineStorageProfile storageProfile = default;
+            BulkActionVirtualMachineStorageProfile storageProfile = default;
             VirtualMachineHardwareProfile hardwareProfile = default;
             AdditionalCapabilities additionalCapabilities = default;
             OSProfile osProfile = default;
-            NetworkProfile networkProfile = default;
+            VirtualMachineNetworkProfile networkProfile = default;
             SecurityProfile securityProfile = default;
             DiagnosticsProfile diagnosticsProfile = default;
             string licenseType = default;
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    storageProfile = ModelReaderWriter.Read<VirtualMachineStorageProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
+                    storageProfile = BulkActionVirtualMachineStorageProfile.DeserializeBulkActionVirtualMachineStorageProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("hardwareProfile"u8))
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    networkProfile = NetworkProfile.DeserializeNetworkProfile(prop.Value, options);
+                    networkProfile = ModelReaderWriter.Read<VirtualMachineNetworkProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("securityProfile"u8))

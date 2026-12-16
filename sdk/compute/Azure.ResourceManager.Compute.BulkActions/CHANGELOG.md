@@ -24,7 +24,8 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 - Removed the single-argument constructors and the `Resources` setters from `ExecuteStartContent`, `ExecuteDeallocateContent`, `ExecuteHibernateContent`, and `ExecuteDeleteContent`. Supply both `executionParameters` and `resources` when constructing these models.
 - Removed the `ResourcesWithContext` properties from the execute-content models and the `ResourceWithContext` and `ResourcesWithContext` models. Use `UserRequestResources` through the execute-content models' `Resources` property instead.
 - Updated the corresponding `ArmComputeBulkActionsModelFactory` methods to reflect the removed models and properties.
-- Replaced BulkActions-specific storage, disk, image, security, additional capabilities, and NIC configuration models with shared Compute models. Bulk-create requests also use the shared Compute priority and eviction enums, scheduled events profile, and existing NIC reference. Set `VirtualMachineNetworkInterfaceReference.Primary` directly instead of `NetworkInterfaceReference.Properties.IsPrimary`.
+- Replaced BulkActions-specific image, security, additional capabilities, Windows configuration, and network profile models with shared Compute models. The shared Windows configuration uses closed enums for WinRM protocol and unattended settings. Storage, OS disk, and data disk models remain in BulkActions, with extensible caching and OS type values.
+- Bulk-create requests also use the shared Compute priority and eviction enums, scheduled events profile, and existing NIC reference. Set `VirtualMachineNetworkInterfaceReference.Primary` directly instead of `NetworkInterfaceReference.Properties.IsPrimary`.
 - Renamed local bulk-create enum types to use singular names.
 - Renamed `UefiSettings.IsVTpmEnabled` to `IsVirtualTpmEnabled` and bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`.
 
@@ -33,6 +34,7 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 - Updated the client to target the stable service API version `2026-10-16` instead of `2026-10-06-preview`.
 - Bulk-create requests send `SystemAssigned, UserAssigned` for combined managed identities so that VMs receive both identities.
 - Bulk-create requests reject Compute-only fields that are not part of the BulkActions request contract, including entries in `VmSizeProperties.AdditionalProperties` and fields set on per-VM overrides.
+- Leave `WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled` and `VirtualMachineNetworkProfile.InterconnectGroupProfile` unset for bulk create. The SDK rejects them before sending the request. Linux VM agent platform updates remain supported.
 - Bulk-create requests reject `Low` and `SpotPlus` priority and the `Standard` security type. Leave `SecurityType` unset to use the service default.
 
 ## 1.2.0-beta.5 (2026-10-14)

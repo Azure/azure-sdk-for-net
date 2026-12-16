@@ -16,12 +16,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Tests
         [TestCase("""{"priority":"Low"}""", "Priority", "Low")]
         [TestCase("""{"priority":"SpotPlus"}""", "Priority", "SpotPlus")]
         [TestCase("""{"securityProfile":{"securityType":"Standard"}}""", "SecurityProfile.SecurityType", "Standard")]
-        [TestCase("""{"storageProfile":{"alignRegionalDisksToVMZone":false}}""", "StorageProfile.AlignRegionalDisksToVmZone")]
-        [TestCase("""{"storageProfile":{"diskApiVersion":"2025-01-02"}}""", "StorageProfile.DiskApiVersion")]
-        [TestCase("""{"storageProfile":{"osDisk":{"createOption":"FromImage","storageFaultDomainAlignment":"Aligned"}}}""", "StorageProfile.OSDisk.StorageFaultDomainAlignment")]
-        [TestCase("""{"storageProfile":{"dataDisks":[{"lun":0,"createOption":"Empty","storageFaultDomainAlignment":"Aligned"}]}}""", "StorageProfile.DataDisks[0].StorageFaultDomainAlignment")]
-        [TestCase("""{"storageProfile":{"dataDisks":[{"lun":0,"createOption":"Empty","diskIOPSReadWrite":0}]}}""", "StorageProfile.DataDisks[0].DiskIopsReadWrite")]
-        [TestCase("""{"storageProfile":{"dataDisks":[{"lun":0,"createOption":"Empty","diskMBpsReadWrite":0}]}}""", "StorageProfile.DataDisks[0].DiskMBpsReadWrite")]
         [TestCase("""{"storageProfile":{"osDisk":{"createOption":"FromImage","managedDisk":{"additionalDiskProperties":{"managedDiskProperties":{}}}}}}""", "StorageProfile.OSDisk.ManagedDisk.ManagedDiskProperties")]
         [TestCase("""{"storageProfile":{"dataDisks":[{"lun":0,"createOption":"Empty","managedDisk":{"additionalDiskProperties":{"managedDiskProperties":{}}}}]}}""", "StorageProfile.DataDisks[0].ManagedDisk.ManagedDiskProperties")]
         [TestCase("""{"storageProfile":{"osDisk":{"createOption":"FromImage","diffDiskSettings":{"enableFullCaching":false}}}}""", "StorageProfile.OSDisk.DiffDiskSettings.EnableFullCaching")]
@@ -30,6 +24,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Tests
         [TestCase("""{"hardwareProfile":{"vmSizeProperties":{"sdkAuditUnknown":false}}}""", "HardwareProfile.VmSizeProperties.AdditionalProperties")]
         [TestCase("""{"securityProfile":{"proxyAgentSettings":{"wireServer":{"useLocalFileRules":false}}}}""", "SecurityProfile.ProxyAgentSettings.WireServer.UseLocalFileRules")]
         [TestCase("""{"securityProfile":{"proxyAgentSettings":{"imds":{"useLocalFileRules":true}}}}""", "SecurityProfile.ProxyAgentSettings.Imds.UseLocalFileRules")]
+        [TestCase("""{"osProfile":{"windowsConfiguration":{"enableVMAgentPlatformUpdates":true}}}""", "OSProfile.WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled")]
+        [TestCase("""{"osProfile":{"windowsConfiguration":{"enableVMAgentPlatformUpdates":false}}}""", "OSProfile.WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled")]
+        [TestCase("""{"networkProfile":{"interconnectGroupProfile":{}}}""", "NetworkProfile.InterconnectGroupProfile")]
         [TestCase("""{"networkProfile":{"networkInterfaceConfigurations":[{"name":"nic","properties":{"ipConfigurations":[{"name":"ip","properties":{"privateIPAddressPrefixLength":0}}]}}]}}""", "NetworkProfile.NetworkInterfaceConfigurations[0].IPConfigurations[0].PrivateIPAddressPrefixLength")]
         [TestCase("""{"networkProfile":{"networkInterfaceConfigurations":[{"name":"nic","properties":{"ipConfigurations":[{"name":"ip","properties":{"publicIPAddressConfiguration":{"name":"public","properties":{"ipTags":[{"firstPartyServiceTagId":"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Network/serviceTags/test"}]}}}}]}}]}}""", "NetworkProfile.NetworkInterfaceConfigurations[0].IPConfigurations[0].PublicIPAddressConfiguration.IPTags[0].FirstPartyServiceTagId")]
         public void CreateRejectsUnsupportedFieldsBeforeWritingRequest(string json, string expectedPath, string rejectedValue = null)
@@ -96,6 +93,23 @@ namespace Azure.ResourceManager.Compute.BulkActions.Tests
             Assert.That(disk.GetProperty("lun").GetInt32(), Is.Zero);
             Assert.That(disk.GetProperty("writeAcceleratorEnabled").GetBoolean(), Is.False);
             Assert.That(disk.GetProperty("createOption").GetString(), Is.EqualTo("Empty"));
+        }
+
+        [Test]
+        public void CreatePreservesLinuxVmAgentPlatformUpdatesFalse()
+        {
+            var profile = ModelReaderWriter.Read<BulkActionVMProperties>(BinaryData.FromString("""
+                {"osProfile":{"linuxConfiguration":{"enableVMAgentPlatformUpdates":false}}}
+                """));
+            var data = new LocationBasedBulkCreateData { Properties = new BulkCreateProperties(1, new ComputeProfile(profile)) };
+            using RequestContent content = LocationBasedBulkCreateData.ToRequestContent(data);
+            using var stream = new MemoryStream();
+            content.WriteTo(stream, default);
+            stream.Position = 0;
+            using var request = JsonDocument.Parse(stream);
+            var linux = request.RootElement.GetProperty("properties").GetProperty("computeProfile").GetProperty("virtualMachineProfile")
+                .GetProperty("osProfile").GetProperty("linuxConfiguration");
+            Assert.That(linux.GetProperty("enableVMAgentPlatformUpdates").GetBoolean(), Is.False);
         }
 
         [Test]

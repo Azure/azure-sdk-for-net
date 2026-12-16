@@ -33,6 +33,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             RejectIfSet(profile.AdditionalCapabilities?.EnableFips1403Encryption is not null, $"{path}.AdditionalCapabilities.EnableFips1403Encryption");
             RejectIfSet(profile.HardwareProfile?.ProcessorMode is not null, $"{path}.HardwareProfile.ProcessorMode");
             RejectIfSet(profile.HardwareProfile?.VmSizeProperties?.AdditionalProperties.Count > 0, $"{path}.HardwareProfile.VmSizeProperties.AdditionalProperties");
+            RejectIfSet(profile.OSProfile?.WindowsConfiguration?.IsVmAgentPlatformUpdatesEnabled is not null, $"{path}.OSProfile.WindowsConfiguration.IsVmAgentPlatformUpdatesEnabled");
             if (profile.SecurityProfile?.ProxyAgentSettings is { } proxy)
             {
                 RejectIfSet(proxy.WireServer?.UseLocalFileRules is not null, $"{path}.SecurityProfile.ProxyAgentSettings.WireServer.UseLocalFileRules");
@@ -45,13 +46,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
         }
 
-        private static void ValidateStorage(VirtualMachineStorageProfile storage, string path)
+        private static void ValidateStorage(BulkActionVirtualMachineStorageProfile storage, string path)
         {
-            RejectIfSet(storage.AlignRegionalDisksToVmZone is not null, $"{path}.AlignRegionalDisksToVmZone");
-            RejectIfSet(storage.DiskApiVersion is not null, $"{path}.DiskApiVersion");
             if (storage.OSDisk is { } osDisk)
             {
-                RejectIfSet(osDisk.StorageFaultDomainAlignment is not null, $"{path}.OSDisk.StorageFaultDomainAlignment");
                 RejectIfSet(osDisk.ManagedDisk?.ManagedDiskProperties is not null, $"{path}.OSDisk.ManagedDisk.ManagedDiskProperties");
                 RejectIfSet(osDisk.DiffDiskSettings?.EnableFullCaching is not null, $"{path}.OSDisk.DiffDiskSettings.EnableFullCaching");
             }
@@ -59,15 +57,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             for (int i = 0; i < storage.DataDisks.Count; i++)
             {
                 var disk = storage.DataDisks[i];
-                RejectIfSet(disk?.StorageFaultDomainAlignment is not null, $"{path}.DataDisks[{i}].StorageFaultDomainAlignment");
-                RejectIfSet(disk?.DiskIopsReadWrite is not null, $"{path}.DataDisks[{i}].DiskIopsReadWrite");
-                RejectIfSet(disk?.DiskMBpsReadWrite is not null, $"{path}.DataDisks[{i}].DiskMBpsReadWrite");
                 RejectIfSet(disk?.ManagedDisk?.ManagedDiskProperties is not null, $"{path}.DataDisks[{i}].ManagedDisk.ManagedDiskProperties");
             }
         }
 
-        private static void ValidateNetwork(NetworkProfile network, string path)
+        private static void ValidateNetwork(VirtualMachineNetworkProfile network, string path)
         {
+            RejectIfSet(network.InterconnectGroupProfile is not null, $"{path}.InterconnectGroupProfile");
             for (int i = 0; i < network.NetworkInterfaceConfigurations.Count; i++)
             {
                 var configurations = network.NetworkInterfaceConfigurations[i]?.IPConfigurations;
