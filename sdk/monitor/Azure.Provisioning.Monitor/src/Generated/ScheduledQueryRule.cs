@@ -7,7 +7,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -505,7 +504,6 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2025-01-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2025_01_01_PREVIEW = "2025-01-01-preview";
         }
     }
