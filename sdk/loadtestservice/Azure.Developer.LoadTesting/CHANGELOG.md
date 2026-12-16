@@ -6,6 +6,7 @@
 
 - Added `LoadTestAdministrationClientSettings` to support creating a `LoadTestAdministrationClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
 - Added `LoadTestRunClientSettings` to support creating a `LoadTestRunClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
+- Exposed `LoadTestingRecurrence.Frequency` (`RecurrenceFrequency`), `LoadTestingTrigger.Kind` (`TriggerType`), `NotificationRule.Scope` (`NotificationScopeType`), `TargetResourceConfigurations.Kind` (`ResourceKind`), and `TestsNotificationEventFilter.Kind` (`NotificationEventType`).
 
 ### Breaking Changes
 

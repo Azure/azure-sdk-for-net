@@ -363,6 +363,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal WebPubSubChatUser() { }
         public Azure.ETag ETag { get { throw null; } }
         public string Id { get { throw null; } }
+        public Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind Kind { get { throw null; } }
         public string Nickname { get { throw null; } set { } }
         protected virtual Azure.Messaging.WebPubSub.Chat.WebPubSubChatUser JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -375,6 +376,22 @@ namespace Azure.Messaging.WebPubSub.Chat
         Azure.Messaging.WebPubSub.Chat.WebPubSubChatUser System.ClientModel.Primitives.IPersistableModel<Azure.Messaging.WebPubSub.Chat.WebPubSubChatUser>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Messaging.WebPubSub.Chat.WebPubSubChatUser>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Messaging.WebPubSub.Chat.WebPubSubChatUser>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct WebPubSubChatUserKind : System.IEquatable<Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public WebPubSubChatUserKind(string value) { throw null; }
+        public static Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind Human { get { throw null; } }
+        public bool Equals(Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind left, Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind right) { throw null; }
+        public static implicit operator Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind (string value) { throw null; }
+        public static implicit operator Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind left, Azure.Messaging.WebPubSub.Chat.WebPubSubChatUserKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class WebPubSubHumanChatUser : Azure.Messaging.WebPubSub.Chat.WebPubSubChatUser, System.ClientModel.Primitives.IJsonModel<Azure.Messaging.WebPubSub.Chat.WebPubSubHumanChatUser>, System.ClientModel.Primitives.IPersistableModel<Azure.Messaging.WebPubSub.Chat.WebPubSubHumanChatUser>
     {

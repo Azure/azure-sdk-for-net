@@ -25,6 +25,24 @@ namespace Azure.Data.AI
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct EmbeddingDataKind : System.IEquatable<Azure.Data.AI.EmbeddingDataKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public EmbeddingDataKind(string value) { throw null; }
+        public static Azure.Data.AI.EmbeddingDataKind MultimodalDense { get { throw null; } }
+        public static Azure.Data.AI.EmbeddingDataKind MultimodalDenseAndMultiVector { get { throw null; } }
+        public static Azure.Data.AI.EmbeddingDataKind MultimodalMultiVector { get { throw null; } }
+        public bool Equals(Azure.Data.AI.EmbeddingDataKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Data.AI.EmbeddingDataKind left, Azure.Data.AI.EmbeddingDataKind right) { throw null; }
+        public static implicit operator Azure.Data.AI.EmbeddingDataKind (string value) { throw null; }
+        public static implicit operator Azure.Data.AI.EmbeddingDataKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Data.AI.EmbeddingDataKind left, Azure.Data.AI.EmbeddingDataKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct EmbeddingDelivery : System.IEquatable<Azure.Data.AI.EmbeddingDelivery>
     {
         private readonly object _dummy;
@@ -100,6 +118,7 @@ namespace Azure.Data.AI
         internal EmbeddingItem() { }
         public string Id { get { throw null; } }
         public int Index { get { throw null; } }
+        public Azure.Data.AI.EmbeddingDataKind Kind { get { throw null; } }
         protected virtual Azure.Data.AI.EmbeddingItem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Data.AI.EmbeddingItem PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -171,6 +190,7 @@ namespace Azure.Data.AI
     public abstract partial class EmbeddingUsage : System.ClientModel.Primitives.IJsonModel<Azure.Data.AI.EmbeddingUsage>, System.ClientModel.Primitives.IPersistableModel<Azure.Data.AI.EmbeddingUsage>
     {
         internal EmbeddingUsage() { }
+        public Azure.Data.AI.EmbeddingUsageKind Kind { get { throw null; } }
         public long? PromptTokens { get { throw null; } }
         public long? TotalTokens { get { throw null; } }
         protected virtual Azure.Data.AI.EmbeddingUsage JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -182,6 +202,22 @@ namespace Azure.Data.AI
         Azure.Data.AI.EmbeddingUsage System.ClientModel.Primitives.IPersistableModel<Azure.Data.AI.EmbeddingUsage>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Data.AI.EmbeddingUsage>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Data.AI.EmbeddingUsage>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct EmbeddingUsageKind : System.IEquatable<Azure.Data.AI.EmbeddingUsageKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public EmbeddingUsageKind(string value) { throw null; }
+        public static Azure.Data.AI.EmbeddingUsageKind Multimodal { get { throw null; } }
+        public bool Equals(Azure.Data.AI.EmbeddingUsageKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Data.AI.EmbeddingUsageKind left, Azure.Data.AI.EmbeddingUsageKind right) { throw null; }
+        public static implicit operator Azure.Data.AI.EmbeddingUsageKind (string value) { throw null; }
+        public static implicit operator Azure.Data.AI.EmbeddingUsageKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Data.AI.EmbeddingUsageKind left, Azure.Data.AI.EmbeddingUsageKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct EmbeddingVectorKind : System.IEquatable<Azure.Data.AI.EmbeddingVectorKind>

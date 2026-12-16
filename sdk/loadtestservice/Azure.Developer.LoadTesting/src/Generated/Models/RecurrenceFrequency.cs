@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Frequency of recurrence for a trigger. </summary>
-    internal readonly partial struct Frequency : IEquatable<Frequency>
+    public readonly partial struct RecurrenceFrequency : IEquatable<RecurrenceFrequency>
     {
         private readonly string _value;
         /// <summary> Recurrence defined by a cron expression. </summary>
@@ -27,10 +27,10 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Recurrence defined monthly on specific dates, as specified by MonthlyRecurrenceByDates. </summary>
         private const string MonthlyByDatesValue = "MonthlyByDates";
 
-        /// <summary> Initializes a new instance of <see cref="Frequency"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="RecurrenceFrequency"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public Frequency(string value)
+        public RecurrenceFrequency(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -38,47 +38,47 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> Recurrence defined by a cron expression. </summary>
-        public static Frequency Cron { get; } = new Frequency(CronValue);
+        public static RecurrenceFrequency Cron { get; } = new RecurrenceFrequency(CronValue);
 
         /// <summary> Recurrence defined on an hourly basis, as specified by HourlyRecurrence. </summary>
-        public static Frequency Hourly { get; } = new Frequency(HourlyValue);
+        public static RecurrenceFrequency Hourly { get; } = new RecurrenceFrequency(HourlyValue);
 
         /// <summary> Recurrence defined on a daily basis, as specified by DailyRecurrence. </summary>
-        public static Frequency Daily { get; } = new Frequency(DailyValue);
+        public static RecurrenceFrequency Daily { get; } = new RecurrenceFrequency(DailyValue);
 
         /// <summary> Recurrence defined on a weekly basis, as specified by WeeklyRecurrence. </summary>
-        public static Frequency Weekly { get; } = new Frequency(WeeklyValue);
+        public static RecurrenceFrequency Weekly { get; } = new RecurrenceFrequency(WeeklyValue);
 
         /// <summary> Recurrence defined monthly on specific days, as specified by MonthlyRecurrenceByWeekDays. </summary>
-        public static Frequency MonthlyByDays { get; } = new Frequency(MonthlyByDaysValue);
+        public static RecurrenceFrequency MonthlyByDays { get; } = new RecurrenceFrequency(MonthlyByDaysValue);
 
         /// <summary> Recurrence defined monthly on specific dates, as specified by MonthlyRecurrenceByDates. </summary>
-        public static Frequency MonthlyByDates { get; } = new Frequency(MonthlyByDatesValue);
+        public static RecurrenceFrequency MonthlyByDates { get; } = new RecurrenceFrequency(MonthlyByDatesValue);
 
-        /// <summary> Determines if two <see cref="Frequency"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="RecurrenceFrequency"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(Frequency left, Frequency right) => left.Equals(right);
+        public static bool operator ==(RecurrenceFrequency left, RecurrenceFrequency right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="Frequency"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="RecurrenceFrequency"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(Frequency left, Frequency right) => !left.Equals(right);
+        public static bool operator !=(RecurrenceFrequency left, RecurrenceFrequency right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="Frequency"/>. </summary>
+        /// <summary> Converts a string to a <see cref="RecurrenceFrequency"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator Frequency(string value) => new Frequency(value);
+        public static implicit operator RecurrenceFrequency(string value) => new RecurrenceFrequency(value);
 
-        /// <summary> Converts a string to a <see cref="Frequency"/>. </summary>
+        /// <summary> Converts a string to a <see cref="RecurrenceFrequency"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator Frequency?(string value) => value == null ? (Frequency?)null : new Frequency(value);
+        public static implicit operator RecurrenceFrequency?(string value) => value == null ? (RecurrenceFrequency?)null : new RecurrenceFrequency(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is Frequency other && Equals(other);
+        public override bool Equals(object obj) => obj is RecurrenceFrequency other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(Frequency other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(RecurrenceFrequency other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
