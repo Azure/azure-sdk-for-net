@@ -24,7 +24,7 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("CompletionsEvalRunInputMessagesTemplate")] public partial class CompletionsEvalRunInputMessagesTemplate { }
 [CodeGenType("CompletionsEvalRunSamplingParameters")] public partial class CompletionsEvalRunSamplingParameters { }
 [CodeGenType("ContinuousEvaluationRuleAction")] public partial class ContinuousEvaluationRuleAction { }
-[CodeGenType("CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole")] public partial struct CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole { }
+[CodeGenType("CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole")] public partial struct EvalMessageRole { }
 [CodeGenType("CronTrigger")] public partial class CronTrigger { }
 [CodeGenType("DailyRecurrenceSchedule")]
 public partial class DailyRecurrenceSchedule

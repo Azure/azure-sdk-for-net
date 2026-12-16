@@ -13,7 +13,7 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="UnknownChatCompletionResponseFormat"/>. </summary>
         /// <param name="type"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownChatCompletionResponseFormat(CreateChatCompletionRequestResponseFormatType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", additionalBinaryDataProperties)
+        internal UnknownChatCompletionResponseFormat(ChatCompletionResponseFormatType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", additionalBinaryDataProperties)
         {
         }
     }

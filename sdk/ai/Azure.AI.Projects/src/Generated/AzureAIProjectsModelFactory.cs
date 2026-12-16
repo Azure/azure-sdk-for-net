@@ -1352,7 +1352,7 @@ namespace Azure.AI.Projects
         /// <returns> A new <see cref="Projects.ItemGenerationConfiguration"/> instance for mocking. </returns>
         public static ItemGenerationConfiguration ItemGenerationConfiguration(string @type = default)
         {
-            return new UnknownItemGenerationConfiguration(new ItemGenerationParamsType(@type), additionalBinaryDataProperties: null);
+            return new UnknownItemGenerationConfiguration(new ItemGenerationConfigurationType(@type), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the parameters for red team item generation. </summary>
@@ -1364,7 +1364,7 @@ namespace Azure.AI.Projects
         {
             attackStrategies ??= new ChangeTrackingList<AttackStrategy>();
 
-            return new RedTeamItemGenerationParams(ItemGenerationParamsType.RedTeam, additionalBinaryDataProperties: null, attackStrategies.ToList(), numTurns);
+            return new RedTeamItemGenerationParams(ItemGenerationConfigurationType.RedTeam, additionalBinaryDataProperties: null, attackStrategies.ToList(), numTurns);
         }
 
         /// <summary> Represents the parameters for red team seed prompts item generation. </summary>
@@ -1377,7 +1377,7 @@ namespace Azure.AI.Projects
         {
             attackStrategies ??= new ChangeTrackingList<AttackStrategy>();
 
-            return new RedTeamSeedPromptsItemGenerationParams(ItemGenerationParamsType.RedTeamSeedPrompts, additionalBinaryDataProperties: null, attackStrategies.ToList(), numTurns, source);
+            return new RedTeamSeedPromptsItemGenerationParams(ItemGenerationConfigurationType.RedTeamSeedPrompts, additionalBinaryDataProperties: null, attackStrategies.ToList(), numTurns, source);
         }
 
         /// <summary> Represents the parameters for red team taxonomy item generation. </summary>
@@ -1390,7 +1390,7 @@ namespace Azure.AI.Projects
         {
             attackStrategies ??= new ChangeTrackingList<AttackStrategy>();
 
-            return new RedTeamTaxonomyItemGenerationParams(ItemGenerationParamsType.RedTeamTaxonomy, additionalBinaryDataProperties: null, attackStrategies.ToList(), numTurns, source);
+            return new RedTeamTaxonomyItemGenerationParams(ItemGenerationConfigurationType.RedTeamTaxonomy, additionalBinaryDataProperties: null, attackStrategies.ToList(), numTurns, source);
         }
 
         /// <summary>
@@ -1413,7 +1413,7 @@ namespace Azure.AI.Projects
         {
             dataMapping ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ResponseRetrievalItemGenerationConfiguration(ItemGenerationParamsType.ResponseRetrieval, additionalBinaryDataProperties: null, maxNumTurns, dataMapping, source);
+            return new ResponseRetrievalItemGenerationConfiguration(ItemGenerationConfigurationType.ResponseRetrieval, additionalBinaryDataProperties: null, maxNumTurns, dataMapping, source);
         }
 
         /// <summary> Represents the parameters for synthetic data generation item generation. </summary>
@@ -1429,7 +1429,7 @@ namespace Azure.AI.Projects
             sources ??= new ChangeTrackingList<EvalJsonlFileIdSource>();
 
             return new SyntheticDataItemGenerationConfiguration(
-                ItemGenerationParamsType.SyntheticDataGeneration,
+                ItemGenerationConfigurationType.SyntheticDataGeneration,
                 additionalBinaryDataProperties: null,
                 samplesCount,
                 prompt,
@@ -1447,7 +1447,7 @@ namespace Azure.AI.Projects
         /// <returns> A new <see cref="Projects.TargetCompletionItemGenerationConfiguration"/> instance for mocking. </returns>
         public static TargetCompletionItemGenerationConfiguration TargetCompletionItemGenerationConfiguration(int? maxConcurrency = default)
         {
-            return new TargetCompletionItemGenerationConfiguration(ItemGenerationParamsType.TargetCompletion, additionalBinaryDataProperties: null, maxConcurrency);
+            return new TargetCompletionItemGenerationConfiguration(ItemGenerationConfigurationType.TargetCompletion, additionalBinaryDataProperties: null, maxConcurrency);
         }
 
         /// <summary> Configures a scheduled evaluation of dataset inputs. </summary>
@@ -1503,7 +1503,7 @@ namespace Azure.AI.Projects
         /// <param name="content"></param>
         /// <param name="type"> The type of the message input. Always `message`. </param>
         /// <returns> A new <see cref="Evaluation.EvalMessage"/> instance for mocking. </returns>
-        public static EvalMessage EvalMessage(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role = default, BinaryData content = default, EvalMessageType? @type = default)
+        public static EvalMessage EvalMessage(EvalMessageRole role = default, BinaryData content = default, EvalMessageType? @type = default)
         {
             return new EvalMessage(role, content, @type, additionalBinaryDataProperties: null);
         }
@@ -1544,7 +1544,7 @@ namespace Azure.AI.Projects
         /// <returns> A new <see cref="Evaluation.JsonSchemaResponseFormat"/> instance for mocking. </returns>
         public static JsonSchemaResponseFormat JsonSchemaResponseFormat(JsonSchemaDefinition jsonSchema = default)
         {
-            return new JsonSchemaResponseFormat(CreateChatCompletionRequestResponseFormatType.JsonSchema, additionalBinaryDataProperties: null, jsonSchema);
+            return new JsonSchemaResponseFormat(ChatCompletionResponseFormatType.JsonSchema, additionalBinaryDataProperties: null, jsonSchema);
         }
 
         /// <summary> The JsonSchemaDefinition. </summary>
@@ -1573,7 +1573,7 @@ namespace Azure.AI.Projects
         /// <returns> A new <see cref="Evaluation.ChatCompletionResponseFormat"/> instance for mocking. </returns>
         public static ChatCompletionResponseFormat ChatCompletionResponseFormat(string @type = default)
         {
-            return new UnknownChatCompletionResponseFormat(new CreateChatCompletionRequestResponseFormatType(@type), additionalBinaryDataProperties: null);
+            return new UnknownChatCompletionResponseFormat(new ChatCompletionResponseFormatType(@type), additionalBinaryDataProperties: null);
         }
 
         /// <summary> JSON object. </summary>

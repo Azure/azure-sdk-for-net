@@ -19,7 +19,7 @@ namespace Azure.AI.Projects
         /// <param name="numTurns"> The number of turns allowed in the game. </param>
         /// <param name="source"> The source from which JSONL content is read. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="attackStrategies"/> or <paramref name="source"/> is null. </exception>
-        public RedTeamTaxonomyItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(ItemGenerationParamsType.RedTeamTaxonomy)
+        public RedTeamTaxonomyItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(ItemGenerationConfigurationType.RedTeamTaxonomy)
         {
             Argument.AssertNotNull(attackStrategies, nameof(attackStrategies));
             Argument.AssertNotNull(source, nameof(source));
@@ -35,7 +35,7 @@ namespace Azure.AI.Projects
         /// <param name="attackStrategies"> The collection of attack strategies to be used. </param>
         /// <param name="numTurns"> The number of turns allowed in the game. </param>
         /// <param name="source"> The source from which JSONL content is read. </param>
-        internal RedTeamTaxonomyItemGenerationParams(ItemGenerationParamsType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(@type, additionalBinaryDataProperties)
+        internal RedTeamTaxonomyItemGenerationParams(ItemGenerationConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(@type, additionalBinaryDataProperties)
         {
             AttackStrategies = attackStrategies;
             NumTurns = numTurns;

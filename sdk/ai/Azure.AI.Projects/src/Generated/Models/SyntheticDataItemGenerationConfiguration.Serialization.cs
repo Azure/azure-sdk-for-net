@@ -129,7 +129,7 @@ namespace Azure.AI.Projects
             {
                 return null;
             }
-            ItemGenerationParamsType @type = default;
+            ItemGenerationConfigurationType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             int samplesCount = default;
             string prompt = default;
@@ -141,7 +141,7 @@ namespace Azure.AI.Projects
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new ItemGenerationParamsType(prop.Value.GetString());
+                    @type = new ItemGenerationConfigurationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("samples_count"u8))

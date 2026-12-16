@@ -103,13 +103,13 @@ namespace Azure.AI.Projects
             {
                 return null;
             }
-            CreateChatCompletionRequestResponseFormatType @type = default;
+            ChatCompletionResponseFormatType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new CreateChatCompletionRequestResponseFormatType(prop.Value.GetString());
+                    @type = new ChatCompletionResponseFormatType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

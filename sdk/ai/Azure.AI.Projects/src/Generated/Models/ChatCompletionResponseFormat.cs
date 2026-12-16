@@ -26,7 +26,7 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Initializes a new instance of <see cref="ChatCompletionResponseFormat"/>. </summary>
         /// <param name="type"></param>
-        private protected ChatCompletionResponseFormat(CreateChatCompletionRequestResponseFormatType @type)
+        private protected ChatCompletionResponseFormat(ChatCompletionResponseFormatType @type)
         {
             Type = @type;
         }
@@ -34,13 +34,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Initializes a new instance of <see cref="ChatCompletionResponseFormat"/>. </summary>
         /// <param name="type"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ChatCompletionResponseFormat(CreateChatCompletionRequestResponseFormatType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ChatCompletionResponseFormat(ChatCompletionResponseFormatType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets the Type. </summary>
-        public CreateChatCompletionRequestResponseFormatType Type { get; internal set; }
+        public ChatCompletionResponseFormatType Type { get; internal set; }
     }
 }

@@ -113,7 +113,7 @@ namespace Azure.AI.Projects
             {
                 return null;
             }
-            ItemGenerationParamsType @type = default;
+            ItemGenerationConfigurationType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IList<AttackStrategy> attackStrategies = default;
             int numTurns = default;
@@ -121,7 +121,7 @@ namespace Azure.AI.Projects
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new ItemGenerationParamsType(prop.Value.GetString());
+                    @type = new ItemGenerationConfigurationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("attack_strategies"u8))

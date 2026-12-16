@@ -14,7 +14,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Initializes a new instance of <see cref="JsonSchemaResponseFormat"/>. </summary>
         /// <param name="jsonSchema"> Structured Outputs configuration options, including a JSON Schema. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="jsonSchema"/> is null. </exception>
-        public JsonSchemaResponseFormat(JsonSchemaDefinition jsonSchema) : base(CreateChatCompletionRequestResponseFormatType.JsonSchema)
+        public JsonSchemaResponseFormat(JsonSchemaDefinition jsonSchema) : base(ChatCompletionResponseFormatType.JsonSchema)
         {
             Argument.AssertNotNull(jsonSchema, nameof(jsonSchema));
 
@@ -25,7 +25,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="type"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="jsonSchema"> Structured Outputs configuration options, including a JSON Schema. </param>
-        internal JsonSchemaResponseFormat(CreateChatCompletionRequestResponseFormatType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, JsonSchemaDefinition jsonSchema) : base(@type, additionalBinaryDataProperties)
+        internal JsonSchemaResponseFormat(ChatCompletionResponseFormatType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, JsonSchemaDefinition jsonSchema) : base(@type, additionalBinaryDataProperties)
         {
             JsonSchema = jsonSchema;
         }

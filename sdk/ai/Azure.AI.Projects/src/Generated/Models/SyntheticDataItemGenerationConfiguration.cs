@@ -16,7 +16,7 @@ namespace Azure.AI.Projects
         /// <param name="modelDeploymentName"> The name of the model deployment to use for generating synthetic data. </param>
         /// <param name="sources"> The optional seed data content source files for data generation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="modelDeploymentName"/> or <paramref name="sources"/> is null. </exception>
-        public SyntheticDataItemGenerationConfiguration(int samplesCount, string modelDeploymentName, IEnumerable<EvalJsonlFileIdSource> sources) : base(ItemGenerationParamsType.SyntheticDataGeneration)
+        public SyntheticDataItemGenerationConfiguration(int samplesCount, string modelDeploymentName, IEnumerable<EvalJsonlFileIdSource> sources) : base(ItemGenerationConfigurationType.SyntheticDataGeneration)
         {
             Argument.AssertNotNull(modelDeploymentName, nameof(modelDeploymentName));
             Argument.AssertNotNull(sources, nameof(sources));
@@ -35,7 +35,7 @@ namespace Azure.AI.Projects
         /// <param name="outputDatasetName"> The name of the output dataset where generated synthetic data will be stored. If not provided, service generates dataset name automatically. </param>
         /// <param name="outputDatasetId"> The identifier of the output dataset where generated synthetic data is stored. The generated data is a jsonl file with columns id, query and test_description. </param>
         /// <param name="sources"> The optional seed data content source files for data generation. </param>
-        internal SyntheticDataItemGenerationConfiguration(ItemGenerationParamsType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, int samplesCount, string prompt, string modelDeploymentName, string outputDatasetName, string outputDatasetId, IList<EvalJsonlFileIdSource> sources) : base(@type, additionalBinaryDataProperties)
+        internal SyntheticDataItemGenerationConfiguration(ItemGenerationConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, int samplesCount, string prompt, string modelDeploymentName, string outputDatasetName, string outputDatasetId, IList<EvalJsonlFileIdSource> sources) : base(@type, additionalBinaryDataProperties)
         {
             SamplesCount = samplesCount;
             Prompt = prompt;

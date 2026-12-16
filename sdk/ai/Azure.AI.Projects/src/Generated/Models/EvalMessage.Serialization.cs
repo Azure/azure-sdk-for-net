@@ -134,7 +134,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 return null;
             }
-            CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role = default;
+            EvalMessageRole role = default;
             BinaryData content = default;
             EvalMessageType? @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 if (prop.NameEquals("role"u8))
                 {
-                    role = new CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole(prop.Value.GetString());
+                    role = new EvalMessageRole(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("content"u8))

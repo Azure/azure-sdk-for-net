@@ -22,7 +22,7 @@ namespace Azure.AI.Projects.Evaluation
         /// </param>
         /// <param name="content"></param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public EvalMessage(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role, BinaryData content)
+        public EvalMessage(EvalMessageRole role, BinaryData content)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="content"></param>
         /// <param name="type"> The type of the message input. Always `message`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EvalMessage(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role, BinaryData content, EvalMessageType? @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EvalMessage(EvalMessageRole role, BinaryData content, EvalMessageType? @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Role = role;
             Content = content;
@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Evaluation
         /// The role of the message input. One of `user`, `assistant`, `system`, or
         ///   `developer`.
         /// </summary>
-        public CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole Role { get; set; }
+        public EvalMessageRole Role { get; set; }
 
         /// <summary>
         /// Gets or sets the Content.

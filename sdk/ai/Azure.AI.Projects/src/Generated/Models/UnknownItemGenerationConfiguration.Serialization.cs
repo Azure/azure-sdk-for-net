@@ -102,13 +102,13 @@ namespace Azure.AI.Projects
             {
                 return null;
             }
-            ItemGenerationParamsType @type = default;
+            ItemGenerationConfigurationType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new ItemGenerationParamsType(prop.Value.GetString());
+                    @type = new ItemGenerationConfigurationType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

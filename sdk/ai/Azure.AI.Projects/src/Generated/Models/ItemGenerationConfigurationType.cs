@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> Identifies how evaluation input items are prepared before evaluation. </summary>
-    public readonly partial struct ItemGenerationParamsType : IEquatable<ItemGenerationParamsType>
+    public readonly partial struct ItemGenerationConfigurationType : IEquatable<ItemGenerationConfigurationType>
     {
         private readonly string _value;
         /// <summary> Parameters for red team. </summary>
@@ -24,10 +24,10 @@ namespace Azure.AI.Projects
         /// <summary> Parameters for target completion item generation. </summary>
         private const string TargetCompletionValue = "target_completion";
 
-        /// <summary> Initializes a new instance of <see cref="ItemGenerationParamsType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ItemGenerationConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ItemGenerationParamsType(string value)
+        public ItemGenerationConfigurationType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -35,47 +35,47 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Parameters for red team. </summary>
-        public static ItemGenerationParamsType RedTeam { get; } = new ItemGenerationParamsType(RedTeamValue);
+        public static ItemGenerationConfigurationType RedTeam { get; } = new ItemGenerationConfigurationType(RedTeamValue);
 
         /// <summary> The ResponseRetrieval item generation parameters. </summary>
-        public static ItemGenerationParamsType ResponseRetrieval { get; } = new ItemGenerationParamsType(ResponseRetrievalValue);
+        public static ItemGenerationConfigurationType ResponseRetrieval { get; } = new ItemGenerationConfigurationType(ResponseRetrievalValue);
 
         /// <summary> Parameters for red team seed prompts. </summary>
-        public static ItemGenerationParamsType RedTeamSeedPrompts { get; } = new ItemGenerationParamsType(RedTeamSeedPromptsValue);
+        public static ItemGenerationConfigurationType RedTeamSeedPrompts { get; } = new ItemGenerationConfigurationType(RedTeamSeedPromptsValue);
 
         /// <summary> Parameters for red team taxonomy item generation. </summary>
-        public static ItemGenerationParamsType RedTeamTaxonomy { get; } = new ItemGenerationParamsType(RedTeamTaxonomyValue);
+        public static ItemGenerationConfigurationType RedTeamTaxonomy { get; } = new ItemGenerationConfigurationType(RedTeamTaxonomyValue);
 
         /// <summary> Parameters for synthetic data item generation. </summary>
-        public static ItemGenerationParamsType SyntheticDataGeneration { get; } = new ItemGenerationParamsType(SyntheticDataGenerationValue);
+        public static ItemGenerationConfigurationType SyntheticDataGeneration { get; } = new ItemGenerationConfigurationType(SyntheticDataGenerationValue);
 
         /// <summary> Parameters for target completion item generation. </summary>
-        public static ItemGenerationParamsType TargetCompletion { get; } = new ItemGenerationParamsType(TargetCompletionValue);
+        public static ItemGenerationConfigurationType TargetCompletion { get; } = new ItemGenerationConfigurationType(TargetCompletionValue);
 
-        /// <summary> Determines if two <see cref="ItemGenerationParamsType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ItemGenerationConfigurationType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ItemGenerationParamsType left, ItemGenerationParamsType right) => left.Equals(right);
+        public static bool operator ==(ItemGenerationConfigurationType left, ItemGenerationConfigurationType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ItemGenerationParamsType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ItemGenerationConfigurationType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ItemGenerationParamsType left, ItemGenerationParamsType right) => !left.Equals(right);
+        public static bool operator !=(ItemGenerationConfigurationType left, ItemGenerationConfigurationType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ItemGenerationParamsType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ItemGenerationConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ItemGenerationParamsType(string value) => new ItemGenerationParamsType(value);
+        public static implicit operator ItemGenerationConfigurationType(string value) => new ItemGenerationConfigurationType(value);
 
-        /// <summary> Converts a string to a <see cref="ItemGenerationParamsType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ItemGenerationConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ItemGenerationParamsType?(string value) => value == null ? (ItemGenerationParamsType?)null : new ItemGenerationParamsType(value);
+        public static implicit operator ItemGenerationConfigurationType?(string value) => value == null ? (ItemGenerationConfigurationType?)null : new ItemGenerationConfigurationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ItemGenerationParamsType other && Equals(other);
+        public override bool Equals(object obj) => obj is ItemGenerationConfigurationType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ItemGenerationParamsType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ItemGenerationConfigurationType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -20,7 +20,7 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="ItemGenerationConfiguration"/>. </summary>
         /// <param name="type"> Preparation workflow to use. This discriminator determines which additional parameters are available. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
-        private protected ItemGenerationConfiguration(ItemGenerationParamsType @type)
+        private protected ItemGenerationConfiguration(ItemGenerationConfigurationType @type)
         {
             Type = @type;
         }
@@ -30,7 +30,7 @@ namespace Azure.AI.Projects
         /// <param name="type"> Preparation workflow to use. This discriminator determines which additional parameters are available. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
-        internal ItemGenerationConfiguration(ItemGenerationParamsType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ItemGenerationConfiguration(ItemGenerationConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -38,6 +38,6 @@ namespace Azure.AI.Projects
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Preparation workflow to use. This discriminator determines which additional parameters are available. </summary>
-        public ItemGenerationParamsType Type { get; internal set; }
+        public ItemGenerationConfigurationType Type { get; internal set; }
     }
 }

@@ -69,13 +69,6 @@
  - `VoiceRecordingChannelLayout.Left` and `Right` now use the extensible `VoiceAudioRole` type instead of `string`. Their wire values remain `user` and `agent`.
  - `BetaVoiceAgentsTelephony` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentTelephony` were renamed to `VoiceAgentsTelephony` and `AgentAdministrationClient.GetVoiceAgentTelephony`.
  - `BetaVoiceAgentsConversations` and its accessor method `AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations` were renamed to `VoiceAgentsConversations` and `AgentAdministrationClient.GetVoiceAgentEndpointConversations`.
- - The names of several properties were corrected to follow Azure .NET conventions:
- 
-  | Type | Previous | Replacement |
-  | --- | --- | --- |
-  | `VoiceAgentVoiceConfiguration` | `CustomLexiconUri` | `CustomLexiconUri` |
-  | `VoiceAgentVoiceConfiguration` | `CustomTextNormalizationUrl` | `CustomTextNormalizationUri` |
- - Agent Insight do not need the `Foundry-Features: AgentInsights=V1Preview` header and warning suppression anymore.
 
 ### Bugs Fixed
 - Removed blanket Voice Agents preview headers from GA generation, conversation/audio reads, and non-SIP telephony. Conditional operations now preserve explicit caller opt-ins; native GPT Live history and telephony campaigns retain their required preview header.

@@ -18,7 +18,7 @@ namespace Azure.AI.Projects
         /// <param name="attackStrategies"> The collection of attack strategies to be used. </param>
         /// <param name="numTurns"> The number of turns allowed in the game. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="attackStrategies"/> is null. </exception>
-        public RedTeamItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns) : base(ItemGenerationParamsType.RedTeam)
+        public RedTeamItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns) : base(ItemGenerationConfigurationType.RedTeam)
         {
             Argument.AssertNotNull(attackStrategies, nameof(attackStrategies));
 
@@ -31,7 +31,7 @@ namespace Azure.AI.Projects
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="attackStrategies"> The collection of attack strategies to be used. </param>
         /// <param name="numTurns"> The number of turns allowed in the game. </param>
-        internal RedTeamItemGenerationParams(ItemGenerationParamsType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AttackStrategy> attackStrategies, int numTurns) : base(@type, additionalBinaryDataProperties)
+        internal RedTeamItemGenerationParams(ItemGenerationConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AttackStrategy> attackStrategies, int numTurns) : base(@type, additionalBinaryDataProperties)
         {
             AttackStrategies = attackStrategies;
             NumTurns = numTurns;

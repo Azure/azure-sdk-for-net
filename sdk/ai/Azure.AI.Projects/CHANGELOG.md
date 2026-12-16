@@ -46,7 +46,6 @@
 - Added Realtime function-calling and recorded-speech audio samples.
 
 ### Other Changes
-- Agent Insights requests again include the required `AgentInsights=V1Preview` feature header.
 - `CronTrigger`, `OneTimeTrigger`, `RecurrenceTrigger`, `ScheduleTrigger`, `ScheduleProvisioningStatus` does not require the `AAIP001` warning suppression anymore.
 - `Schedule` and `ProvisioningStatus` properties of `EvaluationRule` are also going GA and does not require `AAIP001` warning suppression.
 

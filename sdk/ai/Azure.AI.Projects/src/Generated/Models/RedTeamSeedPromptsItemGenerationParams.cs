@@ -19,7 +19,7 @@ namespace Azure.AI.Projects
         /// <param name="numTurns"> The number of turns allowed in the game. </param>
         /// <param name="source"> The source of JSONL content to be processed. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="attackStrategies"/> or <paramref name="source"/> is null. </exception>
-        public RedTeamSeedPromptsItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(ItemGenerationParamsType.RedTeamSeedPrompts)
+        public RedTeamSeedPromptsItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(ItemGenerationConfigurationType.RedTeamSeedPrompts)
         {
             Argument.AssertNotNull(attackStrategies, nameof(attackStrategies));
             Argument.AssertNotNull(source, nameof(source));
@@ -35,7 +35,7 @@ namespace Azure.AI.Projects
         /// <param name="attackStrategies"> The collection of attack strategies to be used. </param>
         /// <param name="numTurns"> The number of turns allowed in the game. </param>
         /// <param name="source"> The source of JSONL content to be processed. </param>
-        internal RedTeamSeedPromptsItemGenerationParams(ItemGenerationParamsType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(@type, additionalBinaryDataProperties)
+        internal RedTeamSeedPromptsItemGenerationParams(ItemGenerationConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source) : base(@type, additionalBinaryDataProperties)
         {
             AttackStrategies = attackStrategies;
             NumTurns = numTurns;

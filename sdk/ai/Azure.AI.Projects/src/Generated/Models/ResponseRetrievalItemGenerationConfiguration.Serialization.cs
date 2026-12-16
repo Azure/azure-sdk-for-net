@@ -130,7 +130,7 @@ namespace Azure.AI.Projects
             {
                 return null;
             }
-            ItemGenerationParamsType @type = default;
+            ItemGenerationConfigurationType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             int maxNumTurns = default;
             IDictionary<string, string> dataMapping = default;
@@ -139,7 +139,7 @@ namespace Azure.AI.Projects
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new ItemGenerationParamsType(prop.Value.GetString());
+                    @type = new ItemGenerationConfigurationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("max_num_turns"u8))

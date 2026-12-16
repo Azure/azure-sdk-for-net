@@ -27,7 +27,7 @@ namespace Azure.AI.Projects
         /// providing a `file_id` results in a `400 Bad Request` response.
         /// </param>
         /// <exception cref="ArgumentNullException"> <paramref name="dataMapping"/> or <paramref name="source"/> is null. </exception>
-        public ResponseRetrievalItemGenerationConfiguration(int maxNumTurns, IDictionary<string, string> dataMapping, BinaryData source) : base(ItemGenerationParamsType.ResponseRetrieval)
+        public ResponseRetrievalItemGenerationConfiguration(int maxNumTurns, IDictionary<string, string> dataMapping, BinaryData source) : base(ItemGenerationConfigurationType.ResponseRetrieval)
         {
             Argument.AssertNotNull(dataMapping, nameof(dataMapping));
             Argument.AssertNotNull(source, nameof(source));
@@ -51,7 +51,7 @@ namespace Azure.AI.Projects
         /// The `azure_ai_responses` data source supports `file_content` only;
         /// providing a `file_id` results in a `400 Bad Request` response.
         /// </param>
-        internal ResponseRetrievalItemGenerationConfiguration(ItemGenerationParamsType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, int maxNumTurns, IDictionary<string, string> dataMapping, BinaryData source) : base(@type, additionalBinaryDataProperties)
+        internal ResponseRetrievalItemGenerationConfiguration(ItemGenerationConfigurationType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, int maxNumTurns, IDictionary<string, string> dataMapping, BinaryData source) : base(@type, additionalBinaryDataProperties)
         {
             MaxNumTurns = maxNumTurns;
             DataMapping = dataMapping;

@@ -8,9 +8,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
 using System.Threading;
-using System.Threading.Tasks;
 using Azure.AI.Extensions.OpenAI;
 using Azure.AI.Projects.Agents;
 using Azure.AI.Projects.Agents.Custom.Internal;
@@ -334,7 +332,6 @@ namespace Azure.AI.Projects
         [Experimental("AAIP001")]
         public virtual AIProjectRoutines Routines => GetAIProjectRoutinesClient();
         /// <summary> Gets the client for Agent Insights Monitors </summary>
-        [Experimental("AAIP001")]
         public virtual AgentInsightMonitors AgentInsightMonitors => GetAgentInsightMonitorsClient();
         /// <summary> Gets the client for telemetry operations. </summary>
         public virtual AIProjectTelemetry Telemetry { get => new AIProjectTelemetry(this); }
