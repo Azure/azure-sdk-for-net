@@ -360,7 +360,7 @@
 # ServiceOwners: @Azure/azure-sdk-write-keyvault
 
 # PRLabel: %Maps
-/sdk/maps/    @andykao1213 @dubiety
+/sdk/maps/    @dubiety
 
 # ServiceLabel: %Maps
 # ServiceOwners: @dubiety
