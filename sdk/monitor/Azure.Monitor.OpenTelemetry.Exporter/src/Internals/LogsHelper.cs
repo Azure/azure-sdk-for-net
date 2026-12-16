@@ -40,6 +40,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
         private const string DeviceOsVersionAttributeName = "ai.device.osVersion";
         private const string SyntheticSourceAttributeName = "microsoft.synthetic_source";
         private const string UserAccountIdAttributeName = "microsoft.user.account_id";
+        private const string ExceptionProblemIdAttributeName = "microsoft.exception.problem_id";
         private const string SampleRateAttributeName = SemanticConventions.AttributeMicrosoftSampleRate;
         private const string AvailabilityIdAttributeName = "microsoft.availability.id";
         private const string AvailabilityNameAttributeName = "microsoft.availability.name";
@@ -199,7 +200,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                     Data = new MonitorBase
                     {
                         BaseType = "ExceptionData",
-                        BaseData = new TelemetryExceptionData(Version, logRecord, message, properties),
+                        BaseData = new TelemetryExceptionData(Version, logRecord, message, properties, logContext.ExceptionProblemId),
                     }
                 };
                 if (telemetrySchemaTypeCounter is not null)
@@ -337,6 +338,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                         break;
                     case UserAccountIdAttributeName:
                         logContext.UserAccountId = item.Value?.ToString();
+                        break;
+                    case ExceptionProblemIdAttributeName:
+                        logContext.ExceptionProblemId = item.Value?.ToString();
                         break;
                     case SampleRateAttributeName:
                         // Kept out of custom dimensions either way; applied only by an exporter whose

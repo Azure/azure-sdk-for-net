@@ -13,7 +13,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
     {
         internal const int MaxExceptionCountToSave = 10;
 
-        public TelemetryExceptionData(int version, LogRecord logRecord, string? message, ChangeTrackingDictionary<string, string> properties) : base(version)
+        public TelemetryExceptionData(int version, LogRecord logRecord, string? message, ChangeTrackingDictionary<string, string> properties, string? problemId = null) : base(version)
         {
             if (logRecord.Exception == null)
             {
@@ -27,7 +27,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
             // TODO: Remove warning disable with next Stable release.
             SeverityLevel = LogsHelper.GetSeverityLevel(logRecord.LogLevel);
 #pragma warning restore CS0618 // Type or member is obsolete
-            ProblemId = LogsHelper.GetProblemId(logRecord.Exception).Truncate(SchemaConstants.ExceptionData_ProblemId_MaxLength);
+            ProblemId = (string.IsNullOrEmpty(problemId) ? LogsHelper.GetProblemId(logRecord.Exception) : problemId).Truncate(SchemaConstants.ExceptionData_ProblemId_MaxLength);
 
             // collect the set of exceptions detail info from the passed in exception
             List<TelemetryExceptionDetails> exceptions = new List<TelemetryExceptionDetails>();
