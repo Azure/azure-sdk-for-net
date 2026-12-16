@@ -22,7 +22,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the Workspace. </summary>
-        [Experimental("AZPROVISION001")]
         public WorkspaceInfo Workspace
         {
             get

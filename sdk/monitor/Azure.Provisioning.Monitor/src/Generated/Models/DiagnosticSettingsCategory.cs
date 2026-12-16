@@ -24,7 +24,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the CategoryType. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<CategoryType> CategoryType
         {
             get
@@ -35,7 +34,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the CategoryGroups. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<string> CategoryGroups
         {
             get

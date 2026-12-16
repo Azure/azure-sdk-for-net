@@ -23,7 +23,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the AllOf. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<ActivityLogAlertAnyOfOrLeafCondition> AllOf
         {
             get

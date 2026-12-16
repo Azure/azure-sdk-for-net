@@ -5,6 +5,7 @@
 ### Features Added
 
 - First stable release of the Azure Web PubSub Chat client library for .NET, targeting service API version `2026-11-01` by default.
+- Exposed `WebPubSubChatUser.Kind` and its `WebPubSubChatUserKind` discriminator type.
 
 ### Breaking Changes
 

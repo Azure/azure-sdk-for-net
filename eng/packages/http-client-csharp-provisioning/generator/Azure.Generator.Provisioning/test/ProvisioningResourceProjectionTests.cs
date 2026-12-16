@@ -6,6 +6,7 @@ using Azure.Generator.Provisioning.Primitives;
 using Azure.Generator.Provisioning.Providers;
 using Azure.Generator.Provisioning.Tests.TestHelpers;
 using Azure.Generator.Provisioning.Utilities;
+using Azure.Generator.Provisioning.Visitors;
 using Azure.Provisioning.Primitives;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.Input;
@@ -16,10 +17,13 @@ using Microsoft.TypeSpec.Generator.Statements;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Provisioning.Tests
 {
@@ -333,6 +337,171 @@ namespace Azure.Generator.Provisioning.Tests
             Assert.That(provider.Attributes, Is.Empty);
             AssertExperimental(fields["V2024_03_01_PREVIEW"].Attributes);
             Assert.That(fields["V2024_01_01"].Attributes, Is.Empty);
+        }
+
+        [Test]
+        public void PreviewOnlyResourceOmitsExperimentalAttributesOnPropertiesAndResourceVersions()
+        {
+            var previewProperty = CreateProperty(
+                "PreviewValue",
+                apiVersions: ["2024-01-01-preview"]);
+            var model = CreateModel(
+                "PreviewWidget",
+                [previewProperty],
+                apiVersions: ["2024-01-01-preview"]);
+            var resource = CreateMetadata(
+                model,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01-preview"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(inputModels: () => [model], isStablePackage: true);
+
+            var provider = CreateResourceProvider(resource);
+            var resourceVersions = provider.NestedTypes.Single(nested => nested.Name == "ResourceVersions");
+
+            AssertExperimental(provider.Attributes);
+            Assert.That(provider.Properties.Single(property => property.Name == "PreviewValue").Attributes, Is.Empty);
+            Assert.That(resourceVersions.Fields.Single(field => field.Name == "V2024_01_01_PREVIEW").Attributes, Is.Empty);
+        }
+
+        [Test]
+        public void CustomExperimentalTypesOmitExperimentalAttributesOnMembers()
+        {
+            var previewModelProperty = CreateProperty(
+                "PreviewModelValue",
+                apiVersions: ["2024-03-01-preview"]);
+            var customModel = CreateModel(
+                "CustomExperimentalModel",
+                [previewModelProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var previewResourceProperty = CreateProperty(
+                "PreviewResourceValue",
+                apiVersions: ["2024-03-01-preview"]);
+            var nestedModelProperty = CreateProperty(
+                "Nested",
+                type: customModel,
+                apiVersions: ["2024-03-01-preview"]);
+            var customResourceModel = CreateModel(
+                "CustomExperimentalWidget",
+                [previewResourceProperty, nestedModelProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var resource = CreateMetadata(
+                customResourceModel,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01", "2024-03-01-preview"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [customModel, customResourceModel],
+                isStablePackage: true,
+                customizationSources:
+                [
+                    """
+                    using System.Diagnostics.CodeAnalysis;
+                    namespace Azure.Provisioning.Tests;
+                    [Experimental("CUSTOMMODEL001")]
+                    public partial class CustomExperimentalModel { }
+                    [Experimental("CUSTOMRESOURCE001")]
+                    public partial class CustomExperimentalWidget { }
+                    """
+                ]);
+
+            var resourceProvider = CreateResourceProvider(resource);
+            var modelProvider = new ProvisioningModelProvider(customModel);
+            var resourceVersions = resourceProvider.NestedTypes.Single(nested => nested.Name == "ResourceVersions");
+
+            Assert.That(modelProvider.Attributes, Is.Empty);
+            Assert.That(modelProvider.Properties.Single(property => property.Name == "PreviewModelValue").Attributes, Is.Empty);
+            Assert.That(resourceProvider.Attributes, Is.Empty);
+            Assert.That(resourceProvider.Properties.Single(property => property.Name == "PreviewResourceValue").Attributes, Is.Empty);
+            Assert.That(resourceVersions.Fields.Single(field => field.Name == "V2024_03_01_PREVIEW").Attributes, Is.Empty);
+        }
+
+        [Test]
+        public void NonExperimentalResourceKeepsExperimentalAttributesOnPreviewPropertyAndResourceVersion()
+        {
+            var previewProperty = CreateProperty(
+                "PreviewValue",
+                apiVersions: ["2024-03-01-preview"]);
+            var stableProperty = CreateProperty(
+                "StableValue",
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var model = CreateModel(
+                "StableWidget",
+                [previewProperty, stableProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var resource = CreateMetadata(
+                model,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01", "2024-03-01-preview"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(inputModels: () => [model], isStablePackage: true);
+
+            var provider = CreateResourceProvider(resource);
+            var properties = provider.Properties.ToDictionary(property => property.Name);
+            var resourceVersions = provider.NestedTypes.Single(nested => nested.Name == "ResourceVersions");
+            var fields = resourceVersions.Fields.ToDictionary(field => field.Name);
+
+            Assert.That(provider.Attributes, Is.Empty);
+            AssertExperimental(properties["PreviewValue"].Attributes);
+            Assert.That(properties["StableValue"].Attributes, Is.Empty);
+            AssertExperimental(fields["V2024_03_01_PREVIEW"].Attributes);
+            Assert.That(fields["V2024_01_01"].Attributes, Is.Empty);
+        }
+
+        [Test]
+        public void ExperimentalTypeStripsExperimentalAttributeFromFlattenedProperty()
+        {
+            var innerLeafProperty = CreateProperty(
+                "PreviewLeaf",
+                apiVersions: ["2024-03-01-preview"]);
+            var innerModel = CreateModel(
+                "StableInner",
+                [innerLeafProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var outerWrapperProperty = CreateProperty(
+                "Inner",
+                type: innerModel,
+                apiVersions: ["2024-03-01-preview"]);
+            var outerModel = CreateModel(
+                "PreviewOuter",
+                [outerWrapperProperty],
+                apiVersions: ["2024-03-01-preview"]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [innerModel, outerModel],
+                armProviderSchema: () => new ArmProviderSchema([], []),
+                isStablePackage: true);
+
+            var innerProvider = new ProvisioningModelProvider(innerModel);
+            var outerProvider = new ProvisioningModelProvider(outerModel);
+            var copiedExperimental = new AttributeStatement(typeof(ExperimentalAttribute), [Literal("AZPROVISION001")]);
+            var nonExperimental = new AttributeStatement(typeof(EditorBrowsableAttribute), [Literal(EditorBrowsableState.Never)]);
+            var flattenedProperty = new PropertyProvider(
+                null,
+                MethodSignatureModifiers.Public,
+                typeof(string),
+                "PreviewLeaf",
+                new AutoPropertyBody(true),
+                outerProvider,
+                attributes: [copiedExperimental, nonExperimental]);
+            outerProvider.Update(properties: [.. outerProvider.Properties, flattenedProperty]);
+
+            new TestExperimentalFlattenedPropertyVisitor().Visit(outerProvider);
+
+            AssertExperimental(outerProvider.Attributes);
+            Assert.That(flattenedProperty.Attributes.Any(ApiVersionHelpers.IsExperimental), Is.False);
+            Assert.That(flattenedProperty.Attributes, Has.Count.EqualTo(1));
+            AssertExperimental(innerProvider.Properties.Single(property => property.Name == "PreviewLeaf").Attributes);
+        }
+
+        private sealed class TestExperimentalFlattenedPropertyVisitor : ExperimentalFlattenedPropertyVisitor
+        {
+            public TypeProvider? Visit(TypeProvider type) => VisitType(type);
         }
 
         [Test]

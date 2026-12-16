@@ -86,7 +86,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the ResourceId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> ResourceId
         {
             get
@@ -96,7 +95,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the OnboardingStatus. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<OnboardingStatus> OnboardingStatus
         {
             get
@@ -106,7 +104,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the DataStatus. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<DataStatus> DataStatus
         {
             get
@@ -116,7 +113,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the Data. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<DataContainer> Data
         {
             get
@@ -154,7 +150,6 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2018-11-27-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2018_11_27_PREVIEW = "2018-11-27-preview";
         }
     }

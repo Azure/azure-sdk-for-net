@@ -30,7 +30,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Name. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Name
         {
             get
@@ -46,7 +45,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the FunctionAppResourceId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<ResourceIdentifier> FunctionAppResourceId
         {
             get
@@ -62,7 +60,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the FunctionName. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> FunctionName
         {
             get
@@ -78,7 +75,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the HttpTriggerUri. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<Uri> HttpTriggerUri
         {
             get
@@ -94,7 +90,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the UseCommonAlertSchema. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<bool> UseCommonAlertSchema
         {
             get
@@ -110,7 +105,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ManagedIdentity. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> ManagedIdentity
         {
             get

@@ -113,7 +113,6 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         }
 
         /// <summary> Gets or sets the Value. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> PreviewRetainedResourceValue
         {
             get
@@ -165,7 +164,6 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         public static partial class ResourceVersions
         {
             /// <summary> API version "2024-03-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2024_03_01_PREVIEW = "2024-03-01-preview";
         }
     }

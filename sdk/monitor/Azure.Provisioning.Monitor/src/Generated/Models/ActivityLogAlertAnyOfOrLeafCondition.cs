@@ -30,7 +30,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the AnyOf. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<AlertRuleLeafCondition> AnyOf
         {
             get

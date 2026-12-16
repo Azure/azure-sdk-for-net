@@ -29,7 +29,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Name. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Name
         {
             get
@@ -45,7 +44,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ResourceId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<ResourceIdentifier> ResourceId
         {
             get
@@ -61,7 +59,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the CallbackUri. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<Uri> CallbackUri
         {
             get
@@ -77,7 +74,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the UseCommonAlertSchema. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<bool> UseCommonAlertSchema
         {
             get
@@ -93,7 +89,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ManagedIdentity. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> ManagedIdentity
         {
             get

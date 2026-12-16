@@ -25,7 +25,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the Id. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Id
         {
             get
@@ -36,7 +35,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the Location. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Location
         {
             get
@@ -47,7 +45,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the Properties. </summary>
-        [Experimental("AZPROVISION001")]
         internal WorkspaceInfoProperties Properties
         {
             get
@@ -58,7 +55,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the CustomerId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> CustomerId
         {
             get

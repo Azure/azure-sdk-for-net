@@ -124,7 +124,6 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2021-05-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2021_05_01_PREVIEW = "2021-05-01-preview";
         }
     }

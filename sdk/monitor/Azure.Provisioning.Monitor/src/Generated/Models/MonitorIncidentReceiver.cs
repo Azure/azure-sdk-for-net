@@ -26,7 +26,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Name. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Name
         {
             get
@@ -42,7 +41,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Connection. </summary>
-        [Experimental("AZPROVISION001")]
         public MonitorIncidentServiceConnection Connection
         {
             get
@@ -58,7 +56,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the IncidentManagementService. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorIncidentManagementService> IncidentManagementService
         {
             get
@@ -74,7 +71,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Mappings. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepDictionary<string> Mappings
         {
             get

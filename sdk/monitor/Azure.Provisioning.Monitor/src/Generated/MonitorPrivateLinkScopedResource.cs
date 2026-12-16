@@ -96,7 +96,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Kind. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorScopedResourceKind> Kind
         {
             get
@@ -114,7 +113,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the LinkedResourceId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<ResourceIdentifier> LinkedResourceId
         {
             get
@@ -132,7 +130,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the SubscriptionLocation. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<AzureLocation> SubscriptionLocation
         {
             get
@@ -150,7 +147,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the ScopedResourceProvisioningState. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorScopedResourceProvisioningState> ScopedResourceProvisioningState
         {
             get
@@ -192,7 +188,6 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2023-06-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW = "2023-06-01-preview";
         }
     }

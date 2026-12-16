@@ -4,45 +4,30 @@ namespace Azure.Provisioning.Monitor
     public partial class ActionGroup : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public ActionGroup(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorArmRoleReceiver> ArmRoleReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorAutomationRunbookReceiver> AutomationRunbookReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorAzureAppPushReceiver> AzureAppPushReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorAzureFunctionReceiver> AzureFunctionReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorEmailReceiver> EmailReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorEventHubReceiver> EventHubReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> GroupShortName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorIncidentReceiver> IncidentReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsEnabled { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorItsmReceiver> ItsmReceivers { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorLogicAppReceiver> LogicAppReceivers { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorSmsReceiver> SmsReceivers { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorVoiceReceiver> VoiceReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorWebhookReceiver> WebhookReceivers { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.ActionGroup FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2024_10_01_PREVIEW;
         }
     }
@@ -50,31 +35,22 @@ namespace Azure.Provisioning.Monitor
     public partial class ActivityLogAlert : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public ActivityLogAlert(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.ActivityLogAlertActionGroup> ActionsActionGroups { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.ActivityLogAlertAnyOfOrLeafCondition> ConditionAllOf { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsEnabled { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> Scopes { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> TenantScope { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.ActivityLogAlert FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2023_01_01_PREVIEW;
         }
     }
@@ -82,11 +58,8 @@ namespace Azure.Provisioning.Monitor
     public partial class ActivityLogAlertActionGroup : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ActivityLogAlertActionGroup() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ActionGroupId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> ActionProperties { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> WebhookProperties { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -94,7 +67,6 @@ namespace Azure.Provisioning.Monitor
     public partial class ActivityLogAlertAnyOfOrLeafCondition : Azure.Provisioning.Monitor.AlertRuleLeafCondition
     {
         public ActivityLogAlertAnyOfOrLeafCondition() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.AlertRuleLeafCondition> AnyOf { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -111,11 +83,8 @@ namespace Azure.Provisioning.Monitor
     public partial class AlertRuleLeafCondition : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public AlertRuleLeafCondition() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> ContainsAny { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> EqualsValue { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Field { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -198,9 +167,7 @@ namespace Azure.Provisioning.Monitor
     public partial class ConditionFailingPeriods : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ConditionFailingPeriods() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<long> MinFailingPeriodsToAlert { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<long> NumberOfEvaluationPeriods { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -518,7 +485,6 @@ namespace Azure.Provisioning.Monitor
     public partial class DataContainer : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DataContainer() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.WorkspaceInfo Workspace { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -604,23 +570,14 @@ namespace Azure.Provisioning.Monitor
     public partial class DiagnosticSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiagnosticSettings() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> EventHubAuthorizationRuleId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> EventHubName { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> LogAnalyticsDestinationType { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.DiagnosticsLogSettings> Logs { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> MarketplacePartnerId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.DiagnosticsMetricSettings> Metrics { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ServiceBusRuleId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> StorageAccountId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> WorkspaceId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -628,9 +585,7 @@ namespace Azure.Provisioning.Monitor
     public partial class DiagnosticSettingsCategory : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiagnosticSettingsCategory() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> CategoryGroups { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.CategoryType> CategoryType { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -647,7 +602,6 @@ namespace Azure.Provisioning.Monitor
         public static Azure.Provisioning.Monitor.DiagnosticSettingsCategoryResource FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2021_05_01_PREVIEW;
         }
     }
@@ -664,7 +618,6 @@ namespace Azure.Provisioning.Monitor
         public static Azure.Provisioning.Monitor.DiagnosticSettingsResource FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2021_05_01_PREVIEW;
         }
     }
@@ -672,13 +625,9 @@ namespace Azure.Provisioning.Monitor
     public partial class DiagnosticsLogSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiagnosticsLogSettings() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Category { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> CategoryGroup { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.RetentionPolicy RetentionPolicy { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -686,13 +635,9 @@ namespace Azure.Provisioning.Monitor
     public partial class DiagnosticsMetricSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiagnosticsMetricSettings() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Category { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.RetentionPolicy RetentionPolicy { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.TimeSpan> TimeGrain { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1110,11 +1055,8 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorArmRoleReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorArmRoleReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> RoleId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1122,21 +1064,13 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorAutomationRunbookReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorAutomationRunbookReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> AutomationAccountId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsGlobalRunbook { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ManagedIdentity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> RunbookName { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Uri> ServiceUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> WebhookResourceId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1151,17 +1085,11 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorAzureFunctionReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorAzureFunctionReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> FunctionAppResourceId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> FunctionName { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Uri> HttpTriggerUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ManagedIdentity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1188,11 +1116,8 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorDimension : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorDimension() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorDimensionOperator> Operator { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> Values { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1215,19 +1140,12 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorEventHubReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorEventHubReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> EventHubName { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> EventHubNameSpace { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ManagedIdentity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> SubscriptionId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Guid> TenantId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1240,13 +1158,9 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorIncidentReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorIncidentReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.MonitorIncidentServiceConnection Connection { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorIncidentManagementService> IncidentManagementService { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> Mappings { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1254,9 +1168,7 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorIncidentServiceConnection : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorIncidentServiceConnection() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Id { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1272,15 +1184,10 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorItsmReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorItsmReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ConnectionId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Region { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> TicketConfiguration { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> WorkspaceId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1288,15 +1195,10 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorLogicAppReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorLogicAppReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Uri> CallbackUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ManagedIdentity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ResourceId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1308,23 +1210,18 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorPrivateEndpointConnection : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public MonitorPrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.MonitorPrivateLinkServiceConnectionState ConnectionState { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> GroupIds { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Monitor.MonitorPrivateLinkScope Parent { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> PrivateEndpointId { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorPrivateEndpointConnectionProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.MonitorPrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW;
         }
     }
@@ -1351,11 +1248,8 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorPrivateLinkAccessModeSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorPrivateLinkAccessModeSettings() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorPrivateLinkAccessModeSettingsExclusion> Exclusions { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorPrivateLinkAccessMode> IngestionAccessMode { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorPrivateLinkAccessMode> QueryAccessMode { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1363,11 +1257,8 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorPrivateLinkAccessModeSettingsExclusion : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorPrivateLinkAccessModeSettingsExclusion() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorPrivateLinkAccessMode> IngestionAccessMode { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> PrivateEndpointConnectionName { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorPrivateLinkAccessMode> QueryAccessMode { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1375,21 +1266,17 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorPrivateLinkResource : Azure.Provisioning.Primitives.ProvisionableResource
     {
         internal MonitorPrivateLinkResource() : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> GroupId { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Monitor.MonitorPrivateLinkScope Parent { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> RequiredMembers { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> RequiredZoneNames { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.MonitorPrivateLinkResource FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW;
         }
     }
@@ -1397,14 +1284,11 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorPrivateLinkScope : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public MonitorPrivateLinkScope(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.MonitorPrivateLinkAccessModeSettings AccessModeSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorPrivateEndpointConnection> PrivateEndpointConnections { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorPrivateLinkScopeProvisioningState> PrivateLinkScopeProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
@@ -1412,7 +1296,6 @@ namespace Azure.Provisioning.Monitor
         public static Azure.Provisioning.Monitor.MonitorPrivateLinkScope FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW;
         }
     }
@@ -1421,22 +1304,17 @@ namespace Azure.Provisioning.Monitor
     {
         public MonitorPrivateLinkScopedResource(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorScopedResourceKind> Kind { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> LinkedResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Monitor.MonitorPrivateLinkScope Parent { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorScopedResourceProvisioningState> ScopedResourceProvisioningState { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> SubscriptionLocation { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.MonitorPrivateLinkScopedResource FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW;
         }
     }
@@ -1565,21 +1443,13 @@ namespace Azure.Provisioning.Monitor
     public partial class MonitorWebhookReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MonitorWebhookReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Uri> IdentifierUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ManagedIdentity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ObjectId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Uri> ServiceUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.Guid> TenantId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseAadAuth { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1787,9 +1657,7 @@ namespace Azure.Provisioning.Monitor
     public partial class RuleResolveConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public RuleResolveConfiguration() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsAutoResolved { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.TimeSpan> TimeToResolve { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1803,62 +1671,38 @@ namespace Azure.Provisioning.Monitor
     public partial class ScheduledQueryRule : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public ScheduledQueryRule(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.ScheduledQueryRuleActions Actions { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> AutoMitigate { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> CheckWorkspaceAlertsStorageConfigured { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> CreatedWithApiVersion { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.ScheduledQueryRuleCondition> CriteriaAllOf { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> DisplayName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.TimeSpan> EvaluationFrequency { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsEnabled { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsLegacyLogAnalyticsRule { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> IsWorkspaceAlertsStorageConfigured { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.ScheduledQueryRuleKind> Kind { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.TimeSpan> MuteActionsDuration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.TimeSpan> OverrideQueryTimeRange { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.RuleResolveConfiguration ResolveConfiguration { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> Scopes { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.AlertSeverity> Severity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> SkipQueryValidation { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> TargetResourceTypes { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.TimeSpan> WindowSize { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.ScheduledQueryRule FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2025_01_01_PREVIEW;
         }
     }
@@ -1866,11 +1710,8 @@ namespace Azure.Provisioning.Monitor
     public partial class ScheduledQueryRuleActions : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ScheduledQueryRuleActions() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<string> ActionGroups { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> ActionProperties { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepDictionary<string> CustomProperties { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1878,31 +1719,18 @@ namespace Azure.Provisioning.Monitor
     public partial class ScheduledQueryRuleCondition : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ScheduledQueryRuleCondition() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> AlertSensitivity { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.ScheduledQueryRuleCriterionType> CriterionType { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorDimension> Dimensions { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.Monitor.ConditionFailingPeriods FailingPeriods { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> IgnoreDataBefore { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> MetricMeasureColumn { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> MetricName { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<long> MinRecurrenceCount { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.MonitorConditionOperator> Operator { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Query { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ResourceIdColumn { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<double> Threshold { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.ScheduledQueryRuleTimeAggregationType> TimeAggregation { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -2043,31 +1871,23 @@ namespace Azure.Provisioning.Monitor
     public partial class TenantActionGroupResource : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public TenantActionGroupResource(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorAzureAppPushReceiver> AzureAppPushReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorEmailReceiver> EmailReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> GroupShortName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorSmsReceiver> SmsReceivers { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.MonitorVoiceReceiver> VoiceReceivers { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.WebhookReceiver> WebhookReceivers { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Monitor.TenantActionGroupResource FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2023_05_01_PREVIEW;
         }
     }
@@ -2075,15 +1895,11 @@ namespace Azure.Provisioning.Monitor
     public partial class VMInsightsOnboardingStatus : Azure.Provisioning.Primitives.ProvisionableResource
     {
         internal VMInsightsOnboardingStatus() : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.Monitor.DataContainer> Data { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.DataStatus> DataStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Monitor.OnboardingStatus> OnboardingStatus { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ResourceId { get { throw null; } }
         public Azure.Provisioning.Primitives.ProvisionableResource Scope { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
@@ -2091,7 +1907,6 @@ namespace Azure.Provisioning.Monitor
         public static Azure.Provisioning.Monitor.VMInsightsOnboardingStatus FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2018_11_27_PREVIEW;
         }
     }
@@ -2106,19 +1921,12 @@ namespace Azure.Provisioning.Monitor
     public partial class WebhookReceiver : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public WebhookReceiver() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> IdentifierUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ObjectId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> ServiceUri { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> TenantId { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseAadAuth { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<bool> UseCommonAlertSchema { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -2158,11 +1966,8 @@ namespace Azure.Provisioning.Monitor
     public partial class WorkspaceInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public WorkspaceInfo() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> CustomerId { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Id { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
         public Azure.Provisioning.BicepValue<string> Location { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }

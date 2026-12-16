@@ -26,7 +26,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Category. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Category
         {
             get
@@ -42,7 +41,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the CategoryGroup. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> CategoryGroup
         {
             get
@@ -58,7 +56,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Enabled. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<bool> Enabled
         {
             get
@@ -74,7 +71,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the RetentionPolicy. </summary>
-        [Experimental("AZPROVISION001")]
         public RetentionPolicy RetentionPolicy
         {
             get

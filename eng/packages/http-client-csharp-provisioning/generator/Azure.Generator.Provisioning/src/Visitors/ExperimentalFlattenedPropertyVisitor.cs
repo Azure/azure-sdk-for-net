@@ -17,6 +17,19 @@ namespace Azure.Generator.Provisioning.Visitors
     {
         protected override TypeProvider? VisitType(TypeProvider type)
         {
+            if (ApiVersionHelpers.HasExperimentalAttribute(type))
+            {
+                foreach (var property in type.Properties)
+                {
+                    if (property.Attributes.Any(ApiVersionHelpers.IsExperimental))
+                    {
+                        property.Update(attributes: [.. property.Attributes.Where(attribute => !ApiVersionHelpers.IsExperimental(attribute))]);
+                    }
+                }
+
+                return base.VisitType(type);
+            }
+
             foreach (var property in type.Properties)
             {
                 if (property is not ProvisioningPropertyProvider

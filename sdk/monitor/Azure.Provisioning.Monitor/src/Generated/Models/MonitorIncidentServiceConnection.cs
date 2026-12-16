@@ -24,7 +24,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Name. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Name
         {
             get
@@ -40,7 +39,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Id. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Id
         {
             get

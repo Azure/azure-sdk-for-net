@@ -25,7 +25,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the IsAutoResolved. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<bool> IsAutoResolved
         {
             get
@@ -41,7 +40,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the TimeToResolve. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<TimeSpan> TimeToResolve
         {
             get

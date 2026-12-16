@@ -24,7 +24,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the NumberOfEvaluationPeriods. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<long> NumberOfEvaluationPeriods
         {
             get
@@ -40,7 +39,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the MinFailingPeriodsToAlert. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<long> MinFailingPeriodsToAlert
         {
             get

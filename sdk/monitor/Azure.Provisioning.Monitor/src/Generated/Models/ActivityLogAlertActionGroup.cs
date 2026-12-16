@@ -26,7 +26,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ActionGroupId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<ResourceIdentifier> ActionGroupId
         {
             get
@@ -42,7 +41,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the WebhookProperties. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepDictionary<string> WebhookProperties
         {
             get
@@ -58,7 +56,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ActionProperties. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepDictionary<string> ActionProperties
         {
             get

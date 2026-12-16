@@ -23,7 +23,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ActionGroups. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<ActivityLogAlertActionGroup> ActionGroups
         {
             get

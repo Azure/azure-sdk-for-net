@@ -23,7 +23,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the CustomerId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> CustomerId
         {
             get

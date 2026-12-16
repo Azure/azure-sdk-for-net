@@ -28,7 +28,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Field. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Field
         {
             get
@@ -44,7 +43,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the EqualsValue. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> EqualsValue
         {
             get
@@ -60,7 +58,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ContainsAny. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<string> ContainsAny
         {
             get

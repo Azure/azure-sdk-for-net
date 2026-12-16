@@ -25,7 +25,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the PrivateEndpointConnectionName. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> PrivateEndpointConnectionName
         {
             get
@@ -41,7 +40,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the QueryAccessMode. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorPrivateLinkAccessMode> QueryAccessMode
         {
             get
@@ -57,7 +55,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the IngestionAccessMode. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorPrivateLinkAccessMode> IngestionAccessMode
         {
             get

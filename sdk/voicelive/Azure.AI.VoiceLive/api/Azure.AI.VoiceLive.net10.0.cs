@@ -432,6 +432,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class AzureVoice : Azure.AI.VoiceLive.VoiceProvider, System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.AzureVoice>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.AzureVoice>
     {
         internal AzureVoice() { }
+        public Azure.AI.VoiceLive.AzureVoiceType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.AzureVoice JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.AzureVoice PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -441,6 +442,25 @@ namespace Azure.AI.VoiceLive
         Azure.AI.VoiceLive.AzureVoice System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.AzureVoice>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.AzureVoice>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.AzureVoice>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AzureVoiceType : System.IEquatable<Azure.AI.VoiceLive.AzureVoiceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AzureVoiceType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.AzureVoiceType AvatarVoiceSync { get { throw null; } }
+        public static Azure.AI.VoiceLive.AzureVoiceType AzureCustom { get { throw null; } }
+        public static Azure.AI.VoiceLive.AzureVoiceType AzurePersonal { get { throw null; } }
+        public static Azure.AI.VoiceLive.AzureVoiceType AzureStandard { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.AzureVoiceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.AzureVoiceType left, Azure.AI.VoiceLive.AzureVoiceType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.AzureVoiceType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.AzureVoiceType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.AzureVoiceType left, Azure.AI.VoiceLive.AzureVoiceType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class CachedTokenDetails : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.CachedTokenDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.CachedTokenDetails>
     {
@@ -458,10 +478,31 @@ namespace Azure.AI.VoiceLive
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.CachedTokenDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.CachedTokenDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ContentPartType : System.IEquatable<Azure.AI.VoiceLive.ContentPartType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ContentPartType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.ContentPartType Audio { get { throw null; } }
+        public static Azure.AI.VoiceLive.ContentPartType InputAudio { get { throw null; } }
+        public static Azure.AI.VoiceLive.ContentPartType InputImage { get { throw null; } }
+        public static Azure.AI.VoiceLive.ContentPartType InputText { get { throw null; } }
+        public static Azure.AI.VoiceLive.ContentPartType Text { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.ContentPartType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.ContentPartType left, Azure.AI.VoiceLive.ContentPartType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ContentPartType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ContentPartType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.ContentPartType left, Azure.AI.VoiceLive.ContentPartType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public abstract partial class ConversationRequestItem : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.ConversationRequestItem>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ConversationRequestItem>
     {
         internal ConversationRequestItem() { }
         public string Id { get { throw null; } set { } }
+        public Azure.AI.VoiceLive.ItemType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.ConversationRequestItem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.ConversationRequestItem PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -492,6 +533,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class EouDetection : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.EouDetection>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.EouDetection>
     {
         internal EouDetection() { }
+        public Azure.AI.VoiceLive.EouDetectionModel Model { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.EouDetection JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.EouDetection PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -501,6 +543,24 @@ namespace Azure.AI.VoiceLive
         Azure.AI.VoiceLive.EouDetection System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.EouDetection>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.EouDetection>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.EouDetection>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct EouDetectionModel : System.IEquatable<Azure.AI.VoiceLive.EouDetectionModel>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public EouDetectionModel(string value) { throw null; }
+        public static Azure.AI.VoiceLive.EouDetectionModel SemanticDetectionV1 { get { throw null; } }
+        public static Azure.AI.VoiceLive.EouDetectionModel SemanticDetectionV1En { get { throw null; } }
+        public static Azure.AI.VoiceLive.EouDetectionModel SemanticDetectionV1Multilingual { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.EouDetectionModel other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.EouDetectionModel left, Azure.AI.VoiceLive.EouDetectionModel right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.EouDetectionModel (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.EouDetectionModel? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.EouDetectionModel left, Azure.AI.VoiceLive.EouDetectionModel right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct EouThresholdLevel : System.IEquatable<Azure.AI.VoiceLive.EouThresholdLevel>
@@ -677,6 +737,7 @@ namespace Azure.AI.VoiceLive
         internal InterimResponseConfigBase() { }
         public System.TimeSpan LatencyThreshold { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.AI.VoiceLive.InterimResponseTrigger> Triggers { get { throw null; } }
+        public Azure.AI.VoiceLive.InterimResponseConfigType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.InterimResponseConfigBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.InterimResponseConfigBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -686,6 +747,23 @@ namespace Azure.AI.VoiceLive
         Azure.AI.VoiceLive.InterimResponseConfigBase System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.InterimResponseConfigBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.InterimResponseConfigBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.InterimResponseConfigBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct InterimResponseConfigType : System.IEquatable<Azure.AI.VoiceLive.InterimResponseConfigType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public InterimResponseConfigType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.InterimResponseConfigType LlmInterimResponse { get { throw null; } }
+        public static Azure.AI.VoiceLive.InterimResponseConfigType StaticInterimResponse { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.InterimResponseConfigType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.InterimResponseConfigType left, Azure.AI.VoiceLive.InterimResponseConfigType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.InterimResponseConfigType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.InterimResponseConfigType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.InterimResponseConfigType left, Azure.AI.VoiceLive.InterimResponseConfigType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct InterimResponseTrigger : System.IEquatable<Azure.AI.VoiceLive.InterimResponseTrigger>
@@ -719,6 +797,30 @@ namespace Azure.AI.VoiceLive
         public static implicit operator Azure.AI.VoiceLive.ItemParamStatus (string value) { throw null; }
         public static implicit operator Azure.AI.VoiceLive.ItemParamStatus? (string value) { throw null; }
         public static bool operator !=(Azure.AI.VoiceLive.ItemParamStatus left, Azure.AI.VoiceLive.ItemParamStatus right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ItemType : System.IEquatable<Azure.AI.VoiceLive.ItemType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ItemType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.ItemType FileSearchCall { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType FunctionCall { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType FunctionCallOutput { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType McpApprovalRequest { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType McpApprovalResponse { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType McpCall { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType McpListTools { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType Message { get { throw null; } }
+        public static Azure.AI.VoiceLive.ItemType WebSearchCall { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.ItemType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.ItemType left, Azure.AI.VoiceLive.ItemType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ItemType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ItemType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.ItemType left, Azure.AI.VoiceLive.ItemType right) { throw null; }
         public override string ToString() { throw null; }
     }
     public partial class LlmInterimResponseConfig : Azure.AI.VoiceLive.InterimResponseConfigBase, System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.LlmInterimResponseConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.LlmInterimResponseConfig>
@@ -789,6 +891,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class MessageContentPart : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.MessageContentPart>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.MessageContentPart>
     {
         internal MessageContentPart() { }
+        public Azure.AI.VoiceLive.ContentPartType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.MessageContentPart JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.MessageContentPart PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -803,6 +906,7 @@ namespace Azure.AI.VoiceLive
     {
         public MessageItem(Azure.AI.VoiceLive.ResponseMessageRole role, System.Collections.Generic.IEnumerable<Azure.AI.VoiceLive.MessageContentPart> content) { }
         public System.Collections.Generic.IList<Azure.AI.VoiceLive.MessageContentPart> Content { get { throw null; } }
+        public Azure.AI.VoiceLive.ResponseMessageRole Role { get { throw null; } }
         public Azure.AI.VoiceLive.ItemParamStatus? Status { get { throw null; } set { } }
         protected override Azure.AI.VoiceLive.ConversationRequestItem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1230,6 +1334,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class ResponseStatusDetails : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.ResponseStatusDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ResponseStatusDetails>
     {
         internal ResponseStatusDetails() { }
+        public Azure.AI.VoiceLive.SessionResponseStatus Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.ResponseStatusDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.ResponseStatusDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1517,6 +1622,77 @@ namespace Azure.AI.VoiceLive
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ServerEventSessionAvatarSwitchToSpeaking>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ServerEventSessionAvatarSwitchToSpeaking>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ServerEventType : System.IEquatable<Azure.AI.VoiceLive.ServerEventType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ServerEventType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemCreated { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemDeleted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemInputAudioTranscriptionCompleted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemInputAudioTranscriptionDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemInputAudioTranscriptionFailed { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemRetrieved { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ConversationItemTruncated { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType Error { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType InputAudioBufferCleared { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType InputAudioBufferCommitted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType InputAudioBufferSpeechStarted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType InputAudioBufferSpeechStopped { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType McpListToolsCompleted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType McpListToolsFailed { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType McpListToolsInProgress { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType OutputAudioBufferCleared { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAnimationBlendshapesDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAnimationBlendshapesDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAnimationVisemeDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAnimationVisemeDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioTimestampDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioTimestampDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioTranscriptAnnotationAdded { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioTranscriptDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseAudioTranscriptDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseContentPartAdded { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseContentPartDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseCreated { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseFileSearchCallCompleted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseFileSearchCallInProgress { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseFileSearchCallSearching { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseFunctionCallArgumentsDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseFunctionCallArgumentsDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseInvocationDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseMcpCallArgumentsDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseMcpCallArgumentsDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseMcpCallCompleted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseMcpCallFailed { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseMcpCallInProgress { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseOutputItemAdded { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseOutputItemDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseTextDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseTextDone { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseVideoDelta { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseWebSearchCallCompleted { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseWebSearchCallInProgress { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType ResponseWebSearchCallSearching { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType SessionAvatarConnecting { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType SessionAvatarSwitchToIdle { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType SessionAvatarSwitchToSpeaking { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType SessionCreated { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType SessionUpdated { get { throw null; } }
+        public static Azure.AI.VoiceLive.ServerEventType Warning { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.ServerEventType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.ServerEventType left, Azure.AI.VoiceLive.ServerEventType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ServerEventType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ServerEventType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.ServerEventType left, Azure.AI.VoiceLive.ServerEventType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class ServerEventWarning : Azure.AI.VoiceLive.SessionUpdate, System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.ServerEventWarning>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ServerEventWarning>
     {
         internal ServerEventWarning() { }
@@ -1614,6 +1790,7 @@ namespace Azure.AI.VoiceLive
     {
         internal SessionResponseItem() { }
         public string Id { get { throw null; } }
+        public Azure.AI.VoiceLive.ItemType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.SessionResponseItem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.SessionResponseItem PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1762,6 +1939,7 @@ namespace Azure.AI.VoiceLive
     {
         internal SessionUpdate() { }
         public virtual string EventId { get { throw null; } }
+        public Azure.AI.VoiceLive.ServerEventType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.SessionUpdate JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.SessionUpdate PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2553,6 +2731,23 @@ namespace Azure.AI.VoiceLive
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ToolChoiceOption>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.ToolChoiceOption>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ToolType : System.IEquatable<Azure.AI.VoiceLive.ToolType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ToolType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.ToolType Function { get { throw null; } }
+        public static Azure.AI.VoiceLive.ToolType Mcp { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.ToolType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.ToolType left, Azure.AI.VoiceLive.ToolType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ToolType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.ToolType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.ToolType left, Azure.AI.VoiceLive.ToolType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class TranscriptionPhrase : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.TranscriptionPhrase>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.TranscriptionPhrase>
     {
         internal TranscriptionPhrase() { }
@@ -2591,6 +2786,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class TurnDetection : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.TurnDetection>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.TurnDetection>
     {
         internal TurnDetection() { }
+        public Azure.AI.VoiceLive.TurnDetectionType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.TurnDetection JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.TurnDetection PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2600,6 +2796,25 @@ namespace Azure.AI.VoiceLive
         Azure.AI.VoiceLive.TurnDetection System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.TurnDetection>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.TurnDetection>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.TurnDetection>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct TurnDetectionType : System.IEquatable<Azure.AI.VoiceLive.TurnDetectionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public TurnDetectionType(string value) { throw null; }
+        public static Azure.AI.VoiceLive.TurnDetectionType AzureSemanticVad { get { throw null; } }
+        public static Azure.AI.VoiceLive.TurnDetectionType AzureSemanticVadEn { get { throw null; } }
+        public static Azure.AI.VoiceLive.TurnDetectionType AzureSemanticVadMultilingual { get { throw null; } }
+        public static Azure.AI.VoiceLive.TurnDetectionType ServerVad { get { throw null; } }
+        public bool Equals(Azure.AI.VoiceLive.TurnDetectionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.VoiceLive.TurnDetectionType left, Azure.AI.VoiceLive.TurnDetectionType right) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.TurnDetectionType (string value) { throw null; }
+        public static implicit operator Azure.AI.VoiceLive.TurnDetectionType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.VoiceLive.TurnDetectionType left, Azure.AI.VoiceLive.TurnDetectionType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class UserMessageItem : Azure.AI.VoiceLive.MessageItem, System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.UserMessageItem>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.UserMessageItem>
     {
@@ -2712,6 +2927,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class VoiceLiveContentPart : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.VoiceLiveContentPart>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.VoiceLiveContentPart>
     {
         internal VoiceLiveContentPart() { }
+        public Azure.AI.VoiceLive.ContentPartType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.VoiceLiveContentPart JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.VoiceLiveContentPart PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3070,6 +3286,7 @@ namespace Azure.AI.VoiceLive
     public abstract partial class VoiceLiveToolDefinition : System.ClientModel.Primitives.IJsonModel<Azure.AI.VoiceLive.VoiceLiveToolDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.VoiceLive.VoiceLiveToolDefinition>
     {
         internal VoiceLiveToolDefinition() { }
+        public Azure.AI.VoiceLive.ToolType Type { get { throw null; } }
         protected virtual Azure.AI.VoiceLive.VoiceLiveToolDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.VoiceLive.VoiceLiveToolDefinition PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

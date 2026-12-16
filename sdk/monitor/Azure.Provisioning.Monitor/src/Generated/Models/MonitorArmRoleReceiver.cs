@@ -25,7 +25,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Name. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Name
         {
             get
@@ -41,7 +40,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the RoleId. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> RoleId
         {
             get
@@ -57,7 +55,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the UseCommonAlertSchema. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<bool> UseCommonAlertSchema
         {
             get

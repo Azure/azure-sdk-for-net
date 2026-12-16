@@ -25,7 +25,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Name. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<string> Name
         {
             get
@@ -41,7 +40,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Operator. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorDimensionOperator> Operator
         {
             get
@@ -57,7 +55,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the Values. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<string> Values
         {
             get

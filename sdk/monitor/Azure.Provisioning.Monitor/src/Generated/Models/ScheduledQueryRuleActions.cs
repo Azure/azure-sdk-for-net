@@ -25,7 +25,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ActionGroups. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<string> ActionGroups
         {
             get
@@ -41,7 +40,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the CustomProperties. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepDictionary<string> CustomProperties
         {
             get
@@ -57,7 +55,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the ActionProperties. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepDictionary<string> ActionProperties
         {
             get

@@ -112,7 +112,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the PrivateLinkScopeProvisioningState. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepValue<MonitorPrivateLinkScopeProvisioningState> PrivateLinkScopeProvisioningState
         {
             get
@@ -126,7 +125,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets the PrivateEndpointConnections. </summary>
-        [Experimental("AZPROVISION001")]
         public BicepList<MonitorPrivateEndpointConnection> PrivateEndpointConnections
         {
             get
@@ -140,7 +138,6 @@ namespace Azure.Provisioning.Monitor
         }
 
         /// <summary> Gets or sets the AccessModeSettings. </summary>
-        [Experimental("AZPROVISION001")]
         public MonitorPrivateLinkAccessModeSettings AccessModeSettings
         {
             get
@@ -187,7 +184,6 @@ namespace Azure.Provisioning.Monitor
         public static partial class ResourceVersions
         {
             /// <summary> API version "2023-06-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2023_06_01_PREVIEW = "2023-06-01-preview";
         }
     }
