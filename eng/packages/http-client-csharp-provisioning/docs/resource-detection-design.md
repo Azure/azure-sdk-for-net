@@ -459,9 +459,13 @@ attributes.
 
 Custom partial types with an existing `Experimental` annotation retain their
 diagnostic ID; the generator does not add a second inferred annotation.
-Flattened properties retain preview restrictions from every wrapper property
-and enclosing model along their forwarding path. A shared stable leaf is not
-marked globally merely because one flattened path is preview-only.
+Members (properties, flattened properties, and `ResourceVersions` fields) of
+types already marked `[Experimental]` — whether inferred or custom-annotated —
+do not repeat `[Experimental]`.
+Flattened properties on non-experimental types retain preview restrictions from
+every wrapper property and enclosing model along their forwarding path. A shared
+stable leaf is not marked globally merely because one flattened path is
+preview-only.
 
 Enum types carry API-version metadata, but individual enum values do not.
 Experimental marking therefore applies to enum types, not individual values.

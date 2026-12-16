@@ -82,6 +82,10 @@ namespace Azure.Generator.Provisioning.Utilities
             => attribute.Type.Name == nameof(ExperimentalAttribute)
                 && attribute.Type.Namespace == typeof(ExperimentalAttribute).Namespace;
 
+        internal static bool HasExperimentalAttribute(TypeProvider type)
+            => type.Attributes.Any(IsExperimental)
+                || type.CustomCodeView?.Attributes.Any(IsExperimental) == true;
+
         internal static IReadOnlyList<MethodBodyStatement> BuildTypeAttributes(
             TypeProvider provider,
             IReadOnlyList<MethodBodyStatement> attributes,

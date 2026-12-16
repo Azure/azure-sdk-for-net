@@ -56,6 +56,44 @@ public class VersioningTests
         Assert.That(GetExperimentalDiagnosticId(field!), Is.EqualTo("AZPROVISION001"));
     }
 
+    [TestCase("PreviewOnlyResource")]
+    [TestCase("PreviewOnlyResourceProperties")]
+    [TestCase("PreviewRetainedResource")]
+    [TestCase("PreviewRetainedResourceProperties")]
+    public void ExperimentalTypesDoNotRepeatExperimentalOnMembers(string typeName)
+    {
+        var type = typeof(VersionedResource).Assembly.GetType(
+            $"Azure.Provisioning.ProvisioningTypeSpec.Preview.{typeName}");
+
+        Assert.That(type, Is.Not.Null);
+        Assert.That(GetExperimentalDiagnosticId(type!), Is.Not.Null);
+
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+        var properties = type!.GetProperties(flags);
+        Assert.That(properties, Is.Not.Empty);
+        foreach (var property in properties)
+        {
+            Assert.That(
+                GetExperimentalDiagnosticId(property),
+                Is.Null,
+                $"Expected {typeName}.{property.Name} not to repeat [Experimental].");
+        }
+
+        var resourceVersions = type.GetNestedType("ResourceVersions", BindingFlags.Public | BindingFlags.NonPublic);
+        if (resourceVersions is not null)
+        {
+            var fields = resourceVersions.GetFields(flags);
+            Assert.That(fields, Is.Not.Empty);
+            foreach (var field in fields)
+            {
+                Assert.That(
+                    GetExperimentalDiagnosticId(field),
+                    Is.Null,
+                    $"Expected {typeName}.ResourceVersions.{field.Name} not to repeat [Experimental].");
+            }
+        }
+    }
+
     [Test]
     public void PreviewProjectionContainsExpectedApis()
     {

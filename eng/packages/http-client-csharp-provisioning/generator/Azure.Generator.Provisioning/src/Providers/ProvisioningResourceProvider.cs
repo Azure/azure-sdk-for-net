@@ -972,8 +972,10 @@ namespace Azure.Generator.Provisioning.Providers
                 {
                     var fieldName = "V" + version.Replace('.', '_').Replace('-', '_').ToUpperInvariant();
 
-                    // Preview API versions are marked with [Experimental] in stable packages to signal they may change or be removed.
-                    var attributes = ApiVersionHelpers.BuildExperimentalAttributes([version]);
+                    // Preview API versions are marked with [Experimental] in stable packages unless the parent resource is already experimental.
+                    var attributes = ApiVersionHelpers.HasExperimentalAttribute(_parent)
+                        ? Array.Empty<AttributeStatement>()
+                        : ApiVersionHelpers.BuildExperimentalAttributes([version]);
 
                     fields.Add(new FieldProvider(
                         FieldModifiers.Public | FieldModifiers.Static | FieldModifiers.ReadOnly,
