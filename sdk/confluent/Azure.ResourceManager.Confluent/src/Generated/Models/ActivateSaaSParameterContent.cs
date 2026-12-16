@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Confluent;
 
 namespace Azure.ResourceManager.Confluent.Models
 {
@@ -19,11 +18,8 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <summary> Initializes a new instance of <see cref="ActivateSaaSParameterContent"/>. </summary>
         /// <param name="saasGuid"> SaaS guid for Activate and Validate SaaS Resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="saasGuid"/> is null. </exception>
-        public ActivateSaaSParameterContent(string saasGuid)
+        public ActivateSaaSParameterContent(Guid saasGuid)
         {
-            Argument.AssertNotNull(saasGuid, nameof(saasGuid));
-
             SaasGuid = saasGuid;
         }
 
@@ -31,7 +27,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="saasGuid"> SaaS guid for Activate and Validate SaaS Resource. </param>
         /// <param name="publisherId"> Publisher Id for Confluent resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ActivateSaaSParameterContent(string saasGuid, string publisherId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ActivateSaaSParameterContent(Guid saasGuid, string publisherId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SaasGuid = saasGuid;
             PublisherId = publisherId;
@@ -39,7 +35,7 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> SaaS guid for Activate and Validate SaaS Resource. </summary>
-        public string SaasGuid { get; }
+        public Guid SaasGuid { get; }
 
         /// <summary> Publisher Id for Confluent resource. </summary>
         public string PublisherId { get; set; }

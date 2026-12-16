@@ -442,7 +442,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new EmployeeAsyncCollectionResultOfT(
+            return new Employees.GetEmployeesAsyncCollectionResultOfT(
                 _employeesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -481,7 +481,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new EmployeeCollectionResultOfT(
+            return new Employees.GetEmployeesCollectionResultOfT(
                 _employeesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

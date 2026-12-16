@@ -5,7 +5,7 @@ This sample demonstrates the **Tier 2** developer experience for the Invocations
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Use the builder with a generic handler type

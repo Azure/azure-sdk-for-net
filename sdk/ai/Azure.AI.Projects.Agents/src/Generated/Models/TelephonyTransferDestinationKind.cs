@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The kind of telephony transfer destination. Known values are stable; additional values may be added over time. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct TelephonyTransferDestinationKind : IEquatable<TelephonyTransferDestinationKind>
+    public readonly partial struct TelephonyTransferDestinationKind : IEquatable<TelephonyTransferDestinationKind>
     {
         private readonly string _value;
         /// <summary> A public switched telephone network destination. </summary>
@@ -55,7 +55,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyTransferDestinationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyTransferDestinationKind?(string value) => value == null ? null : new TelephonyTransferDestinationKind(value);
+        public static implicit operator TelephonyTransferDestinationKind?(string value) => value == null ? (TelephonyTransferDestinationKind?)null : new TelephonyTransferDestinationKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -51,7 +51,7 @@ namespace Azure.Generator
         /// </summary>
         internal LroOperationProvider? GetLroOperation(InputServiceMethod method, ClientProvider client)
         {
-            if (method is not InputLongRunningServiceMethod lro || lro.LongRunningServiceMetadata.OperationId.Count == 0)
+            if (method is not InputLongRunningServiceMethod lro || lro.LongRunningServiceMetadata.OperationIds.Count == 0)
             {
                 return null;
             }

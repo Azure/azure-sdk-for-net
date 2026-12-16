@@ -144,6 +144,11 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 writer.WritePropertyName("networkBypassMode"u8);
                 writer.WriteStringValue(NetworkBypassMode.Value.ToString());
             }
+            if (Optional.IsDefined(ServiceManagedFailover))
+            {
+                writer.WritePropertyName("serviceManagedFailover"u8);
+                writer.WriteObjectValue(ServiceManagedFailover, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -199,6 +204,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             AuthConfigProperties authConfig = default;
             EncryptionProperties encryption = default;
             MongoClusterNetworkBypassMode? networkBypassMode = default;
+            ServiceManagedFailoverProperties serviceManagedFailover = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -320,6 +326,15 @@ namespace Azure.ResourceManager.MongoCluster.Models
                     networkBypassMode = new MongoClusterNetworkBypassMode(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("serviceManagedFailover"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    serviceManagedFailover = ServiceManagedFailoverProperties.DeserializeServiceManagedFailoverProperties(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -339,6 +354,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 authConfig,
                 encryption,
                 networkBypassMode,
+                serviceManagedFailover,
                 additionalBinaryDataProperties);
         }
     }

@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Models
 {
     /// <summary> The kind of vector query being performed. </summary>
-    internal readonly partial struct VectorQueryKind : IEquatable<VectorQueryKind>
+    public readonly partial struct VectorQueryKind : IEquatable<VectorQueryKind>
     {
         private readonly string _value;
         /// <summary> Vector query where a raw vector value is provided. </summary>
@@ -62,7 +62,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="VectorQueryKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VectorQueryKind?(string value) => value == null ? null : new VectorQueryKind(value);
+        public static implicit operator VectorQueryKind?(string value) => value == null ? (VectorQueryKind?)null : new VectorQueryKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

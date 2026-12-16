@@ -23,6 +23,8 @@ namespace Azure.Search.Documents.Models
         private const string VectorValue = "vector";
         /// <summary> Allows the user to explore the list of query rewrites generated for their search request. </summary>
         private const string QueryRewritesValue = "queryRewrites";
+        /// <summary> Returns bounded diagnostics for agentic search under @search.debug.agentic. Combine with other supported modes using |; this selector does not enable agentic retrieval or query rewriting. </summary>
+        private const string AgenticValue = "agentic";
         /// <summary> Allows the user to retrieve scoring information regarding vectors matched within a collection of complex types. </summary>
         private const string InnerHitsValue = "innerHits";
         /// <summary> Turn on all debug options. </summary>
@@ -50,6 +52,9 @@ namespace Azure.Search.Documents.Models
         /// <summary> Allows the user to explore the list of query rewrites generated for their search request. </summary>
         public static QueryDebugMode QueryRewrites { get; } = new QueryDebugMode(QueryRewritesValue);
 
+        /// <summary> Returns bounded diagnostics for agentic search under @search.debug.agentic. Combine with other supported modes using |; this selector does not enable agentic retrieval or query rewriting. </summary>
+        public static QueryDebugMode Agentic { get; } = new QueryDebugMode(AgenticValue);
+
         /// <summary> Allows the user to retrieve scoring information regarding vectors matched within a collection of complex types. </summary>
         public static QueryDebugMode InnerHits { get; } = new QueryDebugMode(InnerHitsValue);
 
@@ -72,7 +77,7 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="QueryDebugMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator QueryDebugMode?(string value) => value == null ? null : new QueryDebugMode(value);
+        public static implicit operator QueryDebugMode?(string value) => value == null ? (QueryDebugMode?)null : new QueryDebugMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

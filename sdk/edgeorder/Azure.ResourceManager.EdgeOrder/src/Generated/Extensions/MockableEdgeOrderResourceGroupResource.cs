@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderData, EdgeOrderResource>(new EdgeOrderDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup.GetEdgeOrdersAsyncCollectionResultOfT(
                 OrdersOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderData, EdgeOrderResource>(new EdgeOrderDataCollectionResultOfT(
+            return new PageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup.GetEdgeOrdersCollectionResultOfT(
                 OrdersOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

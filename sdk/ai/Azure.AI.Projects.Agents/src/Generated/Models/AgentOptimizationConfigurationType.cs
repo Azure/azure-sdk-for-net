@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Optimization job configuration types. </summary>
-    internal readonly partial struct AgentOptimizationConfigurationType : IEquatable<AgentOptimizationConfigurationType>
+    public readonly partial struct AgentOptimizationConfigurationType : IEquatable<AgentOptimizationConfigurationType>
     {
         private readonly string _value;
         /// <summary> Comparative agent optimization. </summary>
@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationConfigurationType?(string value) => value == null ? null : new AgentOptimizationConfigurationType(value);
+        public static implicit operator AgentOptimizationConfigurationType?(string value) => value == null ? (AgentOptimizationConfigurationType?)null : new AgentOptimizationConfigurationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

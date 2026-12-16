@@ -1461,7 +1461,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageTaskReportInstanceAsyncCollectionResultOfT(
+            return new StorageAccounts.GetStorageTaskAssignmentsInstancesReportsAsyncCollectionResultOfT(
                 _storageAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1503,7 +1503,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageTaskReportInstanceCollectionResultOfT(
+            return new StorageAccounts.GetStorageTaskAssignmentsInstancesReportsCollectionResultOfT(
                 _storageAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

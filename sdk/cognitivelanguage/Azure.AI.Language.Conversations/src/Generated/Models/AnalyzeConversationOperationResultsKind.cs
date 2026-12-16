@@ -12,7 +12,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> Enumeration of results for supported conversation analysis Results. </summary>
-    internal readonly partial struct AnalyzeConversationOperationResultsKind : IEquatable<AnalyzeConversationOperationResultsKind>
+    public readonly partial struct AnalyzeConversationOperationResultsKind : IEquatable<AnalyzeConversationOperationResultsKind>
     {
         private readonly string _value;
         /// <summary> Conversational Summarization Results. </summary>
@@ -57,7 +57,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="AnalyzeConversationOperationResultsKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AnalyzeConversationOperationResultsKind?(string value) => value == null ? null : new AnalyzeConversationOperationResultsKind(value);
+        public static implicit operator AnalyzeConversationOperationResultsKind?(string value) => value == null ? (AnalyzeConversationOperationResultsKind?)null : new AnalyzeConversationOperationResultsKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.VoiceLive
 {
     /// <summary> Union of all supported Azure voice types. </summary>
-    internal readonly partial struct AzureVoiceType : IEquatable<AzureVoiceType>
+    public readonly partial struct AzureVoiceType : IEquatable<AzureVoiceType>
     {
         private readonly string _value;
         /// <summary> Azure custom voice. </summary>
@@ -61,7 +61,7 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="AzureVoiceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureVoiceType?(string value) => value == null ? null : new AzureVoiceType(value);
+        public static implicit operator AzureVoiceType?(string value) => value == null ? (AzureVoiceType?)null : new AzureVoiceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

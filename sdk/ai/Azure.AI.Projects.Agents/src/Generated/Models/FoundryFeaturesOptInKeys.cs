@@ -82,7 +82,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="FoundryFeaturesOptInKeys"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FoundryFeaturesOptInKeys?(string value) => value == null ? null : new FoundryFeaturesOptInKeys(value);
+        public static implicit operator FoundryFeaturesOptInKeys?(string value) => value == null ? (FoundryFeaturesOptInKeys?)null : new FoundryFeaturesOptInKeys(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -12,7 +12,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> The type of a target service. </summary>
-    internal readonly partial struct TargetProjectKind : IEquatable<TargetProjectKind>
+    public readonly partial struct TargetProjectKind : IEquatable<TargetProjectKind>
     {
         private readonly string _value;
         /// <summary> Luis target service type. </summary>
@@ -62,7 +62,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="TargetProjectKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TargetProjectKind?(string value) => value == null ? null : new TargetProjectKind(value);
+        public static implicit operator TargetProjectKind?(string value) => value == null ? (TargetProjectKind?)null : new TargetProjectKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

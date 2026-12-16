@@ -5,12 +5,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Azure.Core;
 using Azure.Core.TestFramework;
 using NUnit.Framework;
 
 namespace Azure.Messaging.WebPubSub.Chat.Tests
 {
-    public class WebPubSubChatServiceClientLiveTests : RecordedTestBase<WebPubSubChatTestEnvironment>
+    public partial class WebPubSubChatServiceClientLiveTests : RecordedTestBase<WebPubSubChatTestEnvironment>
     {
         private WebPubSubChatServiceClient _client;
         private WebPubSubChatServiceClient _accessKeyClient;
@@ -23,15 +24,16 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         [SetUp]
         public void SetUp()
         {
-            WebPubSubChatServiceClientOptions options = InstrumentClientOptions(new WebPubSubChatServiceClientOptions());
-            _client = new WebPubSubChatServiceClient(
+            WebPubSubChatServiceClientOptions options = InstrumentClientOptions(
+                new WebPubSubChatServiceClientOptions());
+            _client = InstrumentClient(new WebPubSubChatServiceClient(
                 new Uri(TestEnvironment.Endpoint),
                 "test_hub",
                 TestEnvironment.Credential,
-                options);
+                options));
             if (!TestEnvironment.DisableLocalAuth)
             {
-                _accessKeyClient = new WebPubSubChatServiceClient(TestEnvironment.ConnectionString, "test_hub", options);
+                _accessKeyClient = InstrumentClient(new WebPubSubChatServiceClient(TestEnvironment.ConnectionString, "test_hub", options));
             }
         }
 
@@ -49,7 +51,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
 
         #region Roles
 
-        [Test]
+        [RecordedTest]
         public async Task CreateGetDeleteRole()
         {
             const string roleName = "user.e2e_create_get_delete";
@@ -57,13 +59,13 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             {
                 // Create
                 WebPubSubChatRole created = await _client.CreateOrReplaceRoleAsync(roleName,
-                    new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                    new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
                 Assert.That(created.Name, Is.EqualTo(roleName));
 
                 // Get
                 WebPubSubChatRole fetched = await _client.GetRoleAsync(roleName);
                 Assert.That(fetched.Name, Is.EqualTo(roleName));
-                Assert.That(fetched.Permissions, Contains.Item(ChatPermission.UserCreateRoom));
+                Assert.That(fetched.Permissions, Contains.Item(WebPubSubChatPermission.UserCreateRoom));
             }
             finally
             {
@@ -71,16 +73,16 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             }
         }
 
-        [Test]
+        [RecordedTest]
         public async Task ListRoles()
         {
             const string userRoleName = "user.e2e_list_test";
             const string roomRoleName = "room.e2e_list_test";
 
             await _client.CreateOrReplaceRoleAsync(userRoleName,
-                new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
             await _client.CreateOrReplaceRoleAsync(roomRoleName,
-                new WebPubSubChatRole(new[] { ChatPermission.RoomPublishMessage }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.RoomPublishMessage }));
 
             try
             {
@@ -100,15 +102,15 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             }
         }
 
-        [Test]
+        [RecordedTest]
         public async Task ListRolesWithPagination()
         {
             // Ensure at least 2 roles exist
             const string role1 = "user.e2e_page1";
             const string role2 = "user.e2e_page2";
 
-            await _client.CreateOrReplaceRoleAsync(role1, new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
-            await _client.CreateOrReplaceRoleAsync(role2, new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+            await _client.CreateOrReplaceRoleAsync(role1, new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
+            await _client.CreateOrReplaceRoleAsync(role2, new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
 
             try
             {
@@ -132,7 +134,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
 
         #region Rooms
 
-        [Test]
+        [RecordedTest]
         public async Task CreateGetDeleteRoom()
         {
             const string roomId = "e2e-test-room";
@@ -152,7 +154,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             }
         }
 
-        [Test]
+        [RecordedTest]
         public async Task GetRoomConversationAndListMessages()
         {
             const string roomId = "e2e-conversation-room";
@@ -161,12 +163,12 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                 WebPubSubChatRoom room = await _client.CreateOrReplaceRoomAsync(roomId,
                     new WebPubSubChatRoom("Conversation Test Room"));
 
-                WebPubSubChatConversation conversation = await _client.GetConversationAsync(room.DefaultConversation);
-                Assert.That(conversation.Id, Is.EqualTo(room.DefaultConversation));
-                Assert.That(conversation.ParentRoom, Is.EqualTo(roomId));
+                WebPubSubChatConversation conversation = await _client.GetConversationAsync(room.DefaultConversationId);
+                Assert.That(conversation.Id, Is.EqualTo(room.DefaultConversationId));
+                Assert.That(conversation.RoomId, Is.EqualTo(roomId));
 
                 var messages = new List<WebPubSubChatMessage>();
-                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversation))
+                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversationId))
                 {
                     messages.Add(message);
                 }
@@ -178,7 +180,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             }
         }
 
-        [Test]
+        [RecordedTest]
         public async Task NewRoomReturnsEmptyMessageAndMemberPages()
         {
             string roomId = $"e2e-empty-page-room-{Recording.GenerateId()}";
@@ -188,7 +190,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                     new WebPubSubChatRoom("Empty Page Test Room"));
 
                 var messages = new List<WebPubSubChatMessage>();
-                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversation))
+                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversationId))
                 {
                     messages.Add(message);
                 }
@@ -225,7 +227,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                     new WebPubSubHumanChatUser("Message Test User", BuiltInChatRoles.UserNormal));
                 WebPubSubChatRoom room = await _client.CreateOrReplaceRoomAsync(roomId,
                     new WebPubSubChatRoom("Message Test Room"));
-                conversationId = room.DefaultConversation;
+                conversationId = room.DefaultConversationId;
                 await _client.CreateOrReplaceRoomMemberAsync(roomId, userId,
                     new WebPubSubChatRoomMember(BuiltInChatRoles.RoomMember));
 
@@ -250,12 +252,13 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                 messageId = createdMessage.Id;
 
                 string updatedText = $"{messageText} updated";
-                var updatedMessage = new WebPubSubChatMessage
+                var updatedMessage = new UpdateMessageOptions
                 {
-                    CreatedBy = userId,
-                    Content = new WebPubSubChatMessageContent { Text = updatedText },
+                    Content = WebPubSubChatMessageContent.FromText(updatedText)
                 };
-                await _client.UpdateMessageAsync(conversationId, messageId, updatedMessage);
+                WebPubSubChatMessage updated = await _client.UpdateMessageAsync(conversationId, messageId, updatedMessage);
+                Assert.That(updated.Content.Text, Is.EqualTo(updatedText));
+                Assert.That(updated.CreatedBy, Is.EqualTo(createdMessage.CreatedBy));
 
                 WebPubSubChatMessage fetchedMessage = null;
                 await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(conversationId))
@@ -269,6 +272,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
 
                 Assert.That(fetchedMessage, Is.Not.Null);
                 Assert.That(fetchedMessage.Content.Text, Is.EqualTo(updatedText));
+                Assert.That(fetchedMessage.CreatedBy, Is.EqualTo(createdMessage.CreatedBy));
 
                 await _client.DeleteMessageAsync(conversationId, messageId);
                 messageId = null;
@@ -297,7 +301,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
 
         #region Room Members
 
-        [Test]
+        [RecordedTest]
         public async Task CreateListDeleteRoomMember()
         {
             const string roomId = "e2e-member-room";
@@ -308,9 +312,9 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             try
             {
                 await _client.CreateOrReplaceRoleAsync(userRoleName,
-                    new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                    new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
                 await _client.CreateOrReplaceRoleAsync(roomRoleName,
-                    new WebPubSubChatRole(new[] { ChatPermission.RoomPublishMessage }));
+                    new WebPubSubChatRole(new[] { WebPubSubChatPermission.RoomPublishMessage }));
                 await _client.CreateOrReplaceUserAsync(userId,
                     new WebPubSubHumanChatUser("TestMemberUser", userRoleName));
                 await _client.CreateOrReplaceRoomAsync(roomId, new WebPubSubChatRoom("Member Test Room"));
@@ -350,14 +354,14 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
 
         #region Users
 
-        [Test]
+        [RecordedTest]
         public async Task CreateGetDeleteUser()
         {
             const string userId = "e2e-test-user";
             const string roleName = "user.e2e_user_role";
 
             await _client.CreateOrReplaceRoleAsync(roleName,
-                new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
 
             try
             {
@@ -393,7 +397,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             const string roleName = "user.e2e_access_role";
 
             await _client.CreateOrReplaceRoleAsync(roleName,
-                new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
             await _client.CreateOrReplaceUserAsync(userId,
                 new WebPubSubHumanChatUser("AccessUser", roleName));
 

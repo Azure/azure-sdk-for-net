@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Type of context supplied to an optimization workflow. </summary>
-    internal readonly partial struct OptimizationContextType : IEquatable<OptimizationContextType>
+    public readonly partial struct OptimizationContextType : IEquatable<OptimizationContextType>
     {
         private readonly string _value;
         /// <summary> Natural-language guidance that steers the desired optimization. </summary>
@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="OptimizationContextType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OptimizationContextType?(string value) => value == null ? null : new OptimizationContextType(value);
+        public static implicit operator OptimizationContextType?(string value) => value == null ? (OptimizationContextType?)null : new OptimizationContextType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

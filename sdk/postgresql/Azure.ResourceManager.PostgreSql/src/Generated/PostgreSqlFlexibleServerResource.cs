@@ -64,17 +64,17 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         {
             TryGetApiVersion(ResourceType, out string postgreSqlFlexibleServerApiVersion);
             _serversClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PostgreSql.FlexibleServers", ResourceType.Namespace, Diagnostics);
-            _serversRestClient = new Servers(_serversClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DBforPostgreSQL/flexibleServers", out string serversApiVersionOverride) ? serversApiVersionOverride : "2026-04-01-preview");
+            _serversRestClient = new Servers(_serversClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DBforPostgreSQL/flexibleServers", out string serversApiVersionOverride) ? serversApiVersionOverride : "2026-10-01");
             _migrationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PostgreSql.FlexibleServers", ResourceType.Namespace, Diagnostics);
-            _migrationsRestClient = new Migrations(_migrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-04-01-preview");
+            _migrationsRestClient = new Migrations(_migrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-10-01");
             _backupsLongTermRetentionClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PostgreSql.FlexibleServers", ResourceType.Namespace, Diagnostics);
-            _backupsLongTermRetentionRestClient = new BackupsLongTermRetention(_backupsLongTermRetentionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-04-01-preview");
+            _backupsLongTermRetentionRestClient = new BackupsLongTermRetention(_backupsLongTermRetentionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-10-01");
             _capabilitiesByServerClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PostgreSql.FlexibleServers", ResourceType.Namespace, Diagnostics);
-            _capabilitiesByServerRestClient = new CapabilitiesByServer(_capabilitiesByServerClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-04-01-preview");
+            _capabilitiesByServerRestClient = new CapabilitiesByServer(_capabilitiesByServerClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-10-01");
             _capturedLogsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PostgreSql.FlexibleServers", ResourceType.Namespace, Diagnostics);
-            _capturedLogsRestClient = new CapturedLogs(_capturedLogsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-04-01-preview");
+            _capturedLogsRestClient = new CapturedLogs(_capturedLogsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-10-01");
             _replicasClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PostgreSql.FlexibleServers", ResourceType.Namespace, Diagnostics);
-            _replicasRestClient = new Replicas(_replicasClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-04-01-preview");
+            _replicasRestClient = new Replicas(_replicasClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, postgreSqlFlexibleServerApiVersion ?? "2026-10-01");
             ValidateResourceId(id);
         }
 
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -390,7 +390,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -491,7 +491,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -543,7 +543,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -595,7 +595,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -647,7 +647,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -663,7 +663,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerCapabilityPropertiesAsyncCollectionResultOfT(
+            return new CapabilitiesByServer.GetServerCapabilitiesAsyncCollectionResultOfT(
                 _capabilitiesByServerRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -685,7 +685,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -701,7 +701,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerCapabilityPropertiesCollectionResultOfT(
+            return new CapabilitiesByServer.GetServerCapabilitiesCollectionResultOfT(
                 _capabilitiesByServerRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -723,7 +723,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -739,7 +739,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerLogFileAsyncCollectionResultOfT(
+            return new CapturedLogs.GetPostgreSqlFlexibleServerLogFilesAsyncCollectionResultOfT(
                 _capturedLogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -761,7 +761,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -777,7 +777,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerLogFileCollectionResultOfT(
+            return new CapturedLogs.GetPostgreSqlFlexibleServerLogFilesCollectionResultOfT(
                 _capturedLogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -799,7 +799,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -809,7 +809,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<ArmOperation<DBMigrateNetworkStatus>> MigrateNetworkModeAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<PostgreSqlFlexibleServerNetworkMigrationStatus>> MigrateNetworkModeAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _serversClientDiagnostics.CreateScope("PostgreSqlFlexibleServerResource.MigrateNetworkMode");
             scope.Start();
@@ -821,8 +821,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                 };
                 HttpMessage message = _serversRestClient.CreateMigrateNetworkModeRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                FlexibleServersArmOperation<DBMigrateNetworkStatus> operation = new FlexibleServersArmOperation<DBMigrateNetworkStatus>(
-                    new DBMigrateNetworkStatusOperationSource(),
+                FlexibleServersArmOperation<PostgreSqlFlexibleServerNetworkMigrationStatus> operation = new FlexibleServersArmOperation<PostgreSqlFlexibleServerNetworkMigrationStatus>(
+                    new PostgreSqlFlexibleServerNetworkMigrationStatusOperationSource(),
                     _serversClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -854,7 +854,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -864,7 +864,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual ArmOperation<DBMigrateNetworkStatus> MigrateNetworkMode(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<PostgreSqlFlexibleServerNetworkMigrationStatus> MigrateNetworkMode(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _serversClientDiagnostics.CreateScope("PostgreSqlFlexibleServerResource.MigrateNetworkMode");
             scope.Start();
@@ -876,8 +876,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                 };
                 HttpMessage message = _serversRestClient.CreateMigrateNetworkModeRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                FlexibleServersArmOperation<DBMigrateNetworkStatus> operation = new FlexibleServersArmOperation<DBMigrateNetworkStatus>(
-                    new DBMigrateNetworkStatusOperationSource(),
+                FlexibleServersArmOperation<PostgreSqlFlexibleServerNetworkMigrationStatus> operation = new FlexibleServersArmOperation<PostgreSqlFlexibleServerNetworkMigrationStatus>(
+                    new PostgreSqlFlexibleServerNetworkMigrationStatusOperationSource(),
                     _serversClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -909,7 +909,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -925,7 +925,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new PostgreSqlFlexibleServerDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new Replicas.GetReplicasAsyncCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -947,7 +947,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -963,7 +963,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new PostgreSqlFlexibleServerData1CollectionResultOfT(
+            return new PageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new Replicas.GetReplicasCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -985,7 +985,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1035,7 +1035,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1085,7 +1085,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1134,7 +1134,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1183,7 +1183,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1242,7 +1242,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1301,7 +1301,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1313,7 +1313,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<StartMajorVersionUpgradePrecheckResult>> StartMajorVersionUpgradePrecheckAsync(WaitUntil waitUntil, StartMajorVersionUpgradePrecheckContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult>> StartMajorVersionUpgradePrecheckAsync(WaitUntil waitUntil, PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1325,10 +1325,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serversRestClient.CreateStartMajorVersionUpgradePrecheckRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StartMajorVersionUpgradePrecheckContent.ToRequestContent(content), context);
+                HttpMessage message = _serversRestClient.CreateStartMajorVersionUpgradePrecheckRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                FlexibleServersArmOperation<StartMajorVersionUpgradePrecheckResult> operation = new FlexibleServersArmOperation<StartMajorVersionUpgradePrecheckResult>(
-                    new StartMajorVersionUpgradePrecheckResultOperationSource(),
+                FlexibleServersArmOperation<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult> operation = new FlexibleServersArmOperation<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult>(
+                    new PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResultOperationSource(),
                     _serversClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -1360,7 +1360,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1372,7 +1372,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<StartMajorVersionUpgradePrecheckResult> StartMajorVersionUpgradePrecheck(WaitUntil waitUntil, StartMajorVersionUpgradePrecheckContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult> StartMajorVersionUpgradePrecheck(WaitUntil waitUntil, PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1384,10 +1384,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serversRestClient.CreateStartMajorVersionUpgradePrecheckRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StartMajorVersionUpgradePrecheckContent.ToRequestContent(content), context);
+                HttpMessage message = _serversRestClient.CreateStartMajorVersionUpgradePrecheckRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                FlexibleServersArmOperation<StartMajorVersionUpgradePrecheckResult> operation = new FlexibleServersArmOperation<StartMajorVersionUpgradePrecheckResult>(
-                    new StartMajorVersionUpgradePrecheckResultOperationSource(),
+                FlexibleServersArmOperation<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult> operation = new FlexibleServersArmOperation<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult>(
+                    new PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResultOperationSource(),
                     _serversClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -1419,7 +1419,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1468,7 +1468,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-04-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2007,11 +2007,11 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             return GetVirtualEndpointResources().Get(virtualEndpointName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of MaintenanceEvents in the <see cref="PostgreSqlFlexibleServerResource"/>. </summary>
-        /// <returns> An object representing collection of MaintenanceEvents and their operations over a MaintenanceEventResource. </returns>
-        public virtual MaintenanceEventCollection GetMaintenanceEvents()
+        /// <summary> Gets a collection of PostgreSqlFlexibleServerMaintenanceEvents in the <see cref="PostgreSqlFlexibleServerResource"/>. </summary>
+        /// <returns> An object representing collection of PostgreSqlFlexibleServerMaintenanceEvents and their operations over a PostgreSqlFlexibleServerMaintenanceEventResource. </returns>
+        public virtual PostgreSqlFlexibleServerMaintenanceEventCollection GetPostgreSqlFlexibleServerMaintenanceEvents()
         {
-            return GetCachedClient(client => new MaintenanceEventCollection(client, Id));
+            return GetCachedClient(client => new PostgreSqlFlexibleServerMaintenanceEventCollection(client, Id));
         }
 
         /// <summary> Gets information about a maintenance event for a flexible server. </summary>
@@ -2020,11 +2020,11 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// <exception cref="ArgumentNullException"> <paramref name="maintenanceEventId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="maintenanceEventId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<MaintenanceEventResource>> GetMaintenanceEventAsync(string maintenanceEventId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PostgreSqlFlexibleServerMaintenanceEventResource>> GetPostgreSqlFlexibleServerMaintenanceEventAsync(string maintenanceEventId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(maintenanceEventId, nameof(maintenanceEventId));
 
-            return await GetMaintenanceEvents().GetAsync(maintenanceEventId, cancellationToken).ConfigureAwait(false);
+            return await GetPostgreSqlFlexibleServerMaintenanceEvents().GetAsync(maintenanceEventId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets information about a maintenance event for a flexible server. </summary>
@@ -2033,31 +2033,18 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// <exception cref="ArgumentNullException"> <paramref name="maintenanceEventId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="maintenanceEventId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<MaintenanceEventResource> GetMaintenanceEvent(string maintenanceEventId, CancellationToken cancellationToken = default)
+        public virtual Response<PostgreSqlFlexibleServerMaintenanceEventResource> GetPostgreSqlFlexibleServerMaintenanceEvent(string maintenanceEventId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(maintenanceEventId, nameof(maintenanceEventId));
 
-            return GetMaintenanceEvents().Get(maintenanceEventId, cancellationToken);
+            return GetPostgreSqlFlexibleServerMaintenanceEvents().Get(maintenanceEventId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of MajorVersionUpgradePrechecks in the <see cref="PostgreSqlFlexibleServerResource"/>. </summary>
-        /// <returns> An object representing collection of MajorVersionUpgradePrechecks and their operations over a MajorVersionUpgradePrecheckResource. </returns>
-        public virtual MajorVersionUpgradePrecheckCollection GetMajorVersionUpgradePrechecks()
+        /// <summary> Gets a collection of PostgreSqlFlexibleServerMajorVersionUpgradePrechecks in the <see cref="PostgreSqlFlexibleServerResource"/>. </summary>
+        /// <returns> An object representing collection of PostgreSqlFlexibleServerMajorVersionUpgradePrechecks and their operations over a PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource. </returns>
+        public virtual PostgreSqlFlexibleServerMajorVersionUpgradePrecheckCollection GetPostgreSqlFlexibleServerMajorVersionUpgradePrechecks()
         {
-            return GetCachedClient(client => new MajorVersionUpgradePrecheckCollection(client, Id));
-        }
-
-        /// <summary> Gets information about a major version upgrade precheck for a flexible server. </summary>
-        /// <param name="precheckValidationId"> The name of the MajorVersionUpgradePrecheckResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="precheckValidationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="precheckValidationId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<MajorVersionUpgradePrecheckResource>> GetMajorVersionUpgradePrecheckAsync(string precheckValidationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(precheckValidationId, nameof(precheckValidationId));
-
-            return await GetMajorVersionUpgradePrechecks().GetAsync(precheckValidationId, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckCollection(client, Id));
         }
 
         /// <summary> Gets information about a major version upgrade precheck for a flexible server. </summary>
@@ -2066,11 +2053,24 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// <exception cref="ArgumentNullException"> <paramref name="precheckValidationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="precheckValidationId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<MajorVersionUpgradePrecheckResource> GetMajorVersionUpgradePrecheck(string precheckValidationId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource>> GetPostgreSqlFlexibleServerMajorVersionUpgradePrecheckAsync(string precheckValidationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(precheckValidationId, nameof(precheckValidationId));
 
-            return GetMajorVersionUpgradePrechecks().Get(precheckValidationId, cancellationToken);
+            return await GetPostgreSqlFlexibleServerMajorVersionUpgradePrechecks().GetAsync(precheckValidationId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets information about a major version upgrade precheck for a flexible server. </summary>
+        /// <param name="precheckValidationId"> The name of the MajorVersionUpgradePrecheckResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="precheckValidationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="precheckValidationId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource> GetPostgreSqlFlexibleServerMajorVersionUpgradePrecheck(string precheckValidationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(precheckValidationId, nameof(precheckValidationId));
+
+            return GetPostgreSqlFlexibleServerMajorVersionUpgradePrechecks().Get(precheckValidationId, cancellationToken);
         }
 
         /// <summary> Gets a collection of PostgreSqlFlexibleServerMicrosoftEntraAdministrators in the <see cref="PostgreSqlFlexibleServerResource"/>. </summary>

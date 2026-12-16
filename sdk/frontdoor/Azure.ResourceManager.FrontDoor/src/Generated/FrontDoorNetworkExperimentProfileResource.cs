@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PreconfiguredEndpointAsyncCollectionResultOfT(
+            return new PreconfiguredEndpoints.GetPreconfiguredEndpointsAsyncCollectionResultOfT(
                 _preconfiguredEndpointsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PreconfiguredEndpointCollectionResultOfT(
+            return new PreconfiguredEndpoints.GetPreconfiguredEndpointsCollectionResultOfT(
                 _preconfiguredEndpointsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

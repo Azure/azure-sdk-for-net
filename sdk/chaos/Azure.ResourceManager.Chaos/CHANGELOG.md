@@ -1,14 +1,16 @@
 # Release History
 
-## 1.2.0-beta.4 (Unreleased)
+## 1.2.0 (2026-12-10)
 
 ### Features Added
 
-### Breaking Changes
+- Stable release targeting API version `2026-11-01`.
 
-### Bugs Fixed
+## 1.2.0-beta.4 (2026-11-20)
 
-### Other Changes
+### Features Added
+
+- Updated the default API version to `2026-11-01`.
 
 ## 1.2.0-beta.3 (2026-08-31)
 

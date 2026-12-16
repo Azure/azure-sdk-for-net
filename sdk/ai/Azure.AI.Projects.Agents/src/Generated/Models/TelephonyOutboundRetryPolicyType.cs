@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> The retry strategy for an outbound call. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct TelephonyOutboundRetryPolicyType : IEquatable<TelephonyOutboundRetryPolicyType>
+    public readonly partial struct TelephonyOutboundRetryPolicyType : IEquatable<TelephonyOutboundRetryPolicyType>
     {
         private readonly string _value;
         /// <summary> Retry after a fixed interval between attempts. </summary>
@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyOutboundRetryPolicyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyOutboundRetryPolicyType?(string value) => value == null ? null : new TelephonyOutboundRetryPolicyType(value);
+        public static implicit operator TelephonyOutboundRetryPolicyType?(string value) => value == null ? (TelephonyOutboundRetryPolicyType?)null : new TelephonyOutboundRetryPolicyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

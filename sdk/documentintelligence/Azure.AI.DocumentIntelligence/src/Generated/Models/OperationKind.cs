@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.DocumentIntelligence
 {
     /// <summary> Type of operation. </summary>
-    internal readonly partial struct OperationKind : IEquatable<OperationKind>
+    public readonly partial struct OperationKind : IEquatable<OperationKind>
     {
         private readonly string _value;
         /// <summary> Build a new custom document model. </summary>
@@ -78,7 +78,7 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a string to a <see cref="OperationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OperationKind?(string value) => value == null ? null : new OperationKind(value);
+        public static implicit operator OperationKind?(string value) => value == null ? (OperationKind?)null : new OperationKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

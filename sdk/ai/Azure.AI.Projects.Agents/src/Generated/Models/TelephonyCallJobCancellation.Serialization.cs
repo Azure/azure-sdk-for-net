@@ -80,7 +80,7 @@ namespace Azure.AI.Projects.Agents
             writer.WritePropertyName("mode"u8);
             writer.WriteStringValue(Mode);
             writer.WritePropertyName("requested_at"u8);
-            writer.WriteNumberValue(RequestedOn, "U");
+            writer.WriteNumberValue(RequestedAt, "U");
             writer.WritePropertyName("revision"u8);
             writer.WriteNumberValue(Revision);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -127,7 +127,7 @@ namespace Azure.AI.Projects.Agents
             }
             string requestedBy = default;
             string mode = default;
-            DateTimeOffset requestedOn = default;
+            DateTimeOffset requestedAt = default;
             long revision = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -144,7 +144,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("requested_at"u8))
                 {
-                    requestedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    requestedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("revision"u8))
@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TelephonyCallJobCancellation(requestedBy, mode, requestedOn, revision, additionalBinaryDataProperties);
+            return new TelephonyCallJobCancellation(requestedBy, mode, requestedAt, revision, additionalBinaryDataProperties);
         }
     }
 }

@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Scope type of a notification rule. </summary>
-    internal readonly partial struct NotificationScopeType : IEquatable<NotificationScopeType>
+    public readonly partial struct NotificationScopeType : IEquatable<NotificationScopeType>
     {
         private readonly string _value;
         /// <summary> Notification rule is for Tests. </summary>
@@ -46,7 +46,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="NotificationScopeType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NotificationScopeType?(string value) => value == null ? null : new NotificationScopeType(value);
+        public static implicit operator NotificationScopeType?(string value) => value == null ? (NotificationScopeType?)null : new NotificationScopeType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

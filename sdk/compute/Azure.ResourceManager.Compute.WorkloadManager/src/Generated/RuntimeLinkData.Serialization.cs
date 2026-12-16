@@ -18,7 +18,7 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.Compute.WorkloadManager
 {
     /// <summary> A relationship between an orchestrator runtime and an optional execution runtime. </summary>
-    public partial class RuntimeLinkData : TrackedResourceData, IJsonModel<RuntimeLinkData>
+    public partial class RuntimeLinkData : ResourceData, IJsonModel<RuntimeLinkData>
     {
         /// <summary> Initializes a new instance of <see cref="RuntimeLinkData"/> for deserialization. </summary>
         internal RuntimeLinkData()
@@ -101,11 +101,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                 throw new FormatException($"The model {nameof(RuntimeLinkData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(Properties))
-            {
-                writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
-            }
+            writer.WritePropertyName("properties"u8);
+            writer.WriteObjectValue(Properties, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -152,8 +149,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            IDictionary<string, string> tags = default;
-            AzureLocation location = default;
             RuntimeLinkProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -190,38 +185,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                     systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeWorkloadManagerContext.Default);
                     continue;
                 }
-                if (prop.NameEquals("tags"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
-                    {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
-                        {
-                            dictionary.Add(prop0.Name, null);
-                        }
-                        else
-                        {
-                            dictionary.Add(prop0.Name, prop0.Value.GetString());
-                        }
-                    }
-                    tags = dictionary;
-                    continue;
-                }
-                if (prop.NameEquals("location"u8))
-                {
-                    location = new AzureLocation(prop.Value.GetString());
-                    continue;
-                }
                 if (prop.NameEquals("properties"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     properties = RuntimeLinkProperties.DeserializeRuntimeLinkProperties(prop.Value, options);
                     continue;
                 }
@@ -235,8 +200,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 additionalBinaryDataProperties);
         }

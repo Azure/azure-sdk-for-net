@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Communication.Messages
 {
     /// <summary> The type of the communication messages channel. </summary>
-    internal readonly partial struct CommunicationMessagesChannel : IEquatable<CommunicationMessagesChannel>
+    public readonly partial struct CommunicationMessagesChannel : IEquatable<CommunicationMessagesChannel>
     {
         private readonly string _value;
         /// <summary> The WhatsApp communication messages channel type. </summary>
@@ -46,7 +46,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> Converts a string to a <see cref="CommunicationMessagesChannel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommunicationMessagesChannel?(string value) => value == null ? null : new CommunicationMessagesChannel(value);
+        public static implicit operator CommunicationMessagesChannel?(string value) => value == null ? (CommunicationMessagesChannel?)null : new CommunicationMessagesChannel(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

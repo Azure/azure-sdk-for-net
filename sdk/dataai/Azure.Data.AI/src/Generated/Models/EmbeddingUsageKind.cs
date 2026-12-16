@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Data.AI
 {
     /// <summary> The implementation that reported embedding usage. </summary>
-    internal readonly partial struct EmbeddingUsageKind : IEquatable<EmbeddingUsageKind>
+    public readonly partial struct EmbeddingUsageKind : IEquatable<EmbeddingUsageKind>
     {
         private readonly string _value;
         /// <summary> Usage from a multimodal embedding model. </summary>
@@ -46,7 +46,7 @@ namespace Azure.Data.AI
 
         /// <summary> Converts a string to a <see cref="EmbeddingUsageKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EmbeddingUsageKind?(string value) => value == null ? null : new EmbeddingUsageKind(value);
+        public static implicit operator EmbeddingUsageKind?(string value) => value == null ? (EmbeddingUsageKind?)null : new EmbeddingUsageKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

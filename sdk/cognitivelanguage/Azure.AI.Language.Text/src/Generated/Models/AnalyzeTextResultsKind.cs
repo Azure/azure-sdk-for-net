@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.Language.Text
 {
     /// <summary> The kind of the response object returned by the analyze-text task. </summary>
-    internal readonly partial struct AnalyzeTextResultsKind : IEquatable<AnalyzeTextResultsKind>
+    public readonly partial struct AnalyzeTextResultsKind : IEquatable<AnalyzeTextResultsKind>
     {
         private readonly string _value;
         /// <summary> Sentiment analysis results. </summary>
@@ -71,7 +71,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Converts a string to a <see cref="AnalyzeTextResultsKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AnalyzeTextResultsKind?(string value) => value == null ? null : new AnalyzeTextResultsKind(value);
+        public static implicit operator AnalyzeTextResultsKind?(string value) => value == null ? (AnalyzeTextResultsKind?)null : new AnalyzeTextResultsKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

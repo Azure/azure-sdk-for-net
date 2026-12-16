@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> Discriminator for the kind of chat user. </summary>
-    internal readonly partial struct WebPubSubChatUserKind : IEquatable<WebPubSubChatUserKind>
+    public readonly partial struct WebPubSubChatUserKind : IEquatable<WebPubSubChatUserKind>
     {
         private readonly string _value;
         /// <summary> A human end-user. </summary>
@@ -46,7 +46,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Converts a string to a <see cref="WebPubSubChatUserKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WebPubSubChatUserKind?(string value) => value == null ? null : new WebPubSubChatUserKind(value);
+        public static implicit operator WebPubSubChatUserKind?(string value) => value == null ? (WebPubSubChatUserKind?)null : new WebPubSubChatUserKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

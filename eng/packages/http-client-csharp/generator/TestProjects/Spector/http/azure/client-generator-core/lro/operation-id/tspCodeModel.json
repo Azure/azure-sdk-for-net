@@ -1004,7 +1004,7 @@
               }
             },
             "resultPath": "result",
-            "operationId": [
+            "operationIds": [
               {
                 "$id": "66",
                 "kind": "path",
@@ -1014,7 +1014,9 @@
                     "$id": "67",
                     "kind": "property",
                     "name": "operationLocation",
-                    "apiVersions": [],
+                    "apiVersions": [
+                      "2022-12-01-preview"
+                    ],
                     "serializedName": "Operation-Location",
                     "doc": "The location for monitoring the operation state.",
                     "type": {
@@ -1300,7 +1302,7 @@
               }
             },
             "resultPath": "result",
-            "operationId": [
+            "operationIds": [
               {
                 "$id": "84",
                 "kind": "property",
@@ -1617,7 +1619,7 @@
               }
             },
             "resultPath": "result",
-            "operationId": [
+            "operationIds": [
               {
                 "$id": "103",
                 "kind": "path",
@@ -1627,7 +1629,9 @@
                     "$id": "104",
                     "kind": "property",
                     "name": "operationLocation",
-                    "apiVersions": [],
+                    "apiVersions": [
+                      "2022-12-01-preview"
+                    ],
                     "serializedName": "Operation-Location",
                     "doc": "The location for monitoring the operation state.",
                     "type": {

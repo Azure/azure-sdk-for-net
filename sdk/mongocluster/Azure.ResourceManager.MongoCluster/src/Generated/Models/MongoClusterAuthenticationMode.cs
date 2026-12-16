@@ -11,7 +11,7 @@ using Azure.ResourceManager.MongoCluster;
 
 namespace Azure.ResourceManager.MongoCluster.Models
 {
-    /// <summary> The authentication modes supporting on the Mongo cluster. </summary>
+    /// <summary> The authentication modes supporting on the DocumentDB cluster. </summary>
     public readonly partial struct MongoClusterAuthenticationMode : IEquatable<MongoClusterAuthenticationMode>
     {
         private readonly string _value;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
 
         /// <summary> Converts a string to a <see cref="MongoClusterAuthenticationMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MongoClusterAuthenticationMode?(string value) => value == null ? null : new MongoClusterAuthenticationMode(value);
+        public static implicit operator MongoClusterAuthenticationMode?(string value) => value == null ? (MongoClusterAuthenticationMode?)null : new MongoClusterAuthenticationMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

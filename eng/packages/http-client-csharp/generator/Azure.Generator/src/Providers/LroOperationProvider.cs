@@ -89,7 +89,7 @@ namespace Azure.Generator.Providers
 
         private ValueExpression BuildId()
         {
-            var metadata = _method.LongRunningServiceMetadata.OperationId;
+            var metadata = _method.LongRunningServiceMetadata.OperationIds;
             var path = metadata.OfType<InputLroOperationIdPathMetadata>().SingleOrDefault();
             var body = metadata.OfType<InputLroOperationIdPropertyMetadata>().SingleOrDefault();
             string? pollingLinkHeader = null;

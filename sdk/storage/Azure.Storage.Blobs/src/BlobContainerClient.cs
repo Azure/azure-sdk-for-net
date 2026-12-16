@@ -382,12 +382,12 @@ namespace Azure.Storage.Blobs
 
             string audienceScope = string.IsNullOrEmpty(options?.Audience?.ToString()) ? BlobAudience.DefaultAudience.CreateDefaultScope() : options.Audience.Value.CreateDefaultScope();
 
-            SessionProvider sessionProvider = options?.SessionOptions?.SessionProvider
-                ?? new ContainerSessionProvider(blobContainerUri, credential, options);
+            SessionCache sessionCache = options?.SessionOptions?.SessionCache
+                ?? new TokenCredentialSessionCache(blobContainerUri, credential, options);
             _authenticationPolicy = new SessionAuthenticationPolicy(
                 endpoint: blobContainerUri,
                 fallbackAuthPolicy: credential.AsPolicy(audienceScope, options),
-                sessionProvider: sessionProvider,
+                sessionCache: sessionCache,
                 sessionOptions: options?.SessionOptions);
             options ??= new BlobClientOptions();
 
@@ -4862,7 +4862,7 @@ namespace Azure.Storage.Blobs
             builder.BlobContainerName ??= Name;
 
             // Validate that builder is properly set
-            if (!builder.BlobContainerName.Equals(Name, StringComparison.InvariantCulture))
+            if (!builder.BlobContainerName.Equals(Name, StringComparison.Ordinal))
             {
                 throw Errors.SasNamesNotMatching(
                     nameof(builder.BlobContainerName),

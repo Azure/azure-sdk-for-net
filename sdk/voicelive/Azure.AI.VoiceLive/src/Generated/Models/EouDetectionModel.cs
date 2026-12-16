@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.VoiceLive
 {
     /// <summary></summary>
-    internal readonly partial struct EouDetectionModel : IEquatable<EouDetectionModel>
+    public readonly partial struct EouDetectionModel : IEquatable<EouDetectionModel>
     {
         private readonly string _value;
         private const string SemanticDetectionV1Value = "semantic_detection_v1";
@@ -53,7 +53,7 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="EouDetectionModel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EouDetectionModel?(string value) => value == null ? null : new EouDetectionModel(value);
+        public static implicit operator EouDetectionModel?(string value) => value == null ? (EouDetectionModel?)null : new EouDetectionModel(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

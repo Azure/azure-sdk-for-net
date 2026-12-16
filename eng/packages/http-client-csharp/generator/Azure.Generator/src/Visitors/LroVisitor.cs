@@ -33,7 +33,7 @@ namespace Azure.Generator.Visitors
             ClientProvider client,
             ScmMethodProviderCollection? methods)
         {
-            if (serviceMethod is InputLongRunningPagingServiceMethod paging && paging.LongRunningServiceMetadata.OperationId.Count > 0)
+            if (serviceMethod is InputLongRunningPagingServiceMethod paging && paging.LongRunningServiceMetadata.OperationIds.Count > 0)
             {
                 AzureClientGenerator.Instance.Emitter.ReportDiagnostic(
                     "AZLRO001",

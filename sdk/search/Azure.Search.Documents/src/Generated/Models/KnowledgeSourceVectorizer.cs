@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 {
     /// <summary>
     /// Specifies the vectorization method to be used for knowledge source embedding model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeSourceAzureOpenAIVectorizer"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeSourceAzureOpenAIVectorizer"/> and <see cref="KnowledgeSourceOpenAICompatibleVectorizer"/>.
     /// </summary>
     public abstract partial class KnowledgeSourceVectorizer
     {
@@ -37,6 +37,6 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <summary> The name of the kind of vectorization method being configured for use with vector search. </summary>
-        internal VectorSearchVectorizerKind Kind { get; set; }
+        public VectorSearchVectorizerKind Kind { get; internal set; }
     }
 }
