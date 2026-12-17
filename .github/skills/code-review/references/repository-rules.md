@@ -663,6 +663,23 @@ analyzer suppressions: the expected outcome is using the repo-standard central v
 - <a name="packaging-ga-untouched-pins" href="#packaging-ga-untouched-pins">§</a> This is a deliberate exception to reviewing only what the diff touches. The prerelease pin
   will usually be older than the PR and untouched by it; the GA flip is what changed its
   status, so raise it and say that is why
+- <a name="packaging-ga-api-surface" href="#packaging-ga-api-surface">§</a> **A GA flip puts the API added since the last GA release in scope.** When a PR flips a
+  package's `<Version>` to stable, diff the PR's `api/*.cs` listing for the newest target framework
+  that also has a listing at tag `<PackageName>_<ApiCompatVersion>` against that tag listing (for a
+  first GA, take the whole listing), and review every added or changed type and member as if this
+  PR introduced it, including on lines the PR does not touch. Only when no framework has a listing
+  on both sides, diff the two newest listings. When the PR's newest framework has no listing at the
+  tag, also review what its listing declares beyond the PR's listing for the compared framework. A
+  type or member that differs from its counterpart only in framework-dependent metadata, such as
+  `ExtensionMarkerAttribute`, `RequiresDynamicCode`, `DynamicallyAccessedMembers`, or
+  `NotNullWhen`, is unchanged. The released `<PackageName>` `<ApiCompatVersion>` package is the
+  source of truth for that baseline: confirm the tag listing against the package's `lib/<tfm>`
+  assembly for the same framework, and use the package where they differ. Never skip the
+  comparison silently: if neither can be read, name the missing baseline in the review and raise
+  no findings under this rule. Like [untouched prerelease pins](#packaging-ga-untouched-pins), this
+  is a deliberate exception to the [changed-code scope](review-quality.md#scope-changed-code): the
+  GA flip is what makes these names and types permanent. Anchor these findings on the `<Version>`
+  line, name each symbol, and say the GA flip is why it is in scope.
 - <a name="packaging-prerelease-dependencies" href="#packaging-prerelease-dependencies">§</a> **A prerelease dependency in a prerelease library is correct and expected** — `-beta`
   depending on `-beta` is the normal pattern; do not flag it. The violation is only ever a
   *stable* library resolving to a prerelease. That arises two ways: the version flipping to

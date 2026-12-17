@@ -31,6 +31,266 @@ namespace Azure.ResourceManager.NetApp.Mocking
         {
         }
 
+        /// <summary> Gets a collection of NetAppElasticAccounts in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppElasticAccounts and their operations over a NetAppElasticAccountResource. </returns>
+        public virtual NetAppElasticAccountCollection GetNetAppElasticAccounts()
+        {
+            return GetCachedClient(client => new NetAppElasticAccountCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Get the NetApp Elastic Account
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/elasticAccounts/{accountName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ElasticAccounts_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="accountName"> The name of the ElasticAccount. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="accountName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="accountName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NetAppElasticAccountResource>> GetNetAppElasticAccountAsync(string accountName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(accountName, nameof(accountName));
+
+            return await GetNetAppElasticAccounts().GetAsync(accountName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the NetApp Elastic Account
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/elasticAccounts/{accountName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ElasticAccounts_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="accountName"> The name of the ElasticAccount. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="accountName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="accountName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetAppElasticAccountResource> GetNetAppElasticAccount(string accountName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(accountName, nameof(accountName));
+
+            return GetNetAppElasticAccounts().Get(accountName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of NetAppActiveDirectoryConfigs in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppActiveDirectoryConfigs and their operations over a NetAppActiveDirectoryConfigResource. </returns>
+        public virtual NetAppActiveDirectoryConfigCollection GetNetAppActiveDirectoryConfigs()
+        {
+            return GetCachedClient(client => new NetAppActiveDirectoryConfigCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Get the details of the specified active directory configuration
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/activeDirectoryConfigs/{activeDirectoryConfigName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ActiveDirectoryConfigs_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="activeDirectoryConfigName"> The name of the ActiveDirectoryConfig. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="activeDirectoryConfigName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="activeDirectoryConfigName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NetAppActiveDirectoryConfigResource>> GetNetAppActiveDirectoryConfigAsync(string activeDirectoryConfigName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(activeDirectoryConfigName, nameof(activeDirectoryConfigName));
+
+            return await GetNetAppActiveDirectoryConfigs().GetAsync(activeDirectoryConfigName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the details of the specified active directory configuration
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/activeDirectoryConfigs/{activeDirectoryConfigName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ActiveDirectoryConfigs_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="activeDirectoryConfigName"> The name of the ActiveDirectoryConfig. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="activeDirectoryConfigName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="activeDirectoryConfigName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetAppActiveDirectoryConfigResource> GetNetAppActiveDirectoryConfig(string activeDirectoryConfigName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(activeDirectoryConfigName, nameof(activeDirectoryConfigName));
+
+            return GetNetAppActiveDirectoryConfigs().Get(activeDirectoryConfigName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of NetAppExternalClusters in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppExternalClusters and their operations over a NetAppExternalClusterResource. </returns>
+        public virtual NetAppExternalClusterCollection GetNetAppExternalClusters()
+        {
+            return GetCachedClient(client => new NetAppExternalClusterCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Get the External Cluster
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalClusters/{externalClusterName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalClusters_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalClusterName"> The name of the ExternalCluster. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalClusterName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalClusterName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NetAppExternalClusterResource>> GetNetAppExternalClusterAsync(string externalClusterName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalClusterName, nameof(externalClusterName));
+
+            return await GetNetAppExternalClusters().GetAsync(externalClusterName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the External Cluster
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalClusters/{externalClusterName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalClusters_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalClusterName"> The name of the ExternalCluster. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalClusterName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalClusterName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetAppExternalClusterResource> GetNetAppExternalCluster(string externalClusterName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalClusterName, nameof(externalClusterName));
+
+            return GetNetAppExternalClusters().Get(externalClusterName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of NetAppExternalCacheConnections in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppExternalCacheConnections and their operations over a NetAppExternalCacheConnectionResource. </returns>
+        public virtual NetAppExternalCacheConnectionCollection GetNetAppExternalCacheConnections()
+        {
+            return GetCachedClient(client => new NetAppExternalCacheConnectionCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Get the External Cache Connection
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalCacheConnections/{externalCacheConnectionName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalCacheConnections_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalCacheConnectionName"> The name of the ExternalCacheConnection. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalCacheConnectionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalCacheConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NetAppExternalCacheConnectionResource>> GetNetAppExternalCacheConnectionAsync(string externalCacheConnectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalCacheConnectionName, nameof(externalCacheConnectionName));
+
+            return await GetNetAppExternalCacheConnections().GetAsync(externalCacheConnectionName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get the External Cache Connection
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalCacheConnections/{externalCacheConnectionName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ExternalCacheConnections_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="externalCacheConnectionName"> The name of the ExternalCacheConnection. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="externalCacheConnectionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="externalCacheConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnection(string externalCacheConnectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(externalCacheConnectionName, nameof(externalCacheConnectionName));
+
+            return GetNetAppExternalCacheConnections().Get(externalCacheConnectionName, cancellationToken);
+        }
+
         /// <summary> Gets a collection of NetAppAccounts in the <see cref="ResourceGroupResource"/>. </summary>
         /// <returns> An object representing collection of NetAppAccounts and their operations over a NetAppAccountResource. </returns>
         public virtual NetAppAccountCollection GetNetAppAccounts()
@@ -51,7 +311,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -80,7 +340,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
