@@ -11,11 +11,13 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary></summary>
+    /// <summary> The policy override setting for a community. </summary>
     public readonly partial struct CommunityPropertiesPolicyOverride : IEquatable<CommunityPropertiesPolicyOverride>
     {
         private readonly string _value;
+        /// <summary> Apply enclave-specific policies. </summary>
         private const string EnclaveValue = "Enclave";
+        /// <summary> Do not apply a policy override. </summary>
         private const string NoneValue = "None";
 
         /// <summary> Initializes a new instance of <see cref="CommunityPropertiesPolicyOverride"/>. </summary>
@@ -28,10 +30,10 @@ namespace Azure.ResourceManager.Enclave.Models
             _value = value;
         }
 
-        /// <summary> Gets the Enclave. </summary>
+        /// <summary> Apply enclave-specific policies. </summary>
         public static CommunityPropertiesPolicyOverride Enclave { get; } = new CommunityPropertiesPolicyOverride(EnclaveValue);
 
-        /// <summary> Gets the None. </summary>
+        /// <summary> Do not apply a policy override. </summary>
         public static CommunityPropertiesPolicyOverride None { get; } = new CommunityPropertiesPolicyOverride(NoneValue);
 
         /// <summary> Determines if two <see cref="CommunityPropertiesPolicyOverride"/> values are the same. </summary>
