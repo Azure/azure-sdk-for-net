@@ -331,14 +331,14 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <summary>
-        /// [Protocol Method] Returns the evaluation rules configured for the project, optionally filtered by action type, agent name, or enabled state.
+        /// [Protocol Method] Returns the evaluation rules configured for the project, including scheduled trace and dataset evaluations, optionally filtered by action type, agent name, or enabled state.
         /// <list type="bullet">
         /// <item>
         /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="actionType"> Filter by the type of evaluation rule. </param>
+        /// <param name="actionType"> Filter by action type. When omitted, rules of all action types are returned. </param>
         /// <param name="agentName"> Filter by the agent name. </param>
         /// <param name="enabled"> Filter by the enabled status. </param>
         /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
@@ -366,14 +366,14 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <summary>
-        /// [Protocol Method] Returns the evaluation rules configured for the project, optionally filtered by action type, agent name, or enabled state.
+        /// [Protocol Method] Returns the evaluation rules configured for the project, including scheduled trace and dataset evaluations, optionally filtered by action type, agent name, or enabled state.
         /// <list type="bullet">
         /// <item>
         /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="actionType"> Filter by the type of evaluation rule. </param>
+        /// <param name="actionType"> Filter by action type. When omitted, rules of all action types are returned. </param>
         /// <param name="agentName"> Filter by the agent name. </param>
         /// <param name="enabled"> Filter by the enabled status. </param>
         /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
@@ -400,8 +400,8 @@ namespace Azure.AI.Projects.Evaluation
             }
         }
 
-        /// <summary> Returns the evaluation rules configured for the project, optionally filtered by action type, agent name, or enabled state. </summary>
-        /// <param name="actionType"> Filter by the type of evaluation rule. </param>
+        /// <summary> Returns the evaluation rules configured for the project, including scheduled trace and dataset evaluations, optionally filtered by action type, agent name, or enabled state. </summary>
+        /// <param name="actionType"> Filter by action type. When omitted, rules of all action types are returned. </param>
         /// <param name="agentName"> Filter by the agent name. </param>
         /// <param name="enabled"> Filter by the enabled status. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
@@ -417,8 +417,8 @@ namespace Azure.AI.Projects.Evaluation
                 cancellationToken.ToRequestOptions());
         }
 
-        /// <summary> Returns the evaluation rules configured for the project, optionally filtered by action type, agent name, or enabled state. </summary>
-        /// <param name="actionType"> Filter by the type of evaluation rule. </param>
+        /// <summary> Returns the evaluation rules configured for the project, including scheduled trace and dataset evaluations, optionally filtered by action type, agent name, or enabled state. </summary>
+        /// <param name="actionType"> Filter by action type. When omitted, rules of all action types are returned. </param>
         /// <param name="agentName"> Filter by the agent name. </param>
         /// <param name="enabled"> Filter by the enabled status. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>

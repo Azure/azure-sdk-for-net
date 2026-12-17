@@ -3,6 +3,7 @@
 
 using System;
 using System.Buffers;
+using System.ClientModel.Primitives;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -30,6 +31,7 @@ namespace Azure.Storage.Blobs
     [CodeGenSuppress("Pipeline", typeof(HttpPipeline))]
     [CodeGenSuppress("_endpoint", typeof(Uri))]
     [CodeGenSuppress("_version", typeof(string))]
+    [CodeGenSuppress("__modelReaderWriterOptions", typeof(ModelReaderWriterOptions))]
     [CodeGenSuppress("_tokenCredential", typeof(TokenCredential))]
     [CodeGenSuppress("_cachedServiceRestClient", typeof(ServiceRestClient))]
     [CodeGenSuppress("_cachedContainerRestClient", typeof(ContainerRestClient))]

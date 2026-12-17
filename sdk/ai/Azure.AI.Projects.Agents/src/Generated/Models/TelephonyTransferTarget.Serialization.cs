@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
             }
             string name = default;
             string description = default;
-            TelephonyTransferDestination destination = default;
+            TelephonyAddress destination = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -141,7 +141,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = options.ShouldReadThroughProxy<TelephonyTransferDestination>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyTransferDestination>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyTransferDestination.DeserializeTelephonyTransferDestination(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

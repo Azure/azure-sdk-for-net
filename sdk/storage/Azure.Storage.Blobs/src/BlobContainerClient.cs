@@ -64,6 +64,8 @@ namespace Azure.Storage.Blobs
         /// </summary>
         private readonly BlobClientConfiguration _clientConfiguration;
 
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
+
         /// <summary>
         /// <see cref="BlobClientConfiguration"/>.
         /// </summary>
@@ -498,6 +500,7 @@ namespace Azure.Storage.Blobs
             return new ContainerRestClient(
                 clientDiagnostics: _clientConfiguration.ClientDiagnostics,
                 pipeline: _clientConfiguration.Pipeline,
+                modelReaderWriterOptions: _modelReaderWriterOptions,
                 endpoint: containerUri,
                 version: _clientConfiguration.Version.ToVersionString());
         }

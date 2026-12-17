@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -32,6 +33,8 @@ namespace Azure.Storage.Blobs.Specialized
         /// The blob's primary <see cref="Uri"/> endpoint.
         /// </summary>
         private protected readonly Uri _uri;
+
+        private protected readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
 
         /// <summary>
         /// Gets the blob's primary <see cref="Uri"/> endpoint.
@@ -490,6 +493,7 @@ namespace Azure.Storage.Blobs.Specialized
             return new BlobRestClient(
                 clientDiagnostics: _clientConfiguration.ClientDiagnostics,
                 pipeline: _clientConfiguration.Pipeline,
+                modelReaderWriterOptions: _modelReaderWriterOptions,
                 endpoint: blobUri,
                 version: _clientConfiguration.Version.ToVersionString());
         }

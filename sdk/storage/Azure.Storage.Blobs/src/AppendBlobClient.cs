@@ -267,6 +267,7 @@ namespace Azure.Storage.Blobs.Specialized
             return new AppendBlobRestClient(
                 clientDiagnostics: _clientConfiguration.ClientDiagnostics,
                 pipeline: _clientConfiguration.Pipeline,
+                modelReaderWriterOptions: _modelReaderWriterOptions,
                 endpoint: blobUri,
                 version: _clientConfiguration.Version.ToVersionString());
         }

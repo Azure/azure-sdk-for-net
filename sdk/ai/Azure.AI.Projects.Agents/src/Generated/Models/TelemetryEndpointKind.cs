@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
     {
         private readonly string _value;
         /// <summary> OpenTelemetry Protocol (OTLP) endpoint. </summary>
-        private const string OTLPValue = "OTLP";
+        private const string OtlpValue = "OTLP";
 
         /// <summary> Initializes a new instance of <see cref="TelemetryEndpointKind"/>. </summary>
         /// <param name="value"> The value. </param>

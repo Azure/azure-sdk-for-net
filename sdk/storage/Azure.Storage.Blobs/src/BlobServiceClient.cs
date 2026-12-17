@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
@@ -54,6 +55,8 @@ namespace Azure.Storage.Blobs
         private readonly HttpPipelinePolicy _authenticationPolicy;
 
         internal virtual HttpPipelinePolicy AuthenticationPolicy => _authenticationPolicy;
+
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
 
         /// <summary>
         /// The <see cref="ClientSideEncryptionOptions"/> to be used when sending/receiving requests.
@@ -624,6 +627,7 @@ namespace Azure.Storage.Blobs
             => new ServiceRestClient(
                 clientDiagnostics: _clientConfiguration.ClientDiagnostics,
                 pipeline: _clientConfiguration.Pipeline,
+                modelReaderWriterOptions: _modelReaderWriterOptions,
                 endpoint: uri,
                 version: _clientConfiguration.Version.ToVersionString());
         #endregion ctors
