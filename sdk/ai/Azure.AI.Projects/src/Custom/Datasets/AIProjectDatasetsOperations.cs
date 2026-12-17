@@ -37,7 +37,6 @@ namespace Azure.AI.Projects
         {
             if (!File.Exists(filePath))
             {
-                Console.WriteLine($"File path: {filePath}");
                 throw new ArgumentException($"The provided file does not exist: {filePath}.");
             }
 
@@ -68,14 +67,12 @@ namespace Azure.AI.Projects
         {
             if (!Directory.Exists(folderPath))
             {
-                Console.WriteLine($"File path: {folderPath}");
                 throw new ArgumentException($"The provided folder does not exist: {folderPath}");
             }
 
             var (containerClient, outputVersion) = CreateDatasetAndGetContainerClient(name, version, connectionName);
 
             var filesUploaded = false;
-            BlobClient? blobClient = null;
             foreach (var filePath in Directory.EnumerateFiles(folderPath, "*", SearchOption.AllDirectories))
             {
                 string fileName = Path.GetFileName(filePath);
@@ -85,7 +82,8 @@ namespace Azure.AI.Projects
                 }
                 using (FileStream fileStream = File.OpenRead(filePath))
                 {
-                    blobClient = containerClient.GetBlobClient(fileName);
+                    // Keep the folder structure, so files with the same name in different subfolders don't collide.
+                    BlobClient blobClient = containerClient.GetBlobClient(GetBlobName(folderPath, filePath));
                     blobClient.Upload(fileStream);
                     filesUploaded = true;
                 }
@@ -96,7 +94,8 @@ namespace Azure.AI.Projects
                 throw new ArgumentException("The provided folder is empty.");
             }
 
-            var uriBuilder = new UriBuilder(blobClient!.Uri) { Query = "" };
+            // A folder dataset references the container that holds the uploaded files, not one of the files.
+            var uriBuilder = new UriBuilder(containerClient.Uri) { Query = "" };
             Uri dataUri = uriBuilder.Uri;
 
             FolderDataset folderDataset = new FolderDataset(dataUri: dataUri);
@@ -143,14 +142,12 @@ namespace Azure.AI.Projects
         {
             if (!Directory.Exists(folderPath))
             {
-                Console.WriteLine($"File path: {folderPath}");
                 throw new ArgumentException($"The provided folder does not exist: {folderPath}");
             }
 
             var (containerClient, outputVersion) = await CreateDatasetAndGetContainerClientAsync(name, version, connectionName).ConfigureAwait(false);
 
             var filesUploaded = false;
-            BlobClient? blobClient = null;
             foreach (var filePath in Directory.EnumerateFiles(folderPath, "*", SearchOption.AllDirectories))
             {
                 string fileName = Path.GetFileName(filePath);
@@ -160,7 +157,8 @@ namespace Azure.AI.Projects
                 }
                 using (FileStream fileStream = File.OpenRead(filePath))
                 {
-                    blobClient = containerClient.GetBlobClient(fileName);
+                    // Keep the folder structure, so files with the same name in different subfolders don't collide.
+                    BlobClient blobClient = containerClient.GetBlobClient(GetBlobName(folderPath, filePath));
                     await blobClient.UploadAsync(fileStream).ConfigureAwait(false);
                     filesUploaded = true;
                 }
@@ -171,7 +169,8 @@ namespace Azure.AI.Projects
                 throw new ArgumentException("The provided folder is empty.");
             }
 
-            var uriBuilder = new UriBuilder(blobClient!.Uri) { Query = "" };
+            // A folder dataset references the container that holds the uploaded files, not one of the files.
+            var uriBuilder = new UriBuilder(containerClient.Uri) { Query = "" };
             Uri dataUri = uriBuilder.Uri;
 
             FolderDataset folderDataset = new FolderDataset(dataUri: dataUri);
@@ -179,6 +178,16 @@ namespace Azure.AI.Projects
             ClientResult result = await CreateOrUpdateAsync(name, outputVersion, content).ConfigureAwait(false);
 
             return ClientResult.FromValue((FolderDataset)result, result.GetRawResponse());
+        }
+
+        /// <summary>
+        /// Gets the blob name for a file in an uploaded folder: its path relative to the folder, with "/" separators.
+        /// </summary>
+        private static string GetBlobName(string folderPath, string filePath)
+        {
+            string root = Path.GetFullPath(folderPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string relativePath = Path.GetFullPath(filePath).Substring(root.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            return relativePath.Replace(Path.DirectorySeparatorChar, '/');
         }
 
         /// <summary>
