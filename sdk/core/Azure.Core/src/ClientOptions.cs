@@ -154,8 +154,10 @@ namespace Azure.Core
         /// constructed; clients that don't call it, such as clients generated before it was added, ignore the proxies. See
         /// <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/> for how proxies are matched to models.
         /// Add proxies before constructing a client with these options; clients that were already constructed don't use
-        /// proxies added afterward. Proxies added to <see cref="Default"/> are copied into options created afterward, like
-        /// policies, except options created from an <see cref="IConfigurationSection"/>, which don't copy <see cref="Default"/>.
+        /// proxies added afterward. Proxies added to <see cref="Default"/> are copied into options created afterward,
+        /// except options created from an <see cref="IConfigurationSection"/>, which don't copy <see cref="Default"/>. The
+        /// copied proxies come first, so for the same model type they're consulted before the proxies added to these
+        /// options, and a copied proxy that handles a model takes precedence over them.
         /// </remarks>
         /// <typeparam name="T">The model type the proxy handles.</typeparam>
         /// <param name="proxy">The proxy to add.</param>

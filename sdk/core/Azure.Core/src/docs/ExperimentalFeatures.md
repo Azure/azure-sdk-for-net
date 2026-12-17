@@ -64,7 +64,7 @@ Or in your project file:
 
 ### Description
 
-Model proxies are an experimental feature for reading and writing a model in place of the model's own serialization. Add a proxy derived from `System.ClientModel.Primitives.PersistableModelProxy<T>` to a client's options with `ClientOptions.AddProxy`. Clients apply them by calling `ClientOptions.TryCreateModelReaderWriterOptions` when they're constructed; clients that don't call it ignore the proxies. These APIs mirror the same methods on `System.ClientModel.Primitives.ClientPipelineOptions` and are subject to change or removal in future updates.
+Model proxies are an experimental feature for reading and writing a model in place of the model's own serialization. Add a proxy derived from `System.ClientModel.Primitives.PersistableModelProxy<T>` to a client's options with `ClientOptions.AddProxy`. Clients apply them by calling `ClientOptions.TryCreateModelReaderWriterOptions` when they're constructed; clients that don't call it ignore the proxies. Add proxies before constructing a client: unlike `ClientPipelineOptions`, `ClientOptions` can't be frozen, so `AddProxy` doesn't throw afterward, but clients that were already constructed don't use the new proxy. Proxies added to `ClientOptions.Default` are copied into options created afterward, ahead of their own proxies, except options created from an `IConfigurationSection`. These APIs mirror the same methods on `System.ClientModel.Primitives.ClientPipelineOptions` and are subject to change or removal in future updates.
 
 ### Affected APIs
 

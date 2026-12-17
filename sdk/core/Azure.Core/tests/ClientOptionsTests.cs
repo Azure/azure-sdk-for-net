@@ -9,6 +9,7 @@ using System.Text.Json;
 using Azure.Core.Pipeline;
 using Azure.Core.Samples;
 using Azure.Core.TestFramework;
+using Microsoft.Extensions.Configuration;
 using NUnit.Framework;
 
 namespace Azure.Core.Tests
@@ -91,6 +92,37 @@ namespace Azure.Core.Tests
 
             // Proxies added to the copy don't flow back to ClientOptions.Default.
             Assert.AreEqual("b", WriteName("b", CreateModelReaderWriterOptions(new TestClientOptions())));
+        }
+
+        [Test]
+        public void AddProxy_OnDefault_TakesPrecedenceForTheSameModel()
+        {
+            ClientOptions.Default.AddProxy(new LabelProxy("default"));
+            var options = new TestClientOptions();
+            options.AddProxy(new LabelProxy("options"));
+
+            // Proxies copied from ClientOptions.Default come first, so they handle the model before the options' own proxy.
+            ModelReaderWriterOptions modelOptions = CreateModelReaderWriterOptions(options);
+            TestJsonModel read = ModelReaderWriter.Read<TestJsonModel>(BinaryData.FromString("{\"name\":\"payload\",\"value\":1}"), modelOptions)!;
+
+            Assert.AreEqual("default:a", WriteName("a", modelOptions));
+            Assert.AreEqual("default", read.Name);
+        }
+
+        [Test]
+        public void AddProxy_OnDefault_IsNotCopiedIntoOptionsCreatedFromConfiguration()
+        {
+            // Options created from an IConfigurationSection don't copy anything from ClientOptions.Default, including proxies.
+            ClientOptions.Default.AddProxy(new LabelProxy("default"));
+            IConfigurationSection section = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string> { { "TestClient:Retry:MaxRetries", "5" } })
+                .Build()
+                .GetSection("TestClient");
+
+            var options = new ConfigurationClientOptions(section);
+
+            Assert.AreEqual(5, options.Retry.MaxRetries);
+            Assert.IsFalse(options.TryCreateModelReaderWriterOptions("W", out _));
         }
 
         // Builds the options a client uses to read and write models from the proxies added to its client options.
@@ -366,6 +398,13 @@ namespace Azure.Core.Tests
 
         private class TestClientOptions : ClientOptions
         {
+        }
+
+        private class ConfigurationClientOptions : ClientOptions
+        {
+            public ConfigurationClientOptions(IConfigurationSection section) : base(section, null)
+            {
+            }
         }
 
 #pragma warning disable SCME0007 // Model proxies are experimental
