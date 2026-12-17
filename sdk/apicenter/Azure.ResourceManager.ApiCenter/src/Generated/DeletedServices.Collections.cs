@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    DeletedServiceListResult result = DeletedServiceListResult.FromResponse(response);
+                    ApiCenterDeletedServiceListResult result = ApiCenterDeletedServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterDeletedServiceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    DeletedServiceListResult result = DeletedServiceListResult.FromResponse(response);
+                    ApiCenterDeletedServiceListResult result = ApiCenterDeletedServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterDeletedServiceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    DeletedServiceListResult result = DeletedServiceListResult.FromResponse(response);
+                    ApiCenterDeletedServiceListResult result = ApiCenterDeletedServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterDeletedServiceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    DeletedServiceListResult result = DeletedServiceListResult.FromResponse(response);
+                    ApiCenterDeletedServiceListResult result = ApiCenterDeletedServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterDeletedServiceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
