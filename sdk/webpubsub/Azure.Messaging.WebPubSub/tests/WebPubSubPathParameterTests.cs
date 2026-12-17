@@ -17,6 +17,42 @@ namespace Azure.Messaging.WebPubSub.Tests
             public override Request CreateRequest() => throw new AssertionException("A request was created.");
         }
 
+        [TestCase(null, typeof(ArgumentNullException))]
+        [TestCase("", typeof(ArgumentException))]
+        public void RejectsMissingHub(string hub, Type exceptionType)
+        {
+            var error = (ArgumentException)Assert.Throws(exceptionType, () =>
+                new WebPubSubServiceClient(new Uri("https://example.test"), hub, new AzureKeyCredential("test-key")));
+            Assert.AreEqual("hub", error.ParamName);
+        }
+
+        [TestCase(null, typeof(ArgumentNullException))]
+        [TestCase("", typeof(ArgumentException))]
+        public void RejectsMissingPathParametersBeforeCreatingRequest(string value, Type exceptionType)
+        {
+            var options = new WebPubSubServiceClientOptions { Transport = new NoRequestTransport() };
+            var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new AzureKeyCredential("test-key"), options);
+
+            void Check(string name, TestDelegate sync, AsyncTestDelegate asyncCall)
+            {
+                Assert.AreEqual(name, ((ArgumentException)Assert.Throws(exceptionType, sync)).ParamName);
+                Assert.AreEqual(name, ((ArgumentException)Assert.ThrowsAsync(exceptionType, asyncCall)).ParamName);
+            }
+
+            Check("group", () => client.AddUserToGroup(value, "user"), () => client.AddUserToGroupAsync(value, "user"));
+            Check("userId", () => client.AddUserToGroup("group", value), () => client.AddUserToGroupAsync("group", value));
+            Check("group", () => client.RemoveUserFromGroup(value, "user"), () => client.RemoveUserFromGroupAsync(value, "user"));
+            Check("userId", () => client.RemoveUserFromGroup("group", value), () => client.RemoveUserFromGroupAsync("group", value));
+            Check("group", () => client.SendToGroup(value, "message"), () => client.SendToGroupAsync(value, "message"));
+            Check("userId", () => client.SendToUser(value, "message"), () => client.SendToUserAsync(value, "message"));
+            Check("group",
+                () => client.SendToGroup(value, RequestContent.Create("message"), ContentType.TextPlain, null, (RequestContext)null),
+                () => client.SendToGroupAsync(value, RequestContent.Create("message"), ContentType.TextPlain, null, (RequestContext)null));
+            Check("userId",
+                () => client.SendToUser(value, RequestContent.Create("message"), ContentType.TextPlain, (RequestContext)null),
+                () => client.SendToUserAsync(value, RequestContent.Create("message"), ContentType.TextPlain, (RequestContext)null));
+        }
+
         [TestCase("")]
         [TestCase(".")]
         [TestCase("..")]

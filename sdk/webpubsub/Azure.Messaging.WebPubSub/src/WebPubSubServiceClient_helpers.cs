@@ -22,6 +22,7 @@ namespace Azure.Messaging.WebPubSub
 
         private static void ValidatePathParameter(string value, string paramName)
         {
+            Argument.AssertNotNullOrEmpty(value, paramName);
             if (value == "." || value == "..")
             {
                 throw new ArgumentException("Path parameters cannot be '.' or '..'.", paramName);
