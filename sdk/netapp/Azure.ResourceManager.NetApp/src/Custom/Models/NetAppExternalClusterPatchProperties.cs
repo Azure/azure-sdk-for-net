@@ -7,8 +7,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    // NetAppExternalClusterUpdateProperties is generated from Azure.ResourceManager.Foundations.ResourceUpdateModel
-    // rather than an addressable TypeSpec model; rename it to match the sibling *PatchProperties convention.
+    // Keep the existing SDK name when the generated update wrapper gains the NetApp prefix.
     [CodeGenType("NetAppExternalClusterUpdateProperties")]
     public partial class NetAppExternalClusterPatchProperties { }
 }

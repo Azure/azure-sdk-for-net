@@ -5,7 +5,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.SecretsStoreExtension.Models
 {
-    // Preserve the public model name shipped in beta.3.
+    // Keep existing tests and retained samples valid when the generated model name changes.
     [CodeGenType("KeyVaultSecretProviderClassUpdateProperties")]
     public partial class AzureKeyVaultSecretProviderClassUpdateProperties { }
 }

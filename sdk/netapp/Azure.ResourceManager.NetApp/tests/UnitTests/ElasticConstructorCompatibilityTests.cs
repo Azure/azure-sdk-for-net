@@ -132,6 +132,18 @@ namespace Azure.ResourceManager.NetApp.Tests
         }
 
         [Test]
+        public void AccountPatchEncryptionCompatibilityPropertySerializes()
+        {
+            var encryption = new ElasticEncryption(keySource: NetAppKeySource.MicrosoftNetApp);
+            var patch = new NetAppElasticAccountPatch(elasticAccountUpdateEncryption: encryption);
+
+            Assert.That(patch.ElasticAccountUpdateEncryption, Is.SameAs(encryption));
+            patch.ElasticAccountUpdateEncryption = encryption;
+            using JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W"), AzureResourceManagerNetAppContext.Default));
+            Assert.That(doc.RootElement.GetProperty("properties").GetProperty("encryption").GetProperty("keySource").GetString(), Is.EqualTo(NetAppKeySource.MicrosoftNetApp.ToString()));
+        }
+
+        [Test]
         public void AccountPatchFactoryPreservesEncryptionAndWirePayload()
         {
             var encryption = new ElasticEncryption(keySource: NetAppKeySource.MicrosoftNetApp);

@@ -23,6 +23,7 @@ namespace Azure.ResourceManager.NetApp.Models
     // compatibility overload with float? customThroughputMibps. Keep this one shim using
     // positional dispatch to target the generated primary overload unambiguously.
     [CodeGenSuppress("CapacityPoolData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(ETag?), typeof(Guid?), typeof(long), typeof(NetAppFileServiceLevel), typeof(string), typeof(float?), typeof(float?), typeof(CapacityPoolQosType?), typeof(bool?), typeof(CapacityPoolEncryptionType?))]
+    // The generated factory drops the encryption argument when the update wrapper is renamed.
     [CodeGenSuppress("NetAppElasticAccountPatch", typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>), typeof(ElasticEncryption))]
     public static partial class ArmNetAppModelFactory
     {
