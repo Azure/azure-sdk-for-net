@@ -14,7 +14,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Trigger.Model
     /// Response for connect event.
     /// </summary>
     [DataContract]
-    public class SocketIOConnectResponse: SocketIOEventHandlerResponse
+    public class SocketIOConnectResponse : SocketIOEventHandlerResponse
     {
         /// <summary>
         /// Construct an successful response.

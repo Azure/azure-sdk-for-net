@@ -10,6 +10,7 @@
 
 ### Other Changes
 
+- Updated `Microsoft.AspNetCore.WebUtilities` dependency to 2.3.14.
 - Updated `System.IdentityModel.Tokens.Jwt` dependency to 8.14.0
 - Updated `Microsoft.IdentityModel.Tokens` dependency to 8.14.0
 - Updated `Microsoft.IdentityModel.Protocols.OpenIdConnect` dependency to 8.14.0
