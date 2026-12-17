@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects
 {
     /// <summary> The credential type used by the connection. </summary>
-    internal readonly partial struct CredentialType : IEquatable<CredentialType>
+    public readonly partial struct CredentialType : IEquatable<CredentialType>
     {
         private readonly string _value;
         /// <summary> API Key credential. </summary>
@@ -39,9 +39,6 @@ namespace Azure.AI.Projects
 
         /// <summary> Entra ID credential (formerly known as AAD). </summary>
         public static CredentialType EntraId { get; } = new CredentialType(EntraIdValue);
-
-        /// <summary> Shared Access Signature (SAS) credential. </summary>
-        public static CredentialType SAS { get; } = new CredentialType(SASValue);
 
         /// <summary> Custom credential. </summary>
         public static CredentialType Custom { get; } = new CredentialType(CustomValue);

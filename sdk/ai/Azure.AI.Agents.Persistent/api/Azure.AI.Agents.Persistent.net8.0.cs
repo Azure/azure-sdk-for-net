@@ -1807,6 +1807,7 @@ namespace Azure.AI.Agents.Persistent
     public abstract partial class OpenApiAuthDetails : System.ClientModel.Primitives.IJsonModel<Azure.AI.Agents.Persistent.OpenApiAuthDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.OpenApiAuthDetails>
     {
         protected OpenApiAuthDetails() { }
+        public Azure.AI.Agents.Persistent.OpenApiAuthType Type { get { throw null; } }
         protected virtual Azure.AI.Agents.Persistent.OpenApiAuthDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Agents.Persistent.OpenApiAuthDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1816,6 +1817,24 @@ namespace Azure.AI.Agents.Persistent
         Azure.AI.Agents.Persistent.OpenApiAuthDetails System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.OpenApiAuthDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.OpenApiAuthDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.OpenApiAuthDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct OpenApiAuthType : System.IEquatable<Azure.AI.Agents.Persistent.OpenApiAuthType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public OpenApiAuthType(string value) { throw null; }
+        public static Azure.AI.Agents.Persistent.OpenApiAuthType Anonymous { get { throw null; } }
+        public static Azure.AI.Agents.Persistent.OpenApiAuthType Connection { get { throw null; } }
+        public static Azure.AI.Agents.Persistent.OpenApiAuthType ManagedIdentity { get { throw null; } }
+        public bool Equals(Azure.AI.Agents.Persistent.OpenApiAuthType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Agents.Persistent.OpenApiAuthType left, Azure.AI.Agents.Persistent.OpenApiAuthType right) { throw null; }
+        public static implicit operator Azure.AI.Agents.Persistent.OpenApiAuthType (string value) { throw null; }
+        public static implicit operator Azure.AI.Agents.Persistent.OpenApiAuthType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Agents.Persistent.OpenApiAuthType left, Azure.AI.Agents.Persistent.OpenApiAuthType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class OpenApiConnectionAuthDetails : Azure.AI.Agents.Persistent.OpenApiAuthDetails, System.ClientModel.Primitives.IJsonModel<Azure.AI.Agents.Persistent.OpenApiConnectionAuthDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.OpenApiConnectionAuthDetails>
     {
@@ -3348,6 +3367,7 @@ namespace Azure.AI.Agents.Persistent
     public abstract partial class RunStepDetails : System.ClientModel.Primitives.IJsonModel<Azure.AI.Agents.Persistent.RunStepDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.RunStepDetails>
     {
         protected RunStepDetails() { }
+        public Azure.AI.Agents.Persistent.RunStepType Type { get { throw null; } }
         protected virtual Azure.AI.Agents.Persistent.RunStepDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Agents.Persistent.RunStepDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4277,6 +4297,7 @@ namespace Azure.AI.Agents.Persistent
     public abstract partial class VectorStoreChunkingStrategyResponse : System.ClientModel.Primitives.IJsonModel<Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse>
     {
         protected VectorStoreChunkingStrategyResponse() { }
+        public Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType Type { get { throw null; } }
         protected virtual Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4286,6 +4307,23 @@ namespace Azure.AI.Agents.Persistent
         Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponse>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VectorStoreChunkingStrategyResponseType : System.IEquatable<Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VectorStoreChunkingStrategyResponseType(string value) { throw null; }
+        public static Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType Other { get { throw null; } }
+        public static Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType Static { get { throw null; } }
+        public bool Equals(Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType left, Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType right) { throw null; }
+        public static implicit operator Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType (string value) { throw null; }
+        public static implicit operator Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType left, Azure.AI.Agents.Persistent.VectorStoreChunkingStrategyResponseType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class VectorStoreConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.AI.Agents.Persistent.VectorStoreConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Agents.Persistent.VectorStoreConfiguration>
     {

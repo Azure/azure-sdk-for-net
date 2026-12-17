@@ -2,8 +2,10 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Net;
+using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.NetApp.Models;
@@ -195,6 +197,53 @@ namespace Azure.ResourceManager.NetApp.Tests
             Assert.That(monthly.Minute, Is.EqualTo(30));
             Assert.That(policy.PolicyStatus, Is.EqualTo(new ElasticSnapshotPolicyStatus("Enabled")));
             Assert.That(policy.ProvisioningState, Is.EqualTo(new NetAppProvisioningState("Succeeded")));
+        }
+
+        [TestCase(null, null)]
+        [TestCase("https://example.vault.azure.net", null)]
+        [TestCase(null, "secret")]
+        [TestCase("https://example.vault.azure.net", "secret")]
+        public void SecretPasswordKeyVaultConstructorPreservesNullableArguments(string keyVaultUri, string secretName)
+        {
+            Uri uri = keyVaultUri is null ? null : new Uri(keyVaultUri);
+
+            var properties = new NetAppSecretPasswordKeyVaultPatchProperties(uri, secretName);
+
+            Assert.That(properties.KeyVaultUri, Is.EqualTo(uri));
+            Assert.That(properties.SecretName, Is.EqualTo(secretName));
+
+            BinaryData serialized = ModelReaderWriter.Write(properties, new ModelReaderWriterOptions("W"), AzureResourceManagerNetAppContext.Default);
+            using (JsonDocument document = JsonDocument.Parse(serialized))
+            {
+                JsonElement keyVaultUriElement = document.RootElement.GetProperty("keyVaultUri");
+                JsonElement secretNameElement = document.RootElement.GetProperty("secretName");
+
+                if (uri is null)
+                {
+                    Assert.That(keyVaultUriElement.ValueKind, Is.EqualTo(JsonValueKind.Null));
+                }
+                else
+                {
+                    Assert.That(keyVaultUriElement.GetString(), Is.EqualTo(uri.AbsoluteUri));
+                }
+
+                if (secretName is null)
+                {
+                    Assert.That(secretNameElement.ValueKind, Is.EqualTo(JsonValueKind.Null));
+                }
+                else
+                {
+                    Assert.That(secretNameElement.GetString(), Is.EqualTo(secretName));
+                }
+            }
+
+            NetAppSecretPasswordKeyVaultPatchProperties roundTripped = ModelReaderWriter.Read<NetAppSecretPasswordKeyVaultPatchProperties>(
+                serialized,
+                new ModelReaderWriterOptions("W"),
+                AzureResourceManagerNetAppContext.Default);
+
+            Assert.That(roundTripped.KeyVaultUri, Is.EqualTo(uri));
+            Assert.That(roundTripped.SecretName, Is.EqualTo(secretName));
         }
 
         [Test]

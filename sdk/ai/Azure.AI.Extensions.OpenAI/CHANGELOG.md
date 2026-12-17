@@ -3,6 +3,7 @@
 ## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
+- Exposed `MemoryOutputItem.Kind` and its discriminator enum type `MemoryItemKind` as public.
 
 ### Breaking Changes
 

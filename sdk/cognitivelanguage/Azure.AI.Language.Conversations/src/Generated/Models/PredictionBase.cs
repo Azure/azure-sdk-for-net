@@ -38,7 +38,7 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> The type of the project. </summary>
-        internal ProjectKind ProjectKind { get; set; }
+        public ProjectKind ProjectKind { get; internal set; }
 
         /// <summary> The intent with the highest score. </summary>
         public string TopIntent { get; }
