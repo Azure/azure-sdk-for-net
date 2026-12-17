@@ -66,6 +66,17 @@ namespace Azure.Messaging.WebPubSub.Tests
             Assert.AreEqual(expectedPath, asyncUri.AbsolutePath);
         }
 
+        [TestCase("https://example.test/tenant")]
+        [TestCase("https://example.test/tenant/")]
+        public void ClientUriAndAudiencePreserveEndpointPath(string endpoint)
+        {
+            var client = new WebPubSubServiceClient($"Endpoint={endpoint};AccessKey={FakeAccessKey};", "chat.v2");
+            Uri uri = client.GetClientAccessUri();
+            Assert.AreEqual("/tenant/client/hubs/chat.v2", uri.AbsolutePath);
+            var token = HttpUtility.ParseQueryString(uri.Query).Get("access_token");
+            Assert.AreEqual("https://example.test/tenant/client/hubs/chat.v2", s_jwtTokenHandler.ReadJwtToken(token).Audiences.Single());
+        }
+
         [TestCase(WebPubSubClientProtocol.Default, "/client", "default")]
         [TestCase(WebPubSubClientProtocol.Mqtt, "/clients/mqtt", "mqtt")]
         [TestCase(WebPubSubClientProtocol.SocketIO, "/clients/socketio", "socketio")]

@@ -68,11 +68,11 @@ namespace Azure.Messaging.WebPubSub
             HttpPipelinePolicy[] perCallPolicies;
             if (options.ReverseProxyEndpoint != null)
             {
-                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy(), new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
+                perCallPolicies = new HttpPipelinePolicy[] { new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
             }
             else
             {
-                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy() };
+                perCallPolicies = Array.Empty<HttpPipelinePolicy>();
             }
 
             _pipeline = HttpPipelineBuilder.Build(
@@ -107,11 +107,11 @@ namespace Azure.Messaging.WebPubSub
             HttpPipelinePolicy[] perCallPolicies;
             if (options.ReverseProxyEndpoint != null)
             {
-                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy(), new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
+                perCallPolicies = new HttpPipelinePolicy[] { new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
             }
             else
             {
-                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy() };
+                perCallPolicies = Array.Empty<HttpPipelinePolicy>();
             }
 
             _pipeline = HttpPipelineBuilder.Build(
@@ -156,10 +156,7 @@ namespace Azure.Messaging.WebPubSub
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(hub, nameof(hub));
-            if (hub == "." || hub == "..")
-            {
-                throw new ArgumentException("hub cannot be '.' or '..'.", nameof(hub));
-            }
+            ValidatePathParameter(hub, nameof(hub));
 
             _hub = hub;
             _endpoint = endpoint.AbsoluteUri;
@@ -639,6 +636,7 @@ namespace Azure.Messaging.WebPubSub
         public virtual Pageable<WebPubSubGroupMember> ListConnectionsInGroup(string group, int? maxpagesize = null, int? maxCount = null, string continuationToken = null)
         {
             Argument.AssertNotNullOrEmpty(group, nameof(group));
+            ValidatePathParameter(group, nameof(group));
             HttpMessage FirstPageRequest(int? pageSizeHint) => CreateGetConnectionsInGroupsRequest(group, pageSizeHint, maxCount, continuationToken, null);
             HttpMessage NextPageRequest(int? pageSizeHint, string nextLink) => CreateGetConnectionsInGroupsNextPageRequest(nextLink, group, pageSizeHint, maxCount, continuationToken, null);
 
@@ -659,6 +657,7 @@ namespace Azure.Messaging.WebPubSub
         public virtual AsyncPageable<WebPubSubGroupMember> ListConnectionsInGroupAsync(string group, int? maxpagesize = null, int? maxCount = null, string continuationToken = null)
         {
             Argument.AssertNotNullOrEmpty(group, nameof(group));
+            ValidatePathParameter(group, nameof(group));
             HttpMessage FirstPageRequest(int? pageSizeHint) => CreateGetConnectionsInGroupsRequest(group, pageSizeHint, maxCount, continuationToken, null);
             HttpMessage NextPageRequest(int? pageSizeHint, string nextLink) => CreateGetConnectionsInGroupsNextPageRequest(nextLink, group, pageSizeHint, maxCount, continuationToken, null);
 

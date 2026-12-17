@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Linq;
 using System.Threading.Tasks;
+using Azure.Core;
 using Azure.Core.TestFramework;
 using NUnit.Framework;
 
@@ -10,12 +12,28 @@ namespace Azure.Messaging.WebPubSub.Tests
 {
     public class WebPubSubPathParameterTests
     {
+        private sealed class NoRequestTransport : MockTransport
+        {
+            public override Request CreateRequest() => throw new AssertionException("A request was created.");
+        }
+
+        [TestCase("")]
+        [TestCase(".")]
+        [TestCase("..")]
+        public void RejectsInvalidGroupBeforeReturningPageable(string group)
+        {
+            var options = new WebPubSubServiceClientOptions { Transport = new NoRequestTransport() };
+            var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new AzureKeyCredential("test-key"), options);
+
+            Assert.AreEqual("group", Assert.Throws<ArgumentException>(() => client.ListConnectionsInGroup(group)).ParamName);
+            Assert.AreEqual("group", Assert.Throws<ArgumentException>(() => client.ListConnectionsInGroupAsync(group)).ParamName);
+        }
+
         [TestCase(".")]
         [TestCase("..")]
         public void RejectsDotSegments(string value)
         {
-            var transport = new MockTransport(_ => throw new AssertionException("A request was sent."));
-            var options = new WebPubSubServiceClientOptions { Transport = transport };
+            var options = new WebPubSubServiceClientOptions { Transport = new NoRequestTransport() };
             var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new AzureKeyCredential("test-key"), options);
 
             Assert.AreEqual("userId", Assert.Throws<ArgumentException>(() => client.SendToUser(value, "message")).ParamName);
@@ -39,10 +57,9 @@ namespace Azure.Messaging.WebPubSub.Tests
         [TestCase("..")]
         public void RejectsDotSegmentsAsyncBeforeProxyRewrite(string value)
         {
-            var transport = new MockTransport(_ => throw new AssertionException("A request was sent."));
             var options = new WebPubSubServiceClientOptions
             {
-                Transport = transport,
+                Transport = new NoRequestTransport(),
                 ReverseProxyEndpoint = new Uri("https://proxy.test")
             };
             var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new MockCredential(), options);
@@ -51,6 +68,33 @@ namespace Azure.Messaging.WebPubSub.Tests
             Assert.AreEqual("userId", Assert.ThrowsAsync<ArgumentException>(() => client.CloseUserConnectionsAsync(value)).ParamName);
             Assert.AreEqual("group", Assert.ThrowsAsync<ArgumentException>(() => client.AddUserToGroupAsync(value, "user")).ParamName);
             Assert.AreEqual("userId", Assert.ThrowsAsync<ArgumentException>(() => client.AddUserToGroupAsync("group", value)).ParamName);
+        }
+
+        [Test]
+        public void AllowsDotValuesOutsidePathParameters()
+        {
+            var transport = new MockTransport(new MockResponse(200));
+            var options = new WebPubSubServiceClientOptions { Transport = transport };
+            var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new AzureKeyCredential("test-key"), options);
+
+            client.GrantPermission(WebPubSubPermission.SendToGroup, "connection", "..");
+
+            StringAssert.Contains("targetName=..", transport.SingleRequest.Uri.ToUri().Query);
+        }
+
+        [Test]
+        public void ListConnectionsUsesTheServiceContinuationLink()
+        {
+            var transport = new MockTransport(
+                new MockResponse(200).SetContent("{\"value\":[],\"nextLink\":\"https://example.test/pages/2?cursor=..\"}"),
+                new MockResponse(200).SetContent("{\"value\":[]}"));
+            var options = new WebPubSubServiceClientOptions { Transport = transport };
+            var client = new WebPubSubServiceClient(new Uri("https://example.test/tenant/"), "hub", new AzureKeyCredential("test-key"), options);
+
+            var pages = client.ListConnectionsInGroup("chat.v2").AsPages();
+            Assert.IsEmpty(transport.Requests);
+            Assert.AreEqual(2, pages.Count());
+            Assert.AreEqual("/pages/2?cursor=..", transport.Requests[1].Uri.ToUri().PathAndQuery);
         }
 
         [TestCase("alice.smith")]
