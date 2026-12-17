@@ -10,68 +10,68 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.ServiceBus;
+using Azure.ResourceManager.ServiceNetworking;
 
-namespace Azure.ResourceManager.ServiceBus.Models
+namespace Azure.ResourceManager.ServiceNetworking.Models
 {
-    /// <summary> The response of a SBTopic list operation. </summary>
-    internal partial class SBTopicListResult : IJsonModel<SBTopicListResult>
+    /// <summary> The response of a SecurityPolicy list operation. </summary>
+    internal partial class ApplicationGatewayForContainersSecurityPolicyListResult : IJsonModel<ApplicationGatewayForContainersSecurityPolicyListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="SBTopicListResult"/> for deserialization. </summary>
-        internal SBTopicListResult()
+        /// <summary> Initializes a new instance of <see cref="ApplicationGatewayForContainersSecurityPolicyListResult"/> for deserialization. </summary>
+        internal ApplicationGatewayForContainersSecurityPolicyListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SBTopicListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ApplicationGatewayForContainersSecurityPolicyListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSBTopicListResult(document.RootElement, options);
+                        return DeserializeApplicationGatewayForContainersSecurityPolicyListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SBTopicListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ApplicationGatewayForContainersSecurityPolicyListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceBusContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceNetworkingContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SBTopicListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ApplicationGatewayForContainersSecurityPolicyListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SBTopicListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SBTopicListResult IPersistableModel<SBTopicListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ApplicationGatewayForContainersSecurityPolicyListResult IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SBTopicListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SBTopicListResult"/> from. </param>
-        internal static SBTopicListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ApplicationGatewayForContainersSecurityPolicyListResult"/> from. </param>
+        internal static ApplicationGatewayForContainersSecurityPolicyListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSBTopicListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeApplicationGatewayForContainersSecurityPolicyListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SBTopicListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ApplicationGatewayForContainersSecurityPolicyListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.ServiceBus.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SBTopicListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ApplicationGatewayForContainersSecurityPolicyListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ServiceBusTopicData item in Value)
+            foreach (ApplicationGatewayForContainersSecurityPolicyData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.ServiceBus.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SBTopicListResult IJsonModel<SBTopicListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ApplicationGatewayForContainersSecurityPolicyListResult IJsonModel<ApplicationGatewayForContainersSecurityPolicyListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SBTopicListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ApplicationGatewayForContainersSecurityPolicyListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ApplicationGatewayForContainersSecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SBTopicListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ApplicationGatewayForContainersSecurityPolicyListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSBTopicListResult(document.RootElement, options);
+            return DeserializeApplicationGatewayForContainersSecurityPolicyListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SBTopicListResult DeserializeSBTopicListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ApplicationGatewayForContainersSecurityPolicyListResult DeserializeApplicationGatewayForContainersSecurityPolicyListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<ServiceBusTopicData> value = default;
+            IList<ApplicationGatewayForContainersSecurityPolicyData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ServiceBusTopicData> array = new List<ServiceBusTopicData>();
+                    List<ApplicationGatewayForContainersSecurityPolicyData> array = new List<ApplicationGatewayForContainersSecurityPolicyData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ServiceBusTopicData.DeserializeServiceBusTopicData(item, options));
+                        array.Add(ApplicationGatewayForContainersSecurityPolicyData.DeserializeApplicationGatewayForContainersSecurityPolicyData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ServiceBus.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SBTopicListResult(value ?? new ChangeTrackingList<ServiceBusTopicData>(), nextLink, additionalBinaryDataProperties);
+            return new ApplicationGatewayForContainersSecurityPolicyListResult(value ?? new ChangeTrackingList<ApplicationGatewayForContainersSecurityPolicyData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

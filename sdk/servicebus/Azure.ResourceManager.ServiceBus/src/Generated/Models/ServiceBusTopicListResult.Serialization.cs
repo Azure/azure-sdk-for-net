@@ -14,64 +14,64 @@ using Azure.ResourceManager.ServiceBus;
 
 namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a ArmDisasterRecovery list operation. </summary>
-    internal partial class ArmDisasterRecoveryListResult : IJsonModel<ArmDisasterRecoveryListResult>
+    /// <summary> The response of a SBTopic list operation. </summary>
+    internal partial class ServiceBusTopicListResult : IJsonModel<ServiceBusTopicListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ArmDisasterRecoveryListResult"/> for deserialization. </summary>
-        internal ArmDisasterRecoveryListResult()
+        /// <summary> Initializes a new instance of <see cref="ServiceBusTopicListResult"/> for deserialization. </summary>
+        internal ServiceBusTopicListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ArmDisasterRecoveryListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceBusTopicListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ArmDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeArmDisasterRecoveryListResult(document.RootElement, options);
+                        return DeserializeServiceBusTopicListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ArmDisasterRecoveryListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusTopicListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ArmDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceBusContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ArmDisasterRecoveryListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusTopicListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ArmDisasterRecoveryListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceBusTopicListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ArmDisasterRecoveryListResult IPersistableModel<ArmDisasterRecoveryListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceBusTopicListResult IPersistableModel<ServiceBusTopicListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ArmDisasterRecoveryListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceBusTopicListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ArmDisasterRecoveryListResult"/> from. </param>
-        internal static ArmDisasterRecoveryListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ServiceBusTopicListResult"/> from. </param>
+        internal static ServiceBusTopicListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeArmDisasterRecoveryListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeServiceBusTopicListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ArmDisasterRecoveryListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceBusTopicListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.ServiceBus.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ArmDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ArmDisasterRecoveryListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusTopicListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ServiceBusDisasterRecoveryData item in Value)
+            foreach (ServiceBusTopicData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.ServiceBus.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ArmDisasterRecoveryListResult IJsonModel<ArmDisasterRecoveryListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceBusTopicListResult IJsonModel<ServiceBusTopicListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ArmDisasterRecoveryListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceBusTopicListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ArmDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusTopicListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ArmDisasterRecoveryListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusTopicListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeArmDisasterRecoveryListResult(document.RootElement, options);
+            return DeserializeServiceBusTopicListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ArmDisasterRecoveryListResult DeserializeArmDisasterRecoveryListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceBusTopicListResult DeserializeServiceBusTopicListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<ServiceBusDisasterRecoveryData> value = default;
+            IList<ServiceBusTopicData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ServiceBusDisasterRecoveryData> array = new List<ServiceBusDisasterRecoveryData>();
+                    List<ServiceBusTopicData> array = new List<ServiceBusTopicData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ServiceBusDisasterRecoveryData.DeserializeServiceBusDisasterRecoveryData(item, options));
+                        array.Add(ServiceBusTopicData.DeserializeServiceBusTopicData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ServiceBus.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ArmDisasterRecoveryListResult(value ?? new ChangeTrackingList<ServiceBusDisasterRecoveryData>(), nextLink, additionalBinaryDataProperties);
+            return new ServiceBusTopicListResult(value ?? new ChangeTrackingList<ServiceBusTopicData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

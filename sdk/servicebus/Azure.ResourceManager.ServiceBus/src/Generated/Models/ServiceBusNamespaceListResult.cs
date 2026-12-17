@@ -12,33 +12,33 @@ using Azure.ResourceManager.ServiceBus;
 
 namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a ArmDisasterRecovery list operation. </summary>
-    internal partial class ArmDisasterRecoveryListResult
+    /// <summary> The response of a SBNamespace list operation. </summary>
+    internal partial class ServiceBusNamespaceListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ArmDisasterRecoveryListResult"/>. </summary>
-        /// <param name="value"> The ArmDisasterRecovery items on this page. </param>
-        internal ArmDisasterRecoveryListResult(IEnumerable<ServiceBusDisasterRecoveryData> value)
+        /// <summary> Initializes a new instance of <see cref="ServiceBusNamespaceListResult"/>. </summary>
+        /// <param name="value"> The SBNamespace items on this page. </param>
+        internal ServiceBusNamespaceListResult(IEnumerable<ServiceBusNamespaceData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ArmDisasterRecoveryListResult"/>. </summary>
-        /// <param name="value"> The ArmDisasterRecovery items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="ServiceBusNamespaceListResult"/>. </summary>
+        /// <param name="value"> The SBNamespace items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArmDisasterRecoveryListResult(IList<ServiceBusDisasterRecoveryData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceBusNamespaceListResult(IList<ServiceBusNamespaceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ArmDisasterRecovery items on this page. </summary>
+        /// <summary> The SBNamespace items on this page. </summary>
         [WirePath("value")]
-        public IList<ServiceBusDisasterRecoveryData> Value { get; }
+        public IList<ServiceBusNamespaceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

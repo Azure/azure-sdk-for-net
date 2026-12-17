@@ -12,33 +12,33 @@ using Azure.ResourceManager.ServiceBus;
 
 namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a SBTopic list operation. </summary>
-    internal partial class SBTopicListResult
+    /// <summary> The response of a SBAuthorizationRule list operation. </summary>
+    internal partial class ServiceBusAuthorizationRuleListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SBTopicListResult"/>. </summary>
-        /// <param name="value"> The SBTopic items on this page. </param>
-        internal SBTopicListResult(IEnumerable<ServiceBusTopicData> value)
+        /// <summary> Initializes a new instance of <see cref="ServiceBusAuthorizationRuleListResult"/>. </summary>
+        /// <param name="value"> The SBAuthorizationRule items on this page. </param>
+        internal ServiceBusAuthorizationRuleListResult(IEnumerable<ServiceBusAuthorizationRuleData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SBTopicListResult"/>. </summary>
-        /// <param name="value"> The SBTopic items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="ServiceBusAuthorizationRuleListResult"/>. </summary>
+        /// <param name="value"> The SBAuthorizationRule items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SBTopicListResult(IList<ServiceBusTopicData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceBusAuthorizationRuleListResult(IList<ServiceBusAuthorizationRuleData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The SBTopic items on this page. </summary>
+        /// <summary> The SBAuthorizationRule items on this page. </summary>
         [WirePath("value")]
-        public IList<ServiceBusTopicData> Value { get; }
+        public IList<ServiceBusAuthorizationRuleData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

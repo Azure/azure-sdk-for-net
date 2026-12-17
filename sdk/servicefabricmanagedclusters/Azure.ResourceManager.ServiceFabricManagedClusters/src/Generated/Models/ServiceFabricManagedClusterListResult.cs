@@ -13,23 +13,23 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> The response of a ManagedCluster list operation. </summary>
-    internal partial class ManagedClusterListResult
+    internal partial class ServiceFabricManagedClusterListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ManagedClusterListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedClusterListResult"/>. </summary>
         /// <param name="value"> The ManagedCluster items on this page. </param>
-        internal ManagedClusterListResult(IEnumerable<ServiceFabricManagedClusterData> value)
+        internal ServiceFabricManagedClusterListResult(IEnumerable<ServiceFabricManagedClusterData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ManagedClusterListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedClusterListResult"/>. </summary>
         /// <param name="value"> The ManagedCluster items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedClusterListResult(IList<ServiceFabricManagedClusterData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedClusterListResult(IList<ServiceFabricManagedClusterData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

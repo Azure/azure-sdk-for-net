@@ -8,36 +8,35 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.ServiceFabric;
 
 namespace Azure.ResourceManager.ServiceFabric.Models
 {
-    /// <summary> The response of a Cluster list operation. </summary>
-    internal partial class ClusterListResult
+    /// <summary> The response of a ClusterCodeVersions list operation. </summary>
+    internal partial class ClusterCodeVersionsResultListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ClusterListResult"/>. </summary>
-        /// <param name="value"> The Cluster items on this page. </param>
-        internal ClusterListResult(IEnumerable<ServiceFabricClusterData> value)
+        /// <summary> Initializes a new instance of <see cref="ClusterCodeVersionsResultListResult"/>. </summary>
+        /// <param name="value"> The ClusterCodeVersions items on this page. </param>
+        internal ClusterCodeVersionsResultListResult(IEnumerable<ClusterCodeVersionsResult> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ClusterListResult"/>. </summary>
-        /// <param name="value"> The Cluster items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="ClusterCodeVersionsResultListResult"/>. </summary>
+        /// <param name="value"> The ClusterCodeVersions items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ClusterListResult(IList<ServiceFabricClusterData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ClusterCodeVersionsResultListResult(IList<ClusterCodeVersionsResult> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Cluster items on this page. </summary>
-        public IList<ServiceFabricClusterData> Value { get; }
+        /// <summary> The ClusterCodeVersions items on this page. </summary>
+        public IList<ClusterCodeVersionsResult> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

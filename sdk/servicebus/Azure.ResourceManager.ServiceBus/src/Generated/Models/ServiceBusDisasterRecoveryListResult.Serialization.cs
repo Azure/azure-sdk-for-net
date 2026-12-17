@@ -10,68 +10,68 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.ServiceNetworking;
+using Azure.ResourceManager.ServiceBus;
 
-namespace Azure.ResourceManager.ServiceNetworking.Models
+namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a SecurityPolicy list operation. </summary>
-    internal partial class SecurityPolicyListResult : IJsonModel<SecurityPolicyListResult>
+    /// <summary> The response of a ArmDisasterRecovery list operation. </summary>
+    internal partial class ServiceBusDisasterRecoveryListResult : IJsonModel<ServiceBusDisasterRecoveryListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="SecurityPolicyListResult"/> for deserialization. </summary>
-        internal SecurityPolicyListResult()
+        /// <summary> Initializes a new instance of <see cref="ServiceBusDisasterRecoveryListResult"/> for deserialization. </summary>
+        internal ServiceBusDisasterRecoveryListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SecurityPolicyListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceBusDisasterRecoveryListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSecurityPolicyListResult(document.RootElement, options);
+                        return DeserializeServiceBusDisasterRecoveryListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SecurityPolicyListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusDisasterRecoveryListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceNetworkingContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceBusContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SecurityPolicyListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusDisasterRecoveryListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SecurityPolicyListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceBusDisasterRecoveryListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SecurityPolicyListResult IPersistableModel<SecurityPolicyListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceBusDisasterRecoveryListResult IPersistableModel<ServiceBusDisasterRecoveryListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SecurityPolicyListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceBusDisasterRecoveryListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SecurityPolicyListResult"/> from. </param>
-        internal static SecurityPolicyListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ServiceBusDisasterRecoveryListResult"/> from. </param>
+        internal static ServiceBusDisasterRecoveryListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSecurityPolicyListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeServiceBusDisasterRecoveryListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SecurityPolicyListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceBusDisasterRecoveryListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SecurityPolicyListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusDisasterRecoveryListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ApplicationGatewayForContainersSecurityPolicyData item in Value)
+            foreach (ServiceBusDisasterRecoveryData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SecurityPolicyListResult IJsonModel<SecurityPolicyListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceBusDisasterRecoveryListResult IJsonModel<ServiceBusDisasterRecoveryListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SecurityPolicyListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceBusDisasterRecoveryListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SecurityPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusDisasterRecoveryListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SecurityPolicyListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusDisasterRecoveryListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSecurityPolicyListResult(document.RootElement, options);
+            return DeserializeServiceBusDisasterRecoveryListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SecurityPolicyListResult DeserializeSecurityPolicyListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceBusDisasterRecoveryListResult DeserializeServiceBusDisasterRecoveryListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<ApplicationGatewayForContainersSecurityPolicyData> value = default;
+            IList<ServiceBusDisasterRecoveryData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ApplicationGatewayForContainersSecurityPolicyData> array = new List<ApplicationGatewayForContainersSecurityPolicyData>();
+                    List<ServiceBusDisasterRecoveryData> array = new List<ServiceBusDisasterRecoveryData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApplicationGatewayForContainersSecurityPolicyData.DeserializeApplicationGatewayForContainersSecurityPolicyData(item, options));
+                        array.Add(ServiceBusDisasterRecoveryData.DeserializeServiceBusDisasterRecoveryData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SecurityPolicyListResult(value ?? new ChangeTrackingList<ApplicationGatewayForContainersSecurityPolicyData>(), nextLink, additionalBinaryDataProperties);
+            return new ServiceBusDisasterRecoveryListResult(value ?? new ChangeTrackingList<ServiceBusDisasterRecoveryData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
