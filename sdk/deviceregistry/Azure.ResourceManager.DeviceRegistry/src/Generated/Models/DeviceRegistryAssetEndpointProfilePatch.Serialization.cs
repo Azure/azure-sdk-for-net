@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             if (Optional.IsDefined(Properties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<AssetEndpointProfileUpdateProperties>(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
