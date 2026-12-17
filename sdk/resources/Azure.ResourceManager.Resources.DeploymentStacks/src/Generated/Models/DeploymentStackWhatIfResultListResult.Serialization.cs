@@ -15,63 +15,63 @@ using Azure.ResourceManager.Resources.DeploymentStacks;
 namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
 {
     /// <summary> The response of a DeploymentStacksWhatIfResult list operation. </summary>
-    internal partial class DeploymentStacksWhatIfResultListResult : IJsonModel<DeploymentStacksWhatIfResultListResult>
+    internal partial class DeploymentStackWhatIfResultListResult : IJsonModel<DeploymentStackWhatIfResultListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="DeploymentStacksWhatIfResultListResult"/> for deserialization. </summary>
-        internal DeploymentStacksWhatIfResultListResult()
+        /// <summary> Initializes a new instance of <see cref="DeploymentStackWhatIfResultListResult"/> for deserialization. </summary>
+        internal DeploymentStackWhatIfResultListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DeploymentStacksWhatIfResultListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual DeploymentStackWhatIfResultListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStackWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDeploymentStacksWhatIfResultListResult(document.RootElement, options);
+                        return DeserializeDeploymentStackWhatIfResultListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DeploymentStackWhatIfResultListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStackWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerResourcesDeploymentStacksContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DeploymentStackWhatIfResultListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DeploymentStacksWhatIfResultListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DeploymentStackWhatIfResultListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeploymentStacksWhatIfResultListResult IPersistableModel<DeploymentStacksWhatIfResultListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DeploymentStackWhatIfResultListResult IPersistableModel<DeploymentStackWhatIfResultListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DeploymentStacksWhatIfResultListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<DeploymentStackWhatIfResultListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeploymentStacksWhatIfResultListResult"/> from. </param>
-        internal static DeploymentStacksWhatIfResultListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeploymentStackWhatIfResultListResult"/> from. </param>
+        internal static DeploymentStackWhatIfResultListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDeploymentStacksWhatIfResultListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeDeploymentStackWhatIfResultListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DeploymentStacksWhatIfResultListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<DeploymentStackWhatIfResultListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStackWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DeploymentStackWhatIfResultListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeploymentStacksWhatIfResultListResult IJsonModel<DeploymentStacksWhatIfResultListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DeploymentStackWhatIfResultListResult IJsonModel<DeploymentStackWhatIfResultListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DeploymentStacksWhatIfResultListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual DeploymentStackWhatIfResultListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStackWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DeploymentStackWhatIfResultListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDeploymentStacksWhatIfResultListResult(document.RootElement, options);
+            return DeserializeDeploymentStackWhatIfResultListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static DeploymentStacksWhatIfResultListResult DeserializeDeploymentStacksWhatIfResultListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static DeploymentStackWhatIfResultListResult DeserializeDeploymentStackWhatIfResultListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DeploymentStacksWhatIfResultListResult(value ?? new ChangeTrackingList<DeploymentStackWhatIfResultData>(), nextLink, additionalBinaryDataProperties);
+            return new DeploymentStackWhatIfResultListResult(value ?? new ChangeTrackingList<DeploymentStackWhatIfResultData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

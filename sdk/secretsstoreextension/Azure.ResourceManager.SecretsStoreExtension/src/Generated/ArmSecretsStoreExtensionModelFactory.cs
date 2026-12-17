@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.KeyVaultSecretProviderClassPatch"/> instance for mocking. </returns>
-        public static KeyVaultSecretProviderClassPatch KeyVaultSecretProviderClassPatch(IDictionary<string, string> tags = default, AzureKeyVaultSecretProviderClassUpdateProperties properties = default)
+        public static KeyVaultSecretProviderClassPatch KeyVaultSecretProviderClassPatch(IDictionary<string, string> tags = default, KeyVaultSecretProviderClassUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -88,10 +88,10 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
         /// <param name="clientId"> The user assigned managed identity client ID that should be used to access the Azure Key Vault. </param>
         /// <param name="tenantId"> The Azure Active Directory tenant ID that should be used for authenticating requests to the Azure Key Vault. </param>
         /// <param name="objects"> Objects defines the desired state of synced K8s secret objects. </param>
-        /// <returns> A new <see cref="Models.AzureKeyVaultSecretProviderClassUpdateProperties"/> instance for mocking. </returns>
-        public static AzureKeyVaultSecretProviderClassUpdateProperties AzureKeyVaultSecretProviderClassUpdateProperties(string keyvaultName = default, AzureCloudName? cloudName = default, Guid? clientId = default, Guid? tenantId = default, string objects = default)
+        /// <returns> A new <see cref="Models.KeyVaultSecretProviderClassUpdateProperties"/> instance for mocking. </returns>
+        public static KeyVaultSecretProviderClassUpdateProperties KeyVaultSecretProviderClassUpdateProperties(string keyvaultName = default, AzureCloudName? cloudName = default, Guid? clientId = default, Guid? tenantId = default, string objects = default)
         {
-            return new AzureKeyVaultSecretProviderClassUpdateProperties(
+            return new KeyVaultSecretProviderClassUpdateProperties(
                 keyvaultName,
                 cloudName,
                 clientId,
