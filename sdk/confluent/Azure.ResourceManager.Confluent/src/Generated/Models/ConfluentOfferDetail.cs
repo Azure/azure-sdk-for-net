@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Confluent;
 
 namespace Azure.ResourceManager.Confluent.Models
@@ -52,7 +53,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="status"> SaaS Offer Status. </param>
         /// <param name="saasResourceId"> ARM SaaS resource id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IList<string> privateOfferIds, ConfluentSaaSOfferStatus? status, string saasResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IList<string> privateOfferIds, ConfluentSaaSOfferStatus? status, ResourceIdentifier saasResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PublisherId = publisherId;
             Id = id;
@@ -95,6 +96,6 @@ namespace Azure.ResourceManager.Confluent.Models
         public ConfluentSaaSOfferStatus? Status { get; set; }
 
         /// <summary> ARM SaaS resource id. </summary>
-        public string SaasResourceId { get; set; }
+        public ResourceIdentifier SaasResourceId { get; set; }
     }
 }

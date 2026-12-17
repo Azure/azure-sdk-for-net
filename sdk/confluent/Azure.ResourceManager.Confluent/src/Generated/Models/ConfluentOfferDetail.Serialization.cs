@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Confluent;
 
 namespace Azure.ResourceManager.Confluent.Models
@@ -175,7 +176,7 @@ namespace Azure.ResourceManager.Confluent.Models
             string privateOfferId = default;
             IList<string> privateOfferIds = default;
             ConfluentSaaSOfferStatus? status = default;
-            string saasResourceId = default;
+            ResourceIdentifier saasResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -246,7 +247,11 @@ namespace Azure.ResourceManager.Confluent.Models
                 }
                 if (prop.NameEquals("saasResourceId"u8))
                 {
-                    saasResourceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    saasResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

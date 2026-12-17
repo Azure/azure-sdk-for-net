@@ -105,11 +105,11 @@ namespace Azure.ResourceManager.Confluent.Models
             }
             writer.WritePropertyName("topicName"u8);
             writer.WriteStringValue(TopicName);
-            if (Optional.IsCollectionDefined(Dictionary))
+            if (Optional.IsCollectionDefined(KeyValuePairs))
             {
                 writer.WritePropertyName("dictionary"u8);
                 writer.WriteStartArray();
-                foreach (ConfluentKeyValuePair item in Dictionary)
+                foreach (ConfluentKeyValuePair item in KeyValuePairs)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.Confluent.Models
             string clusterName = default;
             string topicId = default;
             string topicName = default;
-            IList<ConfluentKeyValuePair> dictionary = default;
+            IList<ConfluentKeyValuePair> keyValuePairs = default;
             ConfluentProvisionState? provisioningState = default;
             ConfluentMonitorStatus? monitoringStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         array.Add(ConfluentKeyValuePair.DeserializeConfluentKeyValuePair(item, options));
                     }
-                    dictionary = array;
+                    keyValuePairs = array;
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 clusterName,
                 topicId,
                 topicName,
-                dictionary ?? new ChangeTrackingList<ConfluentKeyValuePair>(),
+                keyValuePairs ?? new ChangeTrackingList<ConfluentKeyValuePair>(),
                 provisioningState,
                 monitoringStatus,
                 additionalBinaryDataProperties);
