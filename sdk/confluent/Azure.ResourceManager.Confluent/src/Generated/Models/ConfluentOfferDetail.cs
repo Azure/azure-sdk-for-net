@@ -50,8 +50,9 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="privateOfferId"> Private Offer Id. </param>
         /// <param name="privateOfferIds"> Array of Private Offer Ids. </param>
         /// <param name="status"> SaaS Offer Status. </param>
+        /// <param name="saasResourceId"> ARM SaaS resource id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IList<string> privateOfferIds, ConfluentSaaSOfferStatus? status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IList<string> privateOfferIds, ConfluentSaaSOfferStatus? status, string saasResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PublisherId = publisherId;
             Id = id;
@@ -62,6 +63,7 @@ namespace Azure.ResourceManager.Confluent.Models
             PrivateOfferId = privateOfferId;
             PrivateOfferIds = privateOfferIds;
             Status = status;
+            SaasResourceId = saasResourceId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -91,5 +93,8 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <summary> SaaS Offer Status. </summary>
         public ConfluentSaaSOfferStatus? Status { get; set; }
+
+        /// <summary> ARM SaaS resource id. </summary>
+        public string SaasResourceId { get; set; }
     }
 }

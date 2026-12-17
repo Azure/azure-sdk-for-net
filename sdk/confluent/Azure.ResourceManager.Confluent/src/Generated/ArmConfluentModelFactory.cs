@@ -140,8 +140,9 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="privateOfferId"> Private Offer Id. </param>
         /// <param name="privateOfferIds"> Array of Private Offer Ids. </param>
         /// <param name="status"> SaaS Offer Status. </param>
+        /// <param name="saasResourceId"> ARM SaaS resource id. </param>
         /// <returns> A new <see cref="Models.ConfluentOfferDetail"/> instance for mocking. </returns>
-        public static ConfluentOfferDetail ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IEnumerable<string> privateOfferIds = default, ConfluentSaaSOfferStatus? status = default)
+        public static ConfluentOfferDetail ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IEnumerable<string> privateOfferIds = default, ConfluentSaaSOfferStatus? status = default, string saasResourceId = default)
         {
             privateOfferIds ??= new ChangeTrackingList<string>();
 
@@ -155,6 +156,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 privateOfferId,
                 (privateOfferIds ?? new ChangeTrackingList<string>()).ToList(),
                 status,
+                saasResourceId,
                 default);
         }
 
@@ -652,13 +654,13 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="clusterName"> The display name of the Confluent cluster containing the destination topic. </param>
         /// <param name="topicId"> The identifier of the Confluent topic that receives the selected Azure logs. </param>
         /// <param name="topicName"> The name of the Confluent topic that receives the selected Azure logs. </param>
-        /// <param name="keyValuePairs"> Additional key-value information associated with the monitor. </param>
+        /// <param name="dictionary"> Additional key-value information associated with the monitor. </param>
         /// <param name="provisioningState"> The status of the most recent operation performed on the monitor. </param>
         /// <param name="monitoringStatus"> Indicates whether the monitor is currently sending Azure logs to Confluent. </param>
         /// <returns> A new <see cref="Models.ConfluentMonitorProperties"/> instance for mocking. </returns>
-        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> keyValuePairs = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
+        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> dictionary = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
         {
-            keyValuePairs ??= new ChangeTrackingList<ConfluentKeyValuePair>();
+            dictionary ??= new ChangeTrackingList<ConfluentKeyValuePair>();
 
             return new ConfluentMonitorProperties(
                 organizationId,
@@ -668,7 +670,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 clusterName,
                 topicId,
                 topicName,
-                (keyValuePairs ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
+                (dictionary ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
                 provisioningState,
                 monitoringStatus,
                 default);

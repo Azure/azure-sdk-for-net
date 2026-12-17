@@ -1,5 +1,5 @@
 directory: specification/confluent/resource-manager/Microsoft.Confluent/Confluent
-commit: fc5fe942895f980ef639372c38aae876f445c1ea
+commit: b813dba626c8e61ec8c26d991b2dcecce4199450
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

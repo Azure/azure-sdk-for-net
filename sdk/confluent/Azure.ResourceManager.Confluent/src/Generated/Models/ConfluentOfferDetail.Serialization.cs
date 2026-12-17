@@ -119,6 +119,11 @@ namespace Azure.ResourceManager.Confluent.Models
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToString());
             }
+            if (Optional.IsDefined(SaasResourceId))
+            {
+                writer.WritePropertyName("saasResourceId"u8);
+                writer.WriteStringValue(SaasResourceId);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -170,6 +175,7 @@ namespace Azure.ResourceManager.Confluent.Models
             string privateOfferId = default;
             IList<string> privateOfferIds = default;
             ConfluentSaaSOfferStatus? status = default;
+            string saasResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -238,6 +244,11 @@ namespace Azure.ResourceManager.Confluent.Models
                     status = new ConfluentSaaSOfferStatus(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("saasResourceId"u8))
+                {
+                    saasResourceId = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -253,6 +264,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 privateOfferId,
                 privateOfferIds ?? new ChangeTrackingList<string>(),
                 status,
+                saasResourceId,
                 additionalBinaryDataProperties);
         }
     }
