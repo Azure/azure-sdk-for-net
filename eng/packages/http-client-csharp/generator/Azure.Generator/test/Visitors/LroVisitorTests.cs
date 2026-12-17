@@ -206,8 +206,8 @@ namespace Azure.Generator.Tests.Visitors
         [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Label, false, null, "Label", null)]
         [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Matrix, false, null, "Matrix", null)]
         [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Path, false, null, "Path", null)]
-        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Fragment, false, null, "Unsupported", "unsupported-lro-operation-id-path")]
-        [TestCase(InputOperationLinkLocation.ResponseHeader, "Operation-Location", InputPathParameterStyle.Simple, false, "/jobs/{other}/status", "Unsupported", "unsupported-lro-operation-id-path")]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "operation-location", InputPathParameterStyle.Fragment, false, null, "UnsupportedPath", "unsupported-lro-operation-id-path")]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "Operation-Location", InputPathParameterStyle.Simple, false, "/jobs/{other}/status", "UnsupportedPath", "unsupported-lro-operation-id-path")]
         // Polling link sources: only the headers Azure.Core polls are supported.
         [TestCase(InputOperationLinkLocation.ResponseHeader, "azure-asyncoperation", InputPathParameterStyle.Simple, false, null, "AzureAsyncOperation", null)]
         [TestCase(InputOperationLinkLocation.ResponseHeader, "Location", InputPathParameterStyle.Simple, false, null, "Location", null)]
@@ -215,14 +215,18 @@ namespace Azure.Generator.Tests.Visitors
         [TestCase(InputOperationLinkLocation.ResponseBody, "status_url", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
         [TestCase(InputOperationLinkLocation.Self, "status_url", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
         [TestCase(InputOperationLinkLocation.Unknown, "status_url", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source")]
+        // With a status-monitor property also selected, the path selection's link gates the body ID: an unsupported link
+        // exposes no ID, and an unreadable route still limits the body ID to the polled link.
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "custom-link", InputPathParameterStyle.Simple, false, null, "Unsupported", "unsupported-lro-operation-id-source", true)]
+        [TestCase(InputOperationLinkLocation.ResponseHeader, "Operation-Location", InputPathParameterStyle.Simple, false, "/jobs/{other}/status", "BodyWithUnsupportedPath", "unsupported-lro-operation-id-path", true)]
         public void WritesOperationIdForPollingLink(
             InputOperationLinkLocation linkLocation, string linkName, InputPathParameterStyle style, bool allowReserved,
-            string? pollingPath, string expected, string? diagnostic)
+            string? pollingPath, string expected, string? diagnostic, bool selectsProperty = false)
         {
             var parameter = InputFactory.PathParameter("id", InputPrimitiveType.String, serializedName: "wireId", allowReserved: allowReserved);
             typeof(InputPathParameter).GetProperty(nameof(InputPathParameter.Style))!.SetValue(parameter, style);
             var link = new InputOperationLink(linkLocation, InputFactory.Property("link", InputPrimitiveType.String, serializedName: linkName));
-            var operation = CreateOperationWithPollingLink(link, parameter, out var diagnostics, pollingPath);
+            var operation = CreateOperationWithPollingLink(link, parameter, out var diagnostics, pollingPath, selectsProperty);
 
             var file = new TypeProviderWriter(new MembersProvider(operation.Name, properties: operation.Properties.Where(p => p.Name == "Id"))).Write();
             Assert.AreEqual(Helpers.GetExpectedFromFile(expected), file.Content);
@@ -238,10 +242,13 @@ namespace Azure.Generator.Tests.Visitors
         }
 
         private static LroOperationProvider CreateOperationWithPollingLink(
-            InputOperationLink location, InputPathParameter parameter, out Func<string> diagnostics, string? pollingPath = null)
+            InputOperationLink location, InputPathParameter parameter, out Func<string> diagnostics, string? pollingPath = null, bool selectsProperty = false)
         {
+            var id = InputFactory.Property("id", InputPrimitiveType.String);
+            InputLroOperationIdMetadata pathSelection = new InputLroOperationIdPathMetadata(
+                location, parameter, pollingPath ?? $"/jobs{{{parameter.SerializedName}}}/status");
             var metadata = new InputLongRunningServiceMetadata(1, InputFactory.OperationResponse(), null,
-                [new InputLroOperationIdPathMetadata(location, parameter, pollingPath ?? $"/jobs{{{parameter.SerializedName}}}/status")]);
+                selectsProperty ? [pathSelection, new InputLroOperationIdPropertyMetadata(id, [id])] : [pathSelection]);
             var method = InputFactory.LongRunningServiceMethod("start", InputFactory.Operation("start"), longRunningServiceMetadata: metadata);
             var inputClient = InputFactory.Client("TestClient", methods: [method]);
             var generator = MockHelpers.LoadMockGenerator(clients: () => [inputClient]);

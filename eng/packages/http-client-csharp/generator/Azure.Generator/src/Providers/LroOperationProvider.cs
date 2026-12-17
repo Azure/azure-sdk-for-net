@@ -225,42 +225,37 @@ namespace Azure.Generator.Providers
             ValueExpression pollingLinkHeader = Null;
             ValueExpression pollingRoute = Null;
             ValueExpression pathParameter = Null;
-            if (path is not null && TryGetPollingUriSelection(path, out var header, out var route))
+            if (path is not null)
             {
-                pollingLinkHeader = Literal(header);
-                pollingRoute = Literal(route);
-                pathParameter = Literal(path.PathParameter.SerializedName);
+                if (!TryGetPollingLinkHeader(path.Source, out var header))
+                {
+                    // The selected link is never polled, so neither the status monitor nor the polling URI belongs to it.
+                    ReportUnsupportedPathSelection("unsupported-lro-operation-id-source",
+                        $"The polling link of operation '{_method.Name}' comes from '{path.Source.Location}' '{path.Source.Property.SerializedName}', which the generated operation does not poll. The operation ID is not exposed.");
+                    propertySegments = Null;
+                }
+                else
+                {
+                    // Azure.Core only reads the ID, from the monitor body or the polling URI, while this link is polled.
+                    pollingLinkHeader = Literal(header);
+                    if (GetPollingRoute(path) is { } route)
+                    {
+                        pollingRoute = Literal(route);
+                        pathParameter = Literal(path.PathParameter.SerializedName);
+                    }
+                    else
+                    {
+                        ReportUnsupportedPathSelection("unsupported-lro-operation-id-path",
+                            $"The operation ID parameter '{path.PathParameter.SerializedName}' of operation '{_method.Name}' cannot be read from the polling route '{path.PollingPath}'. The operation ID is not extracted from the polling URI.");
+                    }
+                }
             }
             return ProtocolOperationHelpersSnippets.GetOperationId(
                 _operation, _getResponse.AsValueExpression.Invoke("Invoke"), propertySegments, pollingLinkHeader, pollingRoute, pathParameter);
         }
 
-        /// <summary>
-        /// Gets the polling link header and route from which the selected path parameter is read, or reports why it cannot be read
-        /// from the URI the generated operation polls.
-        /// </summary>
-        private bool TryGetPollingUriSelection(InputLroOperationIdPathMetadata path, [NotNullWhen(true)] out string? pollingLinkHeader, [NotNullWhen(true)] out string? pollingRoute)
-        {
-            pollingRoute = null;
-            if (!TryGetPollingLinkHeader(path.Source, out pollingLinkHeader))
-            {
-                ReportUnsupportedPathSelection("unsupported-lro-operation-id-source",
-                    $"The polling link of operation '{_method.Name}' comes from '{path.Source.Location}' '{path.Source.Property.SerializedName}', which the generated operation does not poll.");
-                return false;
-            }
-            pollingRoute = GetPollingRoute(path);
-            if (pollingRoute is null)
-            {
-                ReportUnsupportedPathSelection("unsupported-lro-operation-id-path",
-                    $"The operation ID parameter '{path.PathParameter.SerializedName}' of operation '{_method.Name}' cannot be read from the polling route '{path.PollingPath}'.");
-                return false;
-            }
-            return true;
-        }
-
         private void ReportUnsupportedPathSelection(string code, string message)
-            => AzureClientGenerator.Instance.Emitter.ReportDiagnostic(code,
-                $"{message} The operation ID is not extracted from the polling URI.", _method.CrossLanguageDefinitionId);
+            => AzureClientGenerator.Instance.Emitter.ReportDiagnostic(code, message, _method.CrossLanguageDefinitionId);
 
         /// <summary>
         /// TCGC removes RFC 6570 expansion operators from the polling route, so this restores the selected parameter's operator,

@@ -267,10 +267,11 @@ namespace Azure.Core
                 : GetResponse(_nextRequestUri, cancellationToken);
 
             // A response without a body, such as a real 204 or a DELETE poll's 404 surfaced as an empty 204, can't carry the
-            // operation ID, so the previous status-monitor response is kept.
-            if (response.Status is >= 200 and < 300 && response.ContentStream is { CanSeek: true, Length: > 0 })
+            // operation ID, so the previous status-monitor response is kept. Operations without a callback never inspect the body here.
+            if (_statusMonitorResponseReceived is not null &&
+                response.Status is >= 200 and < 300 && response.ContentStream is { CanSeek: true, Length: > 0 })
             {
-                _statusMonitorResponseReceived?.Invoke(response);
+                _statusMonitorResponseReceived(response);
             }
             var hasCompleted = IsFinalState(response, _headerSource, out var failureState, out var resourceLocation);
             if (failureState != null)

@@ -373,6 +373,33 @@ namespace Azure.Core.Tests
             Assert.AreEqual("job", ProtocolOperationHelpers.GetOperationId(operation, monitor(), ["id"], "Location", null, null));
         }
 
+        // Operations without a monitor callback, such as every LRO that doesn't select an operation ID, must not inspect poll bodies.
+        [Test]
+        public void ProcessMessageWithoutMonitorDoesNotReadPollBodyLength()
+        {
+            using var initial = new MockResponse(202);
+            initial.AddHeader("Location", "https://test/jobs/job");
+            using var completed = new MockResponse(200);
+            completed.ContentStream = new UnknownLengthStream();
+            var transport = new MockTransport(initial, completed);
+            var pipeline = new HttpPipeline(transport, default);
+            using var message = pipeline.CreateMessage();
+            message.Request.Method = RequestMethod.Post;
+            message.Request.Uri.Reset(new Uri("https://test/jobs"));
+
+            var operation = ProtocolOperationHelpers.ProcessMessageWithoutResponseValue(
+                pipeline, message, new ClientDiagnostics(ClientOptions.Default), "test", OperationFinalStateVia.Location, null, WaitUntil.Completed);
+
+            Assert.IsTrue(operation.HasCompleted);
+            Assert.AreEqual(2, transport.Requests.Count);
+        }
+
+        // A seekable stream that can't report its length.
+        private sealed class UnknownLengthStream : MemoryStream
+        {
+            public override long Length => throw new NotSupportedException();
+        }
+
         private static (Operation<BinaryData> Operation, Func<Response> Monitor, MockTransport Transport) Start(
             string body, string header, string pollingUri, string requestUri = "https://test/jobs")
         {
