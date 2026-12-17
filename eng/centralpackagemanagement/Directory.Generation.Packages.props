@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <UnbrandedGeneratorVersion>1.0.0-alpha-20261216170611.c87dcf3</UnbrandedGeneratorVersion>
-    <AzureGeneratorVersion>1.0.0-alpha.20261210.2</AzureGeneratorVersion>
+    <AzureGeneratorVersion>1.0.0-alpha.20261214.4</AzureGeneratorVersion>
     <AzureManagementGeneratorVersion>1.0.0-alpha.20261208.1</AzureManagementGeneratorVersion>
   </PropertyGroup>
 
