@@ -2,6 +2,11 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Reflection;
+using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.WorkloadOrchestration.Models;
 using NUnit.Framework;
@@ -229,6 +234,164 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             var solutionPatch = ArmWorkloadOrchestrationModelFactory.EdgeSolutionPatchProperties();
             Assert.That(solutionPatch.AvailableSolutionTemplateVersions, Is.Not.Null);
             Assert.That(solutionPatch.AvailableSolutionTemplateVersions, Is.Empty);
+        }
+
+        [Test]
+        public void OmittedFactoryCollectionsRemainUndefinedUntilPopulated()
+        {
+            var wireOptions = new ModelReaderWriterOptions("W");
+            var targetId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Edge/targets/t1");
+
+            // BulkPublishTargetDetails: omitted via 1.0.1 overload and primary overload vs explicit empty
+            var omittedFromCompat = ArmWorkloadOrchestrationModelFactory.BulkPublishTargetDetails(targetId, "inst");
+            AssertJsonPropertyPresence(omittedFromCompat, "solutionDependencies", expectedPresent: false, wireOptions);
+            AssertJsonPropertyPresence(omittedFromCompat, "solutionDependencies", expectedPresent: false, ModelReaderWriterOptions.Json);
+            omittedFromCompat.SolutionDependencies.Add(new EdgeSolutionDependencyContent());
+            AssertJsonPropertyPresence(omittedFromCompat, "solutionDependencies", expectedPresent: true, wireOptions);
+
+            var omittedFromPrimary = ArmWorkloadOrchestrationModelFactory.BulkPublishTargetDetails(
+                targetId: targetId,
+                solutionInstanceName: "inst",
+                solutionDependencies: null);
+            AssertJsonPropertyPresence(omittedFromPrimary, "solutionDependencies", expectedPresent: false, wireOptions);
+            AssertJsonPropertyPresence(omittedFromPrimary, "solutionDependencies", expectedPresent: false, ModelReaderWriterOptions.Json);
+
+            var explicitEmptyTarget = ArmWorkloadOrchestrationModelFactory.BulkPublishTargetDetails(
+                targetId: targetId,
+                solutionInstanceName: "inst",
+                solutionDependencies: Array.Empty<EdgeSolutionDependencyContent>());
+            AssertJsonPropertyPresence(explicitEmptyTarget, "solutionDependencies", expectedPresent: true, wireOptions);
+            AssertJsonPropertyPresence(explicitEmptyTarget, "solutionDependencies", expectedPresent: true, ModelReaderWriterOptions.Json);
+
+            // EdgeContextProperties: required wire collections remain undefined ChangeTrackingList when omitted vs materialized List when provided
+            var omittedContext = ArmWorkloadOrchestrationModelFactory.EdgeContextProperties();
+            Assert.That(omittedContext.Capabilities, Is.Not.Null.And.Empty);
+            Assert.That(omittedContext.Hierarchies, Is.Not.Null.And.Empty);
+            Assert.That(omittedContext.Capabilities.GetType().Name, Does.StartWith("ChangeTrackingList"));
+            Assert.That(omittedContext.Hierarchies.GetType().Name, Does.StartWith("ChangeTrackingList"));
+
+            var explicitEmptyContext = ArmWorkloadOrchestrationModelFactory.EdgeContextProperties(
+                capabilities: Array.Empty<ContextCapability>(),
+                hierarchies: Array.Empty<ContextHierarchy>());
+            Assert.That(explicitEmptyContext.Capabilities, Is.TypeOf<List<ContextCapability>>());
+            Assert.That(explicitEmptyContext.Hierarchies, Is.TypeOf<List<ContextHierarchy>>());
+
+            // EdgeSolutionProperties: omitted vs explicit empty (Json format writes read-only properties)
+            var omittedSolution = ArmWorkloadOrchestrationModelFactory.EdgeSolutionProperties(solutionTemplateId: "tpl");
+            AssertJsonPropertyPresence(omittedSolution, "availableSolutionTemplateVersions", expectedPresent: false, ModelReaderWriterOptions.Json);
+
+            var explicitEmptySolution = ArmWorkloadOrchestrationModelFactory.EdgeSolutionProperties(
+                solutionTemplateId: "tpl",
+                availableSolutionTemplateVersions: Array.Empty<AvailableSolutionTemplateVersion>());
+            AssertJsonPropertyPresence(explicitEmptySolution, "availableSolutionTemplateVersions", expectedPresent: true, ModelReaderWriterOptions.Json);
+
+            // EdgeSolutionVersionProperties: omitted vs explicit empty (Json format writes read-only properties)
+            var omittedSolutionVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(solutionTemplateVersionId: "stv");
+            AssertJsonPropertyPresence(omittedSolutionVersion, "stages", expectedPresent: false, ModelReaderWriterOptions.Json);
+            AssertJsonPropertyPresence(omittedSolutionVersion, "solutionDependencies", expectedPresent: false, ModelReaderWriterOptions.Json);
+
+            var explicitEmptySolutionVersion = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties(
+                solutionTemplateVersionId: "stv",
+                stages: Array.Empty<SolutionVersionStage>(),
+                solutionDependencies: Array.Empty<EdgeSolutionDependency>());
+            AssertJsonPropertyPresence(explicitEmptySolutionVersion, "stages", expectedPresent: true, ModelReaderWriterOptions.Json);
+            AssertJsonPropertyPresence(explicitEmptySolutionVersion, "solutionDependencies", expectedPresent: true, ModelReaderWriterOptions.Json);
+        }
+
+        [Test]
+        public void HiddenBinaryCompatibilityOverloadsMatchShippedGaSignatures()
+        {
+            var factoryType = typeof(ArmWorkloadOrchestrationModelFactory);
+
+            var configCompat = factoryType.GetMethod(
+                nameof(ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties),
+                BindingFlags.Public | BindingFlags.Static,
+                binder: null,
+                new[] { typeof(string), typeof(WorkloadOrchestrationProvisioningState?) },
+                modifiers: null);
+            Assert.That(configCompat, Is.Not.Null);
+            Assert.That(configCompat.GetCustomAttribute<EditorBrowsableAttribute>()?.State, Is.EqualTo(EditorBrowsableState.Never));
+            var configResult = (EdgeConfigTemplateVersionProperties)configCompat.Invoke(null, new object[] { "yaml: 1", WorkloadOrchestrationProvisioningState.Succeeded });
+            Assert.That(configResult.ConfigurationsData.ToObjectFromJson<string>(), Is.EqualTo("yaml: 1"));
+            Assert.That(configResult.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
+
+            var schemaCompat = factoryType.GetMethod(
+                nameof(ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties),
+                BindingFlags.Public | BindingFlags.Static,
+                binder: null,
+                new[] { typeof(string), typeof(WorkloadOrchestrationProvisioningState?) },
+                modifiers: null);
+            Assert.That(schemaCompat, Is.Not.Null);
+            Assert.That(schemaCompat.GetCustomAttribute<EditorBrowsableAttribute>()?.State, Is.EqualTo(EditorBrowsableState.Never));
+            var schemaResult = (EdgeSchemaVersionProperties)schemaCompat.Invoke(null, new object[] { "schema-1", WorkloadOrchestrationProvisioningState.Succeeded });
+            Assert.That(schemaResult.ValueData.ToObjectFromJson<string>(), Is.EqualTo("schema-1"));
+            Assert.That(schemaResult.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
+
+            var stvCompat = factoryType.GetMethod(
+                nameof(ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties),
+                BindingFlags.Public | BindingFlags.Static,
+                binder: null,
+                new[]
+                {
+                    typeof(string),
+                    typeof(IDictionary<string, BinaryData>),
+                    typeof(SolutionVersionOrchestratorType?),
+                    typeof(WorkloadOrchestrationProvisioningState?)
+                },
+                modifiers: null);
+            Assert.That(stvCompat, Is.Not.Null);
+            Assert.That(stvCompat.GetCustomAttribute<EditorBrowsableAttribute>()?.State, Is.EqualTo(EditorBrowsableState.Never));
+            var stvResult = (EdgeSolutionTemplateVersionProperties)stvCompat.Invoke(
+                null,
+                new object[] { "cfg", null, SolutionVersionOrchestratorType.TO, WorkloadOrchestrationProvisioningState.Succeeded });
+            Assert.That(stvResult.ConfigurationsData.ToObjectFromJson<string>(), Is.EqualTo("cfg"));
+            Assert.That(stvResult.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
+
+            var svCompat = factoryType.GetMethod(
+                nameof(ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties),
+                BindingFlags.Public | BindingFlags.Static,
+                binder: null,
+                new[]
+                {
+                    typeof(string),
+                    typeof(int?),
+                    typeof(string),
+                    typeof(string),
+                    typeof(string),
+                    typeof(IDictionary<string, BinaryData>),
+                    typeof(string),
+                    typeof(string),
+                    typeof(SolutionInstanceState?),
+                    typeof(string),
+                    typeof(IEnumerable<EdgeSolutionDependency>),
+                    typeof(ResponseError),
+                    typeof(string),
+                    typeof(EdgeJobType?),
+                    typeof(WorkloadOrchestrationProvisioningState?)
+                },
+                modifiers: null);
+            Assert.That(svCompat, Is.Not.Null);
+            Assert.That(svCompat.GetCustomAttribute<EditorBrowsableAttribute>()?.State, Is.EqualTo(EditorBrowsableState.Never));
+            var svResult = (EdgeSolutionVersionProperties)svCompat.Invoke(
+                null,
+                new object[]
+                {
+                    "tplVer", 1, "target", "cfg-1", "line-1", null, "rev", "val",
+                    SolutionInstanceState.InReview, "inst", null, null, "https://contoso.com/track",
+                    EdgeJobType.Deploy, WorkloadOrchestrationProvisioningState.Succeeded
+                });
+            Assert.That(svResult.ConfigurationData.ToObjectFromJson<string>(), Is.EqualTo("cfg-1"));
+            Assert.That(svResult.TargetLevelConfigurationData.ToObjectFromJson<string>(), Is.EqualTo("line-1"));
+            AssertJsonPropertyPresence(svResult, "stages", expectedPresent: false, ModelReaderWriterOptions.Json);
+            AssertJsonPropertyPresence(svResult, "solutionDependencies", expectedPresent: false, ModelReaderWriterOptions.Json);
+        }
+
+        private static void AssertJsonPropertyPresence<T>(T model, string propertyName, bool expectedPresent, ModelReaderWriterOptions options = null)
+            where T : IPersistableModel<T>
+        {
+            var data = ModelReaderWriter.Write(model, options ?? ModelReaderWriterOptions.Json, AzureResourceManagerWorkloadOrchestrationContext.Default);
+            using var document = JsonDocument.Parse(data);
+            Assert.That(document.RootElement.TryGetProperty(propertyName, out _), Is.EqualTo(expectedPresent), $"Expected '{propertyName}' presence={expectedPresent} in {data}");
         }
     }
 }

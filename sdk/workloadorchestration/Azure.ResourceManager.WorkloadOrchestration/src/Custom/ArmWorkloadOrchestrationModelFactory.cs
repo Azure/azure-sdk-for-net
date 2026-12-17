@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             string solutionConfiguration = default)
             => new BulkPublishTargetDetails(
                 targetId,
-                (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependencyContent>()).ToList(),
+                solutionDependencies?.ToList() ?? (IList<EdgeSolutionDependencyContent>)new ChangeTrackingList<EdgeSolutionDependencyContent>(),
                 solutionInstanceName,
                 solutionVersionId,
                 solutionConfiguration,
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             => new EdgeSolutionProperties(
                 solutionTemplateId,
                 displayName,
-                (availableSolutionTemplateVersions ?? new ChangeTrackingList<AvailableSolutionTemplateVersion>()).ToList(),
+                availableSolutionTemplateVersions?.ToList() ?? (IReadOnlyList<AvailableSolutionTemplateVersion>)new ChangeTrackingList<AvailableSolutionTemplateVersion>(),
                 provisioningState,
                 default);
 
@@ -237,8 +237,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             string uniqueIdentifier = default)
             => new EdgeContextProperties(
                 uniqueIdentifier,
-                (capabilities ?? new ChangeTrackingList<ContextCapability>()).ToList(),
-                (hierarchies ?? new ChangeTrackingList<ContextHierarchy>()).ToList(),
+                capabilities?.ToList() ?? (IList<ContextCapability>)new ChangeTrackingList<ContextCapability>(),
+                hierarchies?.ToList() ?? (IList<ContextHierarchy>)new ChangeTrackingList<ContextHierarchy>(),
                 provisioningState,
                 default);
 
@@ -309,9 +309,9 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 externalValidationId,
                 state,
                 currentStage,
-                (stages ?? new ChangeTrackingList<SolutionVersionStage>()).ToList(),
+                stages?.ToList() ?? (IReadOnlyList<SolutionVersionStage>)new ChangeTrackingList<SolutionVersionStage>(),
                 solutionInstanceName,
-                (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependency>()).ToList(),
+                solutionDependencies?.ToList() ?? (IReadOnlyList<EdgeSolutionDependency>)new ChangeTrackingList<EdgeSolutionDependency>(),
                 errorDetails,
                 latestActionTrackingUri,
                 latestActionTriggeredBy,
