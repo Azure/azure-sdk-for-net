@@ -302,9 +302,15 @@ namespace Azure.ResourceManager.Monitor.Workspaces
         public static Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource GetTraceAssociation(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
         public static Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource GetTraceAssociationAtResourceGroup(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
         public static Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource GetTraceAssociationAtResourceGroupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource> GetTraceAssociationAtResourceGroups(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource> GetTraceAssociationAtResourceGroupsAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource GetTraceAssociationAtSubscription(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource) { throw null; }
         public static Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource GetTraceAssociationAtSubscriptionResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptions(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptionsAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource GetTraceAssociationResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource> GetTraceAssociations(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource> GetTraceAssociationsAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.Monitor.Workspaces.TraceContainerResource GetTraceContainerResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
     }
     public partial class TraceAssociationAtResourceGroupResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationData>
@@ -426,6 +432,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         public virtual Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource GetTraceAssociationAtResourceGroupResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource GetTraceAssociationAtSubscriptionResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource GetTraceAssociationResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource> GetTraceAssociations(Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationResource> GetTraceAssociationsAsync(Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.Monitor.Workspaces.TraceContainerResource GetTraceContainerResource(Azure.Core.ResourceIdentifier id) { throw null; }
     }
     public partial class MockableMonitorWorkspacesResourceGroupResource : Azure.ResourceManager.ArmResource
@@ -435,6 +443,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Monitor.Workspaces.MonitorWorkspaceResource>> GetMonitorWorkspaceAsync(string azureMonitorWorkspaceName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.Monitor.Workspaces.MonitorWorkspaceCollection GetMonitorWorkspaces() { throw null; }
         public virtual Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource GetTraceAssociationAtResourceGroup() { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource> GetTraceAssociationAtResourceGroups(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtResourceGroupResource> GetTraceAssociationAtResourceGroupsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class MockableMonitorWorkspacesSubscriptionResource : Azure.ResourceManager.ArmResource
     {
@@ -442,6 +452,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         public virtual Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.MonitorWorkspaceResource> GetMonitorWorkspaces(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.MonitorWorkspaceResource> GetMonitorWorkspacesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource GetTraceAssociationAtSubscription() { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptions(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.Monitor.Workspaces.TraceAssociationAtSubscriptionResource> GetTraceAssociationAtSubscriptionsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
 }
 namespace Azure.ResourceManager.Monitor.Workspaces.Models

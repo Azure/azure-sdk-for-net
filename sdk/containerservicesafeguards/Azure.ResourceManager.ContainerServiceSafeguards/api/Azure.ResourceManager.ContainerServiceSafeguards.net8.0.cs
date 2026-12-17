@@ -10,6 +10,8 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards
     {
         public static Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource GetDeploymentSafeguard(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
         public static Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource GetDeploymentSafeguardResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.Pageable<Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource> GetDeploymentSafeguards(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.AsyncPageable<Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource> GetDeploymentSafeguardsAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class DeploymentSafeguardData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardData>
     {
@@ -53,6 +55,8 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards.Mocking
         protected MockableContainerServiceSafeguardsArmClient() { }
         public virtual Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource GetDeploymentSafeguard(Azure.Core.ResourceIdentifier scope) { throw null; }
         public virtual Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource GetDeploymentSafeguardResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource> GetDeploymentSafeguards(Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.ContainerServiceSafeguards.DeploymentSafeguardResource> GetDeploymentSafeguardsAsync(Azure.Core.ResourceIdentifier scope, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
 }
 namespace Azure.ResourceManager.ContainerServiceSafeguards.Models
