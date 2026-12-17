@@ -18,15 +18,21 @@ namespace Azure.Messaging.WebPubSub.Tests
             var options = new WebPubSubServiceClientOptions { Transport = transport };
             var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new AzureKeyCredential("test-key"), options);
 
-            Assert.Throws<ArgumentException>(() => client.SendToUser(value, "message"));
-            Assert.Throws<ArgumentException>(() => client.CloseUserConnections(value));
-            Assert.Throws<ArgumentException>(() => client.AddUserToGroup(value, "group"));
-            Assert.Throws<ArgumentException>(() => client.RemoveUserFromGroup(value, "group"));
-            Assert.Throws<ArgumentException>(() => client.AddUserToGroup("user", value));
-            Assert.Throws<ArgumentException>(() => client.CloseConnection(value));
-            Assert.Throws<ArgumentException>(() => client.SendToGroup(value, "message"));
+            Assert.AreEqual("userId", Assert.Throws<ArgumentException>(() => client.SendToUser(value, "message")).ParamName);
+            Assert.AreEqual("userId", Assert.Throws<ArgumentException>(() => client.CloseUserConnections(value)).ParamName);
+            Assert.AreEqual("group", Assert.Throws<ArgumentException>(() => client.AddUserToGroup(value, "user")).ParamName);
+            Assert.AreEqual("userId", Assert.Throws<ArgumentException>(() => client.AddUserToGroup("group", value)).ParamName);
+            Assert.AreEqual("group", Assert.Throws<ArgumentException>(() => client.RemoveUserFromGroup(value, "user")).ParamName);
+            Assert.AreEqual("connectionId", Assert.Throws<ArgumentException>(() => client.CloseConnection(value)).ParamName);
+            Assert.AreEqual("group", Assert.Throws<ArgumentException>(() => client.SendToGroup(value, "message")).ParamName);
+            Assert.AreEqual("connectionId", Assert.Throws<ArgumentException>(() => client.AddConnectionToGroup("group", value)).ParamName);
+            Assert.AreEqual("group", Assert.Throws<ArgumentException>(() => client.AddConnectionToGroup(value, "connection")).ParamName);
+            Assert.AreEqual("connectionId", Assert.Throws<ArgumentException>(() =>
+                client.GrantPermission(WebPubSubPermission.SendToGroup, value, "group")).ParamName);
 
-            Assert.Throws<ArgumentException>(() => new WebPubSubServiceClient(new Uri("https://example.test"), value, new AzureKeyCredential("test-key"), options));
+            var error = Assert.Throws<ArgumentException>(() =>
+                new WebPubSubServiceClient(new Uri("https://example.test"), value, new AzureKeyCredential("test-key"), options));
+            Assert.AreEqual("hub", error.ParamName);
         }
 
         [TestCase(".")]
@@ -41,9 +47,10 @@ namespace Azure.Messaging.WebPubSub.Tests
             };
             var client = new WebPubSubServiceClient(new Uri("https://example.test"), "hub", new MockCredential(), options);
 
-            Assert.ThrowsAsync<ArgumentException>(async () => await client.SendToUserAsync(value, "message"));
-            Assert.ThrowsAsync<ArgumentException>(async () => await client.CloseUserConnectionsAsync(value));
-            Assert.ThrowsAsync<ArgumentException>(async () => await client.AddUserToGroupAsync(value, "group"));
+            Assert.AreEqual("userId", Assert.ThrowsAsync<ArgumentException>(() => client.SendToUserAsync(value, "message")).ParamName);
+            Assert.AreEqual("userId", Assert.ThrowsAsync<ArgumentException>(() => client.CloseUserConnectionsAsync(value)).ParamName);
+            Assert.AreEqual("group", Assert.ThrowsAsync<ArgumentException>(() => client.AddUserToGroupAsync(value, "user")).ParamName);
+            Assert.AreEqual("userId", Assert.ThrowsAsync<ArgumentException>(() => client.AddUserToGroupAsync("group", value)).ParamName);
         }
 
         [TestCase("alice.smith")]
