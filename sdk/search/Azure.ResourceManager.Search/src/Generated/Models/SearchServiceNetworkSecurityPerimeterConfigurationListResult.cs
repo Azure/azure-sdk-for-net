@@ -13,23 +13,23 @@ using Azure.ResourceManager.Search;
 namespace Azure.ResourceManager.Search.Models
 {
     /// <summary> The response of a NetworkSecurityPerimeterConfiguration list operation. </summary>
-    internal partial class NetworkSecurityPerimeterConfigurationListResult
+    internal partial class SearchServiceNetworkSecurityPerimeterConfigurationListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfigurationListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SearchServiceNetworkSecurityPerimeterConfigurationListResult"/>. </summary>
         /// <param name="value"> The NetworkSecurityPerimeterConfiguration items on this page. </param>
-        internal NetworkSecurityPerimeterConfigurationListResult(IEnumerable<SearchServiceNetworkSecurityPerimeterConfigurationData> value)
+        internal SearchServiceNetworkSecurityPerimeterConfigurationListResult(IEnumerable<SearchServiceNetworkSecurityPerimeterConfigurationData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfigurationListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SearchServiceNetworkSecurityPerimeterConfigurationListResult"/>. </summary>
         /// <param name="value"> The NetworkSecurityPerimeterConfiguration items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkSecurityPerimeterConfigurationListResult(IList<SearchServiceNetworkSecurityPerimeterConfigurationData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SearchServiceNetworkSecurityPerimeterConfigurationListResult(IList<SearchServiceNetworkSecurityPerimeterConfigurationData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

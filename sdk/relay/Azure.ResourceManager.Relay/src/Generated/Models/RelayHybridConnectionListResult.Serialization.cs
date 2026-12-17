@@ -10,68 +10,68 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.Resources.DeploymentStacks;
+using Azure.ResourceManager.Relay;
 
-namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
+namespace Azure.ResourceManager.Relay.Models
 {
-    /// <summary> The response of a DeploymentStacksWhatIfResult list operation. </summary>
-    internal partial class DeploymentStacksWhatIfResultListResult : IJsonModel<DeploymentStacksWhatIfResultListResult>
+    /// <summary> The response of a HybridConnection list operation. </summary>
+    internal partial class RelayHybridConnectionListResult : IJsonModel<RelayHybridConnectionListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="DeploymentStacksWhatIfResultListResult"/> for deserialization. </summary>
-        internal DeploymentStacksWhatIfResultListResult()
+        /// <summary> Initializes a new instance of <see cref="RelayHybridConnectionListResult"/> for deserialization. </summary>
+        internal RelayHybridConnectionListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DeploymentStacksWhatIfResultListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual RelayHybridConnectionListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RelayHybridConnectionListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDeploymentStacksWhatIfResultListResult(document.RootElement, options);
+                        return DeserializeRelayHybridConnectionListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RelayHybridConnectionListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RelayHybridConnectionListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerResourcesDeploymentStacksContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerRelayContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RelayHybridConnectionListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DeploymentStacksWhatIfResultListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RelayHybridConnectionListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeploymentStacksWhatIfResultListResult IPersistableModel<DeploymentStacksWhatIfResultListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RelayHybridConnectionListResult IPersistableModel<RelayHybridConnectionListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DeploymentStacksWhatIfResultListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<RelayHybridConnectionListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeploymentStacksWhatIfResultListResult"/> from. </param>
-        internal static DeploymentStacksWhatIfResultListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RelayHybridConnectionListResult"/> from. </param>
+        internal static RelayHybridConnectionListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDeploymentStacksWhatIfResultListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeRelayHybridConnectionListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DeploymentStacksWhatIfResultListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<RelayHybridConnectionListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RelayHybridConnectionListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(RelayHybridConnectionListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DeploymentStackWhatIfResultData item in Value)
+            foreach (RelayHybridConnectionData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeploymentStacksWhatIfResultListResult IJsonModel<DeploymentStacksWhatIfResultListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RelayHybridConnectionListResult IJsonModel<RelayHybridConnectionListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DeploymentStacksWhatIfResultListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual RelayHybridConnectionListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DeploymentStacksWhatIfResultListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RelayHybridConnectionListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DeploymentStacksWhatIfResultListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(RelayHybridConnectionListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDeploymentStacksWhatIfResultListResult(document.RootElement, options);
+            return DeserializeRelayHybridConnectionListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static DeploymentStacksWhatIfResultListResult DeserializeDeploymentStacksWhatIfResultListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static RelayHybridConnectionListResult DeserializeRelayHybridConnectionListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<DeploymentStackWhatIfResultData> value = default;
+            IList<RelayHybridConnectionData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DeploymentStackWhatIfResultData> array = new List<DeploymentStackWhatIfResultData>();
+                    List<RelayHybridConnectionData> array = new List<RelayHybridConnectionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeploymentStackWhatIfResultData.DeserializeDeploymentStackWhatIfResultData(item, options));
+                        array.Add(RelayHybridConnectionData.DeserializeRelayHybridConnectionData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DeploymentStacksWhatIfResultListResult(value ?? new ChangeTrackingList<DeploymentStackWhatIfResultData>(), nextLink, additionalBinaryDataProperties);
+            return new RelayHybridConnectionListResult(value ?? new ChangeTrackingList<RelayHybridConnectionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -12,32 +12,32 @@ using Azure.ResourceManager.Relay;
 
 namespace Azure.ResourceManager.Relay.Models
 {
-    /// <summary> The response of a HybridConnection list operation. </summary>
-    internal partial class HybridConnectionListResult
+    /// <summary> The response of a AuthorizationRule list operation. </summary>
+    internal partial class RelayAuthorizationRuleListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="HybridConnectionListResult"/>. </summary>
-        /// <param name="value"> The HybridConnection items on this page. </param>
-        internal HybridConnectionListResult(IEnumerable<RelayHybridConnectionData> value)
+        /// <summary> Initializes a new instance of <see cref="RelayAuthorizationRuleListResult"/>. </summary>
+        /// <param name="value"> The AuthorizationRule items on this page. </param>
+        internal RelayAuthorizationRuleListResult(IEnumerable<RelayAuthorizationRuleData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="HybridConnectionListResult"/>. </summary>
-        /// <param name="value"> The HybridConnection items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="RelayAuthorizationRuleListResult"/>. </summary>
+        /// <param name="value"> The AuthorizationRule items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HybridConnectionListResult(IList<RelayHybridConnectionData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RelayAuthorizationRuleListResult(IList<RelayAuthorizationRuleData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The HybridConnection items on this page. </summary>
-        public IList<RelayHybridConnectionData> Value { get; }
+        /// <summary> The AuthorizationRule items on this page. </summary>
+        public IList<RelayAuthorizationRuleData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

@@ -15,63 +15,63 @@ using Azure.ResourceManager.SecretsStoreExtension;
 namespace Azure.ResourceManager.SecretsStoreExtension.Models
 {
     /// <summary> The response of a AzureKeyVaultSecretProviderClass list operation. </summary>
-    internal partial class AzureKeyVaultSecretProviderClassListResult : IJsonModel<AzureKeyVaultSecretProviderClassListResult>
+    internal partial class KeyVaultSecretProviderClassListResult : IJsonModel<KeyVaultSecretProviderClassListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="AzureKeyVaultSecretProviderClassListResult"/> for deserialization. </summary>
-        internal AzureKeyVaultSecretProviderClassListResult()
+        /// <summary> Initializes a new instance of <see cref="KeyVaultSecretProviderClassListResult"/> for deserialization. </summary>
+        internal KeyVaultSecretProviderClassListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AzureKeyVaultSecretProviderClassListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual KeyVaultSecretProviderClassListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureKeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAzureKeyVaultSecretProviderClassListResult(document.RootElement, options);
+                        return DeserializeKeyVaultSecretProviderClassListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AzureKeyVaultSecretProviderClassListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(KeyVaultSecretProviderClassListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureKeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerSecretsStoreExtensionContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AzureKeyVaultSecretProviderClassListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(KeyVaultSecretProviderClassListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AzureKeyVaultSecretProviderClassListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KeyVaultSecretProviderClassListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureKeyVaultSecretProviderClassListResult IPersistableModel<AzureKeyVaultSecretProviderClassListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KeyVaultSecretProviderClassListResult IPersistableModel<KeyVaultSecretProviderClassListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AzureKeyVaultSecretProviderClassListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<KeyVaultSecretProviderClassListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AzureKeyVaultSecretProviderClassListResult"/> from. </param>
-        internal static AzureKeyVaultSecretProviderClassListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KeyVaultSecretProviderClassListResult"/> from. </param>
+        internal static KeyVaultSecretProviderClassListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAzureKeyVaultSecretProviderClassListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeKeyVaultSecretProviderClassListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AzureKeyVaultSecretProviderClassListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<KeyVaultSecretProviderClassListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureKeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AzureKeyVaultSecretProviderClassListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(KeyVaultSecretProviderClassListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AzureKeyVaultSecretProviderClassListResult IJsonModel<AzureKeyVaultSecretProviderClassListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        KeyVaultSecretProviderClassListResult IJsonModel<KeyVaultSecretProviderClassListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AzureKeyVaultSecretProviderClassListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual KeyVaultSecretProviderClassListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AzureKeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultSecretProviderClassListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AzureKeyVaultSecretProviderClassListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(KeyVaultSecretProviderClassListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAzureKeyVaultSecretProviderClassListResult(document.RootElement, options);
+            return DeserializeKeyVaultSecretProviderClassListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AzureKeyVaultSecretProviderClassListResult DeserializeAzureKeyVaultSecretProviderClassListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static KeyVaultSecretProviderClassListResult DeserializeKeyVaultSecretProviderClassListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AzureKeyVaultSecretProviderClassListResult(value ?? new ChangeTrackingList<KeyVaultSecretProviderClassData>(), nextLink, additionalBinaryDataProperties);
+            return new KeyVaultSecretProviderClassListResult(value ?? new ChangeTrackingList<KeyVaultSecretProviderClassData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
