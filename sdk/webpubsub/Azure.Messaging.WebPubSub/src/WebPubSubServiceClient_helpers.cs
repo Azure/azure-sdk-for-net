@@ -306,13 +306,17 @@ namespace Azure.Messaging.WebPubSub
                 groups);
         }
 
-        private string GetRelativeClientEndpoint(WebPubSubClientProtocol clientProtocol) => clientProtocol switch
+        private string GetRelativeClientEndpoint(WebPubSubClientProtocol clientProtocol)
         {
-            WebPubSubClientProtocol.Default => $"client/hubs/{_hub}",
-            WebPubSubClientProtocol.Mqtt => $"clients/mqtt/hubs/{_hub}",
-            WebPubSubClientProtocol.SocketIO => $"clients/socketio/hubs/{_hub}",
-            _ => throw new ArgumentOutOfRangeException(nameof(clientProtocol))
-        };
+            string prefix = clientProtocol switch
+            {
+                WebPubSubClientProtocol.Default => "client/hubs/",
+                WebPubSubClientProtocol.Mqtt => "clients/mqtt/hubs/",
+                WebPubSubClientProtocol.SocketIO => "clients/socketio/hubs/",
+                _ => throw new ArgumentOutOfRangeException(nameof(clientProtocol))
+            };
+            return prefix + Uri.EscapeDataString(_hub);
+        }
 
         private async Task<string> GetClientAccessTokenCore(
              DateTimeOffset expiresAt,

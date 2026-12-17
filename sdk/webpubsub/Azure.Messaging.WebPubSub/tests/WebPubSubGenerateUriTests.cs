@@ -49,6 +49,23 @@ namespace Azure.Messaging.WebPubSub.Tests
             Assert.True((await serviceClient.GetClientAccessUriAsync(DateTimeOffset.Now, default, default, default, clientType, default)).ToString().StartsWith(expectedUriPrefix));
         }
 
+        [TestCase(WebPubSubClientProtocol.Default, "%2e%2e", "/client/hubs/%252e%252e")]
+        [TestCase(WebPubSubClientProtocol.Mqtt, "team/blue", "/clients/mqtt/hubs/team%2Fblue")]
+        [TestCase(WebPubSubClientProtocol.SocketIO, "chat.v2", "/clients/socketio/hubs/chat.v2")]
+        public async Task ClientUriAndAudienceUseOneHubSegment(WebPubSubClientProtocol protocol, string hub, string expectedPath)
+        {
+            var endpoint = new Uri("https://example.test");
+            var client = new WebPubSubServiceClient(endpoint, hub, new AzureKeyCredential(FakeAccessKey));
+            Uri uri = client.GetClientAccessUri(clientProtocol: protocol);
+            Assert.AreEqual(expectedPath, uri.AbsolutePath);
+            var token = HttpUtility.ParseQueryString(uri.Query).Get("access_token");
+            Assert.AreEqual("https://example.test" + expectedPath, s_jwtTokenHandler.ReadJwtToken(token).Audiences.Single());
+
+            var entraClient = new WebPubSubServiceSubClass(endpoint, hub, new DefaultAzureCredential());
+            Uri asyncUri = await entraClient.GetClientAccessUriAsync(clientProtocol: protocol);
+            Assert.AreEqual(expectedPath, asyncUri.AbsolutePath);
+        }
+
         [TestCase(WebPubSubClientProtocol.Default, "/client", "default")]
         [TestCase(WebPubSubClientProtocol.Mqtt, "/clients/mqtt", "mqtt")]
         [TestCase(WebPubSubClientProtocol.SocketIO, "/clients/socketio", "socketio")]
