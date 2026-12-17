@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerConnectionPolicyListResult result = ServerConnectionPolicyListResult.FromResponse(response);
+                    SqlServerConnectionPolicyListResult result = SqlServerConnectionPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerConnectionPolicyData>.FromValues((IReadOnlyList<SqlServerConnectionPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerConnectionPolicyListResult result = ServerConnectionPolicyListResult.FromResponse(response);
+                    SqlServerConnectionPolicyListResult result = SqlServerConnectionPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerConnectionPolicyData>.FromValues((IReadOnlyList<SqlServerConnectionPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobTargetGroupListResult result = JobTargetGroupListResult.FromResponse(response);
+                    SqlServerJobTargetGroupListResult result = SqlServerJobTargetGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobTargetGroupData>.FromValues((IReadOnlyList<SqlServerJobTargetGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobTargetGroupListResult result = JobTargetGroupListResult.FromResponse(response);
+                    SqlServerJobTargetGroupListResult result = SqlServerJobTargetGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobTargetGroupData>.FromValues((IReadOnlyList<SqlServerJobTargetGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
