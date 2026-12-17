@@ -320,7 +320,7 @@ function Export-PrReReviewInput {
         if ($text.Length -le 4000) {
             [IO.File]::WriteAllText((Join-Path $InputDirectory $patchFile), $text)
             $readFiles.Add($patchFile)
-            $chunks.Add([ordered]@{ content = $text })
+            $chunks.Add([ordered]@{ content = $text; file = $patchFile })
         } else {
             for ($offset = 0; $offset -lt $text.Length;) {
                 $length = [Math]::Min(4000, $text.Length - $offset)
@@ -335,7 +335,7 @@ function Export-PrReReviewInput {
                 $partText = "# Review input part $partNumber [$partMarker]`n" + $text.Substring($offset, $length) + "`n# End of part [$partMarker]`n"
                 [IO.File]::WriteAllText((Join-Path $InputDirectory $partFile), $partText)
                 $readFiles.Add($partFile)
-                $chunks.Add([ordered]@{ content = $partText })
+                $chunks.Add([ordered]@{ content = $partText; file = $partFile })
                 $offset += $length
             }
         }

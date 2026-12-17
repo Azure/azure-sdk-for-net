@@ -214,6 +214,108 @@ Describe 'Assert-PrReReviewReadCoverage' {
     }
 }
 
+Describe 'Get-PrReReviewUnreadParts' {
+    BeforeAll {
+        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+
+        # Markers like the exporter's: the changelog in one read file, the client split into three parts.
+        $script:Parts = [ordered]@{
+            'patches/0001.patch' = "# Review input 1/2: CHANGELOG.md (modified, +1 -1)`n+- Added WidgetClient.`n# End of review input 1/2 [0123456789abcdef]`n"
+            'patches/2-part-1.txt' = "# Review input part 1 [1111111111111111]`n+public class WidgetClient`n# End of part [1111111111111111]`n"
+            'patches/2-part-2.txt' = "# Review input part 2 [2222222222222222]`n+    public Widget GetWidget(string name)`n+    {`n# End of part [2222222222222222]`n"
+            'patches/2-part-3.txt' = "# Review input part 3 [3333333333333333]`n+    }`n# End of part [3333333333333333]`n"
+        }
+        $script:PartMarkers = Join-Path $TestDrive 'part-markers.json'
+        $files = @(
+            [ordered]@{ path = 'sdk/widgets/Azure.Widgets/CHANGELOG.md'; marker = '0123456789abcdef'; chunks = @([ordered]@{ content = $script:Parts['patches/0001.patch']; file = 'patches/0001.patch' }) }
+            [ordered]@{ path = 'sdk/widgets/Azure.Widgets/src/WidgetClient.cs'; marker = 'fedcba9876543210'; chunks = @(
+                foreach ($name in 'patches/2-part-1.txt', 'patches/2-part-2.txt', 'patches/2-part-3.txt') { [ordered]@{ content = $script:Parts[$name]; file = $name } }
+            ) }
+        )
+        [IO.File]::WriteAllText($script:PartMarkers, (ConvertTo-Json -InputObject ([ordered]@{ headSha = 'abc1234'; files = $files }) -Depth 10))
+    }
+
+    It 'lists each part that no single tool result shows in full, including a filtered read' {
+        $filtered = ($script:Parts['patches/2-part-2.txt'] -split "`n" | Where-Object { $_ -cne '+    {' }) -join "`n"
+        $log = New-SessionLog @(
+            (New-ToolResult "$($script:Parts['patches/0001.patch'])$($script:Parts['patches/2-part-1.txt'])")
+            (New-ToolResult $filtered)
+        )
+        $result = Get-PrReReviewUnreadParts -MarkersPath $script:PartMarkers -SessionLogPaths @($log)
+        $result.Total | Should -Be 2
+        $result.Unread.Count | Should -Be 1
+        $result.Unread[0].Path | Should -BeExactly 'sdk/widgets/Azure.Widgets/src/WidgetClient.cs'
+        [string[]]$result.Unread[0].Parts | Should -Be @('patches/2-part-2.txt', 'patches/2-part-3.txt')
+    }
+
+    It 'combines the tool logs of every session in the run' {
+        $first = New-SessionLog @((New-ToolResult "$($script:Parts['patches/0001.patch'])$($script:Parts['patches/2-part-1.txt'])"))
+        $second = New-SessionLog @((New-ToolResult "$($script:Parts['patches/2-part-2.txt'])$($script:Parts['patches/2-part-3.txt'])"))
+        (Get-PrReReviewUnreadParts -MarkersPath $script:PartMarkers -SessionLogPaths @($first, $second)).Unread.Count | Should -Be 0
+    }
+}
+
+Describe 'Invoke-PrReReviewReadCheck.ps1' {
+    BeforeAll {
+        # The workflow stages the script beside copies of the guard module and the markers; this mirrors that layout.
+        $script:Staged = Join-Path $TestDrive 'read-check'
+        $null = New-Item -ItemType Directory -Path $script:Staged
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Invoke-PrReReviewReadCheck.ps1'), (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Destination $script:Staged
+
+        function Set-StagedMarkers {
+            param([int]$Count)
+
+            $files = @(foreach ($i in 1..$Count) {
+                $marker = '{0:x16}' -f $i
+                $name = 'patches/{0:d4}.patch' -f $i
+                [ordered]@{ path = "src/File$i.cs"; marker = $marker; chunks = @([ordered]@{ content = "# Review input $i/${Count}: src/File$i.cs (modified, +1 -1)`n+line $i`n# End of review input $i/$Count [$marker]`n"; file = $name }) }
+            })
+            [IO.File]::WriteAllText((Join-Path $script:Staged 'markers.json'), (ConvertTo-Json -InputObject ([ordered]@{ headSha = 'abc1234'; files = $files }) -Depth 10))
+            return $files
+        }
+
+        function New-SessionState {
+            param([object[]]$Events)
+
+            $directory = Join-Path $TestDrive "session-state-$([guid]::NewGuid())"
+            $session = Join-Path $directory ([guid]::NewGuid())
+            $null = New-Item -ItemType Directory -Path $session
+            [IO.File]::WriteAllLines((Join-Path $session 'events.jsonl'), [string[]]@($Events | ForEach-Object { ConvertTo-Json -InputObject $_ -Depth 10 -Compress }))
+            return $directory
+        }
+
+        function Invoke-ReadCheck {
+            param([string]$SessionState)
+
+            $env:AGENT_SESSION_STATE = $SessionState
+            try { return (& (Join-Path $script:Staged 'Invoke-PrReReviewReadCheck.ps1')) -join "`n" }
+            finally { Remove-Item Env:AGENT_SESSION_STATE }
+        }
+    }
+
+    # gh-aw hands the agent a file path instead of the text when a tool's output exceeds 500 characters.
+    It 'lists the read files to reread in fewer than 500 characters' {
+        $files = Set-StagedMarkers 60
+        $text = Invoke-ReadCheck (New-SessionState @((New-ToolResult $files[0].chunks[0].content)))
+        $text.Length | Should -BeLessThan 500
+        $text | Should -Match '\b59\b'
+        $text | Should -Match 'patches/0002\.patch'
+        $text | Should -Not -Match 'patches/0001\.patch'
+        $text | Should -Match '(?i)\bmore\b'
+    }
+
+    It 'reports when every part was read' {
+        $files = Set-StagedMarkers 2
+        $text = Invoke-ReadCheck (New-SessionState @((New-ToolResult (($files | ForEach-Object { $_.chunks[0].content }) -join ''))))
+        $text | Should -Match '(?i)\bevery exported part\b'
+    }
+
+    It 'says it cannot check when it finds no tool log' {
+        $null = Set-StagedMarkers 1
+        Invoke-ReadCheck (Join-Path $TestDrive 'no-session-state') | Should -Match '(?i)could not find'
+    }
+}
+
 Describe 'Invoke-PrReReviewCoverageGuard.ps1' {
     BeforeEach {
         $script:PreviousEnvironment = @{}
