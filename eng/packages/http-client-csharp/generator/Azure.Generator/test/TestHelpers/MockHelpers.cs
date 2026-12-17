@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-using Azure.Generator.Providers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.TypeSpec.Generator;
@@ -95,7 +94,7 @@ namespace Azure.Generator.Tests.TestHelpers
             string? inputNamespace = null,
             IEnumerable<string>? lastContractSources = null,
             string? outputDirectory = null,
-            Func<InputLongRunningServiceMethod, ClientProvider, LroOperationProvider?>? createLroOperationCore = null)
+            Func<InputServiceMethod, ClientProvider, TypeProvider?>? createOperationTypeCore = null)
         {
             IReadOnlyList<string> inputNsApiVersions = apiVersions?.Invoke() ?? [];
             IReadOnlyList<InputLiteralType> inputNsLiterals = inputLiterals?.Invoke() ?? [];
@@ -127,11 +126,11 @@ namespace Azure.Generator.Tests.TestHelpers
                 mockTypeFactory.Protected().Setup<ClientProvider?>("CreateClientCore", ItExpr.IsAny<InputClient>()).Returns(createClientCore);
             }
 
-            if (createLroOperationCore is not null)
+            if (createOperationTypeCore is not null)
             {
                 mockTypeFactory ??= new Mock<AzureTypeFactory>() { CallBase = true };
-                mockTypeFactory.Protected().Setup<LroOperationProvider?>("CreateLroOperationCore",
-                    ItExpr.IsAny<InputLongRunningServiceMethod>(), ItExpr.IsAny<ClientProvider>()).Returns(createLroOperationCore);
+                mockTypeFactory.Protected().Setup<TypeProvider?>("CreateOperationTypeCore",
+                    ItExpr.IsAny<InputServiceMethod>(), ItExpr.IsAny<ClientProvider>()).Returns(createOperationTypeCore);
             }
 
             // initialize the mock singleton instance of the plugin

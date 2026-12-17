@@ -22,7 +22,7 @@ namespace Samples
         public virtual global::Azure.Operation<global::System.BinaryData> Start(global::Azure.WaitUntil waitUntil, global::Azure.RequestContext context)
         {
             using global::Azure.Core.HttpMessage message = this.CreateStartRequest(context);
-            return global::Azure.Core.ProtocolOperationHelpers.ProcessMessageWithMonitor<global::System.BinaryData, global::Samples.StartOperation>(Pipeline, message, ClientDiagnostics, "TestClient.Start", global::Azure.Core.OperationFinalStateVia.Location, context, waitUntil, response => response.Content, (operation, monitor) => new global::Samples.StartOperation(operation, monitor));
+            return global::Azure.Core.ProtocolOperationHelpers.ProcessMessageWithMonitor<global::System.BinaryData, global::Samples.TestClient.StartOperation>(Pipeline, message, ClientDiagnostics, "TestClient.Start", global::Azure.Core.OperationFinalStateVia.Location, context, waitUntil, response => response.Content, (operation, monitor) => new global::Samples.TestClient.StartOperation(operation, monitor));
         }
 
         /// <summary> start description. </summary>
@@ -32,7 +32,7 @@ namespace Samples
         public virtual async global::System.Threading.Tasks.Task<global::Azure.Operation<global::System.BinaryData>> StartAsync(global::Azure.WaitUntil waitUntil, global::Azure.RequestContext context)
         {
             using global::Azure.Core.HttpMessage message = this.CreateStartRequest(context);
-            return await global::Azure.Core.ProtocolOperationHelpers.ProcessMessageWithMonitorAsync<global::System.BinaryData, global::Samples.StartOperation>(Pipeline, message, ClientDiagnostics, "TestClient.Start", global::Azure.Core.OperationFinalStateVia.Location, context, waitUntil, response => response.Content, (operation, monitor) => new global::Samples.StartOperation(operation, monitor)).ConfigureAwait(false);
+            return await global::Azure.Core.ProtocolOperationHelpers.ProcessMessageWithMonitorAsync<global::System.BinaryData, global::Samples.TestClient.StartOperation>(Pipeline, message, ClientDiagnostics, "TestClient.Start", global::Azure.Core.OperationFinalStateVia.Location, context, waitUntil, response => response.Content, (operation, monitor) => new global::Samples.TestClient.StartOperation(operation, monitor)).ConfigureAwait(false);
         }
     }
 }

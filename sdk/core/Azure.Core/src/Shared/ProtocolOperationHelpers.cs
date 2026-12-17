@@ -64,20 +64,20 @@ namespace Azure.Core
             return operation;
         }
 
-        // Monitor responses are immutable once received, so parse each one at most once instead of on every Id access.
-        private static readonly ConditionalWeakTable<Response, ParsedMonitorResponse> s_parsedResponses = new();
+        // Monitor responses are immutable once received, so the selected ID is read at most once per response instead of on every Id access.
+        private static readonly ConditionalWeakTable<Response, MonitorOperationId> s_monitorOperationIds = new();
 
         /// <summary>
         /// Gets the operation ID selected with <c>@lroOperationId</c>. A string monitor-body property takes precedence;
-        /// otherwise the path parameter is read from the polling URI when that URI came from the selected link.
-        /// Returns <c>NOT_SET</c> when neither is available.
+        /// otherwise the path parameter is read from the polling URI. When a polling link is selected, both are only read
+        /// while the operation polls that link. Returns <c>NOT_SET</c> when neither is available.
         /// </summary>
         /// <param name="operation">The operation whose polling URI is read.</param>
         /// <param name="monitorResponse">The latest status-monitor response, or null before the first poll.</param>
         /// <param name="propertySegments">The wire names leading to the selected monitor-body property, or null.</param>
         /// <param name="pollingLinkHeader">
-        /// The response header that supplies the polling URI (<c>Operation-Location</c>, <c>Azure-AsyncOperation</c> or <c>Location</c>),
-        /// or null when the operation ID is not read from the polling URI.
+        /// The response header that supplies the selected polling link (<c>Operation-Location</c>, <c>Azure-AsyncOperation</c> or <c>Location</c>),
+        /// or null when no polling link is selected.
         /// </param>
         /// <param name="pollingRoute">
         /// The polling operation's route, in which the selected parameter keeps its RFC 6570 expansion operator,
@@ -88,13 +88,17 @@ namespace Azure.Core
             Operation operation, Response? monitorResponse, string[]? propertySegments,
             string? pollingLinkHeader, string? pollingRoute, string? pathParameter)
         {
-            if (propertySegments is not null &&
-                GetMonitorProperty(monitorResponse, propertySegments) is { ValueKind: JsonValueKind.String } property)
+            Uri? pollingUri = pollingLinkHeader is null ? null : GetPollingUri(operation, pollingLinkHeader);
+            // The selected link leads to the selected status monitor; another link's monitor body and URI don't carry its ID.
+            if (pollingLinkHeader is not null && pollingUri is null)
             {
-                return property.GetString() ?? NextLinkOperationImplementation.NotSet;
+                return NextLinkOperationImplementation.NotSet;
             }
-            return pollingLinkHeader is not null && pollingRoute is not null && pathParameter is not null &&
-                GetPollingUri(operation, pollingLinkHeader) is { } pollingUri &&
+            if (propertySegments is not null && GetMonitorOperationId(monitorResponse, propertySegments) is { } id)
+            {
+                return id;
+            }
+            return pollingUri is not null && pollingRoute is not null && pathParameter is not null &&
                 GetPathParameter(pollingUri.AbsolutePath, pollingRoute, pathParameter) is { } value
                 ? value
                 : NextLinkOperationImplementation.NotSet;
@@ -151,28 +155,34 @@ namespace Azure.Core
 
             // A reserved expansion ("{+id}") can span several segments, so it can start at any position where the preceding route
             // segments and the value's literal prefix match. Without the endpoint's path, several such positions are ambiguous.
-            string? result = null;
+            // Candidates are checked segment by segment, so only the selected one is joined.
+            if (!segments[last].EndsWith(trailing, StringComparison.Ordinal))
+            {
+                return null;
+            }
+            // A reserved value can't be empty, so it needs a character between the literals when it ends in its first segment.
+            int minimumLength = leading.Length + trailing.Length + (expansion == '+' ? 1 : 0);
+            int match = -1;
             for (int first = expansion == '+' ? firstPossible : last; first <= last; first++)
             {
-                if (!PrecedingSegmentsMatch(before, segments, first))
+                if (!segments[first].StartsWith(leading, StringComparison.Ordinal) ||
+                    (first == last && segments[last].Length < minimumLength) ||
+                    !PrecedingSegmentsMatch(before, segments, first))
                 {
                     continue;
                 }
-                string value = string.Join("/", segments, first, last - first + 1);
-                if (value.Length < leading.Length + trailing.Length ||
-                    !value.StartsWith(leading, StringComparison.Ordinal) ||
-                    !value.EndsWith(trailing, StringComparison.Ordinal) ||
-                    Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name) is not { } candidate)
-                {
-                    continue;
-                }
-                if (result is not null)
+                if (match >= 0)
                 {
                     return null;
                 }
-                result = candidate;
+                match = first;
             }
-            return result;
+            if (match < 0)
+            {
+                return null;
+            }
+            string value = string.Join("/", segments, match, last - match + 1);
+            return Unexpand(value.Substring(leading.Length, value.Length - leading.Length - trailing.Length), expansion, name);
         }
 
         private static bool TryFindPlaceholder(string route, string name, out int start, out int end, out char expansion)
@@ -277,28 +287,22 @@ namespace Azure.Core
             }
         }
 
-        private static JsonElement? GetMonitorProperty(Response? response, string[] propertySegments)
+        private static string? GetMonitorOperationId(Response? response, string[] propertySegments)
         {
-            if (response is null || GetParsedResponse(response).Root is not { } root)
+            if (response is null)
             {
                 return null;
             }
-
-            var element = root;
-            foreach (var segment in propertySegments)
+            if (!s_monitorOperationIds.TryGetValue(response, out var entry))
             {
-                if (element.ValueKind != JsonValueKind.Object || !element.TryGetProperty(segment, out element))
-                {
-                    return null;
-                }
+                entry = s_monitorOperationIds.GetValue(response,
+                    r => new MonitorOperationId(propertySegments, ReadMonitorOperationId(r, propertySegments)));
             }
-            return element.ValueKind is JsonValueKind.Null ? null : element;
+            // Each generated operation type selects one property, so a monitor response is only read with other segments in error.
+            return entry.IsFor(propertySegments) ? entry.Value : ReadMonitorOperationId(response, propertySegments);
         }
 
-        private static ParsedMonitorResponse GetParsedResponse(Response response)
-            => s_parsedResponses.GetValue(response, static r => new ParsedMonitorResponse(Parse(r)));
-
-        private static JsonElement? Parse(Response response)
+        private static string? ReadMonitorOperationId(Response response, string[] propertySegments)
         {
             try
             {
@@ -306,7 +310,7 @@ namespace Azure.Core
                 if (response.ContentStream is MemoryStream)
                 {
                     using var document = JsonDocument.Parse(response.Content);
-                    return document.RootElement.Clone();
+                    return GetString(document.RootElement, propertySegments);
                 }
                 if (response.ContentStream is not { CanSeek: true } stream || stream.Length == 0)
                 {
@@ -317,7 +321,7 @@ namespace Azure.Core
                 {
                     stream.Position = 0;
                     using var document = JsonDocument.Parse(stream);
-                    return document.RootElement.Clone();
+                    return GetString(document.RootElement, propertySegments);
                 }
                 finally
                 {
@@ -330,10 +334,49 @@ namespace Azure.Core
             }
         }
 
-        private sealed class ParsedMonitorResponse
+        private static string? GetString(JsonElement element, string[] propertySegments)
         {
-            public ParsedMonitorResponse(JsonElement? root) => Root = root;
-            public JsonElement? Root { get; }
+            foreach (var segment in propertySegments)
+            {
+                if (element.ValueKind != JsonValueKind.Object || !element.TryGetProperty(segment, out element))
+                {
+                    return null;
+                }
+            }
+            return element.ValueKind == JsonValueKind.String ? element.GetString() : null;
+        }
+
+        private sealed class MonitorOperationId
+        {
+            private readonly string[] _propertySegments;
+
+            public MonitorOperationId(string[] propertySegments, string? value)
+            {
+                _propertySegments = propertySegments;
+                Value = value;
+            }
+
+            public string? Value { get; }
+
+            public bool IsFor(string[] propertySegments)
+            {
+                if (ReferenceEquals(propertySegments, _propertySegments))
+                {
+                    return true;
+                }
+                if (propertySegments.Length != _propertySegments.Length)
+                {
+                    return false;
+                }
+                for (int i = 0; i < propertySegments.Length; i++)
+                {
+                    if (!string.Equals(propertySegments[i], _propertySegments[i], StringComparison.Ordinal))
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
         }
 
         public static Operation<TTo> Convert<TFrom, TTo>(Operation<TFrom> operation, Func<Response, TTo> convertFunc, ClientDiagnostics diagnostics, string scopeName)

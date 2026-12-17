@@ -354,8 +354,7 @@ namespace Azure.Generator.Visitors
                         expression.Arguments[1],
                         scmMethod.Signature.Parameters[0]
                     ]);
-                var operation = AzureClientGenerator.Instance.TypeFactory.CreateLroOperation(serviceMethod, client);
-                if (operation is not null)
+                if (AzureClientGenerator.Instance.TypeFactory.CreateOperationType(serviceMethod, client) is LroOperationProvider operation)
                 {
                     // Wrap the protocol operation so that Operation.Id returns the selected @lroOperationId value.
                     return ProtocolOperationHelpersSnippets.ProcessMessageWithMonitor(expression, operation.ResultType, operation.Type, operation.Factory);

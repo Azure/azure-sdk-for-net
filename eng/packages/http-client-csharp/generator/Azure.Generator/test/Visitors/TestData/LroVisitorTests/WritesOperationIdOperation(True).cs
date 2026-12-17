@@ -13,83 +13,87 @@ using Azure.Core;
 
 namespace Samples
 {
-    internal partial class StartOperation : global::Azure.Operation<global::System.BinaryData>
+    /// <summary></summary>
+    public partial class TestClient
     {
-        private readonly global::Azure.Operation<global::System.BinaryData> _operation;
-        private readonly global::System.Func<global::Azure.Response> _getStatusMonitorResponse;
-
-        /// <param name="operation"> The underlying operation. </param>
-        /// <param name="getStatusMonitorResponse"> Gets the latest status-monitor response. </param>
-        internal StartOperation(global::Azure.Operation<global::System.BinaryData> operation, global::System.Func<global::Azure.Response> getStatusMonitorResponse)
+        internal partial class StartOperation : global::Azure.Operation<global::System.BinaryData>
         {
-            _operation = operation;
-            _getStatusMonitorResponse = getStatusMonitorResponse;
+            private readonly global::Azure.Operation<global::System.BinaryData> _operation;
+            private readonly global::System.Func<global::Azure.Response> _getStatusMonitorResponse;
+
+            /// <param name="operation"> The underlying operation. </param>
+            /// <param name="getStatusMonitorResponse"> Gets the latest status-monitor response. </param>
+            internal StartOperation(global::Azure.Operation<global::System.BinaryData> operation, global::System.Func<global::Azure.Response> getStatusMonitorResponse)
+            {
+                _operation = operation;
+                _getStatusMonitorResponse = getStatusMonitorResponse;
+            }
+
+            /// <summary> Gets the HasCompleted. </summary>
+            public override bool HasCompleted => _operation.HasCompleted;
+
+            /// <summary> Gets the selected server-issued operation identifier, or NOT_SET until available. </summary>
+            public override string Id => global::Azure.Core.ProtocolOperationHelpers.GetOperationId(_operation, _getStatusMonitorResponse.Invoke(), new string[] { "jobId" }, "Operation-Location", "/operations/{operationId}", "operationId");
+
+            /// <summary> Gets the Value. </summary>
+            public override global::System.BinaryData Value => _operation.Value;
+
+            /// <summary> Gets the HasValue. </summary>
+            public override bool HasValue => _operation.HasValue;
+
+            public override global::Azure.Response GetRawResponse() => _operation.GetRawResponse();
+
+            public override global::Azure.Core.RehydrationToken? GetRehydrationToken() => _operation.GetRehydrationToken();
+
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response UpdateStatus(global::System.Threading.CancellationToken cancellationToken = default) => _operation.UpdateStatus(cancellationToken);
+
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> UpdateStatusAsync(global::System.Threading.CancellationToken cancellationToken = default) => _operation.UpdateStatusAsync(cancellationToken);
+
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response WaitForCompletionResponse(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponse(cancellationToken);
+
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> WaitForCompletionResponseAsync(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponseAsync(cancellationToken);
+
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response<global::System.BinaryData> WaitForCompletion(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletion(cancellationToken);
+
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response<global::System.BinaryData>> WaitForCompletionAsync(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(cancellationToken);
+
+            /// <param name="pollingInterval"> The polling interval. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response WaitForCompletionResponse(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponse(pollingInterval, cancellationToken);
+
+            /// <param name="pollingInterval"> The polling interval. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> WaitForCompletionResponseAsync(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponseAsync(pollingInterval, cancellationToken);
+
+            /// <param name="pollingInterval"> The polling interval. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response<global::System.BinaryData> WaitForCompletion(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletion(pollingInterval, cancellationToken);
+
+            /// <param name="pollingInterval"> The polling interval. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response<global::System.BinaryData>> WaitForCompletionAsync(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(pollingInterval, cancellationToken);
+
+            /// <param name="delayStrategy"> The polling delay strategy. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response WaitForCompletionResponse(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponse(delayStrategy, cancellationToken);
+
+            /// <param name="delayStrategy"> The polling delay strategy. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> WaitForCompletionResponseAsync(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
+
+            /// <param name="delayStrategy"> The polling delay strategy. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::Azure.Response<global::System.BinaryData> WaitForCompletion(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletion(delayStrategy, cancellationToken);
+
+            /// <param name="delayStrategy"> The polling delay strategy. </param>
+            /// <param name="cancellationToken"> The cancellation token. </param>
+            public override global::System.Threading.Tasks.ValueTask<global::Azure.Response<global::System.BinaryData>> WaitForCompletionAsync(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(delayStrategy, cancellationToken);
         }
-
-        /// <summary> Gets the HasCompleted. </summary>
-        public override bool HasCompleted => _operation.HasCompleted;
-
-        /// <summary> Gets the selected server-issued operation identifier, or NOT_SET until available. </summary>
-        public override string Id => global::Azure.Core.ProtocolOperationHelpers.GetOperationId(_operation, _getStatusMonitorResponse.Invoke(), new string[] { "jobId" }, "Operation-Location", "/operations/{operationId}", "operationId");
-
-        /// <summary> Gets the Value. </summary>
-        public override global::System.BinaryData Value => _operation.Value;
-
-        /// <summary> Gets the HasValue. </summary>
-        public override bool HasValue => _operation.HasValue;
-
-        public override global::Azure.Response GetRawResponse() => _operation.GetRawResponse();
-
-        public override global::Azure.Core.RehydrationToken? GetRehydrationToken() => _operation.GetRehydrationToken();
-
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response UpdateStatus(global::System.Threading.CancellationToken cancellationToken = default) => _operation.UpdateStatus(cancellationToken);
-
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> UpdateStatusAsync(global::System.Threading.CancellationToken cancellationToken = default) => _operation.UpdateStatusAsync(cancellationToken);
-
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response WaitForCompletionResponse(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponse(cancellationToken);
-
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> WaitForCompletionResponseAsync(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponseAsync(cancellationToken);
-
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response<global::System.BinaryData> WaitForCompletion(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletion(cancellationToken);
-
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response<global::System.BinaryData>> WaitForCompletionAsync(global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(cancellationToken);
-
-        /// <param name="pollingInterval"> The polling interval. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response WaitForCompletionResponse(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponse(pollingInterval, cancellationToken);
-
-        /// <param name="pollingInterval"> The polling interval. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> WaitForCompletionResponseAsync(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponseAsync(pollingInterval, cancellationToken);
-
-        /// <param name="pollingInterval"> The polling interval. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response<global::System.BinaryData> WaitForCompletion(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletion(pollingInterval, cancellationToken);
-
-        /// <param name="pollingInterval"> The polling interval. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response<global::System.BinaryData>> WaitForCompletionAsync(global::System.TimeSpan pollingInterval, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(pollingInterval, cancellationToken);
-
-        /// <param name="delayStrategy"> The polling delay strategy. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response WaitForCompletionResponse(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponse(delayStrategy, cancellationToken);
-
-        /// <param name="delayStrategy"> The polling delay strategy. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response> WaitForCompletionResponseAsync(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionResponseAsync(delayStrategy, cancellationToken);
-
-        /// <param name="delayStrategy"> The polling delay strategy. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::Azure.Response<global::System.BinaryData> WaitForCompletion(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletion(delayStrategy, cancellationToken);
-
-        /// <param name="delayStrategy"> The polling delay strategy. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
-        public override global::System.Threading.Tasks.ValueTask<global::Azure.Response<global::System.BinaryData>> WaitForCompletionAsync(global::Azure.Core.DelayStrategy delayStrategy, global::System.Threading.CancellationToken cancellationToken = default) => _operation.WaitForCompletionAsync(delayStrategy, cancellationToken);
     }
 }

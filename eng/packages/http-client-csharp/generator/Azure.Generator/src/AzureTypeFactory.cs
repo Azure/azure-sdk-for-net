@@ -14,6 +14,7 @@ using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
+using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.Statements;
 using System;
@@ -81,52 +82,50 @@ namespace Azure.Generator
             => client.Methods.Any(method => method.Response.Type is InputStreamingType)
                 || client.Children.Any(HasStreamingOperation);
 
-        private Dictionary<LroOperationCacheKey, LroOperationProvider?> LroOperationCache { get; } = [];
+        private Dictionary<OperationTypeCacheKey, TypeProvider?> OperationTypeCache { get; } = [];
 
         /// <summary>
-        /// Creates the internal operation type that the protocol method of <paramref name="method"/> returns so that
-        /// <see cref="Operation.Id"/> exposes the <c>@lroOperationId</c> selection, or returns null when the method selects no operation ID.
+        /// Creates the operation type that the protocol methods of <paramref name="method"/> return in place of the protocol
+        /// operation, or returns null when they return the protocol operation unchanged.
         /// </summary>
-        internal LroOperationProvider? CreateLroOperation(InputServiceMethod method, ClientProvider client)
+        internal TypeProvider? CreateOperationType(InputServiceMethod method, ClientProvider client)
         {
-            // Checked before the overridable CreateLroOperationCore so all generators share it.
-            if (method is not InputLongRunningServiceMethod lro || lro.LongRunningServiceMetadata.OperationIds.Count == 0)
+            var cacheKey = new OperationTypeCacheKey(method, client);
+            if (OperationTypeCache.TryGetValue(cacheKey, out var operationType))
             {
-                return null;
+                return operationType;
             }
 
-            var cacheKey = new LroOperationCacheKey(lro, client);
-            if (LroOperationCache.TryGetValue(cacheKey, out var operation))
-            {
-                return operation;
-            }
-
-            operation = CreateLroOperationCore(lro, client);
-            LroOperationCache.Add(cacheKey, operation);
-            return operation;
+            operationType = CreateOperationTypeCore(method, client);
+            OperationTypeCache.Add(cacheKey, operationType);
+            return operationType;
         }
 
         /// <summary>
-        /// Factory method for creating the <see cref="LroOperationProvider"/> of a long-running method that selects an operation ID.
+        /// Factory method for creating the operation type that the protocol methods of <paramref name="method"/> return in place
+        /// of the protocol operation. By default, a long-running method that selects an operation ID with <c>@lroOperationId</c>
+        /// gets an <see cref="LroOperationProvider"/> that exposes it through <see cref="Operation.Id"/>.
         /// </summary>
-        /// <param name="method">The long-running service method.</param>
+        /// <param name="method">The service method.</param>
         /// <param name="client">The client that contains the method's protocol methods.</param>
-        /// <returns>An instance of <see cref="LroOperationProvider"/>, or null to return the protocol operation without an operation ID.</returns>
-        protected virtual LroOperationProvider? CreateLroOperationCore(InputLongRunningServiceMethod method, ClientProvider client)
-            => new LroOperationProvider(method, client);
+        /// <returns>The operation type, or null to return the protocol operation unchanged.</returns>
+        protected virtual TypeProvider? CreateOperationTypeCore(InputServiceMethod method, ClientProvider client)
+            => method is InputLongRunningServiceMethod lro && lro.LongRunningServiceMetadata.OperationIds.Count > 0
+                ? new LroOperationProvider(lro, client)
+                : null;
 
-        private readonly struct LroOperationCacheKey : IEquatable<LroOperationCacheKey>
+        private readonly struct OperationTypeCacheKey : IEquatable<OperationTypeCacheKey>
         {
-            public InputLongRunningServiceMethod Method { get; }
+            public InputServiceMethod Method { get; }
             public ClientProvider Client { get; }
-            public LroOperationCacheKey(InputLongRunningServiceMethod method, ClientProvider client)
+            public OperationTypeCacheKey(InputServiceMethod method, ClientProvider client)
             {
                 Method = method;
                 Client = client;
             }
 
-            public bool Equals(LroOperationCacheKey other) => Method == other.Method && Client == other.Client;
-            public override bool Equals(object? obj) => obj is LroOperationCacheKey other && Equals(other);
+            public bool Equals(OperationTypeCacheKey other) => Method == other.Method && Client == other.Client;
+            public override bool Equals(object? obj) => obj is OperationTypeCacheKey other && Equals(other);
             public override int GetHashCode() => HashCode.Combine(Method, Client);
         }
 

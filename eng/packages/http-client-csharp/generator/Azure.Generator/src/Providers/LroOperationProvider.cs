@@ -25,9 +25,10 @@ namespace Azure.Generator.Providers
 {
     /// <summary>
     /// Builds the internal <see cref="Operation"/> or <see cref="Operation{T}"/> subclass that a protocol method returns when its
-    /// long-running operation selects an operation ID with <c>@lroOperationId</c>. The generated type delegates to the wrapped
-    /// protocol operation and overrides <see cref="Operation.Id"/> to read the selected status-monitor property or polling URI
-    /// path parameter, so generated method signatures are unchanged.
+    /// long-running operation selects an operation ID with <c>@lroOperationId</c>. The generated type is nested in the client,
+    /// in its <c>&lt;ClientName&gt;.Operations.cs</c> file, delegates to the wrapped protocol operation and overrides
+    /// <see cref="Operation.Id"/> to read the selected status-monitor property or polling URI path parameter, so generated
+    /// method signatures are unchanged.
     /// </summary>
     public class LroOperationProvider : TypeProvider
     {
@@ -56,72 +57,112 @@ namespace Azure.Generator.Providers
         internal CSharpType? ResultType { get; }
 
         /// <summary>
-        /// Uses <c>{Method}Operation</c>, qualified with the client name when that name is used by an input model, enum or client,
-        /// or by another client's operation type for a method with the same name.
+        /// Uses <c>{Method}Operation</c>, nested in the client like its paging helpers. A name already used by a member of the
+        /// client, or by a namespace type that the nested type would hide inside the client, gets a numeric suffix. Suffixes are
+        /// allocated in input method order.
         /// </summary>
         protected override string BuildName()
         {
             var input = AzureClientGenerator.Instance.InputLibrary.InputNamespace;
-            var methodName = _method.Name.ToIdentifierName();
-            var name = $"{methodName}Operation";
-            if (!IsTypeName(input, name) && !HasOperationForMethod(input.Clients, methodName))
+            var inputClient = FindInputClient(input.Clients, _method);
+            var methods = inputClient?.Methods.Where(HasOperationId).ToList() ?? [];
+            if (!methods.Contains(_method))
             {
-                return name;
+                methods.Add(_method);
             }
-            name = $"{_client.Name}{methodName}Operation";
-            for (int suffix = 2; IsTypeName(input, name); suffix++)
+
+            var name = GetName(_method);
+            var reservedNames = GetReservedNames(input, inputClient);
+            var candidate = name;
+            var suffix = 2;
+            foreach (var method in methods)
             {
-                name = $"{_client.Name}{methodName}{suffix}Operation";
+                if (GetName(method) != name)
+                {
+                    continue;
+                }
+                while (!reservedNames.Add(candidate) || IsCustomizationType(candidate))
+                {
+                    candidate = $"{name}{suffix++}";
+                }
+                if (method == _method)
+                {
+                    return candidate;
+                }
             }
             return name;
         }
 
-        private static bool IsTypeName(InputNamespace input, string name)
-            => input.Models.Any(model => IsSameName(model.Name, name)) ||
-                input.Enums.Any(inputEnum => IsSameName(inputEnum.Name, name)) ||
-                IsClientName(input.Clients, name);
+        private static string GetName(InputServiceMethod method) => $"{method.Name.ToIdentifierName()}Operation";
 
-        private static bool IsClientName(IReadOnlyList<InputClient> clients, string name)
+        private static bool HasOperationId(InputServiceMethod method)
+            => method is InputLongRunningServiceMethod lro && lro.LongRunningServiceMetadata.OperationIds.Count > 0;
+
+        private HashSet<string> GetReservedNames(InputNamespace input, InputClient? inputClient)
+        {
+            var reservedNames = new HashSet<string>(StringComparer.Ordinal) { _client.Name };
+            // Reading _client.Methods here would build the protocol methods, which create this type.
+            foreach (var method in inputClient?.Methods ?? [])
+            {
+                var methodName = method.Name.ToIdentifierName();
+                reservedNames.Add(methodName);
+                reservedNames.Add($"{methodName}Async");
+            }
+            reservedNames.UnionWith(_client.Fields.Select(f => f.Name));
+            reservedNames.UnionWith(_client.Properties.Select(p => p.Name));
+            if (_client.CustomCodeView is { } customCodeView)
+            {
+                var customType = AzureClientGenerator.Instance.SourceInputModel.Customization?
+                    .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
+                reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
+            }
+            // Inside the client, including its handwritten code, a nested type hides a namespace type with the same simple name.
+            reservedNames.UnionWith(input.Models.Select(m => m.Name.ToIdentifierName()));
+            reservedNames.UnionWith(input.Enums.Select(e => e.Name.ToIdentifierName()));
+            AddClientNames(input.Clients, reservedNames);
+            return reservedNames;
+        }
+
+        private bool IsCustomizationType(string name)
+            => AzureClientGenerator.Instance.SourceInputModel.FindForTypeInCurrentCompilation(_client.Type.Namespace, name) is not null;
+
+        private static void AddClientNames(IReadOnlyList<InputClient> clients, HashSet<string> names)
         {
             foreach (var client in clients)
             {
-                if (IsSameName(client.Name, name) || IsClientName(client.Children, name))
-                {
-                    return true;
-                }
+                names.Add(client.Name.ToIdentifierName());
+                AddClientNames(client.Children, names);
             }
-            return false;
         }
 
-        private bool HasOperationForMethod(IReadOnlyList<InputClient> clients, string methodName)
+        private static InputClient? FindInputClient(IReadOnlyList<InputClient> clients, InputServiceMethod method)
         {
             foreach (var client in clients)
             {
-                foreach (var method in client.Methods)
+                if (client.Methods.Contains(method))
                 {
-                    if (method != _method &&
-                        method is InputLongRunningServiceMethod lro && lro.LongRunningServiceMetadata.OperationIds.Count > 0 &&
-                        IsSameName(method.Name, methodName))
-                    {
-                        return true;
-                    }
+                    return client;
                 }
-                if (HasOperationForMethod(client.Children, methodName))
+                if (FindInputClient(client.Children, method) is { } child)
                 {
-                    return true;
+                    return child;
                 }
             }
-            return false;
+            return null;
         }
 
-        private static bool IsSameName(string inputName, string name)
-            => string.Equals(inputName.ToIdentifierName(), name, StringComparison.OrdinalIgnoreCase);
+        /// <inheritdoc/>
+        protected override TypeProvider BuildDeclaringTypeProvider() => _client;
+
+        /// <inheritdoc/>
+        /// <remarks>Like the client's paging helpers, an operation type that nothing references is removed.</remarks>
+        protected override bool IsRootedByDeclaringType => false;
 
         /// <inheritdoc/>
         protected override string BuildNamespace() => _client.Type.Namespace;
 
         /// <inheritdoc/>
-        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{Name}.cs");
+        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{_client.Name}.Operations.cs");
 
         /// <inheritdoc/>
         protected override FormattableString BuildDescription() => $"Tracks the long-running {_method.Name} operation and exposes its selected operation ID.";

@@ -47,6 +47,42 @@ namespace Azure.Core.Tests
             Assert.AreEqual(3, monitorResponse.ContentStream.Position);
         }
 
+        [Test]
+        public void OperationIdReadsEachSelectedPropertyOfACachedMonitorResponse()
+        {
+            var (operation, _, _) = Start("{}", "Operation-Location", "https://test/jobs/path-id/status");
+            using var monitorResponse = new MockResponse(200);
+            monitorResponse.SetContent("""{"id":"first","details":{"id":"second"}}""");
+
+            for (int i = 0; i < 2; i++)
+            {
+                Assert.AreEqual("first", ProtocolOperationHelpers.GetOperationId(operation, monitorResponse, ["id"], null, null, null));
+                Assert.AreEqual("second", ProtocolOperationHelpers.GetOperationId(operation, monitorResponse, ["details", "id"], null, null, null));
+            }
+        }
+
+        // Azure.Core polls Operation-Location first, so a selected Location link's monitor isn't the one polled.
+        [TestCase("Operation-Location", "body-id")]
+        [TestCase("Location", "NOT_SET")]
+        public void OperationIdIgnoresMonitorBodyFromAnotherPollingLink(string selectedHeader, string expected)
+        {
+            using var initial = new MockResponse(202);
+            initial.AddHeader("Operation-Location", "https://test/jobs/job/status");
+            initial.AddHeader("Location", "https://test/jobs/job/status");
+            var pipeline = new HttpPipeline(new MockTransport(initial), default);
+            using var message = pipeline.CreateMessage();
+            message.Request.Method = RequestMethod.Post;
+            message.Request.Uri.Reset(new Uri("https://test/jobs"));
+            var operation = ProtocolOperationHelpers.ProcessMessageWithMonitor<BinaryData, Operation<BinaryData>>(
+                pipeline, message, new ClientDiagnostics(ClientOptions.Default), "test", OperationFinalStateVia.OperationLocation,
+                null, WaitUntil.Started, response => response.Content, (inner, _) => inner);
+            using var monitorResponse = new MockResponse(200);
+            monitorResponse.SetContent("""{"id":"body-id"}""");
+
+            Assert.AreEqual(expected, ProtocolOperationHelpers.GetOperationId(
+                operation, monitorResponse, ["id"], selectedHeader, JobPath, "jobId"));
+        }
+
         [TestCase("Operation-Location", "Operation-Location", "job")]
         [TestCase("Operation-Location", "operation-location", "job")]
         [TestCase("Operation-Location", "Azure-AsyncOperation", "NOT_SET")]
@@ -300,6 +336,41 @@ namespace Azure.Core.Tests
             {
                 Assert.AreEqual(pollingUri, transport.Requests[1].Uri.ToUri().AbsoluteUri);
             }
+        }
+
+        // A Location-polled DELETE completes with a bodiless 204, which must not replace the monitor that carried the ID.
+        [TestCase(true)]
+        [TestCase(false)]
+        public async Task ProcessMessageWithMonitorKeepsMonitorAcrossNoContentCompletion(bool isAsync)
+        {
+            using var initial = new MockResponse(202);
+            initial.AddHeader("Location", "https://test/jobs/job");
+            using var running = new MockResponse(202);
+            running.SetContent("""{"id":"job"}""");
+            using var completed = new MockResponse(204);
+            var transport = new MockTransport(initial, running, completed);
+            var pipeline = new HttpPipeline(transport, default);
+            using var message = pipeline.CreateMessage();
+            message.Request.Method = RequestMethod.Delete;
+            message.Request.Uri.Reset(new Uri("https://test/jobs/job"));
+            Func<Response> monitor = null;
+            Func<Operation<VoidValue>, Func<Response>, Operation<VoidValue>> createOperation = (inner, getMonitor) =>
+            {
+                monitor = getMonitor;
+                return inner;
+            };
+            var diagnostics = new ClientDiagnostics(ClientOptions.Default);
+            var operation = isAsync
+                ? await ProtocolOperationHelpers.ProcessMessageWithMonitorAsync(
+                    pipeline, message, diagnostics, "test", OperationFinalStateVia.Location, null,
+                    WaitUntil.Completed, _ => new VoidValue(), createOperation)
+                : ProtocolOperationHelpers.ProcessMessageWithMonitor(
+                    pipeline, message, diagnostics, "test", OperationFinalStateVia.Location, null,
+                    WaitUntil.Completed, _ => new VoidValue(), createOperation);
+
+            Assert.IsTrue(operation.HasCompleted);
+            Assert.AreEqual(3, transport.Requests.Count);
+            Assert.AreEqual("job", ProtocolOperationHelpers.GetOperationId(operation, monitor(), ["id"], "Location", null, null));
         }
 
         private static (Operation<BinaryData> Operation, Func<Response> Monitor, MockTransport Transport) Start(

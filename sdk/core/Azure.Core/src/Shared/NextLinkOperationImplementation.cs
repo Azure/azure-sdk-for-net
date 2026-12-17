@@ -46,12 +46,6 @@ namespace Azure.Core
         /// </summary>
         internal static Uri? GetPollingUri(IOperation operation, string pollingLinkHeader)
         {
-            var nextLink = operation switch
-            {
-                NextLinkOperationImplementation pending => pending,
-                CompletedOperation completed => completed._operation,
-                _ => null
-            };
             var expectedSource = pollingLinkHeader.ToLowerInvariant() switch
             {
                 "operation-location" => HeaderSource.OperationLocation,
@@ -59,9 +53,10 @@ namespace Azure.Core
                 "location" => HeaderSource.Location,
                 _ => (HeaderSource?)null
             };
-            return nextLink is null || expectedSource is null || nextLink._headerSource != expectedSource
-                ? null
-                : new Uri(nextLink._startRequestUri, nextLink._nextRequestUri);
+            // An operation that completes on its initial response is only created when that response has no polling header.
+            return operation is NextLinkOperationImplementation nextLink && expectedSource is not null && nextLink._headerSource == expectedSource
+                ? new Uri(nextLink._startRequestUri, nextLink._nextRequestUri)
+                : null;
         }
 
         public static IOperation Create(
@@ -271,8 +266,9 @@ namespace Azure.Core
                 ? await GetResponseAsync(_nextRequestUri, cancellationToken).ConfigureAwait(false)
                 : GetResponse(_nextRequestUri, cancellationToken);
 
-            // A DELETE poll's 404 is surfaced as an empty 204; it is not a status-monitor response.
-            if (response.Status is >= 200 and < 300 && response is not EmptyResponse)
+            // A response without a body, such as a real 204 or a DELETE poll's 404 surfaced as an empty 204, can't carry the
+            // operation ID, so the previous status-monitor response is kept.
+            if (response.Status is >= 200 and < 300 && response.ContentStream is { CanSeek: true, Length: > 0 })
             {
                 _statusMonitorResponseReceived?.Invoke(response);
             }
@@ -684,7 +680,7 @@ namespace Azure.Core
         {
             private readonly OperationState _operationState;
 
-            internal readonly NextLinkOperationImplementation _operation;
+            private readonly NextLinkOperationImplementation _operation;
 
             public CompletedOperation(OperationState operationState, NextLinkOperationImplementation operation)
             {

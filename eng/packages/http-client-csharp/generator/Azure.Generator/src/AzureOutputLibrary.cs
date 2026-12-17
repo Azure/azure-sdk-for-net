@@ -38,7 +38,7 @@ namespace Azure.Generator
             return
             [
                 .. types,
-                .. BuildLroOperations(),
+                .. BuildClientOperations(),
                 new RequestContextExtensionsDefinition(),
                 AzureClientGenerator.Instance.RawRequestUriBuilderExtensionsDefinition,
                 AzureClientGenerator.Instance.RequestHeaderExtensionsDefinition,
@@ -47,30 +47,36 @@ namespace Azure.Generator
             ];
         }
 
-        // Like the collection results in ScmOutputLibrary, an operation type is added even when its protocol method is
-        // customized or suppressed; the post processor removes it if it is not referenced.
-        private static List<LroOperationProvider> BuildLroOperations()
+        // Nests each client's operation types in one partial declaration, like the paging helpers in <ClientName>.Collections.cs.
+        // An operation type is added even when its protocol method is customized or suppressed; the post processor removes it
+        // if it is not referenced.
+        private static List<ClientOperationsProvider> BuildClientOperations()
         {
             var typeFactory = AzureClientGenerator.Instance.TypeFactory;
-            var operations = new List<LroOperationProvider>();
-            AddOperations(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients);
-            return operations;
+            var clientOperations = new List<ClientOperationsProvider>();
+            AddClientOperations(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients);
+            return clientOperations;
 
-            void AddOperations(IReadOnlyList<InputClient> inputClients)
+            void AddClientOperations(IReadOnlyList<InputClient> inputClients)
             {
                 foreach (var inputClient in inputClients)
                 {
-                    AddOperations(inputClient.Children);
+                    AddClientOperations(inputClient.Children);
                     if (typeFactory.CreateClient(inputClient) is not { } client)
                     {
                         continue;
                     }
+                    var operationTypes = new List<TypeProvider>();
                     foreach (var method in inputClient.Methods)
                     {
-                        if (typeFactory.CreateLroOperation(method, client) is { } operation)
+                        if (typeFactory.CreateOperationType(method, client) is { } operationType)
                         {
-                            operations.Add(operation);
+                            operationTypes.Add(operationType);
                         }
+                    }
+                    if (operationTypes.Count > 0)
+                    {
+                        clientOperations.Add(new ClientOperationsProvider(client, operationTypes));
                     }
                 }
             }
