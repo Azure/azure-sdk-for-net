@@ -642,9 +642,6 @@
 # PRLabel: %Arize AI %Mgmt
 /sdk/arizeaiobservabilityeval/Azure.ResourceManager.*/             @aggarwalsw
 
-# PRLabel: %Mgmt
-/sdk/azuredatatransfer/                                            @johnkoh-msft @ArcturusZhang @ArthurMa1978
-
 # PRLabel: %ARM
 /sdk/resources/Azure.ResourceManager.*/                            @Azure/arm-sdk-owners
 
