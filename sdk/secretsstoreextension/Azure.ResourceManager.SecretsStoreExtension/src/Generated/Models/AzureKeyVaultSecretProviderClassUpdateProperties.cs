@@ -11,17 +11,17 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.SecretsStoreExtension.Models
 {
     /// <summary> The updatable properties of the AzureKeyVaultSecretProviderClass. </summary>
-    public partial class KeyVaultSecretProviderClassUpdateProperties
+    public partial class AzureKeyVaultSecretProviderClassUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="KeyVaultSecretProviderClassUpdateProperties"/>. </summary>
-        public KeyVaultSecretProviderClassUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="AzureKeyVaultSecretProviderClassUpdateProperties"/>. </summary>
+        public AzureKeyVaultSecretProviderClassUpdateProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="KeyVaultSecretProviderClassUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AzureKeyVaultSecretProviderClassUpdateProperties"/>. </summary>
         /// <param name="keyvaultName"> The name of the Azure Key Vault to sync secrets from. </param>
         /// <param name="cloudName">
         /// The Azure cloud containing the key vault.
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
         /// <param name="tenantId"> The Azure Active Directory tenant ID that should be used for authenticating requests to the Azure Key Vault. </param>
         /// <param name="objects"> Objects defines the desired state of synced K8s secret objects. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KeyVaultSecretProviderClassUpdateProperties(string keyvaultName, AzureCloudName? cloudName, Guid? clientId, Guid? tenantId, string objects, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AzureKeyVaultSecretProviderClassUpdateProperties(string keyvaultName, AzureCloudName? cloudName, Guid? clientId, Guid? tenantId, string objects, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             KeyvaultName = keyvaultName;
             CloudName = cloudName;

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticBackupPolicyListResult result = ElasticBackupPolicyListResult.FromResponse(response);
+                    NetAppElasticBackupPolicyListResult result = NetAppElasticBackupPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticBackupPolicyData>.FromValues((IReadOnlyList<NetAppElasticBackupPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticBackupPolicyListResult result = ElasticBackupPolicyListResult.FromResponse(response);
+                    NetAppElasticBackupPolicyListResult result = NetAppElasticBackupPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticBackupPolicyData>.FromValues((IReadOnlyList<NetAppElasticBackupPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -23,8 +23,19 @@ namespace Azure.ResourceManager.NetApp.Models
     // compatibility overload with float? customThroughputMibps. Keep this one shim using
     // positional dispatch to target the generated primary overload unambiguously.
     [CodeGenSuppress("CapacityPoolData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(ETag?), typeof(Guid?), typeof(long), typeof(NetAppFileServiceLevel), typeof(string), typeof(float?), typeof(float?), typeof(CapacityPoolQosType?), typeof(bool?), typeof(CapacityPoolEncryptionType?))]
+    [CodeGenSuppress("NetAppElasticAccountPatch", typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>), typeof(ElasticEncryption))]
     public static partial class ArmNetAppModelFactory
     {
+        /// <summary> Creates an elastic account patch for mocking. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="elasticAccountUpdateEncryption"> Encryption settings. </param>
+        /// <returns> A new <see cref="Models.NetAppElasticAccountPatch"/> instance. </returns>
+        public static NetAppElasticAccountPatch NetAppElasticAccountPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ElasticEncryption elasticAccountUpdateEncryption = default)
+        {
+            return new NetAppElasticAccountPatch(identity, tags, elasticAccountUpdateEncryption);
+        }
+
         // Keep the 1.19.0 parameter defaults that the generated compatibility overload omits.
         /// <summary> Initializes a volume patch model for mocking. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]

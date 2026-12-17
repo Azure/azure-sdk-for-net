@@ -14,64 +14,64 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ClusterPeer list operation. </summary>
-    internal partial class ClusterPeerListResult : IJsonModel<ClusterPeerListResult>
+    /// <summary> The response of a ExternalCache list operation. </summary>
+    internal partial class NetAppExternalCacheListResult : IJsonModel<NetAppExternalCacheListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ClusterPeerListResult"/> for deserialization. </summary>
-        internal ClusterPeerListResult()
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalCacheListResult"/> for deserialization. </summary>
+        internal NetAppExternalCacheListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ClusterPeerListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual NetAppExternalCacheListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppExternalCacheListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeClusterPeerListResult(document.RootElement, options);
+                        return DeserializeNetAppExternalCacheListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ClusterPeerListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppExternalCacheListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppExternalCacheListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerNetAppContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ClusterPeerListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppExternalCacheListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ClusterPeerListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<NetAppExternalCacheListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ClusterPeerListResult IPersistableModel<ClusterPeerListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        NetAppExternalCacheListResult IPersistableModel<NetAppExternalCacheListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ClusterPeerListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<NetAppExternalCacheListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ClusterPeerListResult"/> from. </param>
-        internal static ClusterPeerListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="NetAppExternalCacheListResult"/> from. </param>
+        internal static NetAppExternalCacheListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeClusterPeerListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeNetAppExternalCacheListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ClusterPeerListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<NetAppExternalCacheListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppExternalCacheListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ClusterPeerListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppExternalCacheListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (NetAppClusterPeerData item in Value)
+            foreach (NetAppExternalCacheData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ClusterPeerListResult IJsonModel<ClusterPeerListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        NetAppExternalCacheListResult IJsonModel<NetAppExternalCacheListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ClusterPeerListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual NetAppExternalCacheListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppExternalCacheListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ClusterPeerListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppExternalCacheListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeClusterPeerListResult(document.RootElement, options);
+            return DeserializeNetAppExternalCacheListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ClusterPeerListResult DeserializeClusterPeerListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static NetAppExternalCacheListResult DeserializeNetAppExternalCacheListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<NetAppClusterPeerData> value = default;
+            IList<NetAppExternalCacheData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NetAppClusterPeerData> array = new List<NetAppClusterPeerData>();
+                    List<NetAppExternalCacheData> array = new List<NetAppExternalCacheData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NetAppClusterPeerData.DeserializeNetAppClusterPeerData(item, options));
+                        array.Add(NetAppExternalCacheData.DeserializeNetAppExternalCacheData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ClusterPeerListResult(value ?? new ChangeTrackingList<NetAppClusterPeerData>(), nextLink, additionalBinaryDataProperties);
+            return new NetAppExternalCacheListResult(value ?? new ChangeTrackingList<NetAppExternalCacheData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -14,64 +14,64 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ElasticBackupPolicy list operation. </summary>
-    internal partial class ElasticBackupPolicyListResult : IJsonModel<ElasticBackupPolicyListResult>
+    /// <summary> The response of a SvmPeer list operation. </summary>
+    internal partial class NetAppSvmPeerListResult : IJsonModel<NetAppSvmPeerListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ElasticBackupPolicyListResult"/> for deserialization. </summary>
-        internal ElasticBackupPolicyListResult()
+        /// <summary> Initializes a new instance of <see cref="NetAppSvmPeerListResult"/> for deserialization. </summary>
+        internal NetAppSvmPeerListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ElasticBackupPolicyListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual NetAppSvmPeerListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticBackupPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppSvmPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeElasticBackupPolicyListResult(document.RootElement, options);
+                        return DeserializeNetAppSvmPeerListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ElasticBackupPolicyListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppSvmPeerListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticBackupPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppSvmPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerNetAppContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ElasticBackupPolicyListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppSvmPeerListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ElasticBackupPolicyListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<NetAppSvmPeerListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ElasticBackupPolicyListResult IPersistableModel<ElasticBackupPolicyListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        NetAppSvmPeerListResult IPersistableModel<NetAppSvmPeerListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ElasticBackupPolicyListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<NetAppSvmPeerListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ElasticBackupPolicyListResult"/> from. </param>
-        internal static ElasticBackupPolicyListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="NetAppSvmPeerListResult"/> from. </param>
+        internal static NetAppSvmPeerListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeElasticBackupPolicyListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeNetAppSvmPeerListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ElasticBackupPolicyListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<NetAppSvmPeerListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticBackupPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppSvmPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ElasticBackupPolicyListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppSvmPeerListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (NetAppElasticBackupPolicyData item in Value)
+            foreach (NetAppSvmPeerData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ElasticBackupPolicyListResult IJsonModel<ElasticBackupPolicyListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        NetAppSvmPeerListResult IJsonModel<NetAppSvmPeerListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ElasticBackupPolicyListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual NetAppSvmPeerListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticBackupPolicyListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppSvmPeerListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ElasticBackupPolicyListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppSvmPeerListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeElasticBackupPolicyListResult(document.RootElement, options);
+            return DeserializeNetAppSvmPeerListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ElasticBackupPolicyListResult DeserializeElasticBackupPolicyListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static NetAppSvmPeerListResult DeserializeNetAppSvmPeerListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<NetAppElasticBackupPolicyData> value = default;
+            IList<NetAppSvmPeerData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NetAppElasticBackupPolicyData> array = new List<NetAppElasticBackupPolicyData>();
+                    List<NetAppSvmPeerData> array = new List<NetAppSvmPeerData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NetAppElasticBackupPolicyData.DeserializeNetAppElasticBackupPolicyData(item, options));
+                        array.Add(NetAppSvmPeerData.DeserializeNetAppSvmPeerData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ElasticBackupPolicyListResult(value ?? new ChangeTrackingList<NetAppElasticBackupPolicyData>(), nextLink, additionalBinaryDataProperties);
+            return new NetAppSvmPeerListResult(value ?? new ChangeTrackingList<NetAppSvmPeerData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.NetApp.Models
 {
     /// <summary> The updatable properties of the ElasticAccount. </summary>
-    internal partial class ElasticAccountUpdateProperties
+    internal partial class NetAppElasticAccountUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ElasticAccountUpdateProperties"/>. </summary>
-        public ElasticAccountUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticAccountUpdateProperties"/>. </summary>
+        public NetAppElasticAccountUpdateProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticAccountUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticAccountUpdateProperties"/>. </summary>
         /// <param name="encryption"> Encryption settings. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ElasticAccountUpdateProperties(ElasticEncryption encryption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppElasticAccountUpdateProperties(ElasticEncryption encryption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Encryption = encryption;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

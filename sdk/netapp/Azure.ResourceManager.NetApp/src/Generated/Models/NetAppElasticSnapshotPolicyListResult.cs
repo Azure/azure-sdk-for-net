@@ -12,32 +12,32 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ElasticBackup list operation. </summary>
-    internal partial class ElasticBackupListResult
+    /// <summary> The response of a ElasticSnapshotPolicy list operation. </summary>
+    internal partial class NetAppElasticSnapshotPolicyListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ElasticBackupListResult"/>. </summary>
-        /// <param name="value"> The ElasticBackup items on this page. </param>
-        internal ElasticBackupListResult(IEnumerable<NetAppElasticBackupData> value)
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticSnapshotPolicyListResult"/>. </summary>
+        /// <param name="value"> The ElasticSnapshotPolicy items on this page. </param>
+        internal NetAppElasticSnapshotPolicyListResult(IEnumerable<NetAppElasticSnapshotPolicyData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticBackupListResult"/>. </summary>
-        /// <param name="value"> The ElasticBackup items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticSnapshotPolicyListResult"/>. </summary>
+        /// <param name="value"> The ElasticSnapshotPolicy items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ElasticBackupListResult(IList<NetAppElasticBackupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppElasticSnapshotPolicyListResult(IList<NetAppElasticSnapshotPolicyData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ElasticBackup items on this page. </summary>
-        public IList<NetAppElasticBackupData> Value { get; }
+        /// <summary> The ElasticSnapshotPolicy items on this page. </summary>
+        public IList<NetAppElasticSnapshotPolicyData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

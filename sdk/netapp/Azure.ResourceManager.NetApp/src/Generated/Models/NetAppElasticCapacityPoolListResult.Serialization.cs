@@ -14,64 +14,64 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ElasticVolume list operation. </summary>
-    internal partial class ElasticVolumeListResult : IJsonModel<ElasticVolumeListResult>
+    /// <summary> The response of a ElasticCapacityPool list operation. </summary>
+    internal partial class NetAppElasticCapacityPoolListResult : IJsonModel<NetAppElasticCapacityPoolListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ElasticVolumeListResult"/> for deserialization. </summary>
-        internal ElasticVolumeListResult()
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticCapacityPoolListResult"/> for deserialization. </summary>
+        internal NetAppElasticCapacityPoolListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ElasticVolumeListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual NetAppElasticCapacityPoolListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticVolumeListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticCapacityPoolListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeElasticVolumeListResult(document.RootElement, options);
+                        return DeserializeNetAppElasticCapacityPoolListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ElasticVolumeListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppElasticCapacityPoolListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticVolumeListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticCapacityPoolListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerNetAppContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ElasticVolumeListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppElasticCapacityPoolListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ElasticVolumeListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<NetAppElasticCapacityPoolListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ElasticVolumeListResult IPersistableModel<ElasticVolumeListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        NetAppElasticCapacityPoolListResult IPersistableModel<NetAppElasticCapacityPoolListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ElasticVolumeListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<NetAppElasticCapacityPoolListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ElasticVolumeListResult"/> from. </param>
-        internal static ElasticVolumeListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="NetAppElasticCapacityPoolListResult"/> from. </param>
+        internal static NetAppElasticCapacityPoolListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeElasticVolumeListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeNetAppElasticCapacityPoolListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ElasticVolumeListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<NetAppElasticCapacityPoolListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticVolumeListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticCapacityPoolListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ElasticVolumeListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppElasticCapacityPoolListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (NetAppElasticVolumeData item in Value)
+            foreach (NetAppElasticCapacityPoolData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ElasticVolumeListResult IJsonModel<ElasticVolumeListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        NetAppElasticCapacityPoolListResult IJsonModel<NetAppElasticCapacityPoolListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ElasticVolumeListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual NetAppElasticCapacityPoolListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ElasticVolumeListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticCapacityPoolListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ElasticVolumeListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppElasticCapacityPoolListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeElasticVolumeListResult(document.RootElement, options);
+            return DeserializeNetAppElasticCapacityPoolListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ElasticVolumeListResult DeserializeElasticVolumeListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static NetAppElasticCapacityPoolListResult DeserializeNetAppElasticCapacityPoolListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<NetAppElasticVolumeData> value = default;
+            IList<NetAppElasticCapacityPoolData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NetAppElasticVolumeData> array = new List<NetAppElasticVolumeData>();
+                    List<NetAppElasticCapacityPoolData> array = new List<NetAppElasticCapacityPoolData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NetAppElasticVolumeData.DeserializeNetAppElasticVolumeData(item, options));
+                        array.Add(NetAppElasticCapacityPoolData.DeserializeNetAppElasticCapacityPoolData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ElasticVolumeListResult(value ?? new ChangeTrackingList<NetAppElasticVolumeData>(), nextLink, additionalBinaryDataProperties);
+            return new NetAppElasticCapacityPoolListResult(value ?? new ChangeTrackingList<NetAppElasticCapacityPoolData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

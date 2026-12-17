@@ -12,32 +12,32 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ElasticAccount list operation. </summary>
-    internal partial class ElasticAccountListResult
+    /// <summary> The response of a ExternalCache list operation. </summary>
+    internal partial class NetAppExternalCacheListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ElasticAccountListResult"/>. </summary>
-        /// <param name="value"> The ElasticAccount items on this page. </param>
-        internal ElasticAccountListResult(IEnumerable<NetAppElasticAccountData> value)
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalCacheListResult"/>. </summary>
+        /// <param name="value"> The ExternalCache items on this page. </param>
+        internal NetAppExternalCacheListResult(IEnumerable<NetAppExternalCacheData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticAccountListResult"/>. </summary>
-        /// <param name="value"> The ElasticAccount items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalCacheListResult"/>. </summary>
+        /// <param name="value"> The ExternalCache items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ElasticAccountListResult(IList<NetAppElasticAccountData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppExternalCacheListResult(IList<NetAppExternalCacheData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ElasticAccount items on this page. </summary>
-        public IList<NetAppElasticAccountData> Value { get; }
+        /// <summary> The ExternalCache items on this page. </summary>
+        public IList<NetAppExternalCacheData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

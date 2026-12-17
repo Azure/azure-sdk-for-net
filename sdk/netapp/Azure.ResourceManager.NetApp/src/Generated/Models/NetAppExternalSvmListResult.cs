@@ -12,32 +12,32 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ExternalCache list operation. </summary>
-    internal partial class ExternalCacheListResult
+    /// <summary> The response of a ExternalSvm list operation. </summary>
+    internal partial class NetAppExternalSvmListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ExternalCacheListResult"/>. </summary>
-        /// <param name="value"> The ExternalCache items on this page. </param>
-        internal ExternalCacheListResult(IEnumerable<NetAppExternalCacheData> value)
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalSvmListResult"/>. </summary>
+        /// <param name="value"> The ExternalSvm items on this page. </param>
+        internal NetAppExternalSvmListResult(IEnumerable<NetAppExternalSvmData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExternalCacheListResult"/>. </summary>
-        /// <param name="value"> The ExternalCache items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalSvmListResult"/>. </summary>
+        /// <param name="value"> The ExternalSvm items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExternalCacheListResult(IList<NetAppExternalCacheData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppExternalSvmListResult(IList<NetAppExternalSvmData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ExternalCache items on this page. </summary>
-        public IList<NetAppExternalCacheData> Value { get; }
+        /// <summary> The ExternalSvm items on this page. </summary>
+        public IList<NetAppExternalSvmData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

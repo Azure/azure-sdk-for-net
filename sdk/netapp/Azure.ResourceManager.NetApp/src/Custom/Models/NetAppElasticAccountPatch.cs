@@ -31,5 +31,23 @@ namespace Azure.ResourceManager.NetApp.Models
                 ElasticAccountUpdateEncryption = elasticAccountUpdateEncryption;
             }
         }
+
+        /// <summary> Encryption settings. </summary>
+        [CodeGenMember("NetAppElasticAccountUpdateEncryption")]
+        public ElasticEncryption ElasticAccountUpdateEncryption
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Encryption;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetAppElasticAccountUpdateProperties();
+                }
+                Properties.Encryption = value;
+            }
+        }
     }
 }

@@ -132,6 +132,22 @@ namespace Azure.ResourceManager.NetApp.Tests
         }
 
         [Test]
+        public void AccountPatchFactoryPreservesEncryptionAndWirePayload()
+        {
+            var encryption = new ElasticEncryption(keySource: NetAppKeySource.MicrosoftNetApp);
+            var patch = ArmNetAppModelFactory.NetAppElasticAccountPatch(elasticAccountUpdateEncryption: encryption);
+            Assert.That(patch.ElasticAccountUpdateEncryption, Is.SameAs(encryption));
+            using JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W"), AzureResourceManagerNetAppContext.Default));
+            Assert.That(doc.RootElement.GetProperty("properties").GetProperty("encryption").GetProperty("keySource").GetString(), Is.EqualTo(NetAppKeySource.MicrosoftNetApp.ToString()));
+
+            var empty = ArmNetAppModelFactory.NetAppElasticAccountPatch();
+            Assert.That(empty.ElasticAccountUpdateEncryption, Is.Null);
+            Assert.That(empty.Tags, Is.Not.Null);
+            using JsonDocument emptyDoc = JsonDocument.Parse(ModelReaderWriter.Write(empty, new ModelReaderWriterOptions("W"), AzureResourceManagerNetAppContext.Default));
+            Assert.That(emptyDoc.RootElement.TryGetProperty("properties", out _), Is.False);
+        }
+
+        [Test]
         public void FlattenedConstructorsDoNotSerializeEmptyWrappersWhenNull()
         {
             var accountPatch = new NetAppElasticAccountPatch(identity: null, tags: null, elasticAccountUpdateEncryption: null);

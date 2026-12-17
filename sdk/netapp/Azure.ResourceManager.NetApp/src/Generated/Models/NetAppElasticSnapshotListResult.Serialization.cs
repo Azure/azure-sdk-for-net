@@ -14,64 +14,64 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ActiveDirectoryConfig list operation. </summary>
-    internal partial class ActiveDirectoryConfigListResult : IJsonModel<ActiveDirectoryConfigListResult>
+    /// <summary> The response of a ElasticSnapshot list operation. </summary>
+    internal partial class NetAppElasticSnapshotListResult : IJsonModel<NetAppElasticSnapshotListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ActiveDirectoryConfigListResult"/> for deserialization. </summary>
-        internal ActiveDirectoryConfigListResult()
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticSnapshotListResult"/> for deserialization. </summary>
+        internal NetAppElasticSnapshotListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ActiveDirectoryConfigListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual NetAppElasticSnapshotListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ActiveDirectoryConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticSnapshotListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeActiveDirectoryConfigListResult(document.RootElement, options);
+                        return DeserializeNetAppElasticSnapshotListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ActiveDirectoryConfigListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppElasticSnapshotListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ActiveDirectoryConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticSnapshotListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerNetAppContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ActiveDirectoryConfigListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(NetAppElasticSnapshotListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ActiveDirectoryConfigListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<NetAppElasticSnapshotListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ActiveDirectoryConfigListResult IPersistableModel<ActiveDirectoryConfigListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        NetAppElasticSnapshotListResult IPersistableModel<NetAppElasticSnapshotListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ActiveDirectoryConfigListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<NetAppElasticSnapshotListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ActiveDirectoryConfigListResult"/> from. </param>
-        internal static ActiveDirectoryConfigListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="NetAppElasticSnapshotListResult"/> from. </param>
+        internal static NetAppElasticSnapshotListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeActiveDirectoryConfigListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeNetAppElasticSnapshotListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ActiveDirectoryConfigListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<NetAppElasticSnapshotListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ActiveDirectoryConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticSnapshotListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ActiveDirectoryConfigListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppElasticSnapshotListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (NetAppActiveDirectoryConfigData item in Value)
+            foreach (NetAppElasticSnapshotData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ActiveDirectoryConfigListResult IJsonModel<ActiveDirectoryConfigListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        NetAppElasticSnapshotListResult IJsonModel<NetAppElasticSnapshotListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ActiveDirectoryConfigListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual NetAppElasticSnapshotListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ActiveDirectoryConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<NetAppElasticSnapshotListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ActiveDirectoryConfigListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(NetAppElasticSnapshotListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeActiveDirectoryConfigListResult(document.RootElement, options);
+            return DeserializeNetAppElasticSnapshotListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ActiveDirectoryConfigListResult DeserializeActiveDirectoryConfigListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static NetAppElasticSnapshotListResult DeserializeNetAppElasticSnapshotListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<NetAppActiveDirectoryConfigData> value = default;
+            IList<NetAppElasticSnapshotData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NetAppActiveDirectoryConfigData> array = new List<NetAppActiveDirectoryConfigData>();
+                    List<NetAppElasticSnapshotData> array = new List<NetAppElasticSnapshotData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NetAppActiveDirectoryConfigData.DeserializeNetAppActiveDirectoryConfigData(item, options));
+                        array.Add(NetAppElasticSnapshotData.DeserializeNetAppElasticSnapshotData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ActiveDirectoryConfigListResult(value ?? new ChangeTrackingList<NetAppActiveDirectoryConfigData>(), nextLink, additionalBinaryDataProperties);
+            return new NetAppElasticSnapshotListResult(value ?? new ChangeTrackingList<NetAppElasticSnapshotData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

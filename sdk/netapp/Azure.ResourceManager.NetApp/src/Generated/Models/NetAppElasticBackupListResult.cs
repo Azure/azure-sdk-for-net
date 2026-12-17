@@ -12,32 +12,32 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> The response of a ElasticVolume list operation. </summary>
-    internal partial class ElasticVolumeListResult
+    /// <summary> The response of a ElasticBackup list operation. </summary>
+    internal partial class NetAppElasticBackupListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ElasticVolumeListResult"/>. </summary>
-        /// <param name="value"> The ElasticVolume items on this page. </param>
-        internal ElasticVolumeListResult(IEnumerable<NetAppElasticVolumeData> value)
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticBackupListResult"/>. </summary>
+        /// <param name="value"> The ElasticBackup items on this page. </param>
+        internal NetAppElasticBackupListResult(IEnumerable<NetAppElasticBackupData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ElasticVolumeListResult"/>. </summary>
-        /// <param name="value"> The ElasticVolume items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="NetAppElasticBackupListResult"/>. </summary>
+        /// <param name="value"> The ElasticBackup items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ElasticVolumeListResult(IList<NetAppElasticVolumeData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppElasticBackupListResult(IList<NetAppElasticBackupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The ElasticVolume items on this page. </summary>
-        public IList<NetAppElasticVolumeData> Value { get; }
+        /// <summary> The ElasticBackup items on this page. </summary>
+        public IList<NetAppElasticBackupData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }
