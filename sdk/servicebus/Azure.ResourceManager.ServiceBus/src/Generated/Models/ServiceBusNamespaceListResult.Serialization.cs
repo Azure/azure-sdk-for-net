@@ -10,68 +10,68 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.ServiceFabric;
+using Azure.ResourceManager.ServiceBus;
 
-namespace Azure.ResourceManager.ServiceFabric.Models
+namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a ClusterCodeVersions list operation. </summary>
-    internal partial class ClusterCodeVersionsListResult : IJsonModel<ClusterCodeVersionsListResult>
+    /// <summary> The response of a SBNamespace list operation. </summary>
+    internal partial class ServiceBusNamespaceListResult : IJsonModel<ServiceBusNamespaceListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ClusterCodeVersionsListResult"/> for deserialization. </summary>
-        internal ClusterCodeVersionsListResult()
+        /// <summary> Initializes a new instance of <see cref="ServiceBusNamespaceListResult"/> for deserialization. </summary>
+        internal ServiceBusNamespaceListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ClusterCodeVersionsListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceBusNamespaceListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterCodeVersionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusNamespaceListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeClusterCodeVersionsListResult(document.RootElement, options);
+                        return DeserializeServiceBusNamespaceListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ClusterCodeVersionsListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusNamespaceListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterCodeVersionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusNamespaceListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceFabricContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceBusContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ClusterCodeVersionsListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusNamespaceListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ClusterCodeVersionsListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceBusNamespaceListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ClusterCodeVersionsListResult IPersistableModel<ClusterCodeVersionsListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceBusNamespaceListResult IPersistableModel<ServiceBusNamespaceListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ClusterCodeVersionsListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceBusNamespaceListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ClusterCodeVersionsListResult"/> from. </param>
-        internal static ClusterCodeVersionsListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ServiceBusNamespaceListResult"/> from. </param>
+        internal static ServiceBusNamespaceListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeClusterCodeVersionsListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeServiceBusNamespaceListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ClusterCodeVersionsListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceBusNamespaceListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterCodeVersionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusNamespaceListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ClusterCodeVersionsListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusNamespaceListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ClusterCodeVersionsResult item in Value)
+            foreach (ServiceBusNamespaceData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.ServiceFabric.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ClusterCodeVersionsListResult IJsonModel<ClusterCodeVersionsListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceBusNamespaceListResult IJsonModel<ServiceBusNamespaceListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ClusterCodeVersionsListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceBusNamespaceListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ClusterCodeVersionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusNamespaceListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ClusterCodeVersionsListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusNamespaceListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeClusterCodeVersionsListResult(document.RootElement, options);
+            return DeserializeServiceBusNamespaceListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ClusterCodeVersionsListResult DeserializeClusterCodeVersionsListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceBusNamespaceListResult DeserializeServiceBusNamespaceListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<ClusterCodeVersionsResult> value = default;
+            IList<ServiceBusNamespaceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ClusterCodeVersionsResult> array = new List<ClusterCodeVersionsResult>();
+                    List<ServiceBusNamespaceData> array = new List<ServiceBusNamespaceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ClusterCodeVersionsResult.DeserializeClusterCodeVersionsResult(item, options));
+                        array.Add(ServiceBusNamespaceData.DeserializeServiceBusNamespaceData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ServiceFabric.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ClusterCodeVersionsListResult(value ?? new ChangeTrackingList<ClusterCodeVersionsResult>(), nextLink, additionalBinaryDataProperties);
+            return new ServiceBusNamespaceListResult(value ?? new ChangeTrackingList<ServiceBusNamespaceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

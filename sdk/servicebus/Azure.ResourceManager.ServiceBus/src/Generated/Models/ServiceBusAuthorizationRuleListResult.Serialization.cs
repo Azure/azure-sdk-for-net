@@ -15,63 +15,63 @@ using Azure.ResourceManager.ServiceBus;
 namespace Azure.ResourceManager.ServiceBus.Models
 {
     /// <summary> The response of a SBAuthorizationRule list operation. </summary>
-    internal partial class SBAuthorizationRuleListResult : IJsonModel<SBAuthorizationRuleListResult>
+    internal partial class ServiceBusAuthorizationRuleListResult : IJsonModel<ServiceBusAuthorizationRuleListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="SBAuthorizationRuleListResult"/> for deserialization. </summary>
-        internal SBAuthorizationRuleListResult()
+        /// <summary> Initializes a new instance of <see cref="ServiceBusAuthorizationRuleListResult"/> for deserialization. </summary>
+        internal ServiceBusAuthorizationRuleListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SBAuthorizationRuleListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceBusAuthorizationRuleListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSBAuthorizationRuleListResult(document.RootElement, options);
+                        return DeserializeServiceBusAuthorizationRuleListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SBAuthorizationRuleListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusAuthorizationRuleListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceBusContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SBAuthorizationRuleListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceBusAuthorizationRuleListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SBAuthorizationRuleListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceBusAuthorizationRuleListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SBAuthorizationRuleListResult IPersistableModel<SBAuthorizationRuleListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceBusAuthorizationRuleListResult IPersistableModel<ServiceBusAuthorizationRuleListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SBAuthorizationRuleListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceBusAuthorizationRuleListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SBAuthorizationRuleListResult"/> from. </param>
-        internal static SBAuthorizationRuleListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ServiceBusAuthorizationRuleListResult"/> from. </param>
+        internal static ServiceBusAuthorizationRuleListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeSBAuthorizationRuleListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeServiceBusAuthorizationRuleListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SBAuthorizationRuleListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceBusAuthorizationRuleListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.ServiceBus.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SBAuthorizationRuleListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusAuthorizationRuleListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.ServiceBus.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SBAuthorizationRuleListResult IJsonModel<SBAuthorizationRuleListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceBusAuthorizationRuleListResult IJsonModel<ServiceBusAuthorizationRuleListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SBAuthorizationRuleListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceBusAuthorizationRuleListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SBAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceBusAuthorizationRuleListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SBAuthorizationRuleListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceBusAuthorizationRuleListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSBAuthorizationRuleListResult(document.RootElement, options);
+            return DeserializeServiceBusAuthorizationRuleListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SBAuthorizationRuleListResult DeserializeSBAuthorizationRuleListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceBusAuthorizationRuleListResult DeserializeServiceBusAuthorizationRuleListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ServiceBus.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SBAuthorizationRuleListResult(value ?? new ChangeTrackingList<ServiceBusAuthorizationRuleData>(), nextLink, additionalBinaryDataProperties);
+            return new ServiceBusAuthorizationRuleListResult(value ?? new ChangeTrackingList<ServiceBusAuthorizationRuleData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

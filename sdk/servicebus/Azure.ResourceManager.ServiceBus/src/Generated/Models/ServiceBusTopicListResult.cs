@@ -12,33 +12,33 @@ using Azure.ResourceManager.ServiceBus;
 
 namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a SBQueue list operation. </summary>
-    internal partial class SBQueueListResult
+    /// <summary> The response of a SBTopic list operation. </summary>
+    internal partial class ServiceBusTopicListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SBQueueListResult"/>. </summary>
-        /// <param name="value"> The SBQueue items on this page. </param>
-        internal SBQueueListResult(IEnumerable<ServiceBusQueueData> value)
+        /// <summary> Initializes a new instance of <see cref="ServiceBusTopicListResult"/>. </summary>
+        /// <param name="value"> The SBTopic items on this page. </param>
+        internal ServiceBusTopicListResult(IEnumerable<ServiceBusTopicData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="SBQueueListResult"/>. </summary>
-        /// <param name="value"> The SBQueue items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="ServiceBusTopicListResult"/>. </summary>
+        /// <param name="value"> The SBTopic items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SBQueueListResult(IList<ServiceBusQueueData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceBusTopicListResult(IList<ServiceBusTopicData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The SBQueue items on this page. </summary>
+        /// <summary> The SBTopic items on this page. </summary>
         [WirePath("value")]
-        public IList<ServiceBusQueueData> Value { get; }
+        public IList<ServiceBusTopicData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

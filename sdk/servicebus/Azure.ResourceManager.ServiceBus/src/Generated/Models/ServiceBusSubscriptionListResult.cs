@@ -12,33 +12,33 @@ using Azure.ResourceManager.ServiceBus;
 
 namespace Azure.ResourceManager.ServiceBus.Models
 {
-    /// <summary> The response of a Rule list operation. </summary>
-    internal partial class RuleListResult
+    /// <summary> The response of a SBSubscription list operation. </summary>
+    internal partial class ServiceBusSubscriptionListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="RuleListResult"/>. </summary>
-        /// <param name="value"> The Rule items on this page. </param>
-        internal RuleListResult(IEnumerable<ServiceBusRuleData> value)
+        /// <summary> Initializes a new instance of <see cref="ServiceBusSubscriptionListResult"/>. </summary>
+        /// <param name="value"> The SBSubscription items on this page. </param>
+        internal ServiceBusSubscriptionListResult(IEnumerable<ServiceBusSubscriptionData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="RuleListResult"/>. </summary>
-        /// <param name="value"> The Rule items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="ServiceBusSubscriptionListResult"/>. </summary>
+        /// <param name="value"> The SBSubscription items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RuleListResult(IList<ServiceBusRuleData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceBusSubscriptionListResult(IList<ServiceBusSubscriptionData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The Rule items on this page. </summary>
+        /// <summary> The SBSubscription items on this page. </summary>
         [WirePath("value")]
-        public IList<ServiceBusRuleData> Value { get; }
+        public IList<ServiceBusSubscriptionData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]
