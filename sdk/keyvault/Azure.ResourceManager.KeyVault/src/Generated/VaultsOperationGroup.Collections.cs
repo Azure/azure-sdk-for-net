@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    DeletedVaultListResult result = DeletedVaultListResult.FromResponse(response);
+                    DeletedKeyVaultListResult result = DeletedKeyVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeletedKeyVaultData>.FromValues((IReadOnlyList<DeletedKeyVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.KeyVault
                     {
                         yield break;
                     }
-                    DeletedVaultListResult result = DeletedVaultListResult.FromResponse(response);
+                    DeletedKeyVaultListResult result = DeletedKeyVaultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeletedKeyVaultData>.FromValues((IReadOnlyList<DeletedKeyVaultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
