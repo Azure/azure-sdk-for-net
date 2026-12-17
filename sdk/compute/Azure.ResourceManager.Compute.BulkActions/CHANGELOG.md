@@ -9,8 +9,8 @@ The following capabilities are new since the `1.1.0` GA release and were introdu
 - Added support for bulk virtual machine creation through `LocationBasedBulkCreateResource` and `LocationBasedBulkCreateCustomResource`. Bulk creation supports shared VM configuration; custom bulk creation also supports explicit VM names or generated name prefixes and per-VM overrides.
 - Added availability-zone placement policies, included and excluded zones, and extended-location targeting, with per-VM placement overrides for custom bulk creation.
 - Added Spot VM configuration through `BulkActionVMProperties.Priority`, `BillingMaxPrice`, and `EvictionPolicy`.
-- Added get and list operations for bulk-create resources, asynchronous operation-status polling, pageable per-VM operation status, and resolved VM details for custom bulk creation.
-- Added capacity and placement recommendations for bulk start operations through `BulkActionExecutionParameterDetail.CapacityRecommendationParameters`. When a VM fails to start due to an allocation failure, recommendations are returned in `ComputeBulkOperationDetails.CapacityRecommendation`.
+- Added get and list operations for bulk-create resources, long-running operation polling, pageable per-VM operation status, and resolved VM details for custom bulk creation.
+- Added capacity and placement recommendations for bulk start operations through `BulkActionExecutionParameterDetail.CapacityRecommendationSettings`, of type `BulkActionCapacityRecommendationSettings`. When a VM fails to start due to an allocation failure, recommendations are returned in `ComputeBulkOperationDetails.CapacityRecommendation`.
 - Added optional VM guest-agent health verification after a start operation through `BulkActionExecutionParameterDetail.ShouldVerifyVmAgentHealth`.
 - Added `BulkActionExecutionParameterDetail.AdditionalCreateParameters` for supplying additional create configuration.
 
@@ -28,7 +28,11 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 - `BulkActionVMProperties` now uses Compute's `VirtualMachineStorageProfile`, `VirtualMachineOSDisk`, `VirtualMachineDataDisk`, `VirtualMachineOSProfile`, and `CapacityReservationProfile`. Use `CapacityReservation.CapacityReservationGroupId` and `OSProfile.RequireGuestProvisionSignal` in place of the previous flattened or renamed properties. Disk caching and OS type now use Compute's closed `CachingType` and `SupportedOperatingSystemType` enums.
 - Bulk-create requests also use the shared Compute priority and eviction enums, scheduled events profile, and existing NIC reference. Set `VirtualMachineNetworkInterfaceReference.Primary` directly instead of `NetworkInterfaceReference.Properties.IsPrimary`.
 - Renamed local bulk-create enum types to use singular names.
-- Renamed `UefiSettings.IsVTpmEnabled` to `IsVirtualTpmEnabled` and bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`.
+- Bulk-create security profiles now use Compute's `Azure.ResourceManager.Compute.Models.UefiSettings`. Set `IsVirtualTpmEnabled` on that type instead of `IsVTpmEnabled` on the former BulkActions model.
+- Renamed bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`. The separate subscription extensions `GetAsyncOperationStatus`, `GetBulkCreateAsyncOperationStatus`, and their `Async` variants are now internal. Use the `ArmOperation` returned by create or update to track completion.
+- The `Placement` property on `LocationBasedBulkCreateData`, `LocationBasedBulkCreateCustomData`, and `BulkCreateCustomOverride` now uses Compute's `VirtualMachinePlacement` instead of `BulkActionsVirtualMachinePlacement`. `ZonePlacementPolicy` is a `string` instead of `ZonePlacementPolicyType`.
+- The `Identity` property on bulk-create request data and per-VM overrides now uses `Azure.ResourceManager.Models.ManagedServiceIdentity` instead of `VirtualMachineIdentity`.
+- Several properties now use SDK types instead of strings. For example, `CapacityReservation.CapacityReservationGroupId` uses `ResourceIdentifier`, `WinRMListener.CertificateUri` uses `Uri`, capacity recommendation `DesiredLocations` uses `IList<AzureLocation>`, and `CapacityRecommendationPlacementScore.Region` uses `AzureLocation?`.
 
 ### Other Changes
 
