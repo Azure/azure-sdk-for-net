@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    CommunityEndpointResourceListResult result = CommunityEndpointResourceListResult.FromResponse(response);
+                    VirtualEnclaveCommunityEndpointListResult result = VirtualEnclaveCommunityEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveCommunityEndpointData>.FromValues((IReadOnlyList<VirtualEnclaveCommunityEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    CommunityEndpointResourceListResult result = CommunityEndpointResourceListResult.FromResponse(response);
+                    VirtualEnclaveCommunityEndpointListResult result = VirtualEnclaveCommunityEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveCommunityEndpointData>.FromValues((IReadOnlyList<VirtualEnclaveCommunityEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    CommunityEndpointResourceListResult result = CommunityEndpointResourceListResult.FromResponse(response);
+                    VirtualEnclaveCommunityEndpointListResult result = VirtualEnclaveCommunityEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveCommunityEndpointData>.FromValues((IReadOnlyList<VirtualEnclaveCommunityEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    CommunityEndpointResourceListResult result = CommunityEndpointResourceListResult.FromResponse(response);
+                    VirtualEnclaveCommunityEndpointListResult result = VirtualEnclaveCommunityEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveCommunityEndpointData>.FromValues((IReadOnlyList<VirtualEnclaveCommunityEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
