@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
 using Azure.ResourceManager.Compute.Models;
 
@@ -45,7 +44,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="billingProfile"> Specifies the billing related details of the Azure Spot virtual machines. Mirrors the billingProfile property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <param name="evictionPolicy"> Specifies the eviction policy for the Azure Spot virtual machines. Both Deallocate and Delete are supported. Mirrors the evictionPolicy property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy, BulkActionVirtualMachineStorageProfile storageProfile, VirtualMachineHardwareProfile hardwareProfile, AdditionalCapabilities additionalCapabilities, OSProfile osProfile, VirtualMachineNetworkProfile networkProfile, SecurityProfile securityProfile, DiagnosticsProfile diagnosticsProfile, string licenseType, string extensionsTimeBudget, ComputeScheduledEventsProfile scheduledEventsProfile, string userData, CapacityReservationProfile capacityReservation, ApplicationProfile applicationProfile, IList<BulkActionVMExtension> vmExtensions, VirtualMachinePriorityType? priority, BillingProfile billingProfile, VirtualMachineEvictionPolicyType? evictionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy, VirtualMachineStorageProfile storageProfile, VirtualMachineHardwareProfile hardwareProfile, AdditionalCapabilities additionalCapabilities, VirtualMachineOSProfile osProfile, VirtualMachineNetworkProfile networkProfile, SecurityProfile securityProfile, DiagnosticsProfile diagnosticsProfile, string licenseType, string extensionsTimeBudget, ComputeScheduledEventsProfile scheduledEventsProfile, string userData, CapacityReservationProfile capacityReservation, ApplicationProfile applicationProfile, IList<BulkActionVMExtension> vmExtensions, VirtualMachinePriorityType? priority, BillingProfile billingProfile, VirtualMachineEvictionPolicyType? evictionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ScheduledEventsPolicy = scheduledEventsPolicy;
             StorageProfile = storageProfile;
@@ -72,7 +71,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public ScheduledEventsPolicy ScheduledEventsPolicy { get; set; }
 
         /// <summary> Specifies the storage settings for the virtual machine disks. </summary>
-        public BulkActionVirtualMachineStorageProfile StorageProfile { get; set; }
+        public VirtualMachineStorageProfile StorageProfile { get; set; }
 
         /// <summary> Specifies the hardware profile for the virtual machine. </summary>
         public VirtualMachineHardwareProfile HardwareProfile { get; set; }
@@ -81,7 +80,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public AdditionalCapabilities AdditionalCapabilities { get; set; }
 
         /// <summary> Specifies the operating system settings used while creating the virtual machine. Some of the settings cannot be changed once VM is provisioned. </summary>
-        public OSProfile OSProfile { get; set; }
+        public VirtualMachineOSProfile OSProfile { get; set; }
 
         /// <summary> Specifies the network interfaces of the virtual machine. </summary>
         public VirtualMachineNetworkProfile NetworkProfile { get; set; }
@@ -105,7 +104,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public string UserData { get; set; }
 
         /// <summary> Specifies information about the capacity reservation that is used to allocate virtual machine. Minimum compute api-version: 2021-04-01. </summary>
-        internal CapacityReservationProfile CapacityReservation { get; set; }
+        public CapacityReservationProfile CapacityReservation { get; set; }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM. </summary>
         internal ApplicationProfile ApplicationProfile { get; set; }
@@ -136,23 +135,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     DiagnosticsProfile = new DiagnosticsProfile();
                 }
                 DiagnosticsProfile.BootDiagnostics = value;
-            }
-        }
-
-        /// <summary> The Azure resource ID. </summary>
-        public ResourceIdentifier CapacityReservationGroupId
-        {
-            get
-            {
-                return CapacityReservation is null ? default : CapacityReservation.CapacityReservationGroupId;
-            }
-            set
-            {
-                if (CapacityReservation is null)
-                {
-                    CapacityReservation = new CapacityReservationProfile();
-                }
-                CapacityReservation.CapacityReservationGroupId = value;
             }
         }
 

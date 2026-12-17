@@ -213,10 +213,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             ScheduledEventsPolicy scheduledEventsPolicy = default;
-            BulkActionVirtualMachineStorageProfile storageProfile = default;
+            VirtualMachineStorageProfile storageProfile = default;
             VirtualMachineHardwareProfile hardwareProfile = default;
             AdditionalCapabilities additionalCapabilities = default;
-            OSProfile osProfile = default;
+            VirtualMachineOSProfile osProfile = default;
             VirtualMachineNetworkProfile networkProfile = default;
             SecurityProfile securityProfile = default;
             DiagnosticsProfile diagnosticsProfile = default;
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    storageProfile = BulkActionVirtualMachineStorageProfile.DeserializeBulkActionVirtualMachineStorageProfile(prop.Value, options);
+                    storageProfile = ModelReaderWriter.Read<VirtualMachineStorageProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("hardwareProfile"u8))
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    osProfile = OSProfile.DeserializeOSProfile(prop.Value, options);
+                    osProfile = ModelReaderWriter.Read<VirtualMachineOSProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("networkProfile"u8))
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    capacityReservation = CapacityReservationProfile.DeserializeCapacityReservationProfile(prop.Value, options);
+                    capacityReservation = ModelReaderWriter.Read<CapacityReservationProfile>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("applicationProfile"u8))

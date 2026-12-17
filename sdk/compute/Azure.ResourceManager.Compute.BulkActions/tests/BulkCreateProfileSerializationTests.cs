@@ -81,6 +81,40 @@ namespace Azure.ResourceManager.Compute.BulkActions.Tests
         }
 
         [Test]
+        public void CreateSerializesSharedDiskOsAndCapacityReservationProfiles()
+        {
+            const string reservationGroupId = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Compute/capacityReservationGroups/group";
+            var profile = new BulkActionVMProperties
+            {
+                StorageProfile = new Compute.Models.VirtualMachineStorageProfile
+                {
+                    OSDisk = new Compute.Models.VirtualMachineOSDisk(Compute.Models.DiskCreateOptionType.FromImage)
+                    {
+                        OSType = Compute.Models.SupportedOperatingSystemType.Linux,
+                        Caching = Compute.Models.CachingType.ReadWrite
+                    }
+                },
+                OSProfile = new Compute.Models.VirtualMachineOSProfile { RequireGuestProvisionSignal = false },
+                CapacityReservation = new Compute.Models.CapacityReservationProfile
+                {
+                    CapacityReservationGroupId = new ResourceIdentifier(reservationGroupId)
+                }
+            };
+            var data = new LocationBasedBulkCreateData { Properties = new BulkCreateProperties(1, new ComputeProfile(profile)) };
+            using RequestContent content = LocationBasedBulkCreateData.ToRequestContent(data);
+            using var stream = new MemoryStream();
+            content.WriteTo(stream, default);
+            stream.Position = 0;
+            using var request = JsonDocument.Parse(stream);
+            var vm = request.RootElement.GetProperty("properties").GetProperty("computeProfile").GetProperty("virtualMachineProfile");
+            var disk = vm.GetProperty("storageProfile").GetProperty("osDisk");
+            Assert.That(disk.GetProperty("caching").GetString(), Is.EqualTo("ReadWrite"));
+            Assert.That(disk.GetProperty("osType").GetString(), Is.EqualTo("Linux"));
+            Assert.That(vm.GetProperty("osProfile").GetProperty("requireGuestProvisionSignal").GetBoolean(), Is.False);
+            Assert.That(vm.GetProperty("capacityReservation").GetProperty("capacityReservationGroup").GetProperty("id").GetString(), Is.EqualTo(reservationGroupId));
+        }
+
+        [Test]
         public void CreatePreservesLinuxVmAgentPlatformUpdatesFalse()
         {
             var profile = ModelReaderWriter.Read<BulkActionVMProperties>(BinaryData.FromString("""

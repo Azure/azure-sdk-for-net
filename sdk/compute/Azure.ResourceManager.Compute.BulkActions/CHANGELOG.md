@@ -24,7 +24,8 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 - Removed the single-argument constructors and the `Resources` setters from `ExecuteStartContent`, `ExecuteDeallocateContent`, `ExecuteHibernateContent`, and `ExecuteDeleteContent`. Supply both `executionParameters` and `resources` when constructing these models.
 - Removed the `ResourcesWithContext` properties from the execute-content models and the `ResourceWithContext` and `ResourcesWithContext` models. Use `UserRequestResources` through the execute-content models' `Resources` property instead.
 - Updated the corresponding `ArmComputeBulkActionsModelFactory` methods to reflect the removed models and properties.
-- Replaced BulkActions-specific image, security, additional capabilities, Windows configuration, and network profile models with shared Compute models. The shared Windows configuration uses closed enums for WinRM protocol and unattended settings. Storage, OS disk, and data disk models remain in BulkActions, with extensible caching and OS type values.
+- Replaced BulkActions-specific image, security, additional capabilities, Windows configuration, and network profile models with shared Compute models. The shared Windows configuration uses closed enums for WinRM protocol and unattended settings.
+- `BulkActionVMProperties` now uses Compute's `VirtualMachineStorageProfile`, `VirtualMachineOSDisk`, `VirtualMachineDataDisk`, `VirtualMachineOSProfile`, and `CapacityReservationProfile`. Use `CapacityReservation.CapacityReservationGroupId` and `OSProfile.RequireGuestProvisionSignal` in place of the previous flattened or renamed properties. Disk caching and OS type now use Compute's closed `CachingType` and `SupportedOperatingSystemType` enums.
 - Bulk-create requests also use the shared Compute priority and eviction enums, scheduled events profile, and existing NIC reference. Set `VirtualMachineNetworkInterfaceReference.Primary` directly instead of `NetworkInterfaceReference.Properties.IsPrimary`.
 - Renamed local bulk-create enum types to use singular names.
 - Renamed `UefiSettings.IsVTpmEnabled` to `IsVirtualTpmEnabled` and bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`.
@@ -33,6 +34,7 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 
 - Updated the client to target the stable service API version `2026-10-16` instead of `2026-10-06-preview`.
 - Bulk-create requests send `SystemAssigned, UserAssigned` for combined managed identities so that VMs receive both identities.
+- BulkActions leaves VM-profile validation to the service. A property or enum value exposed on a shared Compute type is not necessarily supported by the BulkActions API.
 
 ## 1.2.0-beta.5 (2026-10-14)
 
