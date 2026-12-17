@@ -1688,7 +1688,7 @@ namespace Azure.Generator.Management.Tests.Common
                     [
                         new ResourceMethod(ResourceOperationKind.Read, getMethod, new RequestPathPattern(getOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(invoiceSectionScope), "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections"), null!),
                         new ResourceMethod(ResourceOperationKind.List, listMethod, new RequestPathPattern(listOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(invoiceSectionScope), "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections"), null!),
-                        new ResourceMethod(ResourceOperationKind.List, listAllMethod, new RequestPathPattern(listAllOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(billingProfileScope), "Microsoft.Billing/billingAccounts/billingProfiles"), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listAllMethod, new RequestPathPattern(listAllOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern("/{billingProfileScope}"), "Microsoft.Billing/billingAccounts/billingProfiles"), null!),
                     ],
                     resourcePath,
                     "Microsoft.Education/labs",

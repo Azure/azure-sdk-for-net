@@ -59,7 +59,7 @@ namespace Azure.Generator.Management.Utilities
                 {
                     candidates[method] = baseSyncName;
                 }
-                else if (TryGetScopeSuffix(method.Scope.ScopeIdPattern) is { Length: > 0 } scopeSuffix)
+                else if (TryGetScopeSuffix(method.Scope) is { Length: > 0 } scopeSuffix)
                 {
                     candidates[method] = $"{baseSyncName}By{scopeSuffix}";
                 }
@@ -100,23 +100,17 @@ namespace Azure.Generator.Management.Utilities
             }
         }
 
-        internal static string? TryGetScopeSuffix(RequestPathPattern scopeIdPattern)
+        internal static string? TryGetScopeSuffix(ArmScopeInfo scope)
         {
-            if (scopeIdPattern.ResourceType.Count > 1 && scopeIdPattern.ResourceType[^1].IsConstant)
+            if (scope.ScopeResourceType is not { Length: > 0 } resourceType)
             {
-                return scopeIdPattern.ResourceType[^1].Value.SingularizeLastWord();
+                return null;
             }
 
-            for (int i = scopeIdPattern.Count - 1; i >= 0; i--)
-            {
-                var segment = scopeIdPattern[i];
-                if (segment.IsConstant && !segment.IsProvidersSegment)
-                {
-                    return segment.Value.SingularizeLastWord();
-                }
-            }
-
-            return null;
+            // ScopeResourceType was already derived by the emitter while parsing the operation path.
+            var separatorIndex = resourceType.LastIndexOf('/');
+            var resourceTypeName = separatorIndex >= 0 ? resourceType[(separatorIndex + 1)..] : resourceType;
+            return resourceTypeName.SingularizeLastWord();
         }
 
         internal static string? TryGetExtraPathSegmentSuffix(RequestPathPattern operationPath, RequestPathPattern scopeIdPattern)
