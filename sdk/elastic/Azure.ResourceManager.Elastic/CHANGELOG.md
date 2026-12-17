@@ -1,14 +1,15 @@
 # Release History
 
-## 1.2.0-beta.1 (Unreleased)
+## 1.2.0-beta.1 (2026-12-15)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Upgraded api-version to '2026-03-15-preview'.
+- Added optional `isSoftDelete` parameter to `ElasticMonitorResource.Delete` and `ElasticMonitorResource.DeleteAsync` to support soft-deleting the Azure resource without deleting the Partner Cloud resource.
 
 ### Other Changes
+
+- Upgraded dependent Azure.Core to 1.65.0.
 
 ## 1.1.1 (2026-06-06)
 

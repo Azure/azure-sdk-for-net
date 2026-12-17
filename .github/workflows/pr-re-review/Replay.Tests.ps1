@@ -122,6 +122,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
         $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
+        Mock -CommandName Export-PrReReviewSource {}
     }
 
     AfterEach {
@@ -182,6 +183,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         @($replay.threadComments.body) | Should -Be @('comment 100')
         @($replay.sdkOwners) | Should -Be @(Get-PrReReviewSdkOwners -Author 'author')
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/pulls/1/files*' }
+        Assert-MockCalled Export-PrReReviewSource -Times 1 -Exactly -ParameterFilter { $HeadSha -ceq ('a' * 40) -and $BaseSha -ceq ('b' * 40) -and $InputDirectory -ceq $env:REVIEW_INPUT_DIR }
     }
 
     It 'rejects <Setting> ''<Value>'' before calling GitHub' -ForEach @(

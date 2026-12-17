@@ -5,6 +5,7 @@
 ### Features Added
 
 ### Breaking Changes
+- `QueueSasBuilder.ToSasQueryParameters` and the `GenerateSasUri`/`GenerateUserDelegationSasUri` methods now throw an `ArgumentException` when a string value included in the SAS string-to-sign contains a newline (`\n`) character. This includes the queue name, the account name, raw permissions, `Identifier`, `DelegatedUserObjectId`, and the `UserDelegationKey` signed fields. Newlines are the string-to-sign field separator, so such values could previously produce a malformed SAS.
 
 ### Bugs Fixed
 - Fixed a regression where client-side decryption of queue messages reused a cached content encryption key across messages in the same receive or peek call, causing decryption failures for messages encrypted with different keys.

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Azure Cost Management Price Estimation management client library for .NET. Estimate recurring monthly costs and separate upfront charges for proposed resource configurations using subscription-applicable prices, without deploying or purchasing resources.</Description>
+    <AssemblyTitle>Azure Cost Management Price Estimation management client library</AssemblyTitle>
+    <Version>1.0.0-beta.1</Version>
+    <PackageTags>Azure.ResourceManager.CostManagement.PriceEstimation</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(AzureCoreSharedSources)ExperimentalAttribute.cs" LinkBase="Shared/Core" />
+  </ItemGroup>
+</Project>
