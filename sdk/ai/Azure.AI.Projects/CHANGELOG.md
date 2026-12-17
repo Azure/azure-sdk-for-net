@@ -48,6 +48,7 @@
 ### Other Changes
 - `CronTrigger`, `OneTimeTrigger`, `RecurrenceTrigger`, `ScheduleTrigger`, `ScheduleProvisioningStatus` does not require the `AAIP001` warning suppression anymore.
 - `Schedule` and `ProvisioningStatus` properties of `EvaluationRule` are also going GA and does not require `AAIP001` warning suppression.
+- `AgentInsightMonitors` and the Agent Insights models no longer require the `AAIP001` warning suppression, and requests no longer include the `AgentInsights=V1Preview` feature header.
 
 ## 3.0.0 (2026-11-19)
 

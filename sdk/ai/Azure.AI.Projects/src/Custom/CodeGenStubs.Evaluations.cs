@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Evaluation;
 [CodeGenType("AzureOpenAIModelConfiguration")] public partial class AzureOpenAIModelConfiguration { }
 [CodeGenType("ChartCoordinate")] public partial class ChartCoordinate { }
 [CodeGenType("ChatCompletionResponseFormat")] public partial class ChatCompletionResponseFormat { }
+[CodeGenType("ChatCompletionResponseFormatType")] public readonly partial struct ChatCompletionResponseFormatType { }
 [CodeGenType("ChatCompletionTool")] public partial class ChatCompletionTool { }
 [CodeGenType("ClusterInsightResult")] public partial class ClusterInsightResult { }
 [CodeGenType("ClusterTokenUsage")] public partial class ClusterTokenUsage { }

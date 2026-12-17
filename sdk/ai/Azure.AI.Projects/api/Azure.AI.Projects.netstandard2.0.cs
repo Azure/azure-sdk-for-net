@@ -1352,24 +1352,6 @@ namespace Azure.AI.Projects
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.BlobReferenceSasCredential>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ChatCompletionResponseFormatType : System.IEquatable<Azure.AI.Projects.ChatCompletionResponseFormatType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ChatCompletionResponseFormatType(string value) { throw null; }
-        public static Azure.AI.Projects.ChatCompletionResponseFormatType JsonObject { get { throw null; } }
-        public static Azure.AI.Projects.ChatCompletionResponseFormatType JsonSchema { get { throw null; } }
-        public static Azure.AI.Projects.ChatCompletionResponseFormatType Text { get { throw null; } }
-        public bool Equals(Azure.AI.Projects.ChatCompletionResponseFormatType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.AI.Projects.ChatCompletionResponseFormatType left, Azure.AI.Projects.ChatCompletionResponseFormatType right) { throw null; }
-        public static implicit operator Azure.AI.Projects.ChatCompletionResponseFormatType (string value) { throw null; }
-        public static implicit operator Azure.AI.Projects.ChatCompletionResponseFormatType? (string value) { throw null; }
-        public static bool operator !=(Azure.AI.Projects.ChatCompletionResponseFormatType left, Azure.AI.Projects.ChatCompletionResponseFormatType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ConnectionType : System.IEquatable<Azure.AI.Projects.ConnectionType>
     {
         private readonly object _dummy;
@@ -4115,7 +4097,7 @@ namespace Azure.AI.Projects.Evaluation
     public abstract partial class ChatCompletionResponseFormat : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat>
     {
         internal ChatCompletionResponseFormat() { }
-        public Azure.AI.Projects.ChatCompletionResponseFormatType Type { get { throw null; } }
+        public Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType Type { get { throw null; } }
         protected virtual Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4125,6 +4107,24 @@ namespace Azure.AI.Projects.Evaluation
         Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.ChatCompletionResponseFormat>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ChatCompletionResponseFormatType : System.IEquatable<Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ChatCompletionResponseFormatType(string value) { throw null; }
+        public static Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType JsonObject { get { throw null; } }
+        public static Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType JsonSchema { get { throw null; } }
+        public static Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType Text { get { throw null; } }
+        public bool Equals(Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType left, Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType right) { throw null; }
+        public static implicit operator Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType (string value) { throw null; }
+        public static implicit operator Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType left, Azure.AI.Projects.Evaluation.ChatCompletionResponseFormatType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ChatCompletionTool : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Evaluation.ChatCompletionTool>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Evaluation.ChatCompletionTool>
     {
