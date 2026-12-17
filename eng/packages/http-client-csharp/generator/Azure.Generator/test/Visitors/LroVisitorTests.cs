@@ -283,23 +283,18 @@ namespace Azure.Generator.Tests.Visitors
                 new[] { "FirstClient.StartOperation", "SecondClient.StartOperation", "ThirdClient.FirstClientStartOperation" }, names);
         }
 
-        // A nested type can't repeat a client member's name, and inside the client it would hide a namespace type with its name.
+        // A nested type can't share a name with its enclosing type or another of its members.
         [Test]
-        public void OperationNamesAvoidClientMembersAndNamespaceTypes()
+        public void OperationNamesAvoidClientMembers()
         {
             var start = CreateOperationIdMethod("start");
-            var cancel = CreateOperationIdMethod("cancel");
-            var resume = CreateOperationIdMethod("resume");
             var startOperation = InputFactory.LongRunningServiceMethod("startOperation", InputFactory.Operation("startOperation"));
-            var inputClient = InputFactory.Client("TestClient", methods: [start, cancel, resume, startOperation]);
-            InputFactory.Client("ResumeOperation", parent: inputClient);
-            MockHelpers.LoadMockGenerator(clients: () => [inputClient], inputModels: () => [InputFactory.Model("CancelOperation")]);
+            var inputClient = InputFactory.Client("TestClient", methods: [start, startOperation]);
+            MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
             var typeFactory = AzureClientGenerator.Instance.TypeFactory;
             var client = typeFactory.CreateClient(inputClient)!;
 
             Assert.AreEqual("StartOperation2", typeFactory.CreateOperationType(start, client)!.Name);
-            Assert.AreEqual("CancelOperation2", typeFactory.CreateOperationType(cancel, client)!.Name);
-            Assert.AreEqual("ResumeOperation2", typeFactory.CreateOperationType(resume, client)!.Name);
         }
 
         // Handwritten code in the client's namespace declares a StartOperation type and a TestClient member named CancelOperation.

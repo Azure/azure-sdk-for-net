@@ -57,14 +57,13 @@ namespace Azure.Generator.Providers
         internal CSharpType? ResultType { get; }
 
         /// <summary>
-        /// Uses <c>{Method}Operation</c>, nested in the client like its paging helpers. A name already used by a member of the
-        /// client, or by a namespace type that the nested type would hide inside the client, gets a numeric suffix. Suffixes are
-        /// allocated in input method order.
+        /// Uses <c>{Method}Operation</c>, nested in the client like its paging helpers. A name already used by the client or one of
+        /// its members, or by a handwritten type that the nested type would hide inside the client, gets a numeric suffix. Suffixes
+        /// are allocated in input method order.
         /// </summary>
         protected override string BuildName()
         {
-            var input = AzureClientGenerator.Instance.InputLibrary.InputNamespace;
-            var inputClient = FindInputClient(input.Clients, _method);
+            var inputClient = FindInputClient(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients, _method);
             var methods = inputClient?.Methods.Where(HasOperationId).ToList() ?? [];
             if (!methods.Contains(_method))
             {
@@ -72,7 +71,7 @@ namespace Azure.Generator.Providers
             }
 
             var name = GetName(_method);
-            var reservedNames = GetReservedNames(input, inputClient);
+            var reservedNames = GetReservedNames(inputClient);
             var candidate = name;
             var suffix = 2;
             foreach (var method in methods)
@@ -81,6 +80,7 @@ namespace Azure.Generator.Providers
                 {
                     continue;
                 }
+                // Inside the client, including its handwritten code, a nested type hides a handwritten type with the same simple name.
                 while (!reservedNames.Add(candidate) ||
                     AzureClientGenerator.Instance.SourceInputModel.FindForTypeInCurrentCompilation(_client.Type.Namespace, candidate) is not null)
                 {
@@ -99,7 +99,8 @@ namespace Azure.Generator.Providers
         private static bool HasOperationId(InputServiceMethod method)
             => method is InputLongRunningServiceMethod lro && lro.LongRunningServiceMetadata.OperationIds.Count > 0;
 
-        private HashSet<string> GetReservedNames(InputNamespace input, InputClient? inputClient)
+        // A nested type can't share a name with its enclosing type or another of its members.
+        private HashSet<string> GetReservedNames(InputClient? inputClient)
         {
             var reservedNames = new HashSet<string>(StringComparer.Ordinal) { _client.Name };
             // Reading _client.Methods here would build the protocol methods, which create this type.
@@ -117,20 +118,7 @@ namespace Azure.Generator.Providers
                     .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
                 reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
             }
-            // Inside the client, including its handwritten code, a nested type hides a namespace type with the same simple name.
-            reservedNames.UnionWith(input.Models.Select(m => m.Name.ToIdentifierName()));
-            reservedNames.UnionWith(input.Enums.Select(e => e.Name.ToIdentifierName()));
-            AddClientNames(input.Clients, reservedNames);
             return reservedNames;
-        }
-
-        private static void AddClientNames(IReadOnlyList<InputClient> clients, HashSet<string> names)
-        {
-            foreach (var client in clients)
-            {
-                names.Add(client.Name.ToIdentifierName());
-                AddClientNames(client.Children, names);
-            }
         }
 
         private static InputClient? FindInputClient(IReadOnlyList<InputClient> clients, InputServiceMethod method)
@@ -312,28 +300,28 @@ namespace Azure.Generator.Providers
             // Four status members plus two or four wait methods for each of the three wait overloads.
             var methods = new List<MethodProvider>(ResultType is null ? 10 : 16)
             {
-                new MethodProvider(new MethodSignature("GetRawResponse", null,
+                new MethodProvider(new MethodSignature(nameof(Operation.GetRawResponse), null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(Response), null, []),
-                    _operation.AsValueExpression.Invoke("GetRawResponse"), this),
-                new MethodProvider(new MethodSignature("GetRehydrationToken", null,
+                    _operation.AsValueExpression.Invoke(nameof(Operation.GetRawResponse)), this),
+                new MethodProvider(new MethodSignature(nameof(Operation.GetRehydrationToken), null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(RehydrationToken?), null, []),
-                    _operation.AsValueExpression.Invoke("GetRehydrationToken"), this),
-                new MethodProvider(new MethodSignature("UpdateStatus", null,
+                    _operation.AsValueExpression.Invoke(nameof(Operation.GetRehydrationToken)), this),
+                new MethodProvider(new MethodSignature(nameof(Operation.UpdateStatus), null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(Response), null, [cancellationToken]),
-                    _operation.AsValueExpression.Invoke("UpdateStatus", cancellationToken), this),
-                new MethodProvider(new MethodSignature("UpdateStatusAsync", null,
+                    _operation.AsValueExpression.Invoke(nameof(Operation.UpdateStatus), cancellationToken), this),
+                new MethodProvider(new MethodSignature(nameof(Operation.UpdateStatusAsync), null,
                     MethodSignatureModifiers.Public | MethodSignatureModifiers.Override, typeof(ValueTask<Response>), null, [cancellationToken]),
-                    _operation.AsValueExpression.Invoke("UpdateStatusAsync", cancellationToken), this)
+                    _operation.AsValueExpression.Invoke(nameof(Operation.UpdateStatusAsync), cancellationToken), this)
             };
             foreach (var parameters in new ParameterProvider[][] { [cancellationToken], [pollingInterval, cancellationToken], [delayStrategy, cancellationToken] })
             {
-                methods.Add(DelegateWait("WaitForCompletionResponse", typeof(Response), parameters));
-                methods.Add(DelegateWait("WaitForCompletionResponseAsync", typeof(ValueTask<Response>), parameters));
+                methods.Add(DelegateWait(nameof(Operation.WaitForCompletionResponse), typeof(Response), parameters));
+                methods.Add(DelegateWait(nameof(Operation.WaitForCompletionResponseAsync), typeof(ValueTask<Response>), parameters));
                 if (ResultType is not null)
                 {
                     var responseType = new CSharpType(typeof(Response<>), ResultType);
-                    methods.Add(DelegateWait("WaitForCompletion", responseType, parameters));
-                    methods.Add(DelegateWait("WaitForCompletionAsync", new CSharpType(typeof(ValueTask<>), responseType), parameters));
+                    methods.Add(DelegateWait(nameof(Operation<BinaryData>.WaitForCompletion), responseType, parameters));
+                    methods.Add(DelegateWait(nameof(Operation<BinaryData>.WaitForCompletionAsync), new CSharpType(typeof(ValueTask<>), responseType), parameters));
                 }
             }
             return methods.ToArray();
