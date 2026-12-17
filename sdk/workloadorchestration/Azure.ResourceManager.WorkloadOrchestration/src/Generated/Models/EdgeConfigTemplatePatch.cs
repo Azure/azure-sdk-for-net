@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeConfigTemplatePatch(IDictionary<string, string> tags, ConfigTemplateUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeConfigTemplatePatch(IDictionary<string, string> tags, EdgeConfigTemplateUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Properties = properties;
@@ -38,10 +38,10 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ConfigTemplateUpdateProperties Properties { get; set; }
+        internal EdgeConfigTemplateUpdateProperties Properties { get; set; }
 
         /// <summary> Description of config template. </summary>
-        public string ConfigTemplateUpdateDescription
+        public string EdgeConfigTemplateUpdateDescription
         {
             get
             {
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new ConfigTemplateUpdateProperties();
+                    Properties = new EdgeConfigTemplateUpdateProperties();
                 }
                 Properties.Description = value;
             }
