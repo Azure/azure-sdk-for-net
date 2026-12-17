@@ -13,6 +13,32 @@ using System.Linq;
 
 namespace Azure.Generator.Provisioning.Visitors
 {
+    /// <summary>
+    /// Reconciles <see cref="System.Diagnostics.CodeAnalysis.ExperimentalAttribute"/> on flattened properties
+    /// after management's <c>FlattenPropertyVisitor</c> runs.
+    /// </summary>
+    /// <remarks>
+    /// <c>FlattenPropertyVisitor</c> copies attributes only from the inner leaf property, which causes two
+    /// issues when flattening interacts with preview-only types and members:
+    /// <list type="number">
+    /// <item>
+    /// <description>
+    /// On a non-experimental type, flattening through a preview-only wrapper property or model (whose leaf
+    /// property has no <c>[Experimental]</c> because its type is already experimental or shared with stable
+    /// paths) drops the wrapper's restriction and exposes an unmarked scalar. This visitor walks the
+    /// forwarding getter chain (including nested flattening) and propagates <c>[Experimental]</c> to the
+    /// promoted property without mutating shared stable leaf models.
+    /// </description>
+    /// </item>
+    /// <item>
+    /// <description>
+    /// On an already-experimental type, flattening a preview-only leaf property from a non-experimental
+    /// inner model copies <c>[Experimental]</c> onto the flattened member. This visitor strips any copied
+    /// <c>[Experimental]</c> attributes so members of experimental types do not repeat the attribute.
+    /// </description>
+    /// </item>
+    /// </list>
+    /// </remarks>
     internal class ExperimentalFlattenedPropertyVisitor : ScmLibraryVisitor
     {
         protected override TypeProvider? VisitType(TypeProvider type)
