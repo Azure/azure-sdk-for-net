@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            ElasticAccountUpdateProperties properties = default;
+            NetAppElasticAccountUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    properties = ElasticAccountUpdateProperties.DeserializeElasticAccountUpdateProperties(prop.Value, options);
+                    properties = NetAppElasticAccountUpdateProperties.DeserializeNetAppElasticAccountUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

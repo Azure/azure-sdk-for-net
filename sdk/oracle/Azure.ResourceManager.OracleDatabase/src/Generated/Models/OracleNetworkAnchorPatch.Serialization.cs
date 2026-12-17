@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
             if (Optional.IsDefined(Properties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<NetworkAnchorUpdateProperties>(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

@@ -1277,31 +1277,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppCachePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <param name="size"> Maximum storage quota allowed for a file system in bytes. Valid values are in the range 50GiB to 1PiB. Values expressed in bytes as multiples of 1GiB. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="protocolTypes"> Set of supported protocol types, which include NFSv3, NFSv4 and SMB protocol. </param>
-        /// <param name="smbSettings"> SMB information for the cache. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this cache volume and this will be accepted as input only for manual qosType cache. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="cifsChangeNotifications"> Flag indicating whether a CIFS change notification is enabled for the cache. </param>
-        /// <param name="writeBack"> Flag indicating whether writeback is enabled for the cache. </param>
-        /// <returns> A new <see cref="Models.NetAppCachePatchProperties"/> instance for mocking. </returns>
-        public static NetAppCachePatchProperties NetAppCachePatchProperties(long? size = default, IEnumerable<NetAppVolumeExportPolicyRule> exportRules = default, IEnumerable<NetAppProtocolType> protocolTypes = default, NetAppSmbSettings smbSettings = default, float? throughputMibps = default, ResourceIdentifier keyVaultPrivateEndpointResourceId = default, NetAppCifsChangeNotifyState? cifsChangeNotifications = default, NetAppEnableWriteBackState? writeBack = default)
-        {
-            protocolTypes ??= new ChangeTrackingList<NetAppProtocolType>();
-
-            return new NetAppCachePatchProperties(
-                size,
-                exportRules is null ? default : new NetAppCachePropertiesExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                (protocolTypes ?? new ChangeTrackingList<NetAppProtocolType>()).ToList(),
-                smbSettings,
-                throughputMibps,
-                keyVaultPrivateEndpointResourceId,
-                cifsChangeNotifications,
-                writeBack,
-                default);
-        }
-
         /// <summary> The response containing peering passphrases and commands for cluster and vserver peering. </summary>
         /// <param name="clusterPeeringCommand"> The cluster peering command. </param>
         /// <param name="clusterPeeringPassphrase"> The cluster peering passphrase. </param>
@@ -1389,7 +1364,7 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new NetAppElasticAccountPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), elasticAccountUpdateEncryption is null ? default : new ElasticAccountUpdateProperties(elasticAccountUpdateEncryption, default), default);
+            return new NetAppElasticAccountPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
 
         /// <summary> NetApp Elastic Capacity Pool resource. </summary>
@@ -1465,16 +1440,6 @@ namespace Azure.ResourceManager.NetApp.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new NetAppElasticCapacityPoolPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
-        }
-
-        /// <summary> The updatable properties of the ElasticCapacityPool. </summary>
-        /// <param name="size"> Provisioned size of the pool (in bytes). For zoneRedundant service level pool, value must be in the range 1TiB to 16TiB or 1TiB to 128TiB for supported region. Values expressed in bytes as multiples of 1TiB till 16TiB and in multiples of 8TiB from 24TiB to 128TiB. Pool size can't be shrunk once it is created. </param>
-        /// <param name="encryption"> Encryption settings. </param>
-        /// <param name="activeDirectoryConfigResourceId"> The Azure Resource URI for an Active Directory configuration. This is used by all the SMB volumes within the pool. </param>
-        /// <returns> A new <see cref="Models.NetAppElasticCapacityPoolPatchProperties"/> instance for mocking. </returns>
-        public static NetAppElasticCapacityPoolPatchProperties NetAppElasticCapacityPoolPatchProperties(long? size = default, ElasticEncryptionConfiguration encryption = default, ResourceIdentifier activeDirectoryConfigResourceId = default)
-        {
-            return new NetAppElasticCapacityPoolPatchProperties(size, encryption, activeDirectoryConfigResourceId, default);
         }
 
         /// <summary> Changes the zone for the Zone Redundant elastic capacity pool. </summary>
@@ -1628,23 +1593,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppElasticVolumePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <param name="size"> Maximum size allowed for a volume in bytes. Valid values are in the range 1GiB to 16TiB. Values expressed in bytes as multiples of 1 GiB. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="dataProtection"> Data protection configuration option for the volume, including snapshot policies and backup. </param>
-        /// <param name="snapshotDirectoryVisibility"> Controls the visibility of the volume's read-only snapshot directory, which provides access to each of the volume's snapshots. </param>
-        /// <param name="smbEncryption"> Used to enable or disable encryption for in-flight SMB data volume. This flag can be modified during Elastic volume update operation as well. Only applicable for SMB protocol Elastic volumes. </param>
-        /// <returns> A new <see cref="Models.NetAppElasticVolumePatchProperties"/> instance for mocking. </returns>
-        public static NetAppElasticVolumePatchProperties NetAppElasticVolumePatchProperties(long? size = default, IEnumerable<ElasticExportPolicyRule> exportRules = default, ElasticVolumeDataProtectionPatchProperties dataProtection = default, SnapshotDirectoryVisibility? snapshotDirectoryVisibility = default, ElasticSmbEncryption? smbEncryption = default)
-        {
-            return new NetAppElasticVolumePatchProperties(
-                size,
-                exportRules is null ? default : new ElasticExportPolicy((exportRules ?? new ChangeTrackingList<ElasticExportPolicyRule>()).ToList(), default),
-                dataProtection,
-                snapshotDirectoryVisibility,
-                smbEncryption is null ? default : new ElasticSmbPatchProperties(smbEncryption, default),
-                default);
-        }
-
         /// <param name="snapshotPolicyResourceId"> Snapshot Policy ResourceId. </param>
         /// <param name="backup"> Used to configure backups on an elastic volume. </param>
         /// <returns> A new <see cref="Models.ElasticVolumeDataProtectionPatchProperties"/> instance for mocking. </returns>
@@ -1763,24 +1711,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppElasticSnapshotPolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <summary> The updatable properties of the ElasticSnapshotPolicy. </summary>
-        /// <param name="hourlySchedule"> Schedule for hourly snapshots. </param>
-        /// <param name="dailySchedule"> Schedule for daily snapshots. </param>
-        /// <param name="weeklySchedule"> Schedule for weekly snapshots. </param>
-        /// <param name="monthlySchedule"> Schedule for monthly snapshots. </param>
-        /// <param name="policyStatus"> Configures if the snapshot policy is enabled on the volumes connected to the policy. </param>
-        /// <returns> A new <see cref="Models.NetAppElasticSnapshotPolicyPatchProperties"/> instance for mocking. </returns>
-        public static NetAppElasticSnapshotPolicyPatchProperties NetAppElasticSnapshotPolicyPatchProperties(ElasticSnapshotPolicyHourlySchedule hourlySchedule = default, ElasticSnapshotPolicyDailySchedule dailySchedule = default, ElasticSnapshotPolicyWeeklySchedule weeklySchedule = default, ElasticSnapshotPolicyMonthlySchedule monthlySchedule = default, ElasticSnapshotPolicyStatus? policyStatus = default)
-        {
-            return new NetAppElasticSnapshotPolicyPatchProperties(
-                hourlySchedule,
-                dailySchedule,
-                weeklySchedule,
-                monthlySchedule,
-                policyStatus,
-                default);
-        }
-
         /// <summary> The type used for update operations of the ElasticBackupVault. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.NetAppElasticBackupVaultPatch"/> instance for mocking. </returns>
@@ -1846,17 +1776,6 @@ namespace Azure.ResourceManager.NetApp.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new NetAppElasticBackupPolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
-        }
-
-        /// <summary> The updatable properties of the ElasticBackupPolicy. </summary>
-        /// <param name="dailyBackupsToKeep"> Daily backups count to keep. </param>
-        /// <param name="weeklyBackupsToKeep"> Weekly backups count to keep. </param>
-        /// <param name="monthlyBackupsToKeep"> Monthly backups count to keep. </param>
-        /// <param name="policyState"> The property to identify whether Backup Policy is enabled or not. </param>
-        /// <returns> A new <see cref="Models.NetAppElasticBackupPolicyPatchProperties"/> instance for mocking. </returns>
-        public static NetAppElasticBackupPolicyPatchProperties NetAppElasticBackupPolicyPatchProperties(int? dailyBackupsToKeep = default, int? weeklyBackupsToKeep = default, int? monthlyBackupsToKeep = default, ElasticBackupPolicyState? policyState = default)
-        {
-            return new NetAppElasticBackupPolicyPatchProperties(dailyBackupsToKeep, weeklyBackupsToKeep, monthlyBackupsToKeep, policyState, default);
         }
 
         /// <summary> NetApp Elastic Backup under an elastic Backup Vault. </summary>
@@ -2015,39 +1934,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppActiveDirectoryConfigPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <summary> The updatable properties of the ActiveDirectoryConfig. </summary>
-        /// <param name="userName"> A domain user account with permission to create machine accounts. </param>
-        /// <param name="dns"> An array of DNS server IP addresses(IPv4 only) for the Active Directory. </param>
-        /// <param name="smbServerName"> NetBIOS name of the SMB server. This name will be registered as a computer account in the AD and used to mount volumes. </param>
-        /// <param name="organizationalUnit"> The Organizational Unit (OU) within the Windows Active Directory. </param>
-        /// <param name="site"> The Active Directory site the service will limit Domain Controller discovery to. </param>
-        /// <param name="backupOperators"> Users to be added to the Built-in Backup Operator active directory group. A list of unique usernames without domain specifier. </param>
-        /// <param name="administrators"> Users to be added to the Built-in Administrators active directory group. A list of unique usernames without domain specifier. </param>
-        /// <param name="securityOperators"> Domain Users in the Active directory to be given SecurityPrivilege privilege (Needed for SMB Continuously available shares for SQL). A list of unique usernames without domain specifier. </param>
-        /// <param name="domain"> Name of the Active Directory domain. </param>
-        /// <param name="secretPassword"> Access password from Azure KeyVault Secrets to connect Active Directory. </param>
-        /// <returns> A new <see cref="Models.NetAppActiveDirectoryConfigPatchProperties"/> instance for mocking. </returns>
-        public static NetAppActiveDirectoryConfigPatchProperties NetAppActiveDirectoryConfigPatchProperties(string userName = default, IEnumerable<IPAddress> dns = default, string smbServerName = default, string organizationalUnit = default, string site = default, IEnumerable<string> backupOperators = default, IEnumerable<string> administrators = default, IEnumerable<string> securityOperators = default, string domain = default, NetAppSecretPassword secretPassword = default)
-        {
-            dns ??= new ChangeTrackingList<IPAddress>();
-            backupOperators ??= new ChangeTrackingList<string>();
-            administrators ??= new ChangeTrackingList<string>();
-            securityOperators ??= new ChangeTrackingList<string>();
-
-            return new NetAppActiveDirectoryConfigPatchProperties(
-                userName,
-                (dns ?? new ChangeTrackingList<IPAddress>()).ToList(),
-                smbServerName,
-                organizationalUnit,
-                site,
-                (backupOperators ?? new ChangeTrackingList<string>()).ToList(),
-                (administrators ?? new ChangeTrackingList<string>()).ToList(),
-                (securityOperators ?? new ChangeTrackingList<string>()).ToList(),
-                domain,
-                secretPassword,
-                default);
-        }
-
         /// <summary> External Cluster resource, representing a cluster on an external NetApp ONTAP system. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -2101,7 +1987,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.NetAppExternalClusterPatch"/> instance for mocking. </returns>
-        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NetAppExternalClusterPatchProperties properties = default)
+        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NetAppExternalClusterUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2111,12 +1997,12 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> The updatable properties of the ExternalCluster. </summary>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
-        /// <returns> A new <see cref="Models.NetAppExternalClusterPatchProperties"/> instance for mocking. </returns>
-        public static NetAppExternalClusterPatchProperties NetAppExternalClusterPatchProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterUpdateProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterUpdateProperties NetAppExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
         {
             interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
 
-            return new NetAppExternalClusterPatchProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+            return new NetAppExternalClusterUpdateProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
         }
 
         /// <summary> Key Vault authentication properties for PATCH operations. </summary>
