@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             if (Optional.IsDefined(Properties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<DrillUpdateProperties>(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

@@ -687,7 +687,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    WorkloadNetworkPortMirroringList result = WorkloadNetworkPortMirroringList.FromResponse(response);
+                    WorkloadNetworkPortMirroringProfileList result = WorkloadNetworkPortMirroringProfileList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadNetworkPortMirroringProfileData>.FromValues((IReadOnlyList<WorkloadNetworkPortMirroringProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -765,7 +765,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    WorkloadNetworkPortMirroringList result = WorkloadNetworkPortMirroringList.FromResponse(response);
+                    WorkloadNetworkPortMirroringProfileList result = WorkloadNetworkPortMirroringProfileList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadNetworkPortMirroringProfileData>.FromValues((IReadOnlyList<WorkloadNetworkPortMirroringProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1315,7 +1315,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    WorkloadNetworkVmGroupsListResult result = WorkloadNetworkVmGroupsListResult.FromResponse(response);
+                    WorkloadNetworkVmGroupsList result = WorkloadNetworkVmGroupsList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadNetworkVmGroupData>.FromValues((IReadOnlyList<WorkloadNetworkVmGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1393,7 +1393,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    WorkloadNetworkVmGroupsListResult result = WorkloadNetworkVmGroupsListResult.FromResponse(response);
+                    WorkloadNetworkVmGroupsList result = WorkloadNetworkVmGroupsList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadNetworkVmGroupData>.FromValues((IReadOnlyList<WorkloadNetworkVmGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -45,7 +45,6 @@ namespace Azure.ResourceManager.ResilienceManagement
     [ModelReaderWriterBuildable(typeof(DrillSystemMetadata))]
     [ModelReaderWriterBuildable(typeof(DrillTargetData))]
     [ModelReaderWriterBuildable(typeof(DrillTargetResource))]
-    [ModelReaderWriterBuildable(typeof(DrillUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ErrorResult))]
     [ModelReaderWriterBuildable(typeof(ExecutionConfigurations))]
     [ModelReaderWriterBuildable(typeof(FaultDetails))]
