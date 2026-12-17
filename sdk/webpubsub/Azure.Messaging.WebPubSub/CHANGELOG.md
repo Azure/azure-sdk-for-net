@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Added stricter validation for URL path parameters.
+
 ### Other Changes
 
 ## 1.7.0 (2026-09-27)

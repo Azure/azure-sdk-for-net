@@ -68,11 +68,11 @@ namespace Azure.Messaging.WebPubSub
             HttpPipelinePolicy[] perCallPolicies;
             if (options.ReverseProxyEndpoint != null)
             {
-                perCallPolicies = new HttpPipelinePolicy[] { new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
+                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy(), new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
             }
             else
             {
-                perCallPolicies = Array.Empty<HttpPipelinePolicy>();
+                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy() };
             }
 
             _pipeline = HttpPipelineBuilder.Build(
@@ -107,11 +107,11 @@ namespace Azure.Messaging.WebPubSub
             HttpPipelinePolicy[] perCallPolicies;
             if (options.ReverseProxyEndpoint != null)
             {
-                perCallPolicies = new HttpPipelinePolicy[] { new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
+                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy(), new ReverseProxyPolicy(options.ReverseProxyEndpoint) };
             }
             else
             {
-                perCallPolicies = Array.Empty<HttpPipelinePolicy>();
+                perCallPolicies = new HttpPipelinePolicy[] { new PathParameterValidationPolicy() };
             }
 
             _pipeline = HttpPipelineBuilder.Build(
@@ -156,6 +156,10 @@ namespace Azure.Messaging.WebPubSub
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(hub, nameof(hub));
+            if (hub == "." || hub == "..")
+            {
+                throw new ArgumentException("hub cannot be '.' or '..'.", nameof(hub));
+            }
 
             _hub = hub;
             _endpoint = endpoint.AbsoluteUri;
