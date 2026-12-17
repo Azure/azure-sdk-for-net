@@ -9,12 +9,10 @@ using Azure.ResourceManager.NetApp.Models;
 
 namespace Azure.ResourceManager.NetApp
 {
-    // The spec now generates the GA ETag shape. The remaining custom member restores the
-    // GA setter for IsRestoring, which is read-only in the current service contract.
+    // The spec now generates the GA ETag shape and VolumeProperties members. The remaining custom
+    // members preserve obsolete subvolume/breakthrough-mode compatibility and the GA IsRestoring setter.
     public partial class NetAppVolumeData
     {
-        private NetAppLdapServerType? _ldapServerType;
-        private BreakthroughMode? _breakthroughMode;
         private BreakthroughMode? _breakthroughModeOld;
 
         // The current service API omits this field; retain it for callers using older versions.
@@ -41,20 +39,6 @@ namespace Azure.ResourceManager.NetApp
                 // Setter retained for backward compatibility; isRestoring is read-only on the
                 // service, so the value is not propagated to the request payload.
             }
-        }
-
-        /// <summary> The type of the LDAP server. </summary>
-        public NetAppLdapServerType? LdapServerType
-        {
-            get => _ldapServerType;
-            set => _ldapServerType = value;
-        }
-
-        /// <summary> Breakthrough mode. </summary>
-        public BreakthroughMode? BreakthroughMode
-        {
-            get => _breakthroughMode;
-            set => _breakthroughMode = value;
         }
 
         /// <summary>

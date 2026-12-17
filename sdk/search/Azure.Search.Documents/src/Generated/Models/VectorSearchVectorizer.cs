@@ -40,6 +40,6 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> Type of VectorSearchVectorizer. </summary>
-        internal VectorSearchVectorizerKind Kind { get; set; }
+        public VectorSearchVectorizerKind Kind { get; internal set; }
     }
 }

@@ -40,7 +40,7 @@ internal sealed partial class ModelReaderWriterContextGenerator
         public static readonly DiagnosticDescriptor AbstractTypeWithoutProxy = new(
             id: "SCM0004",
             title: "Abstract type without a proxy",
-            messageFormat: "Abstract type '{0}' must have a PersistableModelProxy defined",
+            messageFormat: "Abstract type '{0}' must have a PersistableModelProxyAttribute defined",
             category: "ModelReaderWriterContextGenerator",
             helpLinkUri: "https://aka.ms/system-clientmodel/diagnostics#scm0004",
             defaultSeverity: DiagnosticSeverity.Warning,

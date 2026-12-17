@@ -259,7 +259,7 @@ namespace Azure.AI.Projects.Agents
             exportedDataTypes ??= new ChangeTrackingList<ExportedDataTypes>();
 
             return new OtlpTelemetryEndpoint(
-                TelemetryEndpointKind.OTLP,
+                TelemetryEndpointKind.Otlp,
                 exportedDataTypes.ToList(),
                 authentication,
                 additionalBinaryDataProperties: null,
@@ -1566,7 +1566,7 @@ namespace Azure.AI.Projects.Agents
         /// <returns> A new <see cref="Agents.VersionReferenceIndicator"/> instance for mocking. </returns>
         public static VersionReferenceIndicator VersionReferenceIndicator(string agentVersion = default)
         {
-            return new VersionReferenceIndicator(VersionIndicatorType.VersionRef, additionalBinaryDataProperties: null, agentVersion);
+            return new VersionReferenceIndicator(VersionIndicatorType.VersionReference, additionalBinaryDataProperties: null, agentVersion);
         }
 
         /// <summary> An agent session providing a long-lived compute sandbox for hosted agent invocations. </summary>

@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="svmPeerResourceId"> Resource ID of the SVM peer. </param>
         /// <param name="setupInformation"> Setup information for the external cache connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetAppExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState, ResourceIdentifier originVolumeResourceId, string externalCacheName, ResourceIdentifier externalSvmResourceId, ResourceIdentifier clusterPeerSubnetResourceId, ResourceIdentifier clusterPeerResourceId, ResourceIdentifier svmPeerResourceId, NetAppExternalCacheConnectionSetupInfo setupInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState, ResourceIdentifier originVolumeResourceId, string externalCacheName, ResourceIdentifier externalSvmResourceId, ResourceIdentifier clusterPeerSubnetResourceId, ResourceIdentifier clusterPeerResourceId, ResourceIdentifier svmPeerResourceId, NetAppExternalCacheConnectionSetupInformation setupInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             OriginVolumeResourceId = originVolumeResourceId;
@@ -79,6 +79,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public ResourceIdentifier SvmPeerResourceId { get; }
 
         /// <summary> Setup information for the external cache connection. </summary>
-        public NetAppExternalCacheConnectionSetupInfo SetupInformation { get; }
+        public NetAppExternalCacheConnectionSetupInformation SetupInformation { get; }
     }
 }
