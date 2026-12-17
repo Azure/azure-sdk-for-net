@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> The updatable properties of the AvsVmVolume. </summary>
     internal partial class AvsVmVolumeUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

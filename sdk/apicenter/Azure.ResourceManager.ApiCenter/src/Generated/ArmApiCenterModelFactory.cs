@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ApiCenter.Models
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ApiCenterServicePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), isRestore is null ? default : new ServiceUpdateProperties(isRestore, default), default);
+            return new ApiCenterServicePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), isRestore is null ? default : new ApiCenterServiceUpdateProperties(isRestore, default), default);
         }
 
         /// <summary> The metadata schema export request. </summary>

@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseBlobAuditingPolicyListResult result = DatabaseBlobAuditingPolicyListResult.FromResponse(response);
+                    SqlDatabaseBlobAuditingPolicyListResult result = SqlDatabaseBlobAuditingPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseBlobAuditingPolicyData>.FromValues((IReadOnlyList<SqlDatabaseBlobAuditingPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DatabaseBlobAuditingPolicyListResult result = DatabaseBlobAuditingPolicyListResult.FromResponse(response);
+                    SqlDatabaseBlobAuditingPolicyListResult result = SqlDatabaseBlobAuditingPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlDatabaseBlobAuditingPolicyData>.FromValues((IReadOnlyList<SqlDatabaseBlobAuditingPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

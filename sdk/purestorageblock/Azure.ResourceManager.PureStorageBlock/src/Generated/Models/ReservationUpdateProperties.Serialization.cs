@@ -13,7 +13,6 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> The updatable properties of the Reservation. </summary>
     internal partial class ReservationUpdateProperties : IJsonModel<ReservationUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>

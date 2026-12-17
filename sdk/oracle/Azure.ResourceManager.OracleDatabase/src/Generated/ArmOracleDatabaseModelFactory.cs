@@ -3096,18 +3096,6 @@ namespace Azure.ResourceManager.OracleDatabase.Models
                 default);
         }
 
-        /// <param name="zones"> The availability zones. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="dbSystemUpdateSource"> The source of the database for creating a new database. </param>
-        /// <returns> A new <see cref="Models.OracleDBSystemPatch"/> instance for mocking. </returns>
-        public static OracleDBSystemPatch OracleDBSystemPatch(IEnumerable<string> zones = default, IDictionary<string, string> tags = default, DBSystemSourceType? dbSystemUpdateSource = default)
-        {
-            zones ??= new ChangeTrackingList<string>();
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new OracleDBSystemPatch((zones ?? new ChangeTrackingList<string>()).ToList(), tags ?? new ChangeTrackingDictionary<string, string>(), dbSystemUpdateSource is null ? default : new DBSystemUpdateProperties(dbSystemUpdateSource, default), default);
-        }
-
         /// <summary> Oracle Database DbVersion resource definition. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -3813,6 +3801,17 @@ namespace Azure.ResourceManager.OracleDatabase.Models
                 systemData,
                 properties,
                 default);
+        }
+
+        /// <summary> The type used for update operations of the DbSystem. </summary>
+        /// <param name="zones"> The availability zones. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="dbSystemUpdateSource"> The source of the database for creating a new database. </param>
+        /// <returns> A new <see cref="Models.OracleDBSystemPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleDBSystemPatch OracleDBSystemPatch(IEnumerable<string> zones, IDictionary<string, string> tags, DBSystemSourceType? dbSystemUpdateSource)
+        {
+            return new OracleDBSystemPatch((zones ?? new ChangeTrackingList<string>()).ToList(), tags ?? new ChangeTrackingDictionary<string, string>(), dbSystemUpdateSource is null ? default : new DBSystemUpdateProperties(dbSystemUpdateSource, default), default);
         }
 
         /// <summary> CloudExadataInfrastructure resource model. </summary>

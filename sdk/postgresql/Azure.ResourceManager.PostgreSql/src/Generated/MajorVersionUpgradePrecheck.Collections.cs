@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                     {
                         yield break;
                     }
-                    MajorVersionUpgradePrecheckResourceListResult result = MajorVersionUpgradePrecheckResourceListResult.FromResponse(response);
+                    PostgreSqlFlexibleServerMajorVersionUpgradePrecheckListResult result = PostgreSqlFlexibleServerMajorVersionUpgradePrecheckListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData>.FromValues((IReadOnlyList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                     {
                         yield break;
                     }
-                    MajorVersionUpgradePrecheckResourceListResult result = MajorVersionUpgradePrecheckResourceListResult.FromResponse(response);
+                    PostgreSqlFlexibleServerMajorVersionUpgradePrecheckListResult result = PostgreSqlFlexibleServerMajorVersionUpgradePrecheckListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData>.FromValues((IReadOnlyList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

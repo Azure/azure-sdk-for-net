@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ElasticPoolOperationListResult result = ElasticPoolOperationListResult.FromResponse(response);
+                    ElasticPoolOperationDataListResult result = ElasticPoolOperationDataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ElasticPoolOperationData>.FromValues((IReadOnlyList<ElasticPoolOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ElasticPoolOperationListResult result = ElasticPoolOperationListResult.FromResponse(response);
+                    ElasticPoolOperationDataListResult result = ElasticPoolOperationDataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ElasticPoolOperationData>.FromValues((IReadOnlyList<ElasticPoolOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

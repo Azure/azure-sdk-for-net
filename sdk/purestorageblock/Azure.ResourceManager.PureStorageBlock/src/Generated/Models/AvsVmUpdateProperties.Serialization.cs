@@ -13,7 +13,6 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> The updatable properties of the AvsVm. </summary>
     internal partial class AvsVmUpdateProperties : IJsonModel<AvsVmUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>

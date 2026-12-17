@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -130,16 +131,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 country,
                 postalCode,
                 default);
-        }
-
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="reservationUpdateUser"> User details. </param>
-        /// <returns> A new <see cref="Models.PureStorageReservationPatch"/> instance for mocking. </returns>
-        public static PureStorageReservationPatch PureStorageReservationPatch(IDictionary<string, string> tags = default, PureStorageUserDetails reservationUpdateUser = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PureStorageReservationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), reservationUpdateUser is null ? default : new ReservationUpdateProperties(reservationUpdateUser, default), default);
         }
 
         /// <param name="storagePool"> Limits used for storage pool resources. </param>
@@ -333,17 +324,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PureStorageAvs(isAvsEnabled, clusterResourceId, default);
         }
 
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="storagePoolUpdateProvisionedBandwidthMbPerSec"> Total bandwidth provisioned for the pool, in MB/s. </param>
-        /// <returns> A new <see cref="Models.PureStoragePoolPatch"/> instance for mocking. </returns>
-        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, long? storagePoolUpdateProvisionedBandwidthMbPerSec = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new PureStoragePoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), storagePoolUpdateProvisionedBandwidthMbPerSec is null ? default : new StoragePoolUpdateProperties(storagePoolUpdateProvisionedBandwidthMbPerSec, default), default);
-        }
-
         /// <summary> Health information for a storage pool. </summary>
         /// <param name="health"> Health metrics. </param>
         /// <param name="alerts"> List of health alerts. </param>
@@ -508,13 +488,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
-        /// <param name="avsStorageContainerVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
-        /// <returns> A new <see cref="Models.PureStorageAvsStorageContainerVolumePatch"/> instance for mocking. </returns>
-        public static PureStorageAvsStorageContainerVolumePatch PureStorageAvsStorageContainerVolumePatch(PureStorageSoftDeletionState avsStorageContainerVolumeUpdateSoftDeletion = default)
-        {
-            return new PureStorageAvsStorageContainerVolumePatch(avsStorageContainerVolumeUpdateSoftDeletion is null ? default : new AvsStorageContainerVolumeUpdateProperties(avsStorageContainerVolumeUpdateSoftDeletion, default), default);
-        }
-
         /// <summary> Soft-deletion state. </summary>
         /// <param name="isDestroyed"> If false, the resource is active; if true, the resource has been destroyed; resources can be soft-deleted by setting destroyed to true, and recovered by setting it to false. </param>
         /// <param name="eradicatedOn"> Date at which the resource will be eradicated and impossible to recover, as an RFC 3339 timestamp; invalid if destroyed is false;. </param>
@@ -594,13 +567,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
-        /// <param name="avsVmUpdateSoftDeletion"> AVS VM's soft-deletion state. </param>
-        /// <returns> A new <see cref="Models.PureStorageAvsVmPatch"/> instance for mocking. </returns>
-        public static PureStorageAvsVmPatch PureStorageAvsVmPatch(PureStorageSoftDeletionState avsVmUpdateSoftDeletion = default)
-        {
-            return new PureStorageAvsVmPatch(avsVmUpdateSoftDeletion is null ? default : new AvsVmUpdateProperties(avsVmUpdateSoftDeletion, default), default);
-        }
-
         /// <summary> AVS VM resource type, representing all the volumes associated to an AVS VM as defined by VMware. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -656,13 +622,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PureStorageAvsVmDetails(vmId, vmName, vmType, avsVmInternalId, default);
         }
 
-        /// <param name="avsVmVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
-        /// <returns> A new <see cref="Models.PureStorageAvsVmVolumePatch"/> instance for mocking. </returns>
-        public static PureStorageAvsVmVolumePatch PureStorageAvsVmVolumePatch(PureStorageSoftDeletionState avsVmVolumeUpdateSoftDeletion = default)
-        {
-            return new PureStorageAvsVmVolumePatch(avsVmVolumeUpdateSoftDeletion is null ? default : new AvsVmVolumeUpdateProperties(avsVmVolumeUpdateSoftDeletion, default), default);
-        }
-
         /// <summary> Any volume associated to a particular AVS VM. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -679,6 +638,27 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 systemData,
                 properties,
                 default);
+        }
+
+        /// <summary> The type used for update operations of the Reservation. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="reservationUpdateUser"> User details. </param>
+        /// <returns> A new <see cref="Models.PureStorageReservationPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PureStorageReservationPatch PureStorageReservationPatch(IDictionary<string, string> tags, PureStorageUserDetails reservationUpdateUser)
+        {
+            return new PureStorageReservationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), reservationUpdateUser is null ? default : new ReservationUpdateProperties(reservationUpdateUser, default), default);
+        }
+
+        /// <summary> The type used for update operations of the StoragePool. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="storagePoolUpdateProvisionedBandwidthMbPerSec"> Total bandwidth provisioned for the pool, in MB/s. </param>
+        /// <returns> A new <see cref="Models.PureStoragePoolPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, long? storagePoolUpdateProvisionedBandwidthMbPerSec)
+        {
+            return new PureStoragePoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), storagePoolUpdateProvisionedBandwidthMbPerSec is null ? default : new StoragePoolUpdateProperties(storagePoolUpdateProvisionedBandwidthMbPerSec, default), default);
         }
     }
 }

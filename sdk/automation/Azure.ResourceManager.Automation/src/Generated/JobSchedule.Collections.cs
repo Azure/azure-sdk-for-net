@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    JobScheduleListResult result = JobScheduleListResult.FromResponse(response);
+                    AutomationJobScheduleListResult result = AutomationJobScheduleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationJobScheduleData>.FromValues((IReadOnlyList<AutomationJobScheduleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    JobScheduleListResult result = JobScheduleListResult.FromResponse(response);
+                    AutomationJobScheduleListResult result = AutomationJobScheduleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationJobScheduleData>.FromValues((IReadOnlyList<AutomationJobScheduleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

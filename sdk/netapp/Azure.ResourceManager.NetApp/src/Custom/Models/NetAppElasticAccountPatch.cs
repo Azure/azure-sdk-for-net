@@ -31,5 +31,24 @@ namespace Azure.ResourceManager.NetApp.Models
                 ElasticAccountUpdateEncryption = elasticAccountUpdateEncryption;
             }
         }
+
+        // Preserve the 1.21.0 GA property name when the flattened member gains the NetApp prefix.
+        /// <summary> Encryption settings. </summary>
+        [CodeGenMember("NetAppElasticAccountUpdateEncryption")]
+        public ElasticEncryption ElasticAccountUpdateEncryption
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Encryption;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetAppElasticAccountUpdateProperties();
+                }
+                Properties.Encryption = value;
+            }
+        }
     }
 }
