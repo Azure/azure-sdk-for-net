@@ -94,6 +94,10 @@ namespace Azure.Generator.Provisioning.Tests
         [TestCase(new[] { "2024-03-01-preview" }, true)]
         [TestCase(new[] { "2024-03-01-preview", "2024-04-01-preview" }, true)]
         [TestCase(new[] { "2024-03-01-PREVIEW" }, true)]
+        [TestCase(new[] { "2018-03-01-beta" }, true)]
+        [TestCase(new[] { "2018-03-01-BETA" }, true)]
+        [TestCase(new[] { "2018-03-01-beta", "2020-05-01-preview" }, true)]
+        [TestCase(new[] { "2018-03-01-beta", "2020-05-01" }, false)]
         [TestCase(new[] { "2024-01-01", "2024-03-01-preview" }, false)]
         [TestCase(new[] { "2024-03-01-preview", "2024-05-01" }, false)]
         public void EnumExperimentalAttributeReflectsApiVersions(string[] apiVersions, bool experimental)

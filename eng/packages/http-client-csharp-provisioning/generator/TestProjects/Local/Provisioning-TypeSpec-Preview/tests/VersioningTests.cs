@@ -56,7 +56,6 @@ public class VersioningTests
         Assert.That(GetExperimentalDiagnosticId(field!), Is.EqualTo("AZPROVISION001"));
     }
 
-    [TestCase("PreviewOnlyResource")]
     [TestCase("PreviewOnlyResourceProperties")]
     [TestCase("PreviewRetainedResource")]
     [TestCase("PreviewRetainedResourceProperties")]
@@ -91,6 +90,42 @@ public class VersioningTests
                     Is.Null,
                     $"Expected {typeName}.ResourceVersions.{field.Name} not to repeat [Experimental].");
             }
+        }
+    }
+
+    [Test]
+    public void CustomExperimentalResourcePreservesDistinctDiagnosticOnFlattenedMember()
+    {
+        var type = typeof(VersionedResource).Assembly.GetType(
+            "Azure.Provisioning.ProvisioningTypeSpec.Preview.PreviewOnlyResource");
+
+        Assert.That(type, Is.Not.Null);
+        Assert.That(GetExperimentalDiagnosticId(type!), Is.EqualTo("CUSTOMRESOURCE001"));
+
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+        var properties = type!.GetProperties(flags);
+        Assert.That(properties, Is.Not.Empty);
+        foreach (var property in properties)
+        {
+            var expectedDiagnosticId = property.Name == "PreviewOnlyResourceValue"
+                ? "CUSTOMMODEL001"
+                : null;
+            Assert.That(
+                GetExperimentalDiagnosticId(property),
+                Is.EqualTo(expectedDiagnosticId),
+                $"Unexpected [Experimental] diagnostic ID on PreviewOnlyResource.{property.Name}.");
+        }
+
+        var resourceVersions = type.GetNestedType("ResourceVersions", BindingFlags.Public | BindingFlags.NonPublic);
+        Assert.That(resourceVersions, Is.Not.Null);
+        var fields = resourceVersions!.GetFields(flags);
+        Assert.That(fields, Is.Not.Empty);
+        foreach (var field in fields)
+        {
+            Assert.That(
+                GetExperimentalDiagnosticId(field),
+                Is.Null,
+                $"Expected PreviewOnlyResource.ResourceVersions.{field.Name} not to repeat [Experimental].");
         }
     }
 

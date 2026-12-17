@@ -9,6 +9,7 @@ using Azure.Generator.Provisioning.Utilities;
 using Azure.Generator.Provisioning.Visitors;
 using Azure.Provisioning.Primitives;
 using Microsoft.TypeSpec.Generator;
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
 using Microsoft.TypeSpec.Generator.Primitives;
@@ -455,7 +456,7 @@ namespace Azure.Generator.Provisioning.Tests
         }
 
         [Test]
-        public void ExperimentalTypeStripsExperimentalAttributeFromFlattenedProperty()
+        public void ExperimentalTypeStripsOnlyMatchingExperimentalDiagnosticFromFlattenedProperty()
         {
             var innerLeafProperty = CreateProperty(
                 "PreviewLeaf",
@@ -464,39 +465,314 @@ namespace Azure.Generator.Provisioning.Tests
                 "StableInner",
                 [innerLeafProperty],
                 apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var customWrapperLeaf = CreateProperty(
+                "CustomWrapperLeaf",
+                apiVersions: ["2024-03-01-preview"]);
+            var customWrapperModel = CreateModel(
+                "CustomWrapperModel",
+                [customWrapperLeaf],
+                apiVersions: ["2024-03-01-preview"]);
             var outerWrapperProperty = CreateProperty(
                 "Inner",
                 type: innerModel,
                 apiVersions: ["2024-03-01-preview"]);
+            var outerCustomWrapperProperty = CreateProperty(
+                "CustomWrapper",
+                type: customWrapperModel,
+                apiVersions: ["2024-03-01-preview"]);
             var outerModel = CreateModel(
                 "PreviewOuter",
-                [outerWrapperProperty],
+                [outerWrapperProperty, outerCustomWrapperProperty],
                 apiVersions: ["2024-03-01-preview"]);
             ProvisioningMockHelpers.LoadMockPlugin(
-                inputModels: () => [innerModel, outerModel],
+                inputModels: () => [innerModel, customWrapperModel, outerModel],
                 armProviderSchema: () => new ArmProviderSchema([], []),
-                isStablePackage: true);
+                isStablePackage: true,
+                customizationSources:
+                [
+                    """
+                    using System.Diagnostics.CodeAnalysis;
+                    namespace Azure.Provisioning.Tests;
+                    [Experimental("CUSTOMWRAPPER001")]
+                    public partial class CustomWrapperModel { }
+                    """
+                ]);
 
-            var innerProvider = new ProvisioningModelProvider(innerModel);
-            var outerProvider = new ProvisioningModelProvider(outerModel);
-            var copiedExperimental = new AttributeStatement(typeof(ExperimentalAttribute), [Literal("AZPROVISION001")]);
+            var innerProvider = ProvisioningGenerator.Instance.TypeFactory.CreateModel(innerModel)!;
+            _ = ProvisioningGenerator.Instance.TypeFactory.CreateModel(customWrapperModel)!;
+            var outerProvider = ProvisioningGenerator.Instance.TypeFactory.CreateModel(outerModel)!;
+
+            var sameIdExperimental = new AttributeStatement(typeof(ExperimentalAttribute), [Literal("AZPROVISION001")]);
+            var distinctExperimental = new AttributeStatement(typeof(ExperimentalAttribute), [Literal("CUSTOM001")]);
             var nonExperimental = new AttributeStatement(typeof(EditorBrowsableAttribute), [Literal(EditorBrowsableState.Never)]);
-            var flattenedProperty = new PropertyProvider(
-                null,
-                MethodSignatureModifiers.Public,
-                typeof(string),
-                "PreviewLeaf",
-                new AutoPropertyBody(true),
+
+            var sameIdFlattenedProperty = CreateFlattenedProperty(
                 outerProvider,
-                attributes: [copiedExperimental, nonExperimental]);
-            outerProvider.Update(properties: [.. outerProvider.Properties, flattenedProperty]);
+                outerProvider.Properties.Single(property => property.Name == "Inner"),
+                "PreviewLeaf",
+                "PreviewLeaf",
+                attributes: [sameIdExperimental, nonExperimental]);
+            var distinctLeafFlattenedProperty = CreateFlattenedProperty(
+                outerProvider,
+                outerProvider.Properties.Single(property => property.Name == "Inner"),
+                "PreviewLeaf",
+                "DistinctCustomLeaf",
+                attributes: [distinctExperimental, nonExperimental]);
+            var distinctWrapperFlattenedProperty = CreateFlattenedProperty(
+                outerProvider,
+                outerProvider.Properties.Single(property => property.Name == "CustomWrapper"),
+                "CustomWrapperLeaf",
+                "CustomWrapperLeaf");
+            outerProvider.Update(properties:
+            [
+                .. outerProvider.Properties,
+                sameIdFlattenedProperty,
+                distinctLeafFlattenedProperty,
+                distinctWrapperFlattenedProperty
+            ]);
 
             new TestExperimentalFlattenedPropertyVisitor().Visit(outerProvider);
 
             AssertExperimental(outerProvider.Attributes);
-            Assert.That(flattenedProperty.Attributes.Any(ApiVersionHelpers.IsExperimental), Is.False);
-            Assert.That(flattenedProperty.Attributes, Has.Count.EqualTo(1));
+            Assert.That(sameIdFlattenedProperty.Attributes.Any(ApiVersionHelpers.IsExperimental), Is.False);
+            Assert.That(sameIdFlattenedProperty.Attributes, Has.Count.EqualTo(1));
+            Assert.That(distinctLeafFlattenedProperty.Attributes, Has.Count.EqualTo(2));
+            Assert.That(
+                distinctLeafFlattenedProperty.Attributes.Select(ApiVersionHelpers.GetExperimentalDiagnosticId),
+                Does.Contain("CUSTOM001"));
+            Assert.That(
+                distinctWrapperFlattenedProperty.Attributes.Select(ApiVersionHelpers.GetExperimentalDiagnosticId),
+                Is.EqualTo(new[] { "CUSTOMWRAPPER001" }));
             AssertExperimental(innerProvider.Properties.Single(property => property.Name == "PreviewLeaf").Attributes);
+        }
+
+        [Test]
+        public void InheritedFlattenedPathPreservesPreviewRestriction()
+        {
+            var previewLeafProperty = CreateProperty(
+                "LeafValue",
+                apiVersions: ["2024-03-01-preview"]);
+            var previewWrapperModel = CreateModel(
+                "PreviewWrapper",
+                [previewLeafProperty],
+                apiVersions: ["2024-03-01-preview"]);
+            var baseWrapperProperty = CreateProperty(
+                "PreviewWrapper",
+                type: previewWrapperModel,
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var baseMiddleModel = CreateModel(
+                "BaseMiddle",
+                [baseWrapperProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var derivedMiddleModel = CreateModel(
+                "DerivedMiddle",
+                baseModel: baseMiddleModel,
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var outerMiddleProperty = CreateProperty(
+                "Middle",
+                type: derivedMiddleModel,
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var stableOuterModel = CreateModel(
+                "StableOuter",
+                [outerMiddleProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [previewWrapperModel, baseMiddleModel, derivedMiddleModel, stableOuterModel],
+                armProviderSchema: () => new ArmProviderSchema([], []),
+                isStablePackage: true);
+
+            _ = ProvisioningGenerator.Instance.TypeFactory.CreateModel(previewWrapperModel)!;
+            var baseMiddleProvider = ProvisioningGenerator.Instance.TypeFactory.CreateModel(baseMiddleModel)!;
+            _ = ProvisioningGenerator.Instance.TypeFactory.CreateModel(derivedMiddleModel)!;
+            var stableOuterProvider = ProvisioningGenerator.Instance.TypeFactory.CreateModel(stableOuterModel)!;
+
+            var baseFlattenedProperty = CreateFlattenedProperty(
+                baseMiddleProvider,
+                baseMiddleProvider.Properties.Single(property => property.Name == "PreviewWrapper"),
+                "LeafValue",
+                "BaseFlattenedValue");
+            baseMiddleProvider.Update(properties: [.. baseMiddleProvider.Properties, baseFlattenedProperty]);
+
+            var outerFlattenedProperty = CreateFlattenedProperty(
+                stableOuterProvider,
+                stableOuterProvider.Properties.Single(property => property.Name == "Middle"),
+                "BaseFlattenedValue",
+                "OuterFlattenedValue");
+            stableOuterProvider.Update(properties: [.. stableOuterProvider.Properties, outerFlattenedProperty]);
+
+            // Visit the outer model before the base model to verify traversal resolves inherited paths directly.
+            new TestExperimentalFlattenedPropertyVisitor().Visit(stableOuterProvider);
+
+            Assert.That(stableOuterProvider.Attributes, Is.Empty);
+            AssertExperimental(outerFlattenedProperty.Attributes);
+        }
+
+        [Test]
+        public void DerivedOuterFlatteningThroughInheritedWrapperPreservesPreviewRestriction()
+        {
+            var previewLeafProperty = CreateProperty(
+                "LeafValue",
+                apiVersions: ["2024-03-01-preview"]);
+            var previewWrapperModel = CreateModel(
+                "PreviewWrapper",
+                [previewLeafProperty],
+                apiVersions: ["2024-03-01-preview"]);
+            var inheritedWrapperProperty = CreateProperty(
+                "InheritedWrapper",
+                type: previewWrapperModel,
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var baseOuterModel = CreateModel(
+                "BaseOuter",
+                [inheritedWrapperProperty],
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            var derivedOuterModel = CreateModel(
+                "DerivedOuter",
+                baseModel: baseOuterModel,
+                apiVersions: ["2024-01-01", "2024-03-01-preview"]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [previewWrapperModel, baseOuterModel, derivedOuterModel],
+                armProviderSchema: () => new ArmProviderSchema([], []),
+                isStablePackage: true);
+
+            _ = ProvisioningGenerator.Instance.TypeFactory.CreateModel(previewWrapperModel)!;
+            var baseOuterProvider = ProvisioningGenerator.Instance.TypeFactory.CreateModel(baseOuterModel)!;
+            var derivedOuterProvider = ProvisioningGenerator.Instance.TypeFactory.CreateModel(derivedOuterModel)!;
+
+            var derivedFlattenedProperty = CreateFlattenedProperty(
+                derivedOuterProvider,
+                baseOuterProvider.Properties.Single(property => property.Name == "InheritedWrapper"),
+                "LeafValue",
+                "DerivedFlattenedValue");
+            derivedOuterProvider.Update(properties: [.. derivedOuterProvider.Properties, derivedFlattenedProperty]);
+
+            new TestExperimentalFlattenedPropertyVisitor().Visit(derivedOuterProvider);
+
+            Assert.That(derivedOuterProvider.Attributes, Is.Empty);
+            AssertExperimental(derivedFlattenedProperty.Attributes);
+        }
+
+        [TestCase(new[] { "2018-03-01-beta" }, true)]
+        [TestCase(new[] { "2018-03-01-BETA" }, true)]
+        [TestCase(new[] { "2018-03-01-beta", "2020-05-01-preview" }, true)]
+        [TestCase(new[] { "2018-03-01-beta", "2020-05-01" }, false)]
+        public void BetaApiVersionsControlExperimentalInferenceForResourceModelAndProperty(
+            string[] apiVersions,
+            bool expectedExperimental)
+        {
+            var property = CreateProperty("BetaValue", apiVersions: apiVersions);
+            var model = CreateModel("BetaModel", [property], apiVersions: apiVersions);
+            var stableModelWithProperty = CreateModel(
+                "StableHost",
+                [property],
+                apiVersions: ["2020-05-01"]);
+            var resourceModel = CreateModel(
+                "BetaWidget",
+                [
+                    CreateProperty("BetaModelProp", type: model, apiVersions: apiVersions),
+                    CreateProperty("StableHostProp", type: stableModelWithProperty, apiVersions: ["2020-05-01"])
+                ],
+                apiVersions: apiVersions);
+            var resource = CreateMetadata(
+                resourceModel,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                apiVersions,
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [model, stableModelWithProperty, resourceModel],
+                isStablePackage: true);
+
+            var resourceProvider = CreateResourceProvider(resource);
+            var modelProvider = new ProvisioningModelProvider(model);
+            var stableHostProvider = new ProvisioningModelProvider(stableModelWithProperty);
+            var hostedProperty = stableHostProvider.Properties.Single(p => p.Name == "BetaValue");
+
+            if (expectedExperimental)
+            {
+                AssertExperimental(resourceProvider.Attributes);
+                AssertExperimental(modelProvider.Attributes);
+                AssertExperimental(hostedProperty.Attributes);
+            }
+            else
+            {
+                Assert.That(resourceProvider.Attributes, Is.Empty);
+                Assert.That(modelProvider.Attributes, Is.Empty);
+                Assert.That(hostedProperty.Attributes, Is.Empty);
+            }
+        }
+
+        [Test]
+        public void BetaApiVersionsAreTreatedAsPrereleaseInResourceVersions()
+        {
+            var betaLatestModel = CreateModel("BetaLatestWidget");
+            var betaLatestResource = CreateMetadata(
+                betaLatestModel,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/betaLatestWidgets/{widgetName}",
+                "Microsoft.Test/betaLatestWidgets",
+                ResourceScope.ResourceGroup,
+                ["2017-01-01", "2018-03-01-beta"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            var stableLatestModel = CreateModel("StableLatestWidget");
+            var stableLatestResource = CreateMetadata(
+                stableLatestModel,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/stableLatestWidgets/{widgetName}",
+                "Microsoft.Test/stableLatestWidgets",
+                ResourceScope.ResourceGroup,
+                ["2018-03-01-beta", "2020-05-01"],
+                methods: [CreateMethod(ResourceOperationKind.Read, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(
+                inputModels: () => [betaLatestModel, stableLatestModel],
+                isStablePackage: true);
+
+            var providers = CreateAndRegisterResourceProviders(betaLatestResource, stableLatestResource);
+            var betaLatestFields = providers[0].NestedTypes
+                .Single(nested => nested.Name == "ResourceVersions")
+                .Fields.ToDictionary(field => field.Name);
+            var stableLatestFields = providers[1].NestedTypes
+                .Single(nested => nested.Name == "ResourceVersions")
+                .Fields.ToDictionary(field => field.Name);
+
+            Assert.That(providers[0].Attributes, Is.Empty);
+            AssertExperimental(betaLatestFields["V2018_03_01_BETA"].Attributes);
+            Assert.That(betaLatestFields["V2017_01_01"].Attributes, Is.Empty);
+
+            Assert.That(providers[1].Attributes, Is.Empty);
+            Assert.That(stableLatestFields.Keys, Is.EquivalentTo(new[] { "V2020_05_01" }));
+            Assert.That(stableLatestFields["V2020_05_01"].Attributes, Is.Empty);
+        }
+
+        private static PropertyProvider CreateFlattenedProperty(
+            TypeProvider enclosingType,
+            PropertyProvider outerProperty,
+            string forwardedMemberName,
+            string propertyName,
+            IReadOnlyList<AttributeStatement>? attributes = null)
+        {
+            var outerMember = (MemberExpression)outerProperty;
+            var body = new MethodPropertyBody(
+                Return(new TernaryConditionalExpression(
+                    outerMember.Is(Null),
+                    Default,
+                    new MemberExpression(outerMember, forwardedMemberName))));
+            var wireInfo = new PropertyWireInformation(
+                SerializationFormat.Default,
+                isRequired: false,
+                isReadOnly: false,
+                isNullable: false,
+                isDiscriminator: false,
+                serializedName: forwardedMemberName,
+                isHttpMetadata: false,
+                isApiVersion: false);
+            return new PropertyProvider(
+                null,
+                MethodSignatureModifiers.Public,
+                typeof(string),
+                propertyName,
+                body,
+                enclosingType,
+                wireInfo: wireInfo,
+                attributes: attributes);
         }
 
         private sealed class TestExperimentalFlattenedPropertyVisitor : ExperimentalFlattenedPropertyVisitor

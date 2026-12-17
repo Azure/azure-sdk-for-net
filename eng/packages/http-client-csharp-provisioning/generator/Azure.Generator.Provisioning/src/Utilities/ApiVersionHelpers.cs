@@ -1,7 +1,9 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Providers;
+using Microsoft.TypeSpec.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
@@ -17,7 +19,8 @@ namespace Azure.Generator.Provisioning.Utilities
     internal static class ApiVersionHelpers
     {
         internal static bool IsPreviewApiVersion(string version)
-            => version.Contains("preview", StringComparison.OrdinalIgnoreCase);
+            => version.Contains("preview", StringComparison.OrdinalIgnoreCase)
+                || version.Contains("beta", StringComparison.OrdinalIgnoreCase);
 
         internal static bool IsStablePackage(string outputDirectory, string packageName)
         {
@@ -81,6 +84,28 @@ namespace Azure.Generator.Provisioning.Utilities
         internal static bool IsExperimental(AttributeStatement attribute)
             => attribute.Type.Name == nameof(ExperimentalAttribute)
                 && attribute.Type.Namespace == typeof(ExperimentalAttribute).Namespace;
+
+        internal static string? GetExperimentalDiagnosticId(AttributeStatement attribute)
+        {
+            if (!IsExperimental(attribute) || attribute.Arguments.Count == 0)
+            {
+                return null;
+            }
+
+            var argument = attribute.Arguments[0];
+            while (argument is ScopedApi scoped)
+            {
+                argument = scoped.Original;
+            }
+
+            return argument is LiteralExpression { Literal: string diagnosticId }
+                ? diagnosticId
+                : null;
+        }
+
+        internal static string? GetExperimentalDiagnosticId(TypeProvider type)
+            => type.Attributes.Select(GetExperimentalDiagnosticId).FirstOrDefault(id => id is not null)
+                ?? type.CustomCodeView?.Attributes.Select(GetExperimentalDiagnosticId).FirstOrDefault(id => id is not null);
 
         internal static bool HasExperimentalAttribute(TypeProvider type)
             => type.Attributes.Any(IsExperimental)

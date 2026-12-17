@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -115,6 +116,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
 #pragma warning restore CUSTOMMODEL001 // This generated code depends on experimental functionality.
 
         /// <summary> Gets or sets the Value. </summary>
+        [Experimental("CUSTOMMODEL001")]
         public BicepValue<string> PreviewOnlyResourceValue
         {
             get
