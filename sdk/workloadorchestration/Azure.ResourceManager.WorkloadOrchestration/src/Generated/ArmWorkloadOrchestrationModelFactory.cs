@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -996,16 +997,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeConfigTemplateProperties(uniqueIdentifier, description, latestVersion, provisioningState, default);
         }
 
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="configTemplateUpdateDescription"> Description of config template. </param>
-        /// <returns> A new <see cref="Models.EdgeConfigTemplatePatch"/> instance for mocking. </returns>
-        public static EdgeConfigTemplatePatch EdgeConfigTemplatePatch(IDictionary<string, string> tags = default, string configTemplateUpdateDescription = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new EdgeConfigTemplatePatch(tags ?? new ChangeTrackingDictionary<string, string>(), configTemplateUpdateDescription is null ? default : new ConfigTemplateUpdateProperties(configTemplateUpdateDescription, default), default);
-        }
-
         /// <summary> Config Template Version With Update Type. </summary>
         /// <param name="updateType"> Update type. </param>
         /// <param name="version"> Version to create. </param>
@@ -1387,6 +1378,16 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static EdgeSiteReferenceProperties EdgeSiteReferenceProperties(string siteId = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
         {
             return new EdgeSiteReferenceProperties(siteId, provisioningState, default);
+        }
+
+        /// <summary> The type used for update operations of the ConfigTemplate. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="configTemplateUpdateDescription"> Description of config template. </param>
+        /// <returns> A new <see cref="Models.EdgeConfigTemplatePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeConfigTemplatePatch EdgeConfigTemplatePatch(IDictionary<string, string> tags, string configTemplateUpdateDescription)
+        {
+            return new EdgeConfigTemplatePatch(tags ?? new ChangeTrackingDictionary<string, string>(), configTemplateUpdateDescription is null ? default : new ConfigTemplateUpdateProperties(configTemplateUpdateDescription, default), default);
         }
     }
 }

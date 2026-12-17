@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.SiteManager
                     {
                         yield break;
                     }
-                    SiteListResult result = SiteListResult.FromResponse(response);
+                    EdgeSiteListResult result = EdgeSiteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSiteData>.FromValues((IReadOnlyList<EdgeSiteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.SiteManager
                     {
                         yield break;
                     }
-                    SiteListResult result = SiteListResult.FromResponse(response);
+                    EdgeSiteListResult result = EdgeSiteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSiteData>.FromValues((IReadOnlyList<EdgeSiteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

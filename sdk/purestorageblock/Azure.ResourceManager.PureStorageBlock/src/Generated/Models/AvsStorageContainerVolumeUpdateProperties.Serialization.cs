@@ -13,7 +13,6 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> The updatable properties of the AvsStorageContainerVolume. </summary>
     internal partial class AvsStorageContainerVolumeUpdateProperties : IJsonModel<AvsStorageContainerVolumeUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>

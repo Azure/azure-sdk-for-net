@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            AzureKeyVaultSecretProviderClassUpdateProperties properties = default;
+            KeyVaultSecretProviderClassUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Models
                     {
                         continue;
                     }
-                    properties = AzureKeyVaultSecretProviderClassUpdateProperties.DeserializeAzureKeyVaultSecretProviderClassUpdateProperties(prop.Value, options);
+                    properties = KeyVaultSecretProviderClassUpdateProperties.DeserializeKeyVaultSecretProviderClassUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

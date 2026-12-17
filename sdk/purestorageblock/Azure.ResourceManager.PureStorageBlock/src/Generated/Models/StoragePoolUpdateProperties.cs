@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> The updatable properties of the StoragePool. </summary>
     internal partial class StoragePoolUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

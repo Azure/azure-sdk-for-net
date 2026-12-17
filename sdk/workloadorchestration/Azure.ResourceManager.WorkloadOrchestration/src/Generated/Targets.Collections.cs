@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    TargetListResult result = TargetListResult.FromResponse(response);
+                    EdgeTargetListResult result = EdgeTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeTargetData>.FromValues((IReadOnlyList<EdgeTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    TargetListResult result = TargetListResult.FromResponse(response);
+                    EdgeTargetListResult result = EdgeTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeTargetData>.FromValues((IReadOnlyList<EdgeTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    TargetListResult result = TargetListResult.FromResponse(response);
+                    EdgeTargetListResult result = EdgeTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeTargetData>.FromValues((IReadOnlyList<EdgeTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    TargetListResult result = TargetListResult.FromResponse(response);
+                    EdgeTargetListResult result = EdgeTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeTargetData>.FromValues((IReadOnlyList<EdgeTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

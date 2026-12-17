@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ServiceNetworking
                 {
                     yield break;
                 }
-                AssociationListResult result = AssociationListResult.FromResponse(response);
+                TrafficControllerAssociationListResult result = TrafficControllerAssociationListResult.FromResponse(response);
                 // Convert TrafficControllerAssociationData to AssociationData
                 var associationDataList = new List<AssociationData>();
                 if (result.Value != null)

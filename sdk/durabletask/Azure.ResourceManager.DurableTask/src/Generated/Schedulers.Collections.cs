@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    SchedulerListResult result = SchedulerListResult.FromResponse(response);
+                    DurableTaskSchedulerListResult result = DurableTaskSchedulerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskSchedulerData>.FromValues((IReadOnlyList<DurableTaskSchedulerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    SchedulerListResult result = SchedulerListResult.FromResponse(response);
+                    DurableTaskSchedulerListResult result = DurableTaskSchedulerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskSchedulerData>.FromValues((IReadOnlyList<DurableTaskSchedulerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    SchedulerListResult result = SchedulerListResult.FromResponse(response);
+                    DurableTaskSchedulerListResult result = DurableTaskSchedulerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskSchedulerData>.FromValues((IReadOnlyList<DurableTaskSchedulerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    SchedulerListResult result = SchedulerListResult.FromResponse(response);
+                    DurableTaskSchedulerListResult result = DurableTaskSchedulerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskSchedulerData>.FromValues((IReadOnlyList<DurableTaskSchedulerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -355,7 +355,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    SchedulerPrivateLinkResourceListResult result = SchedulerPrivateLinkResourceListResult.FromResponse(response);
+                    DurableTaskSchedulerPrivateLinkResourceListResult result = DurableTaskSchedulerPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskSchedulerPrivateLinkResourceData>.FromValues((IReadOnlyList<DurableTaskSchedulerPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.DurableTask
                     {
                         yield break;
                     }
-                    SchedulerPrivateLinkResourceListResult result = SchedulerPrivateLinkResourceListResult.FromResponse(response);
+                    DurableTaskSchedulerPrivateLinkResourceListResult result = DurableTaskSchedulerPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DurableTaskSchedulerPrivateLinkResourceData>.FromValues((IReadOnlyList<DurableTaskSchedulerPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
