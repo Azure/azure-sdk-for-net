@@ -19,6 +19,8 @@
 
 ### Other Changes
 
+- Upgraded `System.ClientModel` package dependency to 1.18.0.
+
 ## 1.65.1 (2026-12-15)
 
 ### Other Changes
