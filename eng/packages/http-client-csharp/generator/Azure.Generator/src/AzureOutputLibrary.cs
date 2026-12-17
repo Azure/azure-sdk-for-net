@@ -38,7 +38,7 @@ namespace Azure.Generator
             return
             [
                 .. types,
-                .. BuildClientOperations(),
+                .. BuildClientLongRunningOps(),
                 new RequestContextExtensionsDefinition(),
                 AzureClientGenerator.Instance.RawRequestUriBuilderExtensionsDefinition,
                 AzureClientGenerator.Instance.RequestHeaderExtensionsDefinition,
@@ -47,39 +47,39 @@ namespace Azure.Generator
             ];
         }
 
-        // Nests each client's operation types in one partial declaration, like the paging helpers in <ClientName>.Collections.cs.
-        // An operation type is added even when its protocol method is customized or suppressed; the post processor removes it
-        // if it is not referenced.
-        private static List<ClientOperationsProvider> BuildClientOperations()
+        // Nests each client's long-running operation types in one partial declaration, like the paging helpers in
+        // <ClientName>.Collections.cs. An operation type is added even when its protocol method is customized or suppressed;
+        // the post processor removes it if it is not referenced.
+        private static List<ClientLongRunningOpsProvider> BuildClientLongRunningOps()
         {
             var typeFactory = AzureClientGenerator.Instance.TypeFactory;
-            var clientOperations = new List<ClientOperationsProvider>();
-            AddClientOperations(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients);
-            return clientOperations;
-
-            void AddClientOperations(IReadOnlyList<InputClient> inputClients)
+            var clientLongRunningOps = new List<ClientLongRunningOpsProvider>();
+            var inputClients = new Stack<InputClient>(AzureClientGenerator.Instance.InputLibrary.InputNamespace.Clients);
+            while (inputClients.Count > 0)
             {
-                foreach (var inputClient in inputClients)
+                var inputClient = inputClients.Pop();
+                foreach (var child in inputClient.Children)
                 {
-                    AddClientOperations(inputClient.Children);
-                    if (typeFactory.CreateClient(inputClient) is not { } client)
+                    inputClients.Push(child);
+                }
+                if (typeFactory.CreateClient(inputClient) is not { } client)
+                {
+                    continue;
+                }
+                var operationTypes = new List<TypeProvider>();
+                foreach (var method in inputClient.Methods)
+                {
+                    if (typeFactory.CreateOperationType(method, client) is { } operationType)
                     {
-                        continue;
-                    }
-                    var operationTypes = new List<TypeProvider>();
-                    foreach (var method in inputClient.Methods)
-                    {
-                        if (typeFactory.CreateOperationType(method, client) is { } operationType)
-                        {
-                            operationTypes.Add(operationType);
-                        }
-                    }
-                    if (operationTypes.Count > 0)
-                    {
-                        clientOperations.Add(new ClientOperationsProvider(client, operationTypes));
+                        operationTypes.Add(operationType);
                     }
                 }
+                if (operationTypes.Count > 0)
+                {
+                    clientLongRunningOps.Add(new ClientLongRunningOpsProvider(client, operationTypes));
+                }
             }
+            return clientLongRunningOps;
         }
     }
 }

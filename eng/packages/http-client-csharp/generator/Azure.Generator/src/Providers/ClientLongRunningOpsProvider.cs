@@ -10,20 +10,20 @@ using Microsoft.TypeSpec.Generator.Providers;
 namespace Azure.Generator.Providers
 {
     /// <summary>
-    /// An additional partial declaration of a client that groups the operation types its protocol methods return in a single
-    /// <c>&lt;ClientName&gt;.Operations.cs</c> file, like the paging helpers in <c>&lt;ClientName&gt;.Collections.cs</c>.
+    /// An additional partial declaration of a client that groups the long-running operation types its protocol methods return
+    /// in a single <c>&lt;ClientName&gt;.LongRunningOps.cs</c> file, like the paging helpers in <c>&lt;ClientName&gt;.Collections.cs</c>.
     /// </summary>
-    public class ClientOperationsProvider : TypeProvider
+    public class ClientLongRunningOpsProvider : TypeProvider
     {
         private readonly ClientProvider _client;
         private readonly IReadOnlyList<TypeProvider> _operations;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ClientOperationsProvider"/> class.
+        /// Initializes a new instance of the <see cref="ClientLongRunningOpsProvider"/> class.
         /// </summary>
         /// <param name="client">The client to declare.</param>
         /// <param name="operations">The operation types to nest in the client.</param>
-        public ClientOperationsProvider(ClientProvider client, IReadOnlyList<TypeProvider> operations)
+        public ClientLongRunningOpsProvider(ClientProvider client, IReadOnlyList<TypeProvider> operations)
         {
             _client = client;
             _operations = operations;
@@ -36,7 +36,7 @@ namespace Azure.Generator.Providers
         protected override string BuildNamespace() => _client.Type.Namespace;
 
         /// <inheritdoc/>
-        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{Name}.Operations.cs");
+        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{Name}.LongRunningOps.cs");
 
         /// <inheritdoc/>
         protected override TypeSignatureModifiers BuildDeclarationModifiers() => _client.DeclarationModifiers;

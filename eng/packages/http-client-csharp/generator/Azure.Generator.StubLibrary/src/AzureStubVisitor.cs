@@ -22,7 +22,7 @@ namespace Azure.Generator.StubLibrary
         protected override TypeProvider? VisitType(TypeProvider type)
         {
             // The operation types are internal, so their partial client declaration has no public API.
-            if (type is ClientOperationsProvider ||
+            if (type is ClientLongRunningOpsProvider ||
                 !type.DeclarationModifiers.HasFlag(TypeSignatureModifiers.Public) &&
                 !type.Name.StartsWith("Unknown", StringComparison.Ordinal) &&
                 !type.Name.Equals("MultiPartFormDataRequestContent", StringComparison.Ordinal))

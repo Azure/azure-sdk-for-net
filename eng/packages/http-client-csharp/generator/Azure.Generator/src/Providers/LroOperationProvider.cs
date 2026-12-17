@@ -26,7 +26,7 @@ namespace Azure.Generator.Providers
     /// <summary>
     /// Builds the internal <see cref="Operation"/> or <see cref="Operation{T}"/> subclass that a protocol method returns when its
     /// long-running operation selects an operation ID with <c>@lroOperationId</c>. The generated type is nested in the client,
-    /// in its <c>&lt;ClientName&gt;.Operations.cs</c> file, delegates to the wrapped protocol operation and overrides
+    /// in its <c>&lt;ClientName&gt;.LongRunningOps.cs</c> file, delegates to the wrapped protocol operation and overrides
     /// <see cref="Operation.Id"/> to read the selected status-monitor property or polling URI path parameter, so generated
     /// method signatures are unchanged.
     /// </summary>
@@ -81,7 +81,8 @@ namespace Azure.Generator.Providers
                 {
                     continue;
                 }
-                while (!reservedNames.Add(candidate) || IsCustomizationType(candidate))
+                while (!reservedNames.Add(candidate) ||
+                    AzureClientGenerator.Instance.SourceInputModel.FindForTypeInCurrentCompilation(_client.Type.Namespace, candidate) is not null)
                 {
                     candidate = $"{name}{suffix++}";
                 }
@@ -123,9 +124,6 @@ namespace Azure.Generator.Providers
             return reservedNames;
         }
 
-        private bool IsCustomizationType(string name)
-            => AzureClientGenerator.Instance.SourceInputModel.FindForTypeInCurrentCompilation(_client.Type.Namespace, name) is not null;
-
         private static void AddClientNames(IReadOnlyList<InputClient> clients, HashSet<string> names)
         {
             foreach (var client in clients)
@@ -162,7 +160,7 @@ namespace Azure.Generator.Providers
         protected override string BuildNamespace() => _client.Type.Namespace;
 
         /// <inheritdoc/>
-        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{_client.Name}.Operations.cs");
+        protected override string BuildRelativeFilePath() => Path.Combine("src", "Generated", $"{_client.Name}.LongRunningOps.cs");
 
         /// <inheritdoc/>
         protected override FormattableString BuildDescription() => $"Tracks the long-running {_method.Name} operation and exposes its selected operation ID.";

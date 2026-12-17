@@ -64,15 +64,15 @@ namespace Azure.Generator.Tests.Visitors
         public void WritesOperationIdOperation(bool hasResult)
         {
             var (output, _, _, _) = CreateOperationIdClient(hasResult);
-            var clientOperations = output.TypeProviders.OfType<ClientOperationsProvider>().Single();
+            var clientLongRunningOps = output.TypeProviders.OfType<ClientLongRunningOpsProvider>().Single();
 
-            Assert.AreEqual(Path.Combine("src", "Generated", "TestClient.Operations.cs"), clientOperations.RelativeFilePath);
-            var file = new TypeProviderWriter(clientOperations).Write();
+            Assert.AreEqual(Path.Combine("src", "Generated", "TestClient.LongRunningOps.cs"), clientLongRunningOps.RelativeFilePath);
+            var file = new TypeProviderWriter(clientLongRunningOps).Write();
             Assert.AreEqual(Helpers.GetExpectedFromFile(hasResult.ToString()), file.Content);
         }
 
         private static IEnumerable<LroOperationProvider> GetOperationTypes(OutputLibrary output)
-            => output.TypeProviders.OfType<ClientOperationsProvider>().SelectMany(c => c.NestedTypes).OfType<LroOperationProvider>();
+            => output.TypeProviders.OfType<ClientLongRunningOpsProvider>().SelectMany(c => c.NestedTypes).OfType<LroOperationProvider>();
 
         [TestCase(true)]
         [TestCase(false)]
@@ -140,7 +140,7 @@ namespace Azure.Generator.Tests.Visitors
                 return null;
             });
 
-            Assert.IsEmpty(output.TypeProviders.OfType<ClientOperationsProvider>());
+            Assert.IsEmpty(output.TypeProviders.OfType<ClientLongRunningOpsProvider>());
             var protocolMethods = client.Methods.OfType<ScmMethodProvider>()
                 .Where(m => m.ServiceMethod == lro && m.Kind == ScmMethodKind.Protocol).ToList();
             Assert.AreEqual(2, protocolMethods.Count);
