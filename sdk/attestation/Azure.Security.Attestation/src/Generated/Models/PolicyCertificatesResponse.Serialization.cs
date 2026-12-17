@@ -62,6 +62,18 @@ namespace Azure.Security.Attestation
             return DeserializePolicyCertificatesResponse(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PolicyCertificatesResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PolicyCertificatesResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PolicyCertificatesResponse>(AzureSecurityAttestationContext.Default))
+            {
+                return ModelReaderWriter.Read<PolicyCertificatesResponse>(response.Content, options, AzureSecurityAttestationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePolicyCertificatesResponse(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PolicyCertificatesResponse>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

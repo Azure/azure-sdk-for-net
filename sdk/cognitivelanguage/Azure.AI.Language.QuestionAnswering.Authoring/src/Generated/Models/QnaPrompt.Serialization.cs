@@ -166,7 +166,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         continue;
                     }
-                    qna = QnaRecord.DeserializeQnaRecord(prop.Value, options);
+                    qna = options.ShouldReadThroughProxy<QnaRecord>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QnaRecord>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QnaRecord.DeserializeQnaRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("displayText"u8))

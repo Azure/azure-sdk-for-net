@@ -143,7 +143,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("fields"u8))
                 {
-                    fields = GraphFieldMappings.DeserializeGraphFieldMappings(prop.Value, options);
+                    fields = options.ShouldReadThroughProxy<GraphFieldMappings>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphFieldMappings>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphFieldMappings.DeserializeGraphFieldMappings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provenanceIndexName"u8))

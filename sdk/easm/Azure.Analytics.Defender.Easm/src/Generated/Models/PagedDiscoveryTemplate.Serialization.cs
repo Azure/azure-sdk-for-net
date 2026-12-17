@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializePagedDiscoveryTemplate(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryTemplate"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDiscoveryTemplate FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDiscoveryTemplate>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDiscoveryTemplate>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDiscoveryTemplate(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDiscoveryTemplate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -156,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoveryTemplate> array = new List<DiscoveryTemplate>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryTemplate.DeserializeDiscoveryTemplate(item, options));
+                        DiscoveryTemplate discoveryTemplate = options.ShouldReadThroughProxy<DiscoveryTemplate>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoveryTemplate>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoveryTemplate.DeserializeDiscoveryTemplate(item, options);
+                        array.Add(discoveryTemplate);
                     }
                     value = array;
                     continue;

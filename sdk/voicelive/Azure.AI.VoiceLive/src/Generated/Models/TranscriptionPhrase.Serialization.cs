@@ -179,7 +179,8 @@ namespace Azure.AI.VoiceLive
                     List<TranscriptionWord> array = new List<TranscriptionWord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranscriptionWord.DeserializeTranscriptionWord(item, options));
+                        TranscriptionWord transcriptionWord = options.ShouldReadThroughProxy<TranscriptionWord>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<TranscriptionWord>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : TranscriptionWord.DeserializeTranscriptionWord(item, options);
+                        array.Add(transcriptionWord);
                     }
                     words = array;
                     continue;

@@ -157,7 +157,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    proxyAgentSettings = ProxyAgentSettings.DeserializeProxyAgentSettings(prop.Value, options);
+                    proxyAgentSettings = options.ShouldReadThroughProxy<ProxyAgentSettings>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ProxyAgentSettings>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ProxyAgentSettings.DeserializeProxyAgentSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("securityType"u8))
@@ -175,7 +175,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    uefiSettings = BatchUefiSettings.DeserializeBatchUefiSettings(prop.Value, options);
+                    uefiSettings = options.ShouldReadThroughProxy<BatchUefiSettings>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchUefiSettings>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchUefiSettings.DeserializeBatchUefiSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

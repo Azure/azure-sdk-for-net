@@ -84,6 +84,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeBlobLayout(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobLayout"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BlobLayout FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BlobLayout>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<BlobLayout>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeBlobLayout(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -164,12 +181,12 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Ranges")
                 {
-                    ranges = BlobLayoutRanges.DeserializeBlobLayoutRanges(child, options);
+                    ranges = options.ShouldReadThroughProxy<BlobLayoutRanges>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobLayoutRanges>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobLayoutRanges.DeserializeBlobLayoutRanges(child, options);
                     continue;
                 }
                 if (localName == "Endpoints")
                 {
-                    endpoints = BlobLayoutEndpoints.DeserializeBlobLayoutEndpoints(child, options);
+                    endpoints = options.ShouldReadThroughProxy<BlobLayoutEndpoints>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobLayoutEndpoints>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobLayoutEndpoints.DeserializeBlobLayoutEndpoints(child, options);
                     continue;
                 }
                 if (localName == "Marker")

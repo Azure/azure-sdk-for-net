@@ -140,7 +140,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 if (prop.NameEquals("key"u8))
                 {
-                    key = DocumentKeyValueElement.DeserializeDocumentKeyValueElement(prop.Value, options);
+                    key = options.ShouldReadThroughProxy<DocumentKeyValueElement>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentKeyValueElement>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentKeyValueElement.DeserializeDocumentKeyValueElement(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("value"u8))
@@ -149,7 +149,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    value = DocumentKeyValueElement.DeserializeDocumentKeyValueElement(prop.Value, options);
+                    value = options.ShouldReadThroughProxy<DocumentKeyValueElement>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentKeyValueElement>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentKeyValueElement.DeserializeDocumentKeyValueElement(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("confidence"u8))

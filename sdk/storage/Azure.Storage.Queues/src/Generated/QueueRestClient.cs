@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Queues
     internal partial class QueueRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of QueueRestClient for mocking. </summary>
@@ -29,13 +31,15 @@ namespace Azure.Storage.Queues
         /// <summary> Initializes a new instance of QueueRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal QueueRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        internal QueueRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
         }
 
@@ -477,7 +481,7 @@ namespace Azure.Storage.Queues
         public virtual Response<QueueSignedIdentifiers> GetAccessPolicy(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAccessPolicy(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueueSignedIdentifiers)result, result);
+            return Response.FromValue(QueueSignedIdentifiers.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the access policy for the specified queue. </summary>
@@ -490,7 +494,7 @@ namespace Azure.Storage.Queues
         public virtual async Task<Response<QueueSignedIdentifiers>> GetAccessPolicyAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAccessPolicyAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueueSignedIdentifiers)result, result);
+            return Response.FromValue(QueueSignedIdentifiers.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -567,7 +571,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetAccessPolicy(QueueSignedIdentifiers queueAcl = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetAccessPolicy(queueAcl, timeout, cancellationToken.ToRequestContext());
+            return SetAccessPolicy(queueAcl?.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the permissions for the specified queue. </summary>
@@ -580,7 +584,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetAccessPolicyAsync(QueueSignedIdentifiers queueAcl = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetAccessPolicyAsync(queueAcl, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetAccessPolicyAsync(queueAcl?.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

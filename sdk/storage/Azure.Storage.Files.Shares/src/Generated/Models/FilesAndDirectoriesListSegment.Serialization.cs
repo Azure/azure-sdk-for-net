@@ -186,12 +186,14 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Directory")
                 {
-                    directoryItems.Add(DirectoryItem.DeserializeDirectoryItem(child, options));
+                    DirectoryItem directoryItem = options.ShouldReadThroughProxy<DirectoryItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<DirectoryItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : DirectoryItem.DeserializeDirectoryItem(child, options);
+                    directoryItems.Add(directoryItem);
                     continue;
                 }
                 if (localName == "File")
                 {
-                    fileItems.Add(FileItem.DeserializeFileItem(child, options));
+                    FileItem fileItem = options.ShouldReadThroughProxy<FileItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<FileItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : FileItem.DeserializeFileItem(child, options);
+                    fileItems.Add(fileItem);
                     continue;
                 }
                 if (localName == "SymLink")
@@ -200,7 +202,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         symLinkItems = new List<SymLinkItem>();
                     }
-                    symLinkItems.Add(SymLinkItem.DeserializeSymLinkItem(child, options));
+                    SymLinkItem symLinkItem = options.ShouldReadThroughProxy<SymLinkItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<SymLinkItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : SymLinkItem.DeserializeSymLinkItem(child, options);
+                    symLinkItems.Add(symLinkItem);
                     continue;
                 }
                 if (localName == "BlockDevice")
@@ -209,7 +212,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         blockDeviceItems = new List<BlockDeviceItem>();
                     }
-                    blockDeviceItems.Add(BlockDeviceItem.DeserializeBlockDeviceItem(child, options));
+                    BlockDeviceItem blockDeviceItem = options.ShouldReadThroughProxy<BlockDeviceItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<BlockDeviceItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : BlockDeviceItem.DeserializeBlockDeviceItem(child, options);
+                    blockDeviceItems.Add(blockDeviceItem);
                     continue;
                 }
                 if (localName == "CharDevice")
@@ -218,7 +222,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         charDeviceItems = new List<CharDeviceItem>();
                     }
-                    charDeviceItems.Add(CharDeviceItem.DeserializeCharDeviceItem(child, options));
+                    CharDeviceItem charDeviceItem = options.ShouldReadThroughProxy<CharDeviceItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<CharDeviceItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : CharDeviceItem.DeserializeCharDeviceItem(child, options);
+                    charDeviceItems.Add(charDeviceItem);
                     continue;
                 }
                 if (localName == "Fifo")
@@ -227,7 +232,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         fifoItems = new List<FifoItem>();
                     }
-                    fifoItems.Add(FifoItem.DeserializeFifoItem(child, options));
+                    FifoItem fifoItem = options.ShouldReadThroughProxy<FifoItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<FifoItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : FifoItem.DeserializeFifoItem(child, options);
+                    fifoItems.Add(fifoItem);
                     continue;
                 }
                 if (localName == "Socket")
@@ -236,7 +242,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         socketItems = new List<SocketItem>();
                     }
-                    socketItems.Add(SocketItem.DeserializeSocketItem(child, options));
+                    SocketItem socketItem = options.ShouldReadThroughProxy<SocketItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<SocketItem>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : SocketItem.DeserializeSocketItem(child, options);
+                    socketItems.Add(socketItem);
                     continue;
                 }
             }

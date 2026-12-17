@@ -136,7 +136,8 @@ namespace Azure.AI.Vision.ImageAnalysis
                     List<DetectedTextBlock> array = new List<DetectedTextBlock>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DetectedTextBlock.DeserializeDetectedTextBlock(item, options));
+                        DetectedTextBlock detectedTextBlock = options.ShouldReadThroughProxy<DetectedTextBlock>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<DetectedTextBlock>(item.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : DetectedTextBlock.DeserializeDetectedTextBlock(item, options);
+                        array.Add(detectedTextBlock);
                     }
                     blocks = array;
                     continue;

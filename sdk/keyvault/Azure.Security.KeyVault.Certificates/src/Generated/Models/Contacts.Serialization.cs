@@ -67,11 +67,30 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return RequestContent.Create(contacts, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Contacts"/> from. </param>
         public static explicit operator Contacts(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeContacts(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Contacts"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static Contacts FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<Contacts>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<Contacts>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeContacts(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -168,7 +187,8 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     List<Contact> array = new List<Contact>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Contact.DeserializeContact(item, options));
+                        Contact contact = options.ShouldReadThroughProxy<Contact>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<Contact>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : Contact.DeserializeContact(item, options);
+                        array.Add(contact);
                     }
                     contactList = array;
                     continue;

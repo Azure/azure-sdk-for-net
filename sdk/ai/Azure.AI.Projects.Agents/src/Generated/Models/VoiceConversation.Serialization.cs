@@ -72,6 +72,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeVoiceConversation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="VoiceConversation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static VoiceConversation FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<VoiceConversation>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<VoiceConversation>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeVoiceConversation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<VoiceConversation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -247,7 +260,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    lastError = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    lastError = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

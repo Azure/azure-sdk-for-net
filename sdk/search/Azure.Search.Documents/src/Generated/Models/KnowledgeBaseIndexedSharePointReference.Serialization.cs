@@ -189,7 +189,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    searchSensitivityLabelInfo = PurviewSensitivityLabelInfo.DeserializePurviewSensitivityLabelInfo(prop.Value, options);
+                    searchSensitivityLabelInfo = options.ShouldReadThroughProxy<PurviewSensitivityLabelInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<PurviewSensitivityLabelInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : PurviewSensitivityLabelInfo.DeserializePurviewSensitivityLabelInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("citationUrl"u8))

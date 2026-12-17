@@ -155,7 +155,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentField> dictionary = new Dictionary<string, ContentField>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ContentField.DeserializeContentField(prop0.Value, options));
+                        ContentField contentField = options.ShouldReadThroughProxy<ContentField>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentField>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentField.DeserializeContentField(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentField);
                     }
                     fields = dictionary;
                     continue;

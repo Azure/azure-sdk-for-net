@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeLedgerUserMultipleRoles(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerUserMultipleRoles"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LedgerUserMultipleRoles FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LedgerUserMultipleRoles>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<LedgerUserMultipleRoles>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLedgerUserMultipleRoles(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LedgerUserMultipleRoles>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

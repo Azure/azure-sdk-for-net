@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    modelConfiguration = InsightModelConfiguration.DeserializeInsightModelConfiguration(prop.Value, options);
+                    modelConfiguration = options.ShouldReadThroughProxy<InsightModelConfiguration>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightModelConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightModelConfiguration.DeserializeInsightModelConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

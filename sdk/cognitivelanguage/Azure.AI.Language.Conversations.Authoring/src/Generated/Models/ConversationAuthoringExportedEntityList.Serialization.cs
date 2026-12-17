@@ -138,7 +138,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringExportedEntitySublist> array = new List<ConversationAuthoringExportedEntitySublist>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringExportedEntitySublist.DeserializeConversationAuthoringExportedEntitySublist(item, options));
+                        ConversationAuthoringExportedEntitySublist conversationAuthoringExportedEntitySublist = options.ShouldReadThroughProxy<ConversationAuthoringExportedEntitySublist>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringExportedEntitySublist>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringExportedEntitySublist.DeserializeConversationAuthoringExportedEntitySublist(item, options);
+                        array.Add(conversationAuthoringExportedEntitySublist);
                     }
                     sublists = array;
                     continue;

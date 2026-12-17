@@ -156,7 +156,8 @@ namespace Azure.AI.Projects
                     List<AgentInsightProposedFixChange> array = new List<AgentInsightProposedFixChange>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentInsightProposedFixChange.DeserializeAgentInsightProposedFixChange(item, options));
+                        AgentInsightProposedFixChange agentInsightProposedFixChange = options.ShouldReadThroughProxy<AgentInsightProposedFixChange>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightProposedFixChange>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightProposedFixChange.DeserializeAgentInsightProposedFixChange(item, options);
+                        array.Add(agentInsightProposedFixChange);
                     }
                     changes = array;
                     continue;

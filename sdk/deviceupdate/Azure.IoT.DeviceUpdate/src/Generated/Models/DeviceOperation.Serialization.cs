@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeviceOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceOperation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeviceOperation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeviceOperation>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeviceOperation>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeviceOperation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeviceOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -177,7 +189,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    error = Error.DeserializeError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<Error>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Error>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : Error.DeserializeError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("traceId"u8))

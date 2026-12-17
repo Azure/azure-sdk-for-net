@@ -66,6 +66,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchNodeFileListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchNodeFileListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchNodeFileListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchNodeFileListResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchNodeFileListResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchNodeFileListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchNodeFileListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -155,7 +167,8 @@ namespace Azure.Compute.Batch
                     List<BatchNodeFile> array = new List<BatchNodeFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchNodeFile.DeserializeBatchNodeFile(item, options));
+                        BatchNodeFile batchNodeFile = options.ShouldReadThroughProxy<BatchNodeFile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodeFile>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodeFile.DeserializeBatchNodeFile(item, options);
+                        array.Add(batchNodeFile);
                     }
                     value = array;
                     continue;

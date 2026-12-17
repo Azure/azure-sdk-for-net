@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public partial class ConversationAuthoringDeployment
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ConversationAuthoringDeployment for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Initializes a new instance of ConversationAuthoringDeployment. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ConversationAuthoringDeployment(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal ConversationAuthoringDeployment(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -125,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
 
             Response result = GetDeployment(projectName, deploymentName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectDeployment)result, result);
+            return Response.FromValue(ConversationAuthoringProjectDeployment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the details of a deployment. </summary>
@@ -141,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
 
             Response result = await GetDeploymentAsync(projectName, deploymentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectDeployment)result, result);
+            return Response.FromValue(ConversationAuthoringProjectDeployment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new deployment or replaces an existing one. </summary>
@@ -216,7 +220,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return DeployProject(waitUntil, projectName, deploymentName, details, cancellationToken.ToRequestContext());
+            return DeployProject(waitUntil, projectName, deploymentName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a new deployment or replaces an existing one. </summary>
@@ -233,7 +237,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await DeployProjectAsync(waitUntil, projectName, deploymentName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await DeployProjectAsync(waitUntil, projectName, deploymentName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Deletes a project deployment. </summary>
@@ -392,7 +396,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return DeleteDeploymentFromResources(waitUntil, projectName, deploymentName, details, cancellationToken.ToRequestContext());
+            return DeleteDeploymentFromResources(waitUntil, projectName, deploymentName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a deployment from the specified project-assigned resources. </summary>
@@ -409,7 +413,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await DeleteDeploymentFromResourcesAsync(waitUntil, projectName, deploymentName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await DeleteDeploymentFromResourcesAsync(waitUntil, projectName, deploymentName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -499,7 +503,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetDeploymentDeleteFromResourcesStatus(projectName, deploymentName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentDeleteFromResourcesState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentDeleteFromResourcesState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an existing delete deployment from specific resources job. </summary>
@@ -517,7 +521,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetDeploymentDeleteFromResourcesStatusAsync(projectName, deploymentName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentDeleteFromResourcesState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentDeleteFromResourcesState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -607,7 +611,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetDeploymentStatus(projectName, deploymentName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an existing deployment job. </summary>
@@ -625,7 +629,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetDeploymentStatusAsync(projectName, deploymentName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentState.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

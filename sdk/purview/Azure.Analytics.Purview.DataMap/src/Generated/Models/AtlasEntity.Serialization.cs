@@ -412,7 +412,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasClassification> array = new List<AtlasClassification>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasClassification.DeserializeAtlasClassification(item, options));
+                        AtlasClassification atlasClassification = options.ShouldReadThroughProxy<AtlasClassification>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasClassification>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasClassification.DeserializeAtlasClassification(item, options);
+                        array.Add(atlasClassification);
                     }
                     classifications = array;
                     continue;
@@ -506,7 +507,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasTermAssignmentHeader> array = new List<AtlasTermAssignmentHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasTermAssignmentHeader.DeserializeAtlasTermAssignmentHeader(item, options));
+                        AtlasTermAssignmentHeader atlasTermAssignmentHeader = options.ShouldReadThroughProxy<AtlasTermAssignmentHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasTermAssignmentHeader>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasTermAssignmentHeader.DeserializeAtlasTermAssignmentHeader(item, options);
+                        array.Add(atlasTermAssignmentHeader);
                     }
                     meanings = array;
                     continue;
@@ -600,7 +602,8 @@ namespace Azure.Analytics.Purview.DataMap
                             List<ContactInfo> array = new List<ContactInfo>();
                             foreach (var item in prop0.Value.EnumerateArray())
                             {
-                                array.Add(ContactInfo.DeserializeContactInfo(item, options));
+                                ContactInfo contactInfo = options.ShouldReadThroughProxy<ContactInfo>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<ContactInfo>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : ContactInfo.DeserializeContactInfo(item, options);
+                                array.Add(contactInfo);
                             }
                             dictionary.Add(prop0.Name, array);
                         }

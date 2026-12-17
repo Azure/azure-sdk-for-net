@@ -136,7 +136,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    inputArtifacts = TestRunInputArtifacts.DeserializeTestRunInputArtifacts(prop.Value, options);
+                    inputArtifacts = options.ShouldReadThroughProxy<TestRunInputArtifacts>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunInputArtifacts>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunInputArtifacts.DeserializeTestRunInputArtifacts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("outputArtifacts"u8))
@@ -145,7 +145,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    outputArtifacts = TestRunOutputArtifacts.DeserializeTestRunOutputArtifacts(prop.Value, options);
+                    outputArtifacts = options.ShouldReadThroughProxy<TestRunOutputArtifacts>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunOutputArtifacts>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunOutputArtifacts.DeserializeTestRunOutputArtifacts(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

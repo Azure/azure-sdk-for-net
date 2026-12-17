@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -35,6 +36,7 @@ namespace Azure.AI.AnomalyDetector
     public partial class AnomalyDetectorClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private readonly string _apiVersion;
         private UnivariateDetector _cachedUnivariateDetector;
@@ -72,6 +74,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -101,13 +104,13 @@ namespace Azure.AI.AnomalyDetector
         /// <summary> Initializes a new instance of UnivariateDetector. </summary>
         public virtual UnivariateDetector GetUnivariateDetectorClient()
         {
-            return Volatile.Read(ref _cachedUnivariateDetector) ?? Interlocked.CompareExchange(ref _cachedUnivariateDetector, new UnivariateDetector(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedUnivariateDetector;
+            return Volatile.Read(ref _cachedUnivariateDetector) ?? Interlocked.CompareExchange(ref _cachedUnivariateDetector, new UnivariateDetector(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedUnivariateDetector;
         }
 
         /// <summary> Initializes a new instance of MultivariateDetector. </summary>
         public virtual MultivariateDetector GetMultivariateDetectorClient()
         {
-            return Volatile.Read(ref _cachedMultivariateDetector) ?? Interlocked.CompareExchange(ref _cachedMultivariateDetector, new MultivariateDetector(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedMultivariateDetector;
+            return Volatile.Read(ref _cachedMultivariateDetector) ?? Interlocked.CompareExchange(ref _cachedMultivariateDetector, new MultivariateDetector(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedMultivariateDetector;
         }
     }
 }

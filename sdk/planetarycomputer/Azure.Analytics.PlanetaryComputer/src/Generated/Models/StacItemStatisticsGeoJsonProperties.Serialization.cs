@@ -135,7 +135,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     Dictionary<string, BandStatistics> dictionary = new Dictionary<string, BandStatistics>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, BandStatistics.DeserializeBandStatistics(prop0.Value, options));
+                        BandStatistics bandStatistics = options.ShouldReadThroughProxy<BandStatistics>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<BandStatistics>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : BandStatistics.DeserializeBandStatistics(prop0.Value, options);
+                        dictionary.Add(prop0.Name, bandStatistics);
                     }
                     statistics = dictionary;
                     continue;

@@ -23,18 +23,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretsCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSecretsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsCollectionResult(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -93,18 +96,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSecretsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsAsyncCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsAsyncCollectionResult(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -180,18 +186,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretsCollectionResultOfT : Pageable<SecretItem>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSecretsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsCollectionResultOfT(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -211,7 +220,7 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = SecretListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -245,18 +254,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretsAsyncCollectionResultOfT : AsyncPageable<SecretItem>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSecretsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -284,7 +296,7 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = SecretListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -327,6 +339,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretVersionsCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _secretName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -334,13 +347,15 @@ namespace Azure.Security.KeyVault.Secrets
 
             /// <summary> Initializes a new instance of GetSecretVersionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="secretName"> The name of the secret. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsCollectionResult(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsCollectionResult(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _secretName = secretName;
                 _maxresults = maxresults;
                 _context = context;
@@ -400,6 +415,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretVersionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _secretName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -407,13 +423,15 @@ namespace Azure.Security.KeyVault.Secrets
 
             /// <summary> Initializes a new instance of GetSecretVersionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="secretName"> The name of the secret. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsAsyncCollectionResult(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsAsyncCollectionResult(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _secretName = secretName;
                 _maxresults = maxresults;
                 _context = context;
@@ -490,6 +508,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretVersionsCollectionResultOfT : Pageable<SecretItem>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _secretName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -497,13 +516,15 @@ namespace Azure.Security.KeyVault.Secrets
 
             /// <summary> Initializes a new instance of GetSecretVersionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="secretName"> The name of the secret. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsCollectionResultOfT(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsCollectionResultOfT(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _secretName = secretName;
                 _maxresults = maxresults;
                 _context = context;
@@ -524,7 +545,7 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = SecretListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -558,6 +579,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetSecretVersionsAsyncCollectionResultOfT : AsyncPageable<SecretItem>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _secretName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -565,13 +587,15 @@ namespace Azure.Security.KeyVault.Secrets
 
             /// <summary> Initializes a new instance of GetSecretVersionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="secretName"> The name of the secret. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecretVersionsAsyncCollectionResultOfT(KeyVaultSecretsClient client, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecretVersionsAsyncCollectionResultOfT(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, string secretName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _secretName = secretName;
                 _maxresults = maxresults;
                 _context = context;
@@ -600,7 +624,7 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         yield break;
                     }
-                    SecretListResult result = (SecretListResult)response;
+                    SecretListResult result = SecretListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -643,18 +667,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetDeletedSecretsCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDeletedSecretsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsCollectionResult(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -713,18 +740,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetDeletedSecretsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDeletedSecretsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsAsyncCollectionResult(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsAsyncCollectionResult(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -800,18 +830,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetDeletedSecretsCollectionResultOfT : Pageable<DeletedSecretItem>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDeletedSecretsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsCollectionResultOfT(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -831,7 +864,7 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         yield break;
                     }
-                    DeletedSecretListResult result = (DeletedSecretListResult)response;
+                    DeletedSecretListResult result = DeletedSecretListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DeletedSecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -865,18 +898,21 @@ namespace Azure.Security.KeyVault.Secrets
         internal partial class GetDeletedSecretsAsyncCollectionResultOfT : AsyncPageable<DeletedSecretItem>
         {
             private readonly KeyVaultSecretsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDeletedSecretsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultSecretsClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedSecretsAsyncCollectionResultOfT(KeyVaultSecretsClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -904,7 +940,7 @@ namespace Azure.Security.KeyVault.Secrets
                     {
                         yield break;
                     }
-                    DeletedSecretListResult result = (DeletedSecretListResult)response;
+                    DeletedSecretListResult result = DeletedSecretListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DeletedSecretItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

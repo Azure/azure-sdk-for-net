@@ -23,6 +23,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetModelEvaluationResultsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAuthoringTrainedModel _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _trainedModelLabel;
             private readonly string _stringIndexType;
@@ -34,6 +35,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             /// <summary> Initializes a new instance of GetModelEvaluationResultsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAuthoringTrainedModel client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The new project name. </param>
             /// <param name="trainedModelLabel"> The trained model label. </param>
             /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. For additional information see https://aka.ms/text-analytics-offsets. </param>
@@ -42,9 +44,10 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsCollectionResult(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsCollectionResult(ConversationAuthoringTrainedModel client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _trainedModelLabel = trainedModelLabel;
                 _stringIndexType = stringIndexType;
@@ -108,6 +111,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetModelEvaluationResultsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAuthoringTrainedModel _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _trainedModelLabel;
             private readonly string _stringIndexType;
@@ -119,6 +123,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             /// <summary> Initializes a new instance of GetModelEvaluationResultsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAuthoringTrainedModel client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The new project name. </param>
             /// <param name="trainedModelLabel"> The trained model label. </param>
             /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. For additional information see https://aka.ms/text-analytics-offsets. </param>
@@ -127,9 +132,10 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsAsyncCollectionResult(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsAsyncCollectionResult(ConversationAuthoringTrainedModel client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _trainedModelLabel = trainedModelLabel;
                 _stringIndexType = stringIndexType;
@@ -210,6 +216,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetModelEvaluationResultsCollectionResultOfT : Pageable<AnalyzeConversationAuthoringUtteranceEvaluationResult>
         {
             private readonly ConversationAuthoringTrainedModel _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _trainedModelLabel;
             private readonly string _stringIndexType;
@@ -221,6 +228,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             /// <summary> Initializes a new instance of GetModelEvaluationResultsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAuthoringTrainedModel client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The new project name. </param>
             /// <param name="trainedModelLabel"> The trained model label. </param>
             /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. For additional information see https://aka.ms/text-analytics-offsets. </param>
@@ -229,9 +237,10 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsCollectionResultOfT(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsCollectionResultOfT(ConversationAuthoringTrainedModel client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _trainedModelLabel = trainedModelLabel;
                 _stringIndexType = stringIndexType;
@@ -256,7 +265,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = (PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response;
+                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = PagedAnalyzeConversationAuthoringUtteranceEvaluationResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>.FromValues((IReadOnlyList<AnalyzeConversationAuthoringUtteranceEvaluationResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -290,6 +299,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetModelEvaluationResultsAsyncCollectionResultOfT : AsyncPageable<AnalyzeConversationAuthoringUtteranceEvaluationResult>
         {
             private readonly ConversationAuthoringTrainedModel _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _trainedModelLabel;
             private readonly string _stringIndexType;
@@ -301,6 +311,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             /// <summary> Initializes a new instance of GetModelEvaluationResultsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAuthoringTrainedModel client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The new project name. </param>
             /// <param name="trainedModelLabel"> The trained model label. </param>
             /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. For additional information see https://aka.ms/text-analytics-offsets. </param>
@@ -309,9 +320,10 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelEvaluationResultsAsyncCollectionResultOfT(ConversationAuthoringTrainedModel client, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetModelEvaluationResultsAsyncCollectionResultOfT(ConversationAuthoringTrainedModel client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string trainedModelLabel, string stringIndexType, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _trainedModelLabel = trainedModelLabel;
                 _stringIndexType = stringIndexType;
@@ -344,7 +356,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = (PagedAnalyzeConversationAuthoringUtteranceEvaluationResult)response;
+                    PagedAnalyzeConversationAuthoringUtteranceEvaluationResult result = PagedAnalyzeConversationAuthoringUtteranceEvaluationResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<AnalyzeConversationAuthoringUtteranceEvaluationResult>.FromValues((IReadOnlyList<AnalyzeConversationAuthoringUtteranceEvaluationResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

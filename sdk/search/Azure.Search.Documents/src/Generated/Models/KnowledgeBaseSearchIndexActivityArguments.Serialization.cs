@@ -186,7 +186,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<SearchIndexFieldReference> array = new List<SearchIndexFieldReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options));
+                        SearchIndexFieldReference searchIndexFieldReference = options.ShouldReadThroughProxy<SearchIndexFieldReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexFieldReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options);
+                        array.Add(searchIndexFieldReference);
                     }
                     sourceDataFields = array;
                     continue;
@@ -200,7 +201,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<SearchIndexFieldReference> array = new List<SearchIndexFieldReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options));
+                        SearchIndexFieldReference searchIndexFieldReference = options.ShouldReadThroughProxy<SearchIndexFieldReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexFieldReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options);
+                        array.Add(searchIndexFieldReference);
                     }
                     searchFields = array;
                     continue;

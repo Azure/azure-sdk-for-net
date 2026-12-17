@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
             {
                 if (prop.NameEquals("proposed_fix"u8))
                 {
-                    proposedFix = AgentInsightProposedFix.DeserializeAgentInsightProposedFix(prop.Value, options);
+                    proposedFix = options.ShouldReadThroughProxy<AgentInsightProposedFix>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightProposedFix>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightProposedFix.DeserializeAgentInsightProposedFix(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

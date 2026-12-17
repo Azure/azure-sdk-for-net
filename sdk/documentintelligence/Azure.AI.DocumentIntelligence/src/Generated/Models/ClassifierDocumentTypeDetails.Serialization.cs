@@ -151,7 +151,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobSource = BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
+                    blobSource = options.ShouldReadThroughProxy<BlobContentSource>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BlobContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureBlobFileListSource"u8))
@@ -160,7 +160,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobFileListSource = BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
+                    blobFileListSource = options.ShouldReadThroughProxy<BlobFileListContentSource>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BlobFileListContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

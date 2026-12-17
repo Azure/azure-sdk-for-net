@@ -63,6 +63,18 @@ namespace Azure.Communication.Identity
             return DeserializeCommunicationUserIdentifierAndToken(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CommunicationUserIdentifierAndToken"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CommunicationUserIdentifierAndToken FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CommunicationUserIdentifierAndToken>(AzureCommunicationIdentityContext.Default))
+            {
+                return ModelReaderWriter.Read<CommunicationUserIdentifierAndToken>(response.Content, options, AzureCommunicationIdentityContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCommunicationUserIdentifierAndToken(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CommunicationUserIdentifierAndToken>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -137,7 +149,7 @@ namespace Azure.Communication.Identity
             {
                 if (prop.NameEquals("identity"u8))
                 {
-                    identity = CommunicationIdentity.DeserializeCommunicationIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<CommunicationIdentity>(AzureCommunicationIdentityContext.Default) ? ModelReaderWriter.Read<CommunicationIdentity>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationIdentityContext.Default) : CommunicationIdentity.DeserializeCommunicationIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("accessToken"u8))
@@ -146,7 +158,7 @@ namespace Azure.Communication.Identity
                     {
                         continue;
                     }
-                    internalAccessToken = CommunicationIdentityAccessToken.DeserializeCommunicationIdentityAccessToken(prop.Value, options);
+                    internalAccessToken = options.ShouldReadThroughProxy<CommunicationIdentityAccessToken>(AzureCommunicationIdentityContext.Default) ? ModelReaderWriter.Read<CommunicationIdentityAccessToken>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationIdentityContext.Default) : CommunicationIdentityAccessToken.DeserializeCommunicationIdentityAccessToken(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

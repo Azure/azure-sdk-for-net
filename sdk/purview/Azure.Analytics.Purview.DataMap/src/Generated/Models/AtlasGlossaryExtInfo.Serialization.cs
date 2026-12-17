@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAtlasGlossaryExtInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasGlossaryExtInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasGlossaryExtInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasGlossaryExtInfo>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasGlossaryExtInfo>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasGlossaryExtInfo(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AtlasGlossaryExtInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -269,7 +281,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasClassification> array = new List<AtlasClassification>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasClassification.DeserializeAtlasClassification(item, options));
+                        AtlasClassification atlasClassification = options.ShouldReadThroughProxy<AtlasClassification>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasClassification>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasClassification.DeserializeAtlasClassification(item, options);
+                        array.Add(atlasClassification);
                     }
                     classifications = array;
                     continue;
@@ -336,7 +349,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasRelatedCategoryHeader> array = new List<AtlasRelatedCategoryHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, options));
+                        AtlasRelatedCategoryHeader atlasRelatedCategoryHeader = options.ShouldReadThroughProxy<AtlasRelatedCategoryHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedCategoryHeader>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, options);
+                        array.Add(atlasRelatedCategoryHeader);
                     }
                     categories = array;
                     continue;
@@ -355,7 +369,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasRelatedTermHeader> array = new List<AtlasRelatedTermHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, options));
+                        AtlasRelatedTermHeader atlasRelatedTermHeader = options.ShouldReadThroughProxy<AtlasRelatedTermHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedTermHeader>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, options);
+                        array.Add(atlasRelatedTermHeader);
                     }
                     terms = array;
                     continue;
@@ -374,7 +389,8 @@ namespace Azure.Analytics.Purview.DataMap
                     Dictionary<string, AtlasGlossaryCategory> dictionary = new Dictionary<string, AtlasGlossaryCategory>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(prop0.Value, options));
+                        AtlasGlossaryCategory atlasGlossaryCategory = options.ShouldReadThroughProxy<AtlasGlossaryCategory>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryCategory>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(prop0.Value, options);
+                        dictionary.Add(prop0.Name, atlasGlossaryCategory);
                     }
                     categoryInfo = dictionary;
                     continue;
@@ -388,7 +404,8 @@ namespace Azure.Analytics.Purview.DataMap
                     Dictionary<string, AtlasGlossaryTerm> dictionary = new Dictionary<string, AtlasGlossaryTerm>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(prop0.Value, options));
+                        AtlasGlossaryTerm atlasGlossaryTerm = options.ShouldReadThroughProxy<AtlasGlossaryTerm>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryTerm>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(prop0.Value, options);
+                        dictionary.Add(prop0.Name, atlasGlossaryTerm);
                     }
                     termInfo = dictionary;
                     continue;

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Analytics.Purview.DataMap
     public partial class DataMapRelationship
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
 
         /// <summary> Initializes a new instance of DataMapRelationship for mocking. </summary>
         protected DataMapRelationship()
@@ -27,12 +29,14 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of DataMapRelationship. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
-        internal DataMapRelationship(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint)
+        internal DataMapRelationship(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -112,8 +116,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = Create(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasRelationship.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new relationship between entities. </summary>
@@ -125,8 +129,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = await CreateAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasRelationship.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -200,8 +204,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Update(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = Update(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasRelationship.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update an existing relationship between entities. </summary>
@@ -213,8 +217,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationship)result, result);
+            Response result = await UpdateAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasRelationship.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -295,7 +299,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetRelationship(guid, extendedInfo, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationshipWithExtInfo)result, result);
+            return Response.FromValue(AtlasRelationshipWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get relationship information between entities by its GUID. </summary>
@@ -310,7 +314,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetRelationshipAsync(guid, extendedInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationshipWithExtInfo)result, result);
+            return Response.FromValue(AtlasRelationshipWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

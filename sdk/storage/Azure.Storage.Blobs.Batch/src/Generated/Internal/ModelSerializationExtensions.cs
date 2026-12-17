@@ -17,6 +17,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using Azure.Core;
 
 #pragma warning disable SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 namespace Azure.Storage.Blobs.Batch
@@ -237,7 +238,11 @@ namespace Azure.Storage.Blobs.Batch
                     writer.WriteNullValue();
                     break;
                 case IJsonModel<T> jsonModel:
-                    jsonModel.Write(writer, options ?? WireOptions);
+                    options ??= WireOptions;
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+                    jsonModel = options.ResolveProxy(jsonModel);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+                    jsonModel.Write(writer, options);
                     break;
                 case byte[] bytes:
                     writer.WriteBase64StringValue(bytes);
@@ -337,6 +342,22 @@ namespace Azure.Storage.Blobs.Batch
 #else
             return BinaryData.FromString(element.GetRawText());
 #endif
+        }
+
+        public static bool ShouldReadThroughProxy<T>(this ModelReaderWriterOptions options, ModelReaderWriterContext context)
+        {
+            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && context.TryGetTypeBuilder(typeof(T), out _);
+        }
+
+        public static ModelReaderWriterOptions ToWireOptions(this ClientOptions clientOptions)
+        {
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+            if (!clientOptions.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions options))
+            {
+                return WireOptions;
+            }
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+            return options;
         }
 
         public static void WriteFileBinaryContent(this Utf8JsonWriter writer, FileBinaryContent value)

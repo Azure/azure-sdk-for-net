@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.AI.Agents.Persistent
     public partial class ThreadMessages
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ThreadMessages for mocking. </summary>
@@ -30,13 +32,15 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Initializes a new instance of ThreadMessages. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ThreadMessages(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal ThreadMessages(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -72,8 +76,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNull(content, nameof(content));
 
             CreateMessageContent spreadModel = new CreateMessageContent(role, content, attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>(), metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = CreateMessage(threadId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            Response result = CreateMessage(threadId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PersistentThreadMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new message on a specified thread. </summary>
@@ -102,8 +106,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNull(content, nameof(content));
 
             CreateMessageContent spreadModel = new CreateMessageContent(role, content, attachments?.ToList() as IList<MessageAttachment> ?? new ChangeTrackingList<MessageAttachment>(), metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await CreateMessageAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            Response result = await CreateMessageAsync(threadId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PersistentThreadMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -187,7 +191,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             Response result = GetMessage(threadId, messageId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue(PersistentThreadMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing message. </summary>
@@ -203,7 +207,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             Response result = await GetMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            return Response.FromValue(PersistentThreadMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -292,8 +296,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             UpdateMessageContent spreadModel = new UpdateMessageContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = UpdateMessage(threadId, messageId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            Response result = UpdateMessage(threadId, messageId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PersistentThreadMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Modifies an existing message on an existing thread. </summary>
@@ -310,8 +314,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(messageId, nameof(messageId));
 
             UpdateMessageContent spreadModel = new UpdateMessageContent(metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await UpdateMessageAsync(threadId, messageId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentThreadMessage)result, result);
+            Response result = await UpdateMessageAsync(threadId, messageId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PersistentThreadMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -380,7 +384,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual Response<MessageDeletionStatus> InternalDeleteMessage(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
             Response result = InternalDeleteMessage(threadId, messageId, cancellationToken.ToRequestContext());
-            return Response.FromValue((MessageDeletionStatus)result, result);
+            return Response.FromValue(MessageDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes an existing message on an existing thread. </summary>
@@ -391,7 +395,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual async Task<Response<MessageDeletionStatus>> InternalDeleteMessageAsync(string threadId, string messageId, CancellationToken cancellationToken = default)
         {
             Response result = await InternalDeleteMessageAsync(threadId, messageId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MessageDeletionStatus)result, result);
+            return Response.FromValue(MessageDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

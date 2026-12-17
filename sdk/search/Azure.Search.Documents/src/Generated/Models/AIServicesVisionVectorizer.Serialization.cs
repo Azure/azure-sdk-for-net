@@ -134,7 +134,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    aiServicesVisionParameters = AIServicesVisionParameters.DeserializeAIServicesVisionParameters(prop.Value, options);
+                    aiServicesVisionParameters = options.ShouldReadThroughProxy<AIServicesVisionParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AIServicesVisionParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AIServicesVisionParameters.DeserializeAIServicesVisionParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

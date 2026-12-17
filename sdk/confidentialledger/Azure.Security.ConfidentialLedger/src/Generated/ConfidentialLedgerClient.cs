@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Security.ConfidentialLedger
     public partial class ConfidentialLedgerClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ConfidentialLedgerClient for mocking. </summary>
@@ -46,6 +48,7 @@ namespace Azure.Security.ConfidentialLedger
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -128,7 +131,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual Response<LedgerConstitution> GetConstitution(CancellationToken cancellationToken = default)
         {
             Response result = GetConstitution(cancellationToken.ToRequestContext());
-            return Response.FromValue((LedgerConstitution)result, result);
+            return Response.FromValue(LedgerConstitution.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -140,7 +143,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual async Task<Response<LedgerConstitution>> GetConstitutionAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetConstitutionAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LedgerConstitution)result, result);
+            return Response.FromValue(LedgerConstitution.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -156,7 +159,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetConsortiumMembers(RequestContext context)
         {
-            return new GetConsortiumMembersCollectionResult(this, context, "ConfidentialLedgerClient.GetConsortiumMembers");
+            return new GetConsortiumMembersCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetConsortiumMembers");
         }
 
         /// <summary>
@@ -172,7 +175,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetConsortiumMembersAsync(RequestContext context)
         {
-            return new GetConsortiumMembersAsyncCollectionResult(this, context, "ConfidentialLedgerClient.GetConsortiumMembers");
+            return new GetConsortiumMembersAsyncCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetConsortiumMembers");
         }
 
         /// <summary> Consortium members can manage the Confidential Ledger. </summary>
@@ -180,7 +183,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ConsortiumMember> GetConsortiumMembers(CancellationToken cancellationToken = default)
         {
-            return new GetConsortiumMembersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetConsortiumMembers");
+            return new GetConsortiumMembersCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetConsortiumMembers");
         }
 
         /// <summary> Consortium members can manage the Confidential Ledger. </summary>
@@ -188,7 +191,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ConsortiumMember> GetConsortiumMembersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetConsortiumMembersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetConsortiumMembers");
+            return new GetConsortiumMembersAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetConsortiumMembers");
         }
 
         /// <summary>
@@ -256,7 +259,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual Response<ConfidentialLedgerEnclaves> GetEnclaveQuotes(CancellationToken cancellationToken = default)
         {
             Response result = GetEnclaveQuotes(cancellationToken.ToRequestContext());
-            return Response.FromValue((ConfidentialLedgerEnclaves)result, result);
+            return Response.FromValue(ConfidentialLedgerEnclaves.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -268,7 +271,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual async Task<Response<ConfidentialLedgerEnclaves>> GetEnclaveQuotesAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetEnclaveQuotesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConfidentialLedgerEnclaves)result, result);
+            return Response.FromValue(ConfidentialLedgerEnclaves.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -284,7 +287,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetCollections(RequestContext context)
         {
-            return new GetCollectionsCollectionResult(this, context, "ConfidentialLedgerClient.GetCollections");
+            return new GetCollectionsCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetCollections");
         }
 
         /// <summary>
@@ -300,7 +303,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetCollectionsAsync(RequestContext context)
         {
-            return new GetCollectionsAsyncCollectionResult(this, context, "ConfidentialLedgerClient.GetCollections");
+            return new GetCollectionsAsyncCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetCollections");
         }
 
         /// <summary> Collection ids are user-created collections of ledger entries. </summary>
@@ -308,7 +311,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<LedgerCollectionInfo> GetCollections(CancellationToken cancellationToken = default)
         {
-            return new GetCollectionsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetCollections");
+            return new GetCollectionsCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetCollections");
         }
 
         /// <summary> Collection ids are user-created collections of ledger entries. </summary>
@@ -316,7 +319,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<LedgerCollectionInfo> GetCollectionsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetCollectionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetCollections");
+            return new GetCollectionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetCollections");
         }
 
         /// <summary>
@@ -333,7 +336,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTags(string collectionId, RequestContext context)
         {
-            return new GetTagsCollectionResult(this, collectionId, context, "ConfidentialLedgerClient.GetTags");
+            return new GetTagsCollectionResult(this, _modelReaderWriterOptions, collectionId, context, "ConfidentialLedgerClient.GetTags");
         }
 
         /// <summary>
@@ -350,7 +353,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTagsAsync(string collectionId, RequestContext context)
         {
-            return new GetTagsAsyncCollectionResult(this, collectionId, context, "ConfidentialLedgerClient.GetTags");
+            return new GetTagsAsyncCollectionResult(this, _modelReaderWriterOptions, collectionId, context, "ConfidentialLedgerClient.GetTags");
         }
 
         /// <summary> Retrieves the tags associated with a collection. </summary>
@@ -359,7 +362,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<string> GetTags(string collectionId = default, CancellationToken cancellationToken = default)
         {
-            return new GetTagsCollectionResultOfT(this, collectionId, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetTags");
+            return new GetTagsCollectionResultOfT(this, _modelReaderWriterOptions, collectionId, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetTags");
         }
 
         /// <summary> Retrieves the tags associated with a collection. </summary>
@@ -368,7 +371,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<string> GetTagsAsync(string collectionId = default, CancellationToken cancellationToken = default)
         {
-            return new GetTagsAsyncCollectionResultOfT(this, collectionId, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetTags");
+            return new GetTagsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, collectionId, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetTags");
         }
 
         /// <summary>
@@ -391,6 +394,7 @@ namespace Azure.Security.ConfidentialLedger
         {
             return new GetLedgerEntriesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 collectionId,
                 fromTransactionId,
                 toTransactionId,
@@ -419,6 +423,7 @@ namespace Azure.Security.ConfidentialLedger
         {
             return new GetLedgerEntriesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 collectionId,
                 fromTransactionId,
                 toTransactionId,
@@ -441,6 +446,7 @@ namespace Azure.Security.ConfidentialLedger
         {
             return new GetLedgerEntriesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 collectionId,
                 fromTransactionId,
                 toTransactionId,
@@ -463,6 +469,7 @@ namespace Azure.Security.ConfidentialLedger
         {
             return new GetLedgerEntriesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 collectionId,
                 fromTransactionId,
                 toTransactionId,
@@ -554,7 +561,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(transactionId, nameof(transactionId));
 
             Response result = GetLedgerEntry(transactionId, collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LedgerQueryResult)result, result);
+            return Response.FromValue(LedgerQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -574,7 +581,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(transactionId, nameof(transactionId));
 
             Response result = await GetLedgerEntryAsync(transactionId, collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LedgerQueryResult)result, result);
+            return Response.FromValue(LedgerQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -652,7 +659,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(transactionId, nameof(transactionId));
 
             Response result = GetReceipt(transactionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TransactionReceipt)result, result);
+            return Response.FromValue(TransactionReceipt.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a receipt certifying ledger contents at a particular transaction id. </summary>
@@ -666,7 +673,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(transactionId, nameof(transactionId));
 
             Response result = await GetReceiptAsync(transactionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TransactionReceipt)result, result);
+            return Response.FromValue(TransactionReceipt.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -744,7 +751,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(transactionId, nameof(transactionId));
 
             Response result = GetTransactionStatus(transactionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TransactionStatus)result, result);
+            return Response.FromValue(TransactionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an entry identified by a transaction id. </summary>
@@ -758,7 +765,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(transactionId, nameof(transactionId));
 
             Response result = await GetTransactionStatusAsync(transactionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TransactionStatus)result, result);
+            return Response.FromValue(TransactionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A collection id may optionally be specified. </summary>
@@ -768,7 +775,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual Response<LedgerEntry> GetCurrentLedgerEntry(string collectionId = default, CancellationToken cancellationToken = default)
         {
             Response result = GetCurrentLedgerEntry(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LedgerEntry)result, result);
+            return Response.FromValue(LedgerEntry.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A collection id may optionally be specified. </summary>
@@ -778,7 +785,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual async Task<Response<LedgerEntry>> GetCurrentLedgerEntryAsync(string collectionId = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetCurrentLedgerEntryAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LedgerEntry)result, result);
+            return Response.FromValue(LedgerEntry.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -794,7 +801,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUsers(RequestContext context)
         {
-            return new GetUsersCollectionResult(this, context, "ConfidentialLedgerClient.GetUsers");
+            return new GetUsersCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetUsers");
         }
 
         /// <summary>
@@ -810,7 +817,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUsersAsync(RequestContext context)
         {
-            return new GetUsersAsyncCollectionResult(this, context, "ConfidentialLedgerClient.GetUsers");
+            return new GetUsersAsyncCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetUsers");
         }
 
         /// <summary> All users' object IDs and single role per user will be returned. </summary>
@@ -818,7 +825,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<LedgerUser> GetUsers(CancellationToken cancellationToken = default)
         {
-            return new GetUsersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUsers");
+            return new GetUsersCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUsers");
         }
 
         /// <summary> All users' object IDs and single role per user will be returned. </summary>
@@ -826,7 +833,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<LedgerUser> GetUsersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetUsersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUsers");
+            return new GetUsersAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUsers");
         }
 
         /// <summary>
@@ -842,7 +849,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetLedgerUsers(RequestContext context)
         {
-            return new GetLedgerUsersCollectionResult(this, context, "ConfidentialLedgerClient.GetLedgerUsers");
+            return new GetLedgerUsersCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetLedgerUsers");
         }
 
         /// <summary>
@@ -858,7 +865,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetLedgerUsersAsync(RequestContext context)
         {
-            return new GetLedgerUsersAsyncCollectionResult(this, context, "ConfidentialLedgerClient.GetLedgerUsers");
+            return new GetLedgerUsersAsyncCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetLedgerUsers");
         }
 
         /// <summary> All users' object IDs and multiple roles will be returned. </summary>
@@ -866,7 +873,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<LedgerUserMultipleRoles> GetLedgerUsers(CancellationToken cancellationToken = default)
         {
-            return new GetLedgerUsersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetLedgerUsers");
+            return new GetLedgerUsersCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetLedgerUsers");
         }
 
         /// <summary> All users' object IDs and multiple roles will be returned. </summary>
@@ -874,7 +881,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<LedgerUserMultipleRoles> GetLedgerUsersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetLedgerUsersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetLedgerUsers");
+            return new GetLedgerUsersAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetLedgerUsers");
         }
 
         /// <summary>
@@ -1042,7 +1049,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
             Response result = GetUser(userId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LedgerUser)result, result);
+            return Response.FromValue(LedgerUser.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a user. </summary>
@@ -1056,7 +1063,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
             Response result = await GetUserAsync(userId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LedgerUser)result, result);
+            return Response.FromValue(LedgerUser.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1292,7 +1299,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
             Response result = GetLedgerUser(userId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LedgerUserMultipleRoles)result, result);
+            return Response.FromValue(LedgerUserMultipleRoles.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a user with multiple roles. </summary>
@@ -1306,7 +1313,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
             Response result = await GetLedgerUserAsync(userId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LedgerUserMultipleRoles)result, result);
+            return Response.FromValue(LedgerUserMultipleRoles.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1437,7 +1444,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual Response<LedgerBundle> GetUserDefinedEndpoint(CancellationToken cancellationToken = default)
         {
             Response result = GetUserDefinedEndpoint(cancellationToken.ToRequestContext());
-            return Response.FromValue((LedgerBundle)result, result);
+            return Response.FromValue(LedgerBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the user defined endpoint in the ACL instance. </summary>
@@ -1446,7 +1453,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual async Task<Response<LedgerBundle>> GetUserDefinedEndpointAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetUserDefinedEndpointAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LedgerBundle)result, result);
+            return Response.FromValue(LedgerBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1520,7 +1527,7 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNull(bundle, nameof(bundle));
 
-            return CreateUserDefinedEndpoint(bundle, cancellationToken.ToRequestContext());
+            return CreateUserDefinedEndpoint(bundle.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates the user defined endpoint in the ACL instance. </summary>
@@ -1532,7 +1539,7 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNull(bundle, nameof(bundle));
 
-            return await CreateUserDefinedEndpointAsync(bundle, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateUserDefinedEndpointAsync(bundle.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1595,7 +1602,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual Response<JsRuntimeOptions> GetRuntimeOptions(CancellationToken cancellationToken = default)
         {
             Response result = GetRuntimeOptions(cancellationToken.ToRequestContext());
-            return Response.FromValue((JsRuntimeOptions)result, result);
+            return Response.FromValue(JsRuntimeOptions.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> It returns the runtime options. </summary>
@@ -1604,7 +1611,7 @@ namespace Azure.Security.ConfidentialLedger
         public virtual async Task<Response<JsRuntimeOptions>> GetRuntimeOptionsAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetRuntimeOptionsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((JsRuntimeOptions)result, result);
+            return Response.FromValue(JsRuntimeOptions.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1744,7 +1751,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(moduleName, nameof(moduleName));
 
             Response result = GetUserDefinedEndpointsModule(moduleName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ModuleDef)result, result);
+            return Response.FromValue(ModuleDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> It gets the module for the user defined endpoint. </summary>
@@ -1758,7 +1765,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(moduleName, nameof(moduleName));
 
             Response result = await GetUserDefinedEndpointsModuleAsync(moduleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ModuleDef)result, result);
+            return Response.FromValue(ModuleDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1774,7 +1781,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUserDefinedFunctions(RequestContext context)
         {
-            return new GetUserDefinedFunctionsCollectionResult(this, context, "ConfidentialLedgerClient.GetUserDefinedFunctions");
+            return new GetUserDefinedFunctionsCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetUserDefinedFunctions");
         }
 
         /// <summary>
@@ -1790,7 +1797,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUserDefinedFunctionsAsync(RequestContext context)
         {
-            return new GetUserDefinedFunctionsAsyncCollectionResult(this, context, "ConfidentialLedgerClient.GetUserDefinedFunctions");
+            return new GetUserDefinedFunctionsAsyncCollectionResult(this, _modelReaderWriterOptions, context, "ConfidentialLedgerClient.GetUserDefinedFunctions");
         }
 
         /// <summary> User defined functions stored in the Confidential Ledger. </summary>
@@ -1798,7 +1805,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<UserDefinedFunction> GetUserDefinedFunctions(CancellationToken cancellationToken = default)
         {
-            return new GetUserDefinedFunctionsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUserDefinedFunctions");
+            return new GetUserDefinedFunctionsCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUserDefinedFunctions");
         }
 
         /// <summary> User defined functions stored in the Confidential Ledger. </summary>
@@ -1806,7 +1813,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<UserDefinedFunction> GetUserDefinedFunctionsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetUserDefinedFunctionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUserDefinedFunctions");
+            return new GetUserDefinedFunctionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "ConfidentialLedgerClient.GetUserDefinedFunctions");
         }
 
         /// <summary>
@@ -1974,7 +1981,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(functionId, nameof(functionId));
 
             Response result = GetUserDefinedFunction(functionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDefinedFunction)result, result);
+            return Response.FromValue(UserDefinedFunction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the user defined function in the Confidential Ledger. </summary>
@@ -1988,7 +1995,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(functionId, nameof(functionId));
 
             Response result = await GetUserDefinedFunctionAsync(functionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDefinedFunction)result, result);
+            return Response.FromValue(UserDefinedFunction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2071,8 +2078,8 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(functionId, nameof(functionId));
             Argument.AssertNotNull(userDefinedFunction, nameof(userDefinedFunction));
 
-            Response result = CreateUserDefinedFunction(functionId, userDefinedFunction, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDefinedFunction)result, result);
+            Response result = CreateUserDefinedFunction(functionId, userDefinedFunction.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UserDefinedFunction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates the user defined function in the Confidential Ledger. </summary>
@@ -2087,8 +2094,8 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(functionId, nameof(functionId));
             Argument.AssertNotNull(userDefinedFunction, nameof(userDefinedFunction));
 
-            Response result = await CreateUserDefinedFunctionAsync(functionId, userDefinedFunction, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDefinedFunction)result, result);
+            Response result = await CreateUserDefinedFunctionAsync(functionId, userDefinedFunction.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UserDefinedFunction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2168,8 +2175,8 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNullOrEmpty(functionId, nameof(functionId));
 
-            Response result = ExecuteUserDefinedFunction(functionId, userDefinedFunctionExecutionProperties, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDefinedFunctionExecution)result, result);
+            Response result = ExecuteUserDefinedFunction(functionId, userDefinedFunctionExecutionProperties?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UserDefinedFunctionExecution.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Executes the user defined function in the Confidential Ledger. </summary>
@@ -2183,8 +2190,8 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNullOrEmpty(functionId, nameof(functionId));
 
-            Response result = await ExecuteUserDefinedFunctionAsync(functionId, userDefinedFunctionExecutionProperties, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDefinedFunctionExecution)result, result);
+            Response result = await ExecuteUserDefinedFunctionAsync(functionId, userDefinedFunctionExecutionProperties?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UserDefinedFunctionExecution.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2262,7 +2269,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
             Response result = GetUserDefinedRole(roleName, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDefinedRole)result, result);
+            return Response.FromValue(UserDefinedRole.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> user defined roles allow users to define and manage app specific AuthZ policy. </summary>
@@ -2276,7 +2283,7 @@ namespace Azure.Security.ConfidentialLedger
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
             Response result = await GetUserDefinedRoleAsync(roleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDefinedRole)result, result);
+            return Response.FromValue(UserDefinedRole.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2350,8 +2357,8 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateUserDefinedRoleStable(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDefinedRoles)result, result);
+            Response result = CreateUserDefinedRoleStable(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UserDefinedRoles.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> User defined roles allow users to define and manage app specific AuthZ policy. </summary>
@@ -2363,8 +2370,8 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateUserDefinedRoleStableAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDefinedRoles)result, result);
+            Response result = await CreateUserDefinedRoleStableAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UserDefinedRoles.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

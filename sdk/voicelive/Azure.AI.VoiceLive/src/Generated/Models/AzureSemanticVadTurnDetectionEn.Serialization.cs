@@ -197,7 +197,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    endOfUtteranceDetection = EouDetection.DeserializeEouDetection(prop.Value, options);
+                    endOfUtteranceDetection = options.ShouldReadThroughProxy<EouDetection>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<EouDetection>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : EouDetection.DeserializeEouDetection(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("speech_duration_ms"u8))

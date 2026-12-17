@@ -183,7 +183,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeBaseErrorDetail> array = new List<KnowledgeBaseErrorDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeKnowledgeBaseErrorDetail(item, options));
+                        KnowledgeBaseErrorDetail knowledgeBaseErrorDetail = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DeserializeKnowledgeBaseErrorDetail(item, options);
+                        array.Add(knowledgeBaseErrorDetail);
                     }
                     details = array;
                     continue;
@@ -197,7 +198,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeBaseErrorAdditionalInfo> array = new List<KnowledgeBaseErrorAdditionalInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseErrorAdditionalInfo.DeserializeKnowledgeBaseErrorAdditionalInfo(item, options));
+                        KnowledgeBaseErrorAdditionalInfo knowledgeBaseErrorAdditionalInfo = options.ShouldReadThroughProxy<KnowledgeBaseErrorAdditionalInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorAdditionalInfo>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorAdditionalInfo.DeserializeKnowledgeBaseErrorAdditionalInfo(item, options);
+                        array.Add(knowledgeBaseErrorAdditionalInfo);
                     }
                     additionalInfo = array;
                     continue;

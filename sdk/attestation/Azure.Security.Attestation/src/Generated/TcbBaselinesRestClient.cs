@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Security.Attestation
     internal partial class TcbBaselinesRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of TcbBaselinesRestClient for mocking. </summary>
@@ -27,13 +29,15 @@ namespace Azure.Security.Attestation
         /// <summary> Initializes a new instance of TcbBaselinesRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal TcbBaselinesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal TcbBaselinesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -114,7 +118,7 @@ namespace Azure.Security.Attestation
         internal virtual Response<TcbBaselineResult> Get(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
             Response result = Get(attestationType.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((TcbBaselineResult)result, result);
+            return Response.FromValue(TcbBaselineResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -128,7 +132,7 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<TcbBaselineResult>> GetAsync(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
             Response result = await GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TcbBaselineResult)result, result);
+            return Response.FromValue(TcbBaselineResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

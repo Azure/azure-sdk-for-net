@@ -147,7 +147,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("exitOptions"u8))
                 {
-                    exitOptions = ExitOptions.DeserializeExitOptions(prop.Value, options);
+                    exitOptions = options.ShouldReadThroughProxy<ExitOptions>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ExitOptions>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ExitOptions.DeserializeExitOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

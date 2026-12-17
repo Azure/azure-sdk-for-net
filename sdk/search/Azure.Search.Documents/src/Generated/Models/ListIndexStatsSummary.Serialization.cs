@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListIndexStatsSummary(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListIndexStatsSummary"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListIndexStatsSummary FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListIndexStatsSummary>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListIndexStatsSummary>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListIndexStatsSummary(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListIndexStatsSummary>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -163,7 +175,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<IndexStatisticsSummary> array = new List<IndexStatisticsSummary>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IndexStatisticsSummary.DeserializeIndexStatisticsSummary(item, options));
+                        IndexStatisticsSummary indexStatisticsSummary = options.ShouldReadThroughProxy<IndexStatisticsSummary>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexStatisticsSummary>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexStatisticsSummary.DeserializeIndexStatisticsSummary(item, options);
+                        array.Add(indexStatisticsSummary);
                     }
                     value = array;
                     continue;

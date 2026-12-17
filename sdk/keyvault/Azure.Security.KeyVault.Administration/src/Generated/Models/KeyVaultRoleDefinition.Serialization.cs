@@ -64,6 +64,18 @@ namespace Azure.Security.KeyVault.Administration
             return DeserializeKeyVaultRoleDefinition(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KeyVaultRoleDefinition"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KeyVaultRoleDefinition FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KeyVaultRoleDefinition>(AzureSecurityKeyVaultAdministrationContext.Default))
+            {
+                return ModelReaderWriter.Read<KeyVaultRoleDefinition>(response.Content, options, AzureSecurityKeyVaultAdministrationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKeyVaultRoleDefinition(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KeyVaultRoleDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -176,7 +188,7 @@ namespace Azure.Security.KeyVault.Administration
                     {
                         continue;
                     }
-                    properties = RoleDefinitionProperties.DeserializeRoleDefinitionProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<RoleDefinitionProperties>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<RoleDefinitionProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : RoleDefinitionProperties.DeserializeRoleDefinitionProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

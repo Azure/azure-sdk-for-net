@@ -141,7 +141,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("credential"u8))
                 {
-                    credential = BlobReferenceSasCredential.DeserializeBlobReferenceSasCredential(prop.Value, options);
+                    credential = options.ShouldReadThroughProxy<BlobReferenceSasCredential>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<BlobReferenceSasCredential>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : BlobReferenceSasCredential.DeserializeBlobReferenceSasCredential(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

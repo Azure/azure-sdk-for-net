@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeSkillVersionDeletionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="SkillVersionDeletionResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SkillVersionDeletionResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<SkillVersionDeletionResult>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SkillVersionDeletionResult>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSkillVersionDeletionResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SkillVersionDeletionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

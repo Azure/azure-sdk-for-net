@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Administration.Models
             return DeserializeSelectiveKeyRestoreDetailsInternal(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SelectiveKeyRestoreDetailsInternal"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SelectiveKeyRestoreDetailsInternal FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SelectiveKeyRestoreDetailsInternal>(AzureSecurityKeyVaultAdministrationContext.Default))
+            {
+                return ModelReaderWriter.Read<SelectiveKeyRestoreDetailsInternal>(response.Content, options, AzureSecurityKeyVaultAdministrationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSelectiveKeyRestoreDetailsInternal(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SelectiveKeyRestoreDetailsInternal>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -200,7 +212,7 @@ namespace Azure.Security.KeyVault.Administration.Models
                         error = null;
                         continue;
                     }
-                    error = KeyVaultServiceError.DeserializeKeyVaultServiceError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KeyVaultServiceError>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<KeyVaultServiceError>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : KeyVaultServiceError.DeserializeKeyVaultServiceError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobId"u8))

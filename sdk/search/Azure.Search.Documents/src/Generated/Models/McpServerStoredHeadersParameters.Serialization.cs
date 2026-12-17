@@ -131,7 +131,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    headers = McpServerHeaders.DeserializeMcpServerHeaders(prop.Value, options);
+                    headers = options.ShouldReadThroughProxy<McpServerHeaders>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerHeaders>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerHeaders.DeserializeMcpServerHeaders(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

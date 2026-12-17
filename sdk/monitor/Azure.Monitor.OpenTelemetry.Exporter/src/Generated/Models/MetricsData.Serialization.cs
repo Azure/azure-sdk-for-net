@@ -151,7 +151,8 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                     List<MetricDataPoint> array = new List<MetricDataPoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricDataPoint.DeserializeMetricDataPoint(item, options));
+                        MetricDataPoint metricDataPoint = options.ShouldReadThroughProxy<MetricDataPoint>(AzureMonitorOpenTelemetryExporterContext.Default) ? ModelReaderWriter.Read<MetricDataPoint>(item.GetUtf8Bytes(), options, AzureMonitorOpenTelemetryExporterContext.Default) : MetricDataPoint.DeserializeMetricDataPoint(item, options);
+                        array.Add(metricDataPoint);
                     }
                     metrics = array;
                     continue;

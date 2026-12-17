@@ -134,7 +134,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = DeviceTwinMetadata.DeserializeDeviceTwinMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<DeviceTwinMetadata>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceTwinMetadata>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceTwinMetadata.DeserializeDeviceTwinMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("version"u8))

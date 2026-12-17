@@ -146,7 +146,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 if (prop.NameEquals("summary"u8))
                 {
-                    summary = InsightSummary.DeserializeInsightSummary(prop.Value, options);
+                    summary = options.ShouldReadThroughProxy<InsightSummary>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightSummary.DeserializeInsightSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("clusters"u8))
@@ -154,7 +154,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<InsightCluster> array = new List<InsightCluster>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InsightCluster.DeserializeInsightCluster(item, options));
+                        InsightCluster insightCluster = options.ShouldReadThroughProxy<InsightCluster>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightCluster>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightCluster.DeserializeInsightCluster(item, options);
+                        array.Add(insightCluster);
                     }
                     clusters = array;
                     continue;
@@ -168,7 +169,8 @@ namespace Azure.AI.Projects.Evaluation
                     Dictionary<string, ChartCoordinate> dictionary = new Dictionary<string, ChartCoordinate>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ChartCoordinate.DeserializeChartCoordinate(prop0.Value, options));
+                        ChartCoordinate chartCoordinate = options.ShouldReadThroughProxy<ChartCoordinate>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ChartCoordinate>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ChartCoordinate.DeserializeChartCoordinate(prop0.Value, options);
+                        dictionary.Add(prop0.Name, chartCoordinate);
                     }
                     coordinates = dictionary;
                     continue;

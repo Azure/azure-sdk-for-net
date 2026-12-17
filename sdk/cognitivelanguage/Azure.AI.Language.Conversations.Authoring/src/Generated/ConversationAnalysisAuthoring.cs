@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public partial class ConversationAnalysisAuthoring
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -66,6 +68,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -119,6 +122,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetProjectsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -144,6 +148,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetProjectsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -161,6 +166,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetProjectsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -178,6 +184,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetProjectsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -204,6 +211,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedLanguagesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -231,6 +239,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedLanguagesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -250,6 +259,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedLanguagesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind.ToString(),
                 maxCount,
                 skip,
@@ -269,6 +279,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedLanguagesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind.ToString(),
                 maxCount,
                 skip,
@@ -295,6 +306,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetAssignedResourceDeploymentsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -320,6 +332,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetAssignedResourceDeploymentsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -337,6 +350,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetAssignedResourceDeploymentsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -354,6 +368,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetAssignedResourceDeploymentsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -381,6 +396,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedPrebuiltEntitiesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -410,6 +426,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -431,6 +448,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedPrebuiltEntitiesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -452,6 +470,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -480,6 +499,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetTrainingConfigVersionsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -507,6 +527,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetTrainingConfigVersionsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -526,6 +547,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetTrainingConfigVersionsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind.ToString(),
                 maxCount,
                 skip,
@@ -545,6 +567,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         {
             return new GetTrainingConfigVersionsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind.ToString(),
                 maxCount,
                 skip,
@@ -576,6 +599,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainedModelsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -607,6 +631,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainedModelsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -630,6 +655,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainedModelsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -653,6 +679,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainedModelsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -684,6 +711,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainingJobsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -715,6 +743,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainingJobsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -738,6 +767,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainingJobsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -761,6 +791,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetTrainingJobsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -792,6 +823,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentResourcesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -823,6 +855,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentResourcesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -846,6 +879,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentResourcesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -869,6 +903,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentResourcesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -900,6 +935,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -931,6 +967,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -954,6 +991,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -977,6 +1015,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetDeploymentsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1008,6 +1047,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetExportedModelsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1039,6 +1079,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetExportedModelsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1062,6 +1103,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetExportedModelsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1085,6 +1127,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
             return new GetExportedModelsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1096,25 +1139,25 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <summary> Initializes a new instance of ConversationAuthoringProject. </summary>
         public virtual ConversationAuthoringProject GetConversationAuthoringProjectClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringProject) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject;
+            return Volatile.Read(ref _cachedConversationAuthoringProject) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject;
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringDeployment. </summary>
         public virtual ConversationAuthoringDeployment GetConversationAuthoringDeploymentClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment;
+            return Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment;
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringExportedModel. </summary>
         public virtual ConversationAuthoringExportedModel GetConversationAuthoringExportedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel;
+            return Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel;
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringTrainedModel. </summary>
         public virtual ConversationAuthoringTrainedModel GetConversationAuthoringTrainedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel;
+            return Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel;
         }
     }
 }

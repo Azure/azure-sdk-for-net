@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.IoT.DeviceUpdate
     public partial class DeviceManagementClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://api.adu.microsoft.com/.default" };
         private readonly string _apiVersion;
         private readonly string _instanceId;
@@ -59,6 +61,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -104,7 +107,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDeviceClasses(string filter = default, RequestContext context = null)
         {
-            return new GetDeviceClassesCollectionResult(this, filter, context, "DeviceManagementClient.GetDeviceClasses");
+            return new GetDeviceClassesCollectionResult(this, _modelReaderWriterOptions, filter, context, "DeviceManagementClient.GetDeviceClasses");
         }
 
         /// <summary>
@@ -124,7 +127,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDeviceClassesAsync(string filter = default, RequestContext context = null)
         {
-            return new GetDeviceClassesAsyncCollectionResult(this, filter, context, "DeviceManagementClient.GetDeviceClasses");
+            return new GetDeviceClassesAsyncCollectionResult(this, _modelReaderWriterOptions, filter, context, "DeviceManagementClient.GetDeviceClasses");
         }
 
         /// <summary>
@@ -353,7 +356,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-            return new GetInstallableUpdatesForDeviceClassesCollectionResult(this, deviceClassId, context, "DeviceManagementClient.GetInstallableUpdatesForDeviceClasses");
+            return new GetInstallableUpdatesForDeviceClassesCollectionResult(this, _modelReaderWriterOptions, deviceClassId, context, "DeviceManagementClient.GetInstallableUpdatesForDeviceClasses");
         }
 
         /// <summary>
@@ -374,7 +377,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-            return new GetInstallableUpdatesForDeviceClassesAsyncCollectionResult(this, deviceClassId, context, "DeviceManagementClient.GetInstallableUpdatesForDeviceClasses");
+            return new GetInstallableUpdatesForDeviceClassesAsyncCollectionResult(this, _modelReaderWriterOptions, deviceClassId, context, "DeviceManagementClient.GetInstallableUpdatesForDeviceClasses");
         }
 
         /// <summary>
@@ -395,7 +398,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDevices(string filter = default, RequestContext context = null)
         {
-            return new GetDevicesCollectionResult(this, filter, context, "DeviceManagementClient.GetDevices");
+            return new GetDevicesCollectionResult(this, _modelReaderWriterOptions, filter, context, "DeviceManagementClient.GetDevices");
         }
 
         /// <summary>
@@ -416,7 +419,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDevicesAsync(string filter = default, RequestContext context = null)
         {
-            return new GetDevicesAsyncCollectionResult(this, filter, context, "DeviceManagementClient.GetDevices");
+            return new GetDevicesAsyncCollectionResult(this, _modelReaderWriterOptions, filter, context, "DeviceManagementClient.GetDevices");
         }
 
         /// <summary>
@@ -684,7 +687,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetGroups(string orderBy = default, RequestContext context = null)
         {
-            return new GetGroupsCollectionResult(this, orderBy, context, "DeviceManagementClient.GetGroups");
+            return new GetGroupsCollectionResult(this, _modelReaderWriterOptions, orderBy, context, "DeviceManagementClient.GetGroups");
         }
 
         /// <summary>
@@ -706,7 +709,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetGroupsAsync(string orderBy = default, RequestContext context = null)
         {
-            return new GetGroupsAsyncCollectionResult(this, orderBy, context, "DeviceManagementClient.GetGroups");
+            return new GetGroupsAsyncCollectionResult(this, _modelReaderWriterOptions, orderBy, context, "DeviceManagementClient.GetGroups");
         }
 
         /// <summary>
@@ -936,7 +939,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(groupId, nameof(groupId));
 
-            return new GetBestUpdatesForGroupsCollectionResult(this, groupId, context, "DeviceManagementClient.GetBestUpdatesForGroups");
+            return new GetBestUpdatesForGroupsCollectionResult(this, _modelReaderWriterOptions, groupId, context, "DeviceManagementClient.GetBestUpdatesForGroups");
         }
 
         /// <summary>
@@ -958,7 +961,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(groupId, nameof(groupId));
 
-            return new GetBestUpdatesForGroupsAsyncCollectionResult(this, groupId, context, "DeviceManagementClient.GetBestUpdatesForGroups");
+            return new GetBestUpdatesForGroupsAsyncCollectionResult(this, _modelReaderWriterOptions, groupId, context, "DeviceManagementClient.GetBestUpdatesForGroups");
         }
 
         /// <summary>
@@ -980,7 +983,13 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(groupId, nameof(groupId));
 
-            return new GetDeploymentsForGroupsCollectionResult(this, groupId, orderBy, context, "DeviceManagementClient.GetDeploymentsForGroups");
+            return new GetDeploymentsForGroupsCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                groupId,
+                orderBy,
+                context,
+                "DeviceManagementClient.GetDeploymentsForGroups");
         }
 
         /// <summary>
@@ -1002,7 +1011,13 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(groupId, nameof(groupId));
 
-            return new GetDeploymentsForGroupsAsyncCollectionResult(this, groupId, orderBy, context, "DeviceManagementClient.GetDeploymentsForGroups");
+            return new GetDeploymentsForGroupsAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                groupId,
+                orderBy,
+                context,
+                "DeviceManagementClient.GetDeploymentsForGroups");
         }
 
         /// <summary>
@@ -1308,7 +1323,13 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(groupId, nameof(groupId));
 
-            return new GetDeviceClassSubgroupsForGroupsCollectionResult(this, groupId, filter, context, "DeviceManagementClient.GetDeviceClassSubgroupsForGroups");
+            return new GetDeviceClassSubgroupsForGroupsCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                groupId,
+                filter,
+                context,
+                "DeviceManagementClient.GetDeviceClassSubgroupsForGroups");
         }
 
         /// <summary>
@@ -1336,7 +1357,13 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(groupId, nameof(groupId));
 
-            return new GetDeviceClassSubgroupsForGroupsAsyncCollectionResult(this, groupId, filter, context, "DeviceManagementClient.GetDeviceClassSubgroupsForGroups");
+            return new GetDeviceClassSubgroupsForGroupsAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                groupId,
+                filter,
+                context,
+                "DeviceManagementClient.GetDeviceClassSubgroupsForGroups");
         }
 
         /// <summary>
@@ -1658,6 +1685,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetDeploymentsForDeviceClassSubgroupsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 groupId,
                 deviceClassId,
                 orderBy,
@@ -1688,6 +1716,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetDeploymentsForDeviceClassSubgroupsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 groupId,
                 deviceClassId,
                 orderBy,
@@ -2086,6 +2115,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetDeviceStatesForDeviceClassSubgroupDeploymentsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 groupId,
                 deviceClassId,
                 deploymentId,
@@ -2123,6 +2153,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetDeviceStatesForDeviceClassSubgroupDeploymentsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 groupId,
                 deviceClassId,
                 deploymentId,
@@ -2226,7 +2257,13 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperationStatuses(string filter = default, int? top = default, RequestContext context = null)
         {
-            return new GetOperationStatusesCollectionResult(this, filter, top, context, "DeviceManagementClient.GetOperationStatuses");
+            return new GetOperationStatusesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                top,
+                context,
+                "DeviceManagementClient.GetOperationStatuses");
         }
 
         /// <summary>
@@ -2252,7 +2289,13 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationStatusesAsync(string filter = default, int? top = default, RequestContext context = null)
         {
-            return new GetOperationStatusesAsyncCollectionResult(this, filter, top, context, "DeviceManagementClient.GetOperationStatuses");
+            return new GetOperationStatusesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                top,
+                context,
+                "DeviceManagementClient.GetOperationStatuses");
         }
 
         /// <summary>
@@ -2400,7 +2443,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetLogCollections(RequestContext context = null)
         {
-            return new GetLogCollectionsCollectionResult(this, context, "DeviceManagementClient.GetLogCollections");
+            return new GetLogCollectionsCollectionResult(this, _modelReaderWriterOptions, context, "DeviceManagementClient.GetLogCollections");
         }
 
         /// <summary>
@@ -2416,7 +2459,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetLogCollectionsAsync(RequestContext context = null)
         {
-            return new GetLogCollectionsAsyncCollectionResult(this, context, "DeviceManagementClient.GetLogCollections");
+            return new GetLogCollectionsAsyncCollectionResult(this, _modelReaderWriterOptions, context, "DeviceManagementClient.GetLogCollections");
         }
 
         /// <summary>
@@ -2504,7 +2547,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(filter, nameof(filter));
 
-            return new GetHealthOfDevicesCollectionResult(this, filter, context, "DeviceManagementClient.GetHealthOfDevices");
+            return new GetHealthOfDevicesCollectionResult(this, _modelReaderWriterOptions, filter, context, "DeviceManagementClient.GetHealthOfDevices");
         }
 
         /// <summary>
@@ -2528,7 +2571,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(filter, nameof(filter));
 
-            return new GetHealthOfDevicesAsyncCollectionResult(this, filter, context, "DeviceManagementClient.GetHealthOfDevices");
+            return new GetHealthOfDevicesAsyncCollectionResult(this, _modelReaderWriterOptions, filter, context, "DeviceManagementClient.GetHealthOfDevices");
         }
     }
 }

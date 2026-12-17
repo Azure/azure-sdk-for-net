@@ -194,7 +194,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = MosaicMetadata.DeserializeMosaicMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<MosaicMetadata>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<MosaicMetadata>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : MosaicMetadata.DeserializeMosaicMetadata(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

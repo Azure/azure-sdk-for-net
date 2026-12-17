@@ -71,6 +71,13 @@ namespace Azure.AI.Language.Conversations.Authoring
             return RequestContent.Create(conversationAuthoringCreateDeploymentDetails, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringCreateDeploymentDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -162,7 +169,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringDeploymentResource> array = new List<ConversationAuthoringDeploymentResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringDeploymentResource.DeserializeConversationAuthoringDeploymentResource(item, options));
+                        ConversationAuthoringDeploymentResource conversationAuthoringDeploymentResource = options.ShouldReadThroughProxy<ConversationAuthoringDeploymentResource>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringDeploymentResource>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringDeploymentResource.DeserializeConversationAuthoringDeploymentResource(item, options);
+                        array.Add(conversationAuthoringDeploymentResource);
                     }
                     assignedResources = array;
                     continue;

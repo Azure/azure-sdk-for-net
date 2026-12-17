@@ -151,12 +151,12 @@ namespace Azure.Health.Deidentification
                 }
                 if (prop.NameEquals("offset"u8))
                 {
-                    offset = StringIndex.DeserializeStringIndex(prop.Value, options);
+                    offset = options.ShouldReadThroughProxy<StringIndex>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<StringIndex>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : StringIndex.DeserializeStringIndex(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("length"u8))
                 {
-                    length = StringIndex.DeserializeStringIndex(prop.Value, options);
+                    length = options.ShouldReadThroughProxy<StringIndex>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<StringIndex>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : StringIndex.DeserializeStringIndex(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("text"u8))

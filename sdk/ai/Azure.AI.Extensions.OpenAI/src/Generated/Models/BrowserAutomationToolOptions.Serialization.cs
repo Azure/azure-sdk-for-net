@@ -125,7 +125,7 @@ namespace Azure.AI.Extensions.OpenAI
             {
                 if (prop.NameEquals("connection"u8))
                 {
-                    connection = BrowserAutomationToolConnectionOptions.DeserializeBrowserAutomationToolConnectionOptions(prop.Value, options);
+                    connection = options.ShouldReadThroughProxy<BrowserAutomationToolConnectionOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<BrowserAutomationToolConnectionOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : BrowserAutomationToolConnectionOptions.DeserializeBrowserAutomationToolConnectionOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

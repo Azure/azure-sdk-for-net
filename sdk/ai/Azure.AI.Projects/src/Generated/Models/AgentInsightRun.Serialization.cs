@@ -61,6 +61,19 @@ namespace Azure.AI.Projects
             return DeserializeAgentInsightRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentInsightRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentInsightRun FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentInsightRun>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentInsightRun>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentInsightRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentInsightRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -225,7 +238,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    inputs = AgentInsightRunCreate.DeserializeAgentInsightRunCreate(prop.Value, options);
+                    inputs = options.ShouldReadThroughProxy<AgentInsightRunCreate>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightRunCreate>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightRunCreate.DeserializeAgentInsightRunCreate(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
@@ -234,7 +247,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    result = AgentInsightRunResult.DeserializeAgentInsightRunResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<AgentInsightRunResult>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightRunResult>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightRunResult.DeserializeAgentInsightRunResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -248,7 +261,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    error = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("monitor_id"u8))

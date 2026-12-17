@@ -136,7 +136,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = AnalyzeTextError.DeserializeAnalyzeTextError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<AnalyzeTextError>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<AnalyzeTextError>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : AnalyzeTextError.DeserializeAnalyzeTextError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -63,6 +63,18 @@ namespace Azure.Storage.Files.DataLake.Models
             return DeserializeFileSystemList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="FileSystemList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static FileSystemList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<FileSystemList>(AzureStorageFilesDataLakeContext.Default))
+            {
+                return ModelReaderWriter.Read<FileSystemList>(response.Content, options, AzureStorageFilesDataLakeContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeFileSystemList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<FileSystemList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Storage.Files.DataLake.Models
                     List<FileSystemItem> array = new List<FileSystemItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FileSystemItem.DeserializeFileSystemItem(item, options));
+                        FileSystemItem fileSystemItem = options.ShouldReadThroughProxy<FileSystemItem>(AzureStorageFilesDataLakeContext.Default) ? ModelReaderWriter.Read<FileSystemItem>(item.GetUtf8Bytes(), options, AzureStorageFilesDataLakeContext.Default) : FileSystemItem.DeserializeFileSystemItem(item, options);
+                        array.Add(fileSystemItem);
                     }
                     filesystems = array;
                     continue;

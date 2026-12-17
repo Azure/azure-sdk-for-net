@@ -146,7 +146,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    hydrateDocuments = KnowledgeSourceGraphHydrateDocumentsParams.DeserializeKnowledgeSourceGraphHydrateDocumentsParams(prop.Value, options);
+                    hydrateDocuments = options.ShouldReadThroughProxy<KnowledgeSourceGraphHydrateDocumentsParams>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphHydrateDocumentsParams>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphHydrateDocumentsParams.DeserializeKnowledgeSourceGraphHydrateDocumentsParams(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

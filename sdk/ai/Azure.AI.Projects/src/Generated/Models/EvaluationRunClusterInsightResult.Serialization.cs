@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("clusterInsight"u8))
                 {
-                    clusterInsight = ClusterInsightResult.DeserializeClusterInsightResult(prop.Value, options);
+                    clusterInsight = options.ShouldReadThroughProxy<ClusterInsightResult>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ClusterInsightResult>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ClusterInsightResult.DeserializeClusterInsightResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

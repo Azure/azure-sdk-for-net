@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeThreadRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ThreadRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ThreadRun FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ThreadRun>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<ThreadRun>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeThreadRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ThreadRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -420,7 +432,7 @@ namespace Azure.AI.Agents.Persistent
                         requiredAction = null;
                         continue;
                     }
-                    requiredAction = RequiredAction.DeserializeRequiredAction(prop.Value, options);
+                    requiredAction = options.ShouldReadThroughProxy<RequiredAction>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RequiredAction>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RequiredAction.DeserializeRequiredAction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("last_error"u8))
@@ -430,7 +442,7 @@ namespace Azure.AI.Agents.Persistent
                         lastError = null;
                         continue;
                     }
-                    lastError = RunError.DeserializeRunError(prop.Value, options);
+                    lastError = options.ShouldReadThroughProxy<RunError>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunError>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunError.DeserializeRunError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model"u8))
@@ -448,7 +460,8 @@ namespace Azure.AI.Agents.Persistent
                     List<ToolDefinition> array = new List<ToolDefinition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolDefinition.DeserializeToolDefinition(item, options));
+                        ToolDefinition toolDefinition = options.ShouldReadThroughProxy<ToolDefinition>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolDefinition>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolDefinition.DeserializeToolDefinition(item, options);
+                        array.Add(toolDefinition);
                     }
                     tools = array;
                     continue;
@@ -490,7 +503,7 @@ namespace Azure.AI.Agents.Persistent
                         incompleteDetails = null;
                         continue;
                     }
-                    incompleteDetails = IncompleteRunDetails.DeserializeIncompleteRunDetails(prop.Value, options);
+                    incompleteDetails = options.ShouldReadThroughProxy<IncompleteRunDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<IncompleteRunDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : IncompleteRunDetails.DeserializeIncompleteRunDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("usage"u8))
@@ -500,7 +513,7 @@ namespace Azure.AI.Agents.Persistent
                         usage = null;
                         continue;
                     }
-                    usage = RunCompletionUsage.DeserializeRunCompletionUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<RunCompletionUsage>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunCompletionUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunCompletionUsage.DeserializeRunCompletionUsage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("temperature"u8))
@@ -552,7 +565,7 @@ namespace Azure.AI.Agents.Persistent
                         truncationStrategy = null;
                         continue;
                     }
-                    truncationStrategy = Truncation.DeserializeTruncation(prop.Value, options);
+                    truncationStrategy = options.ShouldReadThroughProxy<Truncation>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<Truncation>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : Truncation.DeserializeTruncation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tool_choice"u8))
@@ -605,7 +618,7 @@ namespace Azure.AI.Agents.Persistent
                         toolResources = null;
                         continue;
                     }
-                    toolResources = ToolResources.DeserializeToolResources(prop.Value, options);
+                    toolResources = options.ShouldReadThroughProxy<ToolResources>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolResources>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolResources.DeserializeToolResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parallel_tool_calls"u8))

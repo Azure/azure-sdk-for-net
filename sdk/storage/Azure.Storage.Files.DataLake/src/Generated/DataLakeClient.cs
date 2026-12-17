@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -16,6 +17,7 @@ namespace Azure.Storage.Files.DataLake
     internal partial class DataLakeClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://storage.azure.com/.default" };
         private readonly string _version;
         private PathRestClient _cachedPathRestClient;
@@ -51,19 +53,25 @@ namespace Azure.Storage.Files.DataLake
         /// <param name="resource"></param>
         public virtual FileSystemRestClient GetFileSystemRestClient(FileSystemResourceType resource)
         {
-            return new FileSystemRestClient(ClientDiagnostics, Pipeline, _endpoint, _version, resource);
+            return new FileSystemRestClient(
+                ClientDiagnostics,
+                Pipeline,
+                _modelReaderWriterOptions,
+                _endpoint,
+                _version,
+                resource);
         }
 
         /// <summary> Initializes a new instance of PathRestClient. </summary>
         public virtual PathRestClient GetPathRestClient()
         {
-            return Volatile.Read(ref _cachedPathRestClient) ?? Interlocked.CompareExchange(ref _cachedPathRestClient, new PathRestClient(ClientDiagnostics, Pipeline, _endpoint, _version), null) ?? _cachedPathRestClient;
+            return Volatile.Read(ref _cachedPathRestClient) ?? Interlocked.CompareExchange(ref _cachedPathRestClient, new PathRestClient(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _version), null) ?? _cachedPathRestClient;
         }
 
         /// <summary> Initializes a new instance of ServiceRestClient. </summary>
         public virtual ServiceRestClient GetServiceRestClient()
         {
-            return Volatile.Read(ref _cachedServiceRestClient) ?? Interlocked.CompareExchange(ref _cachedServiceRestClient, new ServiceRestClient(ClientDiagnostics, Pipeline, _endpoint, _version), null) ?? _cachedServiceRestClient;
+            return Volatile.Read(ref _cachedServiceRestClient) ?? Interlocked.CompareExchange(ref _cachedServiceRestClient, new ServiceRestClient(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _version), null) ?? _cachedServiceRestClient;
         }
     }
 }

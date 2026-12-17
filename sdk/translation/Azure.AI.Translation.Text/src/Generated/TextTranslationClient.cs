@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.Translation.Text
     public partial class TextTranslationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -47,6 +49,7 @@ namespace Azure.AI.Translation.Text
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -184,7 +187,7 @@ namespace Azure.AI.Translation.Text
         public virtual Response<GetSupportedLanguagesResult> GetSupportedLanguages(string clientTraceId = default, string scope = default, string acceptLanguage = default, ETag? ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
             Response result = GetSupportedLanguages(clientTraceId, scope, acceptLanguage, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((GetSupportedLanguagesResult)result, result);
+            return Response.FromValue(GetSupportedLanguagesResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the set of languages currently supported by other operations of the Translator. </summary>
@@ -213,7 +216,7 @@ namespace Azure.AI.Translation.Text
         public virtual async Task<Response<GetSupportedLanguagesResult>> GetSupportedLanguagesAsync(string clientTraceId = default, string scope = default, string acceptLanguage = default, ETag? ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetSupportedLanguagesAsync(clientTraceId, scope, acceptLanguage, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GetSupportedLanguagesResult)result, result);
+            return Response.FromValue(GetSupportedLanguagesResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

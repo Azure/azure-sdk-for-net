@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Analytics.Purview.DataMap
     public partial class DataMapGlossary
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DataMapGlossary for mocking. </summary>
@@ -30,13 +32,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of DataMapGlossary. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DataMapGlossary(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal DataMapGlossary(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -134,7 +138,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossary.DeserializeAtlasGlossary(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossary atlasGlossary = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossary>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossary>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossary.DeserializeAtlasGlossary(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossary);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossary>)value, result);
         }
@@ -159,7 +164,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossary.DeserializeAtlasGlossary(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossary atlasGlossary = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossary>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossary>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossary.DeserializeAtlasGlossary(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossary);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossary>)value, result);
         }
@@ -235,8 +241,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = Create(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a glossary. </summary>
@@ -248,8 +254,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = await CreateAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -323,14 +329,15 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = CreateCategories(content, cancellationToken.ToRequestContext());
             List<AtlasGlossaryCategory> value = new List<AtlasGlossaryCategory>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryCategory atlasGlossaryCategory = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryCategory>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryCategory>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryCategory);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
         }
@@ -344,14 +351,15 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = await CreateCategoriesAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossaryCategory> value = new List<AtlasGlossaryCategory>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryCategory atlasGlossaryCategory = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryCategory>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryCategory>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryCategory);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
         }
@@ -427,8 +435,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateCategory(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = CreateCategory(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a glossary category. </summary>
@@ -440,8 +448,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateCategoryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = await CreateCategoryAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -519,7 +527,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
             Response result = GetCategory(categoryId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get specific glossary category by its GUID. </summary>
@@ -533,7 +541,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
 
             Response result = await GetCategoryAsync(categoryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -616,8 +624,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateCategory(categoryId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = UpdateCategory(categoryId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update the given glossary category by its GUID. </summary>
@@ -632,8 +640,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateCategoryAsync(categoryId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            Response result = await UpdateCategoryAsync(categoryId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -814,9 +822,9 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             Response result = PartialUpdateCategory(categoryId, content, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -837,9 +845,9 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(categoryId, nameof(categoryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             Response result = await PartialUpdateCategoryAsync(categoryId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryCategory)result, result);
+            return Response.FromValue(AtlasGlossaryCategory.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1047,7 +1055,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedTermHeader atlasRelatedTermHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedTermHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedTermHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedTermHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
         }
@@ -1071,7 +1080,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedTermHeader atlasRelatedTermHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedTermHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedTermHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedTermHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
         }
@@ -1150,8 +1160,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateTerm(body, includeTermHierarchy, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = CreateTerm(body.ToRequestContent(_modelReaderWriterOptions), includeTermHierarchy, cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a glossary term. </summary>
@@ -1164,8 +1174,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateTermAsync(body, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = await CreateTermAsync(body.ToRequestContent(_modelReaderWriterOptions), includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1243,7 +1253,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
             Response result = GetTerm(termId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a specific glossary term by its GUID. . </summary>
@@ -1257,7 +1267,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
 
             Response result = await GetTermAsync(termId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1343,8 +1353,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateTerm(termId, body, includeTermHierarchy, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = UpdateTerm(termId, body.ToRequestContent(_modelReaderWriterOptions), includeTermHierarchy, cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update the given glossary term by its GUID. </summary>
@@ -1360,8 +1370,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateTermAsync(termId, body, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            Response result = await UpdateTermAsync(termId, body.ToRequestContent(_modelReaderWriterOptions), includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1545,9 +1555,9 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             Response result = PartialUpdateTerm(termId, content, includeTermHierarchy, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1569,9 +1579,9 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             Response result = await PartialUpdateTermAsync(termId, content, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryTerm)result, result);
+            return Response.FromValue(AtlasGlossaryTerm.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1648,14 +1658,15 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = CreateTerms(content, includeTermHierarchy, cancellationToken.ToRequestContext());
             List<AtlasGlossaryTerm> value = new List<AtlasGlossaryTerm>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryTerm atlasGlossaryTerm = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryTerm>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryTerm>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryTerm);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
         }
@@ -1670,14 +1681,15 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = await CreateTermsAsync(content, includeTermHierarchy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasGlossaryTerm> value = new List<AtlasGlossaryTerm>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryTerm atlasGlossaryTerm = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryTerm>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryTerm>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryTerm);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
         }
@@ -1776,7 +1788,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedObjectId.DeserializeAtlasRelatedObjectId(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedObjectId atlasRelatedObjectId = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedObjectId>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedObjectId>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedObjectId.DeserializeAtlasRelatedObjectId(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedObjectId);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedObjectId>)value, result);
         }
@@ -1803,7 +1816,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedObjectId.DeserializeAtlasRelatedObjectId(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedObjectId atlasRelatedObjectId = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedObjectId>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedObjectId>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedObjectId.DeserializeAtlasRelatedObjectId(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedObjectId);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedObjectId>)value, result);
         }
@@ -1902,7 +1916,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return AssignTermToEntities(termId, content, cancellationToken.ToRequestContext());
         }
 
@@ -1924,7 +1938,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await AssignTermToEntitiesAsync(termId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -2008,7 +2022,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return DeleteTermAssignmentFromEntities(termId, content, cancellationToken.ToRequestContext());
         }
 
@@ -2024,7 +2038,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(termId, nameof(termId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await DeleteTermAssignmentFromEntitiesAsync(termId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -2219,7 +2233,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
             Response result = GetGlossary(glossaryId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a specific Glossary by its GUID. </summary>
@@ -2233,7 +2247,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
             Response result = await GetGlossaryAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2319,8 +2333,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Update(glossaryId, body, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = Update(glossaryId, body.ToRequestContent(_modelReaderWriterOptions), ignoreTermsAndCategories, cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update the given glossary. </summary>
@@ -2336,8 +2350,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAsync(glossaryId, body, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            Response result = await UpdateAsync(glossaryId, body.ToRequestContent(_modelReaderWriterOptions), ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2532,7 +2546,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryCategory atlasGlossaryCategory = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryCategory>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryCategory>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryCategory);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
         }
@@ -2559,7 +2574,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryCategory atlasGlossaryCategory = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryCategory>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryCategory>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryCategory.DeserializeAtlasGlossaryCategory(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryCategory);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryCategory>)value, result);
         }
@@ -2658,7 +2674,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedCategoryHeader atlasRelatedCategoryHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedCategoryHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedCategoryHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedCategoryHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedCategoryHeader>)value, result);
         }
@@ -2685,7 +2702,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedCategoryHeader atlasRelatedCategoryHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedCategoryHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedCategoryHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedCategoryHeader.DeserializeAtlasRelatedCategoryHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedCategoryHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedCategoryHeader>)value, result);
         }
@@ -2779,7 +2797,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
             Response result = GetDetailed(glossaryId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossaryExtInfo)result, result);
+            return Response.FromValue(AtlasGlossaryExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2799,7 +2817,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
 
             Response result = await GetDetailedAsync(glossaryId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossaryExtInfo)result, result);
+            return Response.FromValue(AtlasGlossaryExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2905,9 +2923,9 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             Response result = PartialUpdate(glossaryId, content, ignoreTermsAndCategories, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasGlossary)result, result);
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2933,9 +2951,9 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(glossaryId, nameof(glossaryId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             Response result = await PartialUpdateAsync(glossaryId, content, ignoreTermsAndCategories, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasGlossary)result, result);
+            return Response.FromValue(AtlasGlossary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3032,7 +3050,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryTerm atlasGlossaryTerm = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryTerm>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryTerm>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryTerm);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
         }
@@ -3059,7 +3078,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, ModelSerializationExtensions.WireOptions));
+                AtlasGlossaryTerm atlasGlossaryTerm = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasGlossaryTerm>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasGlossaryTerm>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasGlossaryTerm.DeserializeAtlasGlossaryTerm(item, _modelReaderWriterOptions);
+                value.Add(atlasGlossaryTerm);
             }
             return Response.FromValue((IReadOnlyList<AtlasGlossaryTerm>)value, result);
         }
@@ -3158,7 +3178,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedTermHeader atlasRelatedTermHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedTermHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedTermHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedTermHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
         }
@@ -3185,7 +3206,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasRelatedTermHeader atlasRelatedTermHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasRelatedTermHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelatedTermHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelatedTermHeader.DeserializeAtlasRelatedTermHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasRelatedTermHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasRelatedTermHeader>)value, result);
         }

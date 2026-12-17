@@ -90,6 +90,23 @@ namespace Azure.Storage.Files.DataLake.Models
             return DeserializeListBlobsHierarchySegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListBlobsHierarchySegmentResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListBlobsHierarchySegmentResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListBlobsHierarchySegmentResult>(AzureStorageFilesDataLakeContext.Default))
+            {
+                return ModelReaderWriter.Read<ListBlobsHierarchySegmentResult>(response.Content, options, AzureStorageFilesDataLakeContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListBlobsHierarchySegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -217,7 +234,7 @@ namespace Azure.Storage.Files.DataLake.Models
                 }
                 if (localName == "Blobs")
                 {
-                    segment = BlobHierarchyListSegment.DeserializeBlobHierarchyListSegment(child, options);
+                    segment = options.ShouldReadThroughProxy<BlobHierarchyListSegment>(AzureStorageFilesDataLakeContext.Default) ? ModelReaderWriter.Read<BlobHierarchyListSegment>(child.GetUtf8Bytes(), options, AzureStorageFilesDataLakeContext.Default) : BlobHierarchyListSegment.DeserializeBlobHierarchyListSegment(child, options);
                     continue;
                 }
                 if (localName == "NextMarker")

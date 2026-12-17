@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Communication.JobRouter
     public partial class JobRouterClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://communication.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -49,6 +51,7 @@ namespace Azure.Communication.JobRouter
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -219,7 +222,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetJob(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterJob)result, result);
+            return Response.FromValue(RouterJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing job by Id. </summary>
@@ -233,7 +236,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetJobAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterJob)result, result);
+            return Response.FromValue(RouterJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -333,8 +336,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ReclassifyJobResult> ReclassifyJob(string jobId, ReclassifyJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = ReclassifyJob(jobId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReclassifyJobResult)result, result);
+            Response result = ReclassifyJob(jobId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ReclassifyJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Reclassify a job. </summary>
@@ -344,8 +347,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ReclassifyJobResult>> ReclassifyJobAsync(string jobId, ReclassifyJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await ReclassifyJobAsync(jobId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReclassifyJobResult)result, result);
+            Response result = await ReclassifyJobAsync(jobId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ReclassifyJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Submits request to cancel an existing job by Id while supplying free-form cancellation reason. </summary>
@@ -355,8 +358,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CancelJobResult> CancelJob(string jobId, CancelJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = CancelJob(jobId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((CancelJobResult)result, result);
+            Response result = CancelJob(jobId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CancelJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Submits request to cancel an existing job by Id while supplying free-form cancellation reason. </summary>
@@ -366,8 +369,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CancelJobResult>> CancelJobAsync(string jobId, CancelJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CancelJobAsync(jobId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CancelJobResult)result, result);
+            Response result = await CancelJobAsync(jobId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CancelJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Completes an assigned job. </summary>
@@ -378,8 +381,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CompleteJobResult> CompleteJob(string jobId, string assignmentId, CompleteJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = CompleteJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((CompleteJobResult)result, result);
+            Response result = CompleteJob(jobId, assignmentId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CompleteJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Completes an assigned job. </summary>
@@ -390,8 +393,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CompleteJobResult>> CompleteJobAsync(string jobId, string assignmentId, CompleteJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CompleteJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CompleteJobResult)result, result);
+            Response result = await CompleteJobAsync(jobId, assignmentId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CompleteJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Closes a completed job. </summary>
@@ -402,8 +405,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<CloseJobResult> CloseJob(string jobId, string assignmentId, CloseJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = CloseJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((CloseJobResult)result, result);
+            Response result = CloseJob(jobId, assignmentId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CloseJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Closes a completed job. </summary>
@@ -414,8 +417,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<CloseJobResult>> CloseJobAsync(string jobId, string assignmentId, CloseJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CloseJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CloseJobResult)result, result);
+            Response result = await CloseJobAsync(jobId, assignmentId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CloseJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -440,6 +443,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetJobsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 status,
                 queueId,
@@ -473,6 +477,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetJobsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 status,
                 queueId,
@@ -498,6 +503,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetJobsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 status?.ToString(),
                 queueId,
@@ -523,6 +529,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetJobsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 status?.ToString(),
                 queueId,
@@ -609,7 +616,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetQueuePosition(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterJobPositionDetails)result, result);
+            return Response.FromValue(RouterJobPositionDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a job's position details. </summary>
@@ -623,7 +630,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetQueuePositionAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterJobPositionDetails)result, result);
+            return Response.FromValue(RouterJobPositionDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Unassign a job. </summary>
@@ -634,8 +641,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<UnassignJobResult> UnassignJob(string jobId, string assignmentId, UnassignJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = UnassignJob(jobId, assignmentId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnassignJobResult)result, result);
+            Response result = UnassignJob(jobId, assignmentId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UnassignJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Unassign a job. </summary>
@@ -646,8 +653,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<UnassignJobResult>> UnassignJobAsync(string jobId, string assignmentId, UnassignJobOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await UnassignJobAsync(jobId, assignmentId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnassignJobResult)result, result);
+            Response result = await UnassignJobAsync(jobId, assignmentId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UnassignJobResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -731,7 +738,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(offerId, nameof(offerId));
 
             Response result = AcceptJobOffer(workerId, offerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AcceptJobOfferResult)result, result);
+            return Response.FromValue(AcceptJobOfferResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Accepts an offer to work on a job and returns a 409/Conflict if another agent accepted the job already. </summary>
@@ -747,7 +754,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(offerId, nameof(offerId));
 
             Response result = await AcceptJobOfferAsync(workerId, offerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AcceptJobOfferResult)result, result);
+            return Response.FromValue(AcceptJobOfferResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Declines an offer to work on a job. </summary>
@@ -758,8 +765,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<DeclineJobOfferResult> DeclineJobOffer(string workerId, string offerId, DeclineJobOfferOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = DeclineJobOffer(workerId, offerId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeclineJobOfferResult)result, result);
+            Response result = DeclineJobOffer(workerId, offerId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DeclineJobOfferResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Declines an offer to work on a job. </summary>
@@ -770,8 +777,8 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<DeclineJobOfferResult>> DeclineJobOfferAsync(string workerId, string offerId, DeclineJobOfferOptions options = default, CancellationToken cancellationToken = default)
         {
-            Response result = await DeclineJobOfferAsync(workerId, offerId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeclineJobOfferResult)result, result);
+            Response result = await DeclineJobOfferAsync(workerId, offerId, options?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DeclineJobOfferResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -849,7 +856,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
             Response result = GetQueueStatistics(queueId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterQueueStatistics)result, result);
+            return Response.FromValue(RouterQueueStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a queue's statistics. </summary>
@@ -863,7 +870,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
             Response result = await GetQueueStatisticsAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterQueueStatistics)result, result);
+            return Response.FromValue(RouterQueueStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1019,7 +1026,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
             Response result = GetWorker(workerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterWorker)result, result);
+            return Response.FromValue(RouterWorker.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing worker by Id. </summary>
@@ -1033,7 +1040,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(workerId, nameof(workerId));
 
             Response result = await GetWorkerAsync(workerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterWorker)result, result);
+            return Response.FromValue(RouterWorker.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1146,6 +1153,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetWorkersCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 state,
                 channelId,
@@ -1175,6 +1183,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetWorkersAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 state,
                 channelId,
@@ -1196,6 +1205,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetWorkersCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 state?.ToString(),
                 channelId,
@@ -1217,6 +1227,7 @@ namespace Azure.Communication.JobRouter
         {
             return new GetWorkersAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxpagesize,
                 state?.ToString(),
                 channelId,

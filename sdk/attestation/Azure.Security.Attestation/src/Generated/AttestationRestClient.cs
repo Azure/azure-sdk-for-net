@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Security.Attestation
     internal partial class AttestationRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AttestationRestClient for mocking. </summary>
@@ -27,13 +29,15 @@ namespace Azure.Security.Attestation
         /// <summary> Initializes a new instance of AttestationRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AttestationRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AttestationRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -132,8 +136,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = AttestOpenEnclave(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = AttestOpenEnclave(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -167,8 +171,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = await AttestOpenEnclaveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await AttestOpenEnclaveAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -260,8 +264,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = AttestSgxEnclave(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = AttestSgxEnclave(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -295,8 +299,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = await AttestSgxEnclaveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await AttestSgxEnclaveAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -370,8 +374,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<SealedAttestationResult> AttestAzureGuest(string attestationInfo = default, CancellationToken cancellationToken = default)
         {
             AttestAzureGuestContent spreadModel = new AttestAzureGuestContent(attestationInfo, default);
-            Response result = AttestAzureGuest(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((SealedAttestationResult)result, result);
+            Response result = AttestAzureGuest(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SealedAttestationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -387,8 +391,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<SealedAttestationResult>> AttestAzureGuestAsync(string attestationInfo = default, CancellationToken cancellationToken = default)
         {
             AttestAzureGuestContent spreadModel = new AttestAzureGuestContent(attestationInfo, default);
-            Response result = await AttestAzureGuestAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SealedAttestationResult)result, result);
+            Response result = await AttestAzureGuestAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SealedAttestationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -462,8 +466,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<TpmAttestationResponse> AttestTpm(BinaryData data = default, CancellationToken cancellationToken = default)
         {
             AttestTpmContent spreadModel = new AttestTpmContent(data, default);
-            Response result = AttestTpm(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((TpmAttestationResponse)result, result);
+            Response result = AttestTpm(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(TpmAttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -477,8 +481,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<TpmAttestationResponse>> AttestTpmAsync(BinaryData data = default, CancellationToken cancellationToken = default)
         {
             AttestTpmContent spreadModel = new AttestTpmContent(data, default);
-            Response result = await AttestTpmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TpmAttestationResponse)result, result);
+            Response result = await AttestTpmAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TpmAttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -571,8 +575,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = AttestSevSnpVm(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = AttestSevSnpVm(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -607,8 +611,8 @@ namespace Azure.Security.Attestation
                 draftPolicyForAttestation,
                 nonce,
                 default);
-            Response result = await AttestSevSnpVmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await AttestSevSnpVmAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -689,8 +693,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<AttestationResponse> AttestTdxVm(BinaryData quote = default, RuntimeData runtimeData = default, InitTimeData initTimeData = default, string nonce = default, CancellationToken cancellationToken = default)
         {
             AttestTdxVmContent spreadModel = new AttestTdxVmContent(quote, runtimeData, initTimeData, nonce, default);
-            Response result = AttestTdxVm(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = AttestTdxVm(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -713,8 +717,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<AttestationResponse>> AttestTdxVmAsync(BinaryData quote = default, RuntimeData runtimeData = default, InitTimeData initTimeData = default, string nonce = default, CancellationToken cancellationToken = default)
         {
             AttestTdxVmContent spreadModel = new AttestTdxVmContent(quote, runtimeData, initTimeData, nonce, default);
-            Response result = await AttestTdxVmAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationResponse)result, result);
+            Response result = await AttestTdxVmAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AttestationResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

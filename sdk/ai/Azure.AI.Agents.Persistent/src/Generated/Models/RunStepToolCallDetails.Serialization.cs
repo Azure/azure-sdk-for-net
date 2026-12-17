@@ -128,7 +128,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RunStepToolCall> array = new List<RunStepToolCall>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepToolCall.DeserializeRunStepToolCall(item, options));
+                        RunStepToolCall runStepToolCall = options.ShouldReadThroughProxy<RunStepToolCall>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepToolCall>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepToolCall.DeserializeRunStepToolCall(item, options);
+                        array.Add(runStepToolCall);
                     }
                     toolCalls = array;
                     continue;

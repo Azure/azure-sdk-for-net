@@ -130,7 +130,7 @@ namespace Azure.Storage.Queues.Models
                 }
                 if (localName == "AccessPolicy")
                 {
-                    accessPolicy = QueueAccessPolicy.DeserializeQueueAccessPolicy(child, options);
+                    accessPolicy = options.ShouldReadThroughProxy<QueueAccessPolicy>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueAccessPolicy>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueAccessPolicy.DeserializeQueueAccessPolicy(child, options);
                     continue;
                 }
             }

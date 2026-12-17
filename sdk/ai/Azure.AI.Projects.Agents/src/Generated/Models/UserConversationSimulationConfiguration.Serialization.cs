@@ -178,7 +178,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audioEffects = UserConversationSimulationAudioEffectsConfiguration.DeserializeUserConversationSimulationAudioEffectsConfiguration(prop.Value, options);
+                    audioEffects = options.ShouldReadThroughProxy<UserConversationSimulationAudioEffectsConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationAudioEffectsConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : UserConversationSimulationAudioEffectsConfiguration.DeserializeUserConversationSimulationAudioEffectsConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("user_behavior"u8))
@@ -187,7 +187,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    userBehavior = UserConversationSimulationUserBehaviorConfiguration.DeserializeUserConversationSimulationUserBehaviorConfiguration(prop.Value, options);
+                    userBehavior = options.ShouldReadThroughProxy<UserConversationSimulationUserBehaviorConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationUserBehaviorConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : UserConversationSimulationUserBehaviorConfiguration.DeserializeUserConversationSimulationUserBehaviorConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Evaluation
     public partial class EvaluatorGenerationJobs
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of EvaluatorGenerationJobs for mocking. </summary>
@@ -26,13 +27,15 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Initializes a new instance of EvaluatorGenerationJobs. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal EvaluatorGenerationJobs(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal EvaluatorGenerationJobs(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -114,8 +117,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            OperationResult result = Create(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions());
-            return result;
+            OperationResult result = Create(waitUntilCompleted, job.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(EvaluatorGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -132,8 +135,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            OperationResult result = await CreateAsync(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return result;
+            OperationResult result = await CreateAsync(waitUntilCompleted, job.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(EvaluatorGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -211,7 +214,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = Get(jobId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluatorGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets the details of an evaluator generation job by its ID. </summary>
@@ -225,7 +228,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = await GetAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluatorGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -303,7 +306,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = Cancel(jobId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluatorGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Cancels an evaluator generation job by its ID. </summary>
@@ -317,7 +320,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = await CancelAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluatorGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

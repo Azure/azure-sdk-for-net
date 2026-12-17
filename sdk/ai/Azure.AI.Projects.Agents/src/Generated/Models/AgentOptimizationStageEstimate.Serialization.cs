@@ -139,7 +139,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agent = AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
+                    agent = options.ShouldReadThroughProxy<AgentOptimizationEstimateBand>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEstimateBand>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evaluation"u8))
@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    evaluation = AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
+                    evaluation = options.ShouldReadThroughProxy<AgentOptimizationEstimateBand>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEstimateBand>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("optimization"u8))
@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    optimization = AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
+                    optimization = options.ShouldReadThroughProxy<AgentOptimizationEstimateBand>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEstimateBand>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

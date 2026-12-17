@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("openapi"u8))
                 {
-                    openapi = OpenApiFunctionDefinition.DeserializeOpenApiFunctionDefinition(prop.Value, options);
+                    openapi = options.ShouldReadThroughProxy<OpenApiFunctionDefinition>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<OpenApiFunctionDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : OpenApiFunctionDefinition.DeserializeOpenApiFunctionDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

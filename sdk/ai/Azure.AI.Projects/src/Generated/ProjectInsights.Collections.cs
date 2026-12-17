@@ -18,6 +18,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResult : CollectionResult
         {
             private readonly ProjectInsights _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly string _type;
             private readonly string _evalId;
@@ -28,6 +29,7 @@ namespace Azure.AI.Projects.Evaluation
 
             /// <summary> Initializes a new instance of GetAllCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectInsights client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
             /// <param name="type"> Filter by the type of analysis. </param>
             /// <param name="evalId"> Filter by the evaluation ID. </param>
@@ -35,9 +37,10 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="includeCoordinates"> Whether to include coordinates for visualization in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResult(ProjectInsights client, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
+            public GetAllCollectionResult(ProjectInsights client, ModelReaderWriterOptions modelReaderWriterOptions, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _foundryFeatures = foundryFeatures;
                 _type = @type;
                 _evalId = evalId;
@@ -58,7 +61,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsInsight)result).NextLink;
+                    nextPageUri = PagedProjectsInsight.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -72,7 +75,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsInsight)page).NextLink;
+                Uri nextPage = PagedProjectsInsight.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -104,6 +107,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly ProjectInsights _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly string _type;
             private readonly string _evalId;
@@ -114,6 +118,7 @@ namespace Azure.AI.Projects.Evaluation
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectInsights client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
             /// <param name="type"> Filter by the type of analysis. </param>
             /// <param name="evalId"> Filter by the evaluation ID. </param>
@@ -121,9 +126,10 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="includeCoordinates"> Whether to include coordinates for visualization in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResult(ProjectInsights client, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
+            public GetAllAsyncCollectionResult(ProjectInsights client, ModelReaderWriterOptions modelReaderWriterOptions, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _foundryFeatures = foundryFeatures;
                 _type = @type;
                 _evalId = evalId;
@@ -144,7 +150,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsInsight)result).NextLink;
+                    nextPageUri = PagedProjectsInsight.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -158,7 +164,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsInsight)page).NextLink;
+                Uri nextPage = PagedProjectsInsight.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -191,6 +197,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResultOfT : CollectionResult<ProjectsInsight>
         {
             private readonly ProjectInsights _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly string _type;
             private readonly string _evalId;
@@ -201,6 +208,7 @@ namespace Azure.AI.Projects.Evaluation
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectInsights client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
             /// <param name="type"> Filter by the type of analysis. </param>
             /// <param name="evalId"> Filter by the evaluation ID. </param>
@@ -208,9 +216,10 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="includeCoordinates"> Whether to include coordinates for visualization in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResultOfT(ProjectInsights client, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
+            public GetAllCollectionResultOfT(ProjectInsights client, ModelReaderWriterOptions modelReaderWriterOptions, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _foundryFeatures = foundryFeatures;
                 _type = @type;
                 _evalId = evalId;
@@ -231,7 +240,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsInsight)result).NextLink;
+                    nextPageUri = PagedProjectsInsight.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -245,7 +254,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsInsight)page).NextLink;
+                Uri nextPage = PagedProjectsInsight.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -261,7 +270,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ProjectsInsight> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedProjectsInsight)page).Value;
+                return PagedProjectsInsight.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -286,6 +295,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<ProjectsInsight>
         {
             private readonly ProjectInsights _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly string _type;
             private readonly string _evalId;
@@ -296,6 +306,7 @@ namespace Azure.AI.Projects.Evaluation
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectInsights client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
             /// <param name="type"> Filter by the type of analysis. </param>
             /// <param name="evalId"> Filter by the evaluation ID. </param>
@@ -303,9 +314,10 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="includeCoordinates"> Whether to include coordinates for visualization in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResultOfT(ProjectInsights client, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
+            public GetAllAsyncCollectionResultOfT(ProjectInsights client, ModelReaderWriterOptions modelReaderWriterOptions, string foundryFeatures, string @type, string evalId, string runId, string agentName, bool? includeCoordinates, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _foundryFeatures = foundryFeatures;
                 _type = @type;
                 _evalId = evalId;
@@ -326,7 +338,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsInsight)result).NextLink;
+                    nextPageUri = PagedProjectsInsight.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -340,7 +352,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsInsight)page).NextLink;
+                Uri nextPage = PagedProjectsInsight.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -356,7 +368,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ProjectsInsight> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ProjectsInsight item in ((PagedProjectsInsight)page).Value)
+                foreach (ProjectsInsight item in PagedProjectsInsight.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

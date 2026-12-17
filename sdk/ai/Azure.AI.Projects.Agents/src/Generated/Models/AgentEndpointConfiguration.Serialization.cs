@@ -150,7 +150,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    versionSelector = VersionSelector.DeserializeVersionSelector(prop.Value, options);
+                    versionSelector = options.ShouldReadThroughProxy<VersionSelector>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VersionSelector>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VersionSelector.DeserializeVersionSelector(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protocol_configuration"u8))
@@ -159,7 +159,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    protocolConfiguration = ProtocolConfiguration.DeserializeProtocolConfiguration(prop.Value, options);
+                    protocolConfiguration = options.ShouldReadThroughProxy<ProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ProtocolConfiguration.DeserializeProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("authorization_schemes"u8))
@@ -171,7 +171,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentEndpointAuthorizationScheme> array = new List<AgentEndpointAuthorizationScheme>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentEndpointAuthorizationScheme.DeserializeAgentEndpointAuthorizationScheme(item, options));
+                        AgentEndpointAuthorizationScheme agentEndpointAuthorizationScheme = options.ShouldReadThroughProxy<AgentEndpointAuthorizationScheme>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentEndpointAuthorizationScheme>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentEndpointAuthorizationScheme.DeserializeAgentEndpointAuthorizationScheme(item, options);
+                        array.Add(agentEndpointAuthorizationScheme);
                     }
                     authorizationSchemes = array;
                     continue;

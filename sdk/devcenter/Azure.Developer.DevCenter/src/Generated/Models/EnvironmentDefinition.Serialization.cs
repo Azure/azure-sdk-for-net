@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializeEnvironmentDefinition(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EnvironmentDefinition"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EnvironmentDefinition FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<EnvironmentDefinition>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<EnvironmentDefinition>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEnvironmentDefinition(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<EnvironmentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -202,7 +214,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<EnvironmentDefinitionParameter> array = new List<EnvironmentDefinitionParameter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EnvironmentDefinitionParameter.DeserializeEnvironmentDefinitionParameter(item, options));
+                        EnvironmentDefinitionParameter environmentDefinitionParameter = options.ShouldReadThroughProxy<EnvironmentDefinitionParameter>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<EnvironmentDefinitionParameter>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : EnvironmentDefinitionParameter.DeserializeEnvironmentDefinitionParameter(item, options);
+                        array.Add(environmentDefinitionParameter);
                     }
                     parameters = array;
                     continue;

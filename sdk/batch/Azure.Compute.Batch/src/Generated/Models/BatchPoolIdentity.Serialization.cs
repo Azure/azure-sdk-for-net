@@ -151,7 +151,8 @@ namespace Azure.Compute.Batch
                     List<BatchUserAssignedIdentity> array = new List<BatchUserAssignedIdentity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchUserAssignedIdentity.DeserializeBatchUserAssignedIdentity(item, options));
+                        BatchUserAssignedIdentity batchUserAssignedIdentity = options.ShouldReadThroughProxy<BatchUserAssignedIdentity>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchUserAssignedIdentity>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchUserAssignedIdentity.DeserializeBatchUserAssignedIdentity(item, options);
+                        array.Add(batchUserAssignedIdentity);
                     }
                     userAssignedIdentities = array;
                     continue;

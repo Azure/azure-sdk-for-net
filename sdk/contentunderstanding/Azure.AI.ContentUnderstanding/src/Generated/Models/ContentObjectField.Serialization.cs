@@ -134,7 +134,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<ContentSpan> array = new List<ContentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContentSpan.DeserializeContentSpan(item, options));
+                        ContentSpan contentSpan = options.ShouldReadThroughProxy<ContentSpan>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentSpan>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentSpan.DeserializeContentSpan(item, options);
+                        array.Add(contentSpan);
                     }
                     spans = array;
                     continue;
@@ -162,7 +163,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentField> dictionary = new Dictionary<string, ContentField>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DeserializeContentField(prop0.Value, options));
+                        ContentField contentField = options.ShouldReadThroughProxy<ContentField>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentField>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DeserializeContentField(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentField);
                     }
                     valueObject = dictionary;
                     continue;

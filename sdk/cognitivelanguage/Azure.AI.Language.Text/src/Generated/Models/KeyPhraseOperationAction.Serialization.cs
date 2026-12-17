@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    parameters = KeyPhraseActionContent.DeserializeKeyPhraseActionContent(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<KeyPhraseActionContent>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<KeyPhraseActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : KeyPhraseActionContent.DeserializeKeyPhraseActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

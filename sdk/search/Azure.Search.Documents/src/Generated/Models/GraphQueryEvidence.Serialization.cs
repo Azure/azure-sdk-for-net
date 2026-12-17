@@ -164,7 +164,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    confidence = GraphQueryEvidenceConfidence.DeserializeGraphQueryEvidenceConfidence(prop.Value, options);
+                    confidence = options.ShouldReadThroughProxy<GraphQueryEvidenceConfidence>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryEvidenceConfidence>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryEvidenceConfidence.DeserializeGraphQueryEvidenceConfidence(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

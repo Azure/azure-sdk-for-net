@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Developer.DevCenter
     public partial class DevBoxesClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://devcenter.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -55,6 +57,7 @@ namespace Azure.Developer.DevCenter
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -99,7 +102,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsCollectionResult(this, projectName, context, "DevBoxesClient.GetPools");
+            return new GetPoolsCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DevBoxesClient.GetPools");
         }
 
         /// <summary>
@@ -120,7 +123,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsAsyncCollectionResult(this, projectName, context, "DevBoxesClient.GetPools");
+            return new GetPoolsAsyncCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DevBoxesClient.GetPools");
         }
 
         /// <summary> Lists available pools. </summary>
@@ -133,7 +136,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
+            return new GetPoolsCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
         }
 
         /// <summary> Lists available pools. </summary>
@@ -146,7 +149,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetPoolsAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
+            return new GetPoolsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetPools");
         }
 
         /// <summary>
@@ -230,7 +233,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
             Response result = GetPool(projectName, poolName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxPool)result, result);
+            return Response.FromValue(DevBoxPool.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a pool. </summary>
@@ -246,7 +249,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
             Response result = await GetPoolAsync(projectName, poolName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxPool)result, result);
+            return Response.FromValue(DevBoxPool.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -269,7 +272,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesCollectionResult(this, projectName, poolName, context, "DevBoxesClient.GetSchedules");
+            return new GetSchedulesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                poolName,
+                context,
+                "DevBoxesClient.GetSchedules");
         }
 
         /// <summary>
@@ -292,7 +301,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesAsyncCollectionResult(this, projectName, poolName, context, "DevBoxesClient.GetSchedules");
+            return new GetSchedulesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                poolName,
+                context,
+                "DevBoxesClient.GetSchedules");
         }
 
         /// <summary> Lists all schedules within a pool that are configured by your project administrator. </summary>
@@ -307,7 +322,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesCollectionResultOfT(this, projectName, poolName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetSchedules");
+            return new GetSchedulesCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                poolName,
+                cancellationToken.ToRequestContext(),
+                "DevBoxesClient.GetSchedules");
         }
 
         /// <summary> Lists all schedules within a pool that are configured by your project administrator. </summary>
@@ -322,7 +343,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(poolName, nameof(poolName));
 
-            return new GetSchedulesAsyncCollectionResultOfT(this, projectName, poolName, cancellationToken.ToRequestContext(), "DevBoxesClient.GetSchedules");
+            return new GetSchedulesAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                poolName,
+                cancellationToken.ToRequestContext(),
+                "DevBoxesClient.GetSchedules");
         }
 
         /// <summary>
@@ -412,7 +439,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(scheduleName, nameof(scheduleName));
 
             Response result = GetSchedule(projectName, poolName, scheduleName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxSchedule)result, result);
+            return Response.FromValue(DevBoxSchedule.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a schedule. </summary>
@@ -430,7 +457,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(scheduleName, nameof(scheduleName));
 
             Response result = await GetScheduleAsync(projectName, poolName, scheduleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxSchedule)result, result);
+            return Response.FromValue(DevBoxSchedule.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -446,7 +473,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAllDevBoxes(RequestContext context)
         {
-            return new GetAllDevBoxesCollectionResult(this, context, "DevBoxesClient.GetAllDevBoxes");
+            return new GetAllDevBoxesCollectionResult(this, _modelReaderWriterOptions, context, "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary>
@@ -462,7 +489,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllDevBoxesAsync(RequestContext context)
         {
-            return new GetAllDevBoxesAsyncCollectionResult(this, context, "DevBoxesClient.GetAllDevBoxes");
+            return new GetAllDevBoxesAsyncCollectionResult(this, _modelReaderWriterOptions, context, "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes that the caller has access to in the DevCenter. </summary>
@@ -470,7 +497,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DevBox> GetAllDevBoxes(CancellationToken cancellationToken = default)
         {
-            return new GetAllDevBoxesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
+            return new GetAllDevBoxesCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes that the caller has access to in the DevCenter. </summary>
@@ -478,7 +505,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DevBox> GetAllDevBoxesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAllDevBoxesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
+            return new GetAllDevBoxesAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxes");
         }
 
         /// <summary>
@@ -499,7 +526,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserCollectionResult(this, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
+            return new GetAllDevBoxesByUserCollectionResult(this, _modelReaderWriterOptions, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary>
@@ -520,7 +547,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserAsyncCollectionResult(this, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
+            return new GetAllDevBoxesByUserAsyncCollectionResult(this, _modelReaderWriterOptions, userId, context, "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary> Lists Dev Boxes in the Dev Center for a particular user. </summary>
@@ -533,7 +560,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserCollectionResultOfT(this, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
+            return new GetAllDevBoxesByUserCollectionResultOfT(this, _modelReaderWriterOptions, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary> Lists Dev Boxes in the Dev Center for a particular user. </summary>
@@ -546,7 +573,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetAllDevBoxesByUserAsyncCollectionResultOfT(this, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
+            return new GetAllDevBoxesByUserAsyncCollectionResultOfT(this, _modelReaderWriterOptions, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetAllDevBoxesByUser");
         }
 
         /// <summary>
@@ -569,7 +596,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesCollectionResult(this, projectName, userId, context, "DevBoxesClient.GetDevBoxes");
+            return new GetDevBoxesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                context,
+                "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary>
@@ -592,7 +625,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesAsyncCollectionResult(this, projectName, userId, context, "DevBoxesClient.GetDevBoxes");
+            return new GetDevBoxesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                context,
+                "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes in the project for a particular user. </summary>
@@ -607,7 +646,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetDevBoxes");
+            return new GetDevBoxesCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                cancellationToken.ToRequestContext(),
+                "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary> Lists Dev Boxes in the project for a particular user. </summary>
@@ -622,7 +667,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetDevBoxesAsyncCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DevBoxesClient.GetDevBoxes");
+            return new GetDevBoxesAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                cancellationToken.ToRequestContext(),
+                "DevBoxesClient.GetDevBoxes");
         }
 
         /// <summary>
@@ -712,7 +763,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
             Response result = GetDevBox(projectName, userId, devBoxName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBox)result, result);
+            return Response.FromValue(DevBox.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a Dev Box. </summary>
@@ -730,7 +781,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
             Response result = await GetDevBoxAsync(projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBox)result, result);
+            return Response.FromValue(DevBox.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates or replaces a Dev Box. </summary>
@@ -1254,7 +1305,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
             Response result = GetRemoteConnection(projectName, userId, devBoxName, cancellationToken.ToRequestContext());
-            return Response.FromValue((RemoteConnection)result, result);
+            return Response.FromValue(RemoteConnection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets RDP Connection info. </summary>
@@ -1272,7 +1323,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(devBoxName, nameof(devBoxName));
 
             Response result = await GetRemoteConnectionAsync(projectName, userId, devBoxName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RemoteConnection)result, result);
+            return Response.FromValue(RemoteConnection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1299,6 +1350,7 @@ namespace Azure.Developer.DevCenter
 
             return new GetDevBoxActionsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1330,6 +1382,7 @@ namespace Azure.Developer.DevCenter
 
             return new GetDevBoxActionsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1353,6 +1406,7 @@ namespace Azure.Developer.DevCenter
 
             return new GetDevBoxActionsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1376,6 +1430,7 @@ namespace Azure.Developer.DevCenter
 
             return new GetDevBoxActionsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1476,7 +1531,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
             Response result = GetDevBoxAction(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxAction)result, result);
+            return Response.FromValue(DevBoxAction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets an action. </summary>
@@ -1496,7 +1551,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
             Response result = await GetDevBoxActionAsync(projectName, userId, devBoxName, actionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxAction)result, result);
+            return Response.FromValue(DevBoxAction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1709,7 +1764,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
             Response result = DelayAction(projectName, userId, devBoxName, actionName, delayUntil, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevBoxAction)result, result);
+            return Response.FromValue(DevBoxAction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Delays the occurrence of an action. </summary>
@@ -1730,7 +1785,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(actionName, nameof(actionName));
 
             Response result = await DelayActionAsync(projectName, userId, devBoxName, actionName, delayUntil, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevBoxAction)result, result);
+            return Response.FromValue(DevBoxAction.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1758,6 +1813,7 @@ namespace Azure.Developer.DevCenter
 
             return new DelayAllActionsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1791,6 +1847,7 @@ namespace Azure.Developer.DevCenter
 
             return new DelayAllActionsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1816,6 +1873,7 @@ namespace Azure.Developer.DevCenter
 
             return new DelayAllActionsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,
@@ -1841,6 +1899,7 @@ namespace Azure.Developer.DevCenter
 
             return new DelayAllActionsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 userId,
                 devBoxName,

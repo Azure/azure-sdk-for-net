@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure.Core;
@@ -17,6 +18,7 @@ namespace Azure.AI.Discovery
     public partial class BookshelfClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://discovery.azure.com/.default" };
         private readonly string _apiVersion;
         private KnowledgeBases _cachedKnowledgeBases;
@@ -53,6 +55,7 @@ namespace Azure.AI.Discovery
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -82,7 +85,7 @@ namespace Azure.AI.Discovery
         /// <summary> Initializes a new instance of KnowledgeBases. </summary>
         public virtual KnowledgeBases GetKnowledgeBasesClient()
         {
-            return Volatile.Read(ref _cachedKnowledgeBases) ?? Interlocked.CompareExchange(ref _cachedKnowledgeBases, new KnowledgeBases(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedKnowledgeBases;
+            return Volatile.Read(ref _cachedKnowledgeBases) ?? Interlocked.CompareExchange(ref _cachedKnowledgeBases, new KnowledgeBases(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedKnowledgeBases;
         }
     }
 }

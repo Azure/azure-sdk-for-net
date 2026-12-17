@@ -372,7 +372,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     asNames = array;
                     continue;
@@ -386,7 +387,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     orgNames = array;
                     continue;
@@ -400,7 +402,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     orgIds = array;
                     continue;
@@ -414,7 +417,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     countries = array;
                     continue;
@@ -428,7 +432,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     registries = array;
                     continue;
@@ -442,7 +447,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SourceDetails> array = new List<SourceDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        SourceDetails sourceDetails = options.ShouldReadThroughProxy<SourceDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SourceDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SourceDetails.DeserializeSourceDetails(item, options);
+                        array.Add(sourceDetails);
                     }
                     sources = array;
                     continue;
@@ -483,7 +489,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedLong> array = new List<ObservedLong>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedLong.DeserializeObservedLong(item, options));
+                        ObservedLong observedLong = options.ShouldReadThroughProxy<ObservedLong>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedLong>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedLong.DeserializeObservedLong(item, options);
+                        array.Add(observedLong);
                     }
                     registrarCreatedAt = array;
                     continue;
@@ -497,7 +504,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedLong> array = new List<ObservedLong>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedLong.DeserializeObservedLong(item, options));
+                        ObservedLong observedLong = options.ShouldReadThroughProxy<ObservedLong>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedLong>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedLong.DeserializeObservedLong(item, options);
+                        array.Add(observedLong);
                     }
                     registrarUpdatedAt = array;
                     continue;
@@ -511,7 +519,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     registrantContacts = array;
                     continue;
@@ -525,7 +534,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     adminContacts = array;
                     continue;
@@ -539,7 +549,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     technicalContacts = array;
                     continue;
@@ -553,7 +564,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     registrarNames = array;
                     continue;
@@ -567,7 +579,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     registrantNames = array;
                     continue;
@@ -581,7 +594,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     adminNames = array;
                     continue;
@@ -595,7 +609,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     technicalNames = array;
                     continue;
@@ -609,7 +624,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     adminOrgs = array;
                     continue;
@@ -623,7 +639,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     technicalOrgs = array;
                     continue;
@@ -637,7 +654,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     registrantPhones = array;
                     continue;
@@ -651,7 +669,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     adminPhones = array;
                     continue;
@@ -665,7 +684,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     technicalPhones = array;
                     continue;

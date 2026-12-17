@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Agents.Persistent
     public partial class PersistentAgentsFiles
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of PersistentAgentsFiles for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Initializes a new instance of PersistentAgentsFiles. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal PersistentAgentsFiles(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal PersistentAgentsFiles(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -107,7 +111,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual Response<InternalFileListResult> InternalListFiles(PersistentAgentFilePurpose? purpose = default, CancellationToken cancellationToken = default)
         {
             Response result = InternalListFiles(purpose?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalFileListResult)result, result);
+            return Response.FromValue(InternalFileListResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a list of previously uploaded files. </summary>
@@ -117,7 +121,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual async Task<Response<InternalFileListResult>> InternalListFilesAsync(PersistentAgentFilePurpose? purpose = default, CancellationToken cancellationToken = default)
         {
             Response result = await InternalListFilesAsync(purpose?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalFileListResult)result, result);
+            return Response.FromValue(InternalFileListResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -251,7 +255,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual Response<InternalFileDeletionStatus> InternalDeleteFile(string fileId, CancellationToken cancellationToken = default)
         {
             Response result = InternalDeleteFile(fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalFileDeletionStatus)result, result);
+            return Response.FromValue(InternalFileDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Delete a previously uploaded file. </summary>
@@ -261,7 +265,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual async Task<Response<InternalFileDeletionStatus>> InternalDeleteFileAsync(string fileId, CancellationToken cancellationToken = default)
         {
             Response result = await InternalDeleteFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalFileDeletionStatus)result, result);
+            return Response.FromValue(InternalFileDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -339,7 +343,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
             Response result = GetFile(fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentFileInfo)result, result);
+            return Response.FromValue(PersistentAgentFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns information about a specific file. Does not retrieve file content. </summary>
@@ -353,7 +357,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
             Response result = await GetFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentFileInfo)result, result);
+            return Response.FromValue(PersistentAgentFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

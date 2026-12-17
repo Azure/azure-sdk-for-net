@@ -167,7 +167,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<ToolDescription> array = new List<ToolDescription>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolDescription.DeserializeToolDescription(item, options));
+                        ToolDescription toolDescription = options.ShouldReadThroughProxy<ToolDescription>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ToolDescription>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ToolDescription.DeserializeToolDescription(item, options);
+                        array.Add(toolDescription);
                     }
                     toolDescriptions = array;
                     continue;

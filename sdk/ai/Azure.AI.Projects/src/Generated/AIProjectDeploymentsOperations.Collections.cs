@@ -16,6 +16,7 @@ namespace Azure.AI.Projects
         internal partial class GetDeploymentsCollectionResult : CollectionResult
         {
             private readonly AIProjectDeploymentsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _modelPublisher;
             private readonly string _modelName;
             private readonly string _deploymentType;
@@ -23,13 +24,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetDeploymentsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDeploymentsOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="modelPublisher"> Model publisher to filter models by. </param>
             /// <param name="modelName"> Model name (the publisher specific name) to filter models by. </param>
             /// <param name="deploymentType"> Type of deployment to filter list by. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDeploymentsCollectionResult(AIProjectDeploymentsOperations client, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
+            public GetDeploymentsCollectionResult(AIProjectDeploymentsOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _modelPublisher = modelPublisher;
                 _modelName = modelName;
                 _deploymentType = deploymentType;
@@ -47,7 +50,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDeployment)result).NextLink;
+                    nextPageUri = PagedAIProjectDeployment.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -61,7 +64,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDeployment)page).NextLink;
+                Uri nextPage = PagedAIProjectDeployment.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -93,6 +96,7 @@ namespace Azure.AI.Projects
         internal partial class GetDeploymentsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectDeploymentsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _modelPublisher;
             private readonly string _modelName;
             private readonly string _deploymentType;
@@ -100,13 +104,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetDeploymentsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDeploymentsOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="modelPublisher"> Model publisher to filter models by. </param>
             /// <param name="modelName"> Model name (the publisher specific name) to filter models by. </param>
             /// <param name="deploymentType"> Type of deployment to filter list by. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDeploymentsAsyncCollectionResult(AIProjectDeploymentsOperations client, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
+            public GetDeploymentsAsyncCollectionResult(AIProjectDeploymentsOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _modelPublisher = modelPublisher;
                 _modelName = modelName;
                 _deploymentType = deploymentType;
@@ -124,7 +130,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDeployment)result).NextLink;
+                    nextPageUri = PagedAIProjectDeployment.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -138,7 +144,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDeployment)page).NextLink;
+                Uri nextPage = PagedAIProjectDeployment.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -170,6 +176,7 @@ namespace Azure.AI.Projects
         internal partial class GetDeploymentsCollectionResultOfT : CollectionResult<AIProjectDeployment>
         {
             private readonly AIProjectDeploymentsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _modelPublisher;
             private readonly string _modelName;
             private readonly string _deploymentType;
@@ -177,13 +184,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetDeploymentsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDeploymentsOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="modelPublisher"> Model publisher to filter models by. </param>
             /// <param name="modelName"> Model name (the publisher specific name) to filter models by. </param>
             /// <param name="deploymentType"> Type of deployment to filter list by. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDeploymentsCollectionResultOfT(AIProjectDeploymentsOperations client, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
+            public GetDeploymentsCollectionResultOfT(AIProjectDeploymentsOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _modelPublisher = modelPublisher;
                 _modelName = modelName;
                 _deploymentType = deploymentType;
@@ -201,7 +210,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDeployment)result).NextLink;
+                    nextPageUri = PagedAIProjectDeployment.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -215,7 +224,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDeployment)page).NextLink;
+                Uri nextPage = PagedAIProjectDeployment.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -231,7 +240,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AIProjectDeployment> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedAIProjectDeployment)page).Value;
+                return PagedAIProjectDeployment.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -255,6 +264,7 @@ namespace Azure.AI.Projects
         internal partial class GetDeploymentsAsyncCollectionResultOfT : AsyncCollectionResult<AIProjectDeployment>
         {
             private readonly AIProjectDeploymentsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _modelPublisher;
             private readonly string _modelName;
             private readonly string _deploymentType;
@@ -262,13 +272,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetDeploymentsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDeploymentsOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="modelPublisher"> Model publisher to filter models by. </param>
             /// <param name="modelName"> Model name (the publisher specific name) to filter models by. </param>
             /// <param name="deploymentType"> Type of deployment to filter list by. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDeploymentsAsyncCollectionResultOfT(AIProjectDeploymentsOperations client, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
+            public GetDeploymentsAsyncCollectionResultOfT(AIProjectDeploymentsOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string modelPublisher, string modelName, string deploymentType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _modelPublisher = modelPublisher;
                 _modelName = modelName;
                 _deploymentType = deploymentType;
@@ -286,7 +298,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDeployment)result).NextLink;
+                    nextPageUri = PagedAIProjectDeployment.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -300,7 +312,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDeployment)page).NextLink;
+                Uri nextPage = PagedAIProjectDeployment.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -316,7 +328,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AIProjectDeployment> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AIProjectDeployment item in ((PagedAIProjectDeployment)page).Value)
+                foreach (AIProjectDeployment item in PagedAIProjectDeployment.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

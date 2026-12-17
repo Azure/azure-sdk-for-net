@@ -68,6 +68,18 @@ namespace Azure.Compute.Batch
             return DeserializeUploadBatchServiceLogsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UploadBatchServiceLogsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UploadBatchServiceLogsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UploadBatchServiceLogsResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<UploadBatchServiceLogsResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUploadBatchServiceLogsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UploadBatchServiceLogsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

@@ -153,7 +153,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     List<KnowledgeBaseAnswerPrompt> array = new List<KnowledgeBaseAnswerPrompt>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseAnswerPrompt.DeserializeKnowledgeBaseAnswerPrompt(item, options));
+                        KnowledgeBaseAnswerPrompt knowledgeBaseAnswerPrompt = options.ShouldReadThroughProxy<KnowledgeBaseAnswerPrompt>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswerPrompt>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : KnowledgeBaseAnswerPrompt.DeserializeKnowledgeBaseAnswerPrompt(item, options);
+                        array.Add(knowledgeBaseAnswerPrompt);
                     }
                     prompts = array;
                     continue;

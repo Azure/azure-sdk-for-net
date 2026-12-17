@@ -64,6 +64,18 @@ namespace Azure.Search.Documents.Models
             return DeserializeAutocompleteResults(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AutocompleteResults"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AutocompleteResults FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AutocompleteResults>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AutocompleteResults>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAutocompleteResults(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AutocompleteResults>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -158,7 +170,8 @@ namespace Azure.Search.Documents.Models
                     List<AutocompleteItem> array = new List<AutocompleteItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AutocompleteItem.DeserializeAutocompleteItem(item, options));
+                        AutocompleteItem autocompleteItem = options.ShouldReadThroughProxy<AutocompleteItem>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AutocompleteItem>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AutocompleteItem.DeserializeAutocompleteItem(item, options);
+                        array.Add(autocompleteItem);
                     }
                     results = array;
                     continue;

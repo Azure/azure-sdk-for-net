@@ -136,7 +136,8 @@ namespace Azure.AI.Agents.Persistent
                     List<BingGroundingSearchConfiguration> array = new List<BingGroundingSearchConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BingGroundingSearchConfiguration.DeserializeBingGroundingSearchConfiguration(item, options));
+                        BingGroundingSearchConfiguration bingGroundingSearchConfiguration = options.ShouldReadThroughProxy<BingGroundingSearchConfiguration>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BingGroundingSearchConfiguration>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BingGroundingSearchConfiguration.DeserializeBingGroundingSearchConfiguration(item, options);
+                        array.Add(bingGroundingSearchConfiguration);
                     }
                     searchConfigurations = array;
                     continue;

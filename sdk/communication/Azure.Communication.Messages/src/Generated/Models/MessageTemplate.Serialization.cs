@@ -165,7 +165,8 @@ namespace Azure.Communication.Messages
                     List<MessageTemplateValue> array = new List<MessageTemplateValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageTemplateValue.DeserializeMessageTemplateValue(item, options));
+                        MessageTemplateValue messageTemplateValue = options.ShouldReadThroughProxy<MessageTemplateValue>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<MessageTemplateValue>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : MessageTemplateValue.DeserializeMessageTemplateValue(item, options);
+                        array.Add(messageTemplateValue);
                     }
                     values = array;
                     continue;
@@ -176,7 +177,7 @@ namespace Azure.Communication.Messages
                     {
                         continue;
                     }
-                    bindings = MessageTemplateBindings.DeserializeMessageTemplateBindings(prop.Value, options);
+                    bindings = options.ShouldReadThroughProxy<MessageTemplateBindings>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<MessageTemplateBindings>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : MessageTemplateBindings.DeserializeMessageTemplateBindings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

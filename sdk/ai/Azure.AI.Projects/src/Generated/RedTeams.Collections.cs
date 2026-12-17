@@ -17,14 +17,17 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResult : CollectionResult
         {
             private readonly RedTeams _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The RedTeams client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResult(RedTeams client, RequestOptions options)
+            public GetAllCollectionResult(RedTeams client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -39,7 +42,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedRedTeam)result).NextLink;
+                    nextPageUri = PagedRedTeam.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -53,7 +56,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedRedTeam)page).NextLink;
+                Uri nextPage = PagedRedTeam.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -85,14 +88,17 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly RedTeams _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The RedTeams client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResult(RedTeams client, RequestOptions options)
+            public GetAllAsyncCollectionResult(RedTeams client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -107,7 +113,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedRedTeam)result).NextLink;
+                    nextPageUri = PagedRedTeam.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -121,7 +127,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedRedTeam)page).NextLink;
+                Uri nextPage = PagedRedTeam.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -154,14 +160,17 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResultOfT : CollectionResult<RedTeam>
         {
             private readonly RedTeams _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The RedTeams client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResultOfT(RedTeams client, RequestOptions options)
+            public GetAllCollectionResultOfT(RedTeams client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -176,7 +185,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedRedTeam)result).NextLink;
+                    nextPageUri = PagedRedTeam.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -190,7 +199,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedRedTeam)page).NextLink;
+                Uri nextPage = PagedRedTeam.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -206,7 +215,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<RedTeam> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedRedTeam)page).Value;
+                return PagedRedTeam.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -231,14 +240,17 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<RedTeam>
         {
             private readonly RedTeams _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The RedTeams client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResultOfT(RedTeams client, RequestOptions options)
+            public GetAllAsyncCollectionResultOfT(RedTeams client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -253,7 +265,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedRedTeam)result).NextLink;
+                    nextPageUri = PagedRedTeam.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -267,7 +279,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedRedTeam)page).NextLink;
+                Uri nextPage = PagedRedTeam.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -283,7 +295,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<RedTeam> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (RedTeam item in ((PagedRedTeam)page).Value)
+                foreach (RedTeam item in PagedRedTeam.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

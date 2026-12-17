@@ -144,7 +144,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterQueueSelector> array = new List<RouterQueueSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterQueueSelector.DeserializeRouterQueueSelector(item, options));
+                        RouterQueueSelector routerQueueSelector = options.ShouldReadThroughProxy<RouterQueueSelector>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterQueueSelector>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterQueueSelector.DeserializeRouterQueueSelector(item, options);
+                        array.Add(routerQueueSelector);
                     }
                     queueSelectors = array;
                     continue;

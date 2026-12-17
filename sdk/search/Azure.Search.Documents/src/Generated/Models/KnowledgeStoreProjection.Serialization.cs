@@ -161,7 +161,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeStoreTableProjectionSelector> array = new List<KnowledgeStoreTableProjectionSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeStoreTableProjectionSelector.DeserializeKnowledgeStoreTableProjectionSelector(item, options));
+                        KnowledgeStoreTableProjectionSelector knowledgeStoreTableProjectionSelector = options.ShouldReadThroughProxy<KnowledgeStoreTableProjectionSelector>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeStoreTableProjectionSelector>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeStoreTableProjectionSelector.DeserializeKnowledgeStoreTableProjectionSelector(item, options);
+                        array.Add(knowledgeStoreTableProjectionSelector);
                     }
                     tables = array;
                     continue;
@@ -175,7 +176,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeStoreObjectProjectionSelector> array = new List<KnowledgeStoreObjectProjectionSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeStoreObjectProjectionSelector.DeserializeKnowledgeStoreObjectProjectionSelector(item, options));
+                        KnowledgeStoreObjectProjectionSelector knowledgeStoreObjectProjectionSelector = options.ShouldReadThroughProxy<KnowledgeStoreObjectProjectionSelector>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeStoreObjectProjectionSelector>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeStoreObjectProjectionSelector.DeserializeKnowledgeStoreObjectProjectionSelector(item, options);
+                        array.Add(knowledgeStoreObjectProjectionSelector);
                     }
                     objects = array;
                     continue;
@@ -189,7 +191,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeStoreFileProjectionSelector> array = new List<KnowledgeStoreFileProjectionSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeStoreFileProjectionSelector.DeserializeKnowledgeStoreFileProjectionSelector(item, options));
+                        KnowledgeStoreFileProjectionSelector knowledgeStoreFileProjectionSelector = options.ShouldReadThroughProxy<KnowledgeStoreFileProjectionSelector>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeStoreFileProjectionSelector>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeStoreFileProjectionSelector.DeserializeKnowledgeStoreFileProjectionSelector(item, options);
+                        array.Add(knowledgeStoreFileProjectionSelector);
                     }
                     files = array;
                     continue;

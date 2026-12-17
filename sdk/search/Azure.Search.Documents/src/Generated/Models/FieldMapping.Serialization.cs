@@ -165,7 +165,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         mappingFunction = null;
                         continue;
                     }
-                    mappingFunction = FieldMappingFunction.DeserializeFieldMappingFunction(prop.Value, options);
+                    mappingFunction = options.ShouldReadThroughProxy<FieldMappingFunction>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FieldMappingFunction>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FieldMappingFunction.DeserializeFieldMappingFunction(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

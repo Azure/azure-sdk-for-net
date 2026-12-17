@@ -69,6 +69,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchNodeRemoteLoginSettings(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchNodeRemoteLoginSettings"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchNodeRemoteLoginSettings FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchNodeRemoteLoginSettings>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchNodeRemoteLoginSettings>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchNodeRemoteLoginSettings(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchNodeRemoteLoginSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

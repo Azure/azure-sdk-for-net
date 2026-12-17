@@ -175,7 +175,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AssetResource> array = new List<AssetResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetResource.DeserializeAssetResource(item, options));
+                        AssetResource assetResource = options.ShouldReadThroughProxy<AssetResource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AssetResource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AssetResource.DeserializeAssetResource(item, options);
+                        array.Add(assetResource);
                     }
                     value = array;
                     continue;

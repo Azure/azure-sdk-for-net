@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializePagedTestProfileRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTestProfileRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTestProfileRun FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTestProfileRun>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTestProfileRun>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTestProfileRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTestProfileRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Developer.LoadTesting
                     List<TestProfileRun> array = new List<TestProfileRun>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TestProfileRun.DeserializeTestProfileRun(item, options));
+                        TestProfileRun testProfileRun = options.ShouldReadThroughProxy<TestProfileRun>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestProfileRun>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestProfileRun.DeserializeTestProfileRun(item, options);
+                        array.Add(testProfileRun);
                     }
                     value = array;
                     continue;

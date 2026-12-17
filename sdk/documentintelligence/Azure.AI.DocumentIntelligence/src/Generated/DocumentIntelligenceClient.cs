@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.DocumentIntelligence
     public partial class DocumentIntelligenceClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -62,6 +64,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -115,7 +118,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new GetAnalyzeBatchResultsCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsCollectionResult(this, _modelReaderWriterOptions, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
 
         /// <summary>
@@ -136,7 +139,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new GetAnalyzeBatchResultsAsyncCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsAsyncCollectionResult(this, _modelReaderWriterOptions, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
 
         /// <summary> List batch document analysis results. </summary>
@@ -149,7 +152,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new GetAnalyzeBatchResultsCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsCollectionResultOfT(this, _modelReaderWriterOptions, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
 
         /// <summary> List batch document analysis results. </summary>
@@ -162,7 +165,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new GetAnalyzeBatchResultsAsyncCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
     }
 }

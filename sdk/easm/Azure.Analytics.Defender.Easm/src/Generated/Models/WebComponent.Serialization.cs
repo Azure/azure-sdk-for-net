@@ -293,7 +293,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<CveDetails> array = new List<CveDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CveDetails.DeserializeCveDetails(item, options));
+                        CveDetails cveDetails = options.ShouldReadThroughProxy<CveDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<CveDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : CveDetails.DeserializeCveDetails(item, options);
+                        array.Add(cveDetails);
                     }
                     cve = array;
                     continue;
@@ -325,7 +326,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<PortDetails> array = new List<PortDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PortDetails.DeserializePortDetails(item, options));
+                        PortDetails portDetails = options.ShouldReadThroughProxy<PortDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<PortDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : PortDetails.DeserializePortDetails(item, options);
+                        array.Add(portDetails);
                     }
                     ports = array;
                     continue;
@@ -339,7 +341,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SourceDetails> array = new List<SourceDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        SourceDetails sourceDetails = options.ShouldReadThroughProxy<SourceDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SourceDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SourceDetails.DeserializeSourceDetails(item, options);
+                        array.Add(sourceDetails);
                     }
                     sources = array;
                     continue;

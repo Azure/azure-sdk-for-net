@@ -145,7 +145,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    customerManagedKey = DiskCustomerManagedKey.DeserializeDiskCustomerManagedKey(prop.Value, options);
+                    customerManagedKey = options.ShouldReadThroughProxy<DiskCustomerManagedKey>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<DiskCustomerManagedKey>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : DiskCustomerManagedKey.DeserializeDiskCustomerManagedKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("targets"u8))

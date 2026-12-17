@@ -23,6 +23,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetProjectsCollectionResult : Pageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -31,14 +32,16 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetProjectsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsCollectionResult(QuestionAnsweringAuthoringClient client, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -98,6 +101,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetProjectsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -106,14 +110,16 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetProjectsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsAsyncCollectionResult(QuestionAnsweringAuthoringClient client, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsAsyncCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -190,6 +196,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetProjectsCollectionResultOfT : Pageable<QuestionAnsweringProject>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -198,14 +205,16 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetProjectsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsCollectionResultOfT(QuestionAnsweringAuthoringClient client, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -227,7 +236,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedQuestionAnsweringProject result = (PagedQuestionAnsweringProject)response;
+                    PagedQuestionAnsweringProject result = PagedQuestionAnsweringProject.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<QuestionAnsweringProject>.FromValues((IReadOnlyList<QuestionAnsweringProject>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -260,6 +269,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetProjectsAsyncCollectionResultOfT : AsyncPageable<QuestionAnsweringProject>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -268,14 +278,16 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetProjectsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetProjectsAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -305,7 +317,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedQuestionAnsweringProject result = (PagedQuestionAnsweringProject)response;
+                    PagedQuestionAnsweringProject result = PagedQuestionAnsweringProject.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<QuestionAnsweringProject>.FromValues((IReadOnlyList<QuestionAnsweringProject>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -347,6 +359,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetDeploymentsCollectionResult : Pageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -356,15 +369,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetDeploymentsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -425,6 +440,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetDeploymentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -434,15 +450,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetDeploymentsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsAsyncCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsAsyncCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -520,6 +538,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetDeploymentsCollectionResultOfT : Pageable<ProjectDeployment>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -529,15 +548,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetDeploymentsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -560,7 +581,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedProjectDeployment result = (PagedProjectDeployment)response;
+                    PagedProjectDeployment result = PagedProjectDeployment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ProjectDeployment>.FromValues((IReadOnlyList<ProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -593,6 +614,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetDeploymentsAsyncCollectionResultOfT : AsyncPageable<ProjectDeployment>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -602,15 +624,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetDeploymentsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeploymentsAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -641,7 +665,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedProjectDeployment result = (PagedProjectDeployment)response;
+                    PagedProjectDeployment result = PagedProjectDeployment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ProjectDeployment>.FromValues((IReadOnlyList<ProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -683,6 +707,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSynonymsCollectionResult : Pageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -692,15 +717,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSynonymsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSynonymsCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSynonymsCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -761,6 +788,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSynonymsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -770,15 +798,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSynonymsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSynonymsAsyncCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSynonymsAsyncCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -856,6 +886,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSynonymsCollectionResultOfT : Pageable<WordAlterations>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -865,15 +896,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSynonymsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSynonymsCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSynonymsCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -896,7 +929,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedWordAlterations result = (PagedWordAlterations)response;
+                    PagedWordAlterations result = PagedWordAlterations.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WordAlterations>.FromValues((IReadOnlyList<WordAlterations>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -929,6 +962,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSynonymsAsyncCollectionResultOfT : AsyncPageable<WordAlterations>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -938,15 +972,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSynonymsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSynonymsAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSynonymsAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -977,7 +1013,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedWordAlterations result = (PagedWordAlterations)response;
+                    PagedWordAlterations result = PagedWordAlterations.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WordAlterations>.FromValues((IReadOnlyList<WordAlterations>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1019,6 +1055,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSourcesCollectionResult : Pageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1028,15 +1065,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSourcesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1097,6 +1136,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSourcesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1106,15 +1146,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSourcesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesAsyncCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesAsyncCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1192,6 +1234,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSourcesCollectionResultOfT : Pageable<QnaSourceRecord>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1201,15 +1244,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSourcesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1232,7 +1277,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedQnaSourceRecord result = (PagedQnaSourceRecord)response;
+                    PagedQnaSourceRecord result = PagedQnaSourceRecord.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<QnaSourceRecord>.FromValues((IReadOnlyList<QnaSourceRecord>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1265,6 +1310,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetSourcesAsyncCollectionResultOfT : AsyncPageable<QnaSourceRecord>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1274,15 +1320,17 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetSourcesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
             /// <param name="maxpagesize"> The maximum number of resources to include in a single response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1313,7 +1361,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedQnaSourceRecord result = (PagedQnaSourceRecord)response;
+                    PagedQnaSourceRecord result = PagedQnaSourceRecord.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<QnaSourceRecord>.FromValues((IReadOnlyList<QnaSourceRecord>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1355,6 +1403,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetQnasCollectionResult : Pageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1365,6 +1414,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetQnasCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
@@ -1372,9 +1422,10 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             /// <param name="source"> Source of the QnA. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQnasCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQnasCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1436,6 +1487,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetQnasAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1446,6 +1498,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetQnasAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
@@ -1453,9 +1506,10 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             /// <param name="source"> Source of the QnA. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQnasAsyncCollectionResult(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQnasAsyncCollectionResult(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1534,6 +1588,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetQnasCollectionResultOfT : Pageable<RetrieveQnaRecord>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1544,6 +1599,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetQnasCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
@@ -1551,9 +1607,10 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             /// <param name="source"> Source of the QnA. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQnasCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQnasCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1577,7 +1634,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedRetrieveQnaRecord result = (PagedRetrieveQnaRecord)response;
+                    PagedRetrieveQnaRecord result = PagedRetrieveQnaRecord.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RetrieveQnaRecord>.FromValues((IReadOnlyList<RetrieveQnaRecord>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1610,6 +1667,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         internal partial class GetQnasAsyncCollectionResultOfT : AsyncPageable<RetrieveQnaRecord>
         {
             private readonly QuestionAnsweringAuthoringClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1620,6 +1678,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             /// <summary> Initializes a new instance of GetQnasAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The QuestionAnsweringAuthoringClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="maxCount"> The maximum number of resources to return from the collection. </param>
             /// <param name="skip"> An offset into the collection of the first resource to be returned. </param>
@@ -1627,9 +1686,10 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             /// <param name="source"> Source of the QnA. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQnasAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetQnasAsyncCollectionResultOfT(QuestionAnsweringAuthoringClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, int? maxCount, int? skip, int? maxpagesize, string source, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1661,7 +1721,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         yield break;
                     }
-                    PagedRetrieveQnaRecord result = (PagedRetrieveQnaRecord)response;
+                    PagedRetrieveQnaRecord result = PagedRetrieveQnaRecord.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RetrieveQnaRecord>.FromValues((IReadOnlyList<RetrieveQnaRecord>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

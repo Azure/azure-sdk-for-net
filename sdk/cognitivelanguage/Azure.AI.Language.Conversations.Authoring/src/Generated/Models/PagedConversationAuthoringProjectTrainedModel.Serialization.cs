@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializePagedConversationAuthoringProjectTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringProjectTrainedModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedConversationAuthoringProjectTrainedModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedConversationAuthoringProjectTrainedModel>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedConversationAuthoringProjectTrainedModel>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedConversationAuthoringProjectTrainedModel(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedConversationAuthoringProjectTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringProjectTrainedModel> array = new List<ConversationAuthoringProjectTrainedModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringProjectTrainedModel.DeserializeConversationAuthoringProjectTrainedModel(item, options));
+                        ConversationAuthoringProjectTrainedModel conversationAuthoringProjectTrainedModel = options.ShouldReadThroughProxy<ConversationAuthoringProjectTrainedModel>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringProjectTrainedModel>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringProjectTrainedModel.DeserializeConversationAuthoringProjectTrainedModel(item, options);
+                        array.Add(conversationAuthoringProjectTrainedModel);
                     }
                     value = array;
                     continue;

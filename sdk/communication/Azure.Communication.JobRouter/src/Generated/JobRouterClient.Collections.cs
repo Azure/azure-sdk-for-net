@@ -23,6 +23,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetJobsCollectionResult : Pageable<BinaryData>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _status;
             private readonly string _queueId;
@@ -35,6 +36,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetJobsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="status"> If specified, filter jobs by status. </param>
             /// <param name="queueId"> If specified, filter jobs by queue. </param>
@@ -44,9 +46,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="scheduledAfter"> If specified, filter on jobs that was scheduled at or after given value. Range: [scheduledAfter, +Inf). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsCollectionResult(JobRouterClient client, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsCollectionResult(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _status = status;
                 _queueId = queueId;
@@ -111,6 +114,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetJobsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _status;
             private readonly string _queueId;
@@ -123,6 +127,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetJobsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="status"> If specified, filter jobs by status. </param>
             /// <param name="queueId"> If specified, filter jobs by queue. </param>
@@ -132,9 +137,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="scheduledAfter"> If specified, filter on jobs that was scheduled at or after given value. Range: [scheduledAfter, +Inf). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsAsyncCollectionResult(JobRouterClient client, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsAsyncCollectionResult(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _status = status;
                 _queueId = queueId;
@@ -216,6 +222,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetJobsCollectionResultOfT : Pageable<RouterJob>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _status;
             private readonly string _queueId;
@@ -228,6 +235,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetJobsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="status"> If specified, filter jobs by status. </param>
             /// <param name="queueId"> If specified, filter jobs by queue. </param>
@@ -237,9 +245,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="scheduledAfter"> If specified, filter on jobs that was scheduled at or after given value. Range: [scheduledAfter, +Inf). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsCollectionResultOfT(JobRouterClient client, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsCollectionResultOfT(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _status = status;
                 _queueId = queueId;
@@ -265,7 +274,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedRouterJob result = (PagedRouterJob)response;
+                    PagedRouterJob result = PagedRouterJob.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RouterJob>.FromValues((IReadOnlyList<RouterJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -299,6 +308,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetJobsAsyncCollectionResultOfT : AsyncPageable<RouterJob>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _status;
             private readonly string _queueId;
@@ -311,6 +321,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetJobsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="status"> If specified, filter jobs by status. </param>
             /// <param name="queueId"> If specified, filter jobs by queue. </param>
@@ -320,9 +331,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="scheduledAfter"> If specified, filter on jobs that was scheduled at or after given value. Range: [scheduledAfter, +Inf). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsAsyncCollectionResultOfT(JobRouterClient client, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetJobsAsyncCollectionResultOfT(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string status, string queueId, string channelId, string classificationPolicyId, DateTimeOffset? scheduledBefore, DateTimeOffset? scheduledAfter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _status = status;
                 _queueId = queueId;
@@ -356,7 +368,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedRouterJob result = (PagedRouterJob)response;
+                    PagedRouterJob result = PagedRouterJob.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RouterJob>.FromValues((IReadOnlyList<RouterJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -399,6 +411,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetWorkersCollectionResult : Pageable<BinaryData>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _state;
             private readonly string _channelId;
@@ -409,6 +422,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetWorkersCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="state"> If specified, select workers by worker state. </param>
             /// <param name="channelId"> If specified, select workers who have a channel configuration with this channel. </param>
@@ -416,9 +430,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="hasCapacity"> If set to true, select only workers who have capacity for the channel specified by `channelId` or for any channel if `channelId` not specified. If set to false, then will return all workers including workers without any capacity for jobs. Defaults to false. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWorkersCollectionResult(JobRouterClient client, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWorkersCollectionResult(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _state = state;
                 _channelId = channelId;
@@ -481,6 +496,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetWorkersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _state;
             private readonly string _channelId;
@@ -491,6 +507,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetWorkersAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="state"> If specified, select workers by worker state. </param>
             /// <param name="channelId"> If specified, select workers who have a channel configuration with this channel. </param>
@@ -498,9 +515,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="hasCapacity"> If set to true, select only workers who have capacity for the channel specified by `channelId` or for any channel if `channelId` not specified. If set to false, then will return all workers including workers without any capacity for jobs. Defaults to false. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWorkersAsyncCollectionResult(JobRouterClient client, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWorkersAsyncCollectionResult(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _state = state;
                 _channelId = channelId;
@@ -580,6 +598,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetWorkersCollectionResultOfT : Pageable<RouterWorker>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _state;
             private readonly string _channelId;
@@ -590,6 +609,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetWorkersCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="state"> If specified, select workers by worker state. </param>
             /// <param name="channelId"> If specified, select workers who have a channel configuration with this channel. </param>
@@ -597,9 +617,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="hasCapacity"> If set to true, select only workers who have capacity for the channel specified by `channelId` or for any channel if `channelId` not specified. If set to false, then will return all workers including workers without any capacity for jobs. Defaults to false. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWorkersCollectionResultOfT(JobRouterClient client, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWorkersCollectionResultOfT(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _state = state;
                 _channelId = channelId;
@@ -623,7 +644,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedRouterWorker result = (PagedRouterWorker)response;
+                    PagedRouterWorker result = PagedRouterWorker.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RouterWorker>.FromValues((IReadOnlyList<RouterWorker>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -657,6 +678,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetWorkersAsyncCollectionResultOfT : AsyncPageable<RouterWorker>
         {
             private readonly JobRouterClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly string _state;
             private readonly string _channelId;
@@ -667,6 +689,7 @@ namespace Azure.Communication.JobRouter
 
             /// <summary> Initializes a new instance of GetWorkersAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The JobRouterClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="state"> If specified, select workers by worker state. </param>
             /// <param name="channelId"> If specified, select workers who have a channel configuration with this channel. </param>
@@ -674,9 +697,10 @@ namespace Azure.Communication.JobRouter
             /// <param name="hasCapacity"> If set to true, select only workers who have capacity for the channel specified by `channelId` or for any channel if `channelId` not specified. If set to false, then will return all workers including workers without any capacity for jobs. Defaults to false. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWorkersAsyncCollectionResultOfT(JobRouterClient client, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWorkersAsyncCollectionResultOfT(JobRouterClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxpagesize, string state, string channelId, string queueId, bool? hasCapacity, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxpagesize = maxpagesize;
                 _state = state;
                 _channelId = channelId;
@@ -708,7 +732,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedRouterWorker result = (PagedRouterWorker)response;
+                    PagedRouterWorker result = PagedRouterWorker.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RouterWorker>.FromValues((IReadOnlyList<RouterWorker>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

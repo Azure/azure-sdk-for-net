@@ -23,6 +23,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetTranslationsStatusCollectionResult : Pageable<BinaryData>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -36,6 +37,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetTranslationsStatusCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
             /// all pages.            
@@ -76,9 +78,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusCollectionResult(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusCollectionResult(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -144,6 +147,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetTranslationsStatusAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -157,6 +161,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetTranslationsStatusAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
             /// all pages.            
@@ -197,9 +202,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusAsyncCollectionResult(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusAsyncCollectionResult(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -282,6 +288,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetTranslationsStatusCollectionResultOfT : Pageable<TranslationStatusResult>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -295,6 +302,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetTranslationsStatusCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
             /// all pages.            
@@ -335,9 +343,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusCollectionResultOfT(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusCollectionResultOfT(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -364,7 +373,7 @@ namespace Azure.AI.Translation.Document
                     {
                         yield break;
                     }
-                    TranslationsStatus result = (TranslationsStatus)response;
+                    TranslationsStatus result = TranslationsStatus.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<TranslationStatusResult>.FromValues((IReadOnlyList<TranslationStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -398,6 +407,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetTranslationsStatusAsyncCollectionResultOfT : AsyncPageable<TranslationStatusResult>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -411,6 +421,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetTranslationsStatusAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
             /// all pages.            
@@ -451,9 +462,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderBy"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTranslationsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTranslationsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> translationIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -488,7 +500,7 @@ namespace Azure.AI.Translation.Document
                     {
                         yield break;
                     }
-                    TranslationsStatus result = (TranslationsStatus)response;
+                    TranslationsStatus result = TranslationsStatus.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<TranslationStatusResult>.FromValues((IReadOnlyList<TranslationStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -531,6 +543,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetDocumentsStatusCollectionResult : Pageable<BinaryData>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _translationId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -545,6 +558,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetDocumentsStatusCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="translationId"> Format - uuid.  The operation id. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
@@ -586,9 +600,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusCollectionResult(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusCollectionResult(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _translationId = translationId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -655,6 +670,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetDocumentsStatusAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _translationId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -669,6 +685,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetDocumentsStatusAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="translationId"> Format - uuid.  The operation id. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
@@ -710,9 +727,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusAsyncCollectionResult(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusAsyncCollectionResult(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _translationId = translationId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -796,6 +814,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetDocumentsStatusCollectionResultOfT : Pageable<DocumentStatusResult>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _translationId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -810,6 +829,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetDocumentsStatusCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="translationId"> Format - uuid.  The operation id. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
@@ -851,9 +871,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusCollectionResultOfT(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusCollectionResultOfT(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _translationId = translationId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -881,7 +902,7 @@ namespace Azure.AI.Translation.Document
                     {
                         yield break;
                     }
-                    DocumentsStatus result = (DocumentsStatus)response;
+                    DocumentsStatus result = DocumentsStatus.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DocumentStatusResult>.FromValues((IReadOnlyList<DocumentStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -915,6 +936,7 @@ namespace Azure.AI.Translation.Document
         internal partial class GetDocumentsStatusAsyncCollectionResultOfT : AsyncPageable<DocumentStatusResult>
         {
             private readonly DocumentTranslationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _translationId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -929,6 +951,7 @@ namespace Azure.AI.Translation.Document
 
             /// <summary> Initializes a new instance of GetDocumentsStatusAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DocumentTranslationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="translationId"> Format - uuid.  The operation id. </param>
             /// <param name="maxCount">
             /// top indicates the total number of records the user wants to be returned across
@@ -970,9 +993,10 @@ namespace Azure.AI.Translation.Document
             /// <param name="orderby"> the sorting query for the collection (ex: 'CreatedDateTimeUtc asc','CreatedDateTimeUtc desc'). </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDocumentsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDocumentsStatusAsyncCollectionResultOfT(DocumentTranslationClient client, ModelReaderWriterOptions modelReaderWriterOptions, Guid translationId, int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> documentIds, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _translationId = translationId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1008,7 +1032,7 @@ namespace Azure.AI.Translation.Document
                     {
                         yield break;
                     }
-                    DocumentsStatus result = (DocumentsStatus)response;
+                    DocumentsStatus result = DocumentsStatus.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DocumentStatusResult>.FromValues((IReadOnlyList<DocumentStatusResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

@@ -186,7 +186,8 @@ namespace Azure.Compute.Batch
                     List<NetworkSecurityGroupRule> array = new List<NetworkSecurityGroupRule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NetworkSecurityGroupRule.DeserializeNetworkSecurityGroupRule(item, options));
+                        NetworkSecurityGroupRule networkSecurityGroupRule = options.ShouldReadThroughProxy<NetworkSecurityGroupRule>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<NetworkSecurityGroupRule>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : NetworkSecurityGroupRule.DeserializeNetworkSecurityGroupRule(item, options);
+                        array.Add(networkSecurityGroupRule);
                     }
                     networkSecurityGroupRules = array;
                     continue;

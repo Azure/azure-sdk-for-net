@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return DeserializeCertificateOperationBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CertificateOperationBundle"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CertificateOperationBundle FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CertificateOperationBundle>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<CertificateOperationBundle>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCertificateOperationBundle(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CertificateOperationBundle>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -205,7 +217,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    issuerParameters = IssuerParametersBundle.DeserializeIssuerParametersBundle(prop.Value, options);
+                    issuerParameters = options.ShouldReadThroughProxy<IssuerParametersBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<IssuerParametersBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : IssuerParametersBundle.DeserializeIssuerParametersBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("csr"u8))
@@ -244,7 +256,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                         error = null;
                         continue;
                     }
-                    error = KeyVaultErrorError.DeserializeKeyVaultErrorError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KeyVaultErrorError>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<KeyVaultErrorError>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : KeyVaultErrorError.DeserializeKeyVaultErrorError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("target"u8))

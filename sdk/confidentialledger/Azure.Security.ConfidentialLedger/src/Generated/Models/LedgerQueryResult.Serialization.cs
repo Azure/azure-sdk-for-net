@@ -72,6 +72,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeLedgerQueryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerQueryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LedgerQueryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LedgerQueryResult>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<LedgerQueryResult>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLedgerQueryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LedgerQueryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -155,7 +167,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    entry = LedgerEntry.DeserializeLedgerEntry(prop.Value, options);
+                    entry = options.ShouldReadThroughProxy<LedgerEntry>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerEntry>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerEntry.DeserializeLedgerEntry(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

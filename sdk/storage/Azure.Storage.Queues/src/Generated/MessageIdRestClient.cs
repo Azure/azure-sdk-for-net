@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Storage.Queues
     internal partial class MessageIdRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of MessageIdRestClient for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.Storage.Queues
         /// <summary> Initializes a new instance of MessageIdRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal MessageIdRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        internal MessageIdRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
         }
 
@@ -151,7 +155,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Update(string messageId, string popReceipt, int visibilityTimeout, QueueMessage queueMessage = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Update(messageId, popReceipt, visibilityTimeout, queueMessage, timeout, cancellationToken.ToRequestContext());
+            return Update(messageId, popReceipt, visibilityTimeout, queueMessage?.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates the visibility timeout of a message. This operation can also be used to update the contents of a message. </summary>
@@ -177,7 +181,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> UpdateAsync(string messageId, string popReceipt, int visibilityTimeout, QueueMessage queueMessage = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await UpdateAsync(messageId, popReceipt, visibilityTimeout, queueMessage, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await UpdateAsync(messageId, popReceipt, visibilityTimeout, queueMessage?.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>

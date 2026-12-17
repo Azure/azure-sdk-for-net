@@ -68,6 +68,18 @@ namespace Azure.AI.ContentUnderstanding
             return DeserializePagedContentAnalyzer(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedContentAnalyzer"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedContentAnalyzer FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedContentAnalyzer>(AzureAIContentUnderstandingContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedContentAnalyzer>(response.Content, options, AzureAIContentUnderstandingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedContentAnalyzer(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedContentAnalyzer>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<ContentAnalyzer> array = new List<ContentAnalyzer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContentAnalyzer.DeserializeContentAnalyzer(item, options));
+                        ContentAnalyzer contentAnalyzer = options.ShouldReadThroughProxy<ContentAnalyzer>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentAnalyzer>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentAnalyzer.DeserializeContentAnalyzer(item, options);
+                        array.Add(contentAnalyzer);
                     }
                     value = array;
                     continue;

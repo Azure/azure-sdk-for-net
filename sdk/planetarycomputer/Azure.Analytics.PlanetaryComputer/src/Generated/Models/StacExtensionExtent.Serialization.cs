@@ -134,12 +134,12 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 if (prop.NameEquals("spatial"u8))
                 {
-                    spatial = StacExtensionSpatialExtent.DeserializeStacExtensionSpatialExtent(prop.Value, options);
+                    spatial = options.ShouldReadThroughProxy<StacExtensionSpatialExtent>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacExtensionSpatialExtent>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacExtensionSpatialExtent.DeserializeStacExtensionSpatialExtent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("temporal"u8))
                 {
-                    temporal = StacCollectionTemporalExtent.DeserializeStacCollectionTemporalExtent(prop.Value, options);
+                    temporal = options.ShouldReadThroughProxy<StacCollectionTemporalExtent>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacCollectionTemporalExtent>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacCollectionTemporalExtent.DeserializeStacCollectionTemporalExtent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

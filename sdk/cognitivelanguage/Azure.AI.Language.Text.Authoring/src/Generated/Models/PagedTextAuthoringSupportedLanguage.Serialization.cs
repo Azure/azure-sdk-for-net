@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializePagedTextAuthoringSupportedLanguage(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAuthoringSupportedLanguage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextAuthoringSupportedLanguage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextAuthoringSupportedLanguage>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextAuthoringSupportedLanguage>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextAuthoringSupportedLanguage(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextAuthoringSupportedLanguage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringSupportedLanguage> array = new List<TextAuthoringSupportedLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringSupportedLanguage.DeserializeTextAuthoringSupportedLanguage(item, options));
+                        TextAuthoringSupportedLanguage textAuthoringSupportedLanguage = options.ShouldReadThroughProxy<TextAuthoringSupportedLanguage>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringSupportedLanguage>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringSupportedLanguage.DeserializeTextAuthoringSupportedLanguage(item, options);
+                        array.Add(textAuthoringSupportedLanguage);
                     }
                     value = array;
                     continue;

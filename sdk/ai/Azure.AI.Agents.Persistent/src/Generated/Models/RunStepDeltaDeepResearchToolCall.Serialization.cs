@@ -132,7 +132,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("deep_research"u8))
                 {
-                    deepResearch = RunStepDeepResearchToolCallDetails.DeserializeRunStepDeepResearchToolCallDetails(prop.Value, options);
+                    deepResearch = options.ShouldReadThroughProxy<RunStepDeepResearchToolCallDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeepResearchToolCallDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeepResearchToolCallDetails.DeserializeRunStepDeepResearchToolCallDetails(prop.Value, options);
                     continue;
                 }
             }

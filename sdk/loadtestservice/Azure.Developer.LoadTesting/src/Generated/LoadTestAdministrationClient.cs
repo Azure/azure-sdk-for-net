@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Developer.LoadTesting
     public partial class LoadTestAdministrationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://cnt-prod.loadtesting.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -46,6 +48,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -363,7 +366,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Response result = GetAppComponents(testId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestAppComponents)result, result);
+            return Response.FromValue(TestAppComponents.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get associated app component (collection of azure resources) for the given test. </summary>
@@ -380,7 +383,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Response result = await GetAppComponentsAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestAppComponents)result, result);
+            return Response.FromValue(TestAppComponents.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -467,7 +470,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Response result = GetServerMetricsConfig(testId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestServerMetricsConfiguration)result, result);
+            return Response.FromValue(TestServerMetricsConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List server metrics configuration for the given test. </summary>
@@ -484,7 +487,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Response result = await GetServerMetricsConfigAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestServerMetricsConfiguration)result, result);
+            return Response.FromValue(TestServerMetricsConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -562,7 +565,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Response result = GetTest(testId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LoadTest)result, result);
+            return Response.FromValue(LoadTest.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get load test details by test Id. </summary>
@@ -576,7 +579,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Response result = await GetTestAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LoadTest)result, result);
+            return Response.FromValue(LoadTest.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -660,7 +663,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
             Response result = GetTestFile(testId, fileName, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestFileInfo)result, result);
+            return Response.FromValue(TestFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get all the files that are associated with a test. </summary>
@@ -676,7 +679,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
             Response result = await GetTestFileAsync(testId, fileName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestFileInfo)result, result);
+            return Response.FromValue(TestFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -697,7 +700,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            return new GetTestFilesCollectionResult(this, testId, context, "LoadTestAdministrationClient.GetTestFiles");
+            return new GetTestFilesCollectionResult(this, _modelReaderWriterOptions, testId, context, "LoadTestAdministrationClient.GetTestFiles");
         }
 
         /// <summary>
@@ -718,7 +721,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            return new GetTestFilesAsyncCollectionResult(this, testId, context, "LoadTestAdministrationClient.GetTestFiles");
+            return new GetTestFilesAsyncCollectionResult(this, _modelReaderWriterOptions, testId, context, "LoadTestAdministrationClient.GetTestFiles");
         }
 
         /// <summary> Get all test files. </summary>
@@ -731,7 +734,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            return new GetTestFilesCollectionResultOfT(this, testId, cancellationToken.ToRequestContext(), "LoadTestAdministrationClient.GetTestFiles");
+            return new GetTestFilesCollectionResultOfT(this, _modelReaderWriterOptions, testId, cancellationToken.ToRequestContext(), "LoadTestAdministrationClient.GetTestFiles");
         }
 
         /// <summary> Get all test files. </summary>
@@ -744,7 +747,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            return new GetTestFilesAsyncCollectionResultOfT(this, testId, cancellationToken.ToRequestContext(), "LoadTestAdministrationClient.GetTestFiles");
+            return new GetTestFilesAsyncCollectionResultOfT(this, _modelReaderWriterOptions, testId, cancellationToken.ToRequestContext(), "LoadTestAdministrationClient.GetTestFiles");
         }
 
         /// <summary>
@@ -836,7 +839,7 @@ namespace Azure.Developer.LoadTesting
         internal virtual Response<TestFileInfo> UploadTestFile(string testId, string fileName, BinaryData body, LoadTestingFileType? fileType = default, CancellationToken cancellationToken = default)
         {
             Response result = UploadTestFile(testId, fileName, RequestContent.Create(body), fileType?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((TestFileInfo)result, result);
+            return Response.FromValue(TestFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -856,7 +859,7 @@ namespace Azure.Developer.LoadTesting
         internal virtual async Task<Response<TestFileInfo>> UploadTestFileAsync(string testId, string fileName, BinaryData body, LoadTestingFileType? fileType = default, CancellationToken cancellationToken = default)
         {
             Response result = await UploadTestFileAsync(testId, fileName, RequestContent.Create(body), fileType?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestFileInfo)result, result);
+            return Response.FromValue(TestFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1280,7 +1283,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
             Response result = GetTestProfile(testProfileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestProfile)result, result);
+            return Response.FromValue(TestProfile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get load test profile details by test profile Id. </summary>
@@ -1294,7 +1297,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
             Response result = await GetTestProfileAsync(testProfileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestProfile)result, result);
+            return Response.FromValue(TestProfile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1530,7 +1533,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
             Response result = GetTrigger(triggerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LoadTestingTrigger)result, result);
+            return Response.FromValue(LoadTestingTrigger.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Resource read operation template. </summary>
@@ -1544,7 +1547,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
             Response result = await GetTriggerAsync(triggerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LoadTestingTrigger)result, result);
+            return Response.FromValue(LoadTestingTrigger.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1567,6 +1570,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTriggersCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 states,
                 lastModifiedStartsOn,
@@ -1596,6 +1600,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTriggersAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 states,
                 lastModifiedStartsOn,
@@ -1617,6 +1622,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTriggersCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 states?.ToString(),
                 lastModifiedStartsOn,
@@ -1638,6 +1644,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTriggersAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 states?.ToString(),
                 lastModifiedStartsOn,
@@ -1880,7 +1887,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
             Response result = GetNotificationRule(notificationRuleId, cancellationToken.ToRequestContext());
-            return Response.FromValue((NotificationRule)result, result);
+            return Response.FromValue(NotificationRule.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Resource read operation template. </summary>
@@ -1894,7 +1901,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
             Response result = await GetNotificationRuleAsync(notificationRuleId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((NotificationRule)result, result);
+            return Response.FromValue(NotificationRule.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1917,6 +1924,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetNotificationRulesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 scopes,
                 lastModifiedStartsOn,
@@ -1946,6 +1954,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetNotificationRulesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 scopes,
                 lastModifiedStartsOn,
@@ -1967,6 +1976,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetNotificationRulesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 scopes,
                 lastModifiedStartsOn,
@@ -1988,6 +1998,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetNotificationRulesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testIds,
                 scopes,
                 lastModifiedStartsOn,
@@ -2066,8 +2077,8 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(newTestId, nameof(newTestId));
 
             CloneTestContent spreadModel = new CloneTestContent(newTestId, displayName, description, default);
-            Operation<BinaryData> result = CloneTest(waitUntil, testId, spreadModel, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
+            Operation<BinaryData> result = CloneTest(waitUntil, testId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => LoadTest.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
         }
 
         /// <summary> Clone the given test with optional overrides applied to the clone test. </summary>
@@ -2085,8 +2096,8 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(newTestId, nameof(newTestId));
 
             CloneTestContent spreadModel = new CloneTestContent(newTestId, displayName, description, default);
-            Operation<BinaryData> result = await CloneTestAsync(waitUntil, testId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
+            Operation<BinaryData> result = await CloneTestAsync(waitUntil, testId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => LoadTest.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
         }
 
         /// <summary> Generate AI Recommendations to author a load test plan using the uploaded browser recording file. </summary>
@@ -2150,7 +2161,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Operation<BinaryData> result = GenerateTestPlanRecommendations(waitUntil, testId, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
+            return ProtocolOperationHelpers.Convert(result, response => LoadTest.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
         }
 
         /// <summary> Generate AI Recommendations to author a load test plan using the uploaded browser recording file. </summary>
@@ -2164,7 +2175,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
             Operation<BinaryData> result = await GenerateTestPlanRecommendationsAsync(waitUntil, testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
+            return ProtocolOperationHelpers.Convert(result, response => LoadTest.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
         }
 
         /// <summary>
@@ -2242,7 +2253,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetOperationStatus(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((OperationStatus)result, result);
+            return Response.FromValue(OperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the status of a long running operation. </summary>
@@ -2256,7 +2267,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetOperationStatusAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((OperationStatus)result, result);
+            return Response.FromValue(OperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

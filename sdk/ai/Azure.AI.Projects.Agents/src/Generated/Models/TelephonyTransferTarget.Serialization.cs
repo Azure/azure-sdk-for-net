@@ -141,7 +141,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = TelephonyTransferDestination.DeserializeTelephonyTransferDestination(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<TelephonyTransferDestination>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyTransferDestination>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyTransferDestination.DeserializeTelephonyTransferDestination(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

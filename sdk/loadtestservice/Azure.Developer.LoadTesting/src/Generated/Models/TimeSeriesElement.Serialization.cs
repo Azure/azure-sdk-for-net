@@ -149,7 +149,8 @@ namespace Azure.Developer.LoadTesting
                     List<MetricValue> array = new List<MetricValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricValue.DeserializeMetricValue(item, options));
+                        MetricValue metricValue = options.ShouldReadThroughProxy<MetricValue>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<MetricValue>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : MetricValue.DeserializeMetricValue(item, options);
+                        array.Add(metricValue);
                     }
                     data = array;
                     continue;
@@ -163,7 +164,8 @@ namespace Azure.Developer.LoadTesting
                     List<DimensionValue> array = new List<DimensionValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DimensionValue.DeserializeDimensionValue(item, options));
+                        DimensionValue dimensionValue = options.ShouldReadThroughProxy<DimensionValue>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<DimensionValue>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : DimensionValue.DeserializeDimensionValue(item, options);
+                        array.Add(dimensionValue);
                     }
                     dimensionValues = array;
                     continue;

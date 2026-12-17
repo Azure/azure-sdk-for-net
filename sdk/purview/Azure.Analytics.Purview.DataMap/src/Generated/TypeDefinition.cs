@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Analytics.Purview.DataMap
     public partial class TypeDefinition
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of TypeDefinition for mocking. </summary>
@@ -30,13 +32,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of TypeDefinition. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal TypeDefinition(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal TypeDefinition(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -121,7 +125,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetBusinessMetadataById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            return Response.FromValue(AtlasBusinessMetadataDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the businessMetadata definition for the given guid. </summary>
@@ -135,7 +139,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetBusinessMetadataByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            return Response.FromValue(AtlasBusinessMetadataDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -213,7 +217,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetBusinessMetadataByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            return Response.FromValue(AtlasBusinessMetadataDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the businessMetadata definition by it's name (unique). </summary>
@@ -227,7 +231,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetBusinessMetadataByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            return Response.FromValue(AtlasBusinessMetadataDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -305,7 +309,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetClassificationById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            return Response.FromValue(AtlasClassificationDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the classification definition for the given GUID. </summary>
@@ -319,7 +323,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetClassificationByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            return Response.FromValue(AtlasClassificationDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -397,7 +401,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetClassificationByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            return Response.FromValue(AtlasClassificationDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the classification definition by its name (unique). </summary>
@@ -411,7 +415,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetClassificationByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            return Response.FromValue(AtlasClassificationDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -489,7 +493,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetEntityById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityDef)result, result);
+            return Response.FromValue(AtlasEntityDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the Entity definition for the given GUID. </summary>
@@ -503,7 +507,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetEntityByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityDef)result, result);
+            return Response.FromValue(AtlasEntityDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -581,7 +585,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetEntityByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityDef)result, result);
+            return Response.FromValue(AtlasEntityDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the entity definition by its name (unique). </summary>
@@ -595,7 +599,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetEntityByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityDef)result, result);
+            return Response.FromValue(AtlasEntityDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -673,7 +677,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetEnumById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEnumDef)result, result);
+            return Response.FromValue(AtlasEnumDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the enum definition for the given GUID. </summary>
@@ -687,7 +691,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetEnumByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEnumDef)result, result);
+            return Response.FromValue(AtlasEnumDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -765,7 +769,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetEnumByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEnumDef)result, result);
+            return Response.FromValue(AtlasEnumDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the enum definition by its name (unique). </summary>
@@ -779,7 +783,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetEnumByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEnumDef)result, result);
+            return Response.FromValue(AtlasEnumDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -857,7 +861,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetRelationshipById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            return Response.FromValue(AtlasRelationshipDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the relationship definition for the given GUID. </summary>
@@ -871,7 +875,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetRelationshipByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            return Response.FromValue(AtlasRelationshipDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -949,7 +953,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetRelationshipByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            return Response.FromValue(AtlasRelationshipDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the relationship definition by its name (unique). </summary>
@@ -963,7 +967,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetRelationshipByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            return Response.FromValue(AtlasRelationshipDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1041,7 +1045,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetStructById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasStructDef)result, result);
+            return Response.FromValue(AtlasStructDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the struct definition for the given GUID. </summary>
@@ -1055,7 +1059,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetStructByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasStructDef)result, result);
+            return Response.FromValue(AtlasStructDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1133,7 +1137,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetStructByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasStructDef)result, result);
+            return Response.FromValue(AtlasStructDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the struct definition by its name (unique). </summary>
@@ -1147,7 +1151,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetStructByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasStructDef)result, result);
+            return Response.FromValue(AtlasStructDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1225,7 +1229,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypeDef)result, result);
+            return Response.FromValue(AtlasTypeDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the type definition for the given GUID. </summary>
@@ -1239,7 +1243,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypeDef)result, result);
+            return Response.FromValue(AtlasTypeDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1317,7 +1321,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypeDef)result, result);
+            return Response.FromValue(AtlasTypeDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the type definition by its name (unique). </summary>
@@ -1331,7 +1335,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypeDef)result, result);
+            return Response.FromValue(AtlasTypeDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1502,7 +1506,7 @@ namespace Azure.Analytics.Purview.DataMap
         public virtual Response<AtlasTypesDef> GetTypeDefinition(bool? includeTermTemplate = default, TypeCategory? @type = default, CancellationToken cancellationToken = default)
         {
             Response result = GetTypeDefinition(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypesDef)result, result);
+            return Response.FromValue(AtlasTypesDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List all type definitions in bulk. </summary>
@@ -1517,7 +1521,7 @@ namespace Azure.Analytics.Purview.DataMap
         public virtual async Task<Response<AtlasTypesDef>> GetTypeDefinitionAsync(bool? includeTermTemplate = default, TypeCategory? @type = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetTypeDefinitionAsync(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypesDef)result, result);
+            return Response.FromValue(AtlasTypesDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1591,8 +1595,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchCreate(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = BatchCreate(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasTypesDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create all atlas type definitions in bulk. Please avoid recreating existing types. </summary>
@@ -1604,8 +1608,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchCreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = await BatchCreateAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasTypesDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1684,8 +1688,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchUpdate(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = BatchUpdate(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AtlasTypesDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1700,8 +1704,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchUpdateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = await BatchUpdateAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AtlasTypesDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1775,7 +1779,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return BatchDelete(body, cancellationToken.ToRequestContext());
+            return BatchDelete(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete API for all types in bulk. </summary>
@@ -1787,7 +1791,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return await BatchDeleteAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await BatchDeleteAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1873,7 +1877,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasTypeDefHeader.DeserializeAtlasTypeDefHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasTypeDefHeader atlasTypeDefHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasTypeDefHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasTypeDefHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasTypeDefHeader.DeserializeAtlasTypeDefHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasTypeDefHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasTypeDefHeader>)value, result);
         }
@@ -1895,7 +1900,8 @@ namespace Azure.Analytics.Purview.DataMap
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(AtlasTypeDefHeader.DeserializeAtlasTypeDefHeader(item, ModelSerializationExtensions.WireOptions));
+                AtlasTypeDefHeader atlasTypeDefHeader = _modelReaderWriterOptions.ShouldReadThroughProxy<AtlasTypeDefHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasTypeDefHeader>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPurviewDataMapContext.Default) : AtlasTypeDefHeader.DeserializeAtlasTypeDefHeader(item, _modelReaderWriterOptions);
+                value.Add(atlasTypeDefHeader);
             }
             return Response.FromValue((IReadOnlyList<AtlasTypeDefHeader>)value, result);
         }
@@ -1975,7 +1981,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetTermTemplateById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((TermTemplateDef)result, result);
+            return Response.FromValue(TermTemplateDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the term template definition for the given GUID. </summary>
@@ -1989,7 +1995,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetTermTemplateByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TermTemplateDef)result, result);
+            return Response.FromValue(TermTemplateDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2067,7 +2073,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetTermTemplateByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((TermTemplateDef)result, result);
+            return Response.FromValue(TermTemplateDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the term template definition by its name (unique). </summary>
@@ -2081,7 +2087,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetTermTemplateByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TermTemplateDef)result, result);
+            return Response.FromValue(TermTemplateDef.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

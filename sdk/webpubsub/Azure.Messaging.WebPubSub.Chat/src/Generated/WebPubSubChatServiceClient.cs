@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Messaging.WebPubSub.Chat
     public partial class WebPubSubChatServiceClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://webpubsub.azure.com/.default" };
         private readonly string _apiVersion;
         private readonly string _hub;
@@ -109,7 +111,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             Response result = GetConversation(conversationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatConversation)result, result);
+            return Response.FromValue(WebPubSubChatConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get conversation information. </summary>
@@ -123,7 +125,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             Response result = await GetConversationAsync(conversationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatConversation)result, result);
+            return Response.FromValue(WebPubSubChatConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -150,6 +152,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetMessagesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 conversationId,
                 latestMessageId,
                 earliestMessageId,
@@ -182,6 +185,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetMessagesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 conversationId,
                 latestMessageId,
                 earliestMessageId,
@@ -380,7 +384,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetRoles(int? maxPageSize, RequestContext context)
         {
-            return new GetRolesCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                context,
+                "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary>
@@ -397,7 +407,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetRolesAsync(int? maxPageSize, RequestContext context)
         {
-            return new GetRolesAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                context,
+                "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary> Query roles in a hub. </summary>
@@ -406,7 +422,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatRole> GetRoles(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRolesCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                cancellationToken.ToRequestContext(),
+                "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary> Query roles in a hub. </summary>
@@ -415,7 +437,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatRole> GetRolesAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRolesAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRoles");
+            return new GetRolesAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                cancellationToken.ToRequestContext(),
+                "WebPubSubChatServiceClient.GetRoles");
         }
 
         /// <summary>
@@ -493,7 +521,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
             Response result = GetRole(roleName, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            return Response.FromValue(WebPubSubChatRole.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get role information. </summary>
@@ -507,7 +535,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
 
             Response result = await GetRoleAsync(roleName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            return Response.FromValue(WebPubSubChatRole.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -593,8 +621,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
             Argument.AssertNotNull(role, nameof(role));
 
-            Response result = CreateOrReplaceRole(roleName, role, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            Response result = CreateOrReplaceRole(roleName, role.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(WebPubSubChatRole.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a role. </summary>
@@ -610,8 +638,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roleName, nameof(roleName));
             Argument.AssertNotNull(role, nameof(role));
 
-            Response result = await CreateOrReplaceRoleAsync(roleName, role, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRole)result, result);
+            Response result = await CreateOrReplaceRoleAsync(roleName, role.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(WebPubSubChatRole.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -722,7 +750,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetRooms(int? maxPageSize, RequestContext context)
         {
-            return new GetRoomsCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                context,
+                "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary>
@@ -739,7 +773,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetRoomsAsync(int? maxPageSize, RequestContext context)
         {
-            return new GetRoomsAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                context,
+                "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary> List rooms with pagination. </summary>
@@ -748,7 +788,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatRoom> GetRooms(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoomsCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                cancellationToken.ToRequestContext(),
+                "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary> List rooms with pagination. </summary>
@@ -757,7 +803,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatRoom> GetRoomsAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoomsAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetRooms");
+            return new GetRoomsAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                cancellationToken.ToRequestContext(),
+                "WebPubSubChatServiceClient.GetRooms");
         }
 
         /// <summary>
@@ -843,8 +895,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNull(room, nameof(room));
 
-            Response result = CreateOrReplaceRoom(roomId, room, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            Response result = CreateOrReplaceRoom(roomId, room.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(WebPubSubChatRoom.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a room with a client-specified ID. </summary>
@@ -860,8 +912,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNull(room, nameof(room));
 
-            Response result = await CreateOrReplaceRoomAsync(roomId, room, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            Response result = await CreateOrReplaceRoomAsync(roomId, room.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(WebPubSubChatRoom.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -939,7 +991,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
             Response result = GetRoom(roomId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            return Response.FromValue(WebPubSubChatRoom.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get room information. </summary>
@@ -953,7 +1005,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
             Response result = await GetRoomAsync(roomId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRoom)result, result);
+            return Response.FromValue(WebPubSubChatRoom.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1071,6 +1123,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetTopicsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1099,6 +1152,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetTopicsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1119,6 +1173,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetTopicsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1139,6 +1194,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetTopicsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1235,8 +1291,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
-            Response result = CreateOrReplaceTopic(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatTopic)result, result);
+            Response result = CreateOrReplaceTopic(roomId, topicId, topic.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(WebPubSubChatTopic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a topic with a client-specified ID. </summary>
@@ -1254,8 +1310,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
-            Response result = await CreateOrReplaceTopicAsync(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatTopic)result, result);
+            Response result = await CreateOrReplaceTopicAsync(roomId, topicId, topic.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(WebPubSubChatTopic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1339,7 +1395,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
             Response result = GetTopic(roomId, topicId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatTopic)result, result);
+            return Response.FromValue(WebPubSubChatTopic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get topic information. </summary>
@@ -1355,7 +1411,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
             Response result = await GetTopicAsync(roomId, topicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatTopic)result, result);
+            return Response.FromValue(WebPubSubChatTopic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1555,6 +1611,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomMembersCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1583,6 +1640,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomMembersAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1603,6 +1661,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomMembersCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1623,6 +1682,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomMembersAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 roomId,
                 maxPageSize,
                 default,
@@ -1719,8 +1779,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(member, nameof(member));
 
-            Response result = CreateOrReplaceRoomMember(roomId, userId, member, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatRoomMember)result, result);
+            Response result = CreateOrReplaceRoomMember(roomId, userId, member.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(WebPubSubChatRoomMember.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a room member. </summary>
@@ -1738,8 +1798,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(member, nameof(member));
 
-            Response result = await CreateOrReplaceRoomMemberAsync(roomId, userId, member, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatRoomMember)result, result);
+            Response result = await CreateOrReplaceRoomMemberAsync(roomId, userId, member.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(WebPubSubChatRoomMember.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1858,7 +1918,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUsers(int? maxPageSize, RequestContext context)
         {
-            return new GetUsersCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                context,
+                "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary>
@@ -1875,7 +1941,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUsersAsync(int? maxPageSize, RequestContext context)
         {
-            return new GetUsersAsyncCollectionResult(this, maxPageSize, default, context, "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                context,
+                "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary> List all users with pagination. </summary>
@@ -1884,7 +1956,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WebPubSubChatUser> GetUsers(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetUsersCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                cancellationToken.ToRequestContext(),
+                "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary> List all users with pagination. </summary>
@@ -1893,7 +1971,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WebPubSubChatUser> GetUsersAsync(int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetUsersAsyncCollectionResultOfT(this, maxPageSize, default, cancellationToken.ToRequestContext(), "WebPubSubChatServiceClient.GetUsers");
+            return new GetUsersAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                maxPageSize,
+                default,
+                cancellationToken.ToRequestContext(),
+                "WebPubSubChatServiceClient.GetUsers");
         }
 
         /// <summary>
@@ -1971,7 +2055,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
             Response result = GetUser(userId, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            return Response.FromValue(WebPubSubChatUser.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a user's profile. The response is a polymorphic `ChatUser` (e.g. `HumanChatUser`) selected by the `kind` discriminator. </summary>
@@ -1985,7 +2069,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
             Response result = await GetUserAsync(userId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            return Response.FromValue(WebPubSubChatUser.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2071,8 +2155,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(user, nameof(user));
 
-            Response result = CreateOrReplaceUser(userId, user, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            Response result = CreateOrReplaceUser(userId, user.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(WebPubSubChatUser.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a user. The request body is a polymorphic `ChatUser` (e.g. `HumanChatUser`) selected by the `kind` discriminator. </summary>
@@ -2088,8 +2172,8 @@ namespace Azure.Messaging.WebPubSub.Chat
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
             Argument.AssertNotNull(user, nameof(user));
 
-            Response result = await CreateOrReplaceUserAsync(userId, user, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WebPubSubChatUser)result, result);
+            Response result = await CreateOrReplaceUserAsync(userId, user.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(WebPubSubChatUser.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2207,6 +2291,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomsForUserCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 userId,
                 maxPageSize,
                 default,
@@ -2235,6 +2320,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomsForUserAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 userId,
                 maxPageSize,
                 default,
@@ -2255,6 +2341,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomsForUserCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 userId,
                 maxPageSize,
                 default,
@@ -2275,6 +2362,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             return new GetRoomsForUserAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 userId,
                 maxPageSize,
                 default,
@@ -2351,7 +2439,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal virtual Response<GenerateClientTokenResult> GenerateClientToken(string userId = default, IEnumerable<string> role = default, int? minutesToExpire = default, CancellationToken cancellationToken = default)
         {
             Response result = GenerateClientToken(userId, role, minutesToExpire, cancellationToken.ToRequestContext());
-            return Response.FromValue((GenerateClientTokenResult)result, result);
+            return Response.FromValue(GenerateClientTokenResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Generate a token for connecting a client to Azure Web PubSub. </summary>
@@ -2363,7 +2451,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal virtual async Task<Response<GenerateClientTokenResult>> GenerateClientTokenAsync(string userId = default, IEnumerable<string> role = default, int? minutesToExpire = default, CancellationToken cancellationToken = default)
         {
             Response result = await GenerateClientTokenAsync(userId, role, minutesToExpire, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GenerateClientTokenResult)result, result);
+            return Response.FromValue(GenerateClientTokenResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

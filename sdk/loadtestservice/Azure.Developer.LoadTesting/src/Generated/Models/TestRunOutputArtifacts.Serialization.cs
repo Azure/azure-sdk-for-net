@@ -148,7 +148,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    resultFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    resultFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("logsFileInfo"u8))
@@ -157,7 +157,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    logsFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    logsFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("artifactsContainerInfo"u8))
@@ -166,7 +166,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    artifactsContainerInfo = ArtifactsContainerInfo.DeserializeArtifactsContainerInfo(prop.Value, options);
+                    artifactsContainerInfo = options.ShouldReadThroughProxy<ArtifactsContainerInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<ArtifactsContainerInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : ArtifactsContainerInfo.DeserializeArtifactsContainerInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reportFileInfo"u8))
@@ -175,7 +175,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    reportFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    reportFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Developer.DevCenter
     public partial class DeploymentEnvironmentsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://devcenter.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -55,6 +57,7 @@ namespace Azure.Developer.DevCenter
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -99,7 +102,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetAllEnvironmentsCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetAllEnvironments");
+            return new GetAllEnvironmentsCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetAllEnvironments");
         }
 
         /// <summary>
@@ -120,7 +123,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetAllEnvironmentsAsyncCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetAllEnvironments");
+            return new GetAllEnvironmentsAsyncCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetAllEnvironments");
         }
 
         /// <summary> Lists the environments for a project. </summary>
@@ -133,7 +136,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetAllEnvironmentsCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetAllEnvironments");
+            return new GetAllEnvironmentsCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetAllEnvironments");
         }
 
         /// <summary> Lists the environments for a project. </summary>
@@ -146,7 +149,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetAllEnvironmentsAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetAllEnvironments");
+            return new GetAllEnvironmentsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetAllEnvironments");
         }
 
         /// <summary>
@@ -169,7 +172,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetEnvironmentsCollectionResult(this, projectName, userId, context, "DeploymentEnvironmentsClient.GetEnvironments");
+            return new GetEnvironmentsCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                context,
+                "DeploymentEnvironmentsClient.GetEnvironments");
         }
 
         /// <summary>
@@ -192,7 +201,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetEnvironmentsAsyncCollectionResult(this, projectName, userId, context, "DeploymentEnvironmentsClient.GetEnvironments");
+            return new GetEnvironmentsAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                context,
+                "DeploymentEnvironmentsClient.GetEnvironments");
         }
 
         /// <summary> Lists the environments for a project and user. </summary>
@@ -207,7 +222,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetEnvironmentsCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironments");
+            return new GetEnvironmentsCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                cancellationToken.ToRequestContext(),
+                "DeploymentEnvironmentsClient.GetEnvironments");
         }
 
         /// <summary> Lists the environments for a project and user. </summary>
@@ -222,7 +243,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return new GetEnvironmentsAsyncCollectionResultOfT(this, projectName, userId, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironments");
+            return new GetEnvironmentsAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                userId,
+                cancellationToken.ToRequestContext(),
+                "DeploymentEnvironmentsClient.GetEnvironments");
         }
 
         /// <summary>
@@ -312,7 +339,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(environmentName, nameof(environmentName));
 
             Response result = GetEnvironment(projectName, userId, environmentName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevCenterEnvironment)result, result);
+            return Response.FromValue(DevCenterEnvironment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets an environment. </summary>
@@ -330,7 +357,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(environmentName, nameof(environmentName));
 
             Response result = await GetEnvironmentAsync(projectName, userId, environmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevCenterEnvironment)result, result);
+            return Response.FromValue(DevCenterEnvironment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates or updates an environment. </summary>
@@ -505,7 +532,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetCatalogsCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetCatalogs");
+            return new GetCatalogsCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetCatalogs");
         }
 
         /// <summary>
@@ -526,7 +553,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetCatalogsAsyncCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetCatalogs");
+            return new GetCatalogsAsyncCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetCatalogs");
         }
 
         /// <summary> Lists all of the catalogs available for a project. </summary>
@@ -539,7 +566,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetCatalogsCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetCatalogs");
+            return new GetCatalogsCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetCatalogs");
         }
 
         /// <summary> Lists all of the catalogs available for a project. </summary>
@@ -552,7 +579,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetCatalogsAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetCatalogs");
+            return new GetCatalogsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetCatalogs");
         }
 
         /// <summary>
@@ -636,7 +663,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
             Response result = GetCatalog(projectName, catalogName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevCenterCatalog)result, result);
+            return Response.FromValue(DevCenterCatalog.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the specified catalog within the project. </summary>
@@ -652,7 +679,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
             Response result = await GetCatalogAsync(projectName, catalogName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevCenterCatalog)result, result);
+            return Response.FromValue(DevCenterCatalog.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -673,7 +700,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentDefinitionsCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
+            return new GetEnvironmentDefinitionsCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
         }
 
         /// <summary>
@@ -694,7 +721,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentDefinitionsAsyncCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
+            return new GetEnvironmentDefinitionsAsyncCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
         }
 
         /// <summary> Lists all environment definitions available for a project. </summary>
@@ -707,7 +734,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentDefinitionsCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
+            return new GetEnvironmentDefinitionsCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
         }
 
         /// <summary> Lists all environment definitions available for a project. </summary>
@@ -720,7 +747,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentDefinitionsAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
+            return new GetEnvironmentDefinitionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentDefinitions");
         }
 
         /// <summary>
@@ -743,7 +770,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
-            return new GetEnvironmentDefinitionsByCatalogCollectionResult(this, projectName, catalogName, context, "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
+            return new GetEnvironmentDefinitionsByCatalogCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                catalogName,
+                context,
+                "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
         }
 
         /// <summary>
@@ -766,7 +799,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
-            return new GetEnvironmentDefinitionsByCatalogAsyncCollectionResult(this, projectName, catalogName, context, "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
+            return new GetEnvironmentDefinitionsByCatalogAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                catalogName,
+                context,
+                "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
         }
 
         /// <summary> Lists all environment definitions available within a catalog. </summary>
@@ -781,7 +820,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
-            return new GetEnvironmentDefinitionsByCatalogCollectionResultOfT(this, projectName, catalogName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
+            return new GetEnvironmentDefinitionsByCatalogCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                catalogName,
+                cancellationToken.ToRequestContext(),
+                "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
         }
 
         /// <summary> Lists all environment definitions available within a catalog. </summary>
@@ -796,7 +841,13 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
 
-            return new GetEnvironmentDefinitionsByCatalogAsyncCollectionResultOfT(this, projectName, catalogName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
+            return new GetEnvironmentDefinitionsByCatalogAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                projectName,
+                catalogName,
+                cancellationToken.ToRequestContext(),
+                "DeploymentEnvironmentsClient.GetEnvironmentDefinitionsByCatalog");
         }
 
         /// <summary>
@@ -886,7 +937,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(definitionName, nameof(definitionName));
 
             Response result = GetEnvironmentDefinition(projectName, catalogName, definitionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((EnvironmentDefinition)result, result);
+            return Response.FromValue(EnvironmentDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get an environment definition from a catalog. </summary>
@@ -904,7 +955,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(definitionName, nameof(definitionName));
 
             Response result = await GetEnvironmentDefinitionAsync(projectName, catalogName, definitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EnvironmentDefinition)result, result);
+            return Response.FromValue(EnvironmentDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -925,7 +976,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentTypesCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentTypes");
+            return new GetEnvironmentTypesCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentTypes");
         }
 
         /// <summary>
@@ -946,7 +997,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentTypesAsyncCollectionResult(this, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentTypes");
+            return new GetEnvironmentTypesAsyncCollectionResult(this, _modelReaderWriterOptions, projectName, context, "DeploymentEnvironmentsClient.GetEnvironmentTypes");
         }
 
         /// <summary> Lists all environment types configured for a project. </summary>
@@ -959,7 +1010,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentTypesCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentTypes");
+            return new GetEnvironmentTypesCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentTypes");
         }
 
         /// <summary> Lists all environment types configured for a project. </summary>
@@ -972,7 +1023,7 @@ namespace Azure.Developer.DevCenter
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return new GetEnvironmentTypesAsyncCollectionResultOfT(this, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentTypes");
+            return new GetEnvironmentTypesAsyncCollectionResultOfT(this, _modelReaderWriterOptions, projectName, cancellationToken.ToRequestContext(), "DeploymentEnvironmentsClient.GetEnvironmentTypes");
         }
     }
 }

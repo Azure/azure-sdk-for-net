@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeploymentsList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeploymentsList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeploymentsList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeploymentsList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeploymentsList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeploymentsList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeploymentsList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<Deployment> array = new List<Deployment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Deployment.DeserializeDeployment(item, options));
+                        Deployment deployment = options.ShouldReadThroughProxy<Deployment>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Deployment>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : Deployment.DeserializeDeployment(item, options);
+                        array.Add(deployment);
                     }
                     value = array;
                     continue;

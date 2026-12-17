@@ -142,7 +142,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    diskEncryptionSet = DiskEncryptionSetParameters.DeserializeDiskEncryptionSetParameters(prop.Value, options);
+                    diskEncryptionSet = options.ShouldReadThroughProxy<DiskEncryptionSetParameters>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<DiskEncryptionSetParameters>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : DiskEncryptionSetParameters.DeserializeDiskEncryptionSetParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageAccountType"u8))
@@ -160,7 +160,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    securityProfile = BatchVmDiskSecurityProfile.DeserializeBatchVmDiskSecurityProfile(prop.Value, options);
+                    securityProfile = options.ShouldReadThroughProxy<BatchVmDiskSecurityProfile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchVmDiskSecurityProfile>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchVmDiskSecurityProfile.DeserializeBatchVmDiskSecurityProfile(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

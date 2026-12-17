@@ -131,7 +131,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("source"u8))
                 {
-                    source = VoiceAgentSoundscapeSourceConfiguration.DeserializeVoiceAgentSoundscapeSourceConfiguration(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<VoiceAgentSoundscapeSourceConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeSourceConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeSourceConfiguration.DeserializeVoiceAgentSoundscapeSourceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("gain"u8))

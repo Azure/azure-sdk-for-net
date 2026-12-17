@@ -62,6 +62,18 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalysisResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalysisResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalysisResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalysisResult>(AzureAIContentUnderstandingContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalysisResult>(response.Content, options, AzureAIContentUnderstandingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalysisResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalysisResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -260,7 +272,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<AnalysisContent> array = new List<AnalysisContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalysisContent.DeserializeAnalysisContent(item, options));
+                        AnalysisContent analysisContent = options.ShouldReadThroughProxy<AnalysisContent>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<AnalysisContent>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : AnalysisContent.DeserializeAnalysisContent(item, options);
+                        array.Add(analysisContent);
                     }
                     contents = array;
                     continue;
@@ -283,10 +296,16 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a response to a AnalysisResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static AnalysisResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalysisResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAnalysisResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<AnalysisResult>(AzureAIContentUnderstandingContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalysisResult>(element.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default);
+            }
+            return DeserializeAnalysisResult(element, options);
         }
     }
 }

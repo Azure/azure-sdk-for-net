@@ -195,7 +195,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<ContentColumnMapping> array = new List<ContentColumnMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContentColumnMapping.DeserializeContentColumnMapping(item, options));
+                        ContentColumnMapping contentColumnMapping = options.ShouldReadThroughProxy<ContentColumnMapping>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ContentColumnMapping>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ContentColumnMapping.DeserializeContentColumnMapping(item, options);
+                        array.Add(contentColumnMapping);
                     }
                     contentColumns = array;
                     continue;
@@ -209,7 +210,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<EmbeddingColumnMapping> array = new List<EmbeddingColumnMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmbeddingColumnMapping.DeserializeEmbeddingColumnMapping(item, options));
+                        EmbeddingColumnMapping embeddingColumnMapping = options.ShouldReadThroughProxy<EmbeddingColumnMapping>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<EmbeddingColumnMapping>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : EmbeddingColumnMapping.DeserializeEmbeddingColumnMapping(item, options);
+                        array.Add(embeddingColumnMapping);
                     }
                     embeddingColumns = array;
                     continue;
@@ -220,7 +222,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    ingestionParameters = KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
+                    ingestionParameters = options.ShouldReadThroughProxy<KnowledgeSourceIngestionParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceIngestionParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdResources"u8))
@@ -229,7 +231,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    createdResources = CreatedResources.DeserializeCreatedResources(prop.Value, options);
+                    createdResources = options.ShouldReadThroughProxy<CreatedResources>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CreatedResources>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CreatedResources.DeserializeCreatedResources(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

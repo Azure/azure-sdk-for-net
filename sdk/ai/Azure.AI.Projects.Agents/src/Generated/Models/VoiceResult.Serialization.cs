@@ -68,6 +68,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeVoiceResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="VoiceResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static VoiceResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<VoiceResult>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<VoiceResult>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeVoiceResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<VoiceResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -372,7 +385,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audio = VoiceResponseAudio.DeserializeVoiceResponseAudio(prop.Value, options);
+                    audio = options.ShouldReadThroughProxy<VoiceResponseAudio>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceResponseAudio>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceResponseAudio.DeserializeVoiceResponseAudio(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("temperature"u8))

@@ -18,16 +18,19 @@ namespace Azure.AI.Projects
         internal partial class GetModelVersionsCollectionResult : CollectionResult
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetModelVersionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetModelVersionsCollectionResult(AIProjectModels client, string name, RequestOptions options)
+            public GetModelVersionsCollectionResult(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -43,7 +46,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -57,7 +60,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -89,16 +92,19 @@ namespace Azure.AI.Projects
         internal partial class GetModelVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetModelVersionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetModelVersionsAsyncCollectionResult(AIProjectModels client, string name, RequestOptions options)
+            public GetModelVersionsAsyncCollectionResult(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -114,7 +120,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -128,7 +134,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -161,16 +167,19 @@ namespace Azure.AI.Projects
         internal partial class GetModelVersionsCollectionResultOfT : CollectionResult<ModelVersion>
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetModelVersionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetModelVersionsCollectionResultOfT(AIProjectModels client, string name, RequestOptions options)
+            public GetModelVersionsCollectionResultOfT(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -186,7 +195,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -200,7 +209,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -216,7 +225,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ModelVersion> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedModelVersion)page).Value;
+                return PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -241,16 +250,19 @@ namespace Azure.AI.Projects
         internal partial class GetModelVersionsAsyncCollectionResultOfT : AsyncCollectionResult<ModelVersion>
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetModelVersionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetModelVersionsAsyncCollectionResultOfT(AIProjectModels client, string name, RequestOptions options)
+            public GetModelVersionsAsyncCollectionResultOfT(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -266,7 +278,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -280,7 +292,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -296,7 +308,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ModelVersion> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ModelVersion item in ((PagedModelVersion)page).Value)
+                foreach (ModelVersion item in PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();
@@ -324,14 +336,17 @@ namespace Azure.AI.Projects
         internal partial class GetLatestModelVersionsCollectionResult : CollectionResult
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetLatestModelVersionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestModelVersionsCollectionResult(AIProjectModels client, RequestOptions options)
+            public GetLatestModelVersionsCollectionResult(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -346,7 +361,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -360,7 +375,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -392,14 +407,17 @@ namespace Azure.AI.Projects
         internal partial class GetLatestModelVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetLatestModelVersionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestModelVersionsAsyncCollectionResult(AIProjectModels client, RequestOptions options)
+            public GetLatestModelVersionsAsyncCollectionResult(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -414,7 +432,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -428,7 +446,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -461,14 +479,17 @@ namespace Azure.AI.Projects
         internal partial class GetLatestModelVersionsCollectionResultOfT : CollectionResult<ModelVersion>
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetLatestModelVersionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestModelVersionsCollectionResultOfT(AIProjectModels client, RequestOptions options)
+            public GetLatestModelVersionsCollectionResultOfT(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -483,7 +504,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -497,7 +518,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -513,7 +534,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ModelVersion> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedModelVersion)page).Value;
+                return PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -538,14 +559,17 @@ namespace Azure.AI.Projects
         internal partial class GetLatestModelVersionsAsyncCollectionResultOfT : AsyncCollectionResult<ModelVersion>
         {
             private readonly AIProjectModels _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetLatestModelVersionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectModels client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestModelVersionsAsyncCollectionResultOfT(AIProjectModels client, RequestOptions options)
+            public GetLatestModelVersionsAsyncCollectionResultOfT(AIProjectModels client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -560,7 +584,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedModelVersion)result).NextLink;
+                    nextPageUri = PagedModelVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -574,7 +598,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedModelVersion)page).NextLink;
+                Uri nextPage = PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -590,7 +614,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ModelVersion> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ModelVersion item in ((PagedModelVersion)page).Value)
+                foreach (ModelVersion item in PagedModelVersion.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

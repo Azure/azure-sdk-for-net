@@ -18,18 +18,21 @@ namespace Azure.AI.Projects
         internal partial class GetAllCollectionResult : CollectionResult
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly bool? _enabled;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResult(ProjectSchedules client, string @type, bool? enabled, RequestOptions options)
+            public GetAllCollectionResult(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _type = @type;
                 _enabled = enabled;
                 _options = options;
@@ -46,7 +49,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
+                    nextPageUri = PagedProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -60,7 +63,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
+                Uri nextPage = PagedProjectsSchedule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -92,18 +95,21 @@ namespace Azure.AI.Projects
         internal partial class GetAllAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly bool? _enabled;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResult(ProjectSchedules client, string @type, bool? enabled, RequestOptions options)
+            public GetAllAsyncCollectionResult(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _type = @type;
                 _enabled = enabled;
                 _options = options;
@@ -120,7 +126,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
+                    nextPageUri = PagedProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -134,7 +140,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
+                Uri nextPage = PagedProjectsSchedule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -167,18 +173,21 @@ namespace Azure.AI.Projects
         internal partial class GetAllCollectionResultOfT : CollectionResult<ProjectsSchedule>
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly bool? _enabled;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResultOfT(ProjectSchedules client, string @type, bool? enabled, RequestOptions options)
+            public GetAllCollectionResultOfT(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _type = @type;
                 _enabled = enabled;
                 _options = options;
@@ -195,7 +204,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
+                    nextPageUri = PagedProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -209,7 +218,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
+                Uri nextPage = PagedProjectsSchedule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -225,7 +234,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ProjectsSchedule> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedProjectsSchedule)page).Value;
+                return PagedProjectsSchedule.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -250,18 +259,21 @@ namespace Azure.AI.Projects
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<ProjectsSchedule>
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly bool? _enabled;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResultOfT(ProjectSchedules client, string @type, bool? enabled, RequestOptions options)
+            public GetAllAsyncCollectionResultOfT(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _type = @type;
                 _enabled = enabled;
                 _options = options;
@@ -278,7 +290,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
+                    nextPageUri = PagedProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -292,7 +304,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
+                Uri nextPage = PagedProjectsSchedule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -308,7 +320,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ProjectsSchedule> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ProjectsSchedule item in ((PagedProjectsSchedule)page).Value)
+                foreach (ProjectsSchedule item in PagedProjectsSchedule.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();
@@ -336,6 +348,7 @@ namespace Azure.AI.Projects
         internal partial class GetRunsCollectionResult : CollectionResult
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _id;
             private readonly string _type;
             private readonly bool? _enabled;
@@ -343,13 +356,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetRunsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="id"> Identifier of the schedule. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRunsCollectionResult(ProjectSchedules client, string id, string @type, bool? enabled, RequestOptions options)
+            public GetRunsCollectionResult(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string id, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _id = id;
                 _type = @type;
                 _enabled = enabled;
@@ -367,7 +382,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedScheduleRun)result).NextLink;
+                    nextPageUri = PagedScheduleRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -381,7 +396,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedScheduleRun)page).NextLink;
+                Uri nextPage = PagedScheduleRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -413,6 +428,7 @@ namespace Azure.AI.Projects
         internal partial class GetRunsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _id;
             private readonly string _type;
             private readonly bool? _enabled;
@@ -420,13 +436,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetRunsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="id"> Identifier of the schedule. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRunsAsyncCollectionResult(ProjectSchedules client, string id, string @type, bool? enabled, RequestOptions options)
+            public GetRunsAsyncCollectionResult(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string id, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _id = id;
                 _type = @type;
                 _enabled = enabled;
@@ -444,7 +462,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedScheduleRun)result).NextLink;
+                    nextPageUri = PagedScheduleRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -458,7 +476,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedScheduleRun)page).NextLink;
+                Uri nextPage = PagedScheduleRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -491,6 +509,7 @@ namespace Azure.AI.Projects
         internal partial class GetRunsCollectionResultOfT : CollectionResult<ScheduleRun>
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _id;
             private readonly string _type;
             private readonly bool? _enabled;
@@ -498,13 +517,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetRunsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="id"> Identifier of the schedule. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRunsCollectionResultOfT(ProjectSchedules client, string id, string @type, bool? enabled, RequestOptions options)
+            public GetRunsCollectionResultOfT(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string id, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _id = id;
                 _type = @type;
                 _enabled = enabled;
@@ -522,7 +543,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedScheduleRun)result).NextLink;
+                    nextPageUri = PagedScheduleRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -536,7 +557,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedScheduleRun)page).NextLink;
+                Uri nextPage = PagedScheduleRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -552,7 +573,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ScheduleRun> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedScheduleRun)page).Value;
+                return PagedScheduleRun.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -577,6 +598,7 @@ namespace Azure.AI.Projects
         internal partial class GetRunsAsyncCollectionResultOfT : AsyncCollectionResult<ScheduleRun>
         {
             private readonly ProjectSchedules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _id;
             private readonly string _type;
             private readonly bool? _enabled;
@@ -584,13 +606,15 @@ namespace Azure.AI.Projects
 
             /// <summary> Initializes a new instance of GetRunsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ProjectSchedules client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="id"> Identifier of the schedule. </param>
             /// <param name="type"> Filter by the type of schedule. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRunsAsyncCollectionResultOfT(ProjectSchedules client, string id, string @type, bool? enabled, RequestOptions options)
+            public GetRunsAsyncCollectionResultOfT(ProjectSchedules client, ModelReaderWriterOptions modelReaderWriterOptions, string id, string @type, bool? enabled, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _id = id;
                 _type = @type;
                 _enabled = enabled;
@@ -608,7 +632,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedScheduleRun)result).NextLink;
+                    nextPageUri = PagedScheduleRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -622,7 +646,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedScheduleRun)page).NextLink;
+                Uri nextPage = PagedScheduleRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -638,7 +662,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ScheduleRun> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ScheduleRun item in ((PagedScheduleRun)page).Value)
+                foreach (ScheduleRun item in PagedScheduleRun.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

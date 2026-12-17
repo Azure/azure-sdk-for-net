@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Evaluation
     public partial class ProjectInsights
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ProjectInsights for mocking. </summary>
@@ -25,13 +26,15 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Initializes a new instance of ProjectInsights. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ProjectInsights(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal ProjectInsights(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -115,8 +118,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(insight, nameof(insight));
 
-            ClientResult result = Generate(insight, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            ClientResult result = Generate(insight.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ProjectsInsight.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Generates an insights report from the provided evaluation configuration. </summary>
@@ -129,8 +132,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(insight, nameof(insight));
 
-            ClientResult result = await GenerateAsync(insight, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            ClientResult result = await GenerateAsync(insight.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ProjectsInsight.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -214,7 +217,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             ClientResult result = Get(id, foundryFeatures?.ToSerialString(), includeCoordinates, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsInsight.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified insight report and its results. </summary>
@@ -230,7 +233,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             ClientResult result = await GetAsync(id, foundryFeatures?.ToSerialString(), includeCoordinates, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsInsight)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsInsight.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -258,6 +261,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 return new GetAllCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     foundryFeatures,
                     @type,
                     evalId,
@@ -298,6 +302,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 return new GetAllAsyncCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     foundryFeatures,
                     @type,
                     evalId,
@@ -326,6 +331,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             return new GetAllCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 foundryFeatures?.ToSerialString(),
                 @type?.ToString(),
                 evalId,
@@ -348,6 +354,7 @@ namespace Azure.AI.Projects.Evaluation
         {
             return new GetAllAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 foundryFeatures?.ToSerialString(),
                 @type?.ToString(),
                 evalId,

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -21,6 +22,7 @@ namespace Azure.AI.Agents.Persistent
     public partial class PersistentAgentsAdministrationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://ai.azure.com/.default" };
         private readonly string _apiVersion;
         private Threads _cachedThreads;
@@ -64,6 +66,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -128,8 +131,8 @@ namespace Azure.AI.Agents.Persistent
                 responseFormat,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = CreateAgent(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = CreateAgent(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PersistentAgent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new agent. </summary>
@@ -173,8 +176,8 @@ namespace Azure.AI.Agents.Persistent
                 responseFormat,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = await CreateAgentAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = await CreateAgentAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PersistentAgent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing agent. </summary>
@@ -188,7 +191,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(assistantId, nameof(assistantId));
 
             Response result = GetAgent(assistantId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgent)result, result);
+            return Response.FromValue(PersistentAgent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing agent. </summary>
@@ -202,7 +205,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(assistantId, nameof(assistantId));
 
             Response result = await GetAgentAsync(assistantId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgent)result, result);
+            return Response.FromValue(PersistentAgent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Modifies an existing agent. </summary>
@@ -247,8 +250,8 @@ namespace Azure.AI.Agents.Persistent
                 responseFormat,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = UpdateAgent(assistantId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = UpdateAgent(assistantId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PersistentAgent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Modifies an existing agent. </summary>
@@ -293,8 +296,8 @@ namespace Azure.AI.Agents.Persistent
                 responseFormat,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = await UpdateAgentAsync(assistantId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgent)result, result);
+            Response result = await UpdateAgentAsync(assistantId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PersistentAgent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -360,7 +363,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual Response<InternalAgentDeletionStatus> InternalDeleteAgent(string assistantId, CancellationToken cancellationToken = default)
         {
             Response result = InternalDeleteAgent(assistantId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalAgentDeletionStatus)result, result);
+            return Response.FromValue(InternalAgentDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes an agent. </summary>
@@ -370,7 +373,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual async Task<Response<InternalAgentDeletionStatus>> InternalDeleteAgentAsync(string assistantId, CancellationToken cancellationToken = default)
         {
             Response result = await InternalDeleteAgentAsync(assistantId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalAgentDeletionStatus)result, result);
+            return Response.FromValue(InternalAgentDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new agent thread and immediately starts a run using that new thread. </summary>
@@ -431,8 +434,8 @@ namespace Azure.AI.Agents.Persistent
                 parallelToolCalls,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = CreateThreadAndRun(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = CreateThreadAndRun(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ThreadRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new agent thread and immediately starts a run using that new thread. </summary>
@@ -493,8 +496,8 @@ namespace Azure.AI.Agents.Persistent
                 parallelToolCalls,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = await CreateThreadAndRunAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadRun)result, result);
+            Response result = await CreateThreadAndRunAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ThreadRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

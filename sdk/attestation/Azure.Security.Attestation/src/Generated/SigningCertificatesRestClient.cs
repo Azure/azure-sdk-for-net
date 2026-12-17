@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Security.Attestation
     internal partial class SigningCertificatesRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of SigningCertificatesRestClient for mocking. </summary>
@@ -27,13 +29,15 @@ namespace Azure.Security.Attestation
         /// <summary> Initializes a new instance of SigningCertificatesRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal SigningCertificatesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal SigningCertificatesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -103,7 +107,7 @@ namespace Azure.Security.Attestation
         internal virtual Response<JsonWebKeySet> Get(CancellationToken cancellationToken = default)
         {
             Response result = Get(cancellationToken.ToRequestContext());
-            return Response.FromValue((JsonWebKeySet)result, result);
+            return Response.FromValue(JsonWebKeySet.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves metadata signing certificates in use by the attestation service. </summary>
@@ -112,7 +116,7 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<JsonWebKeySet>> GetAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((JsonWebKeySet)result, result);
+            return Response.FromValue(JsonWebKeySet.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

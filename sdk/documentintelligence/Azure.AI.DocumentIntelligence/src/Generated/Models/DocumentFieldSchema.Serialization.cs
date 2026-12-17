@@ -177,7 +177,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    items = DeserializeDocumentFieldSchema(prop.Value, options);
+                    items = options.ShouldReadThroughProxy<DocumentFieldSchema>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentFieldSchema>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DeserializeDocumentFieldSchema(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -189,7 +189,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, DocumentFieldSchema> dictionary = new Dictionary<string, DocumentFieldSchema>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DeserializeDocumentFieldSchema(prop0.Value, options));
+                        DocumentFieldSchema documentFieldSchema = options.ShouldReadThroughProxy<DocumentFieldSchema>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentFieldSchema>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DeserializeDocumentFieldSchema(prop0.Value, options);
+                        dictionary.Add(prop0.Name, documentFieldSchema);
                     }
                     properties = dictionary;
                     continue;

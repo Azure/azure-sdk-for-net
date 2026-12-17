@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeployment(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Deployment"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static Deployment FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<Deployment>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<Deployment>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeployment(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<Deployment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -201,7 +213,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("update"u8))
                 {
-                    update = UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
+                    update = options.ShouldReadThroughProxy<UpdateInfo>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateInfo>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("groupId"u8))
@@ -254,7 +266,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    rollbackPolicy = CloudInitiatedRollbackPolicy.DeserializeCloudInitiatedRollbackPolicy(prop.Value, options);
+                    rollbackPolicy = options.ShouldReadThroughProxy<CloudInitiatedRollbackPolicy>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<CloudInitiatedRollbackPolicy>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : CloudInitiatedRollbackPolicy.DeserializeCloudInitiatedRollbackPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("isCloudInitiatedRollback"u8))

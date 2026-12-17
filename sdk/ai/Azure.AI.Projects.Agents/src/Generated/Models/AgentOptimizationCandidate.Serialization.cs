@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentOptimizationCandidate(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentOptimizationCandidate"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentOptimizationCandidate FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentOptimizationCandidate>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentOptimizationCandidate>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentOptimizationCandidate(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentOptimizationCandidate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -205,7 +218,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    output = AgentOptimizationCandidateOutput.DeserializeAgentOptimizationCandidateOutput(prop.Value, options);
+                    output = options.ShouldReadThroughProxy<AgentOptimizationCandidateOutput>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidateOutput>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidateOutput.DeserializeAgentOptimizationCandidateOutput(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rationale"u8))
@@ -224,7 +237,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    evaluation = AgentOptimizationCandidateEvaluation.DeserializeAgentOptimizationCandidateEvaluation(prop.Value, options);
+                    evaluation = options.ShouldReadThroughProxy<AgentOptimizationCandidateEvaluation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidateEvaluation>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidateEvaluation.DeserializeAgentOptimizationCandidateEvaluation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("promotion"u8))
@@ -233,7 +246,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    promotion = AgentOptimizationCandidatePromotion.DeserializeAgentOptimizationCandidatePromotion(prop.Value, options);
+                    promotion = options.ShouldReadThroughProxy<AgentOptimizationCandidatePromotion>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidatePromotion>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidatePromotion.DeserializeAgentOptimizationCandidatePromotion(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

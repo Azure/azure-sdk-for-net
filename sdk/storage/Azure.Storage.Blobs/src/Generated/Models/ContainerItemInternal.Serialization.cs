@@ -171,7 +171,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "Properties")
                 {
-                    properties = ContainerPropertiesInternal.DeserializeContainerPropertiesInternal(child, options);
+                    properties = options.ShouldReadThroughProxy<ContainerPropertiesInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<ContainerPropertiesInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : ContainerPropertiesInternal.DeserializeContainerPropertiesInternal(child, options);
                     continue;
                 }
                 if (localName == "Metadata")

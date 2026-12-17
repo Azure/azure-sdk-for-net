@@ -144,7 +144,8 @@ namespace Azure.Compute.Batch
                     List<VirtualMachineSkuProfileVmSize> array = new List<VirtualMachineSkuProfileVmSize>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VirtualMachineSkuProfileVmSize.DeserializeVirtualMachineSkuProfileVmSize(item, options));
+                        VirtualMachineSkuProfileVmSize virtualMachineSkuProfileVmSize = options.ShouldReadThroughProxy<VirtualMachineSkuProfileVmSize>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VirtualMachineSkuProfileVmSize>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VirtualMachineSkuProfileVmSize.DeserializeVirtualMachineSkuProfileVmSize(item, options);
+                        array.Add(virtualMachineSkuProfileVmSize);
                     }
                     vmSizes = array;
                     continue;

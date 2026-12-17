@@ -162,12 +162,12 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexedOneLakeParameters"u8))
                 {
-                    indexedOneLakeParameters = IndexedOneLakeKnowledgeSourceParameters.DeserializeIndexedOneLakeKnowledgeSourceParameters(prop.Value, options);
+                    indexedOneLakeParameters = options.ShouldReadThroughProxy<IndexedOneLakeKnowledgeSourceParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexedOneLakeKnowledgeSourceParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexedOneLakeKnowledgeSourceParameters.DeserializeIndexedOneLakeKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

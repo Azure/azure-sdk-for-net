@@ -23,6 +23,7 @@ namespace Azure.Analytics.OnlineExperimentation
         internal partial class GetMetricsCollectionResult : Pageable<BinaryData>
         {
             private readonly OnlineExperimentationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -31,14 +32,16 @@ namespace Azure.Analytics.OnlineExperimentation
 
             /// <summary> Initializes a new instance of GetMetricsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The OnlineExperimentationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsCollectionResult(OnlineExperimentationClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsCollectionResult(OnlineExperimentationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -99,6 +102,7 @@ namespace Azure.Analytics.OnlineExperimentation
         internal partial class GetMetricsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly OnlineExperimentationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -107,14 +111,16 @@ namespace Azure.Analytics.OnlineExperimentation
 
             /// <summary> Initializes a new instance of GetMetricsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The OnlineExperimentationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsAsyncCollectionResult(OnlineExperimentationClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsAsyncCollectionResult(OnlineExperimentationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -192,6 +198,7 @@ namespace Azure.Analytics.OnlineExperimentation
         internal partial class GetMetricsCollectionResultOfT : Pageable<ExperimentMetric>
         {
             private readonly OnlineExperimentationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -200,14 +207,16 @@ namespace Azure.Analytics.OnlineExperimentation
 
             /// <summary> Initializes a new instance of GetMetricsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The OnlineExperimentationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsCollectionResultOfT(OnlineExperimentationClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsCollectionResultOfT(OnlineExperimentationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -229,7 +238,7 @@ namespace Azure.Analytics.OnlineExperimentation
                     {
                         yield break;
                     }
-                    PagedExperimentMetric result = (PagedExperimentMetric)response;
+                    PagedExperimentMetric result = PagedExperimentMetric.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ExperimentMetric>.FromValues((IReadOnlyList<ExperimentMetric>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -263,6 +272,7 @@ namespace Azure.Analytics.OnlineExperimentation
         internal partial class GetMetricsAsyncCollectionResultOfT : AsyncPageable<ExperimentMetric>
         {
             private readonly OnlineExperimentationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -271,14 +281,16 @@ namespace Azure.Analytics.OnlineExperimentation
 
             /// <summary> Initializes a new instance of GetMetricsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The OnlineExperimentationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsAsyncCollectionResultOfT(OnlineExperimentationClient client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsAsyncCollectionResultOfT(OnlineExperimentationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -308,7 +320,7 @@ namespace Azure.Analytics.OnlineExperimentation
                     {
                         yield break;
                     }
-                    PagedExperimentMetric result = (PagedExperimentMetric)response;
+                    PagedExperimentMetric result = PagedExperimentMetric.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ExperimentMetric>.FromValues((IReadOnlyList<ExperimentMetric>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

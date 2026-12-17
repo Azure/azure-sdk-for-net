@@ -209,7 +209,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    estimatedCost = AgentInsightEstimatedCost.DeserializeAgentInsightEstimatedCost(prop.Value, options);
+                    estimatedCost = options.ShouldReadThroughProxy<AgentInsightEstimatedCost>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightEstimatedCost>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightEstimatedCost.DeserializeAgentInsightEstimatedCost(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("suspension"u8))
@@ -219,7 +219,7 @@ namespace Azure.AI.Projects
                         suspension = null;
                         continue;
                     }
-                    suspension = AgentInsightSuspension.DeserializeAgentInsightSuspension(prop.Value, options);
+                    suspension = options.ShouldReadThroughProxy<AgentInsightSuspension>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightSuspension>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightSuspension.DeserializeAgentInsightSuspension(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))

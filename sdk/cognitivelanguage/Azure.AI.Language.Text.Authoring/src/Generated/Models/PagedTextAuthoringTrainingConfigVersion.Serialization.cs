@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializePagedTextAuthoringTrainingConfigVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAuthoringTrainingConfigVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextAuthoringTrainingConfigVersion FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextAuthoringTrainingConfigVersion>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextAuthoringTrainingConfigVersion>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextAuthoringTrainingConfigVersion(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextAuthoringTrainingConfigVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringTrainingConfigVersion> array = new List<TextAuthoringTrainingConfigVersion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringTrainingConfigVersion.DeserializeTextAuthoringTrainingConfigVersion(item, options));
+                        TextAuthoringTrainingConfigVersion textAuthoringTrainingConfigVersion = options.ShouldReadThroughProxy<TextAuthoringTrainingConfigVersion>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringTrainingConfigVersion>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringTrainingConfigVersion.DeserializeTextAuthoringTrainingConfigVersion(item, options);
+                        array.Add(textAuthoringTrainingConfigVersion);
                     }
                     value = array;
                     continue;

@@ -63,6 +63,18 @@ namespace Azure.Template
             return DeserializeWidgetSuite(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WidgetSuite"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static WidgetSuite FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<WidgetSuite>(AzureTemplateContext.Default))
+            {
+                return ModelReaderWriter.Read<WidgetSuite>(response.Content, options, AzureTemplateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeWidgetSuite(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<WidgetSuite>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +169,7 @@ namespace Azure.Template
                     {
                         continue;
                     }
-                    sharedModel = FakedSharedModel.DeserializeFakedSharedModel(prop.Value, options);
+                    sharedModel = options.ShouldReadThroughProxy<FakedSharedModel>(AzureTemplateContext.Default) ? ModelReaderWriter.Read<FakedSharedModel>(prop.Value.GetUtf8Bytes(), options, AzureTemplateContext.Default) : FakedSharedModel.DeserializeFakedSharedModel(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -170,10 +182,16 @@ namespace Azure.Template
 
         /// <summary> Converts a response to a WidgetSuite using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static WidgetSuite FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static WidgetSuite FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeWidgetSuite(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<WidgetSuite>(AzureTemplateContext.Default))
+            {
+                return ModelReaderWriter.Read<WidgetSuite>(element.GetUtf8Bytes(), options, AzureTemplateContext.Default);
+            }
+            return DeserializeWidgetSuite(element, options);
         }
     }
 }

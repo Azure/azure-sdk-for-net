@@ -139,7 +139,8 @@ namespace Azure.AI.Vision.ImageAnalysis
                     List<DenseCaption> array = new List<DenseCaption>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DenseCaption.DeserializeDenseCaption(item, options));
+                        DenseCaption denseCaption = options.ShouldReadThroughProxy<DenseCaption>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<DenseCaption>(item.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : DenseCaption.DeserializeDenseCaption(item, options);
+                        array.Add(denseCaption);
                     }
                     values = array;
                     continue;

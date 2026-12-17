@@ -126,7 +126,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("function"u8))
                 {
-                    internalDetails = InternalRequiredFunctionToolCallDetails.DeserializeInternalRequiredFunctionToolCallDetails(prop.Value, options);
+                    internalDetails = options.ShouldReadThroughProxy<InternalRequiredFunctionToolCallDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalRequiredFunctionToolCallDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalRequiredFunctionToolCallDetails.DeserializeInternalRequiredFunctionToolCallDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

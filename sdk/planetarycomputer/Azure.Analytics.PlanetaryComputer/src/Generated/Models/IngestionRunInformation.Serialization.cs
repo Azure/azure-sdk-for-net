@@ -184,7 +184,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<PlanetaryComputerOperationStatusHistoryItem> array = new List<PlanetaryComputerOperationStatusHistoryItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PlanetaryComputerOperationStatusHistoryItem.DeserializePlanetaryComputerOperationStatusHistoryItem(item, options));
+                        PlanetaryComputerOperationStatusHistoryItem planetaryComputerOperationStatusHistoryItem = options.ShouldReadThroughProxy<PlanetaryComputerOperationStatusHistoryItem>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<PlanetaryComputerOperationStatusHistoryItem>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : PlanetaryComputerOperationStatusHistoryItem.DeserializePlanetaryComputerOperationStatusHistoryItem(item, options);
+                        array.Add(planetaryComputerOperationStatusHistoryItem);
                     }
                     statusHistory = array;
                     continue;

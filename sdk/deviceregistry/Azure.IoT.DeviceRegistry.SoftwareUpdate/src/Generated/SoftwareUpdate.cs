@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
     public partial class SoftwareUpdate
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of SoftwareUpdate for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <summary> Initializes a new instance of SoftwareUpdate. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal SoftwareUpdate(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal SoftwareUpdate(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -60,7 +64,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUpdates(string search, string filter, RequestContext context)
         {
-            return new GetUpdatesCollectionResult(this, search, filter, context, "SoftwareUpdate.GetUpdates");
+            return new GetUpdatesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                search,
+                filter,
+                context,
+                "SoftwareUpdate.GetUpdates");
         }
 
         /// <summary>
@@ -79,7 +89,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUpdatesAsync(string search, string filter, RequestContext context)
         {
-            return new GetUpdatesAsyncCollectionResult(this, search, filter, context, "SoftwareUpdate.GetUpdates");
+            return new GetUpdatesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                search,
+                filter,
+                context,
+                "SoftwareUpdate.GetUpdates");
         }
 
         /// <summary>
@@ -92,7 +108,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<UpdateContent> GetUpdates(string search = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetUpdatesCollectionResultOfT(this, search, filter, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetUpdates");
+            return new GetUpdatesCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                search,
+                filter,
+                cancellationToken.ToRequestContext(),
+                "SoftwareUpdate.GetUpdates");
         }
 
         /// <summary>
@@ -105,7 +127,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<UpdateContent> GetUpdatesAsync(string search = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetUpdatesAsyncCollectionResultOfT(this, search, filter, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetUpdates");
+            return new GetUpdatesAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                search,
+                filter,
+                cancellationToken.ToRequestContext(),
+                "SoftwareUpdate.GetUpdates");
         }
 
         /// <summary>
@@ -178,7 +206,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNull(importUpdateRequest, nameof(importUpdateRequest));
 
-            return ImportUpdate(waitUntil, importUpdateRequest, cancellationToken.ToRequestContext());
+            return ImportUpdate(waitUntil, importUpdateRequest.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -197,7 +225,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNull(importUpdateRequest, nameof(importUpdateRequest));
 
-            return await ImportUpdateAsync(waitUntil, importUpdateRequest, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ImportUpdateAsync(waitUntil, importUpdateRequest.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -299,7 +327,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             Response result = GetUpdate(provider, name, version, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((UpdateContent)result, result);
+            return Response.FromValue(UpdateContent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a specific update version. </summary>
@@ -321,7 +349,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             Response result = await GetUpdateAsync(provider, name, version, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UpdateContent)result, result);
+            return Response.FromValue(UpdateContent.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -442,7 +470,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProviders(RequestContext context)
         {
-            return new GetProvidersCollectionResult(this, context, "SoftwareUpdate.GetProviders");
+            return new GetProvidersCollectionResult(this, _modelReaderWriterOptions, context, "SoftwareUpdate.GetProviders");
         }
 
         /// <summary>
@@ -459,7 +487,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProvidersAsync(RequestContext context)
         {
-            return new GetProvidersAsyncCollectionResult(this, context, "SoftwareUpdate.GetProviders");
+            return new GetProvidersAsyncCollectionResult(this, _modelReaderWriterOptions, context, "SoftwareUpdate.GetProviders");
         }
 
         /// <summary>
@@ -470,7 +498,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<string> GetProviders(CancellationToken cancellationToken = default)
         {
-            return new GetProvidersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetProviders");
+            return new GetProvidersCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetProviders");
         }
 
         /// <summary>
@@ -481,7 +509,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<string> GetProvidersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetProvidersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetProviders");
+            return new GetProvidersAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetProviders");
         }
 
         /// <summary>
@@ -502,7 +530,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesCollectionResult(this, provider, context, "SoftwareUpdate.GetNames");
+            return new GetNamesCollectionResult(this, _modelReaderWriterOptions, provider, context, "SoftwareUpdate.GetNames");
         }
 
         /// <summary>
@@ -523,7 +551,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesAsyncCollectionResult(this, provider, context, "SoftwareUpdate.GetNames");
+            return new GetNamesAsyncCollectionResult(this, _modelReaderWriterOptions, provider, context, "SoftwareUpdate.GetNames");
         }
 
         /// <summary> Get a list of all update names that match the specified provider. </summary>
@@ -536,7 +564,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesCollectionResultOfT(this, provider, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetNames");
+            return new GetNamesCollectionResultOfT(this, _modelReaderWriterOptions, provider, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetNames");
         }
 
         /// <summary> Get a list of all update names that match the specified provider. </summary>
@@ -549,7 +577,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesAsyncCollectionResultOfT(this, provider, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetNames");
+            return new GetNamesAsyncCollectionResultOfT(this, _modelReaderWriterOptions, provider, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetNames");
         }
 
         /// <summary>
@@ -575,6 +603,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetVersionsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 filter,
@@ -605,6 +634,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetVersionsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 filter,
@@ -627,6 +657,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetVersionsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 filter,
@@ -649,6 +680,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetVersionsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 filter,
@@ -680,6 +712,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetFilesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 version,
@@ -711,6 +744,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetFilesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 version,
@@ -734,6 +768,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetFilesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 version,
@@ -757,6 +792,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
             return new GetFilesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 version,
@@ -869,7 +905,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
             Response result = GetFile(provider, name, version, fileId, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((UpdateFile)result, result);
+            return Response.FromValue(UpdateFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a specific update file from the version. </summary>
@@ -893,7 +929,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
             Response result = await GetFileAsync(provider, name, version, fileId, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UpdateFile)result, result);
+            return Response.FromValue(UpdateFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -920,7 +956,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperationStatuses(string filter, int? maxPageSize, RequestContext context)
         {
-            return new GetOperationStatusesCollectionResult(this, filter, maxPageSize, context, "SoftwareUpdate.GetOperationStatuses");
+            return new GetOperationStatusesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                maxPageSize,
+                context,
+                "SoftwareUpdate.GetOperationStatuses");
         }
 
         /// <summary>
@@ -947,7 +989,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationStatusesAsync(string filter, int? maxPageSize, RequestContext context)
         {
-            return new GetOperationStatusesAsyncCollectionResult(this, filter, maxPageSize, context, "SoftwareUpdate.GetOperationStatuses");
+            return new GetOperationStatusesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                maxPageSize,
+                context,
+                "SoftwareUpdate.GetOperationStatuses");
         }
 
         /// <summary>
@@ -968,7 +1016,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<UpdateOperation> GetOperationStatuses(string filter = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetOperationStatusesCollectionResultOfT(this, filter, maxPageSize, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetOperationStatuses");
+            return new GetOperationStatusesCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                maxPageSize,
+                cancellationToken.ToRequestContext(),
+                "SoftwareUpdate.GetOperationStatuses");
         }
 
         /// <summary>
@@ -989,7 +1043,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<UpdateOperation> GetOperationStatusesAsync(string filter = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetOperationStatusesAsyncCollectionResultOfT(this, filter, maxPageSize, cancellationToken.ToRequestContext(), "SoftwareUpdate.GetOperationStatuses");
+            return new GetOperationStatusesAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                maxPageSize,
+                cancellationToken.ToRequestContext(),
+                "SoftwareUpdate.GetOperationStatuses");
         }
 
         /// <summary>
@@ -1079,7 +1139,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetOperationStatus(operationId, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((UpdateOperation)result, result);
+            return Response.FromValue(UpdateOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve operation status. </summary>
@@ -1097,7 +1157,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetOperationStatusAsync(operationId, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UpdateOperation)result, result);
+            return Response.FromValue(UpdateOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

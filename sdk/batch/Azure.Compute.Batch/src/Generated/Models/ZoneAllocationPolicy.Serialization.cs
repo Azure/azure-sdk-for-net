@@ -145,7 +145,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    maxInstancePercentPerZonePolicy = MaxInstancePercentPerZonePolicy.DeserializeMaxInstancePercentPerZonePolicy(prop.Value, options);
+                    maxInstancePercentPerZonePolicy = options.ShouldReadThroughProxy<MaxInstancePercentPerZonePolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<MaxInstancePercentPerZonePolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : MaxInstancePercentPerZonePolicy.DeserializeMaxInstancePercentPerZonePolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

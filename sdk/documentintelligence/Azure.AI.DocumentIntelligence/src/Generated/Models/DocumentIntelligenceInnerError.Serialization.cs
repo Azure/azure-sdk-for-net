@@ -152,7 +152,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    innerError = DeserializeDocumentIntelligenceInnerError(prop.Value, options);
+                    innerError = options.ShouldReadThroughProxy<DocumentIntelligenceInnerError>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceInnerError>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DeserializeDocumentIntelligenceInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
@@ -15,14 +16,16 @@ namespace Azure.AI.AgentServer.Core
     internal static partial class BinaryContentHelper
     {
         /// <param name="enumerable"></param>
-        public static RequestContent FromEnumerable<T>(IEnumerable<T> enumerable)
+        /// <param name="options"></param>
+        public static RequestContent FromEnumerable<T>(IEnumerable<T> enumerable, ModelReaderWriterOptions options = null)
             where T : notnull
         {
+            options ??= ModelSerializationExtensions.WireOptions;
             Utf8JsonRequestContent content = new Utf8JsonRequestContent();
             content.JsonWriter.WriteStartArray();
             foreach (var item in enumerable)
             {
-                content.JsonWriter.WriteObjectValue(item, ModelSerializationExtensions.WireOptions);
+                content.JsonWriter.WriteObjectValue(item, options);
             }
             content.JsonWriter.WriteEndArray();
 
@@ -58,15 +61,17 @@ namespace Azure.AI.AgentServer.Core
         }
 
         /// <param name="span"></param>
-        public static RequestContent FromEnumerable<T>(ReadOnlySpan<T> span)
+        /// <param name="options"></param>
+        public static RequestContent FromEnumerable<T>(ReadOnlySpan<T> span, ModelReaderWriterOptions options = null)
             where T : notnull
         {
+            options ??= ModelSerializationExtensions.WireOptions;
             Utf8JsonRequestContent content = new Utf8JsonRequestContent();
             content.JsonWriter.WriteStartArray();
             int i = 0;
             for (; i < span.Length; i++)
             {
-                content.JsonWriter.WriteObjectValue(span[i], ModelSerializationExtensions.WireOptions);
+                content.JsonWriter.WriteObjectValue(span[i], options);
             }
             content.JsonWriter.WriteEndArray();
 
@@ -74,15 +79,17 @@ namespace Azure.AI.AgentServer.Core
         }
 
         /// <param name="dictionary"></param>
-        public static RequestContent FromDictionary<TValue>(IDictionary<string, TValue> dictionary)
+        /// <param name="options"></param>
+        public static RequestContent FromDictionary<TValue>(IDictionary<string, TValue> dictionary, ModelReaderWriterOptions options = null)
             where TValue : notnull
         {
+            options ??= ModelSerializationExtensions.WireOptions;
             Utf8JsonRequestContent content = new Utf8JsonRequestContent();
             content.JsonWriter.WriteStartObject();
             foreach (var item in dictionary)
             {
                 content.JsonWriter.WritePropertyName(item.Key);
-                content.JsonWriter.WriteObjectValue(item.Value, ModelSerializationExtensions.WireOptions);
+                content.JsonWriter.WriteObjectValue(item.Value, options);
             }
             content.JsonWriter.WriteEndObject();
 

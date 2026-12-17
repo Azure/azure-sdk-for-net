@@ -12,6 +12,7 @@ namespace Azure.AI.Extensions.OpenAI
     internal partial class Responses
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
 
         /// <summary> Initializes a new instance of Responses for mocking. </summary>
         protected Responses()
@@ -21,12 +22,14 @@ namespace Azure.AI.Extensions.OpenAI
         /// <summary> Initializes a new instance of Responses. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
-        internal Responses(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint)
+        internal Responses(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>

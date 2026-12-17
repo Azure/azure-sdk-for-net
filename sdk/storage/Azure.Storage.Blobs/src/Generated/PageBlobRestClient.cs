@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Blobs
     internal partial class PageBlobRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of PageBlobRestClient for mocking. </summary>
@@ -29,13 +31,15 @@ namespace Azure.Storage.Blobs
         /// <summary> Initializes a new instance of PageBlobRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal PageBlobRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        internal PageBlobRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
         }
 
@@ -721,7 +725,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<PageList> GetPageRanges(string snapshot = default, int? timeout = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
             Response result = GetPageRanges(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext());
-            return Response.FromValue((PageList)result, result);
+            return Response.FromValue(PageList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the list of valid page ranges for the specified page blob. </summary>
@@ -738,7 +742,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<PageList>> GetPageRangesAsync(string snapshot = default, int? timeout = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPageRangesAsync(snapshot, timeout, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PageList)result, result);
+            return Response.FromValue(PageList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -831,7 +835,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<PageList> GetPageRangesDiff(string snapshot = default, int? timeout = default, string prevsnapshot = default, string prevSnapshotUrl = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
             Response result = GetPageRangesDiff(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext());
-            return Response.FromValue((PageList)result, result);
+            return Response.FromValue(PageList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the list of page ranges in the diff between the specified page blob and the specified previous snapshot. </summary>
@@ -850,7 +854,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<PageList>> GetPageRangesDiffAsync(string snapshot = default, int? timeout = default, string prevsnapshot = default, string prevSnapshotUrl = default, string range = default, string leaseId = default, RequestConditions requestConditions = default, string ifTags = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPageRangesDiffAsync(snapshot, timeout, prevsnapshot, prevSnapshotUrl, range, leaseId, requestConditions, ifTags, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PageList)result, result);
+            return Response.FromValue(PageList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

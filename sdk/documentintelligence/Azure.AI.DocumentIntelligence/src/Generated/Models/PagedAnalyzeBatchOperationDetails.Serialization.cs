@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializePagedAnalyzeBatchOperationDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedAnalyzeBatchOperationDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedAnalyzeBatchOperationDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedAnalyzeBatchOperationDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedAnalyzeBatchOperationDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedAnalyzeBatchOperationDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedAnalyzeBatchOperationDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<AnalyzeBatchOperationDetails> array = new List<AnalyzeBatchOperationDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeBatchOperationDetails.DeserializeAnalyzeBatchOperationDetails(item, options));
+                        AnalyzeBatchOperationDetails analyzeBatchOperationDetails = options.ShouldReadThroughProxy<AnalyzeBatchOperationDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<AnalyzeBatchOperationDetails>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : AnalyzeBatchOperationDetails.DeserializeAnalyzeBatchOperationDetails(item, options);
+                        array.Add(analyzeBatchOperationDetails);
                     }
                     value = array;
                     continue;

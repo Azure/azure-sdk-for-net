@@ -149,7 +149,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    @get = EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
+                    @get = options.ShouldReadThroughProxy<EndpointProperties>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<EndpointProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("put"u8))
@@ -158,7 +158,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    put = EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
+                    put = options.ShouldReadThroughProxy<EndpointProperties>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<EndpointProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("patch"u8))
@@ -167,7 +167,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    patch = EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
+                    patch = options.ShouldReadThroughProxy<EndpointProperties>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<EndpointProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("delete"u8))
@@ -176,7 +176,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    delete = EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
+                    delete = options.ShouldReadThroughProxy<EndpointProperties>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<EndpointProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : EndpointProperties.DeserializeEndpointProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Document
             return DeserializeDocumentStatusResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentStatusResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentStatusResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DocumentStatusResult>(AzureAITranslationDocumentContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentStatusResult>(response.Content, options, AzureAITranslationDocumentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDocumentStatusResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DocumentStatusResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

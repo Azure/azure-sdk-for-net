@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Discovery
     public partial class DiscoveryInvestigationsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DiscoveryInvestigationsClient for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.AI.Discovery
         /// <summary> Initializes a new instance of DiscoveryInvestigationsClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DiscoveryInvestigationsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal DiscoveryInvestigationsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -125,7 +129,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = Get(projectName, investigationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryInvestigation)result, result);
+            return Response.FromValue(DiscoveryInvestigation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Fetch a Investigation by name. </summary>
@@ -141,7 +145,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = await GetAsync(projectName, investigationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryInvestigation)result, result);
+            return Response.FromValue(DiscoveryInvestigation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -231,7 +235,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetOperationStatus(projectName, investigationName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InvestigationOperationStatus)result, result);
+            return Response.FromValue(InvestigationOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the status of a long-running operation. </summary>
@@ -249,7 +253,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetOperationStatusAsync(projectName, investigationName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InvestigationOperationStatus)result, result);
+            return Response.FromValue(InvestigationOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -338,8 +342,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Response result = CreateOrReplace(projectName, investigationName, resource, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryInvestigation)result, result);
+            Response result = CreateOrReplace(projectName, investigationName, resource.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryInvestigation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates an Investigation. </summary>
@@ -356,8 +360,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Response result = await CreateOrReplaceAsync(projectName, investigationName, resource, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryInvestigation)result, result);
+            Response result = await CreateOrReplaceAsync(projectName, investigationName, resource.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryInvestigation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -499,7 +503,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Operation<BinaryData> result = Delete(waitUntil, projectName, investigationName, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => DiscoveryInvestigation.FromLroResponse(response), ClientDiagnostics, "DiscoveryInvestigationsClient.Delete");
+            return ProtocolOperationHelpers.Convert(result, response => DiscoveryInvestigation.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DiscoveryInvestigationsClient.Delete");
         }
 
         /// <summary> Delete a Investigation. </summary>
@@ -515,7 +519,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Operation<BinaryData> result = await DeleteAsync(waitUntil, projectName, investigationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => DiscoveryInvestigation.FromLroResponse(response), ClientDiagnostics, "DiscoveryInvestigationsClient.Delete");
+            return ProtocolOperationHelpers.Convert(result, response => DiscoveryInvestigation.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DiscoveryInvestigationsClient.Delete");
         }
 
         /// <summary>
@@ -605,7 +609,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetAll(projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedDiscoveryInvestigation)result, result);
+            return Response.FromValue(PagedDiscoveryInvestigation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List Investigation resources. </summary>
@@ -623,7 +627,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetAllAsync(projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedDiscoveryInvestigation)result, result);
+            return Response.FromValue(PagedDiscoveryInvestigation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -707,7 +711,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = GetDiscoveryEngine(projectName, investigationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryEngine)result, result);
+            return Response.FromValue(DiscoveryEngine.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the discovery engine for an investigation. </summary>
@@ -723,7 +727,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = await GetDiscoveryEngineAsync(projectName, investigationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryEngine)result, result);
+            return Response.FromValue(DiscoveryEngine.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -816,7 +820,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = GetDiscoveryEngineMemory(projectName, investigationName, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedWorkingMemoryEntry)result, result);
+            return Response.FromValue(PagedWorkingMemoryEntry.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List discovery engine working memory entries for an investigation. </summary>
@@ -835,7 +839,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = await GetDiscoveryEngineMemoryAsync(projectName, investigationName, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedWorkingMemoryEntry)result, result);
+            return Response.FromValue(PagedWorkingMemoryEntry.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -919,7 +923,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = StartDiscoveryEngine(projectName, investigationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryEngine)result, result);
+            return Response.FromValue(DiscoveryEngine.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Start the discovery engine for an investigation. </summary>
@@ -935,7 +939,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = await StartDiscoveryEngineAsync(projectName, investigationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryEngine)result, result);
+            return Response.FromValue(DiscoveryEngine.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1019,7 +1023,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = StopDiscoveryEngine(projectName, investigationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryEngine)result, result);
+            return Response.FromValue(DiscoveryEngine.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Stop the discovery engine for an investigation. </summary>
@@ -1035,7 +1039,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
 
             Response result = await StopDiscoveryEngineAsync(projectName, investigationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryEngine)result, result);
+            return Response.FromValue(DiscoveryEngine.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

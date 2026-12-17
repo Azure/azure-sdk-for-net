@@ -143,7 +143,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    rankingOptions = FileSearchRankingOptions.DeserializeFileSearchRankingOptions(prop.Value, options);
+                    rankingOptions = options.ShouldReadThroughProxy<FileSearchRankingOptions>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FileSearchRankingOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FileSearchRankingOptions.DeserializeFileSearchRankingOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("results"u8))
@@ -151,7 +151,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RunStepFileSearchToolCallResult> array = new List<RunStepFileSearchToolCallResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepFileSearchToolCallResult.DeserializeRunStepFileSearchToolCallResult(item, options));
+                        RunStepFileSearchToolCallResult runStepFileSearchToolCallResult = options.ShouldReadThroughProxy<RunStepFileSearchToolCallResult>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepFileSearchToolCallResult>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepFileSearchToolCallResult.DeserializeRunStepFileSearchToolCallResult(item, options);
+                        array.Add(runStepFileSearchToolCallResult);
                     }
                     results = array;
                     continue;

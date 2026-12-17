@@ -157,7 +157,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("prioritizedFields"u8))
                 {
-                    prioritizedFields = SemanticPrioritizedFields.DeserializeSemanticPrioritizedFields(prop.Value, options);
+                    prioritizedFields = options.ShouldReadThroughProxy<SemanticPrioritizedFields>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticPrioritizedFields>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticPrioritizedFields.DeserializeSemanticPrioritizedFields(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rankingOrder"u8))

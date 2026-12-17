@@ -22,6 +22,7 @@ namespace Azure.AI.Projects.Agents
     public partial class BetaVoiceAgentsConversations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of BetaVoiceAgentsConversations for mocking. </summary>
@@ -32,13 +33,15 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of BetaVoiceAgentsConversations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal BetaVoiceAgentsConversations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal BetaVoiceAgentsConversations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -134,7 +137,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = GetAgentConversation(agentName, conversationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceConversation)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceConversation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -153,7 +156,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = await GetAgentConversationAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceConversation)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceConversation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -354,7 +357,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(responseId, nameof(responseId));
 
             ClientResult result = GetAgentConversationResponse(agentName, conversationId, responseId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -375,7 +378,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(responseId, nameof(responseId));
 
             ClientResult result = await GetAgentConversationResponseAsync(agentName, conversationId, responseId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -562,7 +565,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = GetAgentConversationAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceAudioItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAudioItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -587,7 +590,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = await GetAgentConversationAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceAudioItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAudioItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -816,7 +819,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = GetAgentConversationGeneratedAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceGeneratedAudioItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceGeneratedAudioItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -839,7 +842,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = await GetAgentConversationGeneratedAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceGeneratedAudioItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceGeneratedAudioItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1084,7 +1087,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = GetAgentConversationAudio(agentName, conversationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceRecording)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceRecording.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1111,7 +1114,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = await GetAgentConversationAudioAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceRecording)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceRecording.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

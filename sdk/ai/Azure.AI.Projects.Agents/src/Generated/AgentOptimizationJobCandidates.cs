@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentOptimizationJobCandidates
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AgentOptimizationJobCandidates for mocking. </summary>
@@ -25,13 +26,15 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of AgentOptimizationJobCandidates. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentOptimizationJobCandidates(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AgentOptimizationJobCandidates(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -73,6 +76,7 @@ namespace Azure.AI.Projects.Agents
 
                 return new GetCandidatesCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     jobId,
                     expand,
                     limit,
@@ -120,6 +124,7 @@ namespace Azure.AI.Projects.Agents
 
                 return new GetCandidatesAsyncCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     jobId,
                     expand,
                     limit,
@@ -155,6 +160,7 @@ namespace Azure.AI.Projects.Agents
 
             return new GetCandidatesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 jobId,
                 expand,
                 limit,
@@ -184,6 +190,7 @@ namespace Azure.AI.Projects.Agents
 
             return new GetCandidatesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 jobId,
                 expand,
                 limit,
@@ -274,7 +281,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = GetCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a single candidate. Mutation values are always included. </summary>
@@ -290,7 +297,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = await GetCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -374,7 +381,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = PromoteCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Promotes a candidate to the Foundry agent stored in the parent job's target configuration. Promotion is unavailable when the job omitted target_configuration. Prompt-agent promotion creates a new agent version. Hosted-agent promotion currently records promotion metadata without deploying a new hosted-agent version. </summary>
@@ -390,7 +397,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = await PromoteCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

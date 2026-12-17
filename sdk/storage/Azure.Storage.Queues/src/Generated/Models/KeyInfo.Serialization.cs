@@ -88,6 +88,15 @@ namespace Azure.Storage.Queues.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "KeyInfo");
+            return content;
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>

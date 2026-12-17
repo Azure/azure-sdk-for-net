@@ -24,18 +24,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetPoolsCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetPoolsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResult(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -93,18 +96,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetPoolsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetPoolsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResult(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -179,18 +185,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetPoolsCollectionResultOfT : Pageable<DevBoxPool>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetPoolsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResultOfT(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -210,7 +219,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxPool result = (PagedDevBoxPool)response;
+                    PagedDevBoxPool result = PagedDevBoxPool.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxPool>.FromValues((IReadOnlyList<DevBoxPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -243,18 +252,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetPoolsAsyncCollectionResultOfT : AsyncPageable<DevBoxPool>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetPoolsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoolsAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -282,7 +294,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxPool result = (PagedDevBoxPool)response;
+                    PagedDevBoxPool result = PagedDevBoxPool.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxPool>.FromValues((IReadOnlyList<DevBoxPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -324,6 +336,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetSchedulesCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _poolName;
             private readonly RequestContext _context;
@@ -331,13 +344,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetSchedulesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesCollectionResult(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _poolName = poolName;
                 _context = context;
@@ -396,6 +411,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetSchedulesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _poolName;
             private readonly RequestContext _context;
@@ -403,13 +419,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetSchedulesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesAsyncCollectionResult(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _poolName = poolName;
                 _context = context;
@@ -485,6 +503,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetSchedulesCollectionResultOfT : Pageable<DevBoxSchedule>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _poolName;
             private readonly RequestContext _context;
@@ -492,13 +511,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetSchedulesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesCollectionResultOfT(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _poolName = poolName;
                 _context = context;
@@ -519,7 +540,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxSchedule result = (PagedDevBoxSchedule)response;
+                    PagedDevBoxSchedule result = PagedDevBoxSchedule.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxSchedule>.FromValues((IReadOnlyList<DevBoxSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -552,6 +573,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetSchedulesAsyncCollectionResultOfT : AsyncPageable<DevBoxSchedule>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _poolName;
             private readonly RequestContext _context;
@@ -559,13 +581,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetSchedulesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="poolName"> The name of a pool of Dev Boxes. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchedulesAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSchedulesAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string poolName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _poolName = poolName;
                 _context = context;
@@ -594,7 +618,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxSchedule result = (PagedDevBoxSchedule)response;
+                    PagedDevBoxSchedule result = PagedDevBoxSchedule.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxSchedule>.FromValues((IReadOnlyList<DevBoxSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -636,16 +660,19 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesCollectionResult(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -702,16 +729,19 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesAsyncCollectionResult(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -785,16 +815,19 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesCollectionResultOfT : Pageable<DevBox>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesCollectionResultOfT(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -813,7 +846,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = PagedDevBox.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -846,16 +879,19 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesAsyncCollectionResultOfT : AsyncPageable<DevBox>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -882,7 +918,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = PagedDevBox.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -924,18 +960,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesByUserCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesByUserCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserCollectionResult(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -993,18 +1032,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesByUserAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesByUserAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserAsyncCollectionResult(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1079,18 +1121,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesByUserCollectionResultOfT : Pageable<DevBox>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesByUserCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserCollectionResultOfT(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1110,7 +1155,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = PagedDevBox.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1143,18 +1188,21 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllDevBoxesByUserAsyncCollectionResultOfT : AsyncPageable<DevBox>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllDevBoxesByUserAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDevBoxesByUserAsyncCollectionResultOfT(DevBoxesClient client, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllDevBoxesByUserAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1182,7 +1230,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = PagedDevBox.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1224,6 +1272,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxesCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -1231,13 +1280,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesCollectionResult(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -1296,6 +1347,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -1303,13 +1355,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -1385,6 +1439,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxesCollectionResultOfT : Pageable<DevBox>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -1392,13 +1447,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesCollectionResultOfT(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -1419,7 +1476,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = PagedDevBox.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1452,6 +1509,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxesAsyncCollectionResultOfT : AsyncPageable<DevBox>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -1459,13 +1517,15 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxesAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -1494,7 +1554,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBox result = (PagedDevBox)response;
+                    PagedDevBox result = PagedDevBox.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBox>.FromValues((IReadOnlyList<DevBox>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1536,6 +1596,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxActionsCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -1544,14 +1605,16 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxActionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -1611,6 +1674,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxActionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -1619,14 +1683,16 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxActionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -1703,6 +1769,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxActionsCollectionResultOfT : Pageable<DevBoxAction>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -1711,14 +1778,16 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxActionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -1740,7 +1809,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxAction result = (PagedDevBoxAction)response;
+                    PagedDevBoxAction result = PagedDevBoxAction.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxAction>.FromValues((IReadOnlyList<DevBoxAction>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1773,6 +1842,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetDevBoxActionsAsyncCollectionResultOfT : AsyncPageable<DevBoxAction>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -1781,14 +1851,16 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of GetDevBoxActionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevBoxActionsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDevBoxActionsAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -1818,7 +1890,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxAction result = (PagedDevBoxAction)response;
+                    PagedDevBoxAction result = PagedDevBoxAction.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxAction>.FromValues((IReadOnlyList<DevBoxAction>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1860,6 +1932,7 @@ namespace Azure.Developer.DevCenter
         internal partial class DelayAllActionsCollectionResult : Pageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -1869,15 +1942,17 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of DelayAllActionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -1938,6 +2013,7 @@ namespace Azure.Developer.DevCenter
         internal partial class DelayAllActionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -1947,15 +2023,17 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of DelayAllActionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsAsyncCollectionResult(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsAsyncCollectionResult(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -2033,6 +2111,7 @@ namespace Azure.Developer.DevCenter
         internal partial class DelayAllActionsCollectionResultOfT : Pageable<DevBoxActionDelayResult>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -2042,15 +2121,17 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of DelayAllActionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -2073,7 +2154,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxActionDelayResult result = (PagedDevBoxActionDelayResult)response;
+                    PagedDevBoxActionDelayResult result = PagedDevBoxActionDelayResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxActionDelayResult>.FromValues((IReadOnlyList<DevBoxActionDelayResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2106,6 +2187,7 @@ namespace Azure.Developer.DevCenter
         internal partial class DelayAllActionsAsyncCollectionResultOfT : AsyncPageable<DevBoxActionDelayResult>
         {
             private readonly DevBoxesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly string _devBoxName;
@@ -2115,15 +2197,17 @@ namespace Azure.Developer.DevCenter
 
             /// <summary> Initializes a new instance of DelayAllActionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DevBoxesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="devBoxName"> Display name for the Dev Box. </param>
             /// <param name="delayUntil"> The time to delay the Dev Box action or actions until, in RFC3339 format. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DelayAllActionsAsyncCollectionResultOfT(DevBoxesClient client, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DelayAllActionsAsyncCollectionResultOfT(DevBoxesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string projectName, string userId, string devBoxName, DateTimeOffset delayUntil, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _devBoxName = devBoxName;
@@ -2154,7 +2238,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevBoxActionDelayResult result = (PagedDevBoxActionDelayResult)response;
+                    PagedDevBoxActionDelayResult result = PagedDevBoxActionDelayResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevBoxActionDelayResult>.FromValues((IReadOnlyList<DevBoxActionDelayResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

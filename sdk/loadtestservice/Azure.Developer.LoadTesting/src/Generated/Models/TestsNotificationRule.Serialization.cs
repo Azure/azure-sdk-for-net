@@ -223,7 +223,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, TestsNotificationEventFilter> dictionary = new Dictionary<string, TestsNotificationEventFilter>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TestsNotificationEventFilter.DeserializeTestsNotificationEventFilter(prop0.Value, options));
+                        TestsNotificationEventFilter testsNotificationEventFilter = options.ShouldReadThroughProxy<TestsNotificationEventFilter>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestsNotificationEventFilter>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestsNotificationEventFilter.DeserializeTestsNotificationEventFilter(prop0.Value, options);
+                        dictionary.Add(prop0.Name, testsNotificationEventFilter);
                     }
                     eventFilters = dictionary;
                     continue;

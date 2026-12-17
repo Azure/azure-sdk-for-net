@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Template
     public partial class AzureWidgets
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AzureWidgets for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.Template
         /// <summary> Initializes a new instance of AzureWidgets. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AzureWidgets(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AzureWidgets(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -119,7 +123,7 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
             Response result = GetWidget(widgetName, cancellationToken.ToRequestContext());
-            return Response.FromValue((WidgetSuite)result, result);
+            return Response.FromValue(WidgetSuite.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Fetch a Widget by name. </summary>
@@ -133,7 +137,7 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
             Response result = await GetWidgetAsync(widgetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((WidgetSuite)result, result);
+            return Response.FromValue(WidgetSuite.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -217,7 +221,7 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetWidgetOperationStatus(widgetName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ResourceOperationStatusWidgetSuiteWidgetSuiteError)result, result);
+            return Response.FromValue(ResourceOperationStatusWidgetSuiteWidgetSuiteError.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets status of a Widget operation. </summary>
@@ -233,7 +237,7 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetWidgetOperationStatusAsync(widgetName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ResourceOperationStatusWidgetSuiteWidgetSuiteError)result, result);
+            return Response.FromValue(ResourceOperationStatusWidgetSuiteWidgetSuiteError.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates or updates a Widget asynchronously. </summary>
@@ -351,7 +355,7 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
             Operation<BinaryData> result = DeleteWidget(waitUntil, widgetName, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => WidgetSuite.FromLroResponse(response), ClientDiagnostics, "AzureWidgets.DeleteWidget");
+            return ProtocolOperationHelpers.Convert(result, response => WidgetSuite.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "AzureWidgets.DeleteWidget");
         }
 
         /// <summary> Delete a Widget asynchronously. </summary>
@@ -365,7 +369,7 @@ namespace Azure.Template
             Argument.AssertNotNullOrEmpty(widgetName, nameof(widgetName));
 
             Operation<BinaryData> result = await DeleteWidgetAsync(waitUntil, widgetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => WidgetSuite.FromLroResponse(response), ClientDiagnostics, "AzureWidgets.DeleteWidget");
+            return ProtocolOperationHelpers.Convert(result, response => WidgetSuite.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "AzureWidgets.DeleteWidget");
         }
 
         /// <summary>
@@ -381,7 +385,7 @@ namespace Azure.Template
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWidgets(RequestContext context)
         {
-            return new GetWidgetsCollectionResult(this, context, "AzureWidgets.GetWidgets");
+            return new GetWidgetsCollectionResult(this, _modelReaderWriterOptions, context, "AzureWidgets.GetWidgets");
         }
 
         /// <summary>
@@ -397,7 +401,7 @@ namespace Azure.Template
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWidgetsAsync(RequestContext context)
         {
-            return new GetWidgetsAsyncCollectionResult(this, context, "AzureWidgets.GetWidgets");
+            return new GetWidgetsAsyncCollectionResult(this, _modelReaderWriterOptions, context, "AzureWidgets.GetWidgets");
         }
 
         /// <summary> List Widget resources. </summary>
@@ -405,7 +409,7 @@ namespace Azure.Template
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<WidgetSuite> GetWidgets(CancellationToken cancellationToken = default)
         {
-            return new GetWidgetsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
+            return new GetWidgetsCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
         }
 
         /// <summary> List Widget resources. </summary>
@@ -413,7 +417,7 @@ namespace Azure.Template
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<WidgetSuite> GetWidgetsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetWidgetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
+            return new GetWidgetsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "AzureWidgets.GetWidgets");
         }
     }
 }

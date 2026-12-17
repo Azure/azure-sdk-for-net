@@ -91,6 +91,23 @@ namespace Azure.Storage.Queues.Models
             return DeserializeListOfSentMessage(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListOfSentMessage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListOfSentMessage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListOfSentMessage>(AzureStorageQueuesContext.Default))
+            {
+                return ModelReaderWriter.Read<ListOfSentMessage>(response.Content, options, AzureStorageQueuesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListOfSentMessage(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -143,7 +160,8 @@ namespace Azure.Storage.Queues.Models
                 string localName = child.Name.LocalName;
                 if (localName == "QueueMessage")
                 {
-                    items.Add(SendReceipt.DeserializeSendReceipt(child, options));
+                    SendReceipt sendReceipt = options.ShouldReadThroughProxy<SendReceipt>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<SendReceipt>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : SendReceipt.DeserializeSendReceipt(child, options);
+                    items.Add(sendReceipt);
                     continue;
                 }
             }

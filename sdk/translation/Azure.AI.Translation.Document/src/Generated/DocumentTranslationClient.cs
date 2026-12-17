@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.AI.Translation.Document
     public partial class DocumentTranslationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -43,6 +45,7 @@ namespace Azure.AI.Translation.Document
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -177,7 +180,7 @@ namespace Azure.AI.Translation.Document
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return ProtocolOperationHelpers.Convert(StartTranslation(waitUntil, body, cancellationToken.ToRequestContext()), response => (TranslationStatusResult)response, ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
+            return ProtocolOperationHelpers.Convert(StartTranslation(waitUntil, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()), response => TranslationStatusResult.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
         }
 
         /// <summary>
@@ -206,7 +209,7 @@ namespace Azure.AI.Translation.Document
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return ProtocolOperationHelpers.Convert(await StartTranslationAsync(waitUntil, body, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => (TranslationStatusResult)response, ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
+            return ProtocolOperationHelpers.Convert(await StartTranslationAsync(waitUntil, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false), response => TranslationStatusResult.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DocumentTranslationClient.StartTranslation");
         }
 
         /// <summary>
@@ -280,7 +283,7 @@ namespace Azure.AI.Translation.Document
         public virtual Response<DocumentStatusResult> GetDocumentStatus(Guid translationId, Guid documentId, CancellationToken cancellationToken = default)
         {
             Response result = GetDocumentStatus(translationId, documentId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentStatusResult)result, result);
+            return Response.FromValue(DocumentStatusResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -294,7 +297,7 @@ namespace Azure.AI.Translation.Document
         public virtual async Task<Response<DocumentStatusResult>> GetDocumentStatusAsync(Guid translationId, Guid documentId, CancellationToken cancellationToken = default)
         {
             Response result = await GetDocumentStatusAsync(translationId, documentId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentStatusResult)result, result);
+            return Response.FromValue(DocumentStatusResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -371,7 +374,7 @@ namespace Azure.AI.Translation.Document
         public virtual Response<TranslationStatusResult> GetTranslationStatus(Guid translationId, CancellationToken cancellationToken = default)
         {
             Response result = GetTranslationStatus(translationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TranslationStatusResult)result, result);
+            return Response.FromValue(TranslationStatusResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -386,7 +389,7 @@ namespace Azure.AI.Translation.Document
         public virtual async Task<Response<TranslationStatusResult>> GetTranslationStatusAsync(Guid translationId, CancellationToken cancellationToken = default)
         {
             Response result = await GetTranslationStatusAsync(translationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TranslationStatusResult)result, result);
+            return Response.FromValue(TranslationStatusResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -475,7 +478,7 @@ namespace Azure.AI.Translation.Document
         public virtual Response<TranslationStatusResult> CancelTranslation(Guid translationId, CancellationToken cancellationToken = default)
         {
             Response result = CancelTranslation(translationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TranslationStatusResult)result, result);
+            return Response.FromValue(TranslationStatusResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -494,7 +497,7 @@ namespace Azure.AI.Translation.Document
         public virtual async Task<Response<TranslationStatusResult>> CancelTranslationAsync(Guid translationId, CancellationToken cancellationToken = default)
         {
             Response result = await CancelTranslationAsync(translationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TranslationStatusResult)result, result);
+            return Response.FromValue(TranslationStatusResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -589,6 +592,7 @@ namespace Azure.AI.Translation.Document
         {
             return new GetDocumentsStatusCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 translationId,
                 maxCount,
                 skip,
@@ -694,6 +698,7 @@ namespace Azure.AI.Translation.Document
         {
             return new GetDocumentsStatusAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 translationId,
                 maxCount,
                 skip,
@@ -793,6 +798,7 @@ namespace Azure.AI.Translation.Document
         {
             return new GetDocumentsStatusCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 translationId,
                 maxCount,
                 skip,
@@ -892,6 +898,7 @@ namespace Azure.AI.Translation.Document
         {
             return new GetDocumentsStatusAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 translationId,
                 maxCount,
                 skip,

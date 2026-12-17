@@ -190,7 +190,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -227,7 +227,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    imageServing = ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
+                    imageServing = options.ShouldReadThroughProxy<ImageServingStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ImageServingStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workIQArguments"u8))
@@ -236,7 +236,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    workIQArguments = KnowledgeBaseWorkIQActivityArguments.DeserializeKnowledgeBaseWorkIQActivityArguments(prop.Value, options);
+                    workIQArguments = options.ShouldReadThroughProxy<KnowledgeBaseWorkIQActivityArguments>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseWorkIQActivityArguments>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseWorkIQActivityArguments.DeserializeKnowledgeBaseWorkIQActivityArguments(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

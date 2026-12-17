@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializePagedDiscoveryGroup(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryGroup"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDiscoveryGroup FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDiscoveryGroup>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDiscoveryGroup>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDiscoveryGroup(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDiscoveryGroup>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -156,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoveryGroup> array = new List<DiscoveryGroup>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryGroup.DeserializeDiscoveryGroup(item, options));
+                        DiscoveryGroup discoveryGroup = options.ShouldReadThroughProxy<DiscoveryGroup>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoveryGroup>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoveryGroup.DeserializeDiscoveryGroup(item, options);
+                        array.Add(discoveryGroup);
                     }
                     value = array;
                     continue;

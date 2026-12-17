@@ -141,7 +141,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedCompositeEntity> array = new List<TextAuthoringExportedCompositeEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedCompositeEntity.DeserializeTextAuthoringExportedCompositeEntity(item, options));
+                        TextAuthoringExportedCompositeEntity textAuthoringExportedCompositeEntity = options.ShouldReadThroughProxy<TextAuthoringExportedCompositeEntity>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedCompositeEntity>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedCompositeEntity.DeserializeTextAuthoringExportedCompositeEntity(item, options);
+                        array.Add(textAuthoringExportedCompositeEntity);
                     }
                     entities = array;
                     continue;
@@ -155,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedCustomHealthcareDocument> array = new List<ExportedCustomHealthcareDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedCustomHealthcareDocument.DeserializeExportedCustomHealthcareDocument(item, options));
+                        ExportedCustomHealthcareDocument exportedCustomHealthcareDocument = options.ShouldReadThroughProxy<ExportedCustomHealthcareDocument>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedCustomHealthcareDocument>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedCustomHealthcareDocument.DeserializeExportedCustomHealthcareDocument(item, options);
+                        array.Add(exportedCustomHealthcareDocument);
                     }
                     documents = array;
                     continue;

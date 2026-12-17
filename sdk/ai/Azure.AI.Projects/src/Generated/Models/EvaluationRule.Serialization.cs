@@ -69,12 +69,32 @@ namespace Azure.AI.Projects.Evaluation
             return BinaryContent.Create(evaluationRule, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluationRule"/> from. </param>
         public static explicit operator EvaluationRule(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeEvaluationRule(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluationRule"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EvaluationRule FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<EvaluationRule>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<EvaluationRule>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEvaluationRule(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -207,7 +227,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("action"u8))
                 {
-                    action = EvaluationRuleAction.DeserializeEvaluationRuleAction(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<EvaluationRuleAction>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationRuleAction>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationRuleAction.DeserializeEvaluationRuleAction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("filter"u8))
@@ -216,7 +236,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    filter = EvaluationRuleFilter.DeserializeEvaluationRuleFilter(prop.Value, options);
+                    filter = options.ShouldReadThroughProxy<EvaluationRuleFilter>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationRuleFilter>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationRuleFilter.DeserializeEvaluationRuleFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("eventType"u8))

@@ -128,7 +128,8 @@ namespace Azure.Communication.Messages
                     List<ButtonContent> array = new List<ButtonContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ButtonContent.DeserializeButtonContent(item, options));
+                        ButtonContent buttonContent = options.ShouldReadThroughProxy<ButtonContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ButtonContent>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ButtonContent.DeserializeButtonContent(item, options);
+                        array.Add(buttonContent);
                     }
                     buttons = array;
                     continue;

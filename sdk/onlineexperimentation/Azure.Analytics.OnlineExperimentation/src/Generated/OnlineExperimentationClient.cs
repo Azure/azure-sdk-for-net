@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Analytics.OnlineExperimentation
     public partial class OnlineExperimentationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://exp.azure.net/.default" };
         private readonly string _apiVersion;
 
@@ -54,6 +56,7 @@ namespace Azure.Analytics.OnlineExperimentation
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -158,7 +161,7 @@ namespace Azure.Analytics.OnlineExperimentation
             Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
             Response result = GetMetric(experimentMetricId, requestConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((ExperimentMetric)result, result);
+            return Response.FromValue(ExperimentMetric.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Fetches an experiment metric by ID. </summary>
@@ -173,7 +176,7 @@ namespace Azure.Analytics.OnlineExperimentation
             Argument.AssertNotNullOrEmpty(experimentMetricId, nameof(experimentMetricId));
 
             Response result = await GetMetricAsync(experimentMetricId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ExperimentMetric)result, result);
+            return Response.FromValue(ExperimentMetric.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -317,8 +320,8 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ValidateMetric(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ExperimentMetricValidationResult)result, result);
+            Response result = ValidateMetric(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ExperimentMetricValidationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Validates an experiment metric definition. </summary>
@@ -330,8 +333,8 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ValidateMetricAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ExperimentMetricValidationResult)result, result);
+            Response result = await ValidateMetricAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ExperimentMetricValidationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -446,6 +449,7 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             return new GetMetricsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -471,6 +475,7 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             return new GetMetricsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -488,6 +493,7 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             return new GetMetricsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -505,6 +511,7 @@ namespace Azure.Analytics.OnlineExperimentation
         {
             return new GetMetricsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,

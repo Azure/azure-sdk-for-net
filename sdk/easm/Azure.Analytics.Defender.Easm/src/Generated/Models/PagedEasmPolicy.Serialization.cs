@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializePagedEasmPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedEasmPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedEasmPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedEasmPolicy>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedEasmPolicy>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedEasmPolicy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedEasmPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -156,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<EasmPolicy> array = new List<EasmPolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EasmPolicy.DeserializeEasmPolicy(item, options));
+                        EasmPolicy easmPolicy = options.ShouldReadThroughProxy<EasmPolicy>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<EasmPolicy>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : EasmPolicy.DeserializeEasmPolicy(item, options);
+                        array.Add(easmPolicy);
                     }
                     value = array;
                     continue;

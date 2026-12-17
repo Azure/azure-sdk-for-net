@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Blobs
     internal partial class BlockBlobRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of BlockBlobRestClient for mocking. </summary>
@@ -29,13 +31,15 @@ namespace Azure.Storage.Blobs
         /// <summary> Initializes a new instance of BlockBlobRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal BlockBlobRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        internal BlockBlobRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
         }
 
@@ -821,7 +825,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CommitBlockList(BlockLookupList blocks, int? timeout = default, string blobCacheControl = default, string blobContentType = default, string blobContentEncoding = default, string blobContentLanguage = default, BinaryData blobContentMd5 = default, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, IDictionary<string, string> metadata = default, string leaseId = default, string blobContentDisposition = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, AccessTier? tier = default, RequestConditions requestConditions = default, string ifTags = default, string blobTagsString = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, CancellationToken cancellationToken = default)
         {
-            return CommitBlockList(blocks, timeout, blobCacheControl, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, transactionalContentMD5, transactionalContentCrc64, metadata, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, tier?.ToString(), requestConditions, ifTags, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext());
+            return CommitBlockList(blocks.ToRequestContent(_modelReaderWriterOptions), timeout, blobCacheControl, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, transactionalContentMD5, transactionalContentCrc64, metadata, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, tier?.ToString(), requestConditions, ifTags, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Writes to the block blob by specifying the list of block IDs that make up the blob. </summary>
@@ -852,7 +856,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CommitBlockListAsync(BlockLookupList blocks, int? timeout = default, string blobCacheControl = default, string blobContentType = default, string blobContentEncoding = default, string blobContentLanguage = default, BinaryData blobContentMd5 = default, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, IDictionary<string, string> metadata = default, string leaseId = default, string blobContentDisposition = default, string encryptionKey = default, string encryptionKeySha256 = default, EncryptionAlgorithmTypeInternal? encryptionAlgorithm = default, string encryptionScope = default, AccessTier? tier = default, RequestConditions requestConditions = default, string ifTags = default, string blobTagsString = default, DateTimeOffset? immutabilityPolicyExpiry = default, BlobImmutabilityPolicyMode? immutabilityPolicyMode = default, bool? legalHold = default, CancellationToken cancellationToken = default)
         {
-            return await CommitBlockListAsync(blocks, timeout, blobCacheControl, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, transactionalContentMD5, transactionalContentCrc64, metadata, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, tier?.ToString(), requestConditions, ifTags, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CommitBlockListAsync(blocks.ToRequestContent(_modelReaderWriterOptions), timeout, blobCacheControl, blobContentType, blobContentEncoding, blobContentLanguage, blobContentMd5, transactionalContentMD5, transactionalContentCrc64, metadata, leaseId, blobContentDisposition, encryptionKey, encryptionKeySha256, encryptionAlgorithm?.ToSerialString(), encryptionScope, tier?.ToString(), requestConditions, ifTags, blobTagsString, immutabilityPolicyExpiry, immutabilityPolicyMode?.ToSerialString(), legalHold, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -930,7 +934,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<BlockList> GetBlockList(BlockListType listType, string snapshot = default, int? timeout = default, string leaseId = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
             Response result = GetBlockList(listType.ToSerialString(), snapshot, timeout, leaseId, ifTags, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlockList)result, result);
+            return Response.FromValue(BlockList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves the list of blocks that have been uploaded as part of the block blob. </summary>
@@ -944,7 +948,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<BlockList>> GetBlockListAsync(BlockListType listType, string snapshot = default, int? timeout = default, string leaseId = default, string ifTags = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetBlockListAsync(listType.ToSerialString(), snapshot, timeout, leaseId, ifTags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlockList)result, result);
+            return Response.FromValue(BlockList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

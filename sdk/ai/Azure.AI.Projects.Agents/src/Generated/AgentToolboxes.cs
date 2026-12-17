@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentToolboxes
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AgentToolboxes for mocking. </summary>
@@ -26,13 +27,15 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of AgentToolboxes. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentToolboxes(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AgentToolboxes(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -133,8 +136,8 @@ namespace Azure.AI.Projects.Agents
                 skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>(),
                 policies,
                 default);
-            ClientResult result = CreateVersion(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            ClientResult result = CreateVersion(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ToolboxVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a new toolbox version, provisioning the toolbox itself if it does not already exist. </summary>
@@ -160,8 +163,8 @@ namespace Azure.AI.Projects.Agents
                 skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>(),
                 policies,
                 default);
-            ClientResult result = await CreateVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            ClientResult result = await CreateVersionAsync(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ToolboxVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -239,7 +242,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = Get(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ToolboxRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ToolboxRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified toolbox and its current configuration. </summary>
@@ -253,7 +256,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ToolboxRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ToolboxRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -293,6 +296,7 @@ namespace Azure.AI.Projects.Agents
             {
                 return new GetAllCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     limit,
                     order,
                     after,
@@ -343,6 +347,7 @@ namespace Azure.AI.Projects.Agents
             {
                 return new GetAllAsyncCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     limit,
                     order,
                     after,
@@ -398,6 +403,7 @@ namespace Azure.AI.Projects.Agents
 
                 return new GetVersionsCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     name,
                     limit,
                     order,
@@ -454,6 +460,7 @@ namespace Azure.AI.Projects.Agents
 
                 return new GetVersionsAsyncCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     name,
                     limit,
                     order,
@@ -549,7 +556,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(ToolboxVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified version of a toolbox by name and version identifier. </summary>
@@ -565,7 +572,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(ToolboxVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

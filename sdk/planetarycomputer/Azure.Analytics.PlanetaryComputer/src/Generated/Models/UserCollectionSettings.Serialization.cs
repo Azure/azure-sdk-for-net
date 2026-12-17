@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeUserCollectionSettings(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserCollectionSettings"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UserCollectionSettings FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UserCollectionSettings>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<UserCollectionSettings>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUserCollectionSettings(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UserCollectionSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -139,12 +151,12 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 if (prop.NameEquals("tileSettings"u8))
                 {
-                    tileSettings = TileSettings.DeserializeTileSettings(prop.Value, options);
+                    tileSettings = options.ShouldReadThroughProxy<TileSettings>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileSettings>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileSettings.DeserializeTileSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mosaicInfo"u8))
                 {
-                    mosaicConfiguration = StacMosaicConfiguration.DeserializeStacMosaicConfiguration(prop.Value, options);
+                    mosaicConfiguration = options.ShouldReadThroughProxy<StacMosaicConfiguration>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacMosaicConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacMosaicConfiguration.DeserializeStacMosaicConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

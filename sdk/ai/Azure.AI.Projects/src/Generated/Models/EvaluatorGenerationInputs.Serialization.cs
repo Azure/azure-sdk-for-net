@@ -69,6 +69,13 @@ namespace Azure.AI.Projects.Evaluation
             return BinaryContent.Create(evaluatorGenerationInputs, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<EvaluatorGenerationInputs>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -163,7 +170,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvaluatorGenerationJobSource> array = new List<EvaluatorGenerationJobSource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvaluatorGenerationJobSource.DeserializeEvaluatorGenerationJobSource(item, options));
+                        EvaluatorGenerationJobSource evaluatorGenerationJobSource = options.ShouldReadThroughProxy<EvaluatorGenerationJobSource>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorGenerationJobSource>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorGenerationJobSource.DeserializeEvaluatorGenerationJobSource(item, options);
+                        array.Add(evaluatorGenerationJobSource);
                     }
                     sources = array;
                     continue;

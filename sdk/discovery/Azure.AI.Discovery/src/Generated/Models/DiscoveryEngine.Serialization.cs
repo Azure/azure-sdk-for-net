@@ -68,6 +68,18 @@ namespace Azure.AI.Discovery
             return DeserializeDiscoveryEngine(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryEngine"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryEngine FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DiscoveryEngine>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryEngine>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDiscoveryEngine(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DiscoveryEngine>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

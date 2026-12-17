@@ -139,7 +139,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    codeInterpreter = RunStepDeltaCodeInterpreterDetailItemObject.DeserializeRunStepDeltaCodeInterpreterDetailItemObject(prop.Value, options);
+                    codeInterpreter = options.ShouldReadThroughProxy<RunStepDeltaCodeInterpreterDetailItemObject>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaCodeInterpreterDetailItemObject>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaCodeInterpreterDetailItemObject.DeserializeRunStepDeltaCodeInterpreterDetailItemObject(prop.Value, options);
                     continue;
                 }
             }

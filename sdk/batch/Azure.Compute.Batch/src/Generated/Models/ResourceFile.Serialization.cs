@@ -204,7 +204,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    identityReference = BatchNodeIdentityReference.DeserializeBatchNodeIdentityReference(prop.Value, options);
+                    identityReference = options.ShouldReadThroughProxy<BatchNodeIdentityReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodeIdentityReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodeIdentityReference.DeserializeBatchNodeIdentityReference(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

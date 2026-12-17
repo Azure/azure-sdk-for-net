@@ -23,6 +23,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetMessagesCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly string _latestMessageId;
             private readonly string _earliestMessageId;
@@ -32,15 +33,17 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetMessagesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> Conversation identifier. </param>
             /// <param name="latestMessageId"> Latest message ID (exclusive) for pagination. </param>
             /// <param name="earliestMessageId"> Earliest message ID (exclusive) for pagination. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesCollectionResult(WebPubSubChatServiceClient client, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _latestMessageId = latestMessageId;
                 _earliestMessageId = earliestMessageId;
@@ -102,6 +105,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetMessagesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly string _latestMessageId;
             private readonly string _earliestMessageId;
@@ -111,15 +115,17 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetMessagesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> Conversation identifier. </param>
             /// <param name="latestMessageId"> Latest message ID (exclusive) for pagination. </param>
             /// <param name="earliestMessageId"> Earliest message ID (exclusive) for pagination. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesAsyncCollectionResult(WebPubSubChatServiceClient client, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _latestMessageId = latestMessageId;
                 _earliestMessageId = earliestMessageId;
@@ -198,6 +204,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetMessagesCollectionResultOfT : Pageable<WebPubSubChatMessage>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly string _latestMessageId;
             private readonly string _earliestMessageId;
@@ -207,15 +214,17 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetMessagesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> Conversation identifier. </param>
             /// <param name="latestMessageId"> Latest message ID (exclusive) for pagination. </param>
             /// <param name="earliestMessageId"> Earliest message ID (exclusive) for pagination. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesCollectionResultOfT(WebPubSubChatServiceClient client, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _latestMessageId = latestMessageId;
                 _earliestMessageId = earliestMessageId;
@@ -238,7 +247,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatMessage result = (PagedWebPubSubChatMessage)response;
+                    PagedWebPubSubChatMessage result = PagedWebPubSubChatMessage.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatMessage>.FromValues((IReadOnlyList<WebPubSubChatMessage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -272,6 +281,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetMessagesAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatMessage>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly string _latestMessageId;
             private readonly string _earliestMessageId;
@@ -281,15 +291,17 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetMessagesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> Conversation identifier. </param>
             /// <param name="latestMessageId"> Latest message ID (exclusive) for pagination. </param>
             /// <param name="earliestMessageId"> Earliest message ID (exclusive) for pagination. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesAsyncCollectionResultOfT(WebPubSubChatServiceClient client, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _latestMessageId = latestMessageId;
                 _earliestMessageId = earliestMessageId;
@@ -320,7 +332,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatMessage result = (PagedWebPubSubChatMessage)response;
+                    PagedWebPubSubChatMessage result = PagedWebPubSubChatMessage.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatMessage>.FromValues((IReadOnlyList<WebPubSubChatMessage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -363,6 +375,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRolesCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -370,13 +383,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRolesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRolesCollectionResult(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRolesCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -436,6 +451,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRolesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -443,13 +459,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRolesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRolesAsyncCollectionResult(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRolesAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -526,6 +544,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRolesCollectionResultOfT : Pageable<WebPubSubChatRole>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -533,13 +552,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRolesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRolesCollectionResultOfT(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRolesCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -560,7 +581,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatRole result = (PagedWebPubSubChatRole)response;
+                    PagedWebPubSubChatRole result = PagedWebPubSubChatRole.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRole>.FromValues((IReadOnlyList<WebPubSubChatRole>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -594,6 +615,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRolesAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatRole>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -601,13 +623,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRolesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRolesAsyncCollectionResultOfT(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRolesAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -636,7 +660,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatRole result = (PagedWebPubSubChatRole)response;
+                    PagedWebPubSubChatRole result = PagedWebPubSubChatRole.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRole>.FromValues((IReadOnlyList<WebPubSubChatRole>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -679,6 +703,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -686,13 +711,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsCollectionResult(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -752,6 +779,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -759,13 +787,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsAsyncCollectionResult(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -842,6 +872,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsCollectionResultOfT : Pageable<WebPubSubChatRoom>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -849,13 +880,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsCollectionResultOfT(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -876,7 +909,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatRoom result = (PagedWebPubSubChatRoom)response;
+                    PagedWebPubSubChatRoom result = PagedWebPubSubChatRoom.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -910,6 +943,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatRoom>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -917,13 +951,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsAsyncCollectionResultOfT(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -952,7 +988,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatRoom result = (PagedWebPubSubChatRoom)response;
+                    PagedWebPubSubChatRoom result = PagedWebPubSubChatRoom.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -995,6 +1031,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetTopicsCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1003,14 +1040,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetTopicsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTopicsCollectionResult(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTopicsCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1071,6 +1110,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetTopicsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1079,14 +1119,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetTopicsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTopicsAsyncCollectionResult(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTopicsAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1164,6 +1206,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetTopicsCollectionResultOfT : Pageable<WebPubSubChatTopic>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1172,14 +1215,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetTopicsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTopicsCollectionResultOfT(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTopicsCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1201,7 +1246,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatTopic result = (PagedWebPubSubChatTopic)response;
+                    PagedWebPubSubChatTopic result = PagedWebPubSubChatTopic.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatTopic>.FromValues((IReadOnlyList<WebPubSubChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1235,6 +1280,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetTopicsAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatTopic>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1243,14 +1289,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetTopicsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTopicsAsyncCollectionResultOfT(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTopicsAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1280,7 +1328,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatTopic result = (PagedWebPubSubChatTopic)response;
+                    PagedWebPubSubChatTopic result = PagedWebPubSubChatTopic.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatTopic>.FromValues((IReadOnlyList<WebPubSubChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1323,6 +1371,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomMembersCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1331,14 +1380,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomMembersCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomMembersCollectionResult(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomMembersCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1399,6 +1450,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomMembersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1407,14 +1459,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomMembersAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomMembersAsyncCollectionResult(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomMembersAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1492,6 +1546,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomMembersCollectionResultOfT : Pageable<WebPubSubChatRoomMember>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1500,14 +1555,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomMembersCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomMembersCollectionResultOfT(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomMembersCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1529,7 +1586,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatRoomMember result = (PagedWebPubSubChatRoomMember)response;
+                    PagedWebPubSubChatRoomMember result = PagedWebPubSubChatRoomMember.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoomMember>.FromValues((IReadOnlyList<WebPubSubChatRoomMember>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1563,6 +1620,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomMembersAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatRoomMember>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _roomId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1571,14 +1629,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomMembersAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="roomId"> Room identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomMembersAsyncCollectionResultOfT(WebPubSubChatServiceClient client, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomMembersAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string roomId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _roomId = roomId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -1608,7 +1668,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatRoomMember result = (PagedWebPubSubChatRoomMember)response;
+                    PagedWebPubSubChatRoomMember result = PagedWebPubSubChatRoomMember.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoomMember>.FromValues((IReadOnlyList<WebPubSubChatRoomMember>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1651,6 +1711,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetUsersCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -1658,13 +1719,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetUsersCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersCollectionResult(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUsersCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -1724,6 +1787,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetUsersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -1731,13 +1795,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetUsersAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersAsyncCollectionResult(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUsersAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -1814,6 +1880,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetUsersCollectionResultOfT : Pageable<WebPubSubChatUser>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -1821,13 +1888,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetUsersCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersCollectionResultOfT(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUsersCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -1848,7 +1917,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatUser result = (PagedWebPubSubChatUser)response;
+                    PagedWebPubSubChatUser result = PagedWebPubSubChatUser.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatUser>.FromValues((IReadOnlyList<WebPubSubChatUser>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1882,6 +1951,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetUsersAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatUser>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -1889,13 +1959,15 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetUsersAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersAsyncCollectionResultOfT(WebPubSubChatServiceClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetUsersAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -1924,7 +1996,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedWebPubSubChatUser result = (PagedWebPubSubChatUser)response;
+                    PagedWebPubSubChatUser result = PagedWebPubSubChatUser.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatUser>.FromValues((IReadOnlyList<WebPubSubChatUser>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1967,6 +2039,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsForUserCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -1975,14 +2048,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsForUserCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> User identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsForUserCollectionResult(WebPubSubChatServiceClient client, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsForUserCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -2043,6 +2118,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsForUserAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -2051,14 +2127,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsForUserAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> User identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsForUserAsyncCollectionResult(WebPubSubChatServiceClient client, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsForUserAsyncCollectionResult(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -2136,6 +2214,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsForUserCollectionResultOfT : Pageable<WebPubSubChatRoom>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -2144,14 +2223,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsForUserCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> User identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsForUserCollectionResultOfT(WebPubSubChatServiceClient client, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsForUserCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -2173,7 +2254,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatUserRoom result = (PagedChatUserRoom)response;
+                    PagedChatUserRoom result = PagedChatUserRoom.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2207,6 +2288,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         internal partial class GetRoomsForUserAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatRoom>
         {
             private readonly WebPubSubChatServiceClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _userId;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -2215,14 +2297,16 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             /// <summary> Initializes a new instance of GetRoomsForUserAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="userId"> User identifier. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="continuationToken"> Continuation token for pagination. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoomsForUserAsyncCollectionResultOfT(WebPubSubChatServiceClient client, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoomsForUserAsyncCollectionResultOfT(WebPubSubChatServiceClient client, ModelReaderWriterOptions modelReaderWriterOptions, string userId, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _userId = userId;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -2252,7 +2336,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     {
                         yield break;
                     }
-                    PagedChatUserRoom result = (PagedChatUserRoom)response;
+                    PagedChatUserRoom result = PagedChatUserRoom.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

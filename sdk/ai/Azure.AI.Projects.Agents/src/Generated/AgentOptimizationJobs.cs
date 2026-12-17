@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentOptimizationJobs
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AgentOptimizationJobs for mocking. </summary>
@@ -25,13 +26,15 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of AgentOptimizationJobs. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentOptimizationJobs(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AgentOptimizationJobs(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -104,8 +107,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            OperationResult result = Create(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions());
-            return result;
+            OperationResult result = Create(waitUntilCompleted, job.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(AgentOptimizationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates an optimization job and returns the queued job. Honors `Operation-Id` for idempotent retry. Clients poll the URL in `Operation-Location` by using the get operation. </summary>
@@ -119,8 +122,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            OperationResult result = await CreateAsync(waitUntilCompleted, job, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return result;
+            OperationResult result = await CreateAsync(waitUntilCompleted, job.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(AgentOptimizationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -194,8 +197,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNull(inputs, nameof(inputs));
 
-            ClientResult result = Estimate(inputs, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationEstimateResult)result, result.GetRawResponse());
+            ClientResult result = Estimate(inputs.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(AgentOptimizationEstimateResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Estimates validation-set rows, per-stage model call volumes, and cost bands without submitting the job. </summary>
@@ -207,8 +210,8 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNull(inputs, nameof(inputs));
 
-            ClientResult result = await EstimateAsync(inputs, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationEstimateResult)result, result.GetRawResponse());
+            ClientResult result = await EstimateAsync(inputs.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(AgentOptimizationEstimateResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -286,7 +289,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = Get(jobId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves an optimization job by its identifier. </summary>
@@ -300,7 +303,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = await GetAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -378,7 +381,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = Cancel(jobId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Requests cancellation of a running or queued job. Returns 409 Conflict if the job is already in a terminal state. </summary>
@@ -392,7 +395,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             ClientResult result = await CancelAsync(jobId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

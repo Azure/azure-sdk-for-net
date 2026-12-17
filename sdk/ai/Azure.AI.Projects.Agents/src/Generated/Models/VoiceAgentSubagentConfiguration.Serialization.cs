@@ -133,7 +133,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentSubagent> array = new List<VoiceAgentSubagent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentSubagent.DeserializeVoiceAgentSubagent(item, options));
+                        VoiceAgentSubagent voiceAgentSubagent = options.ShouldReadThroughProxy<VoiceAgentSubagent>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSubagent>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSubagent.DeserializeVoiceAgentSubagent(item, options);
+                        array.Add(voiceAgentSubagent);
                     }
                     subagents = array;
                     continue;

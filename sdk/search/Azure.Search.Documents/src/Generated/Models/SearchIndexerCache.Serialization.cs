@@ -188,7 +188,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         identity = null;
                         continue;
                     }
-                    identity = SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<SearchIndexerDataIdentity>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerDataIdentity>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

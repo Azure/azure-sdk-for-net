@@ -17,18 +17,21 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResult : CollectionResult
         {
             private readonly EvaluationTaxonomies _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _inputName;
             private readonly string _inputType;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EvaluationTaxonomies client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="inputName"> Filter by the evaluation input name. </param>
             /// <param name="inputType"> Filter by taxonomy input type. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResult(EvaluationTaxonomies client, string inputName, string inputType, RequestOptions options)
+            public GetAllCollectionResult(EvaluationTaxonomies client, ModelReaderWriterOptions modelReaderWriterOptions, string inputName, string inputType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _inputName = inputName;
                 _inputType = inputType;
                 _options = options;
@@ -45,7 +48,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationTaxonomy)result).NextLink;
+                    nextPageUri = PagedEvaluationTaxonomy.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -59,7 +62,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationTaxonomy)page).NextLink;
+                Uri nextPage = PagedEvaluationTaxonomy.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -91,18 +94,21 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly EvaluationTaxonomies _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _inputName;
             private readonly string _inputType;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EvaluationTaxonomies client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="inputName"> Filter by the evaluation input name. </param>
             /// <param name="inputType"> Filter by taxonomy input type. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResult(EvaluationTaxonomies client, string inputName, string inputType, RequestOptions options)
+            public GetAllAsyncCollectionResult(EvaluationTaxonomies client, ModelReaderWriterOptions modelReaderWriterOptions, string inputName, string inputType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _inputName = inputName;
                 _inputType = inputType;
                 _options = options;
@@ -119,7 +125,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationTaxonomy)result).NextLink;
+                    nextPageUri = PagedEvaluationTaxonomy.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -133,7 +139,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationTaxonomy)page).NextLink;
+                Uri nextPage = PagedEvaluationTaxonomy.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -166,18 +172,21 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResultOfT : CollectionResult<EvaluationTaxonomy>
         {
             private readonly EvaluationTaxonomies _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _inputName;
             private readonly string _inputType;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EvaluationTaxonomies client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="inputName"> Filter by the evaluation input name. </param>
             /// <param name="inputType"> Filter by taxonomy input type. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResultOfT(EvaluationTaxonomies client, string inputName, string inputType, RequestOptions options)
+            public GetAllCollectionResultOfT(EvaluationTaxonomies client, ModelReaderWriterOptions modelReaderWriterOptions, string inputName, string inputType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _inputName = inputName;
                 _inputType = inputType;
                 _options = options;
@@ -194,7 +203,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationTaxonomy)result).NextLink;
+                    nextPageUri = PagedEvaluationTaxonomy.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -208,7 +217,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationTaxonomy)page).NextLink;
+                Uri nextPage = PagedEvaluationTaxonomy.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -224,7 +233,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<EvaluationTaxonomy> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedEvaluationTaxonomy)page).Value;
+                return PagedEvaluationTaxonomy.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -249,18 +258,21 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<EvaluationTaxonomy>
         {
             private readonly EvaluationTaxonomies _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _inputName;
             private readonly string _inputType;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EvaluationTaxonomies client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="inputName"> Filter by the evaluation input name. </param>
             /// <param name="inputType"> Filter by taxonomy input type. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResultOfT(EvaluationTaxonomies client, string inputName, string inputType, RequestOptions options)
+            public GetAllAsyncCollectionResultOfT(EvaluationTaxonomies client, ModelReaderWriterOptions modelReaderWriterOptions, string inputName, string inputType, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _inputName = inputName;
                 _inputType = inputType;
                 _options = options;
@@ -277,7 +289,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationTaxonomy)result).NextLink;
+                    nextPageUri = PagedEvaluationTaxonomy.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -291,7 +303,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationTaxonomy)page).NextLink;
+                Uri nextPage = PagedEvaluationTaxonomy.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -307,7 +319,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<EvaluationTaxonomy> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (EvaluationTaxonomy item in ((PagedEvaluationTaxonomy)page).Value)
+                foreach (EvaluationTaxonomy item in PagedEvaluationTaxonomy.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

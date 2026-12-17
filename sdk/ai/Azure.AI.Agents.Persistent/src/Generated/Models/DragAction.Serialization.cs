@@ -128,7 +128,8 @@ namespace Azure.AI.Agents.Persistent
                     List<CoordinatePoint> array = new List<CoordinatePoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CoordinatePoint.DeserializeCoordinatePoint(item, options));
+                        CoordinatePoint coordinatePoint = options.ShouldReadThroughProxy<CoordinatePoint>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<CoordinatePoint>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : CoordinatePoint.DeserializeCoordinatePoint(item, options);
+                        array.Add(coordinatePoint);
                     }
                     path = array;
                     continue;

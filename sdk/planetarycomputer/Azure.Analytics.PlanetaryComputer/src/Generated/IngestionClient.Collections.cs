@@ -23,6 +23,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetOperationsCollectionResult : Pageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly string _collectionId;
@@ -32,15 +33,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetOperationsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="collectionId"> Operation id used to filter the results. </param>
             /// <param name="status"> Operation status used to filter the results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsCollectionResult(IngestionClient client, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _collectionId = collectionId;
@@ -101,6 +104,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetOperationsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly string _collectionId;
@@ -110,15 +114,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetOperationsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="collectionId"> Operation id used to filter the results. </param>
             /// <param name="status"> Operation status used to filter the results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsAsyncCollectionResult(IngestionClient client, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsAsyncCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _collectionId = collectionId;
@@ -196,6 +202,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetOperationsCollectionResultOfT : Pageable<PlanetaryComputerOperation>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly string _collectionId;
@@ -205,15 +212,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetOperationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="collectionId"> Operation id used to filter the results. </param>
             /// <param name="status"> Operation status used to filter the results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsCollectionResultOfT(IngestionClient client, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _collectionId = collectionId;
@@ -236,7 +245,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    PlanetaryComputerOperationPagedResult result = (PlanetaryComputerOperationPagedResult)response;
+                    PlanetaryComputerOperationPagedResult result = PlanetaryComputerOperationPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<PlanetaryComputerOperation>.FromValues((IReadOnlyList<PlanetaryComputerOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -269,6 +278,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetOperationsAsyncCollectionResultOfT : AsyncPageable<PlanetaryComputerOperation>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly string _collectionId;
@@ -278,15 +288,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetOperationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="collectionId"> Operation id used to filter the results. </param>
             /// <param name="status"> Operation status used to filter the results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsAsyncCollectionResultOfT(IngestionClient client, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOperationsAsyncCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, string collectionId, string status, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _collectionId = collectionId;
@@ -317,7 +329,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    PlanetaryComputerOperationPagedResult result = (PlanetaryComputerOperationPagedResult)response;
+                    PlanetaryComputerOperationPagedResult result = PlanetaryComputerOperationPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<PlanetaryComputerOperation>.FromValues((IReadOnlyList<PlanetaryComputerOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -359,6 +371,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetRunsCollectionResult : Pageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly Guid _ingestionId;
             private readonly int? _maxCount;
@@ -368,15 +381,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetRunsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="ingestionId"> Ingestion id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRunsCollectionResult(IngestionClient client, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRunsCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _ingestionId = ingestionId;
                 _maxCount = maxCount;
@@ -437,6 +452,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetRunsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly Guid _ingestionId;
             private readonly int? _maxCount;
@@ -446,15 +462,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetRunsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="ingestionId"> Ingestion id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRunsAsyncCollectionResult(IngestionClient client, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRunsAsyncCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _ingestionId = ingestionId;
                 _maxCount = maxCount;
@@ -532,6 +550,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetRunsCollectionResultOfT : Pageable<IngestionRun>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly Guid _ingestionId;
             private readonly int? _maxCount;
@@ -541,15 +560,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetRunsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="ingestionId"> Ingestion id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRunsCollectionResultOfT(IngestionClient client, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRunsCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _ingestionId = ingestionId;
                 _maxCount = maxCount;
@@ -572,7 +593,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionRunPagedResult result = (IngestionRunPagedResult)response;
+                    IngestionRunPagedResult result = IngestionRunPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<IngestionRun>.FromValues((IReadOnlyList<IngestionRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -605,6 +626,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetRunsAsyncCollectionResultOfT : AsyncPageable<IngestionRun>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly Guid _ingestionId;
             private readonly int? _maxCount;
@@ -614,15 +636,17 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetRunsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="ingestionId"> Ingestion id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRunsAsyncCollectionResultOfT(IngestionClient client, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRunsAsyncCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, Guid ingestionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _ingestionId = ingestionId;
                 _maxCount = maxCount;
@@ -653,7 +677,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionRunPagedResult result = (IngestionRunPagedResult)response;
+                    IngestionRunPagedResult result = IngestionRunPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<IngestionRun>.FromValues((IReadOnlyList<IngestionRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -695,6 +719,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetAllCollectionResult : Pageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -703,14 +728,16 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetAllCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResult(IngestionClient client, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -770,6 +797,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetAllAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -778,14 +806,16 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResult(IngestionClient client, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -862,6 +892,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetAllCollectionResultOfT : Pageable<IngestionInformation>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -870,14 +901,16 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(IngestionClient client, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -899,7 +932,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionInformationPagedResult result = (IngestionInformationPagedResult)response;
+                    IngestionInformationPagedResult result = IngestionInformationPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<IngestionInformation>.FromValues((IReadOnlyList<IngestionInformation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -932,6 +965,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<IngestionInformation>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -940,14 +974,16 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="collectionId"> Catalog collection id. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(IngestionClient client, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, string collectionId, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _collectionId = collectionId;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -977,7 +1013,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionInformationPagedResult result = (IngestionInformationPagedResult)response;
+                    IngestionInformationPagedResult result = IngestionInformationPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<IngestionInformation>.FromValues((IReadOnlyList<IngestionInformation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1019,6 +1055,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetSourcesCollectionResult : Pageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly RequestContext _context;
@@ -1026,13 +1063,15 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetSourcesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesCollectionResult(IngestionClient client, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _context = context;
@@ -1091,6 +1130,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetSourcesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly RequestContext _context;
@@ -1098,13 +1138,15 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetSourcesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesAsyncCollectionResult(IngestionClient client, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesAsyncCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _context = context;
@@ -1180,6 +1222,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetSourcesCollectionResultOfT : Pageable<IngestionSourceSummary>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly RequestContext _context;
@@ -1187,13 +1230,15 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetSourcesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesCollectionResultOfT(IngestionClient client, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _context = context;
@@ -1214,7 +1259,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionSourceSummaryPagedResult result = (IngestionSourceSummaryPagedResult)response;
+                    IngestionSourceSummaryPagedResult result = IngestionSourceSummaryPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<IngestionSourceSummary>.FromValues((IReadOnlyList<IngestionSourceSummary>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1247,6 +1292,7 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetSourcesAsyncCollectionResultOfT : AsyncPageable<IngestionSourceSummary>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly RequestContext _context;
@@ -1254,13 +1300,15 @@ namespace Azure.Analytics.PlanetaryComputer
 
             /// <summary> Initializes a new instance of GetSourcesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxCount"> The number of items to return. </param>
             /// <param name="skip"> The number of items to skip. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSourcesAsyncCollectionResultOfT(IngestionClient client, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSourcesAsyncCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _context = context;
@@ -1289,7 +1337,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    IngestionSourceSummaryPagedResult result = (IngestionSourceSummaryPagedResult)response;
+                    IngestionSourceSummaryPagedResult result = IngestionSourceSummaryPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<IngestionSourceSummary>.FromValues((IReadOnlyList<IngestionSourceSummary>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1331,16 +1379,19 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetManagedIdentitiesCollectionResult : Pageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetManagedIdentitiesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetManagedIdentitiesCollectionResult(IngestionClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetManagedIdentitiesCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1397,16 +1448,19 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetManagedIdentitiesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetManagedIdentitiesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetManagedIdentitiesAsyncCollectionResult(IngestionClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetManagedIdentitiesAsyncCollectionResult(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1480,16 +1534,19 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetManagedIdentitiesCollectionResultOfT : Pageable<ManagedIdentityMetadata>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetManagedIdentitiesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetManagedIdentitiesCollectionResultOfT(IngestionClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetManagedIdentitiesCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1508,7 +1565,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    ManagedIdentityMetadataPagedResult result = (ManagedIdentityMetadataPagedResult)response;
+                    ManagedIdentityMetadataPagedResult result = ManagedIdentityMetadataPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ManagedIdentityMetadata>.FromValues((IReadOnlyList<ManagedIdentityMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1541,16 +1598,19 @@ namespace Azure.Analytics.PlanetaryComputer
         internal partial class GetManagedIdentitiesAsyncCollectionResultOfT : AsyncPageable<ManagedIdentityMetadata>
         {
             private readonly IngestionClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetManagedIdentitiesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The IngestionClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetManagedIdentitiesAsyncCollectionResultOfT(IngestionClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetManagedIdentitiesAsyncCollectionResultOfT(IngestionClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1577,7 +1637,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         yield break;
                     }
-                    ManagedIdentityMetadataPagedResult result = (ManagedIdentityMetadataPagedResult)response;
+                    ManagedIdentityMetadataPagedResult result = ManagedIdentityMetadataPagedResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ManagedIdentityMetadata>.FromValues((IReadOnlyList<ManagedIdentityMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Developer.LoadTesting
     public partial class LoadTestRunClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://cnt-prod.loadtesting.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -47,6 +49,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -461,7 +464,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = GetAppComponents(testRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestRunAppComponents)result, result);
+            return Response.FromValue(TestRunAppComponents.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -481,7 +484,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = await GetAppComponentsAsync(testRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestRunAppComponents)result, result);
+            return Response.FromValue(TestRunAppComponents.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -568,7 +571,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = GetServerMetricsConfig(testRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestRunServerMetricsConfiguration)result, result);
+            return Response.FromValue(TestRunServerMetricsConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get associated server metrics configuration for the given test run. </summary>
@@ -585,7 +588,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = await GetServerMetricsConfigAsync(testRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestRunServerMetricsConfiguration)result, result);
+            return Response.FromValue(TestRunServerMetricsConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -663,7 +666,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = GetTestRun(testRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LoadTestRun)result, result);
+            return Response.FromValue(LoadTestRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get test run details by test run Id. </summary>
@@ -677,7 +680,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = await GetTestRunAsync(testRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LoadTestRun)result, result);
+            return Response.FromValue(LoadTestRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -761,7 +764,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
             Response result = GetTestRunFile(testRunId, fileName, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestRunFileInfo)result, result);
+            return Response.FromValue(TestRunFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get test run file by file name. </summary>
@@ -777,7 +780,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
             Response result = await GetTestRunFileAsync(testRunId, fileName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestRunFileInfo)result, result);
+            return Response.FromValue(TestRunFileInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -812,6 +815,7 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricDimensionValuesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 name,
                 metricName,
@@ -854,6 +858,7 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricDimensionValuesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 name,
                 metricName,
@@ -888,6 +893,7 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricDimensionValuesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 name,
                 metricName,
@@ -922,6 +928,7 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricDimensionValuesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 name,
                 metricName,
@@ -1022,7 +1029,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(metricNamespace, nameof(metricNamespace));
 
             Response result = GetMetricDefinitions(testRunId, metricNamespace, cancellationToken.ToRequestContext());
-            return Response.FromValue((MetricDefinitions)result, result);
+            return Response.FromValue(MetricDefinitions.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List the metric definitions for a load test run. </summary>
@@ -1041,7 +1048,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(metricNamespace, nameof(metricNamespace));
 
             Response result = await GetMetricDefinitionsAsync(testRunId, metricNamespace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MetricDefinitions)result, result);
+            return Response.FromValue(MetricDefinitions.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1128,7 +1135,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = GetMetricNamespaces(testRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((MetricNamespaces)result, result);
+            return Response.FromValue(MetricNamespaces.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List the metric namespaces for a load test run. </summary>
@@ -1145,7 +1152,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = await GetMetricNamespacesAsync(testRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MetricNamespaces)result, result);
+            return Response.FromValue(MetricNamespaces.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1180,6 +1187,7 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 metricName,
                 metricNamespace,
@@ -1223,6 +1231,7 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 metricName,
                 metricNamespace,
@@ -1258,11 +1267,12 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 metricName,
                 metricNamespace,
                 timespan,
-                body,
+                body?.ToRequestContent(_modelReaderWriterOptions),
                 aggregation,
                 interval?.ToString(),
                 cancellationToken.ToRequestContext(),
@@ -1293,11 +1303,12 @@ namespace Azure.Developer.LoadTesting
 
             return new GetMetricsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 testRunId,
                 metricName,
                 metricNamespace,
                 timespan,
-                body,
+                body?.ToRequestContent(_modelReaderWriterOptions),
                 aggregation,
                 interval?.ToString(),
                 cancellationToken.ToRequestContext(),
@@ -1335,6 +1346,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTestRunsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 @orderby,
                 search,
                 testId,
@@ -1379,6 +1391,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTestRunsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 @orderby,
                 search,
                 testId,
@@ -1415,6 +1428,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTestRunsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 @orderby,
                 search,
                 testId,
@@ -1451,6 +1465,7 @@ namespace Azure.Developer.LoadTesting
         {
             return new GetTestRunsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 @orderby,
                 search,
                 testId,
@@ -1539,7 +1554,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = StopTestRun(testRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LoadTestRun)result, result);
+            return Response.FromValue(LoadTestRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Stop test run by test run Id. </summary>
@@ -1553,7 +1568,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = await StopTestRunAsync(testRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LoadTestRun)result, result);
+            return Response.FromValue(LoadTestRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1779,7 +1794,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testProfileRunId, nameof(testProfileRunId));
 
             Response result = GetTestProfileRun(testProfileRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestProfileRun)result, result);
+            return Response.FromValue(TestProfileRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get test profile run details by test profile run Id. </summary>
@@ -1793,7 +1808,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testProfileRunId, nameof(testProfileRunId));
 
             Response result = await GetTestProfileRunAsync(testProfileRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestProfileRun)result, result);
+            return Response.FromValue(TestProfileRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1871,7 +1886,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testProfileRunId, nameof(testProfileRunId));
 
             Response result = StopTestProfileRun(testProfileRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestProfileRun)result, result);
+            return Response.FromValue(TestProfileRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Stop test profile run for the given test profile run Id. </summary>
@@ -1885,7 +1900,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testProfileRunId, nameof(testProfileRunId));
 
             Response result = await StopTestProfileRunAsync(testProfileRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestProfileRun)result, result);
+            return Response.FromValue(TestProfileRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1972,7 +1987,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = GetLatestTestRunInsights(testRunId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestRunInsights)result, result);
+            return Response.FromValue(TestRunInsights.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the latest insights for the test run. </summary>
@@ -1989,7 +2004,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testRunId, nameof(testRunId));
 
             Response result = await GetLatestTestRunInsightsAsync(testRunId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestRunInsights)result, result);
+            return Response.FromValue(TestRunInsights.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

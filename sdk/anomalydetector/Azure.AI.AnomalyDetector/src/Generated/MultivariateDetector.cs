@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.AnomalyDetector
     public partial class MultivariateDetector
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of MultivariateDetector for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.AI.AnomalyDetector
         /// <summary> Initializes a new instance of MultivariateDetector. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal MultivariateDetector(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal MultivariateDetector(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -112,7 +116,7 @@ namespace Azure.AI.AnomalyDetector
         public virtual Response<MultivariateDetectionResult> GetMultivariateBatchDetectionResult(Guid resultId, CancellationToken cancellationToken = default)
         {
             Response result = GetMultivariateBatchDetectionResult(resultId, cancellationToken.ToRequestContext());
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            return Response.FromValue(MultivariateDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -125,7 +129,7 @@ namespace Azure.AI.AnomalyDetector
         public virtual async Task<Response<MultivariateDetectionResult>> GetMultivariateBatchDetectionResultAsync(Guid resultId, CancellationToken cancellationToken = default)
         {
             Response result = await GetMultivariateBatchDetectionResultAsync(resultId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            return Response.FromValue(MultivariateDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -228,8 +232,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(modelInfo, nameof(modelInfo));
 
-            Response result = TrainMultivariateModel(modelInfo, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            Response result = TrainMultivariateModel(modelInfo.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AnomalyDetectionModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -252,8 +256,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(modelInfo, nameof(modelInfo));
 
-            Response result = await TrainMultivariateModelAsync(modelInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            Response result = await TrainMultivariateModelAsync(modelInfo.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnomalyDetectionModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -271,7 +275,13 @@ namespace Azure.AI.AnomalyDetector
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetMultivariateModels(int? skip, int? maxCount, RequestContext context)
         {
-            return new GetMultivariateModelsCollectionResult(this, skip, maxCount, context, "MultivariateDetector.GetMultivariateModels");
+            return new GetMultivariateModelsCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                skip,
+                maxCount,
+                context,
+                "MultivariateDetector.GetMultivariateModels");
         }
 
         /// <summary>
@@ -289,7 +299,13 @@ namespace Azure.AI.AnomalyDetector
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetMultivariateModelsAsync(int? skip, int? maxCount, RequestContext context)
         {
-            return new GetMultivariateModelsAsyncCollectionResult(this, skip, maxCount, context, "MultivariateDetector.GetMultivariateModels");
+            return new GetMultivariateModelsAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                skip,
+                maxCount,
+                context,
+                "MultivariateDetector.GetMultivariateModels");
         }
 
         /// <summary> List models of a resource. </summary>
@@ -299,7 +315,13 @@ namespace Azure.AI.AnomalyDetector
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<AnomalyDetectionModel> GetMultivariateModels(int? skip = default, int? maxCount = default, CancellationToken cancellationToken = default)
         {
-            return new GetMultivariateModelsCollectionResultOfT(this, skip, maxCount, cancellationToken.ToRequestContext(), "MultivariateDetector.GetMultivariateModels");
+            return new GetMultivariateModelsCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                skip,
+                maxCount,
+                cancellationToken.ToRequestContext(),
+                "MultivariateDetector.GetMultivariateModels");
         }
 
         /// <summary> List models of a resource. </summary>
@@ -309,7 +331,13 @@ namespace Azure.AI.AnomalyDetector
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<AnomalyDetectionModel> GetMultivariateModelsAsync(int? skip = default, int? maxCount = default, CancellationToken cancellationToken = default)
         {
-            return new GetMultivariateModelsAsyncCollectionResultOfT(this, skip, maxCount, cancellationToken.ToRequestContext(), "MultivariateDetector.GetMultivariateModels");
+            return new GetMultivariateModelsAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                skip,
+                maxCount,
+                cancellationToken.ToRequestContext(),
+                "MultivariateDetector.GetMultivariateModels");
         }
 
         /// <summary>
@@ -482,7 +510,7 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
             Response result = GetMultivariateModel(modelId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            return Response.FromValue(AnomalyDetectionModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -499,7 +527,7 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
             Response result = await GetMultivariateModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            return Response.FromValue(AnomalyDetectionModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -599,8 +627,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectMultivariateBatchAnomaly(modelId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            Response result = DetectMultivariateBatchAnomaly(modelId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(MultivariateDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -622,8 +650,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectMultivariateBatchAnomalyAsync(modelId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            Response result = await DetectMultivariateBatchAnomalyAsync(modelId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(MultivariateDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -717,8 +745,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectMultivariateLastAnomaly(modelId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((MultivariateLastDetectionResult)result, result);
+            Response result = DetectMultivariateLastAnomaly(modelId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(MultivariateLastDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -738,8 +766,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectMultivariateLastAnomalyAsync(modelId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MultivariateLastDetectionResult)result, result);
+            Response result = await DetectMultivariateLastAnomalyAsync(modelId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(MultivariateLastDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

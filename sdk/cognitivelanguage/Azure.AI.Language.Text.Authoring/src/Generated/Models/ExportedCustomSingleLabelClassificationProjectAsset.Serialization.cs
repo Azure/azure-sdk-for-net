@@ -141,7 +141,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedClass> array = new List<TextAuthoringExportedClass>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedClass.DeserializeTextAuthoringExportedClass(item, options));
+                        TextAuthoringExportedClass textAuthoringExportedClass = options.ShouldReadThroughProxy<TextAuthoringExportedClass>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedClass>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedClass.DeserializeTextAuthoringExportedClass(item, options);
+                        array.Add(textAuthoringExportedClass);
                     }
                     classes = array;
                     continue;
@@ -155,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedCustomSingleLabelClassificationDocument> array = new List<ExportedCustomSingleLabelClassificationDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedCustomSingleLabelClassificationDocument.DeserializeExportedCustomSingleLabelClassificationDocument(item, options));
+                        ExportedCustomSingleLabelClassificationDocument exportedCustomSingleLabelClassificationDocument = options.ShouldReadThroughProxy<ExportedCustomSingleLabelClassificationDocument>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedCustomSingleLabelClassificationDocument>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedCustomSingleLabelClassificationDocument.DeserializeExportedCustomSingleLabelClassificationDocument(item, options);
+                        array.Add(exportedCustomSingleLabelClassificationDocument);
                     }
                     documents = array;
                     continue;

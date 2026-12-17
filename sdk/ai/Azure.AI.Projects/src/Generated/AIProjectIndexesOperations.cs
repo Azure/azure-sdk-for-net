@@ -14,6 +14,7 @@ namespace Azure.AI.Projects
     public partial class AIProjectIndexesOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectIndexesOperations for mocking. </summary>
@@ -24,13 +25,15 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of AIProjectIndexesOperations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectIndexesOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AIProjectIndexesOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -62,7 +65,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetIndexVersionsCollectionResult(this, name, options);
+                return new GetIndexVersionsCollectionResult(this, _modelReaderWriterOptions, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +96,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetIndexVersionsAsyncCollectionResult(this, name, options);
+                return new GetIndexVersionsAsyncCollectionResult(this, _modelReaderWriterOptions, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +115,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetIndexVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetIndexVersionsCollectionResultOfT(this, _modelReaderWriterOptions, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given Index. </summary>
@@ -125,7 +128,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetIndexVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetIndexVersionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +148,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetIndexesCollectionResult(this, options);
+                return new GetIndexesCollectionResult(this, _modelReaderWriterOptions, options);
             }
             catch (Exception e)
             {
@@ -171,7 +174,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetIndexesAsyncCollectionResult(this, options);
+                return new GetIndexesAsyncCollectionResult(this, _modelReaderWriterOptions, options);
             }
             catch (Exception e)
             {
@@ -185,7 +188,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectIndex> GetIndexes(CancellationToken cancellationToken = default)
         {
-            return new GetIndexesCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetIndexesCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each Index. </summary>
@@ -193,7 +196,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectIndex> GetIndexesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetIndexesAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetIndexesAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -277,7 +280,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetIndex(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectIndex)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectIndex.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Get the specific version of the Index. The service returns 404 Not Found error if the Index does not exist. </summary>
@@ -293,7 +296,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetIndexAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectIndex)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectIndex.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

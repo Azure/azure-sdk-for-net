@@ -186,7 +186,8 @@ namespace Azure.Security.KeyVault.Administration.Models
                     List<KeyVaultPermission> array = new List<KeyVaultPermission>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KeyVaultPermission.DeserializeKeyVaultPermission(item, options));
+                        KeyVaultPermission keyVaultPermission = options.ShouldReadThroughProxy<KeyVaultPermission>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<KeyVaultPermission>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : KeyVaultPermission.DeserializeKeyVaultPermission(item, options);
+                        array.Add(keyVaultPermission);
                     }
                     permissions = array;
                     continue;

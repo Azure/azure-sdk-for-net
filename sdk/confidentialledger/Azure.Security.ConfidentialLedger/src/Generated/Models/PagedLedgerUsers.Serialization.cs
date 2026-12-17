@@ -64,6 +64,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializePagedLedgerUsers(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedLedgerUsers"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedLedgerUsers FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedLedgerUsers>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedLedgerUsers>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedLedgerUsers(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedLedgerUsers>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +165,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<LedgerUserMultipleRoles> array = new List<LedgerUserMultipleRoles>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LedgerUserMultipleRoles.DeserializeLedgerUserMultipleRoles(item, options));
+                        LedgerUserMultipleRoles ledgerUserMultipleRoles = options.ShouldReadThroughProxy<LedgerUserMultipleRoles>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerUserMultipleRoles>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerUserMultipleRoles.DeserializeLedgerUserMultipleRoles(item, options);
+                        array.Add(ledgerUserMultipleRoles);
                     }
                     ledgerUsers = array;
                     continue;

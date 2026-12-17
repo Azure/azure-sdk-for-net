@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeLogCollectionList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LogCollectionList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LogCollectionList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LogCollectionList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<LogCollectionList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLogCollectionList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LogCollectionList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<LogCollection> array = new List<LogCollection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogCollection.DeserializeLogCollection(item, options));
+                        LogCollection logCollection = options.ShouldReadThroughProxy<LogCollection>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<LogCollection>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : LogCollection.DeserializeLogCollection(item, options);
+                        array.Add(logCollection);
                     }
                     value = array;
                     continue;

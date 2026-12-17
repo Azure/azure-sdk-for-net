@@ -68,6 +68,18 @@ namespace Azure.AI.Vision.ImageAnalysis
             return DeserializeImageAnalysisResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ImageAnalysisResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ImageAnalysisResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ImageAnalysisResult>(AzureAIVisionImageAnalysisContext.Default))
+            {
+                return ModelReaderWriter.Read<ImageAnalysisResult>(response.Content, options, AzureAIVisionImageAnalysisContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeImageAnalysisResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ImageAnalysisResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -185,7 +197,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    caption = CaptionResult.DeserializeCaptionResult(prop.Value, options);
+                    caption = options.ShouldReadThroughProxy<CaptionResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<CaptionResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : CaptionResult.DeserializeCaptionResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("denseCaptionsResult"u8))
@@ -194,12 +206,12 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    denseCaptions = DenseCaptionsResult.DeserializeDenseCaptionsResult(prop.Value, options);
+                    denseCaptions = options.ShouldReadThroughProxy<DenseCaptionsResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<DenseCaptionsResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : DenseCaptionsResult.DeserializeDenseCaptionsResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = ImageMetadata.DeserializeImageMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<ImageMetadata>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<ImageMetadata>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : ImageMetadata.DeserializeImageMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelVersion"u8))
@@ -213,7 +225,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    objects = ObjectsResult.DeserializeObjectsResult(prop.Value, options);
+                    objects = options.ShouldReadThroughProxy<ObjectsResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<ObjectsResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : ObjectsResult.DeserializeObjectsResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("peopleResult"u8))
@@ -222,7 +234,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    people = PeopleResult.DeserializePeopleResult(prop.Value, options);
+                    people = options.ShouldReadThroughProxy<PeopleResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<PeopleResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : PeopleResult.DeserializePeopleResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("readResult"u8))
@@ -231,7 +243,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    read = ReadResult.DeserializeReadResult(prop.Value, options);
+                    read = options.ShouldReadThroughProxy<ReadResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<ReadResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : ReadResult.DeserializeReadResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("smartCropsResult"u8))
@@ -240,7 +252,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    smartCrops = SmartCropsResult.DeserializeSmartCropsResult(prop.Value, options);
+                    smartCrops = options.ShouldReadThroughProxy<SmartCropsResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<SmartCropsResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : SmartCropsResult.DeserializeSmartCropsResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tagsResult"u8))
@@ -249,7 +261,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                     {
                         continue;
                     }
-                    tags = TagsResult.DeserializeTagsResult(prop.Value, options);
+                    tags = options.ShouldReadThroughProxy<TagsResult>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<TagsResult>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : TagsResult.DeserializeTagsResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

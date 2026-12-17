@@ -129,7 +129,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("session"u8))
                 {
-                    session = VoiceLiveSessionResponse.DeserializeVoiceLiveSessionResponse(prop.Value, options);
+                    session = options.ShouldReadThroughProxy<VoiceLiveSessionResponse>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveSessionResponse>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveSessionResponse.DeserializeVoiceLiveSessionResponse(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

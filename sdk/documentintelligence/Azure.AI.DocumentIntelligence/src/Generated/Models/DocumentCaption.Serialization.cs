@@ -175,7 +175,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<BoundingRegion> array = new List<BoundingRegion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BoundingRegion.DeserializeBoundingRegion(item, options));
+                        BoundingRegion boundingRegion = options.ShouldReadThroughProxy<BoundingRegion>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BoundingRegion>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BoundingRegion.DeserializeBoundingRegion(item, options);
+                        array.Add(boundingRegion);
                     }
                     boundingRegions = array;
                     continue;
@@ -185,7 +186,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSpan> array = new List<DocumentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSpan.DeserializeDocumentSpan(item, options));
+                        DocumentSpan documentSpan = options.ShouldReadThroughProxy<DocumentSpan>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSpan>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSpan.DeserializeDocumentSpan(item, options);
+                        array.Add(documentSpan);
                     }
                     spans = array;
                     continue;

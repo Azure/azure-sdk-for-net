@@ -68,6 +68,18 @@ namespace Azure.Analytics.OnlineExperimentation
             return DeserializeExperimentMetricValidationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExperimentMetricValidationResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ExperimentMetricValidationResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ExperimentMetricValidationResult>(AzureAnalyticsOnlineExperimentationContext.Default))
+            {
+                return ModelReaderWriter.Read<ExperimentMetricValidationResult>(response.Content, options, AzureAnalyticsOnlineExperimentationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeExperimentMetricValidationResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ExperimentMetricValidationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -155,7 +167,8 @@ namespace Azure.Analytics.OnlineExperimentation
                     List<DiagnosticDetail> array = new List<DiagnosticDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiagnosticDetail.DeserializeDiagnosticDetail(item, options));
+                        DiagnosticDetail diagnosticDetail = options.ShouldReadThroughProxy<DiagnosticDetail>(AzureAnalyticsOnlineExperimentationContext.Default) ? ModelReaderWriter.Read<DiagnosticDetail>(item.GetUtf8Bytes(), options, AzureAnalyticsOnlineExperimentationContext.Default) : DiagnosticDetail.DeserializeDiagnosticDetail(item, options);
+                        array.Add(diagnosticDetail);
                     }
                     diagnostics = array;
                     continue;

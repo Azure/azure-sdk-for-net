@@ -131,7 +131,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, FunctionFlexConsumptionResourceConfiguration> dictionary = new Dictionary<string, FunctionFlexConsumptionResourceConfiguration>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, FunctionFlexConsumptionResourceConfiguration.DeserializeFunctionFlexConsumptionResourceConfiguration(prop0.Value, options));
+                        FunctionFlexConsumptionResourceConfiguration functionFlexConsumptionResourceConfiguration = options.ShouldReadThroughProxy<FunctionFlexConsumptionResourceConfiguration>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<FunctionFlexConsumptionResourceConfiguration>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : FunctionFlexConsumptionResourceConfiguration.DeserializeFunctionFlexConsumptionResourceConfiguration(prop0.Value, options);
+                        dictionary.Add(prop0.Name, functionFlexConsumptionResourceConfiguration);
                     }
                     configurations = dictionary;
                     continue;

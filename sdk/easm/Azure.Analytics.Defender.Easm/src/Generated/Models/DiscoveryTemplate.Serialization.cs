@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeDiscoveryTemplate(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryTemplate"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryTemplate FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DiscoveryTemplate>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryTemplate>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDiscoveryTemplate(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DiscoveryTemplate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -250,7 +262,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     seeds = array;
                     continue;

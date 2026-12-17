@@ -162,12 +162,12 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fabricOntologyParameters"u8))
                 {
-                    fabricOntologyParameters = FabricOntologyKnowledgeSourceParameters.DeserializeFabricOntologyKnowledgeSourceParameters(prop.Value, options);
+                    fabricOntologyParameters = options.ShouldReadThroughProxy<FabricOntologyKnowledgeSourceParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FabricOntologyKnowledgeSourceParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FabricOntologyKnowledgeSourceParameters.DeserializeFabricOntologyKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

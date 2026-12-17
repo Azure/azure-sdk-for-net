@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Evaluation
     public partial class RedTeams
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of RedTeams for mocking. </summary>
@@ -25,13 +26,15 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Initializes a new instance of RedTeams. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal RedTeams(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal RedTeams(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -116,7 +119,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = Get(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            return ClientResult.FromValue(RedTeam.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified redteam and its configuration. </summary>
@@ -130,7 +133,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            return ClientResult.FromValue(RedTeam.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -150,7 +153,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(this, options);
+                return new GetAllCollectionResult(this, _modelReaderWriterOptions, options);
             }
             catch (Exception e)
             {
@@ -176,7 +179,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(this, options);
+                return new GetAllAsyncCollectionResult(this, _modelReaderWriterOptions, options);
             }
             catch (Exception e)
             {
@@ -190,7 +193,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<RedTeam> GetAll(CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the redteams available in the current project. </summary>
@@ -198,7 +201,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<RedTeam> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -272,8 +275,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(redTeam, nameof(redTeam));
 
-            ClientResult result = Create(redTeam, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            ClientResult result = Create(redTeam.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(RedTeam.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Submits a new redteam run for execution with the provided configuration. </summary>
@@ -285,8 +288,8 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNull(redTeam, nameof(redTeam));
 
-            ClientResult result = await CreateAsync(redTeam, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((RedTeam)result, result.GetRawResponse());
+            ClientResult result = await CreateAsync(redTeam.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(RedTeam.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

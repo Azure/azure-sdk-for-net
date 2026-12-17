@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.DocumentIntelligence
     public partial class DocumentIntelligenceAdministrationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -63,6 +65,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -237,7 +240,7 @@ namespace Azure.AI.DocumentIntelligence
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
             Response result = GetModel(modelId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentModelDetails)result, result);
+            return Response.FromValue(DocumentModelDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets detailed document model information. </summary>
@@ -251,7 +254,7 @@ namespace Azure.AI.DocumentIntelligence
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
             Response result = await GetModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentModelDetails)result, result);
+            return Response.FromValue(DocumentModelDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -267,7 +270,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetModels(RequestContext context)
         {
-            return new GetModelsCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetModels");
+            return new GetModelsCollectionResult(this, _modelReaderWriterOptions, context, "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary>
@@ -283,7 +286,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetModelsAsync(RequestContext context)
         {
-            return new GetModelsAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetModels");
+            return new GetModelsAsyncCollectionResult(this, _modelReaderWriterOptions, context, "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary> List all document models. </summary>
@@ -291,7 +294,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentModelDetails> GetModels(CancellationToken cancellationToken = default)
         {
-            return new GetModelsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
+            return new GetModelsCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary> List all document models. </summary>
@@ -299,7 +302,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentModelDetails> GetModelsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetModelsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
+            return new GetModelsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetModels");
         }
 
         /// <summary>
@@ -452,7 +455,7 @@ namespace Azure.AI.DocumentIntelligence
         public virtual Response<DocumentIntelligenceResourceDetails> GetResourceDetails(CancellationToken cancellationToken = default)
         {
             Response result = GetResourceDetails(cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentIntelligenceResourceDetails)result, result);
+            return Response.FromValue(DocumentIntelligenceResourceDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return information about the current resource. </summary>
@@ -461,7 +464,7 @@ namespace Azure.AI.DocumentIntelligence
         public virtual async Task<Response<DocumentIntelligenceResourceDetails>> GetResourceDetailsAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetResourceDetailsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentIntelligenceResourceDetails)result, result);
+            return Response.FromValue(DocumentIntelligenceResourceDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -539,7 +542,7 @@ namespace Azure.AI.DocumentIntelligence
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetOperation(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentIntelligenceOperationDetails)result, result);
+            return Response.FromValue(DocumentIntelligenceOperationDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets operation info. </summary>
@@ -553,7 +556,7 @@ namespace Azure.AI.DocumentIntelligence
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentIntelligenceOperationDetails)result, result);
+            return Response.FromValue(DocumentIntelligenceOperationDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -569,7 +572,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperations(RequestContext context)
         {
-            return new GetOperationsCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new GetOperationsCollectionResult(this, _modelReaderWriterOptions, context, "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary>
@@ -585,7 +588,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationsAsync(RequestContext context)
         {
-            return new GetOperationsAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new GetOperationsAsyncCollectionResult(this, _modelReaderWriterOptions, context, "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary> Lists all operations. </summary>
@@ -593,7 +596,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentIntelligenceOperationDetails> GetOperations(CancellationToken cancellationToken = default)
         {
-            return new GetOperationsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new GetOperationsCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary> Lists all operations. </summary>
@@ -601,7 +604,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentIntelligenceOperationDetails> GetOperationsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetOperationsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
+            return new GetOperationsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetOperations");
         }
 
         /// <summary>
@@ -743,7 +746,7 @@ namespace Azure.AI.DocumentIntelligence
             Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
             Response result = GetClassifier(classifierId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DocumentClassifierDetails)result, result);
+            return Response.FromValue(DocumentClassifierDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets detailed document classifier information. </summary>
@@ -757,7 +760,7 @@ namespace Azure.AI.DocumentIntelligence
             Argument.AssertNotNullOrEmpty(classifierId, nameof(classifierId));
 
             Response result = await GetClassifierAsync(classifierId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DocumentClassifierDetails)result, result);
+            return Response.FromValue(DocumentClassifierDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -773,7 +776,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetClassifiers(RequestContext context)
         {
-            return new GetClassifiersCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new GetClassifiersCollectionResult(this, _modelReaderWriterOptions, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary>
@@ -789,7 +792,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetClassifiersAsync(RequestContext context)
         {
-            return new GetClassifiersAsyncCollectionResult(this, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new GetClassifiersAsyncCollectionResult(this, _modelReaderWriterOptions, context, "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary> List all document classifiers. </summary>
@@ -797,7 +800,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DocumentClassifierDetails> GetClassifiers(CancellationToken cancellationToken = default)
         {
-            return new GetClassifiersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new GetClassifiersCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary> List all document classifiers. </summary>
@@ -805,7 +808,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DocumentClassifierDetails> GetClassifiersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetClassifiersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
+            return new GetClassifiersAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "DocumentIntelligenceAdministrationClient.GetClassifiers");
         }
 
         /// <summary>

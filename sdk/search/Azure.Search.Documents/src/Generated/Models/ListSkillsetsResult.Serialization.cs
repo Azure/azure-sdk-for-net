@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListSkillsetsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListSkillsetsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListSkillsetsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListSkillsetsResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListSkillsetsResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListSkillsetsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListSkillsetsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +160,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexerSkillset> array = new List<SearchIndexerSkillset>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexerSkillset.DeserializeSearchIndexerSkillset(item, options));
+                        SearchIndexerSkillset searchIndexerSkillset = options.ShouldReadThroughProxy<SearchIndexerSkillset>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerSkillset>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerSkillset.DeserializeSearchIndexerSkillset(item, options);
+                        array.Add(searchIndexerSkillset);
                     }
                     value = array;
                     continue;

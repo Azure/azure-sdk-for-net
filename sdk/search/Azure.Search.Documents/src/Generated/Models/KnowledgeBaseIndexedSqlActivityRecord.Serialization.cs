@@ -190,7 +190,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -227,7 +227,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    imageServing = ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
+                    imageServing = options.ShouldReadThroughProxy<ImageServingStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ImageServingStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexedSqlArguments"u8))
@@ -236,7 +236,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    indexedSqlArguments = KnowledgeBaseIndexedSqlActivityArguments.DeserializeKnowledgeBaseIndexedSqlActivityArguments(prop.Value, options);
+                    indexedSqlArguments = options.ShouldReadThroughProxy<KnowledgeBaseIndexedSqlActivityArguments>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseIndexedSqlActivityArguments>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseIndexedSqlActivityArguments.DeserializeKnowledgeBaseIndexedSqlActivityArguments(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

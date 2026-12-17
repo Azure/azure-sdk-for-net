@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("image_url"u8))
                 {
-                    imageUrl = MessageImageUriParam.DeserializeMessageImageUriParam(prop.Value, options);
+                    imageUrl = options.ShouldReadThroughProxy<MessageImageUriParam>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageImageUriParam>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageImageUriParam.DeserializeMessageImageUriParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

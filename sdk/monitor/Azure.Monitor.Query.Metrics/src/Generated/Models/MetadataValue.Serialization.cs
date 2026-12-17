@@ -137,7 +137,7 @@ namespace Azure.Monitor.Query.Metrics.Models
                     {
                         continue;
                     }
-                    name = LocalizableString.DeserializeLocalizableString(prop.Value, options);
+                    name = options.ShouldReadThroughProxy<LocalizableString>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<LocalizableString>(prop.Value.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : LocalizableString.DeserializeLocalizableString(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("value"u8))

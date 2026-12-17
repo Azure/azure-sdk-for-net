@@ -153,7 +153,8 @@ namespace Azure.AI.Language.Text
                     List<DocumentError> array = new List<DocumentError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentError.DeserializeDocumentError(item, options));
+                        DocumentError documentError = options.ShouldReadThroughProxy<DocumentError>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentError>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentError.DeserializeDocumentError(item, options);
+                        array.Add(documentError);
                     }
                     errors = array;
                     continue;
@@ -164,7 +165,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<RequestStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<RequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelVersion"u8))
@@ -177,7 +178,8 @@ namespace Azure.AI.Language.Text
                     List<EntityActionResult> array = new List<EntityActionResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityActionResult.DeserializeEntityActionResult(item, options));
+                        EntityActionResult entityActionResult = options.ShouldReadThroughProxy<EntityActionResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntityActionResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntityActionResult.DeserializeEntityActionResult(item, options);
+                        array.Add(entityActionResult);
                     }
                     documents = array;
                     continue;

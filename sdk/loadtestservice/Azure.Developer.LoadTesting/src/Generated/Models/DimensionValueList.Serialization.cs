@@ -63,6 +63,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeDimensionValueList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DimensionValueList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DimensionValueList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DimensionValueList>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<DimensionValueList>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDimensionValueList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DimensionValueList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

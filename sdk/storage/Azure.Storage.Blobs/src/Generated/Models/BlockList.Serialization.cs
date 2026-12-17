@@ -86,6 +86,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeBlockList(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlockList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BlockList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BlockList>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<BlockList>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeBlockList(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -158,7 +175,8 @@ namespace Azure.Storage.Blobs.Models
                     List<BlobBlock> array = new List<BlobBlock>();
                     foreach (var e in child.Elements("Block"))
                     {
-                        array.Add(BlobBlock.DeserializeBlobBlock(e, options));
+                        BlobBlock blobBlock = options.ShouldReadThroughProxy<BlobBlock>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobBlock>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobBlock.DeserializeBlobBlock(e, options);
+                        array.Add(blobBlock);
                     }
                     committedBlocks = array;
                     continue;
@@ -168,7 +186,8 @@ namespace Azure.Storage.Blobs.Models
                     List<BlobBlock> array = new List<BlobBlock>();
                     foreach (var e in child.Elements("Block"))
                     {
-                        array.Add(BlobBlock.DeserializeBlobBlock(e, options));
+                        BlobBlock blobBlock = options.ShouldReadThroughProxy<BlobBlock>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobBlock>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobBlock.DeserializeBlobBlock(e, options);
+                        array.Add(blobBlock);
                     }
                     uncommittedBlocks = array;
                     continue;

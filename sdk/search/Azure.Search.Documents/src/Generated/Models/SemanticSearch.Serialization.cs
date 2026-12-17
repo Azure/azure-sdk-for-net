@@ -150,7 +150,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SemanticConfiguration> array = new List<SemanticConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SemanticConfiguration.DeserializeSemanticConfiguration(item, options));
+                        SemanticConfiguration semanticConfiguration = options.ShouldReadThroughProxy<SemanticConfiguration>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticConfiguration>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticConfiguration.DeserializeSemanticConfiguration(item, options);
+                        array.Add(semanticConfiguration);
                     }
                     configurations = array;
                     continue;

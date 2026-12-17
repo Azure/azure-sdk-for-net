@@ -232,7 +232,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    graphParameters = KnowledgeSourceGraphParams.DeserializeKnowledgeSourceGraphParams(prop.Value, options);
+                    graphParameters = options.ShouldReadThroughProxy<KnowledgeSourceGraphParams>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphParams>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphParams.DeserializeKnowledgeSourceGraphParams(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("topicGraph"u8))
@@ -241,7 +241,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    topicGraph = VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
+                    topicGraph = options.ShouldReadThroughProxy<VectorQueryTopicGraph>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQueryTopicGraph>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

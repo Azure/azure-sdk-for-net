@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Analytics.PlanetaryComputer
     public partial class DataClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DataClient for mocking. </summary>
@@ -30,13 +32,15 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <summary> Initializes a new instance of DataClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DataClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal DataClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -121,7 +125,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(tileMatrixSetId, nameof(tileMatrixSetId));
 
             Response result = GetTileMatrixDefinitions(tileMatrixSetId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileMatrixSet)result, result);
+            return Response.FromValue(TileMatrixSet.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return Matrix Definition. </summary>
@@ -135,7 +139,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(tileMatrixSetId, nameof(tileMatrixSetId));
 
             Response result = await GetTileMatrixDefinitionsAsync(tileMatrixSetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileMatrixSet)result, result);
+            return Response.FromValue(TileMatrixSet.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -273,7 +277,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
             Response result = GetClassMapLegend(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext());
-            return Response.FromValue((ClassMapLegendResult)result, result);
+            return Response.FromValue(ClassMapLegendResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Generate values and color swatches mapping for a given classmap. </summary>
@@ -289,7 +293,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
             Response result = await GetClassMapLegendAsync(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ClassMapLegendResult)result, result);
+            return Response.FromValue(ClassMapLegendResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -628,7 +632,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetTilesets(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetList)result, result);
+            return Response.FromValue(TileSetList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return a list of available tilesets for a STAC item. </summary>
@@ -641,7 +645,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetList)result, result);
+            return Response.FromValue(TileSetList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -710,7 +714,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetTilesetMetadata(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetMetadata)result, result);
+            return Response.FromValue(TileSetMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return metadata for a specific tileset of a STAC item. </summary>
@@ -723,7 +727,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetMetadata)result, result);
+            return Response.FromValue(TileSetMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1486,7 +1490,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemBounds(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemBounds)result, result);
+            return Response.FromValue(StacItemBounds.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return the bounds for a STAC item. </summary>
@@ -1499,7 +1503,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemBoundsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemBounds)result, result);
+            return Response.FromValue(StacItemBounds.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1568,7 +1572,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemInfo(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerInfoMapResult)result, result);
+            return Response.FromValue(TilerInfoMapResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return dataset's basic info for a STAC item. </summary>
@@ -1581,7 +1585,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemInfoAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerInfoMapResult)result, result);
+            return Response.FromValue(TilerInfoMapResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1650,7 +1654,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemInfoGeoJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerInfoGeoJsonFeature)result, result);
+            return Response.FromValue(TilerInfoGeoJsonFeature.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return info as GeoJSON for a STAC item. </summary>
@@ -1663,7 +1667,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemInfoGeoJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerInfoGeoJsonFeature)result, result);
+            return Response.FromValue(TilerInfoGeoJsonFeature.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1844,7 +1848,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemAssetStatistics(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AssetStatisticsResult)result, result);
+            return Response.FromValue(AssetStatisticsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Per asset statistics for a STAC item. </summary>
@@ -1857,7 +1861,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemAssetStatisticsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AssetStatisticsResult)result, result);
+            return Response.FromValue(AssetStatisticsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1926,7 +1930,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemStatistics(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerStacItemStatistics)result, result);
+            return Response.FromValue(TilerStacItemStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Merged assets statistics for a STAC item. </summary>
@@ -1939,7 +1943,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemStatisticsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerStacItemStatistics)result, result);
+            return Response.FromValue(TilerStacItemStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2011,8 +2015,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(body, nameof(body));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemFeatureStatistics(body, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemStatisticsGeoJson)result, result);
+            Response result = GetItemFeatureStatistics(body.ToRequestContent(_modelReaderWriterOptions), options, cancellationToken.ToRequestContext());
+            return Response.FromValue(StacItemStatisticsGeoJson.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get statistics from a GeoJSON feature for a STAC item. </summary>
@@ -2026,8 +2030,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(body, nameof(body));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemFeatureStatisticsAsync(body, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemStatisticsGeoJson)result, result);
+            Response result = await GetItemFeatureStatisticsAsync(body.ToRequestContent(_modelReaderWriterOptions), options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(StacItemStatisticsGeoJson.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2096,7 +2100,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemTileJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return TileJSON document for a STAC item. </summary>
@@ -2109,7 +2113,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2178,7 +2182,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemTileJsonByTms(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return TileJSON document for a STAC item with TileMatrixSetId as path. </summary>
@@ -2191,7 +2195,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2384,7 +2388,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            return Response.FromValue(TilerCoreModelsResponsesPoint.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get point value for a STAC item dataset. </summary>
@@ -2397,7 +2401,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            return Response.FromValue(TilerCoreModelsResponsesPoint.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2714,7 +2718,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetCollectionTilesets(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetList)result, result);
+            return Response.FromValue(TileSetList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return a list of available tilesets for a STAC collection. </summary>
@@ -2727,7 +2731,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetCollectionTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetList)result, result);
+            return Response.FromValue(TileSetList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2796,7 +2800,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetCollectionTilesetMetadata(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetMetadata)result, result);
+            return Response.FromValue(TileSetMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return metadata for a specific tileset of a STAC collection. </summary>
@@ -2809,7 +2813,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetCollectionTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetMetadata)result, result);
+            return Response.FromValue(TileSetMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3374,7 +3378,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetCollectionTileJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return TileJSON document for a STAC collection. </summary>
@@ -3387,7 +3391,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetCollectionTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3456,7 +3460,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetCollectionTileJsonByTms(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return TileJSON document for a STAC collection with TileMatrixSetId as path. </summary>
@@ -3469,7 +3473,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetCollectionTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3673,7 +3677,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
+                TilerAssetGeoJson tilerAssetGeoJson = _modelReaderWriterOptions.ShouldReadThroughProxy<TilerAssetGeoJson>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TilerAssetGeoJson>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, _modelReaderWriterOptions);
+                value.Add(tilerAssetGeoJson);
             }
             return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
         }
@@ -3693,7 +3698,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
+                TilerAssetGeoJson tilerAssetGeoJson = _modelReaderWriterOptions.ShouldReadThroughProxy<TilerAssetGeoJson>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TilerAssetGeoJson>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, _modelReaderWriterOptions);
+                value.Add(tilerAssetGeoJson);
             }
             return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
         }
@@ -4005,7 +4011,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetCollectionInfo(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            return Response.FromValue(TilerStacSearchRegistration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return search query info from a STAC collection identifier. </summary>
@@ -4019,7 +4025,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetCollectionInfoAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            return Response.FromValue(TilerStacSearchRegistration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -4410,7 +4416,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetCollectionPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            return Response.FromValue(TilerCoreModelsResponsesPoint.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get Point value for a collection dataset. </summary>
@@ -4423,7 +4429,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetCollectionPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            return Response.FromValue(TilerCoreModelsResponsesPoint.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -4503,7 +4509,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
+                StacItemPointAsset stacItemPointAsset = _modelReaderWriterOptions.ShouldReadThroughProxy<StacItemPointAsset>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacItemPointAsset>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacItemPointAsset.DeserializeStacItemPointAsset(item, _modelReaderWriterOptions);
+                value.Add(stacItemPointAsset);
             }
             return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
         }
@@ -4523,7 +4530,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
+                StacItemPointAsset stacItemPointAsset = _modelReaderWriterOptions.ShouldReadThroughProxy<StacItemPointAsset>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacItemPointAsset>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacItemPointAsset.DeserializeStacItemPointAsset(item, _modelReaderWriterOptions);
+                value.Add(stacItemPointAsset);
             }
             return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
         }
@@ -4594,7 +4602,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetSearchTilesets(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetList)result, result);
+            return Response.FromValue(TileSetList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return a list of available tilesets for a mosaic search. </summary>
@@ -4607,7 +4615,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetSearchTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetList)result, result);
+            return Response.FromValue(TileSetList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -4676,7 +4684,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetSearchTilesetMetadata(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetMetadata)result, result);
+            return Response.FromValue(TileSetMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return metadata for a specific tileset of a mosaic search. </summary>
@@ -4689,7 +4697,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetSearchTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetMetadata)result, result);
+            return Response.FromValue(TileSetMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5017,7 +5025,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
+                TilerAssetGeoJson tilerAssetGeoJson = _modelReaderWriterOptions.ShouldReadThroughProxy<TilerAssetGeoJson>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TilerAssetGeoJson>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, _modelReaderWriterOptions);
+                value.Add(tilerAssetGeoJson);
             }
             return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
         }
@@ -5037,7 +5046,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
+                TilerAssetGeoJson tilerAssetGeoJson = _modelReaderWriterOptions.ShouldReadThroughProxy<TilerAssetGeoJson>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TilerAssetGeoJson>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, _modelReaderWriterOptions);
+                value.Add(tilerAssetGeoJson);
             }
             return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
         }
@@ -5108,7 +5118,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetSearchTileJsonByTms(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return TileJSON document for a search with TileMatrixSetId as path. </summary>
@@ -5121,7 +5131,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetSearchTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5261,7 +5271,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(searchId, nameof(searchId));
 
             Response result = GetSearchInfo(searchId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            return Response.FromValue(TilerStacSearchRegistration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get Search query metadata. </summary>
@@ -5275,7 +5285,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(searchId, nameof(searchId));
 
             Response result = await GetSearchInfoAsync(searchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            return Response.FromValue(TilerStacSearchRegistration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5844,7 +5854,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetSearchTileJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return TileJSON document for a search. </summary>
@@ -5857,7 +5867,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetSearchTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            return Response.FromValue(TileJsonMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -6290,7 +6300,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetSearchPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            return Response.FromValue(TilerCoreModelsResponsesPoint.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get Point value for a search dataset. </summary>
@@ -6303,7 +6313,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetSearchPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            return Response.FromValue(TilerCoreModelsResponsesPoint.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -6383,7 +6393,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
+                StacItemPointAsset stacItemPointAsset = _modelReaderWriterOptions.ShouldReadThroughProxy<StacItemPointAsset>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacItemPointAsset>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacItemPointAsset.DeserializeStacItemPointAsset(item, _modelReaderWriterOptions);
+                value.Add(stacItemPointAsset);
             }
             return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
         }
@@ -6403,7 +6414,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
+                StacItemPointAsset stacItemPointAsset = _modelReaderWriterOptions.ShouldReadThroughProxy<StacItemPointAsset>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacItemPointAsset>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacItemPointAsset.DeserializeStacItemPointAsset(item, _modelReaderWriterOptions);
+                value.Add(stacItemPointAsset);
             }
             return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
         }

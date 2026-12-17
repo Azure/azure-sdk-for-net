@@ -3,6 +3,7 @@
 #nullable disable
 
 using System.ClientModel;
+using System.ClientModel.Primitives;
 
 #pragma warning disable SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 namespace Azure.AI.Speech.Transcription
@@ -15,11 +16,12 @@ namespace Azure.AI.Speech.Transcription
         }
 
         /// <summary></summary>
-        internal MultiPartFormContent ToMultipartFormContent()
+        /// <param name="options"> The options used to write the model parts, including the registered model proxies. </param>
+        internal MultiPartFormContent ToMultipartFormContent(ModelReaderWriterOptions options)
         {
             MultiPartFormContent content = new MultiPartFormContent();
 
-            content.Add<TranscriptionOptions>("definition", Options, AzureAISpeechTranscriptionContext.Default, ModelSerializationExtensions.WireOptions, "application/json");
+            content.Add<TranscriptionOptions>("definition", Options, AzureAISpeechTranscriptionContext.Default, options, "application/json");
             if (Optional.IsDefined(Audio))
             {
                 content.Add("audio", Audio);

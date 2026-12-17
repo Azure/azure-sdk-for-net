@@ -182,7 +182,8 @@ namespace Azure.AI.ContentSafety
                     List<AcsHarmDetail> array = new List<AcsHarmDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsHarmDetail.DeserializeAcsHarmDetail(item, options));
+                        AcsHarmDetail acsHarmDetail = options.ShouldReadThroughProxy<AcsHarmDetail>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<AcsHarmDetail>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : AcsHarmDetail.DeserializeAcsHarmDetail(item, options);
+                        array.Add(acsHarmDetail);
                     }
                     details = array;
                     continue;

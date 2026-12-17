@@ -16,6 +16,7 @@ namespace Azure.AI.Speech.Transcription
     public partial class TranscriptionClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         /// <summary> The OAuth2 flows supported by the service. </summary>
         private static readonly Dictionary<string, object>[] _flows = new Dictionary<string, object>[] 
@@ -69,6 +70,7 @@ namespace Azure.AI.Speech.Transcription
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(TranscriptionClient).Assembly) }, Array.Empty<PipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -169,9 +171,9 @@ namespace Azure.AI.Speech.Transcription
         [Experimental("SCME0004")]
         internal virtual ClientResult<TranscriptionResult> Transcribe(TranscriptionContent body, CancellationToken cancellationToken = default)
         {
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = Transcribe(content, content.MediaType, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TranscriptionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(TranscriptionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Transcribes the provided audio stream. </summary>
@@ -181,9 +183,9 @@ namespace Azure.AI.Speech.Transcription
         [Experimental("SCME0004")]
         internal virtual async Task<ClientResult<TranscriptionResult>> TranscribeAsync(TranscriptionContent body, CancellationToken cancellationToken = default)
         {
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = await TranscribeAsync(content, content.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TranscriptionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(TranscriptionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

@@ -14,6 +14,7 @@ namespace Azure.AI.Projects.Agents
     public partial class ProjectAgentSkills
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ProjectAgentSkills for mocking. </summary>
@@ -24,13 +25,15 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of ProjectAgentSkills. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ProjectAgentSkills(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal ProjectAgentSkills(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -115,7 +118,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = GetSkill(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentsSkill.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified skill and its current configuration. </summary>
@@ -129,7 +132,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await GetSkillAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentsSkill.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -213,8 +216,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(defaultVersion, nameof(defaultVersion));
 
             UpdateSkillContent spreadModel = new UpdateSkillContent(defaultVersion, default);
-            ClientResult result = UpdateDefaultVersion(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            ClientResult result = UpdateDefaultVersion(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(AgentsSkill.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Modifies the specified skill's configuration. </summary>
@@ -230,8 +233,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(defaultVersion, nameof(defaultVersion));
 
             UpdateSkillContent spreadModel = new UpdateSkillContent(defaultVersion, default);
-            ClientResult result = await UpdateDefaultVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentsSkill)result, result.GetRawResponse());
+            ClientResult result = await UpdateDefaultVersionAsync(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(AgentsSkill.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -309,7 +312,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = DeleteSkill(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillDeletionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(SkillDeletionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Removes the specified skill and its associated versions. </summary>
@@ -323,7 +326,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await DeleteSkillAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillDeletionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(SkillDeletionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -407,8 +410,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             CreateSkillVersionRequest spreadModel = new CreateSkillVersionRequest(inlineContent, isDefault, default);
-            ClientResult result = CreateSkillVersion(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            ClientResult result = CreateSkillVersion(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(SkillVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a new version of a skill. If the skill does not exist, it will be created. </summary>
@@ -424,8 +427,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             CreateSkillVersionRequest spreadModel = new CreateSkillVersionRequest(inlineContent, isDefault, default);
-            ClientResult result = await CreateSkillVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            ClientResult result = await CreateSkillVersionAsync(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(SkillVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -542,6 +545,7 @@ namespace Azure.AI.Projects.Agents
 
                 return new GetSkillVersionsCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     name,
                     limit,
                     order,
@@ -598,6 +602,7 @@ namespace Azure.AI.Projects.Agents
 
                 return new GetSkillVersionsAsyncCollectionResult(
                     this,
+                    _modelReaderWriterOptions,
                     name,
                     limit,
                     order,
@@ -642,6 +647,7 @@ namespace Azure.AI.Projects.Agents
 
             return new GetSkillVersionsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 name,
                 limit,
                 order?.ToString(),
@@ -680,6 +686,7 @@ namespace Azure.AI.Projects.Agents
 
             return new GetSkillVersionsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 name,
                 limit,
                 order?.ToString(),
@@ -769,7 +776,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetSkillVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(SkillVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified version of a skill by name and version identifier. </summary>
@@ -785,7 +792,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetSkillVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(SkillVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1061,7 +1068,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = DeleteSkillVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SkillVersionDeletionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(SkillVersionDeletionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Removes the specified version of a skill. </summary>
@@ -1077,7 +1084,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await DeleteSkillVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SkillVersionDeletionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(SkillVersionDeletionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

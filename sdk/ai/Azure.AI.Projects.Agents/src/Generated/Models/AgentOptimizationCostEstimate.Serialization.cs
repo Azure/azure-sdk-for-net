@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    total = AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
+                    total = options.ShouldReadThroughProxy<AgentOptimizationEstimateBand>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEstimateBand>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEstimateBand.DeserializeAgentOptimizationEstimateBand(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("by_stage"u8))
@@ -166,7 +166,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    byStage = AgentOptimizationStageEstimate.DeserializeAgentOptimizationStageEstimate(prop.Value, options);
+                    byStage = options.ShouldReadThroughProxy<AgentOptimizationStageEstimate>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationStageEstimate>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationStageEstimate.DeserializeAgentOptimizationStageEstimate(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("unpriced_stages"u8))

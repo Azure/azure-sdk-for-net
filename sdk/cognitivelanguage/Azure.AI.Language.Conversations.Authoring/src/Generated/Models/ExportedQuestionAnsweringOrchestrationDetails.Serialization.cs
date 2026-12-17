@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("questionAnsweringOrchestration"u8))
                 {
-                    questionAnsweringOrchestration = ExportedQuestionAnsweringOrchestration.DeserializeExportedQuestionAnsweringOrchestration(prop.Value, options);
+                    questionAnsweringOrchestration = options.ShouldReadThroughProxy<ExportedQuestionAnsweringOrchestration>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedQuestionAnsweringOrchestration>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ExportedQuestionAnsweringOrchestration.DeserializeExportedQuestionAnsweringOrchestration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentsPagedResultAgentOptimizationCandidate(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultAgentOptimizationCandidate"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultAgentOptimizationCandidate FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultAgentOptimizationCandidate>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultAgentOptimizationCandidate>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultAgentOptimizationCandidate(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultAgentOptimizationCandidate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +170,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationCandidate> array = new List<AgentOptimizationCandidate>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationCandidate.DeserializeAgentOptimizationCandidate(item, options));
+                        AgentOptimizationCandidate agentOptimizationCandidate = options.ShouldReadThroughProxy<AgentOptimizationCandidate>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidate>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidate.DeserializeAgentOptimizationCandidate(item, options);
+                        array.Add(agentOptimizationCandidate);
                     }
                     data = array;
                     continue;

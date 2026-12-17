@@ -7,6 +7,7 @@
 
 using System;
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
     public partial class QuestionAnsweringAuthoringClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -56,6 +58,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -100,6 +103,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             return new GetProjectsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxpagesize,
@@ -125,6 +129,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             return new GetProjectsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxpagesize,
@@ -142,6 +147,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             return new GetProjectsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxpagesize,
@@ -159,6 +165,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             return new GetProjectsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxpagesize,
@@ -241,7 +248,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetProjectDetails(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringProject)result, result);
+            return Response.FromValue(QuestionAnsweringProject.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the requested project metadata. </summary>
@@ -255,7 +262,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetProjectDetailsAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringProject)result, result);
+            return Response.FromValue(QuestionAnsweringProject.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -477,7 +484,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetDeleteStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeletionJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringProjectDeletionJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of a Project delete job. </summary>
@@ -491,7 +498,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetDeleteStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeletionJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringProjectDeletionJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Export project metadata and assets. </summary>
@@ -664,7 +671,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringExportJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringExportJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -683,7 +690,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringExportJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringExportJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Import project assets. </summary>
@@ -755,7 +762,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return Import(waitUntil, projectName, body, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext());
+            return Import(waitUntil, projectName, body?.ToRequestContent(_modelReaderWriterOptions), format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Import project assets. </summary>
@@ -771,7 +778,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await ImportAsync(waitUntil, projectName, body, format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ImportAsync(waitUntil, projectName, body?.ToRequestContent(_modelReaderWriterOptions), format?.ToString(), assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Import project assets from file. </summary>
@@ -848,7 +855,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             return ImportFromFiles(waitUntil, projectName, requestContent, content.MediaType, assetKind?.ToString(), cancellationToken.ToRequestContext());
         }
@@ -867,7 +874,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             return await ImportFromFilesAsync(waitUntil, projectName, requestContent, content.MediaType, assetKind?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
@@ -953,7 +960,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringImportJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringImportJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an Import job. </summary>
@@ -969,7 +976,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringImportJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringImportJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deploy project to production. </summary>
@@ -1143,7 +1150,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetDeployStatus(projectName, deploymentName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeploymentJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringProjectDeploymentJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of a Deploy job. </summary>
@@ -1161,7 +1168,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetDeployStatusAsync(projectName, deploymentName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringProjectDeploymentJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringProjectDeploymentJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1187,6 +1194,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetDeploymentsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1218,6 +1226,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetDeploymentsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1241,6 +1250,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetDeploymentsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1264,6 +1274,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetDeploymentsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1295,6 +1306,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSynonymsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1326,6 +1338,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSynonymsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1349,6 +1362,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSynonymsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1372,6 +1386,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSynonymsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1460,7 +1475,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return UpdateSynonyms(projectName, body, cancellationToken.ToRequestContext());
+            return UpdateSynonyms(projectName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates all the synonyms of a project. </summary>
@@ -1475,7 +1490,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await UpdateSynonymsAsync(projectName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await UpdateSynonymsAsync(projectName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1501,6 +1516,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSourcesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1532,6 +1548,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSourcesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1555,6 +1572,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSourcesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1578,6 +1596,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetSourcesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1779,7 +1798,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetUpdateSourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateSourcesJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringUpdateSourcesJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of update sources job. </summary>
@@ -1795,7 +1814,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetUpdateSourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateSourcesJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringUpdateSourcesJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1822,6 +1841,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetQnasCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1855,6 +1875,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetQnasAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1880,6 +1901,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetQnasCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -1905,6 +1927,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 
             return new GetQnasAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -2049,7 +2072,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetUpdateQnasStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateQnasJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringUpdateQnasJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of update QnAs job. </summary>
@@ -2065,7 +2088,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetUpdateQnasStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QuestionAnsweringAuthoringUpdateQnasJobState)result, result);
+            return Response.FromValue(QuestionAnsweringAuthoringUpdateQnasJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2148,7 +2171,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return AddFeedback(projectName, body, cancellationToken.ToRequestContext());
+            return AddFeedback(projectName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Update Active Learning feedback. </summary>
@@ -2163,7 +2186,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await AddFeedbackAsync(projectName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await AddFeedbackAsync(projectName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

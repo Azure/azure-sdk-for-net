@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Files.DataLake
     internal partial class FileSystemRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
         private readonly FileSystemResourceType _resource;
 
@@ -30,14 +32,16 @@ namespace Azure.Storage.Files.DataLake
         /// <summary> Initializes a new instance of FileSystemRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
         /// <param name="resource"></param>
-        internal FileSystemRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, FileSystemResourceType resource)
+        internal FileSystemRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version, FileSystemResourceType resource)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
             _resource = resource;
         }
@@ -455,7 +459,7 @@ namespace Azure.Storage.Files.DataLake
         public virtual Response<PathList> GetPaths(bool recursive, string continuation = default, string path = default, int? maxResults = default, bool? upn = default, string beginFrom = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetPaths(recursive, continuation, path, maxResults, upn, beginFrom, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((PathList)result, result);
+            return Response.FromValue(PathList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List FileSystem paths and their properties. </summary>
@@ -471,7 +475,7 @@ namespace Azure.Storage.Files.DataLake
         public virtual async Task<Response<PathList>> GetPathsAsync(bool recursive, string continuation = default, string path = default, int? maxResults = default, bool? upn = default, string beginFrom = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPathsAsync(recursive, continuation, path, maxResults, upn, beginFrom, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PathList)result, result);
+            return Response.FromValue(PathList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -555,7 +559,7 @@ namespace Azure.Storage.Files.DataLake
         public virtual Response<ListBlobsHierarchySegmentResult> GetBlobHierarchySegment(string prefix = default, string delimiter = default, string marker = default, int? maxResults = default, IEnumerable<ListBlobsIncludeItem> include = default, ListBlobsShowOnly? showonly = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetBlobHierarchySegment(prefix, delimiter, marker, maxResults, include, showonly?.ToString(), timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            return Response.FromValue(ListBlobsHierarchySegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The List Blobs operation returns a list of the blobs under the specified container. </summary>
@@ -571,7 +575,7 @@ namespace Azure.Storage.Files.DataLake
         public virtual async Task<Response<ListBlobsHierarchySegmentResult>> GetBlobHierarchySegmentAsync(string prefix = default, string delimiter = default, string marker = default, int? maxResults = default, IEnumerable<ListBlobsIncludeItem> include = default, ListBlobsShowOnly? showonly = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetBlobHierarchySegmentAsync(prefix, delimiter, marker, maxResults, include, showonly?.ToString(), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            return Response.FromValue(ListBlobsHierarchySegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

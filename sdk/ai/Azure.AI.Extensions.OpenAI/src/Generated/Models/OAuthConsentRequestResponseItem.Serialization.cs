@@ -148,7 +148,7 @@ namespace Azure.AI.Extensions.OpenAI
                     {
                         continue;
                     }
-                    agentReference = AgentReference.DeserializeAgentReference(prop.Value, options);
+                    agentReference = options.ShouldReadThroughProxy<AgentReference>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AgentReference>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AgentReference.DeserializeAgentReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("response_id"u8))

@@ -121,7 +121,7 @@ namespace Azure.Communication.Messages.Models.Channels
                 }
                 if (prop.NameEquals("content"u8))
                 {
-                    content = LinkContent.DeserializeLinkContent(prop.Value, options);
+                    content = options.ShouldReadThroughProxy<LinkContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<LinkContent>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : LinkContent.DeserializeLinkContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

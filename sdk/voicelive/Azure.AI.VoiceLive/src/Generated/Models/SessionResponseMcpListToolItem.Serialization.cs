@@ -143,7 +143,8 @@ namespace Azure.AI.VoiceLive
                     List<VoiceLiveMcpTool> array = new List<VoiceLiveMcpTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceLiveMcpTool.DeserializeVoiceLiveMcpTool(item, options));
+                        VoiceLiveMcpTool voiceLiveMcpTool = options.ShouldReadThroughProxy<VoiceLiveMcpTool>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveMcpTool>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveMcpTool.DeserializeVoiceLiveMcpTool(item, options);
+                        array.Add(voiceLiveMcpTool);
                     }
                     tools = array;
                     continue;

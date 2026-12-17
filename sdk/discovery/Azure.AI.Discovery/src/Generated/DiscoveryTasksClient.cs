@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Discovery
     public partial class DiscoveryTasksClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DiscoveryTasksClient for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.AI.Discovery
         /// <summary> Initializes a new instance of DiscoveryTasksClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DiscoveryTasksClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal DiscoveryTasksClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -131,7 +135,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
             Response result = Get(projectName, investigationName, taskName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a task by ID. </summary>
@@ -149,7 +153,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
             Response result = await GetAsync(projectName, investigationName, taskName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -175,6 +179,7 @@ namespace Azure.AI.Discovery
 
             return new GetAllCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 investigationName,
                 filter,
@@ -205,6 +210,7 @@ namespace Azure.AI.Discovery
 
             return new GetAllAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 investigationName,
                 filter,
@@ -227,6 +233,7 @@ namespace Azure.AI.Discovery
 
             return new GetAllCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 investigationName,
                 filter,
@@ -249,6 +256,7 @@ namespace Azure.AI.Discovery
 
             return new GetAllAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 investigationName,
                 filter,
@@ -342,8 +350,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(projectName, investigationName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = Create(projectName, investigationName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new task. </summary>
@@ -360,8 +368,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(projectName, investigationName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await CreateAsync(projectName, investigationName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -635,8 +643,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            Response result = Start(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = Start(projectName, investigationName, taskName, body?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Start execution of a task. </summary>
@@ -654,8 +662,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(investigationName, nameof(investigationName));
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            Response result = await StartAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await StartAsync(projectName, investigationName, taskName, body?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -750,8 +758,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AddComment(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = AddComment(projectName, investigationName, taskName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Add a comment to a task. </summary>
@@ -770,8 +778,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AddCommentAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await AddCommentAsync(projectName, investigationName, taskName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -866,8 +874,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AddExecutionHistory(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = AddExecutionHistory(projectName, investigationName, taskName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Add an execution history entry to a task. </summary>
@@ -886,8 +894,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AddExecutionHistoryAsync(projectName, investigationName, taskName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTask)result, result);
+            Response result = await AddExecutionHistoryAsync(projectName, investigationName, taskName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

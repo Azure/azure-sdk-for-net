@@ -7,6 +7,7 @@
 
 using System;
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
@@ -22,6 +23,7 @@ namespace Azure.Analytics.Purview.DataMap
     public partial class DataMapEntity
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DataMapEntity for mocking. </summary>
@@ -32,13 +34,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of DataMapEntity. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DataMapEntity(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal DataMapEntity(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -163,8 +167,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrUpdate(body, businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = CreateOrUpdate(body.ToRequestContent(_modelReaderWriterOptions), businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -192,8 +196,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrUpdateAsync(body, businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await CreateOrUpdateAsync(body.ToRequestContent(_modelReaderWriterOptions), businessAttributeUpdateBehavior?.ToString(), collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -274,7 +278,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(guid, nameof(guid));
 
             Response result = GetByIds(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntitiesWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List entities in bulk identified by its GUIDs. </summary>
@@ -289,7 +293,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(guid, nameof(guid));
 
             Response result = await GetByIdsAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntitiesWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -410,8 +414,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchCreateOrUpdate(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = BatchCreateOrUpdate(body.ToRequestContent(_modelReaderWriterOptions), collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -440,8 +444,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchCreateOrUpdateAsync(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await BatchCreateOrUpdateAsync(body.ToRequestContent(_modelReaderWriterOptions), collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -521,7 +525,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(guid, nameof(guid));
 
             Response result = BatchDelete(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -537,7 +541,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(guid, nameof(guid));
 
             Response result = await BatchDeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -611,7 +615,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return AddClassification(body, cancellationToken.ToRequestContext());
+            return AddClassification(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Associate a classification to multiple entities in bulk. </summary>
@@ -623,7 +627,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return await AddClassificationAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await AddClassificationAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -707,7 +711,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetEntity(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntityWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get complete definition of an entity given its GUID. </summary>
@@ -723,7 +727,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetEntityAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntityWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -827,7 +831,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             Response result = UpdateAttributeById(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -851,7 +855,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNull(body, nameof(body));
 
             Response result = await UpdateAttributeByIdAsync(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -929,7 +933,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = Delete(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Delete an entity identified by its GUID. </summary>
@@ -943,7 +947,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await DeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1027,7 +1031,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
             Response result = GetClassification(guid, classificationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassification)result, result);
+            return Response.FromValue(AtlasClassification.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get classification for a given entity represented by a GUID. </summary>
@@ -1043,7 +1047,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(classificationName, nameof(classificationName));
 
             Response result = await GetClassificationAsync(guid, classificationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassification)result, result);
+            return Response.FromValue(AtlasClassification.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1219,7 +1223,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetClassifications(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassifications)result, result);
+            return Response.FromValue(AtlasClassifications.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List classifications for a given entity represented by a GUID. </summary>
@@ -1233,7 +1237,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetClassificationsAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassifications)result, result);
+            return Response.FromValue(AtlasClassifications.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1316,7 +1320,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return AddClassifications(guid, content, cancellationToken.ToRequestContext());
         }
 
@@ -1332,7 +1336,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await AddClassificationsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -1416,7 +1420,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return UpdateClassifications(guid, content, cancellationToken.ToRequestContext());
         }
 
@@ -1432,7 +1436,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await UpdateClassificationsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -1561,7 +1565,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = GetByUniqueAttribute(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntityWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1593,7 +1597,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = await GetByUniqueAttributeAsync(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntityWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1726,8 +1730,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateByUniqueAttribute(typeName, body, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = UpdateByUniqueAttribute(typeName, body.ToRequestContent(_modelReaderWriterOptions), attribute, cancellationToken.ToRequestContext());
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1760,8 +1764,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateByUniqueAttributeAsync(typeName, body, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await UpdateByUniqueAttributeAsync(typeName, body.ToRequestContent(_modelReaderWriterOptions), attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1883,7 +1887,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = DeleteByUniqueAttribute(typeName, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1913,7 +1917,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = await DeleteByUniqueAttributeAsync(typeName, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2130,7 +2134,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return AddClassificationsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
@@ -2150,7 +2154,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await AddClassificationsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -2246,7 +2250,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return UpdateClassificationsUniqueByAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
@@ -2266,7 +2270,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await UpdateClassificationsUniqueByAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -2341,7 +2345,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchSetClassifications(body, cancellationToken.ToRequestContext());
+            Response result = BatchSetClassifications(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
@@ -2366,7 +2370,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchSetClassificationsAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await BatchSetClassificationsAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
@@ -2519,7 +2523,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = BatchGetByUniqueAttributes(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntitiesWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2555,7 +2559,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = await BatchGetByUniqueAttributesAsync(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
+            return Response.FromValue(AtlasEntitiesWithExtInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2633,7 +2637,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetHeader(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityHeader)result, result);
+            return Response.FromValue(AtlasEntityHeader.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get entity header given its GUID. </summary>
@@ -2647,7 +2651,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetHeaderAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityHeader)result, result);
+            return Response.FromValue(AtlasEntityHeader.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2730,7 +2734,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             return RemoveBusinessMetadata(guid, content, cancellationToken.ToRequestContext());
         }
 
@@ -2746,7 +2750,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             return await RemoveBusinessMetadataAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -2842,7 +2846,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             return AddOrUpdateBusinessMetadata(guid, content, overwrite, cancellationToken.ToRequestContext());
         }
 
@@ -2862,7 +2866,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromDictionary(body);
+            using RequestContent content = BinaryContentHelper.FromDictionary(body, _modelReaderWriterOptions);
             return await AddOrUpdateBusinessMetadataAsync(guid, content, overwrite, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -3232,10 +3236,10 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = ImportBusinessMetadata(requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((BulkImportResult)result, result);
+            return Response.FromValue(BulkImportResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Upload the file for creating Business Metadata in BULK. </summary>
@@ -3248,10 +3252,10 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = await ImportBusinessMetadataAsync(requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BulkImportResult)result, result);
+            return Response.FromValue(BulkImportResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3331,7 +3335,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return RemoveLabels(guid, content, cancellationToken.ToRequestContext());
         }
 
@@ -3346,7 +3350,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await RemoveLabelsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -3427,7 +3431,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return SetLabels(guid, content, cancellationToken.ToRequestContext());
         }
 
@@ -3442,7 +3446,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await SetLabelsAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -3523,7 +3527,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return AddLabel(guid, content, cancellationToken.ToRequestContext());
         }
 
@@ -3538,7 +3542,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await AddLabelAsync(guid, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -3663,7 +3667,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return RemoveLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
@@ -3694,7 +3698,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await RemoveLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -3819,7 +3823,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return SetLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
@@ -3850,7 +3854,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await SetLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -3975,7 +3979,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return AddLabelsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
@@ -4006,7 +4010,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             return await AddLabelsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -4090,8 +4094,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = MoveEntitiesToCollection(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = MoveEntitiesToCollection(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Move existing entities to the target collection. </summary>
@@ -4106,8 +4110,8 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await MoveEntitiesToCollectionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EntityMutationResult)result, result);
+            Response result = await MoveEntitiesToCollectionAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(EntityMutationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

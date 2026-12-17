@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("results"u8))
                 {
-                    results = EntityLinkingResult.DeserializeEntityLinkingResult(prop.Value, options);
+                    results = options.ShouldReadThroughProxy<EntityLinkingResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntityLinkingResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntityLinkingResult.DeserializeEntityLinkingResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
     public partial class QuestionAnsweringClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -47,6 +49,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -150,8 +153,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(knowledgeBaseQueryOptions, nameof(knowledgeBaseQueryOptions));
 
-            Response result = GetAnswers(projectName, deploymentName, knowledgeBaseQueryOptions, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnswersResult)result, result);
+            Response result = GetAnswers(projectName, deploymentName, knowledgeBaseQueryOptions.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AnswersResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Answers the specified question using your knowledge base. </summary>
@@ -168,8 +171,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             Argument.AssertNotNullOrEmpty(deploymentName, nameof(deploymentName));
             Argument.AssertNotNull(knowledgeBaseQueryOptions, nameof(knowledgeBaseQueryOptions));
 
-            Response result = await GetAnswersAsync(projectName, deploymentName, knowledgeBaseQueryOptions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnswersResult)result, result);
+            Response result = await GetAnswersAsync(projectName, deploymentName, knowledgeBaseQueryOptions.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnswersResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -243,8 +246,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         {
             Argument.AssertNotNull(textQueryOptions, nameof(textQueryOptions));
 
-            Response result = GetAnswersFromText(textQueryOptions, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnswersFromTextResult)result, result);
+            Response result = GetAnswersFromText(textQueryOptions.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AnswersFromTextResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Answers the specified question using the provided text in the body. </summary>
@@ -256,8 +259,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         {
             Argument.AssertNotNull(textQueryOptions, nameof(textQueryOptions));
 
-            Response result = await GetAnswersFromTextAsync(textQueryOptions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnswersFromTextResult)result, result);
+            Response result = await GetAnswersFromTextAsync(textQueryOptions.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnswersFromTextResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

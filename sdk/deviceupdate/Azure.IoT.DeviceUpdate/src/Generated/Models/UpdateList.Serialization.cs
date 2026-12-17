@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeUpdateList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<Update> array = new List<Update>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Update.DeserializeUpdate(item, options));
+                        Update update = options.ShouldReadThroughProxy<Update>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Update>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : Update.DeserializeUpdate(item, options);
+                        array.Add(update);
                     }
                     value = array;
                     continue;

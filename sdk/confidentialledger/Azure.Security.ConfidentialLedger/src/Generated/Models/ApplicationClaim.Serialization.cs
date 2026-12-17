@@ -145,7 +145,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    digest = ClaimDigest.DeserializeClaimDigest(prop.Value, options);
+                    digest = options.ShouldReadThroughProxy<ClaimDigest>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ClaimDigest>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ClaimDigest.DeserializeClaimDigest(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("kind"u8))
@@ -159,7 +159,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    ledgerEntry = LedgerEntryClaim.DeserializeLedgerEntryClaim(prop.Value, options);
+                    ledgerEntry = options.ShouldReadThroughProxy<LedgerEntryClaim>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerEntryClaim>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerEntryClaim.DeserializeLedgerEntryClaim(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

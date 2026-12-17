@@ -63,6 +63,18 @@ namespace Azure.Messaging.WebPubSub.Chat
             return DeserializeWebPubSubChatMessage(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WebPubSubChatMessage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static WebPubSubChatMessage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<WebPubSubChatMessage>(AzureMessagingWebPubSubChatContext.Default))
+            {
+                return ModelReaderWriter.Read<WebPubSubChatMessage>(response.Content, options, AzureMessagingWebPubSubChatContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeWebPubSubChatMessage(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<WebPubSubChatMessage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -162,7 +174,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 }
                 if (prop.NameEquals("content"u8))
                 {
-                    content = WebPubSubChatMessageContent.DeserializeWebPubSubChatMessageContent(prop.Value, options);
+                    content = options.ShouldReadThroughProxy<WebPubSubChatMessageContent>(AzureMessagingWebPubSubChatContext.Default) ? ModelReaderWriter.Read<WebPubSubChatMessageContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingWebPubSubChatContext.Default) : WebPubSubChatMessageContent.DeserializeWebPubSubChatMessageContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdAt"u8))

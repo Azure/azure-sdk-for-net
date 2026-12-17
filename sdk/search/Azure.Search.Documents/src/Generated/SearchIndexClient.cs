@@ -7,6 +7,7 @@
 
 using System;
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
@@ -25,6 +26,7 @@ namespace Azure.Search.Documents.Indexes
     public partial class SearchIndexClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "api-key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://search.azure.com/.default" };
         private readonly string _apiVersion;
@@ -110,8 +112,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SynonymMap> CreateOrUpdateSynonymMap(string synonymMapName, SynonymMap synonymMap, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateSynonymMap(synonymMapName, synonymMap, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = CreateOrUpdateSynonymMap(synonymMapName, synonymMap.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(SynonymMap.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new synonym map or updates a synonym map if it already exists. </summary>
@@ -122,8 +124,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SynonymMap>> CreateOrUpdateSynonymMapAsync(string synonymMapName, SynonymMap synonymMap, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateSynonymMapAsync(synonymMapName, synonymMap, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = await CreateOrUpdateSynonymMapAsync(synonymMapName, synonymMap.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SynonymMap.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -295,7 +297,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
             Response result = GetSynonymMap(synonymMapName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SynonymMap)result, result);
+            return Response.FromValue(SynonymMap.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a synonym map definition. </summary>
@@ -309,7 +311,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(synonymMapName, nameof(synonymMapName));
 
             Response result = await GetSynonymMapAsync(synonymMapName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SynonymMap)result, result);
+            return Response.FromValue(SynonymMap.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -331,6 +333,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllSynonymMapsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -358,6 +361,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllSynonymMapsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -377,6 +381,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllSynonymMapsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -396,6 +401,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllSynonymMapsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -475,8 +481,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(synonymMap, nameof(synonymMap));
 
-            Response result = CreateSynonymMap(synonymMap, cancellationToken.ToRequestContext());
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = CreateSynonymMap(synonymMap.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SynonymMap.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new synonym map. </summary>
@@ -488,8 +494,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(synonymMap, nameof(synonymMap));
 
-            Response result = await CreateSynonymMapAsync(synonymMap, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SynonymMap)result, result);
+            Response result = await CreateSynonymMapAsync(synonymMap.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SynonymMap.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -563,8 +569,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchIndex> CreateOrUpdateIndex(string indexName, SearchIndex index, MatchConditions matchConditions = default, bool? allowIndexDowntime = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateIndex(indexName, index, matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = CreateOrUpdateIndex(indexName, index.ToRequestContent(_modelReaderWriterOptions), matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext());
+            return Response.FromValue(SearchIndex.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new search index or updates an index if it already exists. </summary>
@@ -576,8 +582,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchIndex>> CreateOrUpdateIndexAsync(string indexName, SearchIndex index, MatchConditions matchConditions = default, bool? allowIndexDowntime = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateIndexAsync(indexName, index, matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = await CreateOrUpdateIndexAsync(indexName, index.ToRequestContent(_modelReaderWriterOptions), matchConditions, allowIndexDowntime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SearchIndex.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -749,7 +755,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
             Response result = GetIndex(indexName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndex)result, result);
+            return Response.FromValue(SearchIndex.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an index definition. </summary>
@@ -763,7 +769,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
             Response result = await GetIndexAsync(indexName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndex)result, result);
+            return Response.FromValue(SearchIndex.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -784,6 +790,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -809,6 +816,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -826,6 +834,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -843,6 +852,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -869,6 +879,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesWithSelectedPropertiesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -896,6 +907,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesWithSelectedPropertiesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -915,6 +927,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesWithSelectedPropertiesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -934,6 +947,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 @select,
                 search,
                 pageSize,
@@ -1013,8 +1027,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(index, nameof(index));
 
-            Response result = CreateIndex(index, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = CreateIndex(index.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SearchIndex.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new search index. </summary>
@@ -1026,8 +1040,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(index, nameof(index));
 
-            Response result = await CreateIndexAsync(index, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndex)result, result);
+            Response result = await CreateIndexAsync(index.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SearchIndex.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1105,7 +1119,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
             Response result = GetIndexStatistics(indexName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexStatistics)result, result);
+            return Response.FromValue(SearchIndexStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns statistics for the given index, including a document count and storage usage. </summary>
@@ -1119,7 +1133,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(indexName, nameof(indexName));
 
             Response result = await GetIndexStatisticsAsync(indexName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexStatistics)result, result);
+            return Response.FromValue(SearchIndexStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1258,8 +1272,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchAlias> CreateOrUpdateAlias(string aliasName, SearchAlias @alias, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateAlias(aliasName, @alias, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = CreateOrUpdateAlias(aliasName, @alias.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(SearchAlias.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new search alias or updates an alias if it already exists. </summary>
@@ -1270,8 +1284,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchAlias>> CreateOrUpdateAliasAsync(string aliasName, SearchAlias @alias, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateAliasAsync(aliasName, @alias, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = await CreateOrUpdateAliasAsync(aliasName, @alias.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SearchAlias.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1443,7 +1457,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
             Response result = GetAlias(aliasName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchAlias)result, result);
+            return Response.FromValue(SearchAlias.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an alias definition. </summary>
@@ -1457,7 +1471,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(aliasName, nameof(aliasName));
 
             Response result = await GetAliasAsync(aliasName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchAlias)result, result);
+            return Response.FromValue(SearchAlias.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1478,6 +1492,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAliasesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -1503,6 +1518,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAliasesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -1520,6 +1536,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAliasesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -1537,6 +1554,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAliasesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -1615,8 +1633,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(@alias, nameof(@alias));
 
-            Response result = CreateAlias(@alias, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = CreateAlias(@alias.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SearchAlias.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new search alias. </summary>
@@ -1628,8 +1646,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(@alias, nameof(@alias));
 
-            Response result = await CreateAliasAsync(@alias, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchAlias)result, result);
+            Response result = await CreateAliasAsync(@alias.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SearchAlias.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1700,8 +1718,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KnowledgeBase> CreateOrUpdateKnowledgeBase(string knowledgeBaseName, KnowledgeBase knowledgeBase, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateKnowledgeBase(knowledgeBaseName, knowledgeBase, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = CreateOrUpdateKnowledgeBase(knowledgeBaseName, knowledgeBase.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(KnowledgeBase.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new knowledge base or updates a knowledge base if it already exists. </summary>
@@ -1712,8 +1730,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KnowledgeBase>> CreateOrUpdateKnowledgeBaseAsync(string knowledgeBaseName, KnowledgeBase knowledgeBase, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateKnowledgeBaseAsync(knowledgeBaseName, knowledgeBase, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBase)result, result);
+            Response result = await CreateOrUpdateKnowledgeBaseAsync(knowledgeBaseName, knowledgeBase.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(KnowledgeBase.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1885,7 +1903,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             Response result = GetKnowledgeBase(knowledgeBaseName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBase)result, result);
+            return Response.FromValue(KnowledgeBase.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a knowledge base definition. </summary>
@@ -1899,7 +1917,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             Response result = await GetKnowledgeBaseAsync(knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBase)result, result);
+            return Response.FromValue(KnowledgeBase.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1920,6 +1938,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeBasesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -1945,6 +1964,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeBasesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -1962,6 +1982,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeBasesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -1979,6 +2000,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeBasesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -2116,8 +2138,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KnowledgeSource> CreateOrUpdateKnowledgeSource(string sourceName, KnowledgeSource knowledgeSource, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateKnowledgeSource(sourceName, knowledgeSource, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSource)result, result);
+            Response result = CreateOrUpdateKnowledgeSource(sourceName, knowledgeSource.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue(KnowledgeSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a new knowledge source or updates an knowledge source if it already exists. </summary>
@@ -2128,8 +2150,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KnowledgeSource>> CreateOrUpdateKnowledgeSourceAsync(string sourceName, KnowledgeSource knowledgeSource, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateKnowledgeSourceAsync(sourceName, knowledgeSource, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSource)result, result);
+            Response result = await CreateOrUpdateKnowledgeSourceAsync(sourceName, knowledgeSource.ToRequestContent(_modelReaderWriterOptions), matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(KnowledgeSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2301,7 +2323,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
             Response result = GetKnowledgeSource(sourceName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSource)result, result);
+            return Response.FromValue(KnowledgeSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a knowledge source definition. </summary>
@@ -2315,7 +2337,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
             Response result = await GetKnowledgeSourceAsync(sourceName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSource)result, result);
+            return Response.FromValue(KnowledgeSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2336,6 +2358,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeSourcesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -2361,6 +2384,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeSourcesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -2378,6 +2402,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeSourcesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -2395,6 +2420,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetKnowledgeSourcesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -2539,7 +2565,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
             Response result = GetKnowledgeSourceStatus(sourceName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceStatus)result, result);
+            return Response.FromValue(KnowledgeSourceStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves the status of a knowledge source. </summary>
@@ -2553,7 +2579,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
             Response result = await GetKnowledgeSourceStatusAsync(sourceName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceStatus)result, result);
+            return Response.FromValue(KnowledgeSourceStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2655,7 +2681,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNull(@file, nameof(@file));
 
             Response result = UploadKnowledgeSourceFile(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            return Response.FromValue(KnowledgeSourceFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Uploads a file to a File knowledge source for processing and indexing. </summary>
@@ -2677,7 +2703,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNull(@file, nameof(@file));
 
             Response result = await UploadKnowledgeSourceFileAsync(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            return Response.FromValue(KnowledgeSourceFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2765,10 +2791,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = UploadKnowledgeSourceFileMultipart(sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            return Response.FromValue(KnowledgeSourceFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Uploads a file to a File knowledge source using multipart/form-data: a JSON 'metadata' part (file name and custom metadata) and a 'content' part with the raw file bytes. </summary>
@@ -2784,10 +2810,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = await UploadKnowledgeSourceFileMultipartAsync(sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            return Response.FromValue(KnowledgeSourceFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
@@ -2861,10 +2887,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Operation<BinaryData> result = IngestKnowledgeSourceFileMultipart(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
         }
 
         /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
@@ -2880,10 +2906,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Operation<BinaryData> result = await IngestKnowledgeSourceFileMultipartAsync(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
         }
 
         /// <summary>
@@ -2910,6 +2936,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetAllKnowledgeSourceFilesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 prefix,
                 search,
@@ -2943,6 +2970,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetAllKnowledgeSourceFilesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 prefix,
                 search,
@@ -2968,6 +2996,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetAllKnowledgeSourceFilesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 prefix,
                 search,
@@ -2993,6 +3022,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetAllKnowledgeSourceFilesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 prefix,
                 search,
@@ -3191,10 +3221,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = UpdateKnowledgeSourceFile(sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            return Response.FromValue(KnowledgeSourceFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Updates an existing file in a File knowledge source in place, replacing its indexed content. Uses multipart/form-data: a JSON 'metadata' part (file name and custom metadata) and a 'content' part with the raw file bytes. </summary>
@@ -3212,10 +3242,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = await UpdateKnowledgeSourceFileAsync(sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFile)result, result);
+            return Response.FromValue(KnowledgeSourceFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
@@ -3295,10 +3325,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Operation<BinaryData> result = IngestKnowledgeSourceFileReplacement(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
         }
 
         /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
@@ -3316,10 +3346,10 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Operation<BinaryData> result = await IngestKnowledgeSourceFileReplacementAsync(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
         }
 
         /// <summary>
@@ -3403,7 +3433,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetKnowledgeSourceFileIngestionOperation(sourceName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeSourceFileIngestionInfo)result, result);
+            return Response.FromValue(KnowledgeSourceFileIngestionInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status and, when successful, the result of a file ingestion operation. </summary>
@@ -3419,7 +3449,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetKnowledgeSourceFileIngestionOperationAsync(sourceName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeSourceFileIngestionInfo)result, result);
+            return Response.FromValue(KnowledgeSourceFileIngestionInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3444,6 +3474,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetKnowledgeSourceFileIngestionOperationsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 pageSize,
                 continuationToken,
@@ -3473,6 +3504,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 pageSize,
                 continuationToken,
@@ -3494,6 +3526,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 pageSize,
                 continuationToken,
@@ -3515,6 +3548,7 @@ namespace Azure.Search.Documents.Indexes
 
             return new GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 sourceName,
                 pageSize,
                 continuationToken,
@@ -3582,7 +3616,7 @@ namespace Azure.Search.Documents.Indexes
         public virtual Response<SearchServiceStatistics> GetServiceStatistics(CancellationToken cancellationToken = default)
         {
             Response result = GetServiceStatistics(cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchServiceStatistics)result, result);
+            return Response.FromValue(SearchServiceStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets service level statistics for a search service. </summary>
@@ -3591,7 +3625,7 @@ namespace Azure.Search.Documents.Indexes
         public virtual async Task<Response<SearchServiceStatistics>> GetServiceStatisticsAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetServiceStatisticsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchServiceStatistics)result, result);
+            return Response.FromValue(SearchServiceStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3612,6 +3646,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllIndexStatsSummaryCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -3637,6 +3672,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllIndexStatsSummaryAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType,
@@ -3654,6 +3690,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllIndexStatsSummaryCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),
@@ -3671,6 +3708,7 @@ namespace Azure.Search.Documents.Indexes
         {
             return new GetAllIndexStatsSummaryAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 search,
                 pageSize,
                 searchType?.ToString(),

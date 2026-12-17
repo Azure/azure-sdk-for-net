@@ -185,7 +185,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("environment"u8))
                 {
-                    environment = ToolboxShellEnvironment.DeserializeToolboxShellEnvironment(prop.Value, options);
+                    environment = options.ShouldReadThroughProxy<ToolboxShellEnvironment>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ToolboxShellEnvironment>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ToolboxShellEnvironment.DeserializeToolboxShellEnvironment(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

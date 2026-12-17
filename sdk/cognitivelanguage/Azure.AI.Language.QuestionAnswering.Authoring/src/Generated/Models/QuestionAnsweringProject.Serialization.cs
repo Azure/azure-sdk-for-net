@@ -63,6 +63,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializeQuestionAnsweringProject(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QuestionAnsweringProject"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static QuestionAnsweringProject FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<QuestionAnsweringProject>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<QuestionAnsweringProject>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeQuestionAnsweringProject(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<QuestionAnsweringProject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -210,7 +222,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         continue;
                     }
-                    settings = ProjectSettings.DeserializeProjectSettings(prop.Value, options);
+                    settings = options.ShouldReadThroughProxy<ProjectSettings>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<ProjectSettings>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : ProjectSettings.DeserializeProjectSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDateTime"u8))

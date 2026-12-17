@@ -17,16 +17,19 @@ namespace Azure.AI.Projects
         internal partial class GetIndexVersionsCollectionResult : CollectionResult
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexVersionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexVersionsCollectionResult(AIProjectIndexesOperations client, string name, RequestOptions options)
+            public GetIndexVersionsCollectionResult(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -42,7 +45,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -56,7 +59,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -88,16 +91,19 @@ namespace Azure.AI.Projects
         internal partial class GetIndexVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexVersionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexVersionsAsyncCollectionResult(AIProjectIndexesOperations client, string name, RequestOptions options)
+            public GetIndexVersionsAsyncCollectionResult(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -113,7 +119,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -127,7 +133,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -159,16 +165,19 @@ namespace Azure.AI.Projects
         internal partial class GetIndexVersionsCollectionResultOfT : CollectionResult<AIProjectIndex>
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexVersionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexVersionsCollectionResultOfT(AIProjectIndexesOperations client, string name, RequestOptions options)
+            public GetIndexVersionsCollectionResultOfT(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -184,7 +193,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -198,7 +207,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -214,7 +223,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AIProjectIndex> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedAIProjectIndex)page).Value;
+                return PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -238,16 +247,19 @@ namespace Azure.AI.Projects
         internal partial class GetIndexVersionsAsyncCollectionResultOfT : AsyncCollectionResult<AIProjectIndex>
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexVersionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexVersionsAsyncCollectionResultOfT(AIProjectIndexesOperations client, string name, RequestOptions options)
+            public GetIndexVersionsAsyncCollectionResultOfT(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, string name, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _name = name;
                 _options = options;
             }
@@ -263,7 +275,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -277,7 +289,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -293,7 +305,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AIProjectIndex> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AIProjectIndex item in ((PagedAIProjectIndex)page).Value)
+                foreach (AIProjectIndex item in PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();
@@ -321,14 +333,17 @@ namespace Azure.AI.Projects
         internal partial class GetIndexesCollectionResult : CollectionResult
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexesCollectionResult(AIProjectIndexesOperations client, RequestOptions options)
+            public GetIndexesCollectionResult(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -343,7 +358,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -357,7 +372,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -389,14 +404,17 @@ namespace Azure.AI.Projects
         internal partial class GetIndexesAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexesAsyncCollectionResult(AIProjectIndexesOperations client, RequestOptions options)
+            public GetIndexesAsyncCollectionResult(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -411,7 +429,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -425,7 +443,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -457,14 +475,17 @@ namespace Azure.AI.Projects
         internal partial class GetIndexesCollectionResultOfT : CollectionResult<AIProjectIndex>
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexesCollectionResultOfT(AIProjectIndexesOperations client, RequestOptions options)
+            public GetIndexesCollectionResultOfT(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -479,7 +500,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -493,7 +514,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -509,7 +530,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AIProjectIndex> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedAIProjectIndex)page).Value;
+                return PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -533,14 +554,17 @@ namespace Azure.AI.Projects
         internal partial class GetIndexesAsyncCollectionResultOfT : AsyncCollectionResult<AIProjectIndex>
         {
             private readonly AIProjectIndexesOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetIndexesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectIndexesOperations client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetIndexesAsyncCollectionResultOfT(AIProjectIndexesOperations client, RequestOptions options)
+            public GetIndexesAsyncCollectionResultOfT(AIProjectIndexesOperations client, ModelReaderWriterOptions modelReaderWriterOptions, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _options = options;
             }
 
@@ -555,7 +579,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectIndex)result).NextLink;
+                    nextPageUri = PagedAIProjectIndex.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -569,7 +593,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectIndex)page).NextLink;
+                Uri nextPage = PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -585,7 +609,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AIProjectIndex> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AIProjectIndex item in ((PagedAIProjectIndex)page).Value)
+                foreach (AIProjectIndex item in PagedAIProjectIndex.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

@@ -23,6 +23,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificatesCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -30,13 +31,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificatesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -96,6 +99,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificatesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -103,13 +107,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificatesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -186,6 +192,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificatesCollectionResultOfT : Pageable<CertificateItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -193,13 +200,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificatesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -220,7 +229,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = CertificateListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -254,6 +263,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificatesAsyncCollectionResultOfT : AsyncPageable<CertificateItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -261,13 +271,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificatesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -296,7 +308,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = CertificateListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -339,18 +351,21 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateIssuersCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCertificateIssuersCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersCollectionResult(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -409,18 +424,21 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateIssuersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCertificateIssuersAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersAsyncCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -496,18 +514,21 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateIssuersCollectionResultOfT : Pageable<CertificateIssuerItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCertificateIssuersCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -527,7 +548,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    CertificateIssuerListResult result = (CertificateIssuerListResult)response;
+                    CertificateIssuerListResult result = CertificateIssuerListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<CertificateIssuerItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -561,18 +582,21 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateIssuersAsyncCollectionResultOfT : AsyncPageable<CertificateIssuerItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCertificateIssuersAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersAsyncCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -600,7 +624,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    CertificateIssuerListResult result = (CertificateIssuerListResult)response;
+                    CertificateIssuerListResult result = CertificateIssuerListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<CertificateIssuerItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -643,6 +667,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateVersionsCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _certificateName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -650,13 +675,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificateVersionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="certificateName"> The name of the certificate. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsCollectionResult(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _certificateName = certificateName;
                 _maxresults = maxresults;
                 _context = context;
@@ -716,6 +743,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateVersionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _certificateName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -723,13 +751,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificateVersionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="certificateName"> The name of the certificate. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsAsyncCollectionResult(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsAsyncCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _certificateName = certificateName;
                 _maxresults = maxresults;
                 _context = context;
@@ -806,6 +836,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateVersionsCollectionResultOfT : Pageable<CertificateItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _certificateName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -813,13 +844,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificateVersionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="certificateName"> The name of the certificate. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsCollectionResultOfT(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _certificateName = certificateName;
                 _maxresults = maxresults;
                 _context = context;
@@ -840,7 +873,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = CertificateListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -874,6 +907,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetCertificateVersionsAsyncCollectionResultOfT : AsyncPageable<CertificateItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _certificateName;
             private readonly int? _maxresults;
             private readonly RequestContext _context;
@@ -881,13 +915,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetCertificateVersionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="certificateName"> The name of the certificate. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsAsyncCollectionResultOfT(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsAsyncCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _certificateName = certificateName;
                 _maxresults = maxresults;
                 _context = context;
@@ -916,7 +952,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = CertificateListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -959,6 +995,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetDeletedCertificatesCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -966,13 +1003,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetDeletedCertificatesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -1032,6 +1071,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetDeletedCertificatesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -1039,13 +1079,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetDeletedCertificatesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -1122,6 +1164,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetDeletedCertificatesCollectionResultOfT : Pageable<DeletedCertificateItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -1129,13 +1172,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetDeletedCertificatesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -1156,7 +1201,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    DeletedCertificateListResult result = (DeletedCertificateListResult)response;
+                    DeletedCertificateListResult result = DeletedCertificateListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DeletedCertificateItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1190,6 +1235,7 @@ namespace Azure.Security.KeyVault.Certificates
         internal partial class GetDeletedCertificatesAsyncCollectionResultOfT : AsyncPageable<DeletedCertificateItem>
         {
             private readonly KeyVaultCertificatesClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxresults;
             private readonly bool? _includePending;
             private readonly RequestContext _context;
@@ -1197,13 +1243,15 @@ namespace Azure.Security.KeyVault.Certificates
 
             /// <summary> Initializes a new instance of GetDeletedCertificatesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultCertificatesClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxresults = maxresults;
                 _includePending = includePending;
                 _context = context;
@@ -1232,7 +1280,7 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         yield break;
                     }
-                    DeletedCertificateListResult result = (DeletedCertificateListResult)response;
+                    DeletedCertificateListResult result = DeletedCertificateListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DeletedCertificateItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

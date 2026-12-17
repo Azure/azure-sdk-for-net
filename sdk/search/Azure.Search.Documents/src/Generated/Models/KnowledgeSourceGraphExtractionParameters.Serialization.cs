@@ -166,7 +166,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         ontology = null;
                         continue;
                     }
-                    ontology = KnowledgeSourceGraphOntology.DeserializeKnowledgeSourceGraphOntology(prop.Value, options);
+                    ontology = options.ShouldReadThroughProxy<KnowledgeSourceGraphOntology>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphOntology>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphOntology.DeserializeKnowledgeSourceGraphOntology(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("grounding"u8))
@@ -175,7 +175,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    grounding = KnowledgeSourceGraphGrounding.DeserializeKnowledgeSourceGraphGrounding(prop.Value, options);
+                    grounding = options.ShouldReadThroughProxy<KnowledgeSourceGraphGrounding>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphGrounding>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphGrounding.DeserializeKnowledgeSourceGraphGrounding(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("pageDegreeOfParallelism"u8))

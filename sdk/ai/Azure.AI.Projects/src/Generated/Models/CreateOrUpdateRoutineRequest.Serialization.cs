@@ -62,6 +62,13 @@ namespace Azure.AI.Projects
             return BinaryContent.Create(createOrUpdateRoutineRequest, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CreateOrUpdateRoutineRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -184,7 +191,8 @@ namespace Azure.AI.Projects
                     Dictionary<string, RoutineTrigger> dictionary = new Dictionary<string, RoutineTrigger>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, RoutineTrigger.DeserializeRoutineTrigger(prop0.Value, options));
+                        RoutineTrigger routineTrigger = options.ShouldReadThroughProxy<RoutineTrigger>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RoutineTrigger>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RoutineTrigger.DeserializeRoutineTrigger(prop0.Value, options);
+                        dictionary.Add(prop0.Name, routineTrigger);
                     }
                     triggers = dictionary;
                     continue;
@@ -195,7 +203,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    action = RoutineAction.DeserializeRoutineAction(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<RoutineAction>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RoutineAction>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RoutineAction.DeserializeRoutineAction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("authorization"u8))
@@ -204,7 +212,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    authorization = RoutineAuthorization.DeserializeRoutineAuthorization(prop.Value, options);
+                    authorization = options.ShouldReadThroughProxy<RoutineAuthorization>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RoutineAuthorization>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RoutineAuthorization.DeserializeRoutineAuthorization(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

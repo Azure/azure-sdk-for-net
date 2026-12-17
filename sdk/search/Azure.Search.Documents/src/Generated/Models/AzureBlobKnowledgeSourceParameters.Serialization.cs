@@ -222,7 +222,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         ingestionParameters = null;
                         continue;
                     }
-                    ingestionParameters = KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
+                    ingestionParameters = options.ShouldReadThroughProxy<KnowledgeSourceIngestionParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceIngestionParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("graphExtraction"u8))
@@ -231,7 +231,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    graphExtraction = KnowledgeSourceGraphExtractionParameters.DeserializeKnowledgeSourceGraphExtractionParameters(prop.Value, options);
+                    graphExtraction = options.ShouldReadThroughProxy<KnowledgeSourceGraphExtractionParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphExtractionParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphExtractionParameters.DeserializeKnowledgeSourceGraphExtractionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("topicGraph"u8))
@@ -240,7 +240,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    topicGraph = VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
+                    topicGraph = options.ShouldReadThroughProxy<VectorQueryTopicGraph>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQueryTopicGraph>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdResources"u8))
@@ -249,7 +249,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    createdResources = CreatedResources.DeserializeCreatedResources(prop.Value, options);
+                    createdResources = options.ShouldReadThroughProxy<CreatedResources>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CreatedResources>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CreatedResources.DeserializeCreatedResources(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

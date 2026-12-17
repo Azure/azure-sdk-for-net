@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetCandidatesCollectionResult : CollectionResult
         {
             private readonly AgentOptimizationJobCandidates _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly IEnumerable<AgentOptimizationCandidateExpand> _expand;
             private readonly int? _limit;
@@ -26,6 +27,7 @@ namespace Azure.AI.Projects.Agents
 
             /// <summary> Initializes a new instance of GetCandidatesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AgentOptimizationJobCandidates client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="jobId"> The ID of the parent optimization job. </param>
             /// <param name="expand"> Comma-separated list of expand keys. Pass `mutations` to populate mutation `value` fields; omit to receive mutation items containing only `type`. Additional expand keys may be added in future previews. </param>
             /// <param name="limit">
@@ -36,9 +38,10 @@ namespace Azure.AI.Projects.Agents
             /// <param name="after"> Candidate-ID cursor identifying the last item from the previous page. </param>
             /// <param name="before"> Candidate-ID cursor identifying the first item from the following page. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetCandidatesCollectionResult(AgentOptimizationJobCandidates client, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
+            public GetCandidatesCollectionResult(AgentOptimizationJobCandidates client, ModelReaderWriterOptions modelReaderWriterOptions, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _jobId = jobId;
                 _expand = expand;
                 _limit = limit;
@@ -59,7 +62,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultAgentOptimizationCandidate)result).LastId;
+                    nextToken = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -73,7 +76,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultAgentOptimizationCandidate)page).LastId;
+                string nextPage = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -105,6 +108,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetCandidatesAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AgentOptimizationJobCandidates _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly IEnumerable<AgentOptimizationCandidateExpand> _expand;
             private readonly int? _limit;
@@ -115,6 +119,7 @@ namespace Azure.AI.Projects.Agents
 
             /// <summary> Initializes a new instance of GetCandidatesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AgentOptimizationJobCandidates client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="jobId"> The ID of the parent optimization job. </param>
             /// <param name="expand"> Comma-separated list of expand keys. Pass `mutations` to populate mutation `value` fields; omit to receive mutation items containing only `type`. Additional expand keys may be added in future previews. </param>
             /// <param name="limit">
@@ -125,9 +130,10 @@ namespace Azure.AI.Projects.Agents
             /// <param name="after"> Candidate-ID cursor identifying the last item from the previous page. </param>
             /// <param name="before"> Candidate-ID cursor identifying the first item from the following page. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetCandidatesAsyncCollectionResult(AgentOptimizationJobCandidates client, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
+            public GetCandidatesAsyncCollectionResult(AgentOptimizationJobCandidates client, ModelReaderWriterOptions modelReaderWriterOptions, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _jobId = jobId;
                 _expand = expand;
                 _limit = limit;
@@ -148,7 +154,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultAgentOptimizationCandidate)result).LastId;
+                    nextToken = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -162,7 +168,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultAgentOptimizationCandidate)page).LastId;
+                string nextPage = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -194,6 +200,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetCandidatesCollectionResultOfT : CollectionResult<AgentOptimizationCandidate>
         {
             private readonly AgentOptimizationJobCandidates _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly IEnumerable<AgentOptimizationCandidateExpand> _expand;
             private readonly int? _limit;
@@ -204,6 +211,7 @@ namespace Azure.AI.Projects.Agents
 
             /// <summary> Initializes a new instance of GetCandidatesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AgentOptimizationJobCandidates client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="jobId"> The ID of the parent optimization job. </param>
             /// <param name="expand"> Comma-separated list of expand keys. Pass `mutations` to populate mutation `value` fields; omit to receive mutation items containing only `type`. Additional expand keys may be added in future previews. </param>
             /// <param name="limit">
@@ -214,9 +222,10 @@ namespace Azure.AI.Projects.Agents
             /// <param name="after"> Candidate-ID cursor identifying the last item from the previous page. </param>
             /// <param name="before"> Candidate-ID cursor identifying the first item from the following page. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetCandidatesCollectionResultOfT(AgentOptimizationJobCandidates client, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
+            public GetCandidatesCollectionResultOfT(AgentOptimizationJobCandidates client, ModelReaderWriterOptions modelReaderWriterOptions, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _jobId = jobId;
                 _expand = expand;
                 _limit = limit;
@@ -237,7 +246,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultAgentOptimizationCandidate)result).LastId;
+                    nextToken = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -251,7 +260,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultAgentOptimizationCandidate)page).LastId;
+                string nextPage = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -267,7 +276,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AgentOptimizationCandidate> GetValuesFromPage(ClientResult page)
             {
-                return ((AgentsPagedResultAgentOptimizationCandidate)page).Data;
+                return AgentsPagedResultAgentOptimizationCandidate.FromClientResult(page, _modelReaderWriterOptions).Data;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -291,6 +300,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetCandidatesAsyncCollectionResultOfT : AsyncCollectionResult<AgentOptimizationCandidate>
         {
             private readonly AgentOptimizationJobCandidates _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly IEnumerable<AgentOptimizationCandidateExpand> _expand;
             private readonly int? _limit;
@@ -301,6 +311,7 @@ namespace Azure.AI.Projects.Agents
 
             /// <summary> Initializes a new instance of GetCandidatesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AgentOptimizationJobCandidates client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="jobId"> The ID of the parent optimization job. </param>
             /// <param name="expand"> Comma-separated list of expand keys. Pass `mutations` to populate mutation `value` fields; omit to receive mutation items containing only `type`. Additional expand keys may be added in future previews. </param>
             /// <param name="limit">
@@ -311,9 +322,10 @@ namespace Azure.AI.Projects.Agents
             /// <param name="after"> Candidate-ID cursor identifying the last item from the previous page. </param>
             /// <param name="before"> Candidate-ID cursor identifying the first item from the following page. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetCandidatesAsyncCollectionResultOfT(AgentOptimizationJobCandidates client, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
+            public GetCandidatesAsyncCollectionResultOfT(AgentOptimizationJobCandidates client, ModelReaderWriterOptions modelReaderWriterOptions, string jobId, IEnumerable<AgentOptimizationCandidateExpand> expand, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _jobId = jobId;
                 _expand = expand;
                 _limit = limit;
@@ -334,7 +346,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultAgentOptimizationCandidate)result).LastId;
+                    nextToken = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -348,7 +360,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultAgentOptimizationCandidate)page).LastId;
+                string nextPage = AgentsPagedResultAgentOptimizationCandidate.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -364,7 +376,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AgentOptimizationCandidate> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AgentOptimizationCandidate item in ((AgentsPagedResultAgentOptimizationCandidate)page).Data)
+                foreach (AgentOptimizationCandidate item in AgentsPagedResultAgentOptimizationCandidate.FromClientResult(page, _modelReaderWriterOptions).Data)
                 {
                     yield return item;
                     await Task.Yield();

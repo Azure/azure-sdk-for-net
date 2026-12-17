@@ -68,6 +68,18 @@ namespace Azure.AI.Discovery
             return DeserializePagedWorkingMemoryEntry(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWorkingMemoryEntry"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedWorkingMemoryEntry FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedWorkingMemoryEntry>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedWorkingMemoryEntry>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedWorkingMemoryEntry(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedWorkingMemoryEntry>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Discovery
                     List<WorkingMemoryEntry> array = new List<WorkingMemoryEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WorkingMemoryEntry.DeserializeWorkingMemoryEntry(item, options));
+                        WorkingMemoryEntry workingMemoryEntry = options.ShouldReadThroughProxy<WorkingMemoryEntry>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<WorkingMemoryEntry>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : WorkingMemoryEntry.DeserializeWorkingMemoryEntry(item, options);
+                        array.Add(workingMemoryEntry);
                     }
                     value = array;
                     continue;

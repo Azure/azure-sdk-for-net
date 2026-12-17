@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeTileSetList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TileSetList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TileSetList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TileSetList>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<TileSetList>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTileSetList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TileSetList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<TileSetEntry> array = new List<TileSetEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TileSetEntry.DeserializeTileSetEntry(item, options));
+                        TileSetEntry tileSetEntry = options.ShouldReadThroughProxy<TileSetEntry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileSetEntry>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileSetEntry.DeserializeTileSetEntry(item, options);
+                        array.Add(tileSetEntry);
                     }
                     tilesets = array;
                     continue;

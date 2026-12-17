@@ -14,6 +14,7 @@ namespace Azure.AI.Projects
     public partial class AIProjectDatasetsOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectDatasetsOperations for mocking. </summary>
@@ -24,13 +25,15 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of AIProjectDatasetsOperations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectDatasetsOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AIProjectDatasetsOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -62,7 +65,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetDatasetVersionsCollectionResult(this, name, options);
+                return new GetDatasetVersionsCollectionResult(this, _modelReaderWriterOptions, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +96,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetDatasetVersionsAsyncCollectionResult(this, name, options);
+                return new GetDatasetVersionsAsyncCollectionResult(this, _modelReaderWriterOptions, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +115,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetDatasetVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetDatasetVersionsCollectionResultOfT(this, _modelReaderWriterOptions, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given DatasetVersion. </summary>
@@ -125,7 +128,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetDatasetVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetDatasetVersionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +148,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDatasetsCollectionResult(this, options);
+                return new GetDatasetsCollectionResult(this, _modelReaderWriterOptions, options);
             }
             catch (Exception e)
             {
@@ -171,7 +174,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDatasetsAsyncCollectionResult(this, options);
+                return new GetDatasetsAsyncCollectionResult(this, _modelReaderWriterOptions, options);
             }
             catch (Exception e)
             {
@@ -185,7 +188,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectDataset> GetDatasets(CancellationToken cancellationToken = default)
         {
-            return new GetDatasetsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetDatasetsCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each DatasetVersion. </summary>
@@ -193,7 +196,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectDataset> GetDatasetsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetDatasetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetDatasetsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -277,7 +280,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetDataset(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectDataset)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectDataset.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Get the specific version of the DatasetVersion. The service returns 404 Not Found error if the DatasetVersion does not exist. </summary>
@@ -293,7 +296,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetDatasetAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectDataset)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectDataset.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -552,8 +555,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(configuration, nameof(configuration));
 
-            ClientResult result = PendingUpload(name, version, configuration, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((PendingUploadResult)result, result.GetRawResponse());
+            ClientResult result = PendingUpload(name, version, configuration.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(PendingUploadResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Initiates a new pending upload or retrieves an existing one for the specified dataset version. </summary>
@@ -570,8 +573,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(configuration, nameof(configuration));
 
-            ClientResult result = await PendingUploadAsync(name, version, configuration, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((PendingUploadResult)result, result.GetRawResponse());
+            ClientResult result = await PendingUploadAsync(name, version, configuration.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(PendingUploadResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -655,7 +658,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetCredentials(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DatasetCredential)result, result.GetRawResponse());
+            return ClientResult.FromValue(DatasetCredential.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the SAS credential to access the storage account associated with a dataset version. </summary>
@@ -671,7 +674,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetCredentialsAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DatasetCredential)result, result.GetRawResponse());
+            return ClientResult.FromValue(DatasetCredential.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializePagedUserDefinedFunctions(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedUserDefinedFunctions"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedUserDefinedFunctions FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedUserDefinedFunctions>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedUserDefinedFunctions>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedUserDefinedFunctions(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedUserDefinedFunctions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<UserDefinedFunction> array = new List<UserDefinedFunction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserDefinedFunction.DeserializeUserDefinedFunction(item, options));
+                        UserDefinedFunction userDefinedFunction = options.ShouldReadThroughProxy<UserDefinedFunction>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<UserDefinedFunction>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : UserDefinedFunction.DeserializeUserDefinedFunction(item, options);
+                        array.Add(userDefinedFunction);
                     }
                     functions = array;
                     continue;

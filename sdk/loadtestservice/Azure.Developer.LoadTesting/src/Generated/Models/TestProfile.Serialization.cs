@@ -64,6 +64,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeTestProfile(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestProfile"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TestProfile FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TestProfile>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<TestProfile>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTestProfile(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TestProfile>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -222,7 +234,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    targetResourceConfigurations = TargetResourceConfigurations.DeserializeTargetResourceConfigurations(prop.Value, options);
+                    targetResourceConfigurations = options.ShouldReadThroughProxy<TargetResourceConfigurations>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TargetResourceConfigurations>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TargetResourceConfigurations.DeserializeTargetResourceConfigurations(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDateTime"u8))

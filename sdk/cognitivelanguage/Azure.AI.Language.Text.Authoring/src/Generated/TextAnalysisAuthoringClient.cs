@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Text.Authoring
     public partial class TextAnalysisAuthoringClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
 
@@ -61,6 +63,7 @@ namespace Azure.AI.Language.Text.Authoring
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
@@ -104,6 +107,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetProjectsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -129,6 +133,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetProjectsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -146,6 +151,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetProjectsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -163,6 +169,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetProjectsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -193,6 +200,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -224,6 +232,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -247,6 +256,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -270,6 +280,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -301,6 +312,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetExportedModelsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -332,6 +344,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetExportedModelsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -355,6 +368,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetExportedModelsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -378,6 +392,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetExportedModelsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -409,6 +424,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainedModelsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -440,6 +456,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainedModelsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -463,6 +480,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainedModelsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -486,6 +504,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainedModelsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -517,6 +536,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentResourcesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -548,6 +568,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentResourcesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -571,6 +592,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentResourcesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -594,6 +616,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetDeploymentResourcesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -625,6 +648,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainingJobsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -656,6 +680,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainingJobsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -679,6 +704,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainingJobsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -702,6 +728,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             return new GetTrainingJobsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectName,
                 maxCount,
                 skip,
@@ -728,6 +755,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetAssignedResourceDeploymentsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -753,6 +781,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetAssignedResourceDeploymentsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -770,6 +799,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetAssignedResourceDeploymentsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -787,6 +817,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetAssignedResourceDeploymentsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 maxCount,
                 skip,
                 maxPageSize,
@@ -813,6 +844,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetSupportedLanguagesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -840,6 +872,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetSupportedLanguagesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -859,6 +892,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetSupportedLanguagesCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind?.ToString(),
                 maxCount,
                 skip,
@@ -878,6 +912,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetSupportedLanguagesAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind?.ToString(),
                 maxCount,
                 skip,
@@ -899,7 +934,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedPrebuiltEntities(RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesCollectionResult(this, _modelReaderWriterOptions, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary>
@@ -915,7 +950,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedPrebuiltEntitiesAsync(RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(this, _modelReaderWriterOptions, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -923,7 +958,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringPrebuiltEntity> GetSupportedPrebuiltEntities(CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -931,7 +966,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringPrebuiltEntity> GetSupportedPrebuiltEntitiesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
         }
 
         /// <summary>
@@ -953,6 +988,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetTrainingConfigVersionsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -980,6 +1016,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetTrainingConfigVersionsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 projectKind,
                 maxCount,
                 skip,
@@ -999,6 +1036,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetTrainingConfigVersionsCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind?.ToString(),
                 maxCount,
                 skip,
@@ -1018,6 +1056,7 @@ namespace Azure.AI.Language.Text.Authoring
         {
             return new GetTrainingConfigVersionsAsyncCollectionResultOfT(
                 this,
+                _modelReaderWriterOptions,
                 projectKind?.ToString(),
                 maxCount,
                 skip,

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Files.Shares
     internal partial class FileRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
         private readonly ShareTokenIntent? _fileRequestIntent;
         private readonly bool? _allowTrailingDot;
@@ -33,17 +35,19 @@ namespace Azure.Storage.Files.Shares
         /// <summary> Initializes a new instance of FileRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
         /// <param name="fileRequestIntent"></param>
         /// <param name="allowTrailingDot"></param>
         /// <param name="allowSourceTrailingDot"></param>
         /// <param name="fileRangeWriteFromUrl"></param>
-        internal FileRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent, bool? allowTrailingDot, bool? allowSourceTrailingDot, FileRangeWriteFromUrlType fileRangeWriteFromUrl)
+        internal FileRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent, bool? allowTrailingDot, bool? allowSourceTrailingDot, FileRangeWriteFromUrlType fileRangeWriteFromUrl)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
             _fileRequestIntent = fileRequestIntent;
             _allowTrailingDot = allowTrailingDot;
@@ -1309,7 +1313,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ShareFileRangeList> GetRangeList(string sharesnapshot = default, string prevsharesnapshot = default, int? timeout = default, string range = default, string leaseId = default, bool? supportRename = default, CancellationToken cancellationToken = default)
         {
             Response result = GetRangeList(sharesnapshot, prevsharesnapshot, timeout, range, leaseId, supportRename, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShareFileRangeList)result, result);
+            return Response.FromValue(ShareFileRangeList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the list of valid page ranges for a file or snapshot of a file. </summary>
@@ -1324,7 +1328,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ShareFileRangeList>> GetRangeListAsync(string sharesnapshot = default, string prevsharesnapshot = default, int? timeout = default, string range = default, string leaseId = default, bool? supportRename = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetRangeListAsync(sharesnapshot, prevsharesnapshot, timeout, range, leaseId, supportRename, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShareFileRangeList)result, result);
+            return Response.FromValue(ShareFileRangeList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1411,7 +1415,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ShareFileRangeListSegment> GetAllRanges(string sharesnapshot = default, string prevsharesnapshot = default, int? timeout = default, string range = default, string leaseId = default, bool? supportRename = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAllRanges(sharesnapshot, prevsharesnapshot, timeout, range, leaseId, supportRename, marker, maxresults, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShareFileRangeListSegment)result, result);
+            return Response.FromValue(ShareFileRangeListSegment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns a paginated list of valid page ranges for a file or snapshot of a file. </summary>
@@ -1428,7 +1432,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ShareFileRangeListSegment>> GetAllRangesAsync(string sharesnapshot = default, string prevsharesnapshot = default, int? timeout = default, string range = default, string leaseId = default, bool? supportRename = default, string marker = default, int? maxresults = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAllRangesAsync(sharesnapshot, prevsharesnapshot, timeout, range, leaseId, supportRename, marker, maxresults, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShareFileRangeListSegment)result, result);
+            return Response.FromValue(ShareFileRangeListSegment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1731,7 +1735,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ListHandlesResponse> GetHandles(string marker = default, int? maxresults = default, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
             Response result = GetHandles(marker, maxresults, timeout, sharesnapshot, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListHandlesResponse)result, result);
+            return Response.FromValue(ListHandlesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Lists handles for file. </summary>
@@ -1744,7 +1748,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ListHandlesResponse>> GetHandlesAsync(string marker = default, int? maxresults = default, int? timeout = default, string sharesnapshot = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetHandlesAsync(marker, maxresults, timeout, sharesnapshot, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListHandlesResponse)result, result);
+            return Response.FromValue(ListHandlesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2294,7 +2298,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<HardLinkList> GetHardLinks(string sharesnapshot = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = GetHardLinks(sharesnapshot, timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((HardLinkList)result, result);
+            return Response.FromValue(HardLinkList.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the hard links of a file, along with all user-defined metadata, content properties, and system properties for the file. NFS only. </summary>
@@ -2306,7 +2310,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<HardLinkList>> GetHardLinksAsync(string sharesnapshot = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetHardLinksAsync(sharesnapshot, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((HardLinkList)result, result);
+            return Response.FromValue(HardLinkList.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

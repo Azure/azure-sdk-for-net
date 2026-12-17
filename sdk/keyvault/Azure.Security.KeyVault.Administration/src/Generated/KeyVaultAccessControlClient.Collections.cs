@@ -24,6 +24,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleDefinitionsCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -31,13 +32,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleDefinitionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role definition. </param>
             /// <param name="filter"> The filter to apply on the operation. Use atScopeAndBelow filter to search below the given scope as well. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleDefinitionsCollectionResult(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleDefinitionsCollectionResult(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -97,6 +100,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleDefinitionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -104,13 +108,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleDefinitionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role definition. </param>
             /// <param name="filter"> The filter to apply on the operation. Use atScopeAndBelow filter to search below the given scope as well. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleDefinitionsAsyncCollectionResult(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleDefinitionsAsyncCollectionResult(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -187,6 +193,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleDefinitionsCollectionResultOfT : Pageable<KeyVaultRoleDefinition>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -194,13 +201,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleDefinitionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role definition. </param>
             /// <param name="filter"> The filter to apply on the operation. Use atScopeAndBelow filter to search below the given scope as well. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleDefinitionsCollectionResultOfT(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleDefinitionsCollectionResultOfT(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -221,7 +230,7 @@ namespace Azure.Security.KeyVault.Administration
                     {
                         yield break;
                     }
-                    RoleDefinitionListResult result = (RoleDefinitionListResult)response;
+                    RoleDefinitionListResult result = RoleDefinitionListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<KeyVaultRoleDefinition>.FromValues((IReadOnlyList<KeyVaultRoleDefinition>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -255,6 +264,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleDefinitionsAsyncCollectionResultOfT : AsyncPageable<KeyVaultRoleDefinition>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -262,13 +272,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleDefinitionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role definition. </param>
             /// <param name="filter"> The filter to apply on the operation. Use atScopeAndBelow filter to search below the given scope as well. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleDefinitionsAsyncCollectionResultOfT(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleDefinitionsAsyncCollectionResultOfT(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -297,7 +309,7 @@ namespace Azure.Security.KeyVault.Administration
                     {
                         yield break;
                     }
-                    RoleDefinitionListResult result = (RoleDefinitionListResult)response;
+                    RoleDefinitionListResult result = RoleDefinitionListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<KeyVaultRoleDefinition>.FromValues((IReadOnlyList<KeyVaultRoleDefinition>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -340,6 +352,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleAssignmentsCollectionResult : Pageable<BinaryData>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -347,13 +360,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleAssignmentsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role assignments. </param>
             /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all role assignments at or above the scope. Use $filter=principalId eq {id} to return all role assignments at, above or below the scope for the specified principal. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleAssignmentsCollectionResult(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleAssignmentsCollectionResult(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -413,6 +428,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleAssignmentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -420,13 +436,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleAssignmentsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role assignments. </param>
             /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all role assignments at or above the scope. Use $filter=principalId eq {id} to return all role assignments at, above or below the scope for the specified principal. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleAssignmentsAsyncCollectionResult(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleAssignmentsAsyncCollectionResult(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -503,6 +521,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleAssignmentsCollectionResultOfT : Pageable<KeyVaultRoleAssignment>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -510,13 +529,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleAssignmentsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role assignments. </param>
             /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all role assignments at or above the scope. Use $filter=principalId eq {id} to return all role assignments at, above or below the scope for the specified principal. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleAssignmentsCollectionResultOfT(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleAssignmentsCollectionResultOfT(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -537,7 +558,7 @@ namespace Azure.Security.KeyVault.Administration
                     {
                         yield break;
                     }
-                    RoleAssignmentListResult result = (RoleAssignmentListResult)response;
+                    RoleAssignmentListResult result = RoleAssignmentListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<KeyVaultRoleAssignment>.FromValues((IReadOnlyList<KeyVaultRoleAssignment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -571,6 +592,7 @@ namespace Azure.Security.KeyVault.Administration
         internal partial class GetRoleAssignmentsAsyncCollectionResultOfT : AsyncPageable<KeyVaultRoleAssignment>
         {
             private readonly KeyVaultAccessControlClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -578,13 +600,15 @@ namespace Azure.Security.KeyVault.Administration
 
             /// <summary> Initializes a new instance of GetRoleAssignmentsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The KeyVaultAccessControlClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="scope"> The scope of the role assignments. </param>
             /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all role assignments at or above the scope. Use $filter=principalId eq {id} to return all role assignments at, above or below the scope for the specified principal. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetRoleAssignmentsAsyncCollectionResultOfT(KeyVaultAccessControlClient client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetRoleAssignmentsAsyncCollectionResultOfT(KeyVaultAccessControlClient client, ModelReaderWriterOptions modelReaderWriterOptions, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _scope = scope;
                 _filter = filter;
                 _context = context;
@@ -613,7 +637,7 @@ namespace Azure.Security.KeyVault.Administration
                     {
                         yield break;
                     }
-                    RoleAssignmentListResult result = (RoleAssignmentListResult)response;
+                    RoleAssignmentListResult result = RoleAssignmentListResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<KeyVaultRoleAssignment>.FromValues((IReadOnlyList<KeyVaultRoleAssignment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

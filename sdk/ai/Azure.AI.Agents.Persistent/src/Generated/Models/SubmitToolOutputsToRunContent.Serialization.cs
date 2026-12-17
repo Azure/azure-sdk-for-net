@@ -66,6 +66,13 @@ namespace Azure.AI.Agents.Persistent
             return RequestContent.Create(submitToolOutputsToRunContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SubmitToolOutputsToRunContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -174,7 +181,8 @@ namespace Azure.AI.Agents.Persistent
                     List<StructuredToolOutput> array = new List<StructuredToolOutput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StructuredToolOutput.DeserializeStructuredToolOutput(item, options));
+                        StructuredToolOutput structuredToolOutput = options.ShouldReadThroughProxy<StructuredToolOutput>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<StructuredToolOutput>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : StructuredToolOutput.DeserializeStructuredToolOutput(item, options);
+                        array.Add(structuredToolOutput);
                     }
                     toolOutputs = array;
                     continue;
@@ -188,7 +196,8 @@ namespace Azure.AI.Agents.Persistent
                     List<ToolApproval> array = new List<ToolApproval>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolApproval.DeserializeToolApproval(item, options));
+                        ToolApproval toolApproval = options.ShouldReadThroughProxy<ToolApproval>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolApproval>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolApproval.DeserializeToolApproval(item, options);
+                        array.Add(toolApproval);
                     }
                     toolApprovals = array;
                     continue;

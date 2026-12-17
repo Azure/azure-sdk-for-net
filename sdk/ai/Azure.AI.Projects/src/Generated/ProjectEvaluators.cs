@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Evaluation
     public partial class ProjectEvaluators
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ProjectEvaluators for mocking. </summary>
@@ -25,13 +26,15 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Initializes a new instance of ProjectEvaluators. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ProjectEvaluators(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal ProjectEvaluators(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -65,7 +68,13 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetVersionsCollectionResult(this, name, @type, limit, options);
+                return new GetVersionsCollectionResult(
+                    this,
+                    _modelReaderWriterOptions,
+                    name,
+                    @type,
+                    limit,
+                    options);
             }
             catch (Exception e)
             {
@@ -98,7 +107,13 @@ namespace Azure.AI.Projects.Evaluation
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetVersionsAsyncCollectionResult(this, name, @type, limit, options);
+                return new GetVersionsAsyncCollectionResult(
+                    this,
+                    _modelReaderWriterOptions,
+                    name,
+                    @type,
+                    limit,
+                    options);
             }
             catch (Exception e)
             {
@@ -119,7 +134,13 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetVersionsCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetVersionsCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                name,
+                @type?.ToString(),
+                limit,
+                cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the available versions for the specified evaluator. </summary>
@@ -134,7 +155,13 @@ namespace Azure.AI.Projects.Evaluation
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetVersionsAsyncCollectionResultOfT(this, name, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetVersionsAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                name,
+                @type?.ToString(),
+                limit,
+                cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -156,7 +183,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetLatestVersionsCollectionResult(this, @type, limit, options);
+                return new GetLatestVersionsCollectionResult(this, _modelReaderWriterOptions, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -184,7 +211,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetLatestVersionsAsyncCollectionResult(this, @type, limit, options);
+                return new GetLatestVersionsAsyncCollectionResult(this, _modelReaderWriterOptions, @type, limit, options);
             }
             catch (Exception e)
             {
@@ -200,7 +227,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluatorVersion> GetLatestVersions(ListVersionsRequestType? @type = default, int? limit = default, CancellationToken cancellationToken = default)
         {
-            return new GetLatestVersionsCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetLatestVersionsCollectionResultOfT(this, _modelReaderWriterOptions, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Lists the latest version of each evaluator. </summary>
@@ -210,7 +237,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluatorVersion> GetLatestVersionsAsync(ListVersionsRequestType? @type = default, int? limit = default, CancellationToken cancellationToken = default)
         {
-            return new GetLatestVersionsAsyncCollectionResultOfT(this, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
+            return new GetLatestVersionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, @type?.ToString(), limit, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -294,7 +321,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified evaluator version, returning 404 if it does not exist. </summary>
@@ -310,7 +337,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -491,8 +518,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(evaluatorVersion, nameof(evaluatorVersion));
 
-            ClientResult result = CreateVersion(name, evaluatorVersion, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            ClientResult result = CreateVersion(name, evaluatorVersion.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(EvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a new evaluator version with an auto-incremented version identifier. </summary>
@@ -507,8 +534,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(evaluatorVersion, nameof(evaluatorVersion));
 
-            ClientResult result = await CreateVersionAsync(name, evaluatorVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluatorVersion)result, result.GetRawResponse());
+            ClientResult result = await CreateVersionAsync(name, evaluatorVersion.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(EvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

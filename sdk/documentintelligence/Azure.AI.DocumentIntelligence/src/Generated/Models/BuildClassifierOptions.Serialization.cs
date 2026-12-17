@@ -71,6 +71,13 @@ namespace Azure.AI.DocumentIntelligence
             return RequestContent.Create(buildClassifierOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BuildClassifierOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -184,7 +191,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, ClassifierDocumentTypeDetails> dictionary = new Dictionary<string, ClassifierDocumentTypeDetails>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ClassifierDocumentTypeDetails.DeserializeClassifierDocumentTypeDetails(prop0.Value, options));
+                        ClassifierDocumentTypeDetails classifierDocumentTypeDetails = options.ShouldReadThroughProxy<ClassifierDocumentTypeDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<ClassifierDocumentTypeDetails>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : ClassifierDocumentTypeDetails.DeserializeClassifierDocumentTypeDetails(prop0.Value, options);
+                        dictionary.Add(prop0.Name, classifierDocumentTypeDetails);
                     }
                     documentTypes = dictionary;
                     continue;

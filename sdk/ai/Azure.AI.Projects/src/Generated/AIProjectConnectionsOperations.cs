@@ -14,6 +14,7 @@ namespace Azure.AI.Projects
     public partial class AIProjectConnectionsOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectConnectionsOperations for mocking. </summary>
@@ -24,13 +25,15 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of AIProjectConnectionsOperations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectConnectionsOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        internal AIProjectConnectionsOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -103,7 +106,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<AIProjectConnection> GetConnection(string name, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetConnection(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectConnection.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified connection and its configuration details without including credential values. </summary>
@@ -113,7 +116,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<AIProjectConnection>> GetConnectionAsync(string name, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetConnectionAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectConnection.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -179,7 +182,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<AIProjectConnection> GetConnectionWithCredentials(string name, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetConnectionWithCredentials(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectConnection.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified connection together with its credential values. </summary>
@@ -189,7 +192,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<AIProjectConnection>> GetConnectionWithCredentialsAsync(string name, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetConnectionWithCredentialsAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectConnection)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectConnection.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -211,7 +214,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetConnectionsCollectionResult(this, connectionType, defaultConnection, options);
+                return new GetConnectionsCollectionResult(this, _modelReaderWriterOptions, connectionType, defaultConnection, options);
             }
             catch (Exception e)
             {
@@ -239,7 +242,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetConnectionsAsyncCollectionResult(this, connectionType, defaultConnection, options);
+                return new GetConnectionsAsyncCollectionResult(this, _modelReaderWriterOptions, connectionType, defaultConnection, options);
             }
             catch (Exception e)
             {
@@ -255,7 +258,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectConnection> GetConnections(ConnectionType? connectionType = default, bool? defaultConnection = default, CancellationToken cancellationToken = default)
         {
-            return new GetConnectionsCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
+            return new GetConnectionsCollectionResultOfT(this, _modelReaderWriterOptions, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the connections available in the current project, optionally filtered by type or default status. </summary>
@@ -265,7 +268,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectConnection> GetConnectionsAsync(ConnectionType? connectionType = default, bool? defaultConnection = default, CancellationToken cancellationToken = default)
         {
-            return new GetConnectionsAsyncCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
+            return new GetConnectionsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
         }
     }
 }

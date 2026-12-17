@@ -166,7 +166,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    registry = ContainerRegistryReference.DeserializeContainerRegistryReference(prop.Value, options);
+                    registry = options.ShouldReadThroughProxy<ContainerRegistryReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ContainerRegistryReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ContainerRegistryReference.DeserializeContainerRegistryReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workingDirectory"u8))
@@ -187,7 +187,8 @@ namespace Azure.Compute.Batch
                     List<ContainerHostBatchBindMountEntry> array = new List<ContainerHostBatchBindMountEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContainerHostBatchBindMountEntry.DeserializeContainerHostBatchBindMountEntry(item, options));
+                        ContainerHostBatchBindMountEntry containerHostBatchBindMountEntry = options.ShouldReadThroughProxy<ContainerHostBatchBindMountEntry>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ContainerHostBatchBindMountEntry>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ContainerHostBatchBindMountEntry.DeserializeContainerHostBatchBindMountEntry(item, options);
+                        array.Add(containerHostBatchBindMountEntry);
                     }
                     containerHostBatchBindMounts = array;
                     continue;

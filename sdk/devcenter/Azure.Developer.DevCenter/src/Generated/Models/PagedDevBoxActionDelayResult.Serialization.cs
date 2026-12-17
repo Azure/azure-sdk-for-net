@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevBoxActionDelayResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevBoxActionDelayResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevBoxActionDelayResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevBoxActionDelayResult>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevBoxActionDelayResult>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevBoxActionDelayResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevBoxActionDelayResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevBoxActionDelayResult> array = new List<DevBoxActionDelayResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevBoxActionDelayResult.DeserializeDevBoxActionDelayResult(item, options));
+                        DevBoxActionDelayResult devBoxActionDelayResult = options.ShouldReadThroughProxy<DevBoxActionDelayResult>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxActionDelayResult>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxActionDelayResult.DeserializeDevBoxActionDelayResult(item, options);
+                        array.Add(devBoxActionDelayResult);
                     }
                     value = array;
                     continue;

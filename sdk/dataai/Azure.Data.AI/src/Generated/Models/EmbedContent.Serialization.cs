@@ -71,6 +71,13 @@ namespace Azure.Data.AI
             return RequestContent.Create(embedContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<EmbedContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -192,7 +199,8 @@ namespace Azure.Data.AI
                     List<EmbeddingInput> array = new List<EmbeddingInput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmbeddingInput.DeserializeEmbeddingInput(item, options));
+                        EmbeddingInput embeddingInput = options.ShouldReadThroughProxy<EmbeddingInput>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<EmbeddingInput>(item.GetUtf8Bytes(), options, AzureDataAIContext.Default) : EmbeddingInput.DeserializeEmbeddingInput(item, options);
+                        array.Add(embeddingInput);
                     }
                     inputs = array;
                     continue;

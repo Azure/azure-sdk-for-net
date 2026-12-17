@@ -151,7 +151,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    background = VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
+                    background = options.ShouldReadThroughProxy<VoiceAgentSoundscapeTrackConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeTrackConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("working"u8))
@@ -160,7 +160,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    working = VoiceAgentSoundscapeWorkingTrackConfiguration.DeserializeVoiceAgentSoundscapeWorkingTrackConfiguration(prop.Value, options);
+                    working = options.ShouldReadThroughProxy<VoiceAgentSoundscapeWorkingTrackConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeWorkingTrackConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeWorkingTrackConfiguration.DeserializeVoiceAgentSoundscapeWorkingTrackConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("opening"u8))
@@ -169,7 +169,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    opening = VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
+                    opening = options.ShouldReadThroughProxy<VoiceAgentSoundscapeTrackConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeTrackConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("transfer"u8))
@@ -178,7 +178,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    transfer = VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
+                    transfer = options.ShouldReadThroughProxy<VoiceAgentSoundscapeTrackConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeTrackConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("closing"u8))
@@ -187,7 +187,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    closing = VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
+                    closing = options.ShouldReadThroughProxy<VoiceAgentSoundscapeTrackConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeTrackConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeTrackConfiguration.DeserializeVoiceAgentSoundscapeTrackConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

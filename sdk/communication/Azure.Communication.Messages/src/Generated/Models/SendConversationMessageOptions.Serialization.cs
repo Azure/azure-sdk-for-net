@@ -71,6 +71,13 @@ namespace Azure.Communication.Messages
             return RequestContent.Create(sendConversationMessageOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SendConversationMessageOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,7 +152,7 @@ namespace Azure.Communication.Messages
             {
                 if (prop.NameEquals("request"u8))
                 {
-                    request = ConversationMessageContent.DeserializeConversationMessageContent(prop.Value, options);
+                    request = options.ShouldReadThroughProxy<ConversationMessageContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ConversationMessageContent>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ConversationMessageContent.DeserializeConversationMessageContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("outboundDeliveryStrategy"u8))

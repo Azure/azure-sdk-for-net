@@ -70,6 +70,13 @@ namespace Azure.Analytics.PlanetaryComputer
             return RequestContent.Create(stacSearchParameters, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<StacSearchParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -368,7 +375,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    intersects = GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
+                    intersects = options.ShouldReadThroughProxy<GeoJsonGeometry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<GeoJsonGeometry>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("datetime"u8))
@@ -436,7 +443,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacSortExtension> array = new List<StacSortExtension>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacSortExtension.DeserializeStacSortExtension(item, options));
+                        StacSortExtension stacSortExtension = options.ShouldReadThroughProxy<StacSortExtension>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacSortExtension>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacSortExtension.DeserializeStacSortExtension(item, options);
+                        array.Add(stacSortExtension);
                     }
                     sortBy = array;
                     continue;
@@ -450,7 +458,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<SearchOptionsFields> array = new List<SearchOptionsFields>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchOptionsFields.DeserializeSearchOptionsFields(item, options));
+                        SearchOptionsFields searchOptionsFields = options.ShouldReadThroughProxy<SearchOptionsFields>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<SearchOptionsFields>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : SearchOptionsFields.DeserializeSearchOptionsFields(item, options);
+                        array.Add(searchOptionsFields);
                     }
                     fields = array;
                     continue;

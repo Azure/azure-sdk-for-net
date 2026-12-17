@@ -70,6 +70,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeKnowledgeSourceFileIngestionInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeSourceFileIngestionInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KnowledgeSourceFileIngestionInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KnowledgeSourceFileIngestionInfo>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<KnowledgeSourceFileIngestionInfo>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeSourceFileIngestionInfo(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KnowledgeSourceFileIngestionInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -175,7 +187,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    result = KnowledgeSourceFile.DeserializeKnowledgeSourceFile(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<KnowledgeSourceFile>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceFile>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceFile.DeserializeKnowledgeSourceFile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -184,7 +196,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    error = KnowledgeSourceFileIngestionError.DeserializeKnowledgeSourceFileIngestionError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeSourceFileIngestionError>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceFileIngestionError>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceFileIngestionError.DeserializeKnowledgeSourceFileIngestionError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -130,7 +130,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedCustomTextSentimentDocument> array = new List<ExportedCustomTextSentimentDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedCustomTextSentimentDocument.DeserializeExportedCustomTextSentimentDocument(item, options));
+                        ExportedCustomTextSentimentDocument exportedCustomTextSentimentDocument = options.ShouldReadThroughProxy<ExportedCustomTextSentimentDocument>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedCustomTextSentimentDocument>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedCustomTextSentimentDocument.DeserializeExportedCustomTextSentimentDocument(item, options);
+                        array.Add(exportedCustomTextSentimentDocument);
                     }
                     documents = array;
                     continue;

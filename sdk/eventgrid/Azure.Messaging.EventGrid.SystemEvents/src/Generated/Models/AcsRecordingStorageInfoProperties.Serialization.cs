@@ -134,7 +134,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRecordingChunkInfoProperties> array = new List<AcsRecordingChunkInfoProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsRecordingChunkInfoProperties.DeserializeAcsRecordingChunkInfoProperties(item, options));
+                        AcsRecordingChunkInfoProperties acsRecordingChunkInfoProperties = options.ShouldReadThroughProxy<AcsRecordingChunkInfoProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRecordingChunkInfoProperties>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRecordingChunkInfoProperties.DeserializeAcsRecordingChunkInfoProperties(item, options);
+                        array.Add(acsRecordingChunkInfoProperties);
                     }
                     recordingChunks = array;
                     continue;

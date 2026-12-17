@@ -69,6 +69,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeSearchServiceStatistics(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchServiceStatistics"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchServiceStatistics FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchServiceStatistics>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchServiceStatistics>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchServiceStatistics(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SearchServiceStatistics>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,12 +158,12 @@ namespace Azure.Search.Documents.Indexes.Models
             {
                 if (prop.NameEquals("counters"u8))
                 {
-                    counters = SearchServiceCounters.DeserializeSearchServiceCounters(prop.Value, options);
+                    counters = options.ShouldReadThroughProxy<SearchServiceCounters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchServiceCounters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchServiceCounters.DeserializeSearchServiceCounters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("limits"u8))
                 {
-                    limits = SearchServiceLimits.DeserializeSearchServiceLimits(prop.Value, options);
+                    limits = options.ShouldReadThroughProxy<SearchServiceLimits>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchServiceLimits>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchServiceLimits.DeserializeSearchServiceLimits(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexersRuntime"u8))
@@ -160,7 +172,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    indexersRuntime = ServiceIndexersRuntime.DeserializeServiceIndexersRuntime(prop.Value, options);
+                    indexersRuntime = options.ShouldReadThroughProxy<ServiceIndexersRuntime>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ServiceIndexersRuntime>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ServiceIndexersRuntime.DeserializeServiceIndexersRuntime(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

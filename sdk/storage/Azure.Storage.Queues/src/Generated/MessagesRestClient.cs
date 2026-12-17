@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Storage.Queues
     internal partial class MessagesRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of MessagesRestClient for mocking. </summary>
@@ -28,13 +30,15 @@ namespace Azure.Storage.Queues
         /// <summary> Initializes a new instance of MessagesRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal MessagesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        internal MessagesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string version)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _version = version;
         }
 
@@ -149,7 +153,7 @@ namespace Azure.Storage.Queues
         public virtual Response<ReceivedMessages> Dequeue(int? numberOfMessages = default, int? visibilityTimeout = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = Dequeue(numberOfMessages, visibilityTimeout, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReceivedMessages)result, result);
+            return Response.FromValue(ReceivedMessages.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves one or more messages from the front of the queue. </summary>
@@ -173,7 +177,7 @@ namespace Azure.Storage.Queues
         public virtual async Task<Response<ReceivedMessages>> DequeueAsync(int? numberOfMessages = default, int? visibilityTimeout = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await DequeueAsync(numberOfMessages, visibilityTimeout, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReceivedMessages)result, result);
+            return Response.FromValue(ReceivedMessages.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -383,8 +387,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListOfSentMessage> Enqueue(QueueMessage queueMessage, int? visibilityTimeout = default, int? messageTimeToLive = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = Enqueue(queueMessage, visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListOfSentMessage)result, result);
+            Response result = Enqueue(queueMessage.ToRequestContent(_modelReaderWriterOptions), visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(ListOfSentMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -416,8 +420,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListOfSentMessage>> EnqueueAsync(QueueMessage queueMessage, int? visibilityTimeout = default, int? messageTimeToLive = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await EnqueueAsync(queueMessage, visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListOfSentMessage)result, result);
+            Response result = await EnqueueAsync(queueMessage.ToRequestContent(_modelReaderWriterOptions), visibilityTimeout, messageTimeToLive, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ListOfSentMessage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -510,7 +514,7 @@ namespace Azure.Storage.Queues
         public virtual Response<PeekedMessages> Peek(int? numberOfMessages = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = Peek(numberOfMessages, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((PeekedMessages)result, result);
+            return Response.FromValue(PeekedMessages.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves one or more messages from the front of the queue, but does not alter the visibility of the message. </summary>
@@ -529,7 +533,7 @@ namespace Azure.Storage.Queues
         public virtual async Task<Response<PeekedMessages>> PeekAsync(int? numberOfMessages = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await PeekAsync(numberOfMessages, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PeekedMessages)result, result);
+            return Response.FromValue(PeekedMessages.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializePagedClassificationPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedClassificationPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedClassificationPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedClassificationPolicy>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedClassificationPolicy>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedClassificationPolicy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedClassificationPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Communication.JobRouter
                     List<ClassificationPolicy> array = new List<ClassificationPolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ClassificationPolicy.DeserializeClassificationPolicy(item, options));
+                        ClassificationPolicy classificationPolicy = options.ShouldReadThroughProxy<ClassificationPolicy>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<ClassificationPolicy>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : ClassificationPolicy.DeserializeClassificationPolicy(item, options);
+                        array.Add(classificationPolicy);
                     }
                     value = array;
                     continue;

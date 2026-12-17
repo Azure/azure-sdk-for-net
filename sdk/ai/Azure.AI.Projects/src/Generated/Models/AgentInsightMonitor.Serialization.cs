@@ -61,6 +61,19 @@ namespace Azure.AI.Projects
             return DeserializeAgentInsightMonitor(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentInsightMonitor"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentInsightMonitor FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentInsightMonitor>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentInsightMonitor>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentInsightMonitor(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentInsightMonitor>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -224,7 +237,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    estimatedCost = AgentInsightEstimatedCost.DeserializeAgentInsightEstimatedCost(prop.Value, options);
+                    estimatedCost = options.ShouldReadThroughProxy<AgentInsightEstimatedCost>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightEstimatedCost>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightEstimatedCost.DeserializeAgentInsightEstimatedCost(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("suspension"u8))
@@ -234,7 +247,7 @@ namespace Azure.AI.Projects
                         suspension = null;
                         continue;
                     }
-                    suspension = AgentInsightSuspension.DeserializeAgentInsightSuspension(prop.Value, options);
+                    suspension = options.ShouldReadThroughProxy<AgentInsightSuspension>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightSuspension>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightSuspension.DeserializeAgentInsightSuspension(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("overview"u8))
@@ -244,7 +257,7 @@ namespace Azure.AI.Projects
                         overview = null;
                         continue;
                     }
-                    overview = AgentInsightsOverview.DeserializeAgentInsightsOverview(prop.Value, options);
+                    overview = options.ShouldReadThroughProxy<AgentInsightsOverview>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightsOverview>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightsOverview.DeserializeAgentInsightsOverview(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))

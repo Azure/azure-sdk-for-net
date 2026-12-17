@@ -72,11 +72,30 @@ namespace Azure.Messaging.WebPubSub.Chat
             return RequestContent.Create(webPubSubChatRoomMember, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WebPubSubChatRoomMember"/> from. </param>
         public static explicit operator WebPubSubChatRoomMember(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeWebPubSubChatRoomMember(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WebPubSubChatRoomMember"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static WebPubSubChatRoomMember FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<WebPubSubChatRoomMember>(AzureMessagingWebPubSubChatContext.Default))
+            {
+                return ModelReaderWriter.Read<WebPubSubChatRoomMember>(response.Content, options, AzureMessagingWebPubSubChatContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeWebPubSubChatRoomMember(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>

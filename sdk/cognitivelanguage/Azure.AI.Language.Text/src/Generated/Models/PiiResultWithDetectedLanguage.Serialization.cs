@@ -167,7 +167,8 @@ namespace Azure.AI.Language.Text
                     List<DocumentWarning> array = new List<DocumentWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentWarning.DeserializeDocumentWarning(item, options));
+                        DocumentWarning documentWarning = options.ShouldReadThroughProxy<DocumentWarning>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentWarning>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentWarning.DeserializeDocumentWarning(item, options);
+                        array.Add(documentWarning);
                     }
                     warnings = array;
                     continue;
@@ -178,7 +179,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = DocumentStatistics.DeserializeDocumentStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<DocumentStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentStatistics.DeserializeDocumentStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("redactedText"u8))
@@ -191,7 +192,8 @@ namespace Azure.AI.Language.Text
                     List<PiiEntity> array = new List<PiiEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PiiEntity.DeserializePiiEntity(item, options));
+                        PiiEntity piiEntity = options.ShouldReadThroughProxy<PiiEntity>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<PiiEntity>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : PiiEntity.DeserializePiiEntity(item, options);
+                        array.Add(piiEntity);
                     }
                     entities = array;
                     continue;
@@ -202,7 +204,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    detectedLanguage = DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
+                    detectedLanguage = options.ShouldReadThroughProxy<DetectedLanguage>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DetectedLanguage>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

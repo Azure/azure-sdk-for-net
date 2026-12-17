@@ -71,6 +71,13 @@ namespace Azure.AI.Translation.Document
             return RequestContent.Create(translationBatch, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TranslationBatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +160,8 @@ namespace Azure.AI.Translation.Document
                     List<DocumentTranslationInput> array = new List<DocumentTranslationInput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentTranslationInput.DeserializeDocumentTranslationInput(item, options));
+                        DocumentTranslationInput documentTranslationInput = options.ShouldReadThroughProxy<DocumentTranslationInput>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<DocumentTranslationInput>(item.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : DocumentTranslationInput.DeserializeDocumentTranslationInput(item, options);
+                        array.Add(documentTranslationInput);
                     }
                     inputs = array;
                     continue;
@@ -164,7 +172,7 @@ namespace Azure.AI.Translation.Document
                     {
                         continue;
                     }
-                    options0 = BatchOptions.DeserializeBatchOptions(prop.Value, options);
+                    options0 = options.ShouldReadThroughProxy<BatchOptions>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<BatchOptions>(prop.Value.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : BatchOptions.DeserializeBatchOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

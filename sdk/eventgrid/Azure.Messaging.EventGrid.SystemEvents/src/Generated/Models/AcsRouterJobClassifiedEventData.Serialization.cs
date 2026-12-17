@@ -199,7 +199,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("queueDetails"u8))
                 {
-                    queueDetails = AcsRouterQueueDetails.DeserializeAcsRouterQueueDetails(prop.Value, options);
+                    queueDetails = options.ShouldReadThroughProxy<AcsRouterQueueDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterQueueDetails>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRouterQueueDetails.DeserializeAcsRouterQueueDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("classificationPolicyId"u8))
@@ -221,7 +221,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRouterWorkerSelector> array = new List<AcsRouterWorkerSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsRouterWorkerSelector.DeserializeAcsRouterWorkerSelector(item, options));
+                        AcsRouterWorkerSelector acsRouterWorkerSelector = options.ShouldReadThroughProxy<AcsRouterWorkerSelector>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterWorkerSelector>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRouterWorkerSelector.DeserializeAcsRouterWorkerSelector(item, options);
+                        array.Add(acsRouterWorkerSelector);
                     }
                     attachedWorkerSelectors = array;
                     continue;

@@ -123,7 +123,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeBaseReference> array = new List<KnowledgeBaseReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseReference.DeserializeKnowledgeBaseReference(item, options));
+                        KnowledgeBaseReference knowledgeBaseReference = options.ShouldReadThroughProxy<KnowledgeBaseReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseReference.DeserializeKnowledgeBaseReference(item, options);
+                        array.Add(knowledgeBaseReference);
                     }
                     value = array;
                     continue;

@@ -257,7 +257,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         continue;
                     }
-                    dialog = QnaDialog.DeserializeQnaDialog(prop.Value, options);
+                    dialog = options.ShouldReadThroughProxy<QnaDialog>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QnaDialog>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QnaDialog.DeserializeQnaDialog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("activeLearningSuggestions"u8))
@@ -269,7 +269,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<SuggestedQuestionsCluster> array = new List<SuggestedQuestionsCluster>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SuggestedQuestionsCluster.DeserializeSuggestedQuestionsCluster(item, options));
+                        SuggestedQuestionsCluster suggestedQuestionsCluster = options.ShouldReadThroughProxy<SuggestedQuestionsCluster>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<SuggestedQuestionsCluster>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : SuggestedQuestionsCluster.DeserializeSuggestedQuestionsCluster(item, options);
+                        array.Add(suggestedQuestionsCluster);
                     }
                     activeLearningSuggestions = array;
                     continue;

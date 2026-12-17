@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeConfidentialLedgerEnclaves(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConfidentialLedgerEnclaves"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConfidentialLedgerEnclaves FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConfidentialLedgerEnclaves>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<ConfidentialLedgerEnclaves>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConfidentialLedgerEnclaves(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConfidentialLedgerEnclaves>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -154,7 +166,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     Dictionary<string, EnclaveQuote> dictionary = new Dictionary<string, EnclaveQuote>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, EnclaveQuote.DeserializeEnclaveQuote(prop0.Value, options));
+                        EnclaveQuote enclaveQuote = options.ShouldReadThroughProxy<EnclaveQuote>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<EnclaveQuote>(prop0.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : EnclaveQuote.DeserializeEnclaveQuote(prop0.Value, options);
+                        dictionary.Add(prop0.Name, enclaveQuote);
                     }
                     enclaveQuotes = dictionary;
                     continue;

@@ -73,11 +73,30 @@ namespace Azure.Security.ConfidentialLedger.Models
             return RequestContent.Create(ledgerEntry, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerEntry"/> from. </param>
         public static explicit operator LedgerEntry(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeLedgerEntry(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerEntry"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LedgerEntry FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LedgerEntry>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<LedgerEntry>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLedgerEntry(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -204,7 +223,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<UserDefinedFunctionHook> array = new List<UserDefinedFunctionHook>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserDefinedFunctionHook.DeserializeUserDefinedFunctionHook(item, options));
+                        UserDefinedFunctionHook userDefinedFunctionHook = options.ShouldReadThroughProxy<UserDefinedFunctionHook>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<UserDefinedFunctionHook>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : UserDefinedFunctionHook.DeserializeUserDefinedFunctionHook(item, options);
+                        array.Add(userDefinedFunctionHook);
                     }
                     preHooks = array;
                     continue;
@@ -218,7 +238,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<UserDefinedFunctionHook> array = new List<UserDefinedFunctionHook>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserDefinedFunctionHook.DeserializeUserDefinedFunctionHook(item, options));
+                        UserDefinedFunctionHook userDefinedFunctionHook = options.ShouldReadThroughProxy<UserDefinedFunctionHook>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<UserDefinedFunctionHook>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : UserDefinedFunctionHook.DeserializeUserDefinedFunctionHook(item, options);
+                        array.Add(userDefinedFunctionHook);
                     }
                     postHooks = array;
                     continue;

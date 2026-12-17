@@ -83,6 +83,15 @@ namespace Azure.Storage.Blobs.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "QueryRequest");
+            return content;
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -160,12 +169,12 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "InputSerialization")
                 {
-                    inputSerialization = QuerySerialization.DeserializeQuerySerialization(child, options);
+                    inputSerialization = options.ShouldReadThroughProxy<QuerySerialization>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<QuerySerialization>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : QuerySerialization.DeserializeQuerySerialization(child, options);
                     continue;
                 }
                 if (localName == "OutputSerialization")
                 {
-                    outputSerialization = QuerySerialization.DeserializeQuerySerialization(child, options);
+                    outputSerialization = options.ShouldReadThroughProxy<QuerySerialization>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<QuerySerialization>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : QuerySerialization.DeserializeQuerySerialization(child, options);
                     continue;
                 }
             }

@@ -128,7 +128,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("condition"u8))
                 {
-                    condition = RouterRule.DeserializeRouterRule(prop.Value, options);
+                    condition = options.ShouldReadThroughProxy<RouterRule>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterRule>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterRule.DeserializeRouterRule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workerSelectors"u8))
@@ -136,7 +136,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterWorkerSelector> array = new List<RouterWorkerSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterWorkerSelector.DeserializeRouterWorkerSelector(item, options));
+                        RouterWorkerSelector routerWorkerSelector = options.ShouldReadThroughProxy<RouterWorkerSelector>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterWorkerSelector>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterWorkerSelector.DeserializeRouterWorkerSelector(item, options);
+                        array.Add(routerWorkerSelector);
                     }
                     workerSelectors = array;
                     continue;

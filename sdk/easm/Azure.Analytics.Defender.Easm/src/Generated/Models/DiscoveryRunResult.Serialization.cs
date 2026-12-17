@@ -251,7 +251,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     seeds = array;
                     continue;
@@ -265,7 +266,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     excludes = array;
                     continue;

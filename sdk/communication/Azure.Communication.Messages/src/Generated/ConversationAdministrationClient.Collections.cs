@@ -23,6 +23,7 @@ namespace Azure.Communication.Messages
         internal partial class GetConversationsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
             private readonly Guid? _channelId;
@@ -31,14 +32,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetConversationsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsCollectionResult(ConversationAdministrationClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsCollectionResult(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
                 _channelId = channelId;
@@ -98,6 +101,7 @@ namespace Azure.Communication.Messages
         internal partial class GetConversationsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
             private readonly Guid? _channelId;
@@ -106,14 +110,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetConversationsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsAsyncCollectionResult(ConversationAdministrationClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsAsyncCollectionResult(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
                 _channelId = channelId;
@@ -190,6 +196,7 @@ namespace Azure.Communication.Messages
         internal partial class GetConversationsCollectionResultOfT : Pageable<CommunicationConversation>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
             private readonly Guid? _channelId;
@@ -198,14 +205,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetConversationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsCollectionResultOfT(ConversationAdministrationClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsCollectionResultOfT(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
                 _channelId = channelId;
@@ -227,7 +236,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedCommunicationConversation result = (PagedCommunicationConversation)response;
+                    PagedCommunicationConversation result = PagedCommunicationConversation.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<CommunicationConversation>.FromValues((IReadOnlyList<CommunicationConversation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -260,6 +269,7 @@ namespace Azure.Communication.Messages
         internal partial class GetConversationsAsyncCollectionResultOfT : AsyncPageable<CommunicationConversation>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
             private readonly Guid? _channelId;
@@ -268,14 +278,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetConversationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="channelId"> The id of channel. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConversationsAsyncCollectionResultOfT(ConversationAdministrationClient client, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetConversationsAsyncCollectionResultOfT(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? maxPageSize, string participantId, Guid? channelId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
                 _channelId = channelId;
@@ -305,7 +317,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedCommunicationConversation result = (PagedCommunicationConversation)response;
+                    PagedCommunicationConversation result = PagedCommunicationConversation.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<CommunicationConversation>.FromValues((IReadOnlyList<CommunicationConversation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -347,6 +359,7 @@ namespace Azure.Communication.Messages
         internal partial class GetMessagesCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
@@ -355,14 +368,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetMessagesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> The conversation ID. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesCollectionResult(ConversationAdministrationClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesCollectionResult(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
@@ -422,6 +437,7 @@ namespace Azure.Communication.Messages
         internal partial class GetMessagesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
@@ -430,14 +446,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetMessagesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> The conversation ID. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesAsyncCollectionResult(ConversationAdministrationClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesAsyncCollectionResult(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
@@ -514,6 +532,7 @@ namespace Azure.Communication.Messages
         internal partial class GetMessagesCollectionResultOfT : Pageable<ConversationMessageItem>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
@@ -522,14 +541,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetMessagesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> The conversation ID. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesCollectionResultOfT(ConversationAdministrationClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesCollectionResultOfT(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
@@ -551,7 +572,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedConversationMessageItem result = (PagedConversationMessageItem)response;
+                    PagedConversationMessageItem result = PagedConversationMessageItem.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationMessageItem>.FromValues((IReadOnlyList<ConversationMessageItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -584,6 +605,7 @@ namespace Azure.Communication.Messages
         internal partial class GetMessagesAsyncCollectionResultOfT : AsyncPageable<ConversationMessageItem>
         {
             private readonly ConversationAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _conversationId;
             private readonly int? _maxPageSize;
             private readonly string _participantId;
@@ -592,14 +614,16 @@ namespace Azure.Communication.Messages
 
             /// <summary> Initializes a new instance of GetMessagesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConversationAdministrationClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="conversationId"> The conversation ID. </param>
             /// <param name="maxPageSize"> Number of objects to return per page. </param>
             /// <param name="participantId"> The participant user ID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMessagesAsyncCollectionResultOfT(ConversationAdministrationClient client, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMessagesAsyncCollectionResultOfT(ConversationAdministrationClient client, ModelReaderWriterOptions modelReaderWriterOptions, string conversationId, int? maxPageSize, string participantId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _conversationId = conversationId;
                 _maxPageSize = maxPageSize;
                 _participantId = participantId;
@@ -629,7 +653,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedConversationMessageItem result = (PagedConversationMessageItem)response;
+                    PagedConversationMessageItem result = PagedConversationMessageItem.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationMessageItem>.FromValues((IReadOnlyList<ConversationMessageItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

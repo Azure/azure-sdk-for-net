@@ -175,7 +175,8 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                     List<TelemetryExceptionDetails> array = new List<TelemetryExceptionDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TelemetryExceptionDetails.DeserializeTelemetryExceptionDetails(item, options));
+                        TelemetryExceptionDetails telemetryExceptionDetails = options.ShouldReadThroughProxy<TelemetryExceptionDetails>(AzureMonitorOpenTelemetryExporterContext.Default) ? ModelReaderWriter.Read<TelemetryExceptionDetails>(item.GetUtf8Bytes(), options, AzureMonitorOpenTelemetryExporterContext.Default) : TelemetryExceptionDetails.DeserializeTelemetryExceptionDetails(item, options);
+                        array.Add(telemetryExceptionDetails);
                     }
                     exceptions = array;
                     continue;

@@ -136,7 +136,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("json_schema"u8))
                 {
-                    jsonSchema = ResponseFormatJsonSchema.DeserializeResponseFormatJsonSchema(prop.Value, options);
+                    jsonSchema = options.ShouldReadThroughProxy<ResponseFormatJsonSchema>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ResponseFormatJsonSchema>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ResponseFormatJsonSchema.DeserializeResponseFormatJsonSchema(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

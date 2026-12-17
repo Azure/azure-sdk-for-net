@@ -62,6 +62,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeCompleteJobResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CompleteJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CompleteJobResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CompleteJobResult>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<CompleteJobResult>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCompleteJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CompleteJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

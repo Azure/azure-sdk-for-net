@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializeAnalyzeBatchOperationDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeBatchOperationDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeBatchOperationDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeBatchOperationDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeBatchOperationDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeBatchOperationDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeBatchOperationDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -199,7 +211,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    error = DocumentIntelligenceError.DeserializeDocumentIntelligenceError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<DocumentIntelligenceError>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceError>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceError.DeserializeDocumentIntelligenceError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
@@ -208,7 +220,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    result = AnalyzeBatchResult.DeserializeAnalyzeBatchResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<AnalyzeBatchResult>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<AnalyzeBatchResult>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : AnalyzeBatchResult.DeserializeAnalyzeBatchResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

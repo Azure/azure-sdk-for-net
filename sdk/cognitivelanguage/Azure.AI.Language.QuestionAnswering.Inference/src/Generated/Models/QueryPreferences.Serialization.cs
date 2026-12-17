@@ -145,7 +145,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    matchingPolicy = MatchingPolicy.DeserializeMatchingPolicy(prop.Value, options);
+                    matchingPolicy = options.ShouldReadThroughProxy<MatchingPolicy>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<MatchingPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : MatchingPolicy.DeserializeMatchingPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

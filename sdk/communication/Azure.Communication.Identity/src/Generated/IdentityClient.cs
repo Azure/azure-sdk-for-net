@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using Azure.Core.Pipeline;
 
@@ -14,6 +15,7 @@ namespace Azure.Communication.Identity
     internal partial class IdentityClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
         private IdentityOperations _cachedIdentityOperations;
         private TeamsUserOperations _cachedTeamsUserOperations;
@@ -49,6 +51,7 @@ namespace Azure.Communication.Identity
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -69,19 +72,19 @@ namespace Azure.Communication.Identity
         /// <summary> Initializes a new instance of IdentityOperations. </summary>
         public virtual IdentityOperations GetIdentityOperationsClient()
         {
-            return Volatile.Read(ref _cachedIdentityOperations) ?? Interlocked.CompareExchange(ref _cachedIdentityOperations, new IdentityOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedIdentityOperations;
+            return Volatile.Read(ref _cachedIdentityOperations) ?? Interlocked.CompareExchange(ref _cachedIdentityOperations, new IdentityOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedIdentityOperations;
         }
 
         /// <summary> Initializes a new instance of TeamsUserOperations. </summary>
         public virtual TeamsUserOperations GetTeamsUserOperationsClient()
         {
-            return Volatile.Read(ref _cachedTeamsUserOperations) ?? Interlocked.CompareExchange(ref _cachedTeamsUserOperations, new TeamsUserOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTeamsUserOperations;
+            return Volatile.Read(ref _cachedTeamsUserOperations) ?? Interlocked.CompareExchange(ref _cachedTeamsUserOperations, new TeamsUserOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedTeamsUserOperations;
         }
 
         /// <summary> Initializes a new instance of TeamsExtensionOperations. </summary>
         public virtual TeamsExtensionOperations GetTeamsExtensionOperationsClient()
         {
-            return Volatile.Read(ref _cachedTeamsExtensionOperations) ?? Interlocked.CompareExchange(ref _cachedTeamsExtensionOperations, new TeamsExtensionOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTeamsExtensionOperations;
+            return Volatile.Read(ref _cachedTeamsExtensionOperations) ?? Interlocked.CompareExchange(ref _cachedTeamsExtensionOperations, new TeamsExtensionOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint, _apiVersion), null) ?? _cachedTeamsExtensionOperations;
         }
     }
 }

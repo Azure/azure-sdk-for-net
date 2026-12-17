@@ -23,16 +23,19 @@ namespace Azure.Template
         internal partial class GetWidgetsCollectionResult : Pageable<BinaryData>
         {
             private readonly AzureWidgets _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetWidgetsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AzureWidgets client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWidgetsCollectionResult(AzureWidgets client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWidgetsCollectionResult(AzureWidgets client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -89,16 +92,19 @@ namespace Azure.Template
         internal partial class GetWidgetsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly AzureWidgets _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetWidgetsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AzureWidgets client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWidgetsAsyncCollectionResult(AzureWidgets client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWidgetsAsyncCollectionResult(AzureWidgets client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -172,16 +178,19 @@ namespace Azure.Template
         internal partial class GetWidgetsCollectionResultOfT : Pageable<WidgetSuite>
         {
             private readonly AzureWidgets _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetWidgetsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AzureWidgets client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWidgetsCollectionResultOfT(AzureWidgets client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWidgetsCollectionResultOfT(AzureWidgets client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -200,7 +209,7 @@ namespace Azure.Template
                     {
                         yield break;
                     }
-                    PagedWidgetSuite result = (PagedWidgetSuite)response;
+                    PagedWidgetSuite result = PagedWidgetSuite.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WidgetSuite>.FromValues((IReadOnlyList<WidgetSuite>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -233,16 +242,19 @@ namespace Azure.Template
         internal partial class GetWidgetsAsyncCollectionResultOfT : AsyncPageable<WidgetSuite>
         {
             private readonly AzureWidgets _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetWidgetsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AzureWidgets client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWidgetsAsyncCollectionResultOfT(AzureWidgets client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetWidgetsAsyncCollectionResultOfT(AzureWidgets client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -269,7 +281,7 @@ namespace Azure.Template
                     {
                         yield break;
                     }
-                    PagedWidgetSuite result = (PagedWidgetSuite)response;
+                    PagedWidgetSuite result = PagedWidgetSuite.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<WidgetSuite>.FromValues((IReadOnlyList<WidgetSuite>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

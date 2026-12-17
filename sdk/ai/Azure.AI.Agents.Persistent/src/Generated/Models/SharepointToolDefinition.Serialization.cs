@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("sharepoint_grounding"u8))
                 {
-                    sharepointGrounding = SharepointGroundingToolParameters.DeserializeSharepointGroundingToolParameters(prop.Value, options);
+                    sharepointGrounding = options.ShouldReadThroughProxy<SharepointGroundingToolParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<SharepointGroundingToolParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : SharepointGroundingToolParameters.DeserializeSharepointGroundingToolParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

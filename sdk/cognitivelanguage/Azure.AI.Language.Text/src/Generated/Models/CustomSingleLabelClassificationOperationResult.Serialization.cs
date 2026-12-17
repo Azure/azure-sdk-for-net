@@ -138,7 +138,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("results"u8))
                 {
-                    results = CustomLabelClassificationResult.DeserializeCustomLabelClassificationResult(prop.Value, options);
+                    results = options.ShouldReadThroughProxy<CustomLabelClassificationResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<CustomLabelClassificationResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : CustomLabelClassificationResult.DeserializeCustomLabelClassificationResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

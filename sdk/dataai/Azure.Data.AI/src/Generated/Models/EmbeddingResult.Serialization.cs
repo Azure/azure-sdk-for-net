@@ -68,6 +68,18 @@ namespace Azure.Data.AI
             return DeserializeEmbeddingResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EmbeddingResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EmbeddingResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<EmbeddingResult>(AzureDataAIContext.Default))
+            {
+                return ModelReaderWriter.Read<EmbeddingResult>(response.Content, options, AzureDataAIContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEmbeddingResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<EmbeddingResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -180,14 +192,15 @@ namespace Azure.Data.AI
                     List<EmbeddingItem> array = new List<EmbeddingItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmbeddingItem.DeserializeEmbeddingItem(item, options));
+                        EmbeddingItem embeddingItem = options.ShouldReadThroughProxy<EmbeddingItem>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<EmbeddingItem>(item.GetUtf8Bytes(), options, AzureDataAIContext.Default) : EmbeddingItem.DeserializeEmbeddingItem(item, options);
+                        array.Add(embeddingItem);
                     }
                     data = array;
                     continue;
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    usage = EmbeddingUsage.DeserializeEmbeddingUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<EmbeddingUsage>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<EmbeddingUsage>(prop.Value.GetUtf8Bytes(), options, AzureDataAIContext.Default) : EmbeddingUsage.DeserializeEmbeddingUsage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warnings"u8))
@@ -199,7 +212,8 @@ namespace Azure.Data.AI
                     List<EmbeddingWarning> array = new List<EmbeddingWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmbeddingWarning.DeserializeEmbeddingWarning(item, options));
+                        EmbeddingWarning embeddingWarning = options.ShouldReadThroughProxy<EmbeddingWarning>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<EmbeddingWarning>(item.GetUtf8Bytes(), options, AzureDataAIContext.Default) : EmbeddingWarning.DeserializeEmbeddingWarning(item, options);
+                        array.Add(embeddingWarning);
                     }
                     warnings = array;
                     continue;
@@ -210,7 +224,7 @@ namespace Azure.Data.AI
                     {
                         continue;
                     }
-                    output = EmbeddingOutput.DeserializeEmbeddingOutput(prop.Value, options);
+                    output = options.ShouldReadThroughProxy<EmbeddingOutput>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<EmbeddingOutput>(prop.Value.GetUtf8Bytes(), options, AzureDataAIContext.Default) : EmbeddingOutput.DeserializeEmbeddingOutput(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

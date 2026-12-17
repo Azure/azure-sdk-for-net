@@ -64,6 +64,18 @@ namespace Azure.Search.Documents.Models
             return DeserializeGraphQueryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GraphQueryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static GraphQueryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<GraphQueryResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<GraphQueryResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeGraphQueryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<GraphQueryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -187,7 +199,8 @@ namespace Azure.Search.Documents.Models
                     List<GraphQueryRow> array = new List<GraphQueryRow>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GraphQueryRow.DeserializeGraphQueryRow(item, options));
+                        GraphQueryRow graphQueryRow = options.ShouldReadThroughProxy<GraphQueryRow>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryRow>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryRow.DeserializeGraphQueryRow(item, options);
+                        array.Add(graphQueryRow);
                     }
                     value = array;
                     continue;
@@ -198,7 +211,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    statistics = GraphQueryStatistics.DeserializeGraphQueryStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<GraphQueryStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryStatistics.DeserializeGraphQueryStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("@search.graphDiagnostics"u8))
@@ -210,7 +223,8 @@ namespace Azure.Search.Documents.Models
                     List<GraphQueryDiagnostic> array = new List<GraphQueryDiagnostic>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GraphQueryDiagnostic.DeserializeGraphQueryDiagnostic(item, options));
+                        GraphQueryDiagnostic graphQueryDiagnostic = options.ShouldReadThroughProxy<GraphQueryDiagnostic>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryDiagnostic>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryDiagnostic.DeserializeGraphQueryDiagnostic(item, options);
+                        array.Add(graphQueryDiagnostic);
                     }
                     diagnostics = array;
                     continue;
@@ -221,7 +235,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    explain = GraphQueryExplain.DeserializeGraphQueryExplain(prop.Value, options);
+                    explain = options.ShouldReadThroughProxy<GraphQueryExplain>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryExplain>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryExplain.DeserializeGraphQueryExplain(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("@search.graphProvenanceDocuments"u8))
@@ -230,7 +244,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    provenanceDocuments = GraphQueryProvenanceDocuments.DeserializeGraphQueryProvenanceDocuments(prop.Value, options);
+                    provenanceDocuments = options.ShouldReadThroughProxy<GraphQueryProvenanceDocuments>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryProvenanceDocuments>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryProvenanceDocuments.DeserializeGraphQueryProvenanceDocuments(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

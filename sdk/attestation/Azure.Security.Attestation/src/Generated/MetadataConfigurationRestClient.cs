@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Security.Attestation
     internal partial class MetadataConfigurationRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of MetadataConfigurationRestClient for mocking. </summary>
@@ -27,13 +29,15 @@ namespace Azure.Security.Attestation
         /// <summary> Initializes a new instance of MetadataConfigurationRestClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal MetadataConfigurationRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal MetadataConfigurationRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -108,7 +112,7 @@ namespace Azure.Security.Attestation
         internal virtual Response<AttestationOpenIdMetadata> Get(CancellationToken cancellationToken = default)
         {
             Response result = Get(cancellationToken.ToRequestContext());
-            return Response.FromValue((AttestationOpenIdMetadata)result, result);
+            return Response.FromValue(AttestationOpenIdMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -120,7 +124,7 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<AttestationOpenIdMetadata>> GetAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AttestationOpenIdMetadata)result, result);
+            return Response.FromValue(AttestationOpenIdMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

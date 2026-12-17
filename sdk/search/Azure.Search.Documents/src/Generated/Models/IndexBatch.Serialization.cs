@@ -71,6 +71,13 @@ namespace Azure.Search.Documents.Models
             return RequestContent.Create(indexBatch, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<IndexBatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +154,8 @@ namespace Azure.Search.Documents.Models
                     List<IndexAction> array = new List<IndexAction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IndexAction.DeserializeIndexAction(item, options));
+                        IndexAction indexAction = options.ShouldReadThroughProxy<IndexAction>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexAction>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexAction.DeserializeIndexAction(item, options);
+                        array.Add(indexAction);
                     }
                     actions = array;
                     continue;

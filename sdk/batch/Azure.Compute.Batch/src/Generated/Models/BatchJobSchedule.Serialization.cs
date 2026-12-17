@@ -75,11 +75,30 @@ namespace Azure.Compute.Batch
             return RequestContent.Create(batchJobSchedule, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchJobSchedule"/> from. </param>
         public static explicit operator BatchJobSchedule(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeBatchJobSchedule(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchJobSchedule"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchJobSchedule FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchJobSchedule>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchJobSchedule>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchJobSchedule(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -301,17 +320,17 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    schedule = BatchJobScheduleConfiguration.DeserializeBatchJobScheduleConfiguration(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<BatchJobScheduleConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobScheduleConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobScheduleConfiguration.DeserializeBatchJobScheduleConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobSpecification"u8))
                 {
-                    jobSpecification = BatchJobSpecification.DeserializeBatchJobSpecification(prop.Value, options);
+                    jobSpecification = options.ShouldReadThroughProxy<BatchJobSpecification>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobSpecification>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobSpecification.DeserializeBatchJobSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("executionInfo"u8))
                 {
-                    executionInfo = BatchJobScheduleExecutionInfo.DeserializeBatchJobScheduleExecutionInfo(prop.Value, options);
+                    executionInfo = options.ShouldReadThroughProxy<BatchJobScheduleExecutionInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobScheduleExecutionInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobScheduleExecutionInfo.DeserializeBatchJobScheduleExecutionInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))
@@ -323,7 +342,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;
@@ -334,7 +354,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobScheduleStatistics = BatchJobScheduleStatistics.DeserializeBatchJobScheduleStatistics(prop.Value, options);
+                    jobScheduleStatistics = options.ShouldReadThroughProxy<BatchJobScheduleStatistics>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobScheduleStatistics>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobScheduleStatistics.DeserializeBatchJobScheduleStatistics(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

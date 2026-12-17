@@ -159,22 +159,22 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "DelimitedTextConfiguration")
                 {
-                    delimitedTextConfiguration = DelimitedTextConfigurationInternal.DeserializeDelimitedTextConfigurationInternal(child, options);
+                    delimitedTextConfiguration = options.ShouldReadThroughProxy<DelimitedTextConfigurationInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<DelimitedTextConfigurationInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : DelimitedTextConfigurationInternal.DeserializeDelimitedTextConfigurationInternal(child, options);
                     continue;
                 }
                 if (localName == "JsonTextConfiguration")
                 {
-                    jsonTextConfiguration = JsonTextConfigurationInternal.DeserializeJsonTextConfigurationInternal(child, options);
+                    jsonTextConfiguration = options.ShouldReadThroughProxy<JsonTextConfigurationInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<JsonTextConfigurationInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : JsonTextConfigurationInternal.DeserializeJsonTextConfigurationInternal(child, options);
                     continue;
                 }
                 if (localName == "ArrowConfiguration")
                 {
-                    arrowConfiguration = ArrowTextConfigurationInternal.DeserializeArrowTextConfigurationInternal(child, options);
+                    arrowConfiguration = options.ShouldReadThroughProxy<ArrowTextConfigurationInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<ArrowTextConfigurationInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : ArrowTextConfigurationInternal.DeserializeArrowTextConfigurationInternal(child, options);
                     continue;
                 }
                 if (localName == "ParquetTextConfiguration")
                 {
-                    parquetTextConfiguration = ParquetConfiguration.DeserializeParquetConfiguration(child, options);
+                    parquetTextConfiguration = options.ShouldReadThroughProxy<ParquetConfiguration>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<ParquetConfiguration>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : ParquetConfiguration.DeserializeParquetConfiguration(child, options);
                     continue;
                 }
             }

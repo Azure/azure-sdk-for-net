@@ -23,6 +23,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetAssetResourcesCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -36,6 +37,7 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetAssetResourcesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
@@ -46,9 +48,10 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -114,6 +117,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetAssetResourcesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -127,6 +131,7 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetAssetResourcesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
@@ -137,9 +142,10 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesAsyncCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -222,6 +228,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetAssetResourcesCollectionResultOfT : Pageable<AssetResource>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -235,6 +242,7 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetAssetResourcesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
@@ -245,9 +253,10 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -274,7 +283,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedAssetResource result = (PagedAssetResource)response;
+                    PagedAssetResource result = PagedAssetResource.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<AssetResource>.FromValues((IReadOnlyList<AssetResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -308,6 +317,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetAssetResourcesAsyncCollectionResultOfT : AsyncPageable<AssetResource>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -321,6 +331,7 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetAssetResourcesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
@@ -331,9 +342,10 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesAsyncCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -368,7 +380,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedAssetResource result = (PagedAssetResource)response;
+                    PagedAssetResource result = PagedAssetResource.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<AssetResource>.FromValues((IReadOnlyList<AssetResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -411,6 +423,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDeltaDetailsCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContent _content;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -419,14 +432,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDeltaDetailsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="content"> The content to send as the body of the request. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsCollectionResult(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _content = content;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -487,6 +502,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDeltaDetailsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContent _content;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -495,14 +511,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDeltaDetailsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="content"> The content to send as the body of the request. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsAsyncCollectionResult(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _content = content;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -580,6 +598,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDeltaDetailsCollectionResultOfT : Pageable<DeltaResult>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContent _content;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -588,14 +607,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDeltaDetailsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="content"> The content to send as the body of the request. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsCollectionResultOfT(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _content = content;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -617,7 +638,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    DeltaPageResult result = (DeltaPageResult)response;
+                    DeltaPageResult result = DeltaPageResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DeltaResult>.FromValues((IReadOnlyList<DeltaResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -651,6 +672,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDeltaDetailsAsyncCollectionResultOfT : AsyncPageable<DeltaResult>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContent _content;
             private readonly int? _skip;
             private readonly int? _maxpagesize;
@@ -659,14 +681,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDeltaDetailsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="content"> The content to send as the body of the request. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsAsyncCollectionResultOfT(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _content = content;
                 _skip = skip;
                 _maxpagesize = maxpagesize;
@@ -696,7 +720,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    DeltaPageResult result = (DeltaPageResult)response;
+                    DeltaPageResult result = DeltaPageResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DeltaResult>.FromValues((IReadOnlyList<DeltaResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -739,6 +763,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDataConnectionsCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -746,13 +771,15 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDataConnectionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsCollectionResult(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -812,6 +839,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDataConnectionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -819,13 +847,15 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDataConnectionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsAsyncCollectionResult(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -902,6 +932,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDataConnectionsCollectionResultOfT : Pageable<DataConnection>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -909,13 +940,15 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDataConnectionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsCollectionResultOfT(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -936,7 +969,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDataConnection result = (PagedDataConnection)response;
+                    PagedDataConnection result = PagedDataConnection.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DataConnection>.FromValues((IReadOnlyList<DataConnection>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -970,6 +1003,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDataConnectionsAsyncCollectionResultOfT : AsyncPageable<DataConnection>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -977,13 +1011,15 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDataConnectionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsAsyncCollectionResultOfT(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -1012,7 +1048,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDataConnection result = (PagedDataConnection)response;
+                    PagedDataConnection result = PagedDataConnection.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DataConnection>.FromValues((IReadOnlyList<DataConnection>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1055,6 +1091,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1063,14 +1100,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1131,6 +1170,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1139,14 +1179,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1224,6 +1266,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupsCollectionResultOfT : Pageable<DiscoveryGroup>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1232,14 +1275,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1261,7 +1306,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoveryGroup result = (PagedDiscoveryGroup)response;
+                    PagedDiscoveryGroup result = PagedDiscoveryGroup.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryGroup>.FromValues((IReadOnlyList<DiscoveryGroup>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1295,6 +1340,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupsAsyncCollectionResultOfT : AsyncPageable<DiscoveryGroup>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1303,14 +1349,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1340,7 +1388,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoveryGroup result = (PagedDiscoveryGroup)response;
+                    PagedDiscoveryGroup result = PagedDiscoveryGroup.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryGroup>.FromValues((IReadOnlyList<DiscoveryGroup>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1383,6 +1431,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupRunsCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _filter;
             private readonly int? _skip;
@@ -1392,15 +1441,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupRunsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="groupName"> The unique identifier for the discovery group. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsCollectionResult(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _groupName = groupName;
                 _filter = filter;
                 _skip = skip;
@@ -1463,6 +1514,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupRunsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _filter;
             private readonly int? _skip;
@@ -1472,15 +1524,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupRunsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="groupName"> The unique identifier for the discovery group. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsAsyncCollectionResult(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _groupName = groupName;
                 _filter = filter;
                 _skip = skip;
@@ -1560,6 +1614,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupRunsCollectionResultOfT : Pageable<DiscoveryRunResult>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _filter;
             private readonly int? _skip;
@@ -1569,15 +1624,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupRunsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="groupName"> The unique identifier for the discovery group. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsCollectionResultOfT(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _groupName = groupName;
                 _filter = filter;
                 _skip = skip;
@@ -1600,7 +1657,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    DiscoveryRunPageResult result = (DiscoveryRunPageResult)response;
+                    DiscoveryRunPageResult result = DiscoveryRunPageResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DiscoveryRunResult>.FromValues((IReadOnlyList<DiscoveryRunResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1635,6 +1692,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryGroupRunsAsyncCollectionResultOfT : AsyncPageable<DiscoveryRunResult>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _filter;
             private readonly int? _skip;
@@ -1644,15 +1702,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryGroupRunsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="groupName"> The unique identifier for the discovery group. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsAsyncCollectionResultOfT(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _groupName = groupName;
                 _filter = filter;
                 _skip = skip;
@@ -1683,7 +1743,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    DiscoveryRunPageResult result = (DiscoveryRunPageResult)response;
+                    DiscoveryRunPageResult result = DiscoveryRunPageResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<DiscoveryRunResult>.FromValues((IReadOnlyList<DiscoveryRunResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1727,6 +1787,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryTemplatesCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1735,14 +1796,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryTemplatesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1803,6 +1866,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryTemplatesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1811,14 +1875,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryTemplatesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1896,6 +1962,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryTemplatesCollectionResultOfT : Pageable<DiscoveryTemplate>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1904,14 +1971,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryTemplatesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1933,7 +2002,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoveryTemplate result = (PagedDiscoveryTemplate)response;
+                    PagedDiscoveryTemplate result = PagedDiscoveryTemplate.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTemplate>.FromValues((IReadOnlyList<DiscoveryTemplate>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1967,6 +2036,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetDiscoveryTemplatesAsyncCollectionResultOfT : AsyncPageable<DiscoveryTemplate>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1975,14 +2045,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetDiscoveryTemplatesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -2012,7 +2084,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedDiscoveryTemplate result = (PagedDiscoveryTemplate)response;
+                    PagedDiscoveryTemplate result = PagedDiscoveryTemplate.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTemplate>.FromValues((IReadOnlyList<DiscoveryTemplate>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2055,6 +2127,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetSavedFiltersCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -2063,14 +2136,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetSavedFiltersCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -2131,6 +2206,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetSavedFiltersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -2139,14 +2215,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetSavedFiltersAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -2224,6 +2302,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetSavedFiltersCollectionResultOfT : Pageable<SavedFilter>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -2232,14 +2311,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetSavedFiltersCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -2261,7 +2342,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedSavedFilter result = (PagedSavedFilter)response;
+                    PagedSavedFilter result = PagedSavedFilter.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<SavedFilter>.FromValues((IReadOnlyList<SavedFilter>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2295,6 +2376,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetSavedFiltersAsyncCollectionResultOfT : AsyncPageable<SavedFilter>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -2303,14 +2385,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetSavedFiltersAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -2340,7 +2424,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedSavedFilter result = (PagedSavedFilter)response;
+                    PagedSavedFilter result = PagedSavedFilter.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<SavedFilter>.FromValues((IReadOnlyList<SavedFilter>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2383,6 +2467,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetTasksCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -2392,15 +2477,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetTasksCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -2462,6 +2549,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetTasksAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -2471,15 +2559,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetTasksAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -2558,6 +2648,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetTasksCollectionResultOfT : Pageable<TaskResource>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -2567,15 +2658,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetTasksCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -2598,7 +2691,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedTaskResource result = (PagedTaskResource)response;
+                    PagedTaskResource result = PagedTaskResource.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TaskResource>.FromValues((IReadOnlyList<TaskResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2632,6 +2725,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetTasksAsyncCollectionResultOfT : AsyncPageable<TaskResource>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly string _orderby;
             private readonly int? _skip;
@@ -2641,15 +2735,17 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetTasksAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="orderby"> A list of expressions that specify the order of the returned resources. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _orderby = @orderby;
                 _skip = skip;
@@ -2680,7 +2776,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedTaskResource result = (PagedTaskResource)response;
+                    PagedTaskResource result = PagedTaskResource.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TaskResource>.FromValues((IReadOnlyList<TaskResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2723,16 +2819,19 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetCisaCvesCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCisaCvesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesCollectionResult(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2789,16 +2888,19 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetCisaCvesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCisaCvesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesAsyncCollectionResult(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2872,16 +2974,19 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetCisaCvesCollectionResultOfT : Pageable<CisaCveResult>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCisaCvesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesCollectionResultOfT(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2900,7 +3005,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedCisaCveResult result = (PagedCisaCveResult)response;
+                    PagedCisaCveResult result = PagedCisaCveResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<CisaCveResult>.FromValues((IReadOnlyList<CisaCveResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2933,16 +3038,19 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetCisaCvesAsyncCollectionResultOfT : AsyncPageable<CisaCveResult>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetCisaCvesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesAsyncCollectionResultOfT(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2969,7 +3077,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedCisaCveResult result = (PagedCisaCveResult)response;
+                    PagedCisaCveResult result = PagedCisaCveResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<CisaCveResult>.FromValues((IReadOnlyList<CisaCveResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3011,6 +3119,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetPoliciesCollectionResult : Pageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -3019,14 +3128,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetPoliciesCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -3087,6 +3198,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetPoliciesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -3095,14 +3207,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetPoliciesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesAsyncCollectionResult(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -3180,6 +3294,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetPoliciesCollectionResultOfT : Pageable<EasmPolicy>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -3188,14 +3303,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetPoliciesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -3217,7 +3334,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedEasmPolicy result = (PagedEasmPolicy)response;
+                    PagedEasmPolicy result = PagedEasmPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<EasmPolicy>.FromValues((IReadOnlyList<EasmPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3251,6 +3368,7 @@ namespace Azure.Analytics.Defender.Easm
         internal partial class GetPoliciesAsyncCollectionResultOfT : AsyncPageable<EasmPolicy>
         {
             private readonly EasmClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -3259,14 +3377,16 @@ namespace Azure.Analytics.Defender.Easm
 
             /// <summary> Initializes a new instance of GetPoliciesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EasmClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="skip"> The number of result items to skip. </param>
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesAsyncCollectionResultOfT(EasmClient client, ModelReaderWriterOptions modelReaderWriterOptions, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _filter = filter;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -3296,7 +3416,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         yield break;
                     }
-                    PagedEasmPolicy result = (PagedEasmPolicy)response;
+                    PagedEasmPolicy result = PagedEasmPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<EasmPolicy>.FromValues((IReadOnlyList<EasmPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

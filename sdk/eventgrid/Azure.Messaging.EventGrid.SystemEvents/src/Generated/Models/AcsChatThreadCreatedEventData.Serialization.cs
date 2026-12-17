@@ -196,7 +196,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("createdByCommunicationIdentifier"u8))
                 {
-                    createdByCommunicationIdentifier = CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
+                    createdByCommunicationIdentifier = options.ShouldReadThroughProxy<CommunicationIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -242,7 +242,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsChatThreadParticipantProperties> array = new List<AcsChatThreadParticipantProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsChatThreadParticipantProperties.DeserializeAcsChatThreadParticipantProperties(item, options));
+                        AcsChatThreadParticipantProperties acsChatThreadParticipantProperties = options.ShouldReadThroughProxy<AcsChatThreadParticipantProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsChatThreadParticipantProperties>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsChatThreadParticipantProperties.DeserializeAcsChatThreadParticipantProperties(item, options);
+                        array.Add(acsChatThreadParticipantProperties);
                     }
                     participants = array;
                     continue;
@@ -253,7 +254,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    retentionPolicy = AcsChatRetentionPolicy.DeserializeAcsChatRetentionPolicy(prop.Value, options);
+                    retentionPolicy = options.ShouldReadThroughProxy<AcsChatRetentionPolicy>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsChatRetentionPolicy>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsChatRetentionPolicy.DeserializeAcsChatRetentionPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

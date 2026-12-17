@@ -63,6 +63,18 @@ namespace Azure.Data.AI
             return DeserializeSemanticRerankingResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SemanticRerankingResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SemanticRerankingResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SemanticRerankingResult>(AzureDataAIContext.Default))
+            {
+                return ModelReaderWriter.Read<SemanticRerankingResult>(response.Content, options, AzureDataAIContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSemanticRerankingResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SemanticRerankingResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Data.AI
                     List<SemanticRerankingScore> array = new List<SemanticRerankingScore>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SemanticRerankingScore.DeserializeSemanticRerankingScore(item, options));
+                        SemanticRerankingScore semanticRerankingScore = options.ShouldReadThroughProxy<SemanticRerankingScore>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<SemanticRerankingScore>(item.GetUtf8Bytes(), options, AzureDataAIContext.Default) : SemanticRerankingScore.DeserializeSemanticRerankingScore(item, options);
+                        array.Add(semanticRerankingScore);
                     }
                     scores = array;
                     continue;
@@ -163,7 +176,7 @@ namespace Azure.Data.AI
                     {
                         continue;
                     }
-                    metadata = SemanticRerankingMetadata.DeserializeSemanticRerankingMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<SemanticRerankingMetadata>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<SemanticRerankingMetadata>(prop.Value.GetUtf8Bytes(), options, AzureDataAIContext.Default) : SemanticRerankingMetadata.DeserializeSemanticRerankingMetadata(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

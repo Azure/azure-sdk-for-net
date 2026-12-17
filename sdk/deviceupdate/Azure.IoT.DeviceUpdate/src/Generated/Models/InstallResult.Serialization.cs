@@ -170,7 +170,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<StepResult> array = new List<StepResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StepResult.DeserializeStepResult(item, options));
+                        StepResult stepResult = options.ShouldReadThroughProxy<StepResult>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<StepResult>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : StepResult.DeserializeStepResult(item, options);
+                        array.Add(stepResult);
                     }
                     stepResults = array;
                     continue;

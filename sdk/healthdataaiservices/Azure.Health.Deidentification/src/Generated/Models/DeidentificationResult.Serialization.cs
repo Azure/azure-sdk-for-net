@@ -63,6 +63,18 @@ namespace Azure.Health.Deidentification
             return DeserializeDeidentificationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeidentificationResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeidentificationResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeidentificationResult>(AzureHealthDeidentificationContext.Default))
+            {
+                return ModelReaderWriter.Read<DeidentificationResult>(response.Content, options, AzureHealthDeidentificationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeidentificationResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeidentificationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,7 +161,7 @@ namespace Azure.Health.Deidentification
                     {
                         continue;
                     }
-                    taggerResult = PhiTaggerResult.DeserializePhiTaggerResult(prop.Value, options);
+                    taggerResult = options.ShouldReadThroughProxy<PhiTaggerResult>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<PhiTaggerResult>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : PhiTaggerResult.DeserializePhiTaggerResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

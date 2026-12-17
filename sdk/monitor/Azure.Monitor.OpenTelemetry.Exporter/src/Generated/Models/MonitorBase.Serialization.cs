@@ -141,7 +141,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                     {
                         continue;
                     }
-                    baseData = MonitorDomain.DeserializeMonitorDomain(prop.Value, options);
+                    baseData = options.ShouldReadThroughProxy<MonitorDomain>(AzureMonitorOpenTelemetryExporterContext.Default) ? ModelReaderWriter.Read<MonitorDomain>(prop.Value.GetUtf8Bytes(), options, AzureMonitorOpenTelemetryExporterContext.Default) : MonitorDomain.DeserializeMonitorDomain(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

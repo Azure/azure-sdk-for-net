@@ -150,12 +150,12 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("entitiesResult"u8))
                 {
-                    entitiesResult = AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult.DeserializeAnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult(prop.Value, options);
+                    entitiesResult = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult.DeserializeAnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("intentsResult"u8))
                 {
-                    intentsResult = AnalyzeConversationAuthoringUtteranceIntentsEvaluationResult.DeserializeAnalyzeConversationAuthoringUtteranceIntentsEvaluationResult(prop.Value, options);
+                    intentsResult = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringUtteranceIntentsEvaluationResult>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringUtteranceIntentsEvaluationResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringUtteranceIntentsEvaluationResult.DeserializeAnalyzeConversationAuthoringUtteranceIntentsEvaluationResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

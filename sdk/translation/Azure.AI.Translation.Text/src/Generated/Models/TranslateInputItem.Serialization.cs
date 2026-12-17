@@ -181,7 +181,8 @@ namespace Azure.AI.Translation.Text
                     List<TranslationTarget> array = new List<TranslationTarget>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslationTarget.DeserializeTranslationTarget(item, options));
+                        TranslationTarget translationTarget = options.ShouldReadThroughProxy<TranslationTarget>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<TranslationTarget>(item.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : TranslationTarget.DeserializeTranslationTarget(item, options);
+                        array.Add(translationTarget);
                     }
                     translationTargets = array;
                     continue;

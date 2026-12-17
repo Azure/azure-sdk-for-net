@@ -130,7 +130,8 @@ namespace Azure.AI.Language.Text
                     List<DateValue> array = new List<DateValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DateValue.DeserializeDateValue(item, options));
+                        DateValue dateValue = options.ShouldReadThroughProxy<DateValue>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DateValue>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DateValue.DeserializeDateValue(item, options);
+                        array.Add(dateValue);
                     }
                     dates = array;
                     continue;

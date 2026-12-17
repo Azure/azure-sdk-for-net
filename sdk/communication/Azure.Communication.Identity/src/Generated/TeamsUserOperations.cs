@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Communication.Identity
     internal partial class TeamsUserOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of TeamsUserOperations for mocking. </summary>
@@ -27,13 +29,15 @@ namespace Azure.Communication.Identity
         /// <summary> Initializes a new instance of TeamsUserOperations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal TeamsUserOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal TeamsUserOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _apiVersion = apiVersion;
         }
 
@@ -105,8 +109,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationIdentityAccessToken> ExchangeTeamsUserAccessToken(TeamsUserExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = ExchangeTeamsUserAccessToken(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = ExchangeTeamsUserAccessToken(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CommunicationIdentityAccessToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Exchange an Entra ID access token of a Teams user for a new Communication Identity access token with a matching expiration time. </summary>
@@ -115,8 +119,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationIdentityAccessToken>> ExchangeTeamsUserAccessTokenAsync(TeamsUserExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await ExchangeTeamsUserAccessTokenAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = await ExchangeTeamsUserAccessTokenAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CommunicationIdentityAccessToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

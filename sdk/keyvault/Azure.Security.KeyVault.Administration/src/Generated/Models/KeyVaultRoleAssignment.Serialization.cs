@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Administration
             return DeserializeKeyVaultRoleAssignment(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KeyVaultRoleAssignment"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KeyVaultRoleAssignment FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KeyVaultRoleAssignment>(AzureSecurityKeyVaultAdministrationContext.Default))
+            {
+                return ModelReaderWriter.Read<KeyVaultRoleAssignment>(response.Content, options, AzureSecurityKeyVaultAdministrationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKeyVaultRoleAssignment(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KeyVaultRoleAssignment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -171,7 +183,7 @@ namespace Azure.Security.KeyVault.Administration
                     {
                         continue;
                     }
-                    properties = KeyVaultRoleAssignmentProperties.DeserializeKeyVaultRoleAssignmentProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<KeyVaultRoleAssignmentProperties>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<KeyVaultRoleAssignmentProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : KeyVaultRoleAssignmentProperties.DeserializeKeyVaultRoleAssignmentProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -143,7 +143,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MessageTextAnnotation> array = new List<MessageTextAnnotation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageTextAnnotation.DeserializeMessageTextAnnotation(item, options));
+                        MessageTextAnnotation messageTextAnnotation = options.ShouldReadThroughProxy<MessageTextAnnotation>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageTextAnnotation>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageTextAnnotation.DeserializeMessageTextAnnotation(item, options);
+                        array.Add(messageTextAnnotation);
                     }
                     annotations = array;
                     continue;

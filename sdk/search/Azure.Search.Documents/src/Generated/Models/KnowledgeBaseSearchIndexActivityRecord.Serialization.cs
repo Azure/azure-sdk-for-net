@@ -196,7 +196,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -233,7 +233,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    imageServing = ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
+                    imageServing = options.ShouldReadThroughProxy<ImageServingStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ImageServingStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("searchIndexArguments"u8))
@@ -242,7 +242,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    searchIndexArguments = KnowledgeBaseSearchIndexActivityArguments.DeserializeKnowledgeBaseSearchIndexActivityArguments(prop.Value, options);
+                    searchIndexArguments = options.ShouldReadThroughProxy<KnowledgeBaseSearchIndexActivityArguments>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseSearchIndexActivityArguments>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseSearchIndexActivityArguments.DeserializeKnowledgeBaseSearchIndexActivityArguments(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("queryHintProcessing"u8))
@@ -251,7 +251,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    queryHintProcessing = KnowledgeBaseQueryHintProcessing.DeserializeKnowledgeBaseQueryHintProcessing(prop.Value, options);
+                    queryHintProcessing = options.ShouldReadThroughProxy<KnowledgeBaseQueryHintProcessing>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseQueryHintProcessing>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseQueryHintProcessing.DeserializeKnowledgeBaseQueryHintProcessing(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

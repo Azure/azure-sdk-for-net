@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("customEntityRecognitionResult"u8))
                 {
-                    customEntityRecognitionResult = DocumentEntityRecognitionEvalResult.DeserializeDocumentEntityRecognitionEvalResult(prop.Value, options);
+                    customEntityRecognitionResult = options.ShouldReadThroughProxy<DocumentEntityRecognitionEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentEntityRecognitionEvalResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentEntityRecognitionEvalResult.DeserializeDocumentEntityRecognitionEvalResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

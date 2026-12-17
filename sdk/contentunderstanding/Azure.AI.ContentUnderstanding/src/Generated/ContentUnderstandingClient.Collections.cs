@@ -23,16 +23,19 @@ namespace Azure.AI.ContentUnderstanding
         internal partial class GetAnalyzersCollectionResult : Pageable<BinaryData>
         {
             private readonly ContentUnderstandingClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAnalyzersCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ContentUnderstandingClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAnalyzersCollectionResult(ContentUnderstandingClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAnalyzersCollectionResult(ContentUnderstandingClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -89,16 +92,19 @@ namespace Azure.AI.ContentUnderstanding
         internal partial class GetAnalyzersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ContentUnderstandingClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAnalyzersAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ContentUnderstandingClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAnalyzersAsyncCollectionResult(ContentUnderstandingClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAnalyzersAsyncCollectionResult(ContentUnderstandingClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -172,16 +178,19 @@ namespace Azure.AI.ContentUnderstanding
         internal partial class GetAnalyzersCollectionResultOfT : Pageable<ContentAnalyzer>
         {
             private readonly ContentUnderstandingClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAnalyzersCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ContentUnderstandingClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAnalyzersCollectionResultOfT(ContentUnderstandingClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAnalyzersCollectionResultOfT(ContentUnderstandingClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -200,7 +209,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         yield break;
                     }
-                    PagedContentAnalyzer result = (PagedContentAnalyzer)response;
+                    PagedContentAnalyzer result = PagedContentAnalyzer.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ContentAnalyzer>.FromValues((IReadOnlyList<ContentAnalyzer>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -233,16 +242,19 @@ namespace Azure.AI.ContentUnderstanding
         internal partial class GetAnalyzersAsyncCollectionResultOfT : AsyncPageable<ContentAnalyzer>
         {
             private readonly ContentUnderstandingClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAnalyzersAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ContentUnderstandingClient client used to send requests. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAnalyzersAsyncCollectionResultOfT(ContentUnderstandingClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAnalyzersAsyncCollectionResultOfT(ContentUnderstandingClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -269,7 +281,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         yield break;
                     }
-                    PagedContentAnalyzer result = (PagedContentAnalyzer)response;
+                    PagedContentAnalyzer result = PagedContentAnalyzer.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ContentAnalyzer>.FromValues((IReadOnlyList<ContentAnalyzer>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

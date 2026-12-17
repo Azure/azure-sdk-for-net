@@ -72,6 +72,13 @@ namespace Azure.AI.Language.Conversations.Models
             return RequestContent.Create(analyzeConversationOperationInput, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeConversationOperationInput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -165,7 +172,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("analysisInput"u8))
                 {
-                    conversationInput = MultiLanguageConversationInput.DeserializeMultiLanguageConversationInput(prop.Value, options);
+                    conversationInput = options.ShouldReadThroughProxy<MultiLanguageConversationInput>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<MultiLanguageConversationInput>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : MultiLanguageConversationInput.DeserializeMultiLanguageConversationInput(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tasks"u8))
@@ -173,7 +180,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<AnalyzeConversationOperationAction> array = new List<AnalyzeConversationOperationAction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeConversationOperationAction.DeserializeAnalyzeConversationOperationAction(item, options));
+                        AnalyzeConversationOperationAction analyzeConversationOperationAction = options.ShouldReadThroughProxy<AnalyzeConversationOperationAction>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationOperationAction>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : AnalyzeConversationOperationAction.DeserializeAnalyzeConversationOperationAction(item, options);
+                        array.Add(analyzeConversationOperationAction);
                     }
                     actions = array;
                     continue;

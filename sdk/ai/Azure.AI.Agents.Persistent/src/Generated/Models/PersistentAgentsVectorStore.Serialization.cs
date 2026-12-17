@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializePersistentAgentsVectorStore(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PersistentAgentsVectorStore"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PersistentAgentsVectorStore FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PersistentAgentsVectorStore>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<PersistentAgentsVectorStore>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePersistentAgentsVectorStore(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PersistentAgentsVectorStore>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -230,7 +242,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("file_counts"u8))
                 {
-                    fileCounts = VectorStoreFileCount.DeserializeVectorStoreFileCount(prop.Value, options);
+                    fileCounts = options.ShouldReadThroughProxy<VectorStoreFileCount>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreFileCount>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreFileCount.DeserializeVectorStoreFileCount(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -244,7 +256,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    expiresAfter = VectorStoreExpirationPolicy.DeserializeVectorStoreExpirationPolicy(prop.Value, options);
+                    expiresAfter = options.ShouldReadThroughProxy<VectorStoreExpirationPolicy>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreExpirationPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreExpirationPolicy.DeserializeVectorStoreExpirationPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("expires_at"u8))

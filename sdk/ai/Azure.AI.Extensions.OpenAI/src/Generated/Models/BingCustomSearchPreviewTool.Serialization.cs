@@ -128,7 +128,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("bing_custom_search_preview"u8))
                 {
-                    bingCustomSearchPreview = BingCustomSearchToolOptions.DeserializeBingCustomSearchToolOptions(prop.Value, options);
+                    bingCustomSearchPreview = options.ShouldReadThroughProxy<BingCustomSearchToolOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<BingCustomSearchToolOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : BingCustomSearchToolOptions.DeserializeBingCustomSearchToolOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

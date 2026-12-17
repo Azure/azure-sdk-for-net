@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.IoT.DeviceUpdate
     public partial class DeviceUpdateClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://api.adu.microsoft.com/.default" };
         private readonly string _apiVersion;
         private readonly string _instanceId;
@@ -59,6 +61,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -102,7 +105,13 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetUpdates(string search = default, string filter = default, RequestContext context = null)
         {
-            return new GetUpdatesCollectionResult(this, search, filter, context, "DeviceUpdateClient.GetUpdates");
+            return new GetUpdatesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                search,
+                filter,
+                context,
+                "DeviceUpdateClient.GetUpdates");
         }
 
         /// <summary>
@@ -120,7 +129,13 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetUpdatesAsync(string search = default, string filter = default, RequestContext context = null)
         {
-            return new GetUpdatesAsyncCollectionResult(this, search, filter, context, "DeviceUpdateClient.GetUpdates");
+            return new GetUpdatesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                search,
+                filter,
+                context,
+                "DeviceUpdateClient.GetUpdates");
         }
 
         /// <summary>
@@ -335,7 +350,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProviders(RequestContext context = null)
         {
-            return new GetProvidersCollectionResult(this, context, "DeviceUpdateClient.GetProviders");
+            return new GetProvidersCollectionResult(this, _modelReaderWriterOptions, context, "DeviceUpdateClient.GetProviders");
         }
 
         /// <summary>
@@ -352,7 +367,7 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProvidersAsync(RequestContext context = null)
         {
-            return new GetProvidersAsyncCollectionResult(this, context, "DeviceUpdateClient.GetProviders");
+            return new GetProvidersAsyncCollectionResult(this, _modelReaderWriterOptions, context, "DeviceUpdateClient.GetProviders");
         }
 
         /// <summary>
@@ -373,7 +388,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesCollectionResult(this, provider, context, "DeviceUpdateClient.GetNames");
+            return new GetNamesCollectionResult(this, _modelReaderWriterOptions, provider, context, "DeviceUpdateClient.GetNames");
         }
 
         /// <summary>
@@ -394,7 +409,7 @@ namespace Azure.IoT.DeviceUpdate
         {
             Argument.AssertNotNullOrEmpty(provider, nameof(provider));
 
-            return new GetNamesAsyncCollectionResult(this, provider, context, "DeviceUpdateClient.GetNames");
+            return new GetNamesAsyncCollectionResult(this, _modelReaderWriterOptions, provider, context, "DeviceUpdateClient.GetNames");
         }
 
         /// <summary>
@@ -420,6 +435,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetVersionsCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 filter,
@@ -450,6 +466,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetVersionsAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 filter,
@@ -481,6 +498,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetFilesCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 version,
@@ -512,6 +530,7 @@ namespace Azure.IoT.DeviceUpdate
 
             return new GetFilesAsyncCollectionResult(
                 this,
+                _modelReaderWriterOptions,
                 provider,
                 name,
                 version,
@@ -627,7 +646,13 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetOperationStatuses(string filter = default, int? top = default, RequestContext context = null)
         {
-            return new GetOperationStatusesCollectionResult(this, filter, top, context, "DeviceUpdateClient.GetOperationStatuses");
+            return new GetOperationStatusesCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                top,
+                context,
+                "DeviceUpdateClient.GetOperationStatuses");
         }
 
         /// <summary>
@@ -654,7 +679,13 @@ namespace Azure.IoT.DeviceUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetOperationStatusesAsync(string filter = default, int? top = default, RequestContext context = null)
         {
-            return new GetOperationStatusesAsyncCollectionResult(this, filter, top, context, "DeviceUpdateClient.GetOperationStatuses");
+            return new GetOperationStatusesAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                filter,
+                top,
+                context,
+                "DeviceUpdateClient.GetOperationStatuses");
         }
 
         /// <summary>

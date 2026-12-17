@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeDeltaPageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeltaPageResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeltaPageResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeltaPageResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<DeltaPageResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeltaPageResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeltaPageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -172,7 +184,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DeltaResult> array = new List<DeltaResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeltaResult.DeserializeDeltaResult(item, options));
+                        DeltaResult deltaResult = options.ShouldReadThroughProxy<DeltaResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DeltaResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DeltaResult.DeserializeDeltaResult(item, options);
+                        array.Add(deltaResult);
                     }
                     value = array;
                     continue;
