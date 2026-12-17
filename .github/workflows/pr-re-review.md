@@ -49,19 +49,17 @@ imports:
 checkout:
   sparse-checkout: |
     .github
-# A pull request must not be able to change these helpers. pull_request_target always runs the default branch's
-# workflow, so a fork PR takes the helpers from that commit, github.sha, rather than from its base branch, which may
-# predate them. Under pull_request, github.sha is the merge commit, which includes the PR's changes, so a same-repo
-# PR takes its base branch's tip, not the base.sha that gh-aw restores .github from, which GitHub does not move on
-# later pushes. A replay has no pull request, so the empty ref checks out the dispatched commit.
+# A pull request must not be able to change these helpers. The size gate resolves the trusted ref once, records the
+# helper commit and tree, and uploads that snapshot for the agent and publication jobs. pull_request_target always runs
+# the default branch's workflow, so a fork PR takes the helpers from github.sha rather than from its possibly outdated
+# base branch. Under pull_request, a same-repo PR takes its base branch's tip rather than github.sha (the merge commit)
+# or the stale base.sha restored by gh-aw. A replay's size gate runs from the dispatched commit through an empty ref.
 pre-agent-steps:
-  - name: Checkout trusted re-review helpers
-    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  - name: Download trusted re-review helpers
+    uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
     with:
-      ref: ${{ needs.size_gate.outputs.helpers_commit }}
-      path: .pr-re-review-helpers
-      persist-credentials: false
-      sparse-checkout: .github/workflows/pr-re-review
+      name: pr-re-review-helpers
+      path: .pr-re-review-helpers/.github/workflows/pr-re-review
   - name: Export changed-file patches for the re-review
     shell: pwsh
     env:
@@ -81,10 +79,17 @@ pre-agent-steps:
         throw 'The base branch does not contain the re-review exporter. Deploy the helpers to the base branch before enabling this workflow; do not run the PR version.'
       }
       & $exporter
-      $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
-      if ($LASTEXITCODE -ne 0 -or $tree -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$') {
-        throw 'Could not resolve the re-review helpers tree.'
+      $snapshotCommit = './.pr-re-review-helpers/.github/workflows/pr-re-review/helpers-commit'
+      $snapshotTree = './.pr-re-review-helpers/.github/workflows/pr-re-review/helpers-tree'
+      if (!(Test-Path -PathType Leaf $snapshotCommit) -or !(Test-Path -PathType Leaf $snapshotTree)) {
+        throw 'The trusted re-review helpers snapshot is missing its commit or tree.'
       }
+      $commit = [IO.File]::ReadAllText($snapshotCommit).Trim()
+      $tree = [IO.File]::ReadAllText($snapshotTree).Trim()
+      if ($commit -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' -or $tree -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$') {
+        throw 'The trusted re-review helpers snapshot has an invalid commit or tree.'
+      }
+      [IO.File]::WriteAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-commit", $commit)
       [IO.File]::WriteAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-tree", $tree)
   - name: Upload exported-patch markers
     uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -107,7 +112,6 @@ jobs:
       issues: read
       pull-requests: read
     outputs:
-      helpers_commit: ${{ steps.helpers.outputs.commit }}
       within_cap: ${{ steps.measure.outputs.within_cap }}
       characters: ${{ steps.measure.outputs.characters }}
       max_characters: ${{ steps.measure.outputs.max_characters }}
@@ -119,15 +123,22 @@ jobs:
           path: .pr-re-review-helpers
           persist-credentials: false
           sparse-checkout: .github/workflows/pr-re-review
-      - name: Record trusted re-review helpers commit
-        id: helpers
+      - name: Snapshot trusted re-review helpers
         shell: pwsh
         run: |
           $commit = git -C .pr-re-review-helpers rev-parse HEAD
-          if ($LASTEXITCODE -ne 0 -or $commit -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$') {
-            throw 'Could not resolve the re-review helpers commit.'
+          $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
+          if ($LASTEXITCODE -ne 0 -or $commit -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' -or $tree -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$') {
+            throw 'Could not resolve the re-review helpers commit and tree.'
           }
-          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "commit=$commit"
+          [IO.File]::WriteAllText('./.pr-re-review-helpers/.github/workflows/pr-re-review/helpers-commit', $commit)
+          [IO.File]::WriteAllText('./.pr-re-review-helpers/.github/workflows/pr-re-review/helpers-tree', $tree)
+      - name: Upload trusted re-review helpers
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-re-review-helpers
+          path: .pr-re-review-helpers/.github/workflows/pr-re-review
+          if-no-files-found: error
       # Unlike the size gate, this fails closed: without it, a re-review could race Copilot's automatic first pass.
       - name: Check whether a pull request marked ready needs a re-review
         id: ready
@@ -506,19 +517,26 @@ safe-outputs:
       with:
         name: pr-re-review-input
         path: ${{ runner.temp }}/pr-re-review-input
-    - name: Checkout trusted re-review publication guard
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Download trusted re-review publication guard
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
-        ref: ${{ needs.size_gate.outputs.helpers_commit }}
-        persist-credentials: false
-        sparse-checkout: .github/workflows/pr-re-review
+        name: pr-re-review-helpers
+        path: .github/workflows/pr-re-review
     - name: Verify re-review helpers match the export
       shell: pwsh
       run: |
-        $exported = [IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-tree").Trim()
-        $current = git rev-parse HEAD:.github/workflows/pr-re-review
-        if ($LASTEXITCODE -ne 0 -or $exported -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' -or $current -cne $exported) {
-          throw "The re-review helpers changed between export ($exported) and publication ($current); refusing to publish."
+        $exportedCommit = [IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-commit").Trim()
+        $exportedTree = [IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-tree").Trim()
+        $snapshotCommit = Join-Path $env:GITHUB_WORKSPACE '.github/workflows/pr-re-review/helpers-commit'
+        $snapshotTree = Join-Path $env:GITHUB_WORKSPACE '.github/workflows/pr-re-review/helpers-tree'
+        if (!(Test-Path -PathType Leaf $snapshotCommit) -or !(Test-Path -PathType Leaf $snapshotTree)) {
+          throw 'The trusted re-review helpers snapshot is missing its commit or tree.'
+        }
+        $currentCommit = [IO.File]::ReadAllText($snapshotCommit).Trim()
+        $currentTree = [IO.File]::ReadAllText($snapshotTree).Trim()
+        $ids = @($exportedCommit, $exportedTree, $currentCommit, $currentTree)
+        if (@($ids | Where-Object { $_ -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' }).Count -gt 0 -or $currentCommit -cne $exportedCommit -or $currentTree -cne $exportedTree) {
+          throw "The re-review helpers changed between export ($exportedCommit/$exportedTree) and publication ($currentCommit/$currentTree); refusing to publish."
         }
     # A replay records how the re-review would have fared, then lets the staged Process Safe Outputs preview
     # it. This step stops the job if the compiled workflow does not stage that step for a replay.

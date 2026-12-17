@@ -399,12 +399,9 @@ Describe 'pr-re-review trigger routing' {
                 }
             }
         })
-        $refs | Should -HaveCount 3 -Because 'the size gate, agent, and publication guard each check out the helpers'
-        $anchorRefs = @($refs | Where-Object { $_ -notmatch 'needs\.size_gate\.outputs\.helpers_commit' })
-        $pinnedRefs = @($refs | Where-Object { $_ -match 'needs\.size_gate\.outputs\.helpers_commit' })
-        $anchorRefs | Should -HaveCount 1 -Because 'only the size gate resolves the mutable trusted ref'
-        $pinnedRefs | Should -HaveCount 2 -Because 'the agent and publication guard use the size gate output'
-        Should -ActualValue (Resolve-WorkflowExpression $anchorRefs[0] $context) -BeExactly $Expected
-        $pinnedRefs | Should -Be @('needs.size_gate.outputs.helpers_commit', 'needs.size_gate.outputs.helpers_commit')
+        $refs | Should -HaveCount 1 -Because 'only the size gate resolves the mutable trusted ref'
+        Should -ActualValue (Resolve-WorkflowExpression $refs[0] $context) -BeExactly $Expected
+        $downloads = @($LockLines | Where-Object { $_ -cmatch '^ +- name: Download trusted re-review ' })
+        $downloads | Should -HaveCount 2 -Because 'the agent and publication guard consume the size gate snapshot'
     }
 }
