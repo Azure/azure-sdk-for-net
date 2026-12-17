@@ -162,6 +162,8 @@ if ($initialContext) {
     }
 }
 
+$compiledTemplatePaths = @()
+$completed = $false
 # try..finally will also trap Ctrl+C.
 try {
     # Enumerate test resources to deploy. Fail if none found.
@@ -187,7 +189,11 @@ try {
         Get-ChildItem -Path $root -Filter "$_" -Recurse | ForEach-Object {
             Write-Verbose "Found template '$($_.FullName)'"
             if ($_.Extension -eq '.bicep') {
-                $templateFile = @{originalFilePath = $_.FullName; jsonFilePath = (BuildBicepFile $_)}
+                $tmp = $env:TEMP ? $env:TEMP : [System.IO.Path]::GetTempPath()
+                $compiledPath = Join-Path $tmp "$ResourceType-resources.$(New-Guid).compiled.json"
+                $compiledTemplatePaths += $compiledPath
+                BuildBicepFile $_ $compiledPath | Out-Null
+                $templateFile = @{originalFilePath = $_.FullName; jsonFilePath = $compiledPath}
                 $templateFiles += $templateFile
             } else {
                 $templateFile = @{originalFilePath = $_.FullName; jsonFilePath = $_.FullName}
@@ -685,46 +691,48 @@ try {
                 -Force:$Force
         }
 
-        if ($deployment.ProvisioningState -ne 'Succeeded') {
-            HandleDeploymentFailure $deployment
-            exit 1
-        }
+        $deploymentCompleted = $false
+        try {
+            if ($deployment.ProvisioningState -ne 'Succeeded') {
+                HandleDeploymentFailure $deployment
+                exit 1
+            }
 
-        Write-Host "Deployment '$($deployment.DeploymentName)' has CorrelationId '$($deployment.CorrelationId)'"
-        Write-Host "Successfully deployed template '$($templateFile.jsonFilePath)' to resource group '$($resourceGroup.ResourceGroupName)'"
+            Write-Host "Deployment '$($deployment.DeploymentName)' has CorrelationId '$($deployment.CorrelationId)'"
+            Write-Host "Successfully deployed template '$($templateFile.jsonFilePath)' to resource group '$($resourceGroup.ResourceGroupName)'"
 
-        $deploymentEnvironmentVariables, $deploymentOutputs = SetDeploymentOutputs `
-                                                                -serviceName $serviceName `
-                                                                -azContext $context `
-                                                                -deployment $deployment `
-                                                                -templateFile $templateFile `
-                                                                -environmentVariables $EnvironmentVariables
+            $deploymentEnvironmentVariables, $deploymentOutputs = SetDeploymentOutputs `
+                                                                    -serviceName $serviceName `
+                                                                    -azContext $context `
+                                                                    -deployment $deployment `
+                                                                    -templateFile $templateFile `
+                                                                    -environmentVariables $EnvironmentVariables
 
-        SetResourceNetworkAccessRules -ResourceGroupName $ResourceGroupName -AllowIpRanges $AllowIpRanges -CI:$CI
+            SetResourceNetworkAccessRules -ResourceGroupName $ResourceGroupName -AllowIpRanges $AllowIpRanges -CI:$CI
 
-        $postDeploymentScript = $templateFile.originalFilePath | Split-Path | Join-Path -ChildPath "$ResourceType-resources-post.ps1"
+            $postDeploymentScript = $templateFile.originalFilePath | Split-Path | Join-Path -ChildPath "$ResourceType-resources-post.ps1"
 
-        if ($SelfContainedPostScript -and !(Test-Path $postDeploymentScript)) {
-            throw "-SelfContainedPostScript is not supported if there is no 'test-resources-post.ps1' script in the deployment template directory"
-        }
+            if ($SelfContainedPostScript -and !(Test-Path $postDeploymentScript)) {
+                throw "-SelfContainedPostScript is not supported if there is no 'test-resources-post.ps1' script in the deployment template directory"
+            }
 
-        if (Test-Path $postDeploymentScript) {
-            if ($SelfContainedPostScript) {
-                Log "Creating invokable post-deployment script '$SelfContainedPostScript' from '$postDeploymentScript'"
+            if (Test-Path $postDeploymentScript) {
+                if ($SelfContainedPostScript) {
+                    Log "Creating invokable post-deployment script '$SelfContainedPostScript' from '$postDeploymentScript'"
 
-                $deserialized = @{}
-                foreach ($parameter in $PSBoundParameters.GetEnumerator()) {
-                    if ($parameter.Value -is [System.Management.Automation.SwitchParameter]) {
-                        $deserialized[$parameter.Key] = $parameter.Value.ToBool()
-                    } else {
-                        $deserialized[$parameter.Key] = $parameter.Value
+                    $deserialized = @{}
+                    foreach ($parameter in $PSBoundParameters.GetEnumerator()) {
+                        if ($parameter.Value -is [System.Management.Automation.SwitchParameter]) {
+                            $deserialized[$parameter.Key] = $parameter.Value.ToBool()
+                        } else {
+                            $deserialized[$parameter.Key] = $parameter.Value
+                        }
                     }
-                }
-                $deserialized['ResourceGroupName'] = $ResourceGroupName
-                $deserialized['DeploymentOutputs'] = $deploymentOutputs
-                $serialized = $deserialized | ConvertTo-Json
+                    $deserialized['ResourceGroupName'] = $ResourceGroupName
+                    $deserialized['DeploymentOutputs'] = $deploymentOutputs
+                    $serialized = $deserialized | ConvertTo-Json
 
-                $outScript = @"
+                    $outScript = @"
 `$parameters = `@'
 $serialized
 '`@ | ConvertFrom-Json -AsHashtable
@@ -734,23 +742,51 @@ $serialized
 `$DeploymentOutputs = `$parameters.DeploymentOutputs
 $postDeploymentScript `@parameters
 "@
-                $outScript | Out-File $SelfContainedPostScript
-            } else {
-                Log "Invoking post-deployment script '$postDeploymentScript'"
-                &$postDeploymentScript -ResourceGroupName $ResourceGroupName -DeploymentOutputs $deploymentOutputs @PSBoundParameters
+                    $outScript | Out-File $SelfContainedPostScript
+                } else {
+                    Log "Invoking post-deployment script '$postDeploymentScript'"
+                    &$postDeploymentScript -ResourceGroupName $ResourceGroupName -DeploymentOutputs $deploymentOutputs @PSBoundParameters
+                }
+            }
+            $deploymentCompleted = $true
+        } finally {
+            if ($deployment) {
+                try {
+                    Write-Host "Deleting ARM deployment as it may contain secrets. Deployed resources will not be affected."
+                    $null = $deployment | Remove-AzResourceGroupDeployment -ErrorAction Stop
+                } catch {
+                    if ($deploymentCompleted) {
+                        throw
+                    }
+                    Write-Warning "Could not delete ARM deployment '$($deployment.DeploymentName)': $_" -WarningAction Continue
+                }
             }
         }
-
-        if ($templateFile.jsonFilePath.EndsWith('.compiled.json')) {
-            Write-Verbose "Removing compiled bicep file $($templateFile.jsonFilePath)"
-            Remove-Item $templateFile.jsonFilePath
-        }
-
-        Write-Host "Deleting ARM deployment as it may contain secrets. Deployed resources will not be affected."
-        $null = $deployment | Remove-AzResourceGroupDeployment
     }
+    $completed = $true
 } finally {
-    $exitActions.Invoke()
+    $cleanupError = $null
+    foreach ($compiledPath in $compiledTemplatePaths) {
+        try {
+            if (Test-Path -LiteralPath $compiledPath -ErrorAction Stop) {
+                Write-Verbose "Removing compiled bicep file $compiledPath"
+                Remove-Item -LiteralPath $compiledPath -ErrorAction Stop
+            }
+        } catch {
+            $cleanupError ??= $_
+            Write-Warning "Could not remove compiled Bicep file '$compiledPath': $_" -WarningAction Continue
+        }
+    }
+
+    try {
+        $exitActions.Invoke()
+    } catch {
+        $cleanupError ??= $_
+        Write-Warning "Could not complete New-TestResources exit actions: $_" -WarningAction Continue
+    }
+    if ($completed -and $cleanupError) {
+        throw $cleanupError
+    }
 }
 
 # Suppress output locally
@@ -949,6 +985,10 @@ If `$SupportsTestResourcesDotenv=$true` in language repos' `LanguageSettings.ps1
 and if `.env` files are gitignore'd, and if a service directory's `test-resources.bicep`
 file does not expose secrets based on `bicep lint`, a `.env` file is written next to
 `test-resources.bicep` that can be loaded by a test harness to be used for recording tests.
+If `-ServicePrincipalAuth`, nonempty `-EnvironmentVariables`, secure deployment outputs,
+or a Bicep secret-output lint warning makes plaintext output unsafe, the script warns and
+leaves `.env` unchanged without printing exports. A post-deployment script still receives
+the outputs in memory; `-SelfContainedPostScript` cannot serialize them to disk in this case.
 
 .PARAMETER SuppressVsoCommands
 By default, the -CI parameter will print out secrets to logs with Azure Pipelines log
