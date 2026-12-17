@@ -1,14 +1,16 @@
 # Release History
 
-## 1.11.0-beta.2 (Unreleased)
+## 1.11.0 (2026-12-10)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Upgraded api-version to 2026-10-01.
+- Added control-plane scaling configuration with `ManagedClusterControlPlaneScalingSize` values `H2`, `H4`, `H8`, and `Disabled`.
+- Added `ContainerServiceOSSku.Ubuntu2604`.
 
 ### Other Changes
+
+- Preview-only APIs introduced in `1.11.0-beta.1` are not included in this stable release targeting API version `2026-10-01`.
 
 ## 1.11.0-beta.1 (2026-11-18)
 
