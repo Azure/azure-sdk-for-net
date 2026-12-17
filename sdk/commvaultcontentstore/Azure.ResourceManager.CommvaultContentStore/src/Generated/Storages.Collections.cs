@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
                     {
                         yield break;
                     }
-                    StorageListResult result = StorageListResult.FromResponse(response);
+                    CommvaultStorageListResult result = CommvaultStorageListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CommvaultStorageData>.FromValues((IReadOnlyList<CommvaultStorageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
                     {
                         yield break;
                     }
-                    StorageListResult result = StorageListResult.FromResponse(response);
+                    CommvaultStorageListResult result = CommvaultStorageListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CommvaultStorageData>.FromValues((IReadOnlyList<CommvaultStorageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
