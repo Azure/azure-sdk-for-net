@@ -1,5 +1,10 @@
 # NOTE: Please refer to https://aka.ms/azsdk/engsys/ci-yaml before editing this file.
 
+parameters:
+- name: ReleasePlanId
+  type: string
+  default: '0'
+
 trigger:
   branches:
     include:
@@ -13,6 +18,7 @@ trigger:
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:
+    ReleasePlanId: ${{ parameters.ReleasePlanId }}
     ServiceDirectory: servicefabricmanagedclusters
     LimitForPullRequest: true
     Artifacts:
