@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Sql.Models
         [WirePath("fullyQualifiedDomainName")]
         public string FullyQualifiedDomainName { get; }
 
-        /// <summary> Whether or not this is a GPv2 variant of General Purpose edition. </summary>
+        /// <summary> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </summary>
         [WirePath("isGeneralPurposeV2")]
         public bool? IsGeneralPurposeV2 { get; set; }
 

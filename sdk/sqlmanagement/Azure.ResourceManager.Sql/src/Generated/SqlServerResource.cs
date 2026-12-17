@@ -70,18 +70,18 @@ namespace Azure.ResourceManager.Sql
                 Pipeline,
                 Diagnostics.ApplicationId,
                 Endpoint,
-                sqlServerApiVersion ?? "2026-08-01-preview",
+                sqlServerApiVersion ?? "2026-11-01-preview",
                 resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _tdeCertificatesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _tdeCertificatesRestClient = new TdeCertificates(_tdeCertificatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-08-01-preview");
+            _tdeCertificatesRestClient = new TdeCertificates(_tdeCertificatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-11-01-preview");
             _replicationLinksClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _replicationLinksRestClient = new ReplicationLinks(_replicationLinksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-08-01-preview");
+            _replicationLinksRestClient = new ReplicationLinks(_replicationLinksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-11-01-preview");
             _databasesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databasesRestClient = new Databases(_databasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-08-01-preview");
+            _databasesRestClient = new Databases(_databasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-11-01-preview");
             _serverOperationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _serverOperationsRestClient = new ServerOperations(_serverOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-08-01-preview");
+            _serverOperationsRestClient = new ServerOperations(_serverOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-11-01-preview");
             _serverUsagesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _serverUsagesRestClient = new ServerUsages(_serverUsagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-08-01-preview");
+            _serverUsagesRestClient = new ServerUsages(_serverUsagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlServerApiVersion ?? "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -350,7 +350,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -399,7 +399,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -448,7 +448,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -501,7 +501,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -554,7 +554,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -613,7 +613,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -672,7 +672,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -710,7 +710,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -748,7 +748,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -786,7 +786,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -824,7 +824,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -879,7 +879,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -934,7 +934,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -972,7 +972,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1010,7 +1010,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1048,7 +1048,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1622,6 +1622,39 @@ namespace Azure.ResourceManager.Sql
             return GetFailoverGroups().Get(failoverGroupName, cancellationToken);
         }
 
+        /// <summary> Gets a collection of ReaderEndpoints in the <see cref="SqlServerResource"/>. </summary>
+        /// <returns> An object representing collection of ReaderEndpoints and their operations over a ReaderEndpointResource. </returns>
+        public virtual ReaderEndpointCollection GetReaderEndpoints()
+        {
+            return GetCachedClient(client => new ReaderEndpointCollection(client, Id));
+        }
+
+        /// <summary> Gets a reader endpoint. </summary>
+        /// <param name="readerEndpointName"> The name of the reader endpoint. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="readerEndpointName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="readerEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ReaderEndpointResource>> GetReaderEndpointAsync(string readerEndpointName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(readerEndpointName, nameof(readerEndpointName));
+
+            return await GetReaderEndpoints().GetAsync(readerEndpointName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a reader endpoint. </summary>
+        /// <param name="readerEndpointName"> The name of the reader endpoint. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="readerEndpointName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="readerEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ReaderEndpointResource> GetReaderEndpoint(string readerEndpointName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(readerEndpointName, nameof(readerEndpointName));
+
+            return GetReaderEndpoints().Get(readerEndpointName, cancellationToken);
+        }
+
         /// <summary> Gets a collection of IPv6FirewallRules in the <see cref="SqlServerResource"/>. </summary>
         /// <returns> An object representing collection of IPv6FirewallRules and their operations over a IPv6FirewallRuleResource. </returns>
         public virtual IPv6FirewallRuleCollection GetIPv6FirewallRules()
@@ -2058,6 +2091,31 @@ namespace Azure.ResourceManager.Sql
             Argument.AssertNotNullOrEmpty(keyName, nameof(keyName));
 
             return GetSqlServerKeys().Get(keyName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of ServerProtectionSettings in the <see cref="SqlServerResource"/>. </summary>
+        /// <returns> An object representing collection of ServerProtectionSettings and their operations over a ServerProtectionSettingsResource. </returns>
+        public virtual ServerProtectionSettingsCollection GetAllServerProtectionSettings()
+        {
+            return GetCachedClient(client => new ServerProtectionSettingsCollection(client, Id));
+        }
+
+        /// <summary> Gets the logical server's persisted protection settings, independently of pending updates. </summary>
+        /// <param name="serverProtectionSettingsName"> The protection settings name. Only default is supported. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ServerProtectionSettingsResource>> GetServerProtectionSettingsAsync(ServerProtectionSettingsName serverProtectionSettingsName, CancellationToken cancellationToken = default)
+        {
+            return await GetAllServerProtectionSettings().GetAsync(serverProtectionSettingsName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets the logical server's persisted protection settings, independently of pending updates. </summary>
+        /// <param name="serverProtectionSettingsName"> The protection settings name. Only default is supported. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual Response<ServerProtectionSettingsResource> GetServerProtectionSettings(ServerProtectionSettingsName serverProtectionSettingsName, CancellationToken cancellationToken = default)
+        {
+            return GetAllServerProtectionSettings().Get(serverProtectionSettingsName, cancellationToken);
         }
 
         /// <summary> Gets a collection of SqlServerSecurityAlertPolicies in the <see cref="SqlServerResource"/>. </summary>
