@@ -32,6 +32,25 @@ namespace Azure.Provisioning.Cdn
         [System.Runtime.Serialization.DataMemberAttribute(Name="TLS_AES_256_GCM_SHA384")]
         Tls_Aes_256_Gcm_Sha384 = 1,
     }
+    public enum AfdServerTlsGroup
+    {
+        SecP256r1MLKEM768 = 0,
+        SecP384r1MLKEM1024 = 1,
+        X25519MLKEM768 = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="prime256v1")]
+        Prime256v1 = 3,
+        X25519 = 4,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="secp384r1")]
+        Secp384r1 = 5,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="secp521r1")]
+        Secp521r1 = 6,
+    }
+    public enum AfdServerTlsGroupPolicy
+    {
+        Standard = 0,
+        Enhanced = 1,
+        Custom = 2,
+    }
     public partial class AzureFirstPartyManagedCertificateProperties : Azure.Provisioning.Cdn.FrontDoorSecretProperties
     {
         public AzureFirstPartyManagedCertificateProperties() { }
@@ -41,6 +60,17 @@ namespace Azure.Provisioning.Cdn
         public Azure.Provisioning.BicepValue<string> Subject { get { throw null; } }
         public Azure.Provisioning.BicepList<string> SubjectAlternativeNames { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Thumbprint { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class BatchRuleProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public BatchRuleProperties() { }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.DeliveryRuleAction> Actions { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.DeliveryRuleCondition> Conditions { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.MatchProcessingBehavior> MatchProcessingBehavior { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> Order { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> RuleName { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> RuleSetName { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public enum CacheBehaviorSetting
@@ -103,7 +133,16 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
+    }
+    public partial class CdnEdgeAction : Azure.Provisioning.Cdn.DeliveryRuleAction
+    {
+        public CdnEdgeAction() { }
+        public Azure.Provisioning.Cdn.DeliveryRuleEdgeActionProperties Parameters { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class CdnEndpoint : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -139,6 +178,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum CdnEndpointProvisioningState
@@ -194,6 +236,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class CdnOriginGroup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -214,6 +259,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class CdnProfile : Azure.Provisioning.Primitives.ProvisionableResource
@@ -239,7 +287,16 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
+    }
+    public partial class CdnResourceReference : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public CdnResourceReference() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public enum CdnSkuName
     {
@@ -294,11 +351,25 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum CertificateDeleteAction
     {
         NoAction = 0,
+    }
+    public enum CertificateNameCheckValidationMode
+    {
+        OriginHostname = 0,
+        CustomCertificateSubject = 1,
+        IncomingHostHeader = 2,
+    }
+    public enum CertificateRevocationCheckEnabledState
+    {
+        Enabled = 0,
+        Disabled = 1,
     }
     public partial class CertificateSourceProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -308,6 +379,27 @@ namespace Azure.Provisioning.Cdn
     public enum CertificateUpdateAction
     {
         NoAction = 0,
+    }
+    public partial class ClientCertificateRequiredAndOriginValidatesAdvancedSettings : Azure.Provisioning.Cdn.FrontDoorCustomDomainMtlsSettings
+    {
+        public ClientCertificateRequiredAndOriginValidatesAdvancedSettings() { }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ClientCertificateRequiredAndValidatedAdvancedSettings : Azure.Provisioning.Cdn.FrontDoorCustomDomainMtlsSettings
+    {
+        public ClientCertificateRequiredAndValidatedAdvancedSettings() { }
+        public Azure.Provisioning.BicepList<string> AllowedFqdns { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.CertificateRevocationCheckEnabledState> CertificateRevocationCheck { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.CdnResourceReference> Secrets { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ClientCertificateValidatedIfPresentedAdvancedSettings : Azure.Provisioning.Cdn.FrontDoorCustomDomainMtlsSettings
+    {
+        public ClientCertificateValidatedIfPresentedAdvancedSettings() { }
+        public Azure.Provisioning.BicepList<string> AllowedFqdns { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.CertificateRevocationCheckEnabledState> CertificateRevocationCheck { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.CdnResourceReference> Secrets { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class ClientPortMatchCondition : Azure.Provisioning.Cdn.DeliveryRuleConditionProperties
     {
@@ -330,6 +422,11 @@ namespace Azure.Provisioning.Cdn
         GreaterThan = 7,
         GreaterThanOrEqual = 8,
         RegEx = 9,
+    }
+    public partial class CompleteMtlsPassthroughToOriginAdvancedSettings : Azure.Provisioning.Cdn.FrontDoorCustomDomainMtlsSettings
+    {
+        public CompleteMtlsPassthroughToOriginAdvancedSettings() { }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class CookiesMatchCondition : Azure.Provisioning.Cdn.DeliveryRuleConditionProperties
     {
@@ -516,6 +613,13 @@ namespace Azure.Provisioning.Cdn
         public Azure.Provisioning.Cdn.CookiesMatchCondition Properties { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class DeliveryRuleEdgeActionProperties : Azure.Provisioning.Cdn.DeliveryRuleActionProperties
+    {
+        public DeliveryRuleEdgeActionProperties() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> EdgeActionReferenceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.EdgeActionInvocationPoint> InvocationPoint { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class DeliveryRuleHostNameCondition : Azure.Provisioning.Cdn.DeliveryRuleCondition
     {
         public DeliveryRuleHostNameCondition() { }
@@ -686,6 +790,12 @@ namespace Azure.Provisioning.Cdn
         RefreshingValidationToken = 7,
         InternalError = 8,
     }
+    public enum EdgeActionInvocationPoint
+    {
+        ClientRequest = 0,
+        OriginRequest = 1,
+        ClientResponse = 2,
+    }
     public enum EnabledState
     {
         Enabled = 0,
@@ -706,6 +816,11 @@ namespace Azure.Provisioning.Cdn
         Starting = 3,
         Stopped = 4,
         Stopping = 5,
+    }
+    public enum EnforceMtlsEnabledState
+    {
+        Enabled = 0,
+        Disabled = 1,
     }
     public enum ForwardingProtocol
     {
@@ -735,6 +850,7 @@ namespace Azure.Provisioning.Cdn
         public Azure.Provisioning.BicepDictionary<string> ExtendedProperties { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> HostName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.Cdn.FrontDoorCustomDomainMtlsSettings MtlsSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Cdn.CdnProfile Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> PreValidatedCustomDomainResourceId { get { throw null; } set { } }
@@ -748,6 +864,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class FrontDoorCustomDomainHttpsContent : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -758,6 +877,8 @@ namespace Azure.Provisioning.Cdn
         public Azure.Provisioning.Cdn.FrontDoorCustomDomainHttpsCustomizedCipherSuiteSet CustomizedCipherSuiteSet { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.FrontDoorMinimumTlsVersion> MinimumTlsVersion { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SecretId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.AfdServerTlsGroupPolicy> ServerTlsGroupPolicy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.AfdServerTlsGroup> ServerTlsGroups { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class FrontDoorCustomDomainHttpsCustomizedCipherSuiteSet : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -765,6 +886,11 @@ namespace Azure.Provisioning.Cdn
         public FrontDoorCustomDomainHttpsCustomizedCipherSuiteSet() { }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.AfdCustomizedCipherSuiteForTls12> CipherSuiteSetForTls12 { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.AfdCustomizedCipherSuiteForTls13> CipherSuiteSetForTls13 { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class FrontDoorCustomDomainMtlsSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public FrontDoorCustomDomainMtlsSettings() { }
         protected override void DefineProvisionableProperties() { }
     }
     public enum FrontDoorDeploymentStatus
@@ -780,6 +906,7 @@ namespace Azure.Provisioning.Cdn
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.DomainNameLabelScope> AutoGeneratedDomainNameLabelScope { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.FrontDoorDeploymentStatus> DeploymentStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.EnabledState> EnabledState { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.EnforceMtlsEnabledState> EnforceMtls { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> HostName { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
@@ -795,6 +922,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum FrontDoorEndpointProtocol
@@ -814,6 +944,8 @@ namespace Azure.Provisioning.Cdn
     public partial class FrontDoorOrigin : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public FrontDoorOrigin(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.CertificateNameCheckValidationMode> CertificateNameCheckValidationMode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> CustomCertificateSubjects { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.FrontDoorDeploymentStatus> DeploymentStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.EnabledState> EnabledState { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnforceCertificateNameCheck { get { throw null; } set { } }
@@ -837,6 +969,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class FrontDoorOriginGroup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -860,6 +995,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum FrontDoorProvisioningState
@@ -904,6 +1042,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class FrontDoorRouteCacheConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -933,6 +1074,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class FrontDoorRuleSet : Azure.Provisioning.Primitives.ProvisionableResource
@@ -940,16 +1084,20 @@ namespace Azure.Provisioning.Cdn
         public FrontDoorRuleSet(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.FrontDoorDeploymentStatus> DeploymentStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsBatchMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Cdn.CdnProfile Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ProfileName { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.FrontDoorProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.BatchRuleProperties> Rules { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Cdn.FrontDoorRuleSet FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class FrontDoorSecret : Azure.Provisioning.Primitives.ProvisionableResource
@@ -968,7 +1116,18 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
+    }
+    public partial class FrontDoorSecretMtlsCertificateChain : Azure.Provisioning.Cdn.FrontDoorSecretProperties
+    {
+        public FrontDoorSecretMtlsCertificateChain() { }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ExpiresOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SecretSourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> SecretVersion { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class FrontDoorSecretProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -991,6 +1150,9 @@ namespace Azure.Provisioning.Cdn
         public static partial class ResourceVersions
         {
             public static readonly string V2025_06_01;
+            public static readonly string V2025_12_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class GeoFilter : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1209,8 +1371,15 @@ namespace Azure.Provisioning.Cdn
         public OriginAuthenticationProperties() { }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.OriginAuthenticationType> AuthenticationType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Uri> Scope { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Cdn.OriginAuthenticationTokenDestinationHeader> TokenDestinationHeader { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> UserAssignedIdentityId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public enum OriginAuthenticationTokenDestinationHeader
+    {
+        Authorization = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="X-Azure-Authorization")]
+        XAzureAuthorization = 1,
     }
     public enum OriginAuthenticationType
     {
@@ -1649,6 +1818,7 @@ namespace Azure.Provisioning.Cdn
     {
         public SecurityPolicyWebApplicationFirewall() { }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.SecurityPolicyWebApplicationFirewallAssociation> Associations { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsProfileLevel { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> WafPolicyId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1657,6 +1827,7 @@ namespace Azure.Provisioning.Cdn
         public SecurityPolicyWebApplicationFirewallAssociation() { }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.FrontDoorActivatedResourceInfo> Domains { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> PatternsToMatch { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Cdn.CdnResourceReference> Routes { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class ServerPortMatchCondition : Azure.Provisioning.Cdn.DeliveryRuleConditionProperties

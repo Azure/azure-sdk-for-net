@@ -13,6 +13,8 @@ namespace Azure.Provisioning.Cdn
     internal partial class CdnRuleSetProperties : FrontDoorStateProperties
     {
         private BicepValue<string> _profileName;
+        private BicepValue<bool> _isBatchMode;
+        private BicepList<BatchRuleProperties> _rules;
 
         /// <summary> Creates a new CdnRuleSetProperties. </summary>
         public CdnRuleSetProperties()
@@ -29,11 +31,43 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
+        /// <summary> Gets or sets the IsBatchMode. </summary>
+        public BicepValue<bool> IsBatchMode
+        {
+            get
+            {
+                Initialize();
+                return _isBatchMode;
+            }
+            set
+            {
+                Initialize();
+                _isBatchMode.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the Rules. </summary>
+        public BicepList<BatchRuleProperties> Rules
+        {
+            get
+            {
+                Initialize();
+                return _rules;
+            }
+            set
+            {
+                Initialize();
+                _rules.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for CdnRuleSetProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _profileName = DefineProperty<string>(nameof(ProfileName), new string[] { "profileName" }, isOutput: true);
+            _isBatchMode = DefineProperty<bool>(nameof(IsBatchMode), new string[] { "batchMode" });
+            _rules = DefineListProperty<BatchRuleProperties>(nameof(Rules), new string[] { "rules" });
             DefineAdditionalProperties();
         }
 
