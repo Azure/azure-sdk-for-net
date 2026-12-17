@@ -293,15 +293,22 @@ Describe 'Invoke-PrReReviewReadCheck.ps1' {
         }
     }
 
-    # gh-aw hands the agent a file path instead of the text when a tool's output exceeds 500 characters.
-    It 'lists the read files to reread in fewer than 500 characters' {
+    It 'lists every part to reread' {
         $files = Set-StagedMarkers 60
         $text = Invoke-ReadCheck (New-SessionState @((New-ToolResult $files[0].chunks[0].content)))
-        $text.Length | Should -BeLessThan 500
-        $text | Should -Match '\b59\b'
-        $text | Should -Match 'patches/0002\.patch'
+        $text | Should -Match '\b59 exported parts\b'
+        foreach ($i in 2..60) { $text | Should -Match ([regex]::Escape(('patches/{0:d4}.patch' -f $i))) }
         $text | Should -Not -Match 'patches/0001\.patch'
-        $text | Should -Match '(?i)\bmore\b'
+        $text | Should -Not -Match '(?i)\bmore\b'
+    }
+
+    # The Copilot CLI hands the agent a file path instead of a long tool result.
+    It 'keeps a very long list short and says how many parts it left out' {
+        $null = Set-StagedMarkers 1000
+        $text = Invoke-ReadCheck (New-SessionState @((New-ToolResult 'nothing read')))
+        $text.Length | Should -BeLessOrEqual 8000
+        $text | Should -Match '\b1000 exported parts\b'
+        $text | Should -Match '\(and \d+ more\)'
     }
 
     It 'reports when every part was read' {

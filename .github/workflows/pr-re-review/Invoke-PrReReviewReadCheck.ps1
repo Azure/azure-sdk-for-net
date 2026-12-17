@@ -23,11 +23,11 @@ if ($parts.Count -eq 0) {
     return "Every exported part of the $($coverage.Total) changed files appears complete in a successful tool result."
 }
 
-# gh-aw hands the agent a file path instead of the text when a tool's output exceeds 500 characters, so list as many
-# parts as fit; the agent calls again for the rest.
+# The Copilot CLI hands the agent a file path instead of a long tool result, so list only as many parts as keep the
+# reply short; the agent calls again for the rest.
 $files = @($coverage.Unread).Count
 $text = "$($parts.Count) exported part$(if ($parts.Count -ne 1) { 's' }) of $files changed file$(if ($files -ne 1) { 's' }) never appeared complete in one successful tool result. Read each with plain cat, then call check_read_coverage again:"
-$budget = 499 - " (and $($parts.Count) more)".Length
+$budget = 8000 - " (and $($parts.Count) more)".Length
 $listed = 0
 while ($listed -lt $parts.Count -and $text.Length + 1 + $parts[$listed].Length -le $budget) {
     $text += " $($parts[$listed])"
