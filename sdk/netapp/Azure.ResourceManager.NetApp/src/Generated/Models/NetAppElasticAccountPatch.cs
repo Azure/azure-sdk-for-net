@@ -45,22 +45,5 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> The resource-specific properties for this resource. </summary>
         internal NetAppElasticAccountUpdateProperties Properties { get; set; }
-
-        /// <summary> Encryption settings. </summary>
-        public ElasticEncryption NetAppElasticAccountUpdateEncryption
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Encryption;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new NetAppElasticAccountUpdateProperties();
-                }
-                Properties.Encryption = value;
-            }
-        }
     }
 }
