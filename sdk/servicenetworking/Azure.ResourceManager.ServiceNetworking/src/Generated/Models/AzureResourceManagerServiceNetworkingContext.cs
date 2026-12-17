@@ -29,6 +29,7 @@ namespace Azure.ResourceManager.ServiceNetworking
     [ModelReaderWriterBuildable(typeof(PrivateEndpointReference))]
     [ModelReaderWriterBuildable(typeof(SecurityPolicyConfigurations))]
     [ModelReaderWriterBuildable(typeof(SecurityPolicyProperties))]
+    [ModelReaderWriterBuildable(typeof(SecurityPolicyUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ServiceNetworkingIPAccessRule))]
     [ModelReaderWriterBuildable(typeof(ServiceNetworkingIPAccessRulesPolicy))]
     [ModelReaderWriterBuildable(typeof(ServiceNetworkingIPAccessRulesSecurityPolicy))]

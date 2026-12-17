@@ -141,6 +141,14 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
             return new ApplicationGatewayForContainersSecurityPolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
+        /// <param name="wafPolicyId"> Resource ID of the WAF. </param>
+        /// <param name="rules"> Ip Access Policy Rules List. </param>
+        /// <returns> A new <see cref="Models.SecurityPolicyUpdateProperties"/> instance for mocking. </returns>
+        public static SecurityPolicyUpdateProperties SecurityPolicyUpdateProperties(ResourceIdentifier wafPolicyId = default, IEnumerable<ServiceNetworkingIPAccessRule> rules = default)
+        {
+            return new SecurityPolicyUpdateProperties(wafPolicyId is null ? default : new WafPolicy(wafPolicyId, default), rules is null ? default : new ServiceNetworkingIPAccessRulesPolicy((rules ?? new ChangeTrackingList<ServiceNetworkingIPAccessRule>()).ToList(), default), default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>

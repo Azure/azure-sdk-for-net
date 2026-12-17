@@ -1464,6 +1464,30 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new ResilienceManagementDrillPatch(identity, properties, default);
         }
 
+        /// <summary> The updatable properties of the Drill. </summary>
+        /// <param name="recoveryPlanProperties"> Recovery Plan properties. </param>
+        /// <param name="goalAssignmentProperties"> Goal Assignment properties. </param>
+        /// <param name="drillAssetProperties"> Properties for internal resources that are created for the Drill. </param>
+        /// <param name="chaosResourceProperties"> Chaos Resource properties. </param>
+        /// <param name="rbacSetupMode"> RBAC setup mode. </param>
+        /// <param name="monitoringProperties"> Monitoring properties of the Drill. </param>
+        /// <param name="healthModelMonitoringProperties"> Azure Health Model monitoring properties of the Drill. Send null to clear the selection. </param>
+        /// <param name="sliMonitoringProperties"> SLI monitoring properties of the Drill. Send null to clear the selection; the submitted slis array is the new desired state. </param>
+        /// <returns> A new <see cref="Models.DrillUpdateProperties"/> instance for mocking. </returns>
+        public static DrillUpdateProperties DrillUpdateProperties(RecoveryPlanPropertiesOfDrill recoveryPlanProperties = default, GoalAssignmentPropertiesOfDrill goalAssignmentProperties = default, AssetPropertiesOfDrill drillAssetProperties = default, ChaosResourcePropertiesOfDrill chaosResourceProperties = default, ResilienceManagementRbacSetupMode? rbacSetupMode = default, MonitoringPropertiesOfDrill monitoringProperties = default, HealthModelMonitoringProperties healthModelMonitoringProperties = default, SliMonitoringProperties sliMonitoringProperties = default)
+        {
+            return new DrillUpdateProperties(
+                recoveryPlanProperties,
+                goalAssignmentProperties,
+                drillAssetProperties,
+                chaosResourceProperties,
+                rbacSetupMode,
+                monitoringProperties,
+                healthModelMonitoringProperties,
+                sliMonitoringProperties,
+                default);
+        }
+
         /// <summary> Request body of the Validate For Execute Action of Drill. </summary>
         /// <param name="validateForExecutionProperties"> Additional properties for Validate for execute. </param>
         /// <returns> A new <see cref="Models.ValidateForExecutionContent"/> instance for mocking. </returns>

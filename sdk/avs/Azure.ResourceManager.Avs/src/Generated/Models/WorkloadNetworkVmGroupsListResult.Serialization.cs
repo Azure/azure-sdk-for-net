@@ -14,64 +14,63 @@ using Azure.ResourceManager.Avs;
 
 namespace Azure.ResourceManager.Avs.Models
 {
-    /// <summary> The response of a WorkloadNetworkVMGroup list operation. </summary>
-    internal partial class WorkloadNetworkVmGroupsList : IJsonModel<WorkloadNetworkVmGroupsList>
+    internal partial class WorkloadNetworkVmGroupsListResult : IJsonModel<WorkloadNetworkVmGroupsListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="WorkloadNetworkVmGroupsList"/> for deserialization. </summary>
-        internal WorkloadNetworkVmGroupsList()
+        /// <summary> Initializes a new instance of <see cref="WorkloadNetworkVmGroupsListResult"/> for deserialization. </summary>
+        internal WorkloadNetworkVmGroupsListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual WorkloadNetworkVmGroupsList PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual WorkloadNetworkVmGroupsListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsList>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeWorkloadNetworkVmGroupsList(document.RootElement, options);
+                        return DeserializeWorkloadNetworkVmGroupsListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsList)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsList>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAvsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsList)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<WorkloadNetworkVmGroupsList>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<WorkloadNetworkVmGroupsListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WorkloadNetworkVmGroupsList IPersistableModel<WorkloadNetworkVmGroupsList>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        WorkloadNetworkVmGroupsListResult IPersistableModel<WorkloadNetworkVmGroupsListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<WorkloadNetworkVmGroupsList>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<WorkloadNetworkVmGroupsListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WorkloadNetworkVmGroupsList"/> from. </param>
-        internal static WorkloadNetworkVmGroupsList FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="WorkloadNetworkVmGroupsListResult"/> from. </param>
+        internal static WorkloadNetworkVmGroupsListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeWorkloadNetworkVmGroupsList(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeWorkloadNetworkVmGroupsListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<WorkloadNetworkVmGroupsList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<WorkloadNetworkVmGroupsListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +81,10 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsList>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsList)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +117,24 @@ namespace Azure.ResourceManager.Avs.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WorkloadNetworkVmGroupsList IJsonModel<WorkloadNetworkVmGroupsList>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        WorkloadNetworkVmGroupsListResult IJsonModel<WorkloadNetworkVmGroupsListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual WorkloadNetworkVmGroupsList JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual WorkloadNetworkVmGroupsListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsList>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<WorkloadNetworkVmGroupsListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsList)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(WorkloadNetworkVmGroupsListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeWorkloadNetworkVmGroupsList(document.RootElement, options);
+            return DeserializeWorkloadNetworkVmGroupsListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static WorkloadNetworkVmGroupsList DeserializeWorkloadNetworkVmGroupsList(JsonElement element, ModelReaderWriterOptions options)
+        internal static WorkloadNetworkVmGroupsListResult DeserializeWorkloadNetworkVmGroupsListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +169,7 @@ namespace Azure.ResourceManager.Avs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WorkloadNetworkVmGroupsList(value ?? new ChangeTrackingList<WorkloadNetworkVmGroupData>(), nextLink, additionalBinaryDataProperties);
+            return new WorkloadNetworkVmGroupsListResult(value ?? new ChangeTrackingList<WorkloadNetworkVmGroupData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

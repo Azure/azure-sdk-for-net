@@ -1315,7 +1315,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    WorkloadNetworkVmGroupsList result = WorkloadNetworkVmGroupsList.FromResponse(response);
+                    WorkloadNetworkVmGroupsListResult result = WorkloadNetworkVmGroupsListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadNetworkVmGroupData>.FromValues((IReadOnlyList<WorkloadNetworkVmGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1393,7 +1393,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    WorkloadNetworkVmGroupsList result = WorkloadNetworkVmGroupsList.FromResponse(response);
+                    WorkloadNetworkVmGroupsListResult result = WorkloadNetworkVmGroupsListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadNetworkVmGroupData>.FromValues((IReadOnlyList<WorkloadNetworkVmGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

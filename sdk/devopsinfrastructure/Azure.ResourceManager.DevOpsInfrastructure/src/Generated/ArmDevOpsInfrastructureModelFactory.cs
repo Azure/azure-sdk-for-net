@@ -375,6 +375,27 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
             return new DevOpsPoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
+        /// <param name="provisioningState"> The status of the current operation. </param>
+        /// <param name="maximumConcurrency"> Defines how many resources can there be created at any given time. </param>
+        /// <param name="organizationProfile"> Defines the organization in which the pool will be used. </param>
+        /// <param name="agentProfile"> Defines how the machine will be handled once it executed a job. </param>
+        /// <param name="fabricProfile"> Defines the type of fabric the agent will run on. </param>
+        /// <param name="devCenterProjectResourceId"> The resource id of the DevCenter Project the pool belongs to. </param>
+        /// <param name="runtimeWorkFolder"> The target work folder of the task agent on the machine. </param>
+        /// <returns> A new <see cref="Models.PoolUpdateProperties"/> instance for mocking. </returns>
+        public static PoolUpdateProperties PoolUpdateProperties(DevOpsInfrastructureProvisioningState? provisioningState = default, int? maximumConcurrency = default, DevOpsOrganizationProfile organizationProfile = default, DevOpsPoolAgentProfile agentProfile = default, DevOpsFabricProfile fabricProfile = default, string devCenterProjectResourceId = default, string runtimeWorkFolder = default)
+        {
+            return new PoolUpdateProperties(
+                provisioningState,
+                maximumConcurrency,
+                organizationProfile,
+                agentProfile,
+                fabricProfile,
+                devCenterProjectResourceId,
+                runtimeWorkFolder is null ? default : new RuntimeConfiguration(runtimeWorkFolder, default),
+                default);
+        }
+
         /// <summary> The parameters used to check the availability of a resource. </summary>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="type"> The type of resource that is used as the scope of the availability check. </param>

@@ -250,6 +250,52 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new DeviceRegistryAssetPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
+        /// <summary> The updatable properties of the Asset. </summary>
+        /// <param name="isEnabled"> Enabled/Disabled status of the asset. </param>
+        /// <param name="displayName"> Human-readable display name. </param>
+        /// <param name="description"> Human-readable description of the asset. </param>
+        /// <param name="manufacturer"> Asset manufacturer name. </param>
+        /// <param name="manufacturerUri"> Asset manufacturer URI. </param>
+        /// <param name="model"> Asset model name. </param>
+        /// <param name="productCode"> Asset product code. </param>
+        /// <param name="hardwareRevision"> Revision number of the hardware. </param>
+        /// <param name="softwareRevision"> Revision number of the software. </param>
+        /// <param name="documentationUri"> Reference to the documentation. </param>
+        /// <param name="serialNumber"> Asset serial number. </param>
+        /// <param name="attributes"> A set of key-value pairs that contain custom attributes set by the customer. </param>
+        /// <param name="defaultDatasetsConfiguration"> Stringified JSON that contains connector-specific default configuration for all datasets. Each dataset can have its own configuration that overrides the default settings here. </param>
+        /// <param name="defaultEventsConfiguration"> Stringified JSON that contains connector-specific default configuration for all events. Each event can have its own configuration that overrides the default settings here. </param>
+        /// <param name="defaultTopic"> Object that describes the default topic information for the asset. </param>
+        /// <param name="datasets"> Array of datasets that are part of the asset. Each dataset describes the data points that make up the set. </param>
+        /// <param name="events"> Array of events that are part of the asset. Each event can have per-event configuration. </param>
+        /// <returns> A new <see cref="Models.AssetUpdateProperties"/> instance for mocking. </returns>
+        public static AssetUpdateProperties AssetUpdateProperties(bool? isEnabled = default, string displayName = default, string description = default, string manufacturer = default, Uri manufacturerUri = default, string model = default, string productCode = default, string hardwareRevision = default, string softwareRevision = default, Uri documentationUri = default, string serialNumber = default, IDictionary<string, BinaryData> attributes = default, string defaultDatasetsConfiguration = default, string defaultEventsConfiguration = default, DeviceRegistryTopic defaultTopic = default, IEnumerable<DeviceRegistryDataset> datasets = default, IEnumerable<DeviceRegistryEvent> events = default)
+        {
+            attributes ??= new ChangeTrackingDictionary<string, BinaryData>();
+            datasets ??= new ChangeTrackingList<DeviceRegistryDataset>();
+            events ??= new ChangeTrackingList<DeviceRegistryEvent>();
+
+            return new AssetUpdateProperties(
+                isEnabled,
+                displayName,
+                description,
+                manufacturer,
+                manufacturerUri,
+                model,
+                productCode,
+                hardwareRevision,
+                softwareRevision,
+                documentationUri,
+                serialNumber,
+                attributes ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                defaultDatasetsConfiguration,
+                defaultEventsConfiguration,
+                defaultTopic,
+                (datasets ?? new ChangeTrackingList<DeviceRegistryDataset>()).ToList(),
+                (events ?? new ChangeTrackingList<DeviceRegistryEvent>()).ToList(),
+                default);
+        }
+
         /// <summary> Asset Endpoint Profile definition. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -335,6 +381,17 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DeviceRegistryAssetEndpointProfilePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+        }
+
+        /// <summary> The updatable properties of the AssetEndpointProfile. </summary>
+        /// <param name="targetAddress"> The local valid URI specifying the network address/DNS name of a southbound device. The scheme part of the targetAddress URI specifies the type of the device. The additionalConfiguration field holds further connector type specific configuration. </param>
+        /// <param name="endpointProfileType"> Defines the configuration for the connector type that is being used with the endpoint profile. </param>
+        /// <param name="authentication"> Defines the client authentication mechanism to the server. </param>
+        /// <param name="additionalConfiguration"> Stringified JSON that contains connectivity type specific further configuration (e.g. OPC UA, Modbus, ONVIF). </param>
+        /// <returns> A new <see cref="Models.AssetEndpointProfileUpdateProperties"/> instance for mocking. </returns>
+        public static AssetEndpointProfileUpdateProperties AssetEndpointProfileUpdateProperties(Uri targetAddress = default, string endpointProfileType = default, DeviceRegistryAuthentication authentication = default, string additionalConfiguration = default)
+        {
+            return new AssetEndpointProfileUpdateProperties(targetAddress, endpointProfileType, authentication, additionalConfiguration, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>

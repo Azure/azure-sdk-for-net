@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            EdgeConfigTemplateUpdateProperties properties = default;
+            ConfigTemplateUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     {
                         continue;
                     }
-                    properties = EdgeConfigTemplateUpdateProperties.DeserializeEdgeConfigTemplateUpdateProperties(prop.Value, options);
+                    properties = ConfigTemplateUpdateProperties.DeserializeConfigTemplateUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

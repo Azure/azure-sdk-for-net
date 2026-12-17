@@ -10,21 +10,20 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    /// <summary> The updatable properties of the ConfigTemplate. </summary>
-    internal partial class EdgeConfigTemplateUpdateProperties
+    internal partial class ConfigTemplateUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateUpdateProperties"/>. </summary>
-        public EdgeConfigTemplateUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="ConfigTemplateUpdateProperties"/>. </summary>
+        public ConfigTemplateUpdateProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfigTemplateUpdateProperties"/>. </summary>
         /// <param name="description"> Description of config template. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeConfigTemplateUpdateProperties(string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfigTemplateUpdateProperties(string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

@@ -52,6 +52,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
     [ModelReaderWriterBuildable(typeof(ImageVersionProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(ManualResourcePredictionsProfile))]
+    [ModelReaderWriterBuildable(typeof(PoolUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ResourcePredictions))]
     [ModelReaderWriterBuildable(typeof(ResourcePredictionsProfile))]
     [ModelReaderWriterBuildable(typeof(ResourceSkuCapabilities))]

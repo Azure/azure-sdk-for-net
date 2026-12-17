@@ -474,6 +474,33 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeTargetPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
+        /// <summary> The updatable properties of the Target. </summary>
+        /// <param name="description"> Description of target. </param>
+        /// <param name="displayName"> Display name of target. </param>
+        /// <param name="contextId"> ArmId of Context. </param>
+        /// <param name="targetSpecification"> target spec. </param>
+        /// <param name="capabilities"> List of capabilities. </param>
+        /// <param name="hierarchyLevel"> Hierarchy Level. </param>
+        /// <param name="solutionScope"> Scope of the target resource. </param>
+        /// <param name="state"> State of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeTargetPatchProperties"/> instance for mocking. </returns>
+        public static EdgeTargetPatchProperties EdgeTargetPatchProperties(string description = default, string displayName = default, ResourceIdentifier contextId = default, IDictionary<string, BinaryData> targetSpecification = default, IEnumerable<string> capabilities = default, string hierarchyLevel = default, string solutionScope = default, EdgeResourceState? state = default)
+        {
+            targetSpecification ??= new ChangeTrackingDictionary<string, BinaryData>();
+            capabilities ??= new ChangeTrackingList<string>();
+
+            return new EdgeTargetPatchProperties(
+                description,
+                displayName,
+                contextId,
+                targetSpecification ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (capabilities ?? new ChangeTrackingList<string>()).ToList(),
+                hierarchyLevel,
+                solutionScope,
+                state,
+                default);
+        }
+
         /// <summary> Uninstall Solution Parameter. </summary>
         /// <param name="solutionTemplateId"> Solution Template ARM Id. </param>
         /// <param name="solutionInstanceName"> Solution Instance Name. </param>
@@ -790,6 +817,19 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeSolutionTemplatePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
+        /// <summary> The updatable properties of the SolutionTemplate. </summary>
+        /// <param name="description"> Description of Solution template. </param>
+        /// <param name="capabilities"> List of capabilities. </param>
+        /// <param name="state"> State of resource. </param>
+        /// <param name="isExternalValidationEnabled"> Flag to enable external validation. </param>
+        /// <returns> A new <see cref="Models.EdgeSolutionTemplatePatchProperties"/> instance for mocking. </returns>
+        public static EdgeSolutionTemplatePatchProperties EdgeSolutionTemplatePatchProperties(string description = default, IEnumerable<string> capabilities = default, EdgeResourceState? state = default, bool? isExternalValidationEnabled = default)
+        {
+            capabilities ??= new ChangeTrackingList<string>();
+
+            return new EdgeSolutionTemplatePatchProperties(description, (capabilities ?? new ChangeTrackingList<string>()).ToList(), state, isExternalValidationEnabled, default);
+        }
+
         /// <summary> Solution Template Version With Update Type. </summary>
         /// <param name="updateType"> Update type. </param>
         /// <param name="version"> Version to create. </param>
@@ -954,16 +994,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static EdgeConfigTemplateProperties EdgeConfigTemplateProperties(string uniqueIdentifier = default, string description = default, string latestVersion = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
         {
             return new EdgeConfigTemplateProperties(uniqueIdentifier, description, latestVersion, provisioningState, default);
-        }
-
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="configTemplateUpdateDescription"> Description of config template. </param>
-        /// <returns> A new <see cref="Models.EdgeConfigTemplatePatch"/> instance for mocking. </returns>
-        public static EdgeConfigTemplatePatch EdgeConfigTemplatePatch(IDictionary<string, string> tags = default, string configTemplateUpdateDescription = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new EdgeConfigTemplatePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
 
         /// <summary> Config Template Version With Update Type. </summary>
@@ -1308,6 +1338,18 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeContextPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+        }
+
+        /// <summary> The updatable properties of the Context. </summary>
+        /// <param name="capabilities"> List of Capabilities. </param>
+        /// <param name="hierarchies"> List of Hierarchies. </param>
+        /// <returns> A new <see cref="Models.EdgeContextPatchProperties"/> instance for mocking. </returns>
+        public static EdgeContextPatchProperties EdgeContextPatchProperties(IEnumerable<ContextCapability> capabilities = default, IEnumerable<ContextHierarchy> hierarchies = default)
+        {
+            capabilities ??= new ChangeTrackingList<ContextCapability>();
+            hierarchies ??= new ChangeTrackingList<ContextHierarchy>();
+
+            return new EdgeContextPatchProperties((capabilities ?? new ChangeTrackingList<ContextCapability>()).ToList(), (hierarchies ?? new ChangeTrackingList<ContextHierarchy>()).ToList(), default);
         }
 
         /// <summary> Site Reference Resource. </summary>
