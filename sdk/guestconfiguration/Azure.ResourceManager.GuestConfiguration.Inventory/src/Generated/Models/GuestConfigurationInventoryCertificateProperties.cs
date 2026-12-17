@@ -21,8 +21,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         internal GuestConfigurationInventoryCertificateProperties()
         {
             KeyUsage = new ChangeTrackingList<string>();
-            Eku = new ChangeTrackingList<string>();
-            San = new ChangeTrackingList<string>();
+            ExtendedKeyUsage = new ChangeTrackingList<string>();
+            SubjectAlternativeNames = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryCertificateProperties"/>. </summary>
@@ -37,10 +37,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="keyAlgorithm"> Public key algorithm type. </param>
         /// <param name="keySize"> Length of the public key in bits. </param>
         /// <param name="keyUsage"> Key usage flags defining permitted cryptographic operations. </param>
-        /// <param name="eku"> Extended key usage purposes (Server Auth, Client Auth, Code Signing, etc.). </param>
-        /// <param name="san"> Subject alternative names (SANs) from the certificate. </param>
+        /// <param name="extendedKeyUsage"> Extended key usage purposes (Server Auth, Client Auth, Code Signing, etc.). </param>
+        /// <param name="subjectAlternativeNames"> Subject alternative names (SANs) from the certificate. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationInventoryCertificateProperties(DateTimeOffset? lastObservedOn, string subject, string issuer, DateTimeOffset? notBeforeOn, DateTimeOffset? notAfterOn, string thumbprint, string serialNumber, bool? hasPrivateKey, string keyAlgorithm, int? keySize, IReadOnlyList<string> keyUsage, IReadOnlyList<string> eku, IReadOnlyList<string> san, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GuestConfigurationInventoryCertificateProperties(DateTimeOffset? lastObservedOn, string subject, string issuer, DateTimeOffset? notBeforeOn, DateTimeOffset? notAfterOn, string thumbprint, string serialNumber, bool? hasPrivateKey, string keyAlgorithm, int? keySize, IReadOnlyList<string> keyUsage, IReadOnlyList<string> extendedKeyUsage, IReadOnlyList<string> subjectAlternativeNames, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastObservedOn = lastObservedOn;
             Subject = subject;
@@ -53,8 +53,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             KeyAlgorithm = keyAlgorithm;
             KeySize = keySize;
             KeyUsage = keyUsage;
-            Eku = eku;
-            San = san;
+            ExtendedKeyUsage = extendedKeyUsage;
+            SubjectAlternativeNames = subjectAlternativeNames;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -104,10 +104,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> Extended key usage purposes (Server Auth, Client Auth, Code Signing, etc.). </summary>
         [WirePath("eku")]
-        public IReadOnlyList<string> Eku { get; }
+        public IReadOnlyList<string> ExtendedKeyUsage { get; }
 
         /// <summary> Subject alternative names (SANs) from the certificate. </summary>
         [WirePath("san")]
-        public IReadOnlyList<string> San { get; }
+        public IReadOnlyList<string> SubjectAlternativeNames { get; }
     }
 }

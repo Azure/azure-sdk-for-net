@@ -154,10 +154,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 writer.WritePropertyName("errorControl"u8);
                 writer.WriteStringValue(ErrorControl);
             }
-            if (options.Format != "W" && Optional.IsDefined(CheckPoint))
+            if (options.Format != "W" && Optional.IsDefined(Checkpoint))
             {
                 writer.WritePropertyName("checkPoint"u8);
-                writer.WriteNumberValue(CheckPoint.Value);
+                writer.WriteNumberValue(Checkpoint.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(CanInteractWithDesktop))
             {
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             bool? isStarted = default;
             int? exitCode = default;
             string errorControl = default;
-            int? checkPoint = default;
+            int? checkpoint = default;
             bool? canInteractWithDesktop = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    checkPoint = prop.Value.GetInt32();
+                    checkpoint = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("desktopInteract"u8))
@@ -375,7 +375,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 isStarted,
                 exitCode,
                 errorControl,
-                checkPoint,
+                checkpoint,
                 canInteractWithDesktop,
                 additionalBinaryDataProperties);
         }

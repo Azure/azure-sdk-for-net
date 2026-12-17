@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 writer.WritePropertyName("biosVersion"u8);
                 writer.WriteStringValue(BiosVersion);
             }
-            if (options.Format != "W" && Optional.IsDefined(BiosReleaseOn))
+            if (options.Format != "W" && Optional.IsDefined(BiosReleasedOn))
             {
                 writer.WritePropertyName("biosReleaseDate"u8);
-                writer.WriteStringValue(BiosReleaseOn.Value, "O");
+                writer.WriteStringValue(BiosReleasedOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(SystemManufacturer))
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             }
             DateTimeOffset? lastObservedOn = default;
             string biosVersion = default;
-            DateTimeOffset? biosReleaseOn = default;
+            DateTimeOffset? biosReleasedOn = default;
             string systemManufacturer = default;
             string systemProductName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    biosReleaseOn = prop.Value.GetDateTimeOffset("O");
+                    biosReleasedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("systemManufacturer"u8))
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             return new GuestConfigurationInventoryDeviceInfoProperties(
                 lastObservedOn,
                 biosVersion,
-                biosReleaseOn,
+                biosReleasedOn,
                 systemManufacturer,
                 systemProductName,
                 additionalBinaryDataProperties);

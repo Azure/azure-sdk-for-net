@@ -25,15 +25,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInfoProperties"/>. </summary>
         /// <param name="lastObservedOn"> The date and time when the inventory item was last observed on the machine. </param>
         /// <param name="biosVersion"> The BIOS version reported by the system. </param>
-        /// <param name="biosReleaseOn"> The BIOS release date reported by the system. </param>
+        /// <param name="biosReleasedOn"> The BIOS release date reported by the system. </param>
         /// <param name="systemManufacturer"> The system manufacturer name. </param>
         /// <param name="systemProductName"> The system product name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn, string biosVersion, DateTimeOffset? biosReleaseOn, string systemManufacturer, string systemProductName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn, string biosVersion, DateTimeOffset? biosReleasedOn, string systemManufacturer, string systemProductName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastObservedOn = lastObservedOn;
             BiosVersion = biosVersion;
-            BiosReleaseOn = biosReleaseOn;
+            BiosReleasedOn = biosReleasedOn;
             SystemManufacturer = systemManufacturer;
             SystemProductName = systemProductName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> The BIOS release date reported by the system. </summary>
         [WirePath("biosReleaseDate")]
-        public DateTimeOffset? BiosReleaseOn { get; }
+        public DateTimeOffset? BiosReleasedOn { get; }
 
         /// <summary> The system manufacturer name. </summary>
         [WirePath("systemManufacturer")]

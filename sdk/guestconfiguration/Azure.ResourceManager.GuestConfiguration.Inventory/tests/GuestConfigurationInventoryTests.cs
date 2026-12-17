@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
             Assert.That(syncResource.Data.Properties.Publisher, Is.EqualTo("Contoso"));
             Assert.That(syncResource.Data.Properties.DisplayName, Is.EqualTo("Contoso App"));
             Assert.That(syncResource.Data.Properties.LastObservedOn, Is.EqualTo(new DateTimeOffset(2026, 3, 1, 12, 0, 0, TimeSpan.Zero)));
-            Assert.That(syncResource.Data.Properties.InstallOn, Is.EqualTo(new DateTimeOffset(2026, 2, 1, 8, 30, 0, TimeSpan.Zero)));
+            Assert.That(syncResource.Data.Properties.InstalledOn, Is.EqualTo(new DateTimeOffset(2026, 2, 1, 8, 30, 0, TimeSpan.Zero)));
             Assert.That(syncResource.Data.Properties.Uri, Is.EqualTo(new Uri("https://contoso.example/app")));
 
             VmApplicationResource asyncResource = (await collection.GetAsync("app1")).Value;
@@ -257,6 +257,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
                             "\"acceptStop\":true," +
                             "\"delayedAutoStart\":false," +
                             "\"started\":true," +
+                            "\"checkPoint\":42," +
                             "\"desktopInteract\":false" +
                         "}}");
                 }
@@ -298,10 +299,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
             Assert.That(certProps.NotBeforeOn, Is.EqualTo(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero)));
             Assert.That(certProps.NotAfterOn, Is.EqualTo(new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero)));
             Assert.That(certProps.HasPrivateKey, Is.True);
+            Assert.That(certProps.ExtendedKeyUsage, Is.EqualTo(new[] { "1.3.6.1.5.5.7.3.1" }));
+            Assert.That(certProps.SubjectAlternativeNames, Is.EqualTo(new[] { "contoso.example" }));
 
             GuestConfigurationInventoryDeviceInfoProperties devProps = (await client.GetArcDeviceInfoAsync(ArcScope, "dev1")).Value.Data.Properties;
             Assert.That(devProps.BiosVersion, Is.EqualTo("1.0.0"));
-            Assert.That(devProps.BiosReleaseOn, Is.EqualTo(new DateTimeOffset(2025, 11, 15, 0, 0, 0, TimeSpan.Zero)));
+            Assert.That(devProps.BiosReleasedOn, Is.EqualTo(new DateTimeOffset(2025, 11, 15, 0, 0, 0, TimeSpan.Zero)));
 
             GuestConfigurationInventoryGroupProperties grpProps = (await client.GetVmGroupAsync(VmScope, "grp1")).Value.Data.Properties;
             Assert.That(grpProps.GroupId, Is.EqualTo("S-1-5-32-544"));
@@ -313,6 +316,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
             Assert.That(svcProps.CanStop, Is.True);
             Assert.That(svcProps.IsAutoStartDelayed, Is.False);
             Assert.That(svcProps.IsStarted, Is.True);
+            Assert.That(svcProps.Checkpoint, Is.EqualTo(42));
             Assert.That(svcProps.CanInteractWithDesktop, Is.False);
 
             GuestConfigurationInventoryUserProperties userProps = (await client.GetVmUserAsync(VmScope, "user1")).Value.Data.Properties;

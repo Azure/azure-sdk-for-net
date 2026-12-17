@@ -46,14 +46,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="productCode"> Product code that identifies the installed application. </param>
         /// <param name="packageCode"> Package code that identifies the installed package. </param>
         /// <param name="description"> Free-text description of the application. </param>
-        /// <param name="installOn"> Date and time the application was installed. </param>
+        /// <param name="installedOn"> Date and time the application was installed. </param>
         /// <param name="installLocation"> Filesystem path where the application is installed. </param>
         /// <param name="installSource"> Original media path or URL the installer was run from. </param>
         /// <param name="packageSource"> Source from which the application package was installed. </param>
         /// <param name="uri"> URL associated with the installed application. </param>
         /// <param name="uninstallString"> Registry-derived command to remove the application. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationInventoryApplicationProperties"/> instance for mocking. </returns>
-        public static GuestConfigurationInventoryApplicationProperties GuestConfigurationInventoryApplicationProperties(DateTimeOffset? lastObservedOn = default, string version = default, string publisher = default, string architecture = default, string applicationType = default, string displayName = default, string productCode = default, string packageCode = default, string description = default, DateTimeOffset? installOn = default, string installLocation = default, string installSource = default, string packageSource = default, Uri uri = default, string uninstallString = default)
+        public static GuestConfigurationInventoryApplicationProperties GuestConfigurationInventoryApplicationProperties(DateTimeOffset? lastObservedOn = default, string version = default, string publisher = default, string architecture = default, string applicationType = default, string displayName = default, string productCode = default, string packageCode = default, string description = default, DateTimeOffset? installedOn = default, string installLocation = default, string installSource = default, string packageSource = default, Uri uri = default, string uninstallString = default)
         {
             return new GuestConfigurationInventoryApplicationProperties(
                 lastObservedOn,
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 productCode,
                 packageCode,
                 description,
-                installOn,
+                installedOn,
                 installLocation,
                 installSource,
                 packageSource,
@@ -104,14 +104,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="keyAlgorithm"> Public key algorithm type. </param>
         /// <param name="keySize"> Length of the public key in bits. </param>
         /// <param name="keyUsage"> Key usage flags defining permitted cryptographic operations. </param>
-        /// <param name="eku"> Extended key usage purposes (Server Auth, Client Auth, Code Signing, etc.). </param>
-        /// <param name="san"> Subject alternative names (SANs) from the certificate. </param>
+        /// <param name="extendedKeyUsage"> Extended key usage purposes (Server Auth, Client Auth, Code Signing, etc.). </param>
+        /// <param name="subjectAlternativeNames"> Subject alternative names (SANs) from the certificate. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationInventoryCertificateProperties"/> instance for mocking. </returns>
-        public static GuestConfigurationInventoryCertificateProperties GuestConfigurationInventoryCertificateProperties(DateTimeOffset? lastObservedOn = default, string subject = default, string issuer = default, DateTimeOffset? notBeforeOn = default, DateTimeOffset? notAfterOn = default, string thumbprint = default, string serialNumber = default, bool? hasPrivateKey = default, string keyAlgorithm = default, int? keySize = default, IEnumerable<string> keyUsage = default, IEnumerable<string> eku = default, IEnumerable<string> san = default)
+        public static GuestConfigurationInventoryCertificateProperties GuestConfigurationInventoryCertificateProperties(DateTimeOffset? lastObservedOn = default, string subject = default, string issuer = default, DateTimeOffset? notBeforeOn = default, DateTimeOffset? notAfterOn = default, string thumbprint = default, string serialNumber = default, bool? hasPrivateKey = default, string keyAlgorithm = default, int? keySize = default, IEnumerable<string> keyUsage = default, IEnumerable<string> extendedKeyUsage = default, IEnumerable<string> subjectAlternativeNames = default)
         {
             keyUsage ??= new ChangeTrackingList<string>();
-            eku ??= new ChangeTrackingList<string>();
-            san ??= new ChangeTrackingList<string>();
+            extendedKeyUsage ??= new ChangeTrackingList<string>();
+            subjectAlternativeNames ??= new ChangeTrackingList<string>();
 
             return new GuestConfigurationInventoryCertificateProperties(
                 lastObservedOn,
@@ -125,8 +125,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 keyAlgorithm,
                 keySize,
                 (keyUsage ?? new ChangeTrackingList<string>()).ToList(),
-                (eku ?? new ChangeTrackingList<string>()).ToList(),
-                (san ?? new ChangeTrackingList<string>()).ToList(),
+                (extendedKeyUsage ?? new ChangeTrackingList<string>()).ToList(),
+                (subjectAlternativeNames ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
@@ -262,10 +262,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="isStarted"> Whether the service has started. </param>
         /// <param name="exitCode"> The exit code from the last service termination. </param>
         /// <param name="errorControl"> Severity of the error if this service fails to start during startup. </param>
-        /// <param name="checkPoint"> The checkpoint value from the last service state update. </param>
+        /// <param name="checkpoint"> The checkpoint value from the last service state update. </param>
         /// <param name="canInteractWithDesktop"> Whether the service can interact with the desktop. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationInventoryServiceProperties"/> instance for mocking. </returns>
-        public static GuestConfigurationInventoryServiceProperties GuestConfigurationInventoryServiceProperties(DateTimeOffset? lastObservedOn = default, string displayName = default, string serviceType = default, string description = default, string status = default, string state = default, int? processId = default, string startType = default, string pathName = default, string userName = default, bool? canPause = default, bool? canStop = default, bool? isAutoStartDelayed = default, bool? isStarted = default, int? exitCode = default, string errorControl = default, int? checkPoint = default, bool? canInteractWithDesktop = default)
+        public static GuestConfigurationInventoryServiceProperties GuestConfigurationInventoryServiceProperties(DateTimeOffset? lastObservedOn = default, string displayName = default, string serviceType = default, string description = default, string status = default, string state = default, int? processId = default, string startType = default, string pathName = default, string userName = default, bool? canPause = default, bool? canStop = default, bool? isAutoStartDelayed = default, bool? isStarted = default, int? exitCode = default, string errorControl = default, int? checkpoint = default, bool? canInteractWithDesktop = default)
         {
             return new GuestConfigurationInventoryServiceProperties(
                 lastObservedOn,
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 isStarted,
                 exitCode,
                 errorControl,
-                checkPoint,
+                checkpoint,
                 canInteractWithDesktop,
                 default);
         }
@@ -348,16 +348,16 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Properties of a device info inventory item. </summary>
         /// <param name="lastObservedOn"> The date and time when the inventory item was last observed on the machine. </param>
         /// <param name="biosVersion"> The BIOS version reported by the system. </param>
-        /// <param name="biosReleaseOn"> The BIOS release date reported by the system. </param>
+        /// <param name="biosReleasedOn"> The BIOS release date reported by the system. </param>
         /// <param name="systemManufacturer"> The system manufacturer name. </param>
         /// <param name="systemProductName"> The system product name. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationInventoryDeviceInfoProperties"/> instance for mocking. </returns>
-        public static GuestConfigurationInventoryDeviceInfoProperties GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleaseOn = default, string systemManufacturer = default, string systemProductName = default)
+        public static GuestConfigurationInventoryDeviceInfoProperties GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleasedOn = default, string systemManufacturer = default, string systemProductName = default)
         {
             return new GuestConfigurationInventoryDeviceInfoProperties(
                 lastObservedOn,
                 biosVersion,
-                biosReleaseOn,
+                biosReleasedOn,
                 systemManufacturer,
                 systemProductName,
                 default);

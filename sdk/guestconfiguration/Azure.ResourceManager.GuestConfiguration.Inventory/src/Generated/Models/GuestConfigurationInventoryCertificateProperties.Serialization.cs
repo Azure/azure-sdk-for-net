@@ -139,11 +139,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Eku))
+            if (options.Format != "W" && Optional.IsCollectionDefined(ExtendedKeyUsage))
             {
                 writer.WritePropertyName("eku"u8);
                 writer.WriteStartArray();
-                foreach (string item in Eku)
+                foreach (string item in ExtendedKeyUsage)
                 {
                     if (item == null)
                     {
@@ -154,11 +154,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(San))
+            if (options.Format != "W" && Optional.IsCollectionDefined(SubjectAlternativeNames))
             {
                 writer.WritePropertyName("san"u8);
                 writer.WriteStartArray();
-                foreach (string item in San)
+                foreach (string item in SubjectAlternativeNames)
                 {
                     if (item == null)
                     {
@@ -222,8 +222,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             string keyAlgorithm = default;
             int? keySize = default;
             IReadOnlyList<string> keyUsage = default;
-            IReadOnlyList<string> eku = default;
-            IReadOnlyList<string> san = default;
+            IReadOnlyList<string> extendedKeyUsage = default;
+            IReadOnlyList<string> subjectAlternativeNames = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                             array.Add(item.GetString());
                         }
                     }
-                    eku = array;
+                    extendedKeyUsage = array;
                     continue;
                 }
                 if (prop.NameEquals("san"u8))
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                             array.Add(item.GetString());
                         }
                     }
-                    san = array;
+                    subjectAlternativeNames = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -377,8 +377,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 keyAlgorithm,
                 keySize,
                 keyUsage ?? new ChangeTrackingList<string>(),
-                eku ?? new ChangeTrackingList<string>(),
-                san ?? new ChangeTrackingList<string>(),
+                extendedKeyUsage ?? new ChangeTrackingList<string>(),
+                subjectAlternativeNames ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }
     }

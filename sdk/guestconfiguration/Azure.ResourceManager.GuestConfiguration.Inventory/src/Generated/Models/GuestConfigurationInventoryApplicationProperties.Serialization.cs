@@ -119,10 +119,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (options.Format != "W" && Optional.IsDefined(InstallOn))
+            if (options.Format != "W" && Optional.IsDefined(InstalledOn))
             {
                 writer.WritePropertyName("installDate"u8);
-                writer.WriteStringValue(InstallOn.Value, "O");
+                writer.WriteStringValue(InstalledOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(InstallLocation))
             {
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             string productCode = default;
             string packageCode = default;
             string description = default;
-            DateTimeOffset? installOn = default;
+            DateTimeOffset? installedOn = default;
             string installLocation = default;
             string installSource = default;
             string packageSource = default;
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    installOn = prop.Value.GetDateTimeOffset("O");
+                    installedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("installLocation"u8))
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 productCode,
                 packageCode,
                 description,
-                installOn,
+                installedOn,
                 installLocation,
                 installSource,
                 packageSource,

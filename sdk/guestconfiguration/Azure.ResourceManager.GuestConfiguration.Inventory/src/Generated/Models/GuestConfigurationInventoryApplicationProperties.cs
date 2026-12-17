@@ -32,14 +32,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="productCode"> Product code that identifies the installed application. </param>
         /// <param name="packageCode"> Package code that identifies the installed package. </param>
         /// <param name="description"> Free-text description of the application. </param>
-        /// <param name="installOn"> Date and time the application was installed. </param>
+        /// <param name="installedOn"> Date and time the application was installed. </param>
         /// <param name="installLocation"> Filesystem path where the application is installed. </param>
         /// <param name="installSource"> Original media path or URL the installer was run from. </param>
         /// <param name="packageSource"> Source from which the application package was installed. </param>
         /// <param name="uri"> URL associated with the installed application. </param>
         /// <param name="uninstallString"> Registry-derived command to remove the application. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationInventoryApplicationProperties(DateTimeOffset? lastObservedOn, string version, string publisher, string architecture, string applicationType, string displayName, string productCode, string packageCode, string description, DateTimeOffset? installOn, string installLocation, string installSource, string packageSource, Uri uri, string uninstallString, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GuestConfigurationInventoryApplicationProperties(DateTimeOffset? lastObservedOn, string version, string publisher, string architecture, string applicationType, string displayName, string productCode, string packageCode, string description, DateTimeOffset? installedOn, string installLocation, string installSource, string packageSource, Uri uri, string uninstallString, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastObservedOn = lastObservedOn;
             Version = version;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             ProductCode = productCode;
             PackageCode = packageCode;
             Description = description;
-            InstallOn = installOn;
+            InstalledOn = installedOn;
             InstallLocation = installLocation;
             InstallSource = installSource;
             PackageSource = packageSource;
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> Date and time the application was installed. </summary>
         [WirePath("installDate")]
-        public DateTimeOffset? InstallOn { get; }
+        public DateTimeOffset? InstalledOn { get; }
 
         /// <summary> Filesystem path where the application is installed. </summary>
         [WirePath("installLocation")]

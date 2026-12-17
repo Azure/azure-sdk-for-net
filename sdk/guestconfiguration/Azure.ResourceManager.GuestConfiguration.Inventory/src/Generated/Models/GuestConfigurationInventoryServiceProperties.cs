@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="isStarted"> Whether the service has started. </param>
         /// <param name="exitCode"> The exit code from the last service termination. </param>
         /// <param name="errorControl"> Severity of the error if this service fails to start during startup. </param>
-        /// <param name="checkPoint"> The checkpoint value from the last service state update. </param>
+        /// <param name="checkpoint"> The checkpoint value from the last service state update. </param>
         /// <param name="canInteractWithDesktop"> Whether the service can interact with the desktop. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationInventoryServiceProperties(DateTimeOffset? lastObservedOn, string displayName, string serviceType, string description, string status, string state, int? processId, string startType, string pathName, string userName, bool? canPause, bool? canStop, bool? isAutoStartDelayed, bool? isStarted, int? exitCode, string errorControl, int? checkPoint, bool? canInteractWithDesktop, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GuestConfigurationInventoryServiceProperties(DateTimeOffset? lastObservedOn, string displayName, string serviceType, string description, string status, string state, int? processId, string startType, string pathName, string userName, bool? canPause, bool? canStop, bool? isAutoStartDelayed, bool? isStarted, int? exitCode, string errorControl, int? checkpoint, bool? canInteractWithDesktop, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastObservedOn = lastObservedOn;
             DisplayName = displayName;
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             IsStarted = isStarted;
             ExitCode = exitCode;
             ErrorControl = errorControl;
-            CheckPoint = checkPoint;
+            Checkpoint = checkpoint;
             CanInteractWithDesktop = canInteractWithDesktop;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> The checkpoint value from the last service state update. </summary>
         [WirePath("checkPoint")]
-        public int? CheckPoint { get; }
+        public int? Checkpoint { get; }
 
         /// <summary> Whether the service can interact with the desktop. </summary>
         [WirePath("desktopInteract")]
