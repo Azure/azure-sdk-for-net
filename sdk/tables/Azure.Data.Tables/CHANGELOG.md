@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed a `MissingMethodException` thrown when querying entities from an application published with `PublishTrimmed` or Native AOT. Dictionary-based entities such as `TableEntity` no longer construct the reflection-based type binder or use `Activator.CreateInstance<T>()`, neither of which survives trimming. ([#65626](https://github.com/Azure/azure-sdk-for-net/issues/65626))
+
 ### Other Changes
 
 ## 12.13.0 (2026-09-23)
