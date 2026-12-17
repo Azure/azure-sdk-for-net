@@ -4,6 +4,7 @@
 using System;
 using System.Linq;
 using Azure.Core;
+using Azure.Generator.Providers;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
@@ -20,7 +21,9 @@ namespace Azure.Generator.StubLibrary
 
         protected override TypeProvider? VisitType(TypeProvider type)
         {
-            if (!type.DeclarationModifiers.HasFlag(TypeSignatureModifiers.Public) &&
+            // The operation types are internal, so their partial client declaration has no public API.
+            if (type is ClientLongRunningOpsProvider ||
+                !type.DeclarationModifiers.HasFlag(TypeSignatureModifiers.Public) &&
                 !type.Name.StartsWith("Unknown", StringComparison.Ordinal) &&
                 !type.Name.Equals("MultiPartFormDataRequestContent", StringComparison.Ordinal))
                 return null;

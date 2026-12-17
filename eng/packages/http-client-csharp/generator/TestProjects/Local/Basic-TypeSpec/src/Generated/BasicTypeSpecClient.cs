@@ -1593,6 +1593,282 @@ namespace BasicTypeSpec
         }
 
         /// <summary>
+        /// [Protocol Method] Get the status of a job.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="jobId"></param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Response GetJobStatus(string jobId, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.GetJobStatus");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
+
+                using HttpMessage message = CreateGetJobStatusRequest(jobId, context);
+                return Pipeline.ProcessMessage(message, context);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// [Protocol Method] Get the status of a job.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="jobId"></param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Response> GetJobStatusAsync(string jobId, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.GetJobStatus");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
+
+                using HttpMessage message = CreateGetJobStatusRequest(jobId, context);
+                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Get the status of a job. </summary>
+        /// <param name="jobId"></param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<JobStatus> GetJobStatus(string jobId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
+
+            Response result = GetJobStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue((JobStatus)result, result);
+        }
+
+        /// <summary> Get the status of a job. </summary>
+        /// <param name="jobId"></param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<JobStatus>> GetJobStatusAsync(string jobId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
+
+            Response result = await GetJobStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((JobStatus)result, result);
+        }
+
+        /// <summary> Start a long-running job whose operation ID is read from the polling URI. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Operation<BinaryData> StartJob(WaitUntil waitUntil, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.StartJob");
+            scope.Start();
+            try
+            {
+                using HttpMessage message = CreateStartJobRequest(context);
+                return ProtocolOperationHelpers.ProcessMessageWithMonitor(Pipeline, message, ClientDiagnostics, "BasicTypeSpecClient.StartJob", OperationFinalStateVia.OperationLocation, context, waitUntil, response => response.Content, (operation, monitor) => new StartJobOperation(operation, monitor));
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Start a long-running job whose operation ID is read from the polling URI. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Operation<BinaryData>> StartJobAsync(WaitUntil waitUntil, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.StartJob");
+            scope.Start();
+            try
+            {
+                using HttpMessage message = CreateStartJobRequest(context);
+                return await ProtocolOperationHelpers.ProcessMessageWithMonitorAsync(Pipeline, message, ClientDiagnostics, "BasicTypeSpecClient.StartJob", OperationFinalStateVia.OperationLocation, context, waitUntil, response => response.Content, (operation, monitor) => new StartJobOperation(operation, monitor)).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Start a long-running job whose operation ID is read from the polling URI. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        public virtual Operation<JobResult> StartJob(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        {
+            return ProtocolOperationHelpers.Convert(StartJob(waitUntil, cancellationToken.ToRequestContext()), response => JobResult.FromLroResponse(response), ClientDiagnostics, "BasicTypeSpecClient.StartJob");
+        }
+
+        /// <summary> Start a long-running job whose operation ID is read from the polling URI. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        public virtual async Task<Operation<JobResult>> StartJobAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        {
+            return ProtocolOperationHelpers.Convert(await StartJobAsync(waitUntil, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => JobResult.FromLroResponse(response), ClientDiagnostics, "BasicTypeSpecClient.StartJob");
+        }
+
+        /// <summary>
+        /// [Protocol Method] Get the status of an export.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Response GetExportStatus(RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.GetExportStatus");
+            scope.Start();
+            try
+            {
+                using HttpMessage message = CreateGetExportStatusRequest(context);
+                return Pipeline.ProcessMessage(message, context);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// [Protocol Method] Get the status of an export.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Response> GetExportStatusAsync(RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.GetExportStatus");
+            scope.Start();
+            try
+            {
+                using HttpMessage message = CreateGetExportStatusRequest(context);
+                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Get the status of an export. </summary>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<ExportStatus> GetExportStatus(CancellationToken cancellationToken = default)
+        {
+            Response result = GetExportStatus(cancellationToken.ToRequestContext());
+            return Response.FromValue((ExportStatus)result, result);
+        }
+
+        /// <summary> Get the status of an export. </summary>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<ExportStatus>> GetExportStatusAsync(CancellationToken cancellationToken = default)
+        {
+            Response result = await GetExportStatusAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((ExportStatus)result, result);
+        }
+
+        /// <summary> Start a long-running export whose operation ID is read from the status monitor. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Operation<BinaryData> StartExport(WaitUntil waitUntil, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.StartExport");
+            scope.Start();
+            try
+            {
+                using HttpMessage message = CreateStartExportRequest(context);
+                return ProtocolOperationHelpers.ProcessMessageWithMonitor(Pipeline, message, ClientDiagnostics, "BasicTypeSpecClient.StartExport", OperationFinalStateVia.OperationLocation, context, waitUntil, response => response.Content, (operation, monitor) => new StartExportOperation(operation, monitor));
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Start a long-running export whose operation ID is read from the status monitor. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Operation<BinaryData>> StartExportAsync(WaitUntil waitUntil, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BasicTypeSpecClient.StartExport");
+            scope.Start();
+            try
+            {
+                using HttpMessage message = CreateStartExportRequest(context);
+                return await ProtocolOperationHelpers.ProcessMessageWithMonitorAsync(Pipeline, message, ClientDiagnostics, "BasicTypeSpecClient.StartExport", OperationFinalStateVia.OperationLocation, context, waitUntil, response => response.Content, (operation, monitor) => new StartExportOperation(operation, monitor)).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Start a long-running export whose operation ID is read from the status monitor. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        public virtual Operation<JobResult> StartExport(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        {
+            return ProtocolOperationHelpers.Convert(StartExport(waitUntil, cancellationToken.ToRequestContext()), response => JobResult.FromLroResponse(response), ClientDiagnostics, "BasicTypeSpecClient.StartExport");
+        }
+
+        /// <summary> Start a long-running export whose operation ID is read from the status monitor. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        public virtual async Task<Operation<JobResult>> StartExportAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        {
+            return ProtocolOperationHelpers.Convert(await StartExportAsync(waitUntil, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => JobResult.FromLroResponse(response), ClientDiagnostics, "BasicTypeSpecClient.StartExport");
+        }
+
+        /// <summary>
         /// [Protocol Method] List things with nextlink
         /// <list type="bullet">
         /// <item>
