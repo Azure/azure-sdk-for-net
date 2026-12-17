@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.FileShares
                     {
                         yield break;
                     }
-                    FileSharesPrivateEndpointConnectionListResult result = FileSharesPrivateEndpointConnectionListResult.FromResponse(response);
+                    FileSharePrivateEndpointConnectionListResult result = FileSharePrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FileSharePrivateEndpointConnectionData>.FromValues((IReadOnlyList<FileSharePrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.FileShares
                     {
                         yield break;
                     }
-                    FileSharesPrivateEndpointConnectionListResult result = FileSharesPrivateEndpointConnectionListResult.FromResponse(response);
+                    FileSharePrivateEndpointConnectionListResult result = FileSharePrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FileSharePrivateEndpointConnectionData>.FromValues((IReadOnlyList<FileSharePrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
