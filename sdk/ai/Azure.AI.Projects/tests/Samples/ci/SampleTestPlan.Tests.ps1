@@ -15,9 +15,21 @@ Describe 'Dynamic sample queue assignment' {
         $plan.matrix.Contains('q1') | Should Be $true
         $template = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'sample-tests-stages.yml') -Raw
         $template | Should Match "dependsOn: Plan"
-        $template | Should Match "Matrix: stageDependencies.Plan.Plan.outputs\['Discover.WorkerMatrix'\]"
+        $template | Should Match 'template: \./sample-live-job\.yml'
         $template.IndexOf('Invalid or empty worker assignment.') |
             Should BeLessThan $template.IndexOf('- ${{ parameters.PreSteps }}')
+    }
+
+    It 'uses the package-local Azure CLI job for the generated matrix and exact filters' {
+        $job = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'sample-live-job.yml') -Raw
+        $job | Should Match 'matrix: \$\[ stageDependencies\.Plan\.Plan\.outputs\[''Discover\.WorkerMatrix''\] \]'
+        $job | Should Match 'task: AzureCLI@2'
+        $job | Should Match 'AZURE_TOKEN_CREDENTIALS: AzureCliCredential'
+        $job | Should Match 'ADDITIONAL_TEST_FILTERS: \$\(AdditionalTestFilters\)'
+        $job | Should Match '--filter \$filter'
+        $job | Should Match 'exit \$LASTEXITCODE'
+        $job.IndexOf('- ${{ parameters.PreSteps }}') | Should BeLessThan $job.IndexOf('- task: AzureCLI@2')
+        $job.IndexOf('- task: AzureCLI@2') | Should BeLessThan $job.IndexOf('- ${{ parameters.PostSteps }}')
     }
 
     It 'distributes <Count> samples across up to <Queues> queues without repeats or empty workers' -TestCases @(

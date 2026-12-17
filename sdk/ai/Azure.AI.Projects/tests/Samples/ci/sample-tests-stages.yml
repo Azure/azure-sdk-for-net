@@ -76,24 +76,9 @@ extends:
           - template: /eng/pipelines/templates/variables/globals.yml@self
           - template: /eng/pipelines/templates/variables/image.yml@self
         jobs:
-          - template: /eng/pipelines/templates/jobs/live.tests.yml
+          - template: ./sample-live-job.yml
             parameters:
-              OSName: linux
-              Matrix: stageDependencies.Plan.Plan.outputs['Discover.WorkerMatrix']
               MaxParallel: ${{ parameters.MaxParallel }}
-              TimeoutInMinutes: 120
-              ServiceDirectory: ai
-              Location: East US
-              DeployTestResources: false
-              UseFederatedAuth: true
-              IgnoreTestFailures: false
-              CloudConfig:
-                Cloud: Public
-                ServiceConnection: azure-sdk-tests
-                UseAzureCliForTests: true
-                SubscriptionConfiguration:
-                SubscriptionConfigurations:
-                SubscriptionConfigurationFilePaths:
               EnvVars: ${{ parameters.EnvVars }}
               PreSteps:
                 - task: DownloadPipelineArtifact@2

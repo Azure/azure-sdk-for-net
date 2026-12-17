@@ -77,7 +77,8 @@ The pipeline publishes the project endpoint, model name, generated agent name,
 and subscription, tenant, and resource group as environment variables after
 deployment succeeds. `MODEL_PUBLISHER` is set to `OpenAI`. In Azure Pipelines,
 test environments use `AzurePipelinesCredential` and samples using
-`DefaultAzureCredential` use the task's scoped Azure CLI session. Local live
+`DefaultAzureCredential` use the scoped Azure CLI session from the package-local
+[sample job](./sample-live-job.yml). Local live
 and record runs use `DefaultAzureCredential` and process environment variables;
 the tests never provision resources on a missing setting or load legacy
 encrypted test-resource env files.
