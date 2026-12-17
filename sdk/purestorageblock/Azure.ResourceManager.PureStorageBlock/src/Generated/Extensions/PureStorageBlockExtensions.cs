@@ -12,6 +12,7 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.PureStorageBlock.Mocking;
+using Azure.ResourceManager.PureStorageBlock.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.PureStorageBlock
@@ -143,6 +144,78 @@ namespace Azure.ResourceManager.PureStorageBlock
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockablePureStorageBlockArmClient(client).GetPureStorageAvsVmVolumeResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="PureStorageVolumeGroupResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockArmClient.GetPureStorageVolumeGroupResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="PureStorageVolumeGroupResource"/> object. </returns>
+        public static PureStorageVolumeGroupResource GetPureStorageVolumeGroupResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockablePureStorageBlockArmClient(client).GetPureStorageVolumeGroupResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="PureStorageVolumeResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockArmClient.GetPureStorageVolumeResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="PureStorageVolumeResource"/> object. </returns>
+        public static PureStorageVolumeResource GetPureStorageVolumeResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockablePureStorageBlockArmClient(client).GetPureStorageVolumeResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="PureStorageRecoverableVolumeGroupResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockArmClient.GetPureStorageRecoverableVolumeGroupResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="PureStorageRecoverableVolumeGroupResource"/> object. </returns>
+        public static PureStorageRecoverableVolumeGroupResource GetPureStorageRecoverableVolumeGroupResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockablePureStorageBlockArmClient(client).GetPureStorageRecoverableVolumeGroupResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="PureStorageVolumeGroupSnapshotResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockArmClient.GetPureStorageVolumeGroupSnapshotResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="PureStorageVolumeGroupSnapshotResource"/> object. </returns>
+        public static PureStorageVolumeGroupSnapshotResource GetPureStorageVolumeGroupSnapshotResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockablePureStorageBlockArmClient(client).GetPureStorageVolumeGroupSnapshotResource(id);
         }
 
         /// <summary>
@@ -325,6 +398,44 @@ namespace Azure.ResourceManager.PureStorageBlock
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
             return GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).GetPureStoragePools(cancellationToken);
+        }
+
+        /// <summary>
+        /// Activate the SaaS resource
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockSubscriptionResource.ActivatePureStorageSaaSResourceAsync(WaitUntil, PureStorageBlockActivateSaaSContent, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="content"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        public static async Task<ArmOperation<PureStorageBlockSaaSResourceDetailsResult>> ActivatePureStorageSaaSResourceAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PureStorageBlockActivateSaaSContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return await GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).ActivatePureStorageSaaSResourceAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Activate the SaaS resource
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockSubscriptionResource.ActivatePureStorageSaaSResource(WaitUntil, PureStorageBlockActivateSaaSContent, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="content"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        public static ArmOperation<PureStorageBlockSaaSResourceDetailsResult> ActivatePureStorageSaaSResource(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PureStorageBlockActivateSaaSContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).ActivatePureStorageSaaSResource(waitUntil, content, cancellationToken);
         }
     }
 }
