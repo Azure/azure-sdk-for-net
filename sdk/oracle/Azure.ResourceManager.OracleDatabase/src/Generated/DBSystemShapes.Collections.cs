@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DBSystemShapeListResult result = DBSystemShapeListResult.FromResponse(response);
+                    OracleDBSystemShapeListResult result = OracleDBSystemShapeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleDBSystemShapeData>.FromValues((IReadOnlyList<OracleDBSystemShapeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DBSystemShapeListResult result = DBSystemShapeListResult.FromResponse(response);
+                    OracleDBSystemShapeListResult result = OracleDBSystemShapeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleDBSystemShapeData>.FromValues((IReadOnlyList<OracleDBSystemShapeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

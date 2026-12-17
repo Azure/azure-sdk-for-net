@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    VerifierWorkspaceListResult result = VerifierWorkspaceListResult.FromResponse(response);
+                    NetworkVerifierWorkspaceListResult result = NetworkVerifierWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkVerifierWorkspaceData>.FromValues((IReadOnlyList<NetworkVerifierWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    VerifierWorkspaceListResult result = VerifierWorkspaceListResult.FromResponse(response);
+                    NetworkVerifierWorkspaceListResult result = NetworkVerifierWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkVerifierWorkspaceData>.FromValues((IReadOnlyList<NetworkVerifierWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.OperationalInsights
                     {
                         yield break;
                     }
-                    LogAnalyticsQueryPackQueryListResult result = LogAnalyticsQueryPackQueryListResult.FromResponse(response);
+                    LogAnalyticsQueryListResult result = LogAnalyticsQueryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LogAnalyticsQueryData>.FromValues((IReadOnlyList<LogAnalyticsQueryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.OperationalInsights
                     {
                         yield break;
                     }
-                    LogAnalyticsQueryPackQueryListResult result = LogAnalyticsQueryPackQueryListResult.FromResponse(response);
+                    LogAnalyticsQueryListResult result = LogAnalyticsQueryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LogAnalyticsQueryData>.FromValues((IReadOnlyList<LogAnalyticsQueryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.OperationalInsights
                     {
                         yield break;
                     }
-                    LogAnalyticsQueryPackQueryListResult result = LogAnalyticsQueryPackQueryListResult.FromResponse(response);
+                    LogAnalyticsQueryListResult result = LogAnalyticsQueryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LogAnalyticsQueryData>.FromValues((IReadOnlyList<LogAnalyticsQueryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.OperationalInsights
                     {
                         yield break;
                     }
-                    LogAnalyticsQueryPackQueryListResult result = LogAnalyticsQueryPackQueryListResult.FromResponse(response);
+                    LogAnalyticsQueryListResult result = LogAnalyticsQueryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LogAnalyticsQueryData>.FromValues((IReadOnlyList<LogAnalyticsQueryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
