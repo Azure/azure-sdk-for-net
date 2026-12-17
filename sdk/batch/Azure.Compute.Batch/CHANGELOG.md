@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed `CreateTasks` and `CreateTasksAsync` silently dropping tasks when a create-task-collection request failed with an error other than `TooManyRequests` or `RequestBodyTooLarge` (for example `JobNotFound`). The error is now surfaced as a `ParallelOperationsException`.
+
 ### Other Changes
 
 ## 1.1.0 (2026-12-02)
