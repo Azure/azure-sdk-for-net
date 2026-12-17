@@ -250,52 +250,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new DeviceRegistryAssetPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <summary> The updatable properties of the Asset. </summary>
-        /// <param name="isEnabled"> Enabled/Disabled status of the asset. </param>
-        /// <param name="displayName"> Human-readable display name. </param>
-        /// <param name="description"> Human-readable description of the asset. </param>
-        /// <param name="manufacturer"> Asset manufacturer name. </param>
-        /// <param name="manufacturerUri"> Asset manufacturer URI. </param>
-        /// <param name="model"> Asset model name. </param>
-        /// <param name="productCode"> Asset product code. </param>
-        /// <param name="hardwareRevision"> Revision number of the hardware. </param>
-        /// <param name="softwareRevision"> Revision number of the software. </param>
-        /// <param name="documentationUri"> Reference to the documentation. </param>
-        /// <param name="serialNumber"> Asset serial number. </param>
-        /// <param name="attributes"> A set of key-value pairs that contain custom attributes set by the customer. </param>
-        /// <param name="defaultDatasetsConfiguration"> Stringified JSON that contains connector-specific default configuration for all datasets. Each dataset can have its own configuration that overrides the default settings here. </param>
-        /// <param name="defaultEventsConfiguration"> Stringified JSON that contains connector-specific default configuration for all events. Each event can have its own configuration that overrides the default settings here. </param>
-        /// <param name="defaultTopic"> Object that describes the default topic information for the asset. </param>
-        /// <param name="datasets"> Array of datasets that are part of the asset. Each dataset describes the data points that make up the set. </param>
-        /// <param name="events"> Array of events that are part of the asset. Each event can have per-event configuration. </param>
-        /// <returns> A new <see cref="Models.AssetUpdateProperties"/> instance for mocking. </returns>
-        public static AssetUpdateProperties AssetUpdateProperties(bool? isEnabled = default, string displayName = default, string description = default, string manufacturer = default, Uri manufacturerUri = default, string model = default, string productCode = default, string hardwareRevision = default, string softwareRevision = default, Uri documentationUri = default, string serialNumber = default, IDictionary<string, BinaryData> attributes = default, string defaultDatasetsConfiguration = default, string defaultEventsConfiguration = default, DeviceRegistryTopic defaultTopic = default, IEnumerable<DeviceRegistryDataset> datasets = default, IEnumerable<DeviceRegistryEvent> events = default)
-        {
-            attributes ??= new ChangeTrackingDictionary<string, BinaryData>();
-            datasets ??= new ChangeTrackingList<DeviceRegistryDataset>();
-            events ??= new ChangeTrackingList<DeviceRegistryEvent>();
-
-            return new AssetUpdateProperties(
-                isEnabled,
-                displayName,
-                description,
-                manufacturer,
-                manufacturerUri,
-                model,
-                productCode,
-                hardwareRevision,
-                softwareRevision,
-                documentationUri,
-                serialNumber,
-                attributes ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                defaultDatasetsConfiguration,
-                defaultEventsConfiguration,
-                defaultTopic,
-                (datasets ?? new ChangeTrackingList<DeviceRegistryDataset>()).ToList(),
-                (events ?? new ChangeTrackingList<DeviceRegistryEvent>()).ToList(),
-                default);
-        }
-
         /// <summary> Asset Endpoint Profile definition. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -383,17 +337,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new DeviceRegistryAssetEndpointProfilePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <summary> The updatable properties of the AssetEndpointProfile. </summary>
-        /// <param name="targetAddress"> The local valid URI specifying the network address/DNS name of a southbound device. The scheme part of the targetAddress URI specifies the type of the device. The additionalConfiguration field holds further connector type specific configuration. </param>
-        /// <param name="endpointProfileType"> Defines the configuration for the connector type that is being used with the endpoint profile. </param>
-        /// <param name="authentication"> Defines the client authentication mechanism to the server. </param>
-        /// <param name="additionalConfiguration"> Stringified JSON that contains connectivity type specific further configuration (e.g. OPC UA, Modbus, ONVIF). </param>
-        /// <returns> A new <see cref="Models.AssetEndpointProfileUpdateProperties"/> instance for mocking. </returns>
-        public static AssetEndpointProfileUpdateProperties AssetEndpointProfileUpdateProperties(Uri targetAddress = default, string endpointProfileType = default, DeviceRegistryAuthentication authentication = default, string additionalConfiguration = default)
-        {
-            return new AssetEndpointProfileUpdateProperties(targetAddress, endpointProfileType, authentication, additionalConfiguration, default);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -470,13 +413,13 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
-        /// <param name="namespaceUpdateMessagingEndpoints"> Dictionary of messaging endpoints. </param>
+        /// <param name="deviceRegistryNamespaceUpdateMessagingEndpoints"> Dictionary of messaging endpoints. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespacePatch"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespacePatch DeviceRegistryNamespacePatch(SystemAssignedServiceIdentity identity = default, IDictionary<string, string> tags = default, IDictionary<string, MessagingEndpoint> namespaceUpdateMessagingEndpoints = default)
+        public static DeviceRegistryNamespacePatch DeviceRegistryNamespacePatch(SystemAssignedServiceIdentity identity = default, IDictionary<string, string> tags = default, IDictionary<string, MessagingEndpoint> deviceRegistryNamespaceUpdateMessagingEndpoints = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DeviceRegistryNamespacePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), namespaceUpdateMessagingEndpoints is null ? default : new NamespaceUpdateProperties(namespaceUpdateMessagingEndpoints is null ? default : new Messaging(namespaceUpdateMessagingEndpoints ?? new ChangeTrackingDictionary<string, MessagingEndpoint>(), default), default), default);
+            return new DeviceRegistryNamespacePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), deviceRegistryNamespaceUpdateMessagingEndpoints is null ? default : new DeviceRegistryNamespaceUpdateProperties(deviceRegistryNamespaceUpdateMessagingEndpoints is null ? default : new Messaging(deviceRegistryNamespaceUpdateMessagingEndpoints ?? new ChangeTrackingDictionary<string, MessagingEndpoint>(), default), default), default);
         }
 
         /// <summary> Request body for the migrate resources operation in to Namespace resource. </summary>
@@ -1089,7 +1032,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespaceAssetPatch"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespaceAssetPatch DeviceRegistryNamespaceAssetPatch(IDictionary<string, string> tags = default, NamespaceAssetUpdateProperties properties = default)
+        public static DeviceRegistryNamespaceAssetPatch DeviceRegistryNamespaceAssetPatch(IDictionary<string, string> tags = default, DeviceRegistryNamespaceAssetUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1121,8 +1064,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="eventGroups"> Array of event groups that are part of the asset. Each event group can have per-event group configuration. </param>
         /// <param name="streams"> Array of streams that are part of the asset. Each stream can have a per-stream configuration. </param>
         /// <param name="managementGroups"> Array of management groups that are part of the asset. Each management group can have a per-group configuration. </param>
-        /// <returns> A new <see cref="Models.NamespaceAssetUpdateProperties"/> instance for mocking. </returns>
-        public static NamespaceAssetUpdateProperties NamespaceAssetUpdateProperties(bool? enabled = default, string displayName = default, string description = default, IEnumerable<string> assetTypeRefs = default, string manufacturer = default, string manufacturerUri = default, string model = default, string productCode = default, string hardwareRevision = default, string softwareRevision = default, string documentationUri = default, string serialNumber = default, IDictionary<string, BinaryData> attributes = default, string defaultDatasetsConfiguration = default, string defaultEventsConfiguration = default, string defaultStreamsConfiguration = default, string defaultManagementGroupsConfiguration = default, IEnumerable<DatasetDestination> defaultDatasetsDestinations = default, IEnumerable<EventDestination> defaultEventsDestinations = default, IEnumerable<StreamDestination> defaultStreamsDestinations = default, IEnumerable<NamespaceDataset> datasets = default, IEnumerable<NamespaceEventGroup> eventGroups = default, IEnumerable<NamespaceStream> streams = default, IEnumerable<ManagementGroup> managementGroups = default)
+        /// <returns> A new <see cref="Models.DeviceRegistryNamespaceAssetUpdateProperties"/> instance for mocking. </returns>
+        public static DeviceRegistryNamespaceAssetUpdateProperties DeviceRegistryNamespaceAssetUpdateProperties(bool? enabled = default, string displayName = default, string description = default, IEnumerable<string> assetTypeRefs = default, string manufacturer = default, string manufacturerUri = default, string model = default, string productCode = default, string hardwareRevision = default, string softwareRevision = default, string documentationUri = default, string serialNumber = default, IDictionary<string, BinaryData> attributes = default, string defaultDatasetsConfiguration = default, string defaultEventsConfiguration = default, string defaultStreamsConfiguration = default, string defaultManagementGroupsConfiguration = default, IEnumerable<DatasetDestination> defaultDatasetsDestinations = default, IEnumerable<EventDestination> defaultEventsDestinations = default, IEnumerable<StreamDestination> defaultStreamsDestinations = default, IEnumerable<NamespaceDataset> datasets = default, IEnumerable<NamespaceEventGroup> eventGroups = default, IEnumerable<NamespaceStream> streams = default, IEnumerable<ManagementGroup> managementGroups = default)
         {
             assetTypeRefs ??= new ChangeTrackingList<string>();
             attributes ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -1134,7 +1077,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             streams ??= new ChangeTrackingList<NamespaceStream>();
             managementGroups ??= new ChangeTrackingList<ManagementGroup>();
 
-            return new NamespaceAssetUpdateProperties(
+            return new DeviceRegistryNamespaceAssetUpdateProperties(
                 enabled,
                 displayName,
                 description,
@@ -1320,7 +1263,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDevicePatch"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespaceDevicePatch DeviceRegistryNamespaceDevicePatch(IDictionary<string, string> tags = default, NamespaceDeviceUpdateProperties properties = default)
+        public static DeviceRegistryNamespaceDevicePatch DeviceRegistryNamespaceDevicePatch(IDictionary<string, string> tags = default, DeviceRegistryNamespaceDeviceUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1332,12 +1275,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="attributes"> A set of key-value pairs that contain custom attributes set by the customer. </param>
         /// <param name="resourceId"> Resource Id of the Policy. </param>
         /// <param name="enabled"> Indicates if the resource and identity are enabled or not. A disabled device cannot authenticate with Microsoft Entra ID. </param>
-        /// <returns> A new <see cref="Models.NamespaceDeviceUpdateProperties"/> instance for mocking. </returns>
-        public static NamespaceDeviceUpdateProperties NamespaceDeviceUpdateProperties(string operatingSystemVersion = default, MessagingEndpoints endpoints = default, IDictionary<string, BinaryData> attributes = default, ResourceIdentifier resourceId = default, bool? enabled = default)
+        /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDeviceUpdateProperties"/> instance for mocking. </returns>
+        public static DeviceRegistryNamespaceDeviceUpdateProperties DeviceRegistryNamespaceDeviceUpdateProperties(string operatingSystemVersion = default, MessagingEndpoints endpoints = default, IDictionary<string, BinaryData> attributes = default, ResourceIdentifier resourceId = default, bool? enabled = default)
         {
             attributes ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new NamespaceDeviceUpdateProperties(
+            return new DeviceRegistryNamespaceDeviceUpdateProperties(
                 operatingSystemVersion,
                 endpoints,
                 attributes ?? new ChangeTrackingDictionary<string, BinaryData>(),
@@ -1616,7 +1559,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDiscoveredAssetPatch"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespaceDiscoveredAssetPatch DeviceRegistryNamespaceDiscoveredAssetPatch(IDictionary<string, string> tags = default, NamespaceDiscoveredAssetUpdateProperties properties = default)
+        public static DeviceRegistryNamespaceDiscoveredAssetPatch DeviceRegistryNamespaceDiscoveredAssetPatch(IDictionary<string, string> tags = default, DeviceRegistryNamespaceDiscoveredAssetUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1650,8 +1593,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="eventGroups"> Array of event groups that are part of the asset. Each event group can have per-event group configuration. </param>
         /// <param name="streams"> Array of streams that are part of the asset. Each stream can have a per-stream configuration. </param>
         /// <param name="managementGroups"> Array of management groups that are part of the asset. Each management group can have a per-group configuration. </param>
-        /// <returns> A new <see cref="Models.NamespaceDiscoveredAssetUpdateProperties"/> instance for mocking. </returns>
-        public static NamespaceDiscoveredAssetUpdateProperties NamespaceDiscoveredAssetUpdateProperties(DeviceRef deviceRef = default, string displayName = default, IEnumerable<string> assetTypeRefs = default, string description = default, string discoveryId = default, long? version = default, string manufacturer = default, string manufacturerUri = default, string model = default, string productCode = default, string hardwareRevision = default, string softwareRevision = default, string documentationUri = default, string serialNumber = default, IDictionary<string, BinaryData> attributes = default, string defaultDatasetsConfiguration = default, string defaultEventsConfiguration = default, string defaultStreamsConfiguration = default, string defaultManagementGroupsConfiguration = default, IEnumerable<DatasetDestination> defaultDatasetsDestinations = default, IEnumerable<EventDestination> defaultEventsDestinations = default, IEnumerable<StreamDestination> defaultStreamsDestinations = default, IEnumerable<NamespaceDiscoveredDataset> datasets = default, IEnumerable<NamespaceDiscoveredEventGroup> eventGroups = default, IEnumerable<NamespaceDiscoveredStream> streams = default, IEnumerable<NamespaceDiscoveredManagementGroup> managementGroups = default)
+        /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDiscoveredAssetUpdateProperties"/> instance for mocking. </returns>
+        public static DeviceRegistryNamespaceDiscoveredAssetUpdateProperties DeviceRegistryNamespaceDiscoveredAssetUpdateProperties(DeviceRef deviceRef = default, string displayName = default, IEnumerable<string> assetTypeRefs = default, string description = default, string discoveryId = default, long? version = default, string manufacturer = default, string manufacturerUri = default, string model = default, string productCode = default, string hardwareRevision = default, string softwareRevision = default, string documentationUri = default, string serialNumber = default, IDictionary<string, BinaryData> attributes = default, string defaultDatasetsConfiguration = default, string defaultEventsConfiguration = default, string defaultStreamsConfiguration = default, string defaultManagementGroupsConfiguration = default, IEnumerable<DatasetDestination> defaultDatasetsDestinations = default, IEnumerable<EventDestination> defaultEventsDestinations = default, IEnumerable<StreamDestination> defaultStreamsDestinations = default, IEnumerable<NamespaceDiscoveredDataset> datasets = default, IEnumerable<NamespaceDiscoveredEventGroup> eventGroups = default, IEnumerable<NamespaceDiscoveredStream> streams = default, IEnumerable<NamespaceDiscoveredManagementGroup> managementGroups = default)
         {
             assetTypeRefs ??= new ChangeTrackingList<string>();
             attributes ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -1663,7 +1606,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             streams ??= new ChangeTrackingList<NamespaceDiscoveredStream>();
             managementGroups ??= new ChangeTrackingList<NamespaceDiscoveredManagementGroup>();
 
-            return new NamespaceDiscoveredAssetUpdateProperties(
+            return new DeviceRegistryNamespaceDiscoveredAssetUpdateProperties(
                 deviceRef,
                 displayName,
                 (assetTypeRefs ?? new ChangeTrackingList<string>()).ToList(),
@@ -1785,7 +1728,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDiscoveredDevicePatch"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespaceDiscoveredDevicePatch DeviceRegistryNamespaceDiscoveredDevicePatch(IDictionary<string, string> tags = default, NamespaceDiscoveredDeviceUpdateProperties properties = default)
+        public static DeviceRegistryNamespaceDiscoveredDevicePatch DeviceRegistryNamespaceDiscoveredDevicePatch(IDictionary<string, string> tags = default, DeviceRegistryNamespaceDiscoveredDeviceUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1799,12 +1742,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="attributes"> A set of key-value pairs that contain custom attributes. </param>
         /// <param name="discoveryId"> Identifier used to detect changes in the discovered device. </param>
         /// <param name="version"> An integer that is incremented each time the resource is modified. </param>
-        /// <returns> A new <see cref="Models.NamespaceDiscoveredDeviceUpdateProperties"/> instance for mocking. </returns>
-        public static NamespaceDiscoveredDeviceUpdateProperties NamespaceDiscoveredDeviceUpdateProperties(string externalDeviceId = default, DiscoveredMessagingEndpoints endpoints = default, string operatingSystemVersion = default, IDictionary<string, BinaryData> attributes = default, string discoveryId = default, long? version = default)
+        /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDiscoveredDeviceUpdateProperties"/> instance for mocking. </returns>
+        public static DeviceRegistryNamespaceDiscoveredDeviceUpdateProperties DeviceRegistryNamespaceDiscoveredDeviceUpdateProperties(string externalDeviceId = default, DiscoveredMessagingEndpoints endpoints = default, string operatingSystemVersion = default, IDictionary<string, BinaryData> attributes = default, string discoveryId = default, long? version = default)
         {
             attributes ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new NamespaceDiscoveredDeviceUpdateProperties(
+            return new DeviceRegistryNamespaceDiscoveredDeviceUpdateProperties(
                 externalDeviceId,
                 endpoints,
                 operatingSystemVersion,
@@ -1865,7 +1808,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DeviceRegistrySchemaRegistryPatch"/> instance for mocking. </returns>
-        public static DeviceRegistrySchemaRegistryPatch DeviceRegistrySchemaRegistryPatch(SystemAssignedServiceIdentity identity = default, IDictionary<string, string> tags = default, SchemaRegistryUpdateProperties properties = default)
+        public static DeviceRegistrySchemaRegistryPatch DeviceRegistrySchemaRegistryPatch(SystemAssignedServiceIdentity identity = default, IDictionary<string, string> tags = default, DeviceRegistrySchemaRegistryUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1875,10 +1818,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <summary> The updatable properties of the SchemaRegistry. </summary>
         /// <param name="displayName"> Human-readable display name. </param>
         /// <param name="description"> Human-readable description of the schema registry. </param>
-        /// <returns> A new <see cref="Models.SchemaRegistryUpdateProperties"/> instance for mocking. </returns>
-        public static SchemaRegistryUpdateProperties SchemaRegistryUpdateProperties(string displayName = default, string description = default)
+        /// <returns> A new <see cref="Models.DeviceRegistrySchemaRegistryUpdateProperties"/> instance for mocking. </returns>
+        public static DeviceRegistrySchemaRegistryUpdateProperties DeviceRegistrySchemaRegistryUpdateProperties(string displayName = default, string description = default)
         {
-            return new SchemaRegistryUpdateProperties(displayName, description, default);
+            return new DeviceRegistrySchemaRegistryUpdateProperties(displayName, description, default);
         }
 
         /// <summary> Schema definition. </summary>
