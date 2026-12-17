@@ -11,6 +11,7 @@ BeforeAll {
     $script:HeadSha = 'a' * 40
     $script:BaseSha = 'b' * 40
     $script:TrustedHelpersRef = '${{ github.event_name == ''pull_request_target'' && github.sha || github.event.pull_request.base.ref }}'
+    $script:PinnedHelpersRef = '${{ needs.size_gate.outputs.helpers_commit }}'
     $script:GuardEnvironment = @{
         GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
         PR_NUMBER = '63126'
@@ -663,16 +664,17 @@ Describe 'Compiled re-review publication guard' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { "{""head"":{""sha"":""$('a' * 40)""},""base"":{""sha"":""$('b' * 40)""}}" }
     }
 
-    It 'checks out the publication guard from the export''s trusted ref, not a ref read from the artifact' {
+    It 'checks out the publication guard at the immutable helpers commit captured by the size gate' {
         $checkout = Get-Step 'Checkout trusted re-review publication guard'
-        (Get-StepMapping $checkout 'with')['ref'] | Should -BeExactly $script:TrustedHelpersRef
+        (Get-StepMapping $checkout 'with')['ref'] | Should -BeExactly $script:PinnedHelpersRef
+        (Get-YamlBlock (Get-CompiledJob 'safe_outputs') 'needs:' 4) -join "`n" | Should -Match '(?m)^\s+- size_gate$'
     }
 
     It 'checks out the guard without persisting credentials' {
         $checkout = Get-Step 'Checkout trusted re-review publication guard'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
         $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
+        $with['ref'] | Should -BeExactly $script:PinnedHelpersRef
         $with['persist-credentials'] | Should -BeExactly 'false'
         $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
     }
@@ -891,11 +893,11 @@ Describe 'Compiled re-review input export' {
         for ($i = 1; $i -lt $order.Count; $i++) { $order[$i] | Should -BeGreaterThan $order[$i - 1] }
     }
 
-    It 'checks out the helpers from a ref the pull request cannot change, not the stale base.sha snapshot' {
+    It 'checks out the helpers at the immutable commit captured by the size gate' {
         $checkout = Get-AgentStep 'Checkout trusted re-review helpers'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
         $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
+        $with['ref'] | Should -BeExactly $script:PinnedHelpersRef
         $with['path'] | Should -BeExactly '.pr-re-review-helpers'
         $with['persist-credentials'] | Should -BeExactly 'false'
         $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
@@ -969,6 +971,19 @@ Describe 'Compiled re-review size gate' {
     It 'holds the agent job until the size gate has measured the read set' {
         $needs = Get-YamlBlock (Get-CompiledJob 'agent') 'needs:' 4
         $needs | Should -Contain '      - size_gate'
+    }
+
+    It 'captures an immutable trusted helpers commit for downstream jobs' {
+        $record = Get-GateStep 'Record trusted re-review helpers commit'
+        Get-StepProperty $record 'id' | Should -BeExactly 'helpers'
+        $run = $record.Lines -join "`n"
+        $run | Should -Match 'rev-parse HEAD'
+        $run | Should -Match '\$LASTEXITCODE -ne 0'
+        $run | Should -Match '\[0-9a-f\]\{40\}'
+        $run | Should -Match '\[0-9a-f\]\{64\}'
+        $run | Should -Match 'commit='
+        (Get-YamlBlock (Get-CompiledJob 'size_gate') 'outputs:' 4) -join "`n" |
+            Should -Match 'helpers_commit:.*steps\.helpers\.outputs\.commit'
     }
 
     It 'gives the agent job time to set up and upload beyond the agentic step''s limit' {

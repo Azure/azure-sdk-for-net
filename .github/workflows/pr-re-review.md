@@ -58,7 +58,7 @@ pre-agent-steps:
   - name: Checkout trusted re-review helpers
     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
-      ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
+      ref: ${{ needs.size_gate.outputs.helpers_commit }}
       path: .pr-re-review-helpers
       persist-credentials: false
       sparse-checkout: .github/workflows/pr-re-review
@@ -82,7 +82,7 @@ pre-agent-steps:
       }
       & $exporter
       $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
-      if ($LASTEXITCODE -ne 0) {
+      if ($LASTEXITCODE -ne 0 -or $tree -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$') {
         throw 'Could not resolve the re-review helpers tree.'
       }
       [IO.File]::WriteAllText("$env:RUNNER_TEMP/pr-re-review-input/helpers-tree", $tree)
@@ -107,6 +107,7 @@ jobs:
       issues: read
       pull-requests: read
     outputs:
+      helpers_commit: ${{ steps.helpers.outputs.commit }}
       within_cap: ${{ steps.measure.outputs.within_cap }}
       characters: ${{ steps.measure.outputs.characters }}
       max_characters: ${{ steps.measure.outputs.max_characters }}
@@ -118,6 +119,15 @@ jobs:
           path: .pr-re-review-helpers
           persist-credentials: false
           sparse-checkout: .github/workflows/pr-re-review
+      - name: Record trusted re-review helpers commit
+        id: helpers
+        shell: pwsh
+        run: |
+          $commit = git -C .pr-re-review-helpers rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $commit -cnotmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$') {
+            throw 'Could not resolve the re-review helpers commit.'
+          }
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "commit=$commit"
       # Unlike the size gate, this fails closed: without it, a re-review could race Copilot's automatic first pass.
       - name: Check whether a pull request marked ready needs a re-review
         id: ready
@@ -470,6 +480,7 @@ network:
     - learn.microsoft.com
 safe-outputs:
   runs-on: ubuntu-latest
+  needs: [size_gate]
   report-failure-as-issue: false
   # Detection tracking bypasses staged outputs; keep diagnostics and live PR notices instead.
   threat-detection:
@@ -498,7 +509,7 @@ safe-outputs:
     - name: Checkout trusted re-review publication guard
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
+        ref: ${{ needs.size_gate.outputs.helpers_commit }}
         persist-credentials: false
         sparse-checkout: .github/workflows/pr-re-review
     - name: Verify re-review helpers match the export
