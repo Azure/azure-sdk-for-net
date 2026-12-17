@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added `ClientOptions.AddProxy` so model proxies can be added for clients, and `ClientOptions.TryCreateModelReaderWriterOptions`, which clients call when they're constructed to apply them. Only clients that call `TryCreateModelReaderWriterOptions` apply the proxies, so existing clients ignore them until they're regenerated. These mirror the same methods on `ClientPipelineOptions` in System.ClientModel, are marked experimental (`SCME0007`), and are subject to change or removal in future updates.
+
 ### Breaking Changes
 
 - Redirect diagnostic events (`RequestRedirect`, `RequestRedirectBlocked`, and `RequestRedirectCountExceeded`) now sanitize the logged URLs, consistent with request logging. Query parameter values not included in `DiagnosticsOptions.LoggedQueryParameters` are logged as `REDACTED`. If you parse these values from `EventSource` output, add the query parameter to the allowed list:
@@ -17,6 +19,7 @@
 
 ### Other Changes
 
+- Upgraded `System.ClientModel` package dependency to 1.18.0.
 - Reduced CPU and memory used when constructing clients by caching the Azure resource provider namespace read from the client library's assembly attributes. Previously, each client construction scanned all assembly attributes twice, allocating roughly 45 KB.
 
 ## 1.65.1 (2026-12-15)
