@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetAppElasticAccountPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ElasticAccountUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppElasticAccountPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, NetAppElasticAccountUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Tags = tags;
@@ -44,10 +44,10 @@ namespace Azure.ResourceManager.NetApp.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ElasticAccountUpdateProperties Properties { get; set; }
+        internal NetAppElasticAccountUpdateProperties Properties { get; set; }
 
         /// <summary> Encryption settings. </summary>
-        public ElasticEncryption ElasticAccountUpdateEncryption
+        public ElasticEncryption NetAppElasticAccountUpdateEncryption
         {
             get
             {
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new ElasticAccountUpdateProperties();
+                    Properties = new NetAppElasticAccountUpdateProperties();
                 }
                 Properties.Encryption = value;
             }

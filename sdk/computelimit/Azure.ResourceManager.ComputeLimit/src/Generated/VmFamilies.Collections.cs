@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    VmFamilyListResult result = VmFamilyListResult.FromResponse(response);
+                    ComputeLimitVmFamilyListResult result = ComputeLimitVmFamilyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitVmFamilyData>.FromValues((IReadOnlyList<ComputeLimitVmFamilyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    VmFamilyListResult result = VmFamilyListResult.FromResponse(response);
+                    ComputeLimitVmFamilyListResult result = ComputeLimitVmFamilyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitVmFamilyData>.FromValues((IReadOnlyList<ComputeLimitVmFamilyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

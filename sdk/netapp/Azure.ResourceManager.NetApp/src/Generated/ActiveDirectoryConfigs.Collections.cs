@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ActiveDirectoryConfigListResult result = ActiveDirectoryConfigListResult.FromResponse(response);
+                    NetAppActiveDirectoryConfigListResult result = NetAppActiveDirectoryConfigListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppActiveDirectoryConfigData>.FromValues((IReadOnlyList<NetAppActiveDirectoryConfigData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ActiveDirectoryConfigListResult result = ActiveDirectoryConfigListResult.FromResponse(response);
+                    NetAppActiveDirectoryConfigListResult result = NetAppActiveDirectoryConfigListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppActiveDirectoryConfigData>.FromValues((IReadOnlyList<NetAppActiveDirectoryConfigData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ActiveDirectoryConfigListResult result = ActiveDirectoryConfigListResult.FromResponse(response);
+                    NetAppActiveDirectoryConfigListResult result = NetAppActiveDirectoryConfigListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppActiveDirectoryConfigData>.FromValues((IReadOnlyList<NetAppActiveDirectoryConfigData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ActiveDirectoryConfigListResult result = ActiveDirectoryConfigListResult.FromResponse(response);
+                    NetAppActiveDirectoryConfigListResult result = NetAppActiveDirectoryConfigListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppActiveDirectoryConfigData>.FromValues((IReadOnlyList<NetAppActiveDirectoryConfigData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

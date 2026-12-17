@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    AlertConfigurationListResult result = AlertConfigurationListResult.FromResponse(response);
+                    ContainerServiceAlertConfigurationListResult result = ContainerServiceAlertConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceAlertConfigurationData>.FromValues((IReadOnlyList<ContainerServiceAlertConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    AlertConfigurationListResult result = AlertConfigurationListResult.FromResponse(response);
+                    ContainerServiceAlertConfigurationListResult result = ContainerServiceAlertConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceAlertConfigurationData>.FromValues((IReadOnlyList<ContainerServiceAlertConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

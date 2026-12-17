@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
                     {
                         yield break;
                     }
-                    GatewayListResult result = GatewayListResult.FromResponse(response);
+                    ProgrammableConnectivityGatewayListResult result = ProgrammableConnectivityGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ProgrammableConnectivityGatewayData>.FromValues((IReadOnlyList<ProgrammableConnectivityGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
                     {
                         yield break;
                     }
-                    GatewayListResult result = GatewayListResult.FromResponse(response);
+                    ProgrammableConnectivityGatewayListResult result = ProgrammableConnectivityGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ProgrammableConnectivityGatewayData>.FromValues((IReadOnlyList<ProgrammableConnectivityGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
                     {
                         yield break;
                     }
-                    GatewayListResult result = GatewayListResult.FromResponse(response);
+                    ProgrammableConnectivityGatewayListResult result = ProgrammableConnectivityGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ProgrammableConnectivityGatewayData>.FromValues((IReadOnlyList<ProgrammableConnectivityGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
                     {
                         yield break;
                     }
-                    GatewayListResult result = GatewayListResult.FromResponse(response);
+                    ProgrammableConnectivityGatewayListResult result = ProgrammableConnectivityGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ProgrammableConnectivityGatewayData>.FromValues((IReadOnlyList<ProgrammableConnectivityGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

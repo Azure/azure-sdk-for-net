@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.AgricultureServicePatch"/> instance for mocking. </returns>
-        public static AgricultureServicePatch AgricultureServicePatch(ManagedServiceIdentity identity = default, AgriculturePlatformSku sku = default, IDictionary<string, string> tags = default, AgricultureServicePatchProperties properties = default)
+        public static AgricultureServicePatch AgricultureServicePatch(ManagedServiceIdentity identity = default, AgriculturePlatformSku sku = default, IDictionary<string, string> tags = default, AgricultureServiceUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -180,13 +180,13 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
         /// <param name="config"> Config of the AgriService instance. </param>
         /// <param name="dataConnectorCredentials"> Data connector credentials of AgriService instance. </param>
         /// <param name="installedSolutions"> AgriService installed solutions. </param>
-        /// <returns> A new <see cref="Models.AgricultureServicePatchProperties"/> instance for mocking. </returns>
-        public static AgricultureServicePatchProperties AgricultureServicePatchProperties(AgricultureServiceConfig config = default, IEnumerable<DataConnectorCredentialMap> dataConnectorCredentials = default, IEnumerable<InstalledSolutionMap> installedSolutions = default)
+        /// <returns> A new <see cref="Models.AgricultureServiceUpdateProperties"/> instance for mocking. </returns>
+        public static AgricultureServiceUpdateProperties AgricultureServiceUpdateProperties(AgricultureServiceConfig config = default, IEnumerable<DataConnectorCredentialMap> dataConnectorCredentials = default, IEnumerable<InstalledSolutionMap> installedSolutions = default)
         {
             dataConnectorCredentials ??= new ChangeTrackingList<DataConnectorCredentialMap>();
             installedSolutions ??= new ChangeTrackingList<InstalledSolutionMap>();
 
-            return new AgricultureServicePatchProperties(config, (dataConnectorCredentials ?? new ChangeTrackingList<DataConnectorCredentialMap>()).ToList(), (installedSolutions ?? new ChangeTrackingList<InstalledSolutionMap>()).ToList(), default);
+            return new AgricultureServiceUpdateProperties(config, (dataConnectorCredentials ?? new ChangeTrackingList<DataConnectorCredentialMap>()).ToList(), (installedSolutions ?? new ChangeTrackingList<InstalledSolutionMap>()).ToList(), default);
         }
 
         /// <summary> The list of available agri solutions. </summary>

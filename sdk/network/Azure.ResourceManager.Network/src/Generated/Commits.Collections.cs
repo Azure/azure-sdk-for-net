@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    CommitListResult result = CommitListResult.FromResponse(response);
+                    NetworkManagerConfigurationCommitListResult result = NetworkManagerConfigurationCommitListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkManagerConfigurationCommitData>.FromValues((IReadOnlyList<NetworkManagerConfigurationCommitData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    CommitListResult result = CommitListResult.FromResponse(response);
+                    NetworkManagerConfigurationCommitListResult result = NetworkManagerConfigurationCommitListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkManagerConfigurationCommitData>.FromValues((IReadOnlyList<NetworkManagerConfigurationCommitData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

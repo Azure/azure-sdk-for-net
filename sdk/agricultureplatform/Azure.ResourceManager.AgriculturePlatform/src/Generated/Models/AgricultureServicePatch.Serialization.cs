@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
             ManagedServiceIdentity identity = default;
             AgriculturePlatformSku sku = default;
             IDictionary<string, string> tags = default;
-            AgricultureServicePatchProperties properties = default;
+            AgricultureServiceUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
                     {
                         continue;
                     }
-                    properties = AgricultureServicePatchProperties.DeserializeAgricultureServicePatchProperties(prop.Value, options);
+                    properties = AgricultureServiceUpdateProperties.DeserializeAgricultureServiceUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

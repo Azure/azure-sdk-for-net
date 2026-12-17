@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.AppContainers
                     {
                         yield break;
                     }
-                    AppContainersPrivateEndpointConnectionListResult result = AppContainersPrivateEndpointConnectionListResult.FromResponse(response);
+                    ContainerAppPrivateEndpointConnectionListResult result = ContainerAppPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerAppPrivateEndpointConnectionData>.FromValues((IReadOnlyList<ContainerAppPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.AppContainers
                     {
                         yield break;
                     }
-                    AppContainersPrivateEndpointConnectionListResult result = AppContainersPrivateEndpointConnectionListResult.FromResponse(response);
+                    ContainerAppPrivateEndpointConnectionListResult result = ContainerAppPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerAppPrivateEndpointConnectionData>.FromValues((IReadOnlyList<ContainerAppPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

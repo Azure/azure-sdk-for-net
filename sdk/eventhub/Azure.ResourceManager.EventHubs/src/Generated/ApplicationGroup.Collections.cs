@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    ApplicationGroupListResult result = ApplicationGroupListResult.FromResponse(response);
+                    EventHubsApplicationGroupListResult result = EventHubsApplicationGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsApplicationGroupData>.FromValues((IReadOnlyList<EventHubsApplicationGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    ApplicationGroupListResult result = ApplicationGroupListResult.FromResponse(response);
+                    EventHubsApplicationGroupListResult result = EventHubsApplicationGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsApplicationGroupData>.FromValues((IReadOnlyList<EventHubsApplicationGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

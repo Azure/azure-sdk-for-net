@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Billing.Trust
                     {
                         yield break;
                     }
-                    RuleListResult result = RuleListResult.FromResponse(response);
+                    BillingTrustRuleListResult result = BillingTrustRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<BillingTrustRuleData>.FromValues((IReadOnlyList<BillingTrustRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Billing.Trust
                     {
                         yield break;
                     }
-                    RuleListResult result = RuleListResult.FromResponse(response);
+                    BillingTrustRuleListResult result = BillingTrustRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<BillingTrustRuleData>.FromValues((IReadOnlyList<BillingTrustRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

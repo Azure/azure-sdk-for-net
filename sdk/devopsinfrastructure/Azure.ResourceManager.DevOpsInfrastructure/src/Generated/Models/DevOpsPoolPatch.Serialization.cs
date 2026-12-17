@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
             if (Optional.IsDefined(Properties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<PoolUpdateProperties>(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

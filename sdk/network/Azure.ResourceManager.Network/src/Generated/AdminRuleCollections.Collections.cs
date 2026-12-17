@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    AdminRuleCollectionListResult result = AdminRuleCollectionListResult.FromResponse(response);
+                    AdminRuleGroupListResult result = AdminRuleGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AdminRuleGroupData>.FromValues((IReadOnlyList<AdminRuleGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    AdminRuleCollectionListResult result = AdminRuleCollectionListResult.FromResponse(response);
+                    AdminRuleGroupListResult result = AdminRuleGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AdminRuleGroupData>.FromValues((IReadOnlyList<AdminRuleGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

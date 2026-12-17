@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    CertificateListResult result = CertificateListResult.FromResponse(response);
+                    AutomationCertificateListResult result = AutomationCertificateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationCertificateData>.FromValues((IReadOnlyList<AutomationCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    CertificateListResult result = CertificateListResult.FromResponse(response);
+                    AutomationCertificateListResult result = AutomationCertificateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationCertificateData>.FromValues((IReadOnlyList<AutomationCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
