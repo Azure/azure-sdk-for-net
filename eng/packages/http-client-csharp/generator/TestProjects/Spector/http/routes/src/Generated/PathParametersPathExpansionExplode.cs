@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,7 +19,7 @@ namespace Routes._PathParameters.PathExpansion.Explode
     {
         protected PathParametersPathExpansionExplode() => throw null;
 
-        internal PathParametersPathExpansionExplode(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal PathParametersPathExpansionExplode(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

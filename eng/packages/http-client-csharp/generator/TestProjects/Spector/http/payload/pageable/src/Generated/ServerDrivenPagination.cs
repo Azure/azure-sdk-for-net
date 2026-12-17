@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using Azure;
 using Azure.Core.Pipeline;
@@ -19,7 +20,7 @@ namespace Payload.Pageable._ServerDrivenPagination
     {
         protected ServerDrivenPagination() => throw null;
 
-        internal ServerDrivenPagination(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal ServerDrivenPagination(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,7 +18,7 @@ namespace Specs.Azure.ClientGenerator.Core.ClientLocation._MoveToRootClient
     {
         protected ResourceOperations() => throw null;
 
-        internal ResourceOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal ResourceOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

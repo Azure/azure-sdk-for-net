@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using Azure.Core.Pipeline;
 
 namespace Specs.Azure.ClientGenerator.Core.Access._RelativeModelInOperation
@@ -14,7 +15,7 @@ namespace Specs.Azure.ClientGenerator.Core.Access._RelativeModelInOperation
     {
         protected RelativeModelInOperation() => throw null;
 
-        internal RelativeModelInOperation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal RelativeModelInOperation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
     }

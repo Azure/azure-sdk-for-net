@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using Azure.Core.Pipeline;
 
 namespace _Type.Union.Discriminated.Extends._ExplicitDiscriminator
@@ -14,7 +15,7 @@ namespace _Type.Union.Discriminated.Extends._ExplicitDiscriminator
     {
         protected ExplicitDiscriminator() => throw null;
 
-        internal ExplicitDiscriminator(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal ExplicitDiscriminator(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 
