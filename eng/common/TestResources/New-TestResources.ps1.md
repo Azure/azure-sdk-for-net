@@ -609,6 +609,10 @@ If `$SupportsTestResourcesDotenv=$true` in language repos' `LanguageSettings.ps1
 and if `.env` files are gitignore'd, and if a service directory's `test-resources.bicep`
 file does not expose secrets based on `bicep lint`, a `.env` file is written next to
 `test-resources.bicep` that can be loaded by a test harness to be used for recording tests.
+If `-ServicePrincipalAuth`, nonempty `-EnvironmentVariables`, secure deployment outputs,
+or a Bicep secret-output lint warning makes plaintext output unsafe, the script warns and
+leaves `.env` unchanged without printing exports. A post-deployment script still receives
+the outputs in memory; `-SelfContainedPostScript` cannot serialize them to disk in this case.
 
 ```yaml
 Type: SwitchParameter

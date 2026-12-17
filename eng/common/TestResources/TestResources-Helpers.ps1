@@ -251,11 +251,15 @@ function LoadCloudConfig([string] $env) {
     return $config
 }
 
-function MergeHashes([hashtable] $source, [psvariable] $dest) {
-    foreach ($key in $source.Keys) {
+function MergeHashes([hashtable] $source, [psvariable] $dest, [switch] $HideValues) {
+    foreach ($key in $source.PSBase.Keys) {
         if ($dest.Value.Contains($key) -and $dest.Value[$key] -ne $source[$key]) {
-            Write-Warning ("Overwriting '$($dest.Name).$($key)' with value '$($dest.Value[$key])' " +
-                "to new value '$($source[$key])'")
+            if ($HideValues) {
+                Write-Warning "Overwriting '$($dest.Name).$key'"
+            } else {
+                Write-Warning ("Overwriting '$($dest.Name).$($key)' with value '$($dest.Value[$key])' " +
+                    "to new value '$($source[$key])'")
+            }
         }
         $dest.Value[$key] = $source[$key]
     }
@@ -281,16 +285,13 @@ function IsAzCliBicepInstalled() {
     }
 }
 
-function BuildBicepFile([System.IO.FileSystemInfo] $file) {
+function BuildBicepFile([System.IO.FileSystemInfo] $file, [string] $templateFilePath) {
     $useBicepCli = IsBicepInstalled
 
     if (!$useBicepCli -and !(IsAzCliBicepInstalled)) {
         Write-Error "A bicep file was found at '$($file.FullName)' but the Azure Bicep CLI is not installed. See https://aka.ms/bicep-install"
         throw
     }
-
-    $tmp = $env:TEMP ? $env:TEMP : [System.IO.Path]::GetTempPath()
-    $templateFilePath = Join-Path $tmp "$ResourceType-resources.$(New-Guid).compiled.json"
 
     # Az can deploy bicep files natively, but by compiling here it becomes easier to parse the
     # outputted json for mismatched parameter declarations.
@@ -304,8 +305,6 @@ function BuildBicepFile([System.IO.FileSystemInfo] $file) {
         Write-Error "Failure building bicep file '$($file.FullName)'"
         throw
     }
-
-    return $templateFilePath
 }
 
 function LintBicepFile([string] $path) {
@@ -324,25 +323,30 @@ function LintBicepFile([string] $path) {
     }
 
     if ($LASTEXITCODE) {
-        Write-Error "Failed linting bicep file '$path'"
-        throw
+        throw "Failed linting bicep file '$path'"
     }
 
-    $clean = $true
     foreach ($line in $output) {
-        $line = $line.ToString()
-
         # See https://learn.microsoft.com/azure/azure-resource-manager/bicep/bicep-config-linter for lints.
-        if ($line.Contains('outputs-should-not-contain-secrets')) {
-            $clean = $false
+        if ($line.ToString().Contains('outputs-should-not-contain-secrets')) {
+            # Report only the caller's warning when the template may expose secrets.
+            return $false
         }
-        Write-Warning $line
     }
 
-    $clean
+    foreach ($line in $output) {
+        Write-Warning $line.ToString()
+    }
+    return $true
 }
 
-function BuildDeploymentOutputs([string]$serviceName, [object]$azContext, [object]$deployment, [hashtable]$environmentVariables) {
+function BuildDeploymentOutputs(
+    [string]$serviceName,
+    [object]$azContext,
+    [object]$deployment,
+    [hashtable]$environmentVariables,
+    [switch]$HideValues
+) {
     $serviceDirectoryPrefix = BuildServiceDirectoryPrefix $serviceName
     # Add default values
     $deploymentOutputs = [Ordered]@{
@@ -362,7 +366,7 @@ function BuildDeploymentOutputs([string]$serviceName, [object]$azContext, [objec
         $deploymentOutputs["${serviceDirectoryPrefix}TENANT_ID"] = $azContext.Tenant.Id;
     }
 
-    MergeHashes $environmentVariables $(Get-Variable deploymentOutputs)
+    MergeHashes $environmentVariables $(Get-Variable deploymentOutputs) -HideValues:$HideValues
 
     foreach ($key in $deployment.Outputs.Keys) {
         $variable = $deployment.Outputs[$key]
@@ -393,11 +397,13 @@ function SetDeploymentOutputs(
     [hashtable]$environmentVariables = @{}
 ) {
     $deploymentEnvironmentVariables = $environmentVariables.Clone()
-    $deploymentOutputs = BuildDeploymentOutputs $serviceName $azContext $deployment $deploymentEnvironmentVariables
     $isBicep = $templateFile.originalFilePath -and $templateFile.originalFilePath.EndsWith(".bicep")
+    $writeEncryptedFile = $OutFile -and $IsWindows -and $Language -eq 'dotnet'
+    $writePlaintextFile = $OutFile -and $isBicep -and !$writeEncryptedFile
+    $deploymentOutputs = BuildDeploymentOutputs $serviceName $azContext $deployment $deploymentEnvironmentVariables -HideValues:$writePlaintextFile
 
     # Azure SDK for .NET on Windows uses DPAPI-encrypted, JSON-encoded environment variables.
-    if ($OutFile -and $IsWindows -and $Language -eq 'dotnet') {
+    if ($writeEncryptedFile) {
             $outputFile = "$($templateFile.originalFilePath).env"
 
             $environmentText = $deploymentOutputs | ConvertTo-Json;
@@ -409,28 +415,39 @@ function SetDeploymentOutputs(
             Write-Host "Test environment settings`n$environmentText`nstored into encrypted $outputFile"
     }
     # Any Bicep template in a repo that has opted into .env files.
-    elseif ($OutFile -and $isBicep) {
+    elseif ($writePlaintextFile) {
         $bicepTemplateFile = $templateFile.originalFilePath
-
-        # Make sure the file would not write secrets to .env file.
-        if (!(LintBicepFile $bicepTemplateFile)) {
-            Write-Error "$bicepTemplateFile may write secrets. No file written."
-        }
         $outputFile = $bicepTemplateFile | Split-Path | Join-Path -ChildPath '.env'
-
-        # Make sure the file would be ignored.
         git check-ignore -- "$outputFile" > $null
-        if ($?) {
-            $environmentText = foreach ($kv in $deploymentOutputs.GetEnumerator()) {
-                "$($kv.Key)=`"$($kv.Value)`""
-            }
+        if ($LASTEXITCODE -eq 1) {
+            throw "$outputFile is not ignored by .gitignore. No file written."
+        }
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not check whether $outputFile is ignored by git. No file written."
+        }
 
-            Set-Content $outputFile -Value $environmentText -Force
-            Write-Host "Test environment settings`n$environmentText`nstored in $outputFile"
+        # Bicep lint cannot validate credentials or caller-provided values added by this helper.
+        $skipReason = if ($ServicePrincipalAuth -or $environmentVariables.PSBase.Count) {
+            'Plaintext .env output cannot be used with -ServicePrincipalAuth or nonempty -EnvironmentVariables.'
+        } elseif ($deployment.Outputs -and ($deployment.Outputs.GetEnumerator() | Where-Object { $_.Value.Type -eq 'SecureString' })) {
+            'Plaintext .env output cannot contain secure deployment outputs.'
+        } elseif (!(LintBicepFile $bicepTemplateFile)) {
+            "$bicepTemplateFile may write secrets."
         }
-        else {
-            Write-Error "$outputFile is not ignored by .gitignore. No file written."
+        if ($skipReason) {
+            Write-Warning "$skipReason No .env file written."
+            if ($SelfContainedPostScript) {
+                throw 'Cannot write a self-contained post-deployment script with unsafe plaintext deployment outputs.'
+            }
+            return @{}, $deploymentOutputs
         }
+
+        $environmentText = foreach ($kv in $deploymentOutputs.GetEnumerator()) {
+            "$($kv.Key)=`"$($kv.Value)`""
+        }
+
+        Set-Content $outputFile -Value $environmentText -Force
+        Write-Host "Test environment settings`n$environmentText`nstored in $outputFile"
     }
     else {
         if (!$CI) {
