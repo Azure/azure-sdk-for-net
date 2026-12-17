@@ -12,11 +12,6 @@ namespace Azure.AI.Projects.Agents.Tests
 {
     public class AgentsTestEnvironment : TestEnvironment
     {
-        public AgentsTestEnvironment()
-        {
-            PathToTestResourceBootstrappingScript = AiTestEnvironmentBootstrap.BootstrappingScriptPath;
-        }
-
         public string FOUNDRY_PROJECT_ENDPOINT => GetRecordedVariable(nameof(FOUNDRY_PROJECT_ENDPOINT), options => options.IsSecret("https://sanitized-host.services.ai.azure.com/api/projects/sanitized-project"));
         public string FOUNDRY_MODEL_NAME => GetRecordedVariable(nameof(FOUNDRY_MODEL_NAME));
         public string FOUNDRY_MODEL_NAME2 => GetRecordedVariable(nameof(FOUNDRY_MODEL_NAME2));
@@ -41,33 +36,14 @@ namespace Azure.AI.Projects.Agents.Tests
         public string WORKIQ_CONNECTION_ID => GetRecordedVariable(nameof(WORKIQ_CONNECTION_ID));
         public string WEBIQ_CONNECTION_ID => GetRecordedVariable(nameof(WEBIQ_CONNECTION_ID));
         public string FABRIC_IQ_CONNECTION_ID => GetRecordedVariable(nameof(FABRIC_IQ_CONNECTION_ID));
+
         public override Dictionary<string, string> ParseEnvironmentFile()
         {
-            var values = AiTestEnvironmentBootstrap.ReadEnvironmentFile(
-                new Dictionary<string, string>
-                {
-                    { "OPEN-API-KEY", Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? "api-key" }
-                },
-                out bool environmentFileFound);
-
-            ConfigureBootstrapping(environmentFileFound);
-            return values;
-        }
-
-        private void ConfigureBootstrapping(bool environmentFileFound)
-        {
-            if (environmentFileFound)
+            AiTestEnvironmentBootstrap.DisableResourceBootstrapping();
+            return new()
             {
-                // A test environment is already provisioned. The AI Foundry suites need far more
-                // settings than the deployment template/scripts pre-create, so don't launch resource
-                // creation for a missing setting; let the test fail with a clear "missing environment
-                // variable" error instead.
-                AiTestEnvironmentBootstrap.DisableResourceBootstrapping();
-            }
-            else
-            {
-                PathToTestResourceBootstrappingScript = AiTestEnvironmentBootstrap.BootstrappingScriptPath;
-            }
+                { "OPEN-API-KEY", Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? "api-key" }
+            };
         }
 
         public override Task WaitForEnvironmentAsync()

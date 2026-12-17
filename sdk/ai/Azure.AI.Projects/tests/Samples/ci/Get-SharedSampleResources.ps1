@@ -53,12 +53,14 @@ try {
     if ($LASTEXITCODE -ne 0 -or $actualCommit -cne $commit) {
         throw 'The downloaded commit does not match the reviewed shared assets revision.'
     }
-    & git --no-pager -C $checkout.FullName checkout FETCH_HEAD -- ci/shared
-    if ($LASTEXITCODE -ne 0) { throw 'The pinned commit does not provide ci/shared.' }
+    $requiredFiles = @('SampleCiHelpers.ps1', 'Remove-SampleResources.ps1',
+        'infra/resource-group.bicep', 'infra/standard-shared-identities.bicep')
+    $paths = @($requiredFiles | ForEach-Object { "ci/shared/$_" })
+    & git --no-pager -C $checkout.FullName checkout FETCH_HEAD -- @paths
+    if ($LASTEXITCODE -ne 0) { throw 'The pinned commit does not provide the required Standard Foundry files.' }
 
     $shared = Join-Path $checkout.FullName 'ci/shared'
-    foreach ($required in @('SampleCiHelpers.ps1', 'New-ResourceDeploymentPlan.ps1',
-            'Invoke-ResourceProvisioning.ps1', 'Remove-SampleResources.ps1', 'infra/main.bicep')) {
+    foreach ($required in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $shared $required) -PathType Leaf)) {
             throw "Downloaded ci/shared is missing $required."
         }
