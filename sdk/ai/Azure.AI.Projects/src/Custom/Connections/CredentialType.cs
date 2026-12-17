@@ -9,5 +9,5 @@ public readonly partial struct CredentialType
     // naming guidelines. The wire value remains "SAS".
     /// <summary> Shared Access Signature (SAS) credential. </summary>
     [CodeGenMember("SAS")]
-    public static CredentialType Sas { get; } = new CredentialType(SASValue);
+    public static CredentialType Sas { get; } = new CredentialType(SasValue);
 }

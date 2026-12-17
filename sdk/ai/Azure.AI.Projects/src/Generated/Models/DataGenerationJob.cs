@@ -20,8 +20,9 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="DataGenerationJob"/>. </summary>
         /// <param name="name"> The display name of the data generation job. </param>
         /// <param name="sources"> The sources used for the data generation job. </param>
-        /// <param name="generationConfiguration"> The generation configuration for the data generation job. </param>
+        /// <param name="generationConfiguration"> The effective generation configuration for the data generation job. </param>
         /// <param name="scenario"> The scenario of the data generation job. Either for fine-tuning or evaluation. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         private protected DataGenerationJob(string name, IEnumerable<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration, DataGenerationJobScenario scenario)
         {
             Name = name;
@@ -29,6 +30,7 @@ namespace Azure.AI.Projects
             GenerationConfiguration = generationConfiguration;
             Scenario = scenario;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="DataGenerationJob"/>. </summary>
         /// <param name="id"> Server-assigned unique identifier. </param>
@@ -37,11 +39,12 @@ namespace Azure.AI.Projects
         /// <param name="error"> Error details — populated only on failure. </param>
         /// <param name="name"> The display name of the data generation job. </param>
         /// <param name="sources"> The sources used for the data generation job. </param>
-        /// <param name="generationConfiguration"> The generation configuration for the data generation job. </param>
+        /// <param name="generationConfiguration"> The effective generation configuration for the data generation job. </param>
         /// <param name="scenario"> The scenario of the data generation job. Either for fine-tuning or evaluation. </param>
         /// <param name="createdAt"> The timestamp when the job was created, represented in Unix time (seconds since January 1, 1970). </param>
         /// <param name="finishedAt"> The timestamp when the job was finished, represented in Unix time (seconds since January 1, 1970). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal DataGenerationJob(string id, DataGenerationJobResult result, ProjectsJobStatus status, FoundryOpenAIError error, string name, IList<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration, DataGenerationJobScenario scenario, DateTimeOffset createdAt, DateTimeOffset? finishedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
@@ -56,6 +59,7 @@ namespace Azure.AI.Projects
             FinishedAt = finishedAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Server-assigned unique identifier. </summary>
         public string Id { get; }
@@ -72,7 +76,7 @@ namespace Azure.AI.Projects
         /// <summary> The sources used for the data generation job. </summary>
         public IList<DataGenerationJobSource> Sources { get; }
 
-        /// <summary> The generation configuration for the data generation job. </summary>
+        /// <summary> The effective generation configuration for the data generation job. </summary>
         public DataGenerationJobConfiguration GenerationConfiguration { get; }
 
         /// <summary> The scenario of the data generation job. Either for fine-tuning or evaluation. </summary>
