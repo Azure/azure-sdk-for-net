@@ -15,15 +15,15 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
     public readonly partial struct BillingAccountCarbonEmissionQueryOrderByColumn : IEquatable<BillingAccountCarbonEmissionQueryOrderByColumn>
     {
         private readonly string _value;
-        /// <summary> The itemName field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The itemName filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         private const string ItemNameValue = "ItemName";
-        /// <summary> The latestMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The latestMonthEmissions filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         private const string LatestMonthEmissionsValue = "LatestMonthEmissions";
-        /// <summary> The previousMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The previousMonthEmissions filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         private const string PreviousMonthEmissionsValue = "PreviousMonthEmissions";
-        /// <summary> The monthOverMonthEmissionsChangeRatio field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The monthOverMonthEmissionsChangeRatio filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         private const string MonthOverMonthEmissionsChangeRatioValue = "MonthOverMonthEmissionsChangeRatio";
-        /// <summary> The monthlyEmissionsChangeValue field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The monthlyEmissionsChangeValue filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         private const string MonthlyEmissionsChangeValueValue = "MonthlyEmissionsChangeValue";
 
         /// <summary> Initializes a new instance of <see cref="BillingAccountCarbonEmissionQueryOrderByColumn"/>. </summary>
@@ -36,19 +36,19 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             _value = value;
         }
 
-        /// <summary> The itemName field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The itemName filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         public static BillingAccountCarbonEmissionQueryOrderByColumn ItemName { get; } = new BillingAccountCarbonEmissionQueryOrderByColumn(ItemNameValue);
 
-        /// <summary> The latestMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The latestMonthEmissions filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         public static BillingAccountCarbonEmissionQueryOrderByColumn LatestMonthEmissions { get; } = new BillingAccountCarbonEmissionQueryOrderByColumn(LatestMonthEmissionsValue);
 
-        /// <summary> The previousMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The previousMonthEmissions filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         public static BillingAccountCarbonEmissionQueryOrderByColumn PreviousMonthEmissions { get; } = new BillingAccountCarbonEmissionQueryOrderByColumn(PreviousMonthEmissionsValue);
 
-        /// <summary> The monthOverMonthEmissionsChangeRatio field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The monthOverMonthEmissionsChangeRatio filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         public static BillingAccountCarbonEmissionQueryOrderByColumn MonthOverMonthEmissionsChangeRatio { get; } = new BillingAccountCarbonEmissionQueryOrderByColumn(MonthOverMonthEmissionsChangeRatioValue);
 
-        /// <summary> The monthlyEmissionsChangeValue field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
+        /// <summary> The monthlyEmissionsChangeValue filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information. </summary>
         public static BillingAccountCarbonEmissionQueryOrderByColumn MonthlyEmissionsChangeValue { get; } = new BillingAccountCarbonEmissionQueryOrderByColumn(MonthlyEmissionsChangeValueValue);
 
         /// <summary> Determines if two <see cref="BillingAccountCarbonEmissionQueryOrderByColumn"/> values are the same. </summary>
