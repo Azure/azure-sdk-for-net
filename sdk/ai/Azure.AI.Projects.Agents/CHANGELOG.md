@@ -1,6 +1,6 @@
 # Release History
 
-## 3.1.0-beta.1 (Unreleased)
+## 3.1.0 (2026-12-17)
 
 ### Features Added
 - Promoted core Realtime/cascaded Voice Agent definitions, persisted conversations/responses/items, heard/generated audio and recordings, audio/voice/avatar/soundscape configuration, tools, delegate subagents, and non-SIP telephony to GA in the service contract. These shared types and core client operations no longer require a blanket `AAIP001` opt-in.
