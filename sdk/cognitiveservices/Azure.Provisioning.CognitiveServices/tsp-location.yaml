@@ -1,5 +1,5 @@
 directory: specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices
-commit: d350d1cdfed3a83fa68e0e5f0c0dd2935ae5094b
+commit: fec8bb7523e78258f3e84a9c0d799584c5b414cf
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
