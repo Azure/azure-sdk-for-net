@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Samples
             string dynamicSchemaVersionName = "1.0.0";
             EdgeDynamicSchemaVersionData data = new EdgeDynamicSchemaVersionData
             {
-                Properties = new EdgeSchemaVersionProperties(BinaryData.FromObjectAsJson("uiaqdwsi")),
+                Properties = EdgeSchemaVersionProperties.FromValueData(BinaryData.FromObjectAsJson("uiaqdwsi")),
             };
             ArmOperation<EdgeDynamicSchemaVersionResource> lro = await collection.CreateOrUpdateAsync(WaitUntil.Completed, dynamicSchemaVersionName, data);
             EdgeDynamicSchemaVersionResource result = lro.Value;

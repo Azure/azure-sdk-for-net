@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.WorkloadOrchestration;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
@@ -17,16 +16,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
-        /// <summary> Initializes a new instance of <see cref="EdgeSchemaVersionProperties"/>. </summary>
-        /// <param name="valueData"> Value of schema version. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="valueData"/> is null. </exception>
-        public EdgeSchemaVersionProperties(BinaryData valueData)
-        {
-            Argument.AssertNotNull(valueData, nameof(valueData));
-
-            ValueData = valueData;
-        }
 
         /// <summary> Initializes a new instance of <see cref="EdgeSchemaVersionProperties"/>. </summary>
         /// <param name="valueData"> Value of schema version. </param>

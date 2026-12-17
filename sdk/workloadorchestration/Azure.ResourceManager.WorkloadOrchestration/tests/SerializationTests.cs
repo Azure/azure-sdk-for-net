@@ -27,15 +27,16 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
                 BinaryData.FromString("""{"value":null}"""));
             Assert.That(fromNull.ValueData.ToString(), Is.EqualTo("null"));
 
-            var objectModel = new EdgeSchemaVersionProperties(BinaryData.FromString("""{"rules":{"k":"v"}}"""));
+            var objectModel = EdgeSchemaVersionProperties.FromValueData(BinaryData.FromString("""{"rules":{"k":"v"}}"""));
             using JsonDocument objectDoc = JsonDocument.Parse(ModelReaderWriter.Write(objectModel));
             Assert.That(objectDoc.RootElement.GetProperty("value").ValueKind, Is.EqualTo(JsonValueKind.Object));
             Assert.That(objectDoc.RootElement.GetProperty("value").GetProperty("rules").GetProperty("k").GetString(), Is.EqualTo("v"));
 
-            var stringModel = new EdgeSchemaVersionProperties(BinaryData.FromObjectAsJson("schema-text"));
+            var stringModel = EdgeSchemaVersionProperties.FromValueData(BinaryData.FromObjectAsJson("schema-text"));
             using JsonDocument stringDoc = JsonDocument.Parse(ModelReaderWriter.Write(stringModel));
             Assert.That(stringDoc.RootElement.GetProperty("value").ValueKind, Is.EqualTo(JsonValueKind.String));
             Assert.That(stringDoc.RootElement.GetProperty("value").GetString(), Is.EqualTo("schema-text"));
+            Assert.Throws<ArgumentNullException>(() => _ = EdgeSchemaVersionProperties.FromValueData(null));
 
 #pragma warning disable CS0618
             Assert.That(fromString.Value, Is.EqualTo("schema-text"));
@@ -48,10 +49,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(legacyDoc.RootElement.GetProperty("value").ValueKind, Is.EqualTo(JsonValueKind.String));
             Assert.That(legacyDoc.RootElement.GetProperty("value").GetString(), Is.EqualTo("legacy-schema"));
 
+            var namedLegacyCtor = new EdgeSchemaVersionProperties(value: "named-schema");
+            Assert.That(namedLegacyCtor.Value, Is.EqualTo("named-schema"));
+
             legacyCtor.Value = null;
             Assert.That(legacyCtor.ValueData, Is.Null);
             Assert.That(legacyCtor.Value, Is.Null);
-            Assert.Throws<ArgumentNullException>(() => _ = new EdgeSchemaVersionProperties((string)null));
+            Assert.Throws<ArgumentNullException>(() => _ = new EdgeSchemaVersionProperties(null));
+            Assert.Throws<ArgumentNullException>(() => _ = new EdgeSchemaVersionProperties(value: null));
 #pragma warning restore CS0618
         }
 
@@ -70,10 +75,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
                 BinaryData.FromString("""{"configurations":null}"""));
             Assert.That(fromNull.ConfigurationsData.ToString(), Is.EqualTo("null"));
 
-            var objectModel = new EdgeConfigTemplateVersionProperties(BinaryData.FromString("""{"setting":42}"""));
+            var objectModel = EdgeConfigTemplateVersionProperties.FromConfigurationsData(BinaryData.FromString("""{"setting":42}"""));
             using JsonDocument objectDoc = JsonDocument.Parse(ModelReaderWriter.Write(objectModel));
             Assert.That(objectDoc.RootElement.GetProperty("configurations").ValueKind, Is.EqualTo(JsonValueKind.Object));
             Assert.That(objectDoc.RootElement.GetProperty("configurations").GetProperty("setting").GetInt32(), Is.EqualTo(42));
+            Assert.Throws<ArgumentNullException>(() => _ = EdgeConfigTemplateVersionProperties.FromConfigurationsData(null));
 
 #pragma warning disable CS0618
             Assert.That(fromString.Configurations, Is.EqualTo("yaml: 1"));
@@ -86,10 +92,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(legacyDoc.RootElement.GetProperty("configurations").ValueKind, Is.EqualTo(JsonValueKind.String));
             Assert.That(legacyDoc.RootElement.GetProperty("configurations").GetString(), Is.EqualTo("yaml: 2"));
 
+            var namedLegacyCtor = new EdgeConfigTemplateVersionProperties(configurations: "yaml: 3");
+            Assert.That(namedLegacyCtor.Configurations, Is.EqualTo("yaml: 3"));
+
             legacyCtor.Configurations = null;
             Assert.That(legacyCtor.ConfigurationsData, Is.Null);
             Assert.That(legacyCtor.Configurations, Is.Null);
-            Assert.Throws<ArgumentNullException>(() => _ = new EdgeConfigTemplateVersionProperties((string)null));
+            Assert.Throws<ArgumentNullException>(() => _ = new EdgeConfigTemplateVersionProperties(null));
+            Assert.Throws<ArgumentNullException>(() => _ = new EdgeConfigTemplateVersionProperties(configurations: null));
 #pragma warning restore CS0618
         }
 
@@ -115,6 +125,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             using JsonDocument objectDoc = JsonDocument.Parse(ModelReaderWriter.Write(objectModel));
             Assert.That(objectDoc.RootElement.GetProperty("configurations").ValueKind, Is.EqualTo(JsonValueKind.Object));
             Assert.That(objectDoc.RootElement.GetProperty("configurations").GetProperty("nested").GetProperty("enabled").GetBoolean(), Is.True);
+            Assert.Throws<ArgumentNullException>(() => _ = new EdgeSolutionTemplateVersionProperties(null));
 
 #pragma warning disable CS0618
             Assert.That(fromString.Configurations, Is.EqualTo("expr"));
@@ -127,10 +138,13 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(legacyDoc.RootElement.GetProperty("configurations").ValueKind, Is.EqualTo(JsonValueKind.String));
             Assert.That(legacyDoc.RootElement.GetProperty("configurations").GetString(), Is.EqualTo("legacy-expr"));
 
+            var namedLegacyCtor = new EdgeSolutionTemplateVersionProperties(configurations: "named-expr", specification: new Dictionary<string, BinaryData>());
+            Assert.That(namedLegacyCtor.Configurations, Is.EqualTo("named-expr"));
+
             legacyCtor.Configurations = null;
             Assert.That(legacyCtor.ConfigurationsData, Is.Null);
             Assert.That(legacyCtor.Configurations, Is.Null);
-            Assert.Throws<ArgumentNullException>(() => _ = new EdgeSolutionTemplateVersionProperties((string)null, new Dictionary<string, BinaryData>()));
+            Assert.Throws<ArgumentNullException>(() => _ = new EdgeSolutionTemplateVersionProperties(null, new Dictionary<string, BinaryData>()));
             Assert.Throws<ArgumentNullException>(() => _ = new EdgeSolutionTemplateVersionProperties("expr", null));
 #pragma warning restore CS0618
         }
