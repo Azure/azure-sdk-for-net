@@ -1931,6 +1931,42 @@ namespace Azure.ResourceManager.OracleDatabase
         }
 
         /// <summary>
+        /// List OracleSubscription resources by subscription ID
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableOracleDatabaseSubscriptionResource.GetOracleSubscriptionsAsync(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="OracleSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<OracleSubscriptionResource> GetOracleSubscriptionsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableOracleDatabaseSubscriptionResource(subscriptionResource).GetOracleSubscriptionsAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// List OracleSubscription resources by subscription ID
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableOracleDatabaseSubscriptionResource.GetOracleSubscriptions(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="OracleSubscriptionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<OracleSubscriptionResource> GetOracleSubscriptions(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableOracleDatabaseSubscriptionResource(subscriptionResource).GetOracleSubscriptions(cancellationToken);
+        }
+
+        /// <summary>
         /// List AutonomousDatabase resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>

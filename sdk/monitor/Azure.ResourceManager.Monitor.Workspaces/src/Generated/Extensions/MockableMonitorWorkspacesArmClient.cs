@@ -6,7 +6,10 @@
 #nullable disable
 
 using System;
+using System.Threading;
+using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Monitor.Workspaces;
 
@@ -15,6 +18,9 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableMonitorWorkspacesArmClient : ArmResource
     {
+        private ClientDiagnostics _traceAssociationsClientDiagnostics;
+        private TraceAssociations _traceAssociationsRestClient;
+
         /// <summary> Initializes a new instance of MockableMonitorWorkspacesArmClient for mocking. </summary>
         protected MockableMonitorWorkspacesArmClient()
         {
@@ -26,6 +32,10 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         internal MockableMonitorWorkspacesArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics TraceAssociationsClientDiagnostics => _traceAssociationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Monitor.Workspaces.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private TraceAssociations TraceAssociationsRestClient => _traceAssociationsRestClient ??= new TraceAssociations(TraceAssociationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/traceAssociations", out string apiVersion) ? apiVersion : "2026-09-03-preview");
 
         /// <summary> Gets an object representing a <see cref="MonitorWorkspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -133,6 +143,86 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         public virtual TraceAssociationResource GetTraceAssociation(ResourceIdentifier scope)
         {
             return new TraceAssociationResource(Client, scope.AppendProviderResource("Microsoft.Monitor", "traceAssociations", "default"));
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the resource scope.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{providerType}/{resourceName}/providers/Microsoft.Monitor/traceAssociations. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TraceAssociations_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<TraceAssociationResource> GetTraceAssociationsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<TraceAssociationData, TraceAssociationResource>(new TraceAssociations.GetAllAsyncCollectionResultOfT(
+                TraceAssociationsRestClient,
+                Guid.Parse(scope.SubscriptionId),
+                scope.ResourceGroupName,
+                scope.ResourceType.Namespace,
+                scope.ResourceType.Type,
+                scope.Name,
+                context,
+                "MockableMonitorWorkspacesArmClient.GetTraceAssociations"), data => new TraceAssociationResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the trace associations that apply to the resource scope.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{providerType}/{resourceName}/providers/Microsoft.Monitor/traceAssociations. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TraceAssociations_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-09-03-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="TraceAssociationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<TraceAssociationResource> GetTraceAssociations(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<TraceAssociationData, TraceAssociationResource>(new TraceAssociations.GetAllCollectionResultOfT(
+                TraceAssociationsRestClient,
+                Guid.Parse(scope.SubscriptionId),
+                scope.ResourceGroupName,
+                scope.ResourceType.Namespace,
+                scope.ResourceType.Type,
+                scope.Name,
+                context,
+                "MockableMonitorWorkspacesArmClient.GetTraceAssociations"), data => new TraceAssociationResource(Client, data));
         }
     }
 }

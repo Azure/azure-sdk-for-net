@@ -49,9 +49,8 @@ namespace Azure.ResourceManager.HybridContainerService
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ProvisionedClusterResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string provisionedClusterApiVersion);
             _provisionedClustersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.HybridContainerService", ResourceType.Namespace, Diagnostics);
-            _provisionedClustersRestClient = new ProvisionedClusters(_provisionedClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, provisionedClusterApiVersion ?? "2026-04-01-preview");
+            _provisionedClustersRestClient = new ProvisionedClusters(_provisionedClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HybridContainerService/provisionedClusterInstances", out string provisionedClustersApiVersionOverride) ? provisionedClustersApiVersionOverride : "2026-04-01-preview");
             ValidateResourceId(id);
         }
 

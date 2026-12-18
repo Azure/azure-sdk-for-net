@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Education;
 
@@ -18,6 +19,11 @@ namespace Azure.ResourceManager.Education.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableEducationArmClient : ArmResource
     {
+        private ClientDiagnostics _grantsClientDiagnostics;
+        private Grants _grantsRestClient;
+        private ClientDiagnostics _labsClientDiagnostics;
+        private Labs _labsRestClient;
+
         /// <summary> Initializes a new instance of MockableEducationArmClient for mocking. </summary>
         protected MockableEducationArmClient()
         {
@@ -29,6 +35,20 @@ namespace Azure.ResourceManager.Education.Mocking
         internal MockableEducationArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics GrantsClientDiagnostics => _grantsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Education.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Grants GrantsRestClient => _grantsRestClient ??= new Grants(
+            GrantsClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2021-12-01-preview",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+
+        private ClientDiagnostics LabsClientDiagnostics => _labsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Education.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Labs LabsRestClient => _labsRestClient ??= new Labs(LabsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Education/labs", out string apiVersion0) ? apiVersion0 : "2021-12-01-preview");
 
         /// <summary> Gets an object representing a <see cref="GrantDetailsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -170,6 +190,246 @@ namespace Azure.ResourceManager.Education.Mocking
         public virtual StudentLabDetailsResource GetStudentLabDetailsResource(ResourceIdentifier id)
         {
             return new StudentLabDetailsResource(Client, id);
+        }
+
+        /// <summary>
+        /// Get details for a specific grant linked to the provided billing account and billing profile.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.Education/grants. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Grants_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeAllocatedBudget"> May be used to include information about budget that has been allocated. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="GrantDetailsResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<GrantDetailsResource> GetAllGrantDetailsAsync(ResourceIdentifier scope, bool? includeAllocatedBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<GrantDetailsData, GrantDetailsResource>(new Grants.ListAsyncCollectionResultOfT(
+                GrantsRestClient,
+                scope.Parent.Name,
+                scope.Name,
+                includeAllocatedBudget,
+                context,
+                "MockableEducationArmClient.GetAllGrantDetails"), data => new GrantDetailsResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get details for a specific grant linked to the provided billing account and billing profile.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.Education/grants. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Grants_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeAllocatedBudget"> May be used to include information about budget that has been allocated. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="GrantDetailsResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<GrantDetailsResource> GetAllGrantDetails(ResourceIdentifier scope, bool? includeAllocatedBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<GrantDetailsData, GrantDetailsResource>(new Grants.ListCollectionResultOfT(
+                GrantsRestClient,
+                scope.Parent.Name,
+                scope.Name,
+                includeAllocatedBudget,
+                context,
+                "MockableEducationArmClient.GetAllGrantDetails"), data => new GrantDetailsResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.Education/labs. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Labs_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<EducationLabResource> GetEducationLabsAsync(ResourceIdentifier scope, bool? includeBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<EducationLabData, EducationLabResource>(new Labs.ListAsyncCollectionResultOfT(
+                LabsRestClient,
+                scope.Parent.Parent.Name,
+                scope.Parent.Name,
+                scope.Name,
+                includeBudget,
+                context,
+                "MockableEducationArmClient.GetEducationLabs"), data => new EducationLabResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.Education/labs. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Labs_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<EducationLabResource> GetEducationLabs(ResourceIdentifier scope, bool? includeBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<EducationLabData, EducationLabResource>(new Labs.ListCollectionResultOfT(
+                LabsRestClient,
+                scope.Parent.Parent.Name,
+                scope.Parent.Name,
+                scope.Name,
+                includeBudget,
+                context,
+                "MockableEducationArmClient.GetEducationLabs"), data => new EducationLabResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get a list of labs associated with the provided billing account name and billing profile name.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.Education/labs. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Labs_ListAll. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="includeDeleted"> May be used to show deleted items. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<EducationLabResource> GetEducationLabsByBillingProfileAsync(ResourceIdentifier scope, bool? includeBudget = default, bool? includeDeleted = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<EducationLabData, EducationLabResource>(new Labs.ListAllAsyncCollectionResultOfT(
+                LabsRestClient,
+                scope.Parent.Name,
+                scope.Name,
+                includeBudget,
+                includeDeleted,
+                context,
+                "MockableEducationArmClient.GetEducationLabsByBillingProfile"), data => new EducationLabResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get a list of labs associated with the provided billing account name and billing profile name.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.Education/labs. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Labs_ListAll. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="includeDeleted"> May be used to show deleted items. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<EducationLabResource> GetEducationLabsByBillingProfile(ResourceIdentifier scope, bool? includeBudget = default, bool? includeDeleted = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<EducationLabData, EducationLabResource>(new Labs.ListAllCollectionResultOfT(
+                LabsRestClient,
+                scope.Parent.Name,
+                scope.Name,
+                includeBudget,
+                includeDeleted,
+                context,
+                "MockableEducationArmClient.GetEducationLabsByBillingProfile"), data => new EducationLabResource(Client, data));
         }
     }
 }

@@ -111,6 +111,8 @@ namespace Azure.ResourceManager.Network.Mocking
         private InterconnectGroups _interconnectGroupsRestClient;
         private ClientDiagnostics _firstPartyServiceTagsClientDiagnostics;
         private FirstPartyServiceTags _firstPartyServiceTagsRestClient;
+        private ClientDiagnostics _applicationGatewayWafDynamicManifestsClientDiagnostics;
+        private ApplicationGatewayWafDynamicManifests _applicationGatewayWafDynamicManifestsRestClient;
         private ClientDiagnostics _customIPPrefixesClientDiagnostics;
         private CustomIPPrefixes _customIPPrefixesRestClient;
         private ClientDiagnostics _dscpConfigurationClientDiagnostics;
@@ -354,17 +356,21 @@ namespace Azure.ResourceManager.Network.Mocking
 
         private FirstPartyServiceTags FirstPartyServiceTagsRestClient => _firstPartyServiceTagsRestClient ??= new FirstPartyServiceTags(FirstPartyServiceTagsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/firstPartyServiceTags", out string apiVersion38) ? apiVersion38 : "2026-05-01");
 
+        private ClientDiagnostics ApplicationGatewayWafDynamicManifestsClientDiagnostics => _applicationGatewayWafDynamicManifestsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Network.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private ApplicationGatewayWafDynamicManifests ApplicationGatewayWafDynamicManifestsRestClient => _applicationGatewayWafDynamicManifestsRestClient ??= new ApplicationGatewayWafDynamicManifests(ApplicationGatewayWafDynamicManifestsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/locations/applicationGatewayWafDynamicManifests", out string apiVersion39) ? apiVersion39 : "2026-05-01");
+
         private ClientDiagnostics CustomIPPrefixesClientDiagnostics => _customIPPrefixesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Network.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private CustomIPPrefixes CustomIPPrefixesRestClient => _customIPPrefixesRestClient ??= new CustomIPPrefixes(CustomIPPrefixesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/customIpPrefixes", out string apiVersion39) ? apiVersion39 : "2026-05-01");
+        private CustomIPPrefixes CustomIPPrefixesRestClient => _customIPPrefixesRestClient ??= new CustomIPPrefixes(CustomIPPrefixesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/customIpPrefixes", out string apiVersion40) ? apiVersion40 : "2026-05-01");
 
         private ClientDiagnostics DscpConfigurationClientDiagnostics => _dscpConfigurationClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Network.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private DscpConfiguration DscpConfigurationRestClient => _dscpConfigurationRestClient ??= new DscpConfiguration(DscpConfigurationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/dscpConfigurations", out string apiVersion40) ? apiVersion40 : "2026-05-01");
+        private DscpConfiguration DscpConfigurationRestClient => _dscpConfigurationRestClient ??= new DscpConfiguration(DscpConfigurationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/dscpConfigurations", out string apiVersion41) ? apiVersion41 : "2026-05-01");
 
         private ClientDiagnostics P2sVpnGatewaysClientDiagnostics => _p2sVpnGatewaysClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Network.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private P2sVpnGateways P2sVpnGatewaysRestClient => _p2sVpnGatewaysRestClient ??= new P2sVpnGateways(P2sVpnGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/p2svpnGateways", out string apiVersion41) ? apiVersion41 : "2026-05-01");
+        private P2sVpnGateways P2sVpnGatewaysRestClient => _p2sVpnGatewaysRestClient ??= new P2sVpnGateways(P2sVpnGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/p2svpnGateways", out string apiVersion42) ? apiVersion42 : "2026-05-01");
 
         private ClientDiagnostics CheckDnsNameAvailabilityClientDiagnostics => _checkDnsNameAvailabilityClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Network.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -3351,6 +3357,64 @@ namespace Azure.ResourceManager.Network.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<FirstPartyServiceTagData, FirstPartyServiceTagResource>(new FirstPartyServiceTags.ListAllCollectionResultOfT(FirstPartyServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirstPartyServiceTags"), data => new FirstPartyServiceTagResource(Client, data));
+        }
+
+        /// <summary>
+        /// Gets the regional application gateway waf manifest.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Network/locations/{location}/applicationGatewayWafDynamicManifests. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ApplicationGatewayWafDynamicManifestResults_ApplicationGatewayWafDynamicManifestsGet. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-05-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The location for which the WAF dynamic manifest is requested. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="ApplicationGatewayWafDynamicManifestResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ApplicationGatewayWafDynamicManifestResource> GetAllApplicationGatewayWafDynamicManifestsAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<ApplicationGatewayWafDynamicManifestData, ApplicationGatewayWafDynamicManifestResource>(new ApplicationGatewayWafDynamicManifests.GetAllApplicationGatewayWafDynamicManifestsAsyncCollectionResultOfT(ApplicationGatewayWafDynamicManifestsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAllApplicationGatewayWafDynamicManifests"), data => new ApplicationGatewayWafDynamicManifestResource(Client, data));
+        }
+
+        /// <summary>
+        /// Gets the regional application gateway waf manifest.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Network/locations/{location}/applicationGatewayWafDynamicManifests. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ApplicationGatewayWafDynamicManifestResults_ApplicationGatewayWafDynamicManifestsGet. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-05-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The location for which the WAF dynamic manifest is requested. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="ApplicationGatewayWafDynamicManifestResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ApplicationGatewayWafDynamicManifestResource> GetAllApplicationGatewayWafDynamicManifests(AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<ApplicationGatewayWafDynamicManifestData, ApplicationGatewayWafDynamicManifestResource>(new ApplicationGatewayWafDynamicManifests.GetAllApplicationGatewayWafDynamicManifestsCollectionResultOfT(ApplicationGatewayWafDynamicManifestsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAllApplicationGatewayWafDynamicManifests"), data => new ApplicationGatewayWafDynamicManifestResource(Client, data));
         }
 
         /// <summary>

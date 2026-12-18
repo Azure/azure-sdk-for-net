@@ -275,6 +275,128 @@ namespace Azure.ResourceManager.Education
         }
 
         /// <summary>
+        /// Get details for a specific grant linked to the provided billing account and billing profile.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableEducationArmClient.GetAllGrantDetailsAsync(ResourceIdentifier, bool?, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeAllocatedBudget"> May be used to include information about budget that has been allocated. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="GrantDetailsResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<GrantDetailsResource> GetAllGrantDetailsAsync(this ArmClient client, ResourceIdentifier scope, bool? includeAllocatedBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableEducationArmClient(client).GetAllGrantDetailsAsync(scope, includeAllocatedBudget, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get details for a specific grant linked to the provided billing account and billing profile.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableEducationArmClient.GetAllGrantDetails(ResourceIdentifier, bool?, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeAllocatedBudget"> May be used to include information about budget that has been allocated. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="GrantDetailsResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<GrantDetailsResource> GetAllGrantDetails(this ArmClient client, ResourceIdentifier scope, bool? includeAllocatedBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableEducationArmClient(client).GetAllGrantDetails(scope, includeAllocatedBudget, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableEducationArmClient.GetEducationLabsAsync(ResourceIdentifier, bool?, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<EducationLabResource> GetEducationLabsAsync(this ArmClient client, ResourceIdentifier scope, bool? includeBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableEducationArmClient(client).GetEducationLabsAsync(scope, includeBudget, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableEducationArmClient.GetEducationLabs(ResourceIdentifier, bool?, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<EducationLabResource> GetEducationLabs(this ArmClient client, ResourceIdentifier scope, bool? includeBudget = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableEducationArmClient(client).GetEducationLabs(scope, includeBudget, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get a list of labs associated with the provided billing account name and billing profile name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableEducationArmClient.GetEducationLabsByBillingProfileAsync(ResourceIdentifier, bool?, bool?, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="includeDeleted"> May be used to show deleted items. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<EducationLabResource> GetEducationLabsByBillingProfileAsync(this ArmClient client, ResourceIdentifier scope, bool? includeBudget = default, bool? includeDeleted = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableEducationArmClient(client).GetEducationLabsByBillingProfileAsync(scope, includeBudget, includeDeleted, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get a list of labs associated with the provided billing account name and billing profile name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableEducationArmClient.GetEducationLabsByBillingProfile(ResourceIdentifier, bool?, bool?, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="includeBudget"> May be used to include budget information. </param>
+        /// <param name="includeDeleted"> May be used to show deleted items. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="EducationLabResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<EducationLabResource> GetEducationLabsByBillingProfile(this ArmClient client, ResourceIdentifier scope, bool? includeBudget = default, bool? includeDeleted = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableEducationArmClient(client).GetEducationLabsByBillingProfile(scope, includeBudget, includeDeleted, cancellationToken);
+        }
+
+        /// <summary>
         /// Gets a collection of StudentLabDetails in the <see cref="TenantResource"/>
         /// <item>
         /// <term> Mocking. </term>

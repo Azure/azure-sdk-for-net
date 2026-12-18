@@ -50,9 +50,8 @@ namespace Azure.ResourceManager.Hci.Vm
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal HciVmInstanceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string hciVmInstanceApiVersion);
             _virtualMachineInstancesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Hci.Vm", ResourceType.Namespace, Diagnostics);
-            _virtualMachineInstancesRestClient = new VirtualMachineInstances(_virtualMachineInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, hciVmInstanceApiVersion ?? "2026-07-01-preview");
+            _virtualMachineInstancesRestClient = new VirtualMachineInstances(_virtualMachineInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/virtualMachineInstances", out string virtualMachineInstancesApiVersionOverride) ? virtualMachineInstancesApiVersionOverride : "2026-07-01-preview");
             ValidateResourceId(id);
         }
 

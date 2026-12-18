@@ -27,6 +27,8 @@ namespace Azure.ResourceManager.DevHub.Mocking
         private IacProfiles _iacProfilesRestClient;
         private ClientDiagnostics _workflowClientDiagnostics;
         private Workflow _workflowRestClient;
+        private ClientDiagnostics _adooAuthClientDiagnostics;
+        private ADOOAuth _adooAuthRestClient;
         private ClientDiagnostics _devHubClientClientDiagnostics;
         private DevHubClient _devHubClientRestClient;
 
@@ -49,6 +51,10 @@ namespace Azure.ResourceManager.DevHub.Mocking
         private ClientDiagnostics WorkflowClientDiagnostics => _workflowClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevHub.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
         private Workflow WorkflowRestClient => _workflowRestClient ??= new Workflow(WorkflowClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevHub/workflows", out string apiVersion0) ? apiVersion0 : "2025-03-01-preview");
+
+        private ClientDiagnostics ADOOAuthClientDiagnostics => _adooAuthClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevHub.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private ADOOAuth ADOOAuthRestClient => _adooAuthRestClient ??= new ADOOAuth(ADOOAuthClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevHub/locations/adooauth", out string apiVersion1) ? apiVersion1 : "2025-03-01-preview");
 
         private ClientDiagnostics DevHubClientClientDiagnostics => _devHubClientClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DevHub.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -283,6 +289,72 @@ namespace Azure.ResourceManager.DevHub.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<DevHubWorkflowData, DevHubWorkflowResource>(new Workflow.GetAllCollectionResultOfT(WorkflowRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDevHubSubscriptionResource.GetDevHubWorkflows"), data => new DevHubWorkflowResource(Client, data));
+        }
+
+        /// <summary>
+        /// Callback URL to hit once authenticated with ADO to have the service store the OAuth token.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.DevHub/locations/{location}/adooauth. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AdooAuthResponses_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The location name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A collection of <see cref="AdoOAuthResponseResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AdoOAuthResponseResource> GetAdoOAuthResponsesAsync(string location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<AdoOAuthResultData, AdoOAuthResponseResource>(new ADOOAuth.GetAllAsyncCollectionResultOfT(ADOOAuthRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevHubSubscriptionResource.GetAdoOAuthResponses"), data => new AdoOAuthResponseResource(Client, data));
+        }
+
+        /// <summary>
+        /// Callback URL to hit once authenticated with ADO to have the service store the OAuth token.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.DevHub/locations/{location}/adooauth. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AdooAuthResponses_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The location name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A collection of <see cref="AdoOAuthResponseResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AdoOAuthResponseResource> GetAdoOAuthResponses(string location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<AdoOAuthResultData, AdoOAuthResponseResource>(new ADOOAuth.GetAllCollectionResultOfT(ADOOAuthRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevHubSubscriptionResource.GetAdoOAuthResponses"), data => new AdoOAuthResponseResource(Client, data));
         }
 
         /// <summary>

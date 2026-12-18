@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
@@ -18,6 +19,9 @@ namespace Azure.ResourceManager.Resources.Mocking
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableResourcesResourceGroupResource : ArmResource
     {
+        private ClientDiagnostics _singletonClientDiagnostics;
+        private Singleton _singletonRestClient;
+
         /// <summary> Initializes a new instance of MockableResourcesResourceGroupResource for mocking. </summary>
         protected MockableResourcesResourceGroupResource()
         {
@@ -29,6 +33,10 @@ namespace Azure.ResourceManager.Resources.Mocking
         internal MockableResourcesResourceGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics SingletonClientDiagnostics => _singletonClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Resources.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Singleton SingletonRestClient => _singletonRestClient ??= new Singleton(SingletonClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Azure.ResourceManager.Resources/singletonTrackedResources", out string apiVersion) ? apiVersion : "2023-12-01-preview");
 
         /// <summary> Gets a collection of TopLevelTrackedResources in the <see cref="ResourceGroupResource"/>. </summary>
         /// <returns> An object representing collection of TopLevelTrackedResources and their operations over a TopLevelTrackedResource. </returns>
@@ -120,6 +128,62 @@ namespace Azure.ResourceManager.Resources.Mocking
         public virtual SingletonTrackedResource GetSingletonTrackedResource()
         {
             return new SingletonTrackedResource(Client, Id.AppendProviderResource("Azure.ResourceManager.Resources", "singletonTrackedResources", "default"));
+        }
+
+        /// <summary>
+        /// List SingletonTrackedResource resources by resource group
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Azure.ResourceManager.Resources/singletonTrackedResources. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Singleton_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2023-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="SingletonTrackedResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SingletonTrackedResource> GetSingletonTrackedResourcesAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<SingletonTrackedResourceData, SingletonTrackedResource>(new Singleton.ListByResourceGroupAsyncCollectionResultOfT(SingletonRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableResourcesResourceGroupResource.GetSingletonTrackedResources"), data => new SingletonTrackedResource(Client, data));
+        }
+
+        /// <summary>
+        /// List SingletonTrackedResource resources by resource group
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Azure.ResourceManager.Resources/singletonTrackedResources. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Singleton_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2023-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="SingletonTrackedResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SingletonTrackedResource> GetSingletonTrackedResources(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<SingletonTrackedResourceData, SingletonTrackedResource>(new Singleton.ListByResourceGroupCollectionResultOfT(SingletonRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MockableResourcesResourceGroupResource.GetSingletonTrackedResources"), data => new SingletonTrackedResource(Client, data));
         }
     }
 }

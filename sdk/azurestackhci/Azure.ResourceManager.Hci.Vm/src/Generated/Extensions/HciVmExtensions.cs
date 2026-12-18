@@ -452,6 +452,44 @@ namespace Azure.ResourceManager.Hci.Vm
         }
 
         /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmArmClient.GetHciVmInstancesAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="HciVmInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<HciVmInstanceResource> GetHciVmInstancesAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHciVmArmClient(client).GetHciVmInstancesAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHciVmArmClient.GetHciVmInstances(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="HciVmInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<HciVmInstanceResource> GetHciVmInstances(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableHciVmArmClient(client).GetHciVmInstances(scope, cancellationToken);
+        }
+
+        /// <summary>
         /// Gets a collection of HciVmGalleryImages in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>

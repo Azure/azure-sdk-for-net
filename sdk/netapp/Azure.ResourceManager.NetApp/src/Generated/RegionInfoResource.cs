@@ -49,9 +49,8 @@ namespace Azure.ResourceManager.NetApp
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal RegionInfoResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string regionInfoResourceApiVersion);
             _netAppResourceRegionInfosClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", ResourceType.Namespace, Diagnostics);
-            _netAppResourceRegionInfosRestClient = new NetAppResourceRegionInfos(_netAppResourceRegionInfosClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, regionInfoResourceApiVersion ?? "2026-10-15-preview");
+            _netAppResourceRegionInfosRestClient = new NetAppResourceRegionInfos(_netAppResourceRegionInfosClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/locations/regionInfos", out string netAppResourceRegionInfosApiVersionOverride) ? netAppResourceRegionInfosApiVersionOverride : "2026-10-15-preview");
             ValidateResourceId(id);
         }
 

@@ -947,6 +947,44 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary>
+        /// Provides region specific information.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetRegionInfoResourcesAsync(AzureLocation, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="RegionInfoResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<RegionInfoResource> GetRegionInfoResourcesAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetRegionInfoResourcesAsync(location, cancellationToken);
+        }
+
+        /// <summary>
+        /// Provides region specific information.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetRegionInfoResources(AzureLocation, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="RegionInfoResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<RegionInfoResource> GetRegionInfoResources(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetRegionInfoResources(location, cancellationToken);
+        }
+
+        /// <summary>
         /// List and describe all NetApp elastic accounts in the subscription.
         /// <item>
         /// <term> Mocking. </term>

@@ -164,8 +164,8 @@ namespace Azure.ResourceManager.Network
 
         private HttpMessage CreateListRequest(string continuationToken, RequestContext context)
             => string.IsNullOrEmpty(continuationToken)
-                ? _listRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _location, context)
-                : _listRestClient.CreateNextGetRequest(new Uri(continuationToken, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), _location, context);
+                ? _listRestClient.CreateGetAllApplicationGatewayWafDynamicManifestsRequest(Guid.Parse(Id.SubscriptionId), _location, context)
+                : _listRestClient.CreateNextGetAllApplicationGatewayWafDynamicManifestsRequest(new Uri(continuationToken, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), _location, context);
 
         private Page<ApplicationGatewayWafDynamicManifestResource> CreatePage(Response response)
         {

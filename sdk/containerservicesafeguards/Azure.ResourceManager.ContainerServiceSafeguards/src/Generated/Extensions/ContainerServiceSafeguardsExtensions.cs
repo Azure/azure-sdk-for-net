@@ -6,6 +6,8 @@
 #nullable disable
 
 using System;
+using System.Threading;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ContainerServiceSafeguards.Mocking;
@@ -55,6 +57,44 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableContainerServiceSafeguardsArmClient(client).GetDeploymentSafeguard(scope);
+        }
+
+        /// <summary>
+        /// List DeploymentSafeguards by parent resource
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableContainerServiceSafeguardsArmClient.GetDeploymentSafeguardsAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="DeploymentSafeguardResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<DeploymentSafeguardResource> GetDeploymentSafeguardsAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableContainerServiceSafeguardsArmClient(client).GetDeploymentSafeguardsAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// List DeploymentSafeguards by parent resource
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableContainerServiceSafeguardsArmClient.GetDeploymentSafeguards(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="DeploymentSafeguardResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<DeploymentSafeguardResource> GetDeploymentSafeguards(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableContainerServiceSafeguardsArmClient(client).GetDeploymentSafeguards(scope, cancellationToken);
         }
     }
 }

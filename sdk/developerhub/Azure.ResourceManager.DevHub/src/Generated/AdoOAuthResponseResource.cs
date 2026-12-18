@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.DevHub
         {
             TryGetApiVersion(ResourceType, out string adoOAuthResponseApiVersion);
             _adooAuthClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevHub", ResourceType.Namespace, Diagnostics);
-            _adooAuthRestClient = new ADOOAuth(_adooAuthClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, adoOAuthResponseApiVersion ?? "2025-03-01-preview");
+            _adooAuthRestClient = new ADOOAuth(_adooAuthClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DevHub/locations/adooauth", out string adooAuthApiVersionOverride) ? adooAuthApiVersionOverride : "2025-03-01-preview");
             _devHubClientClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevHub", ResourceType.Namespace, Diagnostics);
             _devHubClientRestClient = new DevHubClient(_devHubClientClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, adoOAuthResponseApiVersion ?? "2025-03-01-preview");
             ValidateResourceId(id);

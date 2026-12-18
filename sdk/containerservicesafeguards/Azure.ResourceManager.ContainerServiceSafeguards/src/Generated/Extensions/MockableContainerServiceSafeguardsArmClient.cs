@@ -6,7 +6,10 @@
 #nullable disable
 
 using System;
+using System.Threading;
+using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ContainerServiceSafeguards;
 
@@ -15,6 +18,9 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableContainerServiceSafeguardsArmClient : ArmResource
     {
+        private ClientDiagnostics _deploymentSafeguardsClientDiagnostics;
+        private DeploymentSafeguards _deploymentSafeguardsRestClient;
+
         /// <summary> Initializes a new instance of MockableContainerServiceSafeguardsArmClient for mocking. </summary>
         protected MockableContainerServiceSafeguardsArmClient()
         {
@@ -26,6 +32,10 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards.Mocking
         internal MockableContainerServiceSafeguardsArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics DeploymentSafeguardsClientDiagnostics => _deploymentSafeguardsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ContainerServiceSafeguards.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private DeploymentSafeguards DeploymentSafeguardsRestClient => _deploymentSafeguardsRestClient ??= new DeploymentSafeguards(DeploymentSafeguardsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ContainerService/deploymentSafeguards", out string apiVersion) ? apiVersion : "2025-07-01");
 
         /// <summary> Gets an object representing a <see cref="DeploymentSafeguardResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -48,6 +58,70 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards.Mocking
         public virtual DeploymentSafeguardResource GetDeploymentSafeguard(ResourceIdentifier scope)
         {
             return new DeploymentSafeguardResource(Client, scope.AppendProviderResource("Microsoft.ContainerService", "deploymentSafeguards", "default"));
+        }
+
+        /// <summary>
+        /// List DeploymentSafeguards by parent resource
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.ContainerService/deploymentSafeguards. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> DeploymentSafeguards_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-07-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="DeploymentSafeguardResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<DeploymentSafeguardResource> GetDeploymentSafeguardsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<DeploymentSafeguardData, DeploymentSafeguardResource>(new DeploymentSafeguards.GetAllAsyncCollectionResultOfT(DeploymentSafeguardsRestClient, scope.ToString(), context, "MockableContainerServiceSafeguardsArmClient.GetDeploymentSafeguards"), data => new DeploymentSafeguardResource(Client, data));
+        }
+
+        /// <summary>
+        /// List DeploymentSafeguards by parent resource
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.ContainerService/deploymentSafeguards. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> DeploymentSafeguards_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-07-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="DeploymentSafeguardResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<DeploymentSafeguardResource> GetDeploymentSafeguards(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<DeploymentSafeguardData, DeploymentSafeguardResource>(new DeploymentSafeguards.GetAllCollectionResultOfT(DeploymentSafeguardsRestClient, scope.ToString(), context, "MockableContainerServiceSafeguardsArmClient.GetDeploymentSafeguards"), data => new DeploymentSafeguardResource(Client, data));
         }
     }
 }

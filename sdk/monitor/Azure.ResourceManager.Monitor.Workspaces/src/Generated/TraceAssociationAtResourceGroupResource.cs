@@ -49,9 +49,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal TraceAssociationAtResourceGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string traceAssociationAtResourceGroupApiVersion);
             _traceAssociationAtResourceGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Monitor.Workspaces", ResourceType.Namespace, Diagnostics);
-            _traceAssociationAtResourceGroupRestClient = new TraceAssociationAtResourceGroup(_traceAssociationAtResourceGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, traceAssociationAtResourceGroupApiVersion ?? "2026-09-03-preview");
+            _traceAssociationAtResourceGroupRestClient = new TraceAssociationAtResourceGroup(_traceAssociationAtResourceGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/traceAssociations", out string traceAssociationAtResourceGroupApiVersionOverride) ? traceAssociationAtResourceGroupApiVersionOverride : "2026-09-03-preview");
             ValidateResourceId(id);
         }
 

@@ -49,9 +49,8 @@ namespace Azure.ResourceManager.ScVmm
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ScVmmVirtualMachineInstanceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string scVmmVirtualMachineInstanceApiVersion);
             _virtualMachineInstancesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ScVmm", ResourceType.Namespace, Diagnostics);
-            _virtualMachineInstancesRestClient = new VirtualMachineInstances(_virtualMachineInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, scVmmVirtualMachineInstanceApiVersion ?? "2025-03-13");
+            _virtualMachineInstancesRestClient = new VirtualMachineInstances(_virtualMachineInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ScVmm/virtualMachineInstances", out string virtualMachineInstancesApiVersionOverride) ? virtualMachineInstancesApiVersionOverride : "2025-03-13");
             ValidateResourceId(id);
         }
 

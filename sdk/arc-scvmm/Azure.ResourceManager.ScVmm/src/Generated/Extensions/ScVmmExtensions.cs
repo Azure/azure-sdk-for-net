@@ -254,6 +254,44 @@ namespace Azure.ResourceManager.ScVmm
         }
 
         /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableScVmmArmClient.GetScVmmVirtualMachineInstancesAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="ScVmmVirtualMachineInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<ScVmmVirtualMachineInstanceResource> GetScVmmVirtualMachineInstancesAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableScVmmArmClient(client).GetScVmmVirtualMachineInstancesAsync(scope, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableScVmmArmClient.GetScVmmVirtualMachineInstances(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> A collection of <see cref="ScVmmVirtualMachineInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<ScVmmVirtualMachineInstanceResource> GetScVmmVirtualMachineInstances(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableScVmmArmClient(client).GetScVmmVirtualMachineInstances(scope, cancellationToken);
+        }
+
+        /// <summary>
         /// Gets a collection of ScVmmServers in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>

@@ -51,10 +51,7 @@ namespace Azure.ResourceManager.HybridContainerService
             uri.AppendPath("/", false);
             uri.AppendPath(customLocationResourceUri, false);
             uri.AppendPath("/providers/Microsoft.HybridContainerService/kubernetesVersions/default", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -71,10 +68,7 @@ namespace Azure.ResourceManager.HybridContainerService
             uri.AppendPath("/", false);
             uri.AppendPath(customLocationResourceUri, false);
             uri.AppendPath("/providers/Microsoft.HybridContainerService/kubernetesVersions/default", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -93,10 +87,7 @@ namespace Azure.ResourceManager.HybridContainerService
             uri.AppendPath("/", false);
             uri.AppendPath(customLocationResourceUri, false);
             uri.AppendPath("/providers/Microsoft.HybridContainerService/kubernetesVersions/default", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -112,10 +103,7 @@ namespace Azure.ResourceManager.HybridContainerService
             uri.AppendPath("/", false);
             uri.AppendPath(customLocationResourceUri, false);
             uri.AppendPath("/providers/Microsoft.HybridContainerService/kubernetesVersions", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-04-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -136,10 +124,7 @@ namespace Azure.ResourceManager.HybridContainerService
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
-            {
-                uri.UpdateQuery("api-version", _apiVersion);
-            }
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-04-01-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;

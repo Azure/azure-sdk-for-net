@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.NetApp.Mocking
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableNetAppSubscriptionResource : ArmResource
     {
+        private ClientDiagnostics _netAppResourceRegionInfosClientDiagnostics;
+        private NetAppResourceRegionInfos _netAppResourceRegionInfosRestClient;
         private ClientDiagnostics _elasticAccountsClientDiagnostics;
         private ElasticAccounts _elasticAccountsRestClient;
         private ClientDiagnostics _activeDirectoryConfigsClientDiagnostics;
@@ -47,6 +49,10 @@ namespace Azure.ResourceManager.NetApp.Mocking
         internal MockableNetAppSubscriptionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics NetAppResourceRegionInfosClientDiagnostics => _netAppResourceRegionInfosClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private NetAppResourceRegionInfos NetAppResourceRegionInfosRestClient => _netAppResourceRegionInfosRestClient ??= new NetAppResourceRegionInfos(NetAppResourceRegionInfosClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/locations/regionInfos", out string apiVersion) ? apiVersion : "2026-10-15-preview");
 
         private ClientDiagnostics ElasticAccountsClientDiagnostics => _elasticAccountsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetApp.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -169,6 +175,64 @@ namespace Azure.ResourceManager.NetApp.Mocking
         public virtual RegionInfoResource GetRegionInfoResource()
         {
             return new RegionInfoResource(Client, Id.AppendProviderResource("Microsoft.NetApp", "locations", "default"));
+        }
+
+        /// <summary>
+        /// Provides region specific information.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.NetApp/locations/{location}/regionInfos. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RegionInfoResources_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="RegionInfoResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<RegionInfoResource> GetRegionInfoResourcesAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<RegionInfoResourceData, RegionInfoResource>(new NetAppResourceRegionInfos.GetAllAsyncCollectionResultOfT(NetAppResourceRegionInfosRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetRegionInfoResources"), data => new RegionInfoResource(Client, data));
+        }
+
+        /// <summary>
+        /// Provides region specific information.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.NetApp/locations/{location}/regionInfos. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RegionInfoResources_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-15-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="RegionInfoResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<RegionInfoResource> GetRegionInfoResources(AzureLocation location, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<RegionInfoResourceData, RegionInfoResource>(new NetAppResourceRegionInfos.GetAllCollectionResultOfT(NetAppResourceRegionInfosRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetAppSubscriptionResource.GetRegionInfoResources"), data => new RegionInfoResource(Client, data));
         }
 
         /// <summary>

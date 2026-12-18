@@ -6,7 +6,10 @@
 #nullable disable
 
 using System;
+using System.Threading;
+using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ScVmm;
 
@@ -15,6 +18,9 @@ namespace Azure.ResourceManager.ScVmm.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableScVmmArmClient : ArmResource
     {
+        private ClientDiagnostics _virtualMachineInstancesClientDiagnostics;
+        private VirtualMachineInstances _virtualMachineInstancesRestClient;
+
         /// <summary> Initializes a new instance of MockableScVmmArmClient for mocking. </summary>
         protected MockableScVmmArmClient()
         {
@@ -26,6 +32,10 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         internal MockableScVmmArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics VirtualMachineInstancesClientDiagnostics => _virtualMachineInstancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ScVmm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private VirtualMachineInstances VirtualMachineInstancesRestClient => _virtualMachineInstancesRestClient ??= new VirtualMachineInstances(VirtualMachineInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ScVmm/virtualMachineInstances", out string apiVersion) ? apiVersion : "2025-03-13");
 
         /// <summary> Gets an object representing a <see cref="ScVmmServerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -142,6 +152,70 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         public virtual ScVmmGuestAgentResource GetScVmmGuestAgent(ResourceIdentifier scope)
         {
             return new ScVmmGuestAgentResource(Client, scope.AppendProviderResource("Microsoft.ScVmm", "virtualMachineInstances", "default"));
+        }
+
+        /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineInstances_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-13. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="ScVmmVirtualMachineInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ScVmmVirtualMachineInstanceResource> GetScVmmVirtualMachineInstancesAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<ScVmmVirtualMachineInstanceData, ScVmmVirtualMachineInstanceResource>(new VirtualMachineInstances.GetAllAsyncCollectionResultOfT(VirtualMachineInstancesRestClient, scope.ToString(), context, "MockableScVmmArmClient.GetScVmmVirtualMachineInstances"), data => new ScVmmVirtualMachineInstanceResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists all of the virtual machine instances within the specified parent resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineInstances_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-13. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="ScVmmVirtualMachineInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ScVmmVirtualMachineInstanceResource> GetScVmmVirtualMachineInstances(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<ScVmmVirtualMachineInstanceData, ScVmmVirtualMachineInstanceResource>(new VirtualMachineInstances.GetAllCollectionResultOfT(VirtualMachineInstancesRestClient, scope.ToString(), context, "MockableScVmmArmClient.GetScVmmVirtualMachineInstances"), data => new ScVmmVirtualMachineInstanceResource(Client, data));
         }
     }
 }

@@ -50,7 +50,13 @@ namespace Azure.ResourceManager.Education.Mocking
 
         private ClientDiagnostics GrantsClientDiagnostics => _grantsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Education.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Grants GrantsRestClient => _grantsRestClient ??= new Grants(GrantsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2021-12-01-preview");
+        private Grants GrantsRestClient => _grantsRestClient ??= new Grants(
+            GrantsClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2021-12-01-preview",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         /// <summary> Gets a collection of StudentLabDetails in the <see cref="TenantResource"/>. </summary>
         /// <returns> An object representing collection of StudentLabDetails and their operations over a StudentLabDetailsResource. </returns>

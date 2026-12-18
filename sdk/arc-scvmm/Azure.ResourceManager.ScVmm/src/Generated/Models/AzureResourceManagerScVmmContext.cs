@@ -72,6 +72,7 @@ namespace Azure.ResourceManager.ScVmm
     [ModelReaderWriterBuildable(typeof(UnknownInventoryItemProperties))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineCreateCheckpointContent))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineDeleteCheckpointContent))]
+    [ModelReaderWriterBuildable(typeof(VirtualMachineInstanceListResult))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineInstanceProperties))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineInstanceUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineInventoryItem))]
