@@ -72,6 +72,13 @@ namespace Azure.Monitor.Query.Logs.Models
             return RequestContent.Create(batchContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +155,8 @@ namespace Azure.Monitor.Query.Logs.Models
                     List<BatchQueryRequest> array = new List<BatchQueryRequest>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchQueryRequest.DeserializeBatchQueryRequest(item, options));
+                        BatchQueryRequest batchQueryRequest = options.ShouldReadThroughProxy<BatchQueryRequest>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<BatchQueryRequest>(item.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : BatchQueryRequest.DeserializeBatchQueryRequest(item, options);
+                        array.Add(batchQueryRequest);
                     }
                     requests = array;
                     continue;

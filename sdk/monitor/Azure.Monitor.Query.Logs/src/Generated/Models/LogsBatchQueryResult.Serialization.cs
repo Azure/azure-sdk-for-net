@@ -173,7 +173,8 @@ namespace Azure.Monitor.Query.Logs.Models
                     List<LogsTable> array = new List<LogsTable>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogsTable.DeserializeLogsTable(item, options));
+                        LogsTable logsTable = options.ShouldReadThroughProxy<LogsTable>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<LogsTable>(item.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : LogsTable.DeserializeLogsTable(item, options);
+                        array.Add(logsTable);
                     }
                     allTables = array;
                     continue;
@@ -202,7 +203,8 @@ namespace Azure.Monitor.Query.Logs.Models
                     List<LogsTable> array = new List<LogsTable>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogsTable.DeserializeLogsTable(item, options));
+                        LogsTable logsTable = options.ShouldReadThroughProxy<LogsTable>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<LogsTable>(item.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : LogsTable.DeserializeLogsTable(item, options);
+                        array.Add(logsTable);
                     }
                     tables = array;
                     continue;

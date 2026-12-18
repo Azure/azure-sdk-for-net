@@ -218,7 +218,8 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Models
                     List<StackFrame> array = new List<StackFrame>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StackFrame.DeserializeStackFrame(item, options));
+                        StackFrame stackFrame = options.ShouldReadThroughProxy<StackFrame>(AzureMonitorOpenTelemetryExporterContext.Default) ? ModelReaderWriter.Read<StackFrame>(item.GetUtf8Bytes(), options, AzureMonitorOpenTelemetryExporterContext.Default) : StackFrame.DeserializeStackFrame(item, options);
+                        array.Add(stackFrame);
                     }
                     parsedStack = array;
                     continue;

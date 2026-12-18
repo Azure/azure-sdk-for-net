@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeTestRunFileInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestRunFileInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TestRunFileInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<TestRunFileInfo>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTestRunFileInfo(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TestRunFileInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

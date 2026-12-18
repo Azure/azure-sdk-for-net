@@ -151,7 +151,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, PassFailMetric> dictionary = new Dictionary<string, PassFailMetric>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, PassFailMetric.DeserializePassFailMetric(prop0.Value, options));
+                        PassFailMetric passFailMetric = options.ShouldReadThroughProxy<PassFailMetric>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<PassFailMetric>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : PassFailMetric.DeserializePassFailMetric(prop0.Value, options);
+                        dictionary.Add(prop0.Name, passFailMetric);
                     }
                     passFailMetrics = dictionary;
                     continue;
@@ -165,7 +166,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, PassFailServerMetric> dictionary = new Dictionary<string, PassFailServerMetric>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, PassFailServerMetric.DeserializePassFailServerMetric(prop0.Value, options));
+                        PassFailServerMetric passFailServerMetric = options.ShouldReadThroughProxy<PassFailServerMetric>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<PassFailServerMetric>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : PassFailServerMetric.DeserializePassFailServerMetric(prop0.Value, options);
+                        dictionary.Add(prop0.Name, passFailServerMetric);
                     }
                     passFailServerMetrics = dictionary;
                     continue;

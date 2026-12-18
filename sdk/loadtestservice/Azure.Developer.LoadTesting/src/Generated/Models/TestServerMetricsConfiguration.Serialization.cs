@@ -63,6 +63,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeTestServerMetricsConfiguration(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestServerMetricsConfiguration"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TestServerMetricsConfiguration FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TestServerMetricsConfiguration>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<TestServerMetricsConfiguration>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTestServerMetricsConfiguration(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TestServerMetricsConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -175,7 +187,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, ResourceMetric> dictionary = new Dictionary<string, ResourceMetric>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ResourceMetric.DeserializeResourceMetric(prop0.Value, options));
+                        ResourceMetric resourceMetric = options.ShouldReadThroughProxy<ResourceMetric>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<ResourceMetric>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : ResourceMetric.DeserializeResourceMetric(prop0.Value, options);
+                        dictionary.Add(prop0.Name, resourceMetric);
                     }
                     metrics = dictionary;
                     continue;

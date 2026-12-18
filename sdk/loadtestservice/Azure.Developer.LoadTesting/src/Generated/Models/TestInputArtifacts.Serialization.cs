@@ -165,7 +165,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    configFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
+                    configFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("testScriptFileInfo"u8))
@@ -174,7 +174,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    testScriptFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
+                    testScriptFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("userPropFileInfo"u8))
@@ -183,7 +183,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    userPropertyFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
+                    userPropertyFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("inputArtifactsZipFileInfo"u8))
@@ -192,7 +192,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    inputArtifactsZipFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
+                    inputArtifactsZipFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("urlTestConfigFileInfo"u8))
@@ -201,7 +201,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    urlTestConfigFileInfo = TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
+                    urlTestConfigFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("additionalFileInfo"u8))
@@ -213,7 +213,8 @@ namespace Azure.Developer.LoadTesting
                     List<TestFileInfo> array = new List<TestFileInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TestFileInfo.DeserializeTestFileInfo(item, options));
+                        TestFileInfo testFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(item, options);
+                        array.Add(testFileInfo);
                     }
                     additionalFileInfo = array;
                     continue;
