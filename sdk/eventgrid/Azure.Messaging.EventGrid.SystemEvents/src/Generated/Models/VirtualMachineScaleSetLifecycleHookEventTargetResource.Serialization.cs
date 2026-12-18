@@ -131,7 +131,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("resource"u8))
                 {
-                    resource = ApiEntityReference.DeserializeApiEntityReference(prop.Value, options);
+                    resource = options.ShouldReadThroughProxy<ApiEntityReference>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ApiEntityReference>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ApiEntityReference.DeserializeApiEntityReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("actionState"u8))

@@ -166,7 +166,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("recordingStorageInfo"u8))
                 {
-                    recordingStorageInfo = AcsRecordingStorageInfoProperties.DeserializeAcsRecordingStorageInfoProperties(prop.Value, options);
+                    recordingStorageInfo = options.ShouldReadThroughProxy<AcsRecordingStorageInfoProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRecordingStorageInfoProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRecordingStorageInfoProperties.DeserializeAcsRecordingStorageInfoProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("recordingStartTime"u8))

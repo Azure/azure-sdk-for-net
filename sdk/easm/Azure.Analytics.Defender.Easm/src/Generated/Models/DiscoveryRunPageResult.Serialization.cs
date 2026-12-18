@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeDiscoveryRunPageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryRunPageResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryRunPageResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DiscoveryRunPageResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryRunPageResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDiscoveryRunPageResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DiscoveryRunPageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -172,7 +184,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoveryRunResult> array = new List<DiscoveryRunResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryRunResult.DeserializeDiscoveryRunResult(item, options));
+                        DiscoveryRunResult discoveryRunResult = options.ShouldReadThroughProxy<DiscoveryRunResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoveryRunResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoveryRunResult.DeserializeDiscoveryRunResult(item, options);
+                        array.Add(discoveryRunResult);
                     }
                     value = array;
                     continue;

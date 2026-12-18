@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeAssetChainSummaryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AssetChainSummaryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AssetChainSummaryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AssetChainSummaryResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<AssetChainSummaryResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAssetChainSummaryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AssetChainSummaryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -163,7 +175,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AssetChainKindSummaryResult> array = new List<AssetChainKindSummaryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetChainKindSummaryResult.DeserializeAssetChainKindSummaryResult(item, options));
+                        AssetChainKindSummaryResult assetChainKindSummaryResult = options.ShouldReadThroughProxy<AssetChainKindSummaryResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AssetChainKindSummaryResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AssetChainKindSummaryResult.DeserializeAssetChainKindSummaryResult(item, options);
+                        array.Add(assetChainKindSummaryResult);
                     }
                     affectedAssetsSummary = array;
                     continue;
@@ -173,7 +186,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoveryGroupSummaryResult> array = new List<DiscoveryGroupSummaryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryGroupSummaryResult.DeserializeDiscoveryGroupSummaryResult(item, options));
+                        DiscoveryGroupSummaryResult discoveryGroupSummaryResult = options.ShouldReadThroughProxy<DiscoveryGroupSummaryResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoveryGroupSummaryResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoveryGroupSummaryResult.DeserializeDiscoveryGroupSummaryResult(item, options);
+                        array.Add(discoveryGroupSummaryResult);
                     }
                     affectedGroupsSummary = array;
                     continue;
@@ -187,7 +201,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ErrorResult> array = new List<ErrorResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ErrorResult.DeserializeErrorResult(item, options));
+                        ErrorResult errorResult = options.ShouldReadThroughProxy<ErrorResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ErrorResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ErrorResult.DeserializeErrorResult(item, options);
+                        array.Add(errorResult);
                     }
                     errors = array;
                     continue;

@@ -132,7 +132,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<MapsGeofenceGeometry> array = new List<MapsGeofenceGeometry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MapsGeofenceGeometry.DeserializeMapsGeofenceGeometry(item, options));
+                        MapsGeofenceGeometry mapsGeofenceGeometry = options.ShouldReadThroughProxy<MapsGeofenceGeometry>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<MapsGeofenceGeometry>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : MapsGeofenceGeometry.DeserializeMapsGeofenceGeometry(item, options);
+                        array.Add(mapsGeofenceGeometry);
                     }
                     geometries = array;
                     continue;

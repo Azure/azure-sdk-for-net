@@ -214,7 +214,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = AzureDataExplorerDataConnectionProperties.DeserializeAzureDataExplorerDataConnectionProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<AzureDataExplorerDataConnectionProperties>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AzureDataExplorerDataConnectionProperties>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AzureDataExplorerDataConnectionProperties.DeserializeAzureDataExplorerDataConnectionProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

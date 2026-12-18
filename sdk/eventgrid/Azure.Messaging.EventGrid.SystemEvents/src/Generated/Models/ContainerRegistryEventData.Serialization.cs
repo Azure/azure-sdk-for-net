@@ -193,7 +193,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("target"u8))
                 {
-                    target = ContainerRegistryEventTarget.DeserializeContainerRegistryEventTarget(prop.Value, options);
+                    target = options.ShouldReadThroughProxy<ContainerRegistryEventTarget>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ContainerRegistryEventTarget>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ContainerRegistryEventTarget.DeserializeContainerRegistryEventTarget(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("request"u8))
@@ -202,7 +202,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    request = ContainerRegistryEventRequest.DeserializeContainerRegistryEventRequest(prop.Value, options);
+                    request = options.ShouldReadThroughProxy<ContainerRegistryEventRequest>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ContainerRegistryEventRequest>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ContainerRegistryEventRequest.DeserializeContainerRegistryEventRequest(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("actor"u8))
@@ -211,7 +211,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    actor = ContainerRegistryEventActor.DeserializeContainerRegistryEventActor(prop.Value, options);
+                    actor = options.ShouldReadThroughProxy<ContainerRegistryEventActor>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ContainerRegistryEventActor>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ContainerRegistryEventActor.DeserializeContainerRegistryEventActor(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("source"u8))
@@ -220,7 +220,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    source = ContainerRegistryEventSource.DeserializeContainerRegistryEventSource(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<ContainerRegistryEventSource>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ContainerRegistryEventSource>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ContainerRegistryEventSource.DeserializeContainerRegistryEventSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connectedRegistry"u8))
@@ -229,7 +229,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    connectedRegistry = ContainerRegistryEventConnectedRegistry.DeserializeContainerRegistryEventConnectedRegistry(prop.Value, options);
+                    connectedRegistry = options.ShouldReadThroughProxy<ContainerRegistryEventConnectedRegistry>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ContainerRegistryEventConnectedRegistry>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ContainerRegistryEventConnectedRegistry.DeserializeContainerRegistryEventConnectedRegistry(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

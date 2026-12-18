@@ -63,6 +63,18 @@ namespace Azure.Messaging.EventGrid.Namespaces
             return DeserializeAcknowledgeResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AcknowledgeResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AcknowledgeResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AcknowledgeResult>(AzureMessagingEventGridNamespacesContext.Default))
+            {
+                return ModelReaderWriter.Read<AcknowledgeResult>(response.Content, options, AzureMessagingEventGridNamespacesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAcknowledgeResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AcknowledgeResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -158,7 +170,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
                     List<FailedLockToken> array = new List<FailedLockToken>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FailedLockToken.DeserializeFailedLockToken(item, options));
+                        FailedLockToken failedLockToken = options.ShouldReadThroughProxy<FailedLockToken>(AzureMessagingEventGridNamespacesContext.Default) ? ModelReaderWriter.Read<FailedLockToken>(item.GetUtf8Bytes(), options, AzureMessagingEventGridNamespacesContext.Default) : FailedLockToken.DeserializeFailedLockToken(item, options);
+                        array.Add(failedLockToken);
                     }
                     failedLockTokens = array;
                     continue;

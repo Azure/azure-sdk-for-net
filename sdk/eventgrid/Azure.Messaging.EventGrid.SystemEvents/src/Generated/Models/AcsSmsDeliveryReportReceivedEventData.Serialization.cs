@@ -173,7 +173,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsSmsDeliveryAttemptProperties> array = new List<AcsSmsDeliveryAttemptProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsSmsDeliveryAttemptProperties.DeserializeAcsSmsDeliveryAttemptProperties(item, options));
+                        AcsSmsDeliveryAttemptProperties acsSmsDeliveryAttemptProperties = options.ShouldReadThroughProxy<AcsSmsDeliveryAttemptProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsSmsDeliveryAttemptProperties>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsSmsDeliveryAttemptProperties.DeserializeAcsSmsDeliveryAttemptProperties(item, options);
+                        array.Add(acsSmsDeliveryAttemptProperties);
                     }
                     deliveryAttempts = array;
                     continue;

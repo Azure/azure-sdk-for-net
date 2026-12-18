@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeReportAssetSummaryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ReportAssetSummaryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ReportAssetSummaryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ReportAssetSummaryResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<ReportAssetSummaryResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeReportAssetSummaryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ReportAssetSummaryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AssetSummaryResult> array = new List<AssetSummaryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetSummaryResult.DeserializeAssetSummaryResult(item, options));
+                        AssetSummaryResult assetSummaryResult = options.ShouldReadThroughProxy<AssetSummaryResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AssetSummaryResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AssetSummaryResult.DeserializeAssetSummaryResult(item, options);
+                        array.Add(assetSummaryResult);
                     }
                     assetSummaries = array;
                     continue;
