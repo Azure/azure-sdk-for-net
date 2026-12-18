@@ -23,11 +23,15 @@ parameters:
 - name: Condition
   type: string
   default: succeeded()
+- name: ContinueOnError
+  type: boolean
+  default: false
 
 steps:
 - task: AzureCLI@2
   displayName: "Login to GitHub"
   condition: ${{ parameters.Condition }}
+  continueOnError: ${{ parameters.ContinueOnError }}
   inputs:
     azureSubscription: 'AzureSDKEngKeyVault Secrets'
     scriptType: pscore
