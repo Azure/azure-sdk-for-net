@@ -42,7 +42,7 @@ internal static class SerializationConstructorCallHelper
                             unusedLocalVariables.Add(unusedVariable);
                         }
                     }
-                    updatedBodyStatements.Add(Return(New.Instance(newInstanceExpression.Type!, updatedArguments)));
+                    updatedBodyStatements.Add(Return(new NewInstanceExpression(newInstanceExpression.Type, updatedArguments, newInstanceExpression.InitExpression)));
                     bodyUpdated = true;
                 }
                 else

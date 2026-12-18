@@ -524,7 +524,7 @@ namespace Azure.Generator.Mgmt.Tests
             var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
             var method = factory.Methods.Single(candidate => candidate.Signature.Name == "DiscriminatorModel");
             var body = method.BodyStatements;
-            Assert.That(body!.ToDisplayString(), Does.Contain("kind == null ?"), "MTG must preserve management's null-to-default discriminator contract.");
+            Assert.That(body!.ToDisplayString(), Does.Contain("kind is null ?"), "MTG must preserve management's null-to-default discriminator contract.");
 
             var assembly = FlattenedCompatibilityTests.Compile(plugin.Object, includeFactory: true,
                 customizationSource: Helpers.GetExpectedFromFile(method: "DefaultEnumDiscriminatorConsumers"));

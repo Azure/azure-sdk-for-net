@@ -19,6 +19,189 @@ namespace Azure.ResourceManager.Advisor
 {
     internal partial class ResourceRecommendationBases
     {
+        internal partial class GetAdvisorRecommendationsCollectionResultOfT : Pageable<AdvisorRecommendationData>
+        {
+            private readonly ResourceRecommendationBases _client;
+            private readonly Guid _subscriptionId;
+            private readonly string _filter;
+            private readonly string _mode;
+            private readonly int? _top;
+            private readonly string _skipToken;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetAdvisorRecommendationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The ResourceRecommendationBases client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="filter">
+            /// The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)', 'SubCategory', 'RetirementDate', '[RecommendationStatus](#recommendationStatus)', 'Criticality'] with operators ['eq', 'and', 'or', 'lt', 'gt', 'le', 'ge']&lt;br&gt;.
+            /// &lt;br&gt;<b>Note:</b> `Control` is a legacy filter property and will be deprecated in the future. Please use `SubCategory` for filtering recommendation subcategory.&lt;br&gt;
+            /// &lt;br&gt;<b>Note:</b> `RecommendationStatus` filter is available from API Version 2026-02-01-preview and onwards.&lt;br&gt;
+            /// &lt;br&gt;<b>Note:</b> `Criticality` filter is available from API Version 2026-08-01-preview and onwards.&lt;br&gt;
+            /// &lt;br&gt;Valid options for SubCategory:&lt;br&gt;['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;
+            /// &lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'&lt;br&gt;-$filter=SubCategory eq 'ServiceUpgradeAndRetirement' and RetirementDate le '2028-01-01' and RetirementDate ge '2024-01-01'&lt;br&gt;-$filter=Criticality eq 'Critical'
+            /// </param>
+            /// <param name="mode"> The recommendation retrieval mode. </param>
+            /// <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
+            /// <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetAdvisorRecommendationsCollectionResultOfT(ResourceRecommendationBases client, Guid subscriptionId, string filter, string mode, int? top, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _filter = filter;
+                _mode = mode;
+                _top = top;
+                _skipToken = skipToken;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetAdvisorRecommendationsCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetAdvisorRecommendationsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<AdvisorRecommendationData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    ResourceRecommendationBaseListResult result = ResourceRecommendationBaseListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<AdvisorRecommendationData>.FromValues((IReadOnlyList<AdvisorRecommendationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAdvisorRecommendationsRequest(nextLink, _subscriptionId, _filter, _mode, _top, _skipToken, _context) : _client.CreateGetAdvisorRecommendationsRequest(_subscriptionId, _filter, _mode, _top, _skipToken, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetAdvisorRecommendationsAsyncCollectionResultOfT : AsyncPageable<AdvisorRecommendationData>
+        {
+            private readonly ResourceRecommendationBases _client;
+            private readonly Guid _subscriptionId;
+            private readonly string _filter;
+            private readonly string _mode;
+            private readonly int? _top;
+            private readonly string _skipToken;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetAdvisorRecommendationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The ResourceRecommendationBases client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="filter">
+            /// The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)', 'SubCategory', 'RetirementDate', '[RecommendationStatus](#recommendationStatus)', 'Criticality'] with operators ['eq', 'and', 'or', 'lt', 'gt', 'le', 'ge']&lt;br&gt;.
+            /// &lt;br&gt;<b>Note:</b> `Control` is a legacy filter property and will be deprecated in the future. Please use `SubCategory` for filtering recommendation subcategory.&lt;br&gt;
+            /// &lt;br&gt;<b>Note:</b> `RecommendationStatus` filter is available from API Version 2026-02-01-preview and onwards.&lt;br&gt;
+            /// &lt;br&gt;<b>Note:</b> `Criticality` filter is available from API Version 2026-08-01-preview and onwards.&lt;br&gt;
+            /// &lt;br&gt;Valid options for SubCategory:&lt;br&gt;['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;
+            /// &lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'&lt;br&gt;-$filter=SubCategory eq 'ServiceUpgradeAndRetirement' and RetirementDate le '2028-01-01' and RetirementDate ge '2024-01-01'&lt;br&gt;-$filter=Criticality eq 'Critical'
+            /// </param>
+            /// <param name="mode"> The recommendation retrieval mode. </param>
+            /// <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
+            /// <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetAdvisorRecommendationsAsyncCollectionResultOfT(ResourceRecommendationBases client, Guid subscriptionId, string filter, string mode, int? top, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _filter = filter;
+                _mode = mode;
+                _top = top;
+                _skipToken = skipToken;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetAdvisorRecommendationsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetAdvisorRecommendationsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<AdvisorRecommendationData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<AdvisorRecommendationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    ResourceRecommendationBaseListResult result = ResourceRecommendationBaseListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<AdvisorRecommendationData>.FromValues((IReadOnlyList<AdvisorRecommendationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAdvisorRecommendationsRequest(nextLink, _subscriptionId, _filter, _mode, _top, _skipToken, _context) : _client.CreateGetAdvisorRecommendationsRequest(_subscriptionId, _filter, _mode, _top, _skipToken, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
         internal partial class GetByTenantCollectionResultOfT : Pageable<AdvisorRecommendationData>
         {
             private readonly ResourceRecommendationBases _client;

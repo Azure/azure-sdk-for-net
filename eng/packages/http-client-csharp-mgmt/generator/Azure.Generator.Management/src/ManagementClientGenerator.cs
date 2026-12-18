@@ -89,6 +89,9 @@ namespace Azure.Generator.Management
         /// </summary>
         protected override void Configure()
         {
+            // Compile wire-path metadata with customizations, not only after
+            // generation. Otherwise Roslyn cannot bind its constructor argument.
+            AddCustomCodeAttributeProvider(OutputLibrary.WirePathAttributeDefinition);
             AddCustomCodeAttributeProvider(OutputLibrary.CodeGenResourceDataAttributeDefinition);
             AddCustomCodeAttributeProvider(OutputLibrary.CodeGenTagPatchHookAttributeDefinition);
             base.Configure();
@@ -114,7 +117,7 @@ namespace Azure.Generator.Management
         private const string EnableWirePathFeatureFlag = "enable-wire-path-attribute";
         private const string SkipApiVersionOverrideFlag = "skip-api-version-override";
 
-        private bool IsWirePathEnabled()
+        internal bool IsWirePathEnabled()
         {
             if (Configuration.AdditionalConfigurationOptions.TryGetValue(EnableWirePathFeatureFlag, out var value)
                 && bool.TryParse(value.ToString(), out var flag))

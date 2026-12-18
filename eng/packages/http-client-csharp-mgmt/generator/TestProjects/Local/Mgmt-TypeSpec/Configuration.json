@@ -4,6 +4,7 @@
   "enable-wire-path-attribute": true,
   "skip-api-version-override": true,
   "model-namespace": true,
+  "use-client-name-for-friendly-name-source": false,
   "license": {
     "name": "MIT License",
     "company": "Microsoft Corporation",

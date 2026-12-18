@@ -34,7 +34,7 @@ namespace Azure.Generator.Management
         internal ProviderConstantsProvider ProviderConstants => _providerConstants ??= new ProviderConstantsProvider();
 
         private WirePathAttributeDefinition? _wirePathAttributeProvider;
-        internal TypeProvider WirePathAttributeDefinition => _wirePathAttributeProvider ??= new WirePathAttributeDefinition();
+        internal CustomCodeAttributeDefinition WirePathAttributeDefinition => _wirePathAttributeProvider ??= new WirePathAttributeDefinition();
 
         private CodeGenResourceDataAttributeDefinition? _codeGenResourceDataAttributeProvider;
         internal CustomCodeAttributeDefinition CodeGenResourceDataAttributeDefinition => _codeGenResourceDataAttributeProvider ??= new CodeGenResourceDataAttributeDefinition();
@@ -104,6 +104,18 @@ namespace Azure.Generator.Management
 
         // our initialization process should guarantee that here we never get a KeyNotFoundException
         internal MockableResourceProvider GetMockableResourceByScope(ResourceScope scope) => GetValue(ref _mockableResourcesByScopeDict)[scope];
+
+        /// <summary>
+        /// Resolves output model providers that should receive flattenProperty customizations for an input model.
+        /// Retained as a protected extension point for derived generators (such as Azure.Generator.Provisioning).
+        /// </summary>
+        /// <param name="inputModel">The input model that owns the decorated flattened properties.</param>
+        /// <returns>The output model providers that represent the input model.</returns>
+        protected virtual IReadOnlyList<ModelProvider> ResolveFlattenTargetModels(InputModelType inputModel)
+        {
+            var model = ManagementClientGenerator.Instance.TypeFactory.CreateModel(inputModel);
+            return model is null ? [] : [model];
+        }
 
         private T GetValue<T>(ref T? field) where T : class
         {
@@ -308,7 +320,10 @@ namespace Azure.Generator.Management
 
             // Extract array response collection results from all methods
             var arrayResponseCollectionResults = ExtractArrayResponseCollectionResults();
-            var baseTypes = base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider).ToList();
+            var wirePathAttribute = WirePathAttributeDefinition;
+            var emitWirePathAttribute = ((WirePathAttributeDefinition)wirePathAttribute).IsRequiredForOutput();
+            var baseTypes = base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider &&
+                (t != wirePathAttribute || emitWirePathAttribute)).ToList();
             var baseTypeSet = new HashSet<TypeProvider>(baseTypes);
             var additionalCollectionProviders = new List<TypeProvider>();
 
@@ -324,7 +339,6 @@ namespace Azure.Generator.Management
 
             return [
                 .. baseTypes,
-                WirePathAttributeDefinition,
                 ArmOperation,
                 ArmOperationOfT,
                 .. OperationSourceDict.Values,

@@ -39,6 +39,10 @@ namespace Azure.Generator.Management.Providers
         // from input-capable request models after the provider has been converted to a C# type.
         internal InputModelType InputModel { get; }
 
+        protected override bool SupportsSafePropertyFlattening(InputModelType model) =>
+            base.SupportsSafePropertyFlattening(model) &&
+            !ManagementClientGenerator.Instance.InputLibrary.SafeFlattenDisabledModels.Contains(model);
+
         protected override bool SupportsReadOnlyPropertyFlattening => true;
 
         protected override IReadOnlyList<ConstructorProvider> BuildConstructorsForBackCompatibility(IEnumerable<ConstructorProvider> originalConstructors)
