@@ -71,6 +71,13 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             return RequestContent.Create(answersFromTextOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnswersFromTextOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -167,7 +174,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     List<TextDocument> array = new List<TextDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextDocument.DeserializeTextDocument(item, options));
+                        TextDocument textDocument = options.ShouldReadThroughProxy<TextDocument>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<TextDocument>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : TextDocument.DeserializeTextDocument(item, options);
+                        array.Add(textDocument);
                     }
                     textDocuments = array;
                     continue;

@@ -149,7 +149,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<WordAlterations> array = new List<WordAlterations>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WordAlterations.DeserializeWordAlterations(item, options));
+                        WordAlterations wordAlterations = options.ShouldReadThroughProxy<WordAlterations>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<WordAlterations>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : WordAlterations.DeserializeWordAlterations(item, options);
+                        array.Add(wordAlterations);
                     }
                     synonyms = array;
                     continue;
@@ -163,7 +164,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<ImportQnaRecord> array = new List<ImportQnaRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImportQnaRecord.DeserializeImportQnaRecord(item, options));
+                        ImportQnaRecord importQnaRecord = options.ShouldReadThroughProxy<ImportQnaRecord>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<ImportQnaRecord>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : ImportQnaRecord.DeserializeImportQnaRecord(item, options);
+                        array.Add(importQnaRecord);
                     }
                     qnas = array;
                     continue;

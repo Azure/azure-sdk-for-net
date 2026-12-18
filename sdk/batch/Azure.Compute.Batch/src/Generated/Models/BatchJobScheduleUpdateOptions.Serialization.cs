@@ -147,7 +147,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    schedule = BatchJobScheduleConfiguration.DeserializeBatchJobScheduleConfiguration(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<BatchJobScheduleConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobScheduleConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobScheduleConfiguration.DeserializeBatchJobScheduleConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobSpecification"u8))
@@ -156,7 +156,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobSpecification = BatchJobSpecification.DeserializeBatchJobSpecification(prop.Value, options);
+                    jobSpecification = options.ShouldReadThroughProxy<BatchJobSpecification>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobSpecification>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobSpecification.DeserializeBatchJobSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))
@@ -168,7 +168,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;

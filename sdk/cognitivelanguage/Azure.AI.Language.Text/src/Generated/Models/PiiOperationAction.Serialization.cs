@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    parameters = PiiActionContent.DeserializePiiActionContent(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<PiiActionContent>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<PiiActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : PiiActionContent.DeserializePiiActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

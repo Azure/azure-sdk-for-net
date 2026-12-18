@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchPoolListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchPoolListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchPoolListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchPoolListResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchPoolListResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchPoolListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchPoolListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchPool> array = new List<BatchPool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchPool.DeserializeBatchPool(item, options));
+                        BatchPool batchPool = options.ShouldReadThroughProxy<BatchPool>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPool>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPool.DeserializeBatchPool(item, options);
+                        array.Add(batchPool);
                     }
                     value = array;
                     continue;

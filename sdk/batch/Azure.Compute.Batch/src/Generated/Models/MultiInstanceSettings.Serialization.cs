@@ -171,7 +171,8 @@ namespace Azure.Compute.Batch
                     List<ResourceFile> array = new List<ResourceFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResourceFile.DeserializeResourceFile(item, options));
+                        ResourceFile resourceFile = options.ShouldReadThroughProxy<ResourceFile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ResourceFile>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ResourceFile.DeserializeResourceFile(item, options);
+                        array.Add(resourceFile);
                     }
                     commonResourceFiles = array;
                     continue;

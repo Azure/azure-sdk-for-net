@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("prediction"u8))
                 {
-                    prediction = PredictionBase.DeserializePredictionBase(prop.Value, options);
+                    prediction = options.ShouldReadThroughProxy<PredictionBase>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<PredictionBase>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : PredictionBase.DeserializePredictionBase(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

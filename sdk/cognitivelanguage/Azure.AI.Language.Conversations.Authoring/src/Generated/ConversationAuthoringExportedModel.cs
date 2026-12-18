@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public partial class ConversationAuthoringExportedModel
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ConversationAuthoringExportedModel for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ConversationAuthoringExportedModel(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ConversationAuthoringExportedModel(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -125,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
             Response result = GetExportedModel(projectName, exportedModelName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportedTrainedModel)result, result);
+            return Response.FromValue(ConversationAuthoringExportedTrainedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the details of an exported model. </summary>
@@ -141,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
             Response result = await GetExportedModelAsync(projectName, exportedModelName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportedTrainedModel)result, result);
+            return Response.FromValue(ConversationAuthoringExportedTrainedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes an existing exported model. </summary>
@@ -300,7 +304,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return CreateOrUpdateExportedModel(waitUntil, projectName, exportedModelName, details, cancellationToken.ToRequestContext());
+            return CreateOrUpdateExportedModel(waitUntil, projectName, exportedModelName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a new exported model or replaces an existing one. </summary>
@@ -317,7 +321,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await CreateOrUpdateExportedModelAsync(waitUntil, projectName, exportedModelName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateOrUpdateExportedModelAsync(waitUntil, projectName, exportedModelName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -407,7 +411,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetExportedModelJobStatus(projectName, exportedModelName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportedModelState)result, result);
+            return Response.FromValue(ConversationAuthoringExportedModelState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for an existing job to create or update an exported model. </summary>
@@ -425,7 +429,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetExportedModelJobStatusAsync(projectName, exportedModelName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportedModelState)result, result);
+            return Response.FromValue(ConversationAuthoringExportedModelState.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

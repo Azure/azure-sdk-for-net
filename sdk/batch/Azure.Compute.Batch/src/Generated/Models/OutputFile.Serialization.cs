@@ -139,12 +139,12 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = OutputFileDestination.DeserializeOutputFileDestination(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<OutputFileDestination>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<OutputFileDestination>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : OutputFileDestination.DeserializeOutputFileDestination(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("uploadOptions"u8))
                 {
-                    uploadOptions = OutputFileUploadConfig.DeserializeOutputFileUploadConfig(prop.Value, options);
+                    uploadOptions = options.ShouldReadThroughProxy<OutputFileUploadConfig>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<OutputFileUploadConfig>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : OutputFileUploadConfig.DeserializeOutputFileUploadConfig(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -148,7 +148,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    azureBlobFileSystemConfiguration = AzureBlobFileSystemConfiguration.DeserializeAzureBlobFileSystemConfiguration(prop.Value, options);
+                    azureBlobFileSystemConfiguration = options.ShouldReadThroughProxy<AzureBlobFileSystemConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<AzureBlobFileSystemConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : AzureBlobFileSystemConfiguration.DeserializeAzureBlobFileSystemConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nfsMountConfiguration"u8))
@@ -157,7 +157,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    nfsMountConfiguration = NfsMountConfiguration.DeserializeNfsMountConfiguration(prop.Value, options);
+                    nfsMountConfiguration = options.ShouldReadThroughProxy<NfsMountConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<NfsMountConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : NfsMountConfiguration.DeserializeNfsMountConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cifsMountConfiguration"u8))
@@ -166,7 +166,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    cifsMountConfiguration = CifsMountConfiguration.DeserializeCifsMountConfiguration(prop.Value, options);
+                    cifsMountConfiguration = options.ShouldReadThroughProxy<CifsMountConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<CifsMountConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : CifsMountConfiguration.DeserializeCifsMountConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureFileShareConfiguration"u8))
@@ -175,7 +175,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    azureFileShareConfiguration = AzureFileShareConfiguration.DeserializeAzureFileShareConfiguration(prop.Value, options);
+                    azureFileShareConfiguration = options.ShouldReadThroughProxy<AzureFileShareConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<AzureFileShareConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : AzureFileShareConfiguration.DeserializeAzureFileShareConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

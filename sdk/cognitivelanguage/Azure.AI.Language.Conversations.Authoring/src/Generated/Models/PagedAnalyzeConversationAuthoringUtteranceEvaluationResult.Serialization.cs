@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializePagedAnalyzeConversationAuthoringUtteranceEvaluationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedAnalyzeConversationAuthoringUtteranceEvaluationResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedAnalyzeConversationAuthoringUtteranceEvaluationResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedAnalyzeConversationAuthoringUtteranceEvaluationResult>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedAnalyzeConversationAuthoringUtteranceEvaluationResult>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedAnalyzeConversationAuthoringUtteranceEvaluationResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedAnalyzeConversationAuthoringUtteranceEvaluationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<AnalyzeConversationAuthoringUtteranceEvaluationResult> array = new List<AnalyzeConversationAuthoringUtteranceEvaluationResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeConversationAuthoringUtteranceEvaluationResult.DeserializeAnalyzeConversationAuthoringUtteranceEvaluationResult(item, options));
+                        AnalyzeConversationAuthoringUtteranceEvaluationResult analyzeConversationAuthoringUtteranceEvaluationResult = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringUtteranceEvaluationResult>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringUtteranceEvaluationResult>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringUtteranceEvaluationResult.DeserializeAnalyzeConversationAuthoringUtteranceEvaluationResult(item, options);
+                        array.Add(analyzeConversationAuthoringUtteranceEvaluationResult);
                     }
                     value = array;
                     continue;

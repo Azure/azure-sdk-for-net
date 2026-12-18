@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializeExportedModelManifest(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExportedModelManifest"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ExportedModelManifest FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ExportedModelManifest>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ExportedModelManifest>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeExportedModelManifest(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ExportedModelManifest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringModelFile> array = new List<TextAuthoringModelFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringModelFile.DeserializeTextAuthoringModelFile(item, options));
+                        TextAuthoringModelFile textAuthoringModelFile = options.ShouldReadThroughProxy<TextAuthoringModelFile>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringModelFile>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringModelFile.DeserializeTextAuthoringModelFile(item, options);
+                        array.Add(textAuthoringModelFile);
                     }
                     modelFiles = array;
                     continue;

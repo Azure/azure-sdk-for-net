@@ -61,6 +61,18 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TextAuthoringEvaluationJobResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringEvaluationJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringEvaluationJobResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextAuthoringEvaluationJobResult>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringEvaluationJobResult>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextAuthoringEvaluationJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringEvaluationJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -138,7 +150,7 @@ namespace Azure.AI.Language.Text.Authoring
             {
                 if (prop.NameEquals("evaluationOptions"u8))
                 {
-                    evaluationOptions = TextAuthoringEvaluationDetails.DeserializeTextAuthoringEvaluationDetails(prop.Value, options);
+                    evaluationOptions = options.ShouldReadThroughProxy<TextAuthoringEvaluationDetails>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringEvaluationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringEvaluationDetails.DeserializeTextAuthoringEvaluationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelLabel"u8))
@@ -166,10 +178,16 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary> Converts a response to a TextAuthoringEvaluationJobResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static TextAuthoringEvaluationJobResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringEvaluationJobResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTextAuthoringEvaluationJobResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<TextAuthoringEvaluationJobResult>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringEvaluationJobResult>(element.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            return DeserializeTextAuthoringEvaluationJobResult(element, options);
         }
     }
 }

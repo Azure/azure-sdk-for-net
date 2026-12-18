@@ -140,7 +140,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    result = AnswersResult.DeserializeAnswersResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<AnswersResult>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<AnswersResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : AnswersResult.DeserializeAnswersResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

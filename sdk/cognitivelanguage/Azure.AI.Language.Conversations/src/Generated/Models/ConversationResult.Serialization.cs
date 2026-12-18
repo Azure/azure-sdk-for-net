@@ -155,7 +155,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    prediction = ConversationPrediction.DeserializeConversationPrediction(prop.Value, options);
+                    prediction = options.ShouldReadThroughProxy<ConversationPrediction>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationPrediction>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationPrediction.DeserializeConversationPrediction(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

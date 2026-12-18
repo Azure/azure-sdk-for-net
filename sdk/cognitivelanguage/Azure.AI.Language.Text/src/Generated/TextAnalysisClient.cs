@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -21,6 +22,7 @@ namespace Azure.AI.Language.Text
     public partial class TextAnalysisClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -65,6 +67,7 @@ namespace Azure.AI.Language.Text
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -165,8 +168,8 @@ namespace Azure.AI.Language.Text
         {
             Argument.AssertNotNull(analyzeTextInput, nameof(analyzeTextInput));
 
-            Response result = AnalyzeText(analyzeTextInput, showStatistics, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = AnalyzeText(analyzeTextInput.ToRequestContent(_modelReaderWriterOptions), showStatistics, cancellationToken.ToRequestContext());
+            return Response.FromValue(AnalyzeTextResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Request text analysis over a collection of documents. </summary>
@@ -179,8 +182,8 @@ namespace Azure.AI.Language.Text
         {
             Argument.AssertNotNull(analyzeTextInput, nameof(analyzeTextInput));
 
-            Response result = await AnalyzeTextAsync(analyzeTextInput, showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = await AnalyzeTextAsync(analyzeTextInput.ToRequestContent(_modelReaderWriterOptions), showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnalyzeTextResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -255,7 +258,7 @@ namespace Azure.AI.Language.Text
         public virtual Response<AnalyzeTextJobState> AnalyzeTextJobStatus(Guid jobId, bool? showStats = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
             Response result = AnalyzeTextJobStatus(jobId, showStats, top, skip, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeTextJobState)result, result);
+            return Response.FromValue(AnalyzeTextJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the status of an analysis job. A job can consist of one or more tasks. After all tasks succeed, the job transitions to the succeeded state and results are available for each task. </summary>
@@ -268,7 +271,7 @@ namespace Azure.AI.Language.Text
         public virtual async Task<Response<AnalyzeTextJobState>> AnalyzeTextJobStatusAsync(Guid jobId, bool? showStats = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
             Response result = await AnalyzeTextJobStatusAsync(jobId, showStats, top, skip, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeTextJobState)result, result);
+            return Response.FromValue(AnalyzeTextJobState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Submit a collection of text documents for analysis. Specify one or more unique tasks to be executed as a long-running operation. </summary>
@@ -340,7 +343,7 @@ namespace Azure.AI.Language.Text
                 defaultLanguage,
                 cancelAfter,
                 default);
-            return AnalyzeTextSubmitJob(waitUntil, spreadModel, cancellationToken.ToRequestContext());
+            return AnalyzeTextSubmitJob(waitUntil, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Submit a collection of text documents for analysis. Specify one or more unique tasks to be executed as a long-running operation. </summary>
@@ -364,7 +367,7 @@ namespace Azure.AI.Language.Text
                 defaultLanguage,
                 cancelAfter,
                 default);
-            return await AnalyzeTextSubmitJobAsync(waitUntil, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await AnalyzeTextSubmitJobAsync(waitUntil, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Cancel a long-running Text Analysis job. </summary>

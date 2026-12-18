@@ -168,7 +168,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    endpointConfiguration = BatchPoolEndpointConfiguration.DeserializeBatchPoolEndpointConfiguration(prop.Value, options);
+                    endpointConfiguration = options.ShouldReadThroughProxy<BatchPoolEndpointConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolEndpointConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolEndpointConfiguration.DeserializeBatchPoolEndpointConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("publicIPAddressConfiguration"u8))
@@ -177,7 +177,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    publicIpAddressConfiguration = BatchPublicIpAddressConfiguration.DeserializeBatchPublicIpAddressConfiguration(prop.Value, options);
+                    publicIpAddressConfiguration = options.ShouldReadThroughProxy<BatchPublicIpAddressConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPublicIpAddressConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPublicIpAddressConfiguration.DeserializeBatchPublicIpAddressConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("enableAcceleratedNetworking"u8))

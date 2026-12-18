@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    parameters = SentimentAnalysisActionContent.DeserializeSentimentAnalysisActionContent(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<SentimentAnalysisActionContent>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentimentAnalysisActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentimentAnalysisActionContent.DeserializeSentimentAnalysisActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

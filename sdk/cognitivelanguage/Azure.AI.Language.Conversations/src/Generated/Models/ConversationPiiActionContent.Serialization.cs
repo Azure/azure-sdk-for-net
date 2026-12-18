@@ -252,7 +252,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    redactionPolicy = BaseRedactionPolicy.DeserializeBaseRedactionPolicy(prop.Value, options);
+                    redactionPolicy = options.ShouldReadThroughProxy<BaseRedactionPolicy>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<BaseRedactionPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : BaseRedactionPolicy.DeserializeBaseRedactionPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

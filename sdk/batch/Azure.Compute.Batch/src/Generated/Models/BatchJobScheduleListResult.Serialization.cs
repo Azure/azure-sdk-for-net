@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchJobScheduleListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchJobScheduleListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchJobScheduleListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchJobScheduleListResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchJobScheduleListResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchJobScheduleListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchJobScheduleListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchJobSchedule> array = new List<BatchJobSchedule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchJobSchedule.DeserializeBatchJobSchedule(item, options));
+                        BatchJobSchedule batchJobSchedule = options.ShouldReadThroughProxy<BatchJobSchedule>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobSchedule>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobSchedule.DeserializeBatchJobSchedule(item, options);
+                        array.Add(batchJobSchedule);
                     }
                     value = array;
                     continue;

@@ -71,6 +71,13 @@ namespace Azure.AI.Language.Text.Authoring
             return RequestContent.Create(textAuthoringTrainingJobDetails, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringTrainingJobDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -168,7 +175,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    evaluationOptions = TextAuthoringEvaluationDetails.DeserializeTextAuthoringEvaluationDetails(prop.Value, options);
+                    evaluationOptions = options.ShouldReadThroughProxy<TextAuthoringEvaluationDetails>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringEvaluationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringEvaluationDetails.DeserializeTextAuthoringEvaluationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataGenerationSettings"u8))
@@ -177,7 +184,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    dataGenerationSettings = DataGenerationSetting.DeserializeDataGenerationSetting(prop.Value, options);
+                    dataGenerationSettings = options.ShouldReadThroughProxy<DataGenerationSetting>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DataGenerationSetting>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DataGenerationSetting.DeserializeDataGenerationSetting(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

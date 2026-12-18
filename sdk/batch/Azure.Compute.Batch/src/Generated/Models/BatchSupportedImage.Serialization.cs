@@ -167,7 +167,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("imageReference"u8))
                 {
-                    imageReference = BatchVmImageReference.DeserializeBatchVmImageReference(prop.Value, options);
+                    imageReference = options.ShouldReadThroughProxy<BatchVmImageReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchVmImageReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchVmImageReference.DeserializeBatchVmImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("osType"u8))

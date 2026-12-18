@@ -183,7 +183,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<AudioTiming> array = new List<AudioTiming>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AudioTiming.DeserializeAudioTiming(item, options));
+                        AudioTiming audioTiming = options.ShouldReadThroughProxy<AudioTiming>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<AudioTiming>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : AudioTiming.DeserializeAudioTiming(item, options);
+                        array.Add(audioTiming);
                     }
                     audioTimings = array;
                     continue;

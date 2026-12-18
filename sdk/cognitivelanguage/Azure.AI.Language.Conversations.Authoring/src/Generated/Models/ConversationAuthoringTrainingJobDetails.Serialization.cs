@@ -71,6 +71,13 @@ namespace Azure.AI.Language.Conversations.Authoring
             return RequestContent.Create(conversationAuthoringTrainingJobDetails, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringTrainingJobDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -179,7 +186,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    evaluationOptions = ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
+                    evaluationOptions = options.ShouldReadThroughProxy<ConversationAuthoringEvaluationDetails>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringEvaluationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataGenerationSettings"u8))
@@ -188,7 +195,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    dataGenerationSettings = AnalyzeConversationAuthoringDataGenerationSettings.DeserializeAnalyzeConversationAuthoringDataGenerationSettings(prop.Value, options);
+                    dataGenerationSettings = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringDataGenerationSettings>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringDataGenerationSettings>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringDataGenerationSettings.DeserializeAnalyzeConversationAuthoringDataGenerationSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

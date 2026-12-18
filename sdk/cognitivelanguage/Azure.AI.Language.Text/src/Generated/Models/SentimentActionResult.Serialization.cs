@@ -170,7 +170,8 @@ namespace Azure.AI.Language.Text
                     List<DocumentWarning> array = new List<DocumentWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentWarning.DeserializeDocumentWarning(item, options));
+                        DocumentWarning documentWarning = options.ShouldReadThroughProxy<DocumentWarning>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentWarning>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentWarning.DeserializeDocumentWarning(item, options);
+                        array.Add(documentWarning);
                     }
                     warnings = array;
                     continue;
@@ -181,7 +182,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = DocumentStatistics.DeserializeDocumentStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<DocumentStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentStatistics.DeserializeDocumentStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sentiment"u8))
@@ -191,7 +192,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("confidenceScores"u8))
                 {
-                    confidenceScores = SentimentConfidenceScores.DeserializeSentimentConfidenceScores(prop.Value, options);
+                    confidenceScores = options.ShouldReadThroughProxy<SentimentConfidenceScores>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentimentConfidenceScores>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentimentConfidenceScores.DeserializeSentimentConfidenceScores(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sentences"u8))
@@ -199,7 +200,8 @@ namespace Azure.AI.Language.Text
                     List<SentenceSentiment> array = new List<SentenceSentiment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SentenceSentiment.DeserializeSentenceSentiment(item, options));
+                        SentenceSentiment sentenceSentiment = options.ShouldReadThroughProxy<SentenceSentiment>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentenceSentiment>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentenceSentiment.DeserializeSentenceSentiment(item, options);
+                        array.Add(sentenceSentiment);
                     }
                     sentences = array;
                     continue;
@@ -210,7 +212,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    detectedLanguage = DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
+                    detectedLanguage = options.ShouldReadThroughProxy<DetectedLanguage>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DetectedLanguage>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public partial class ConversationAuthoringProject
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ConversationAuthoringProject for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ConversationAuthoringProject(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ConversationAuthoringProject(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -110,7 +114,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return AssignProjectResources(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return AssignProjectResources(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Assign new Language or AIService Azure resources to a project to allowing deployment to them. This API is available only via AAD authentication and not supported via subscription key authentication. For more details about AAD authentication, check here: https://learn.microsoft.com/en-us/azure/cognitive-services/authentication?tabs=powershell#authenticate-with-azure-active-directory. </summary>
@@ -125,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await AssignProjectResourcesAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await AssignProjectResourcesAsync(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Unassign resources from a project. This disallows deployment to these resources. </summary>
@@ -194,7 +198,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return UnassignProjectResources(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return UnassignProjectResources(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Unassign resources from a project. This disallows deployment to these resources. </summary>
@@ -209,7 +213,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await UnassignProjectResourcesAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await UnassignProjectResourcesAsync(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -293,7 +297,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetAssignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentResourcesState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an existing assign project resources job. </summary>
@@ -309,7 +313,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetAssignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentResourcesState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -393,7 +397,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetUnassignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentResourcesState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an existing unassign project resources job. </summary>
@@ -409,7 +413,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetUnassignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue(ConversationAuthoringDeploymentResourcesState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Swaps two existing deployments with each other. </summary>
@@ -478,7 +482,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return SwapDeployments(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return SwapDeployments(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Swaps two existing deployments with each other. </summary>
@@ -493,7 +497,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await SwapDeploymentsAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SwapDeploymentsAsync(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -577,7 +581,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetSwapDeploymentsStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringSwapDeploymentsState)result, result);
+            return Response.FromValue(ConversationAuthoringSwapDeploymentsState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an existing swap deployment job. </summary>
@@ -593,7 +597,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetSwapDeploymentsStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringSwapDeploymentsState)result, result);
+            return Response.FromValue(ConversationAuthoringSwapDeploymentsState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -671,7 +675,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetProject(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectMetadata)result, result);
+            return Response.FromValue(ConversationAuthoringProjectMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the details of a project. </summary>
@@ -685,7 +689,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectMetadata)result, result);
+            return Response.FromValue(ConversationAuthoringProjectMetadata.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -907,7 +911,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectDeletionState)result, result);
+            return Response.FromValue(ConversationAuthoringProjectDeletionState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for a project deletion job. </summary>
@@ -921,7 +925,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectDeletionState)result, result);
+            return Response.FromValue(ConversationAuthoringProjectDeletionState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Triggers a job to export a project's data. </summary>
@@ -1085,7 +1089,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(exportedProject, nameof(exportedProject));
 
-            return Import(waitUntil, projectName, exportedProject, exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext());
+            return Import(waitUntil, projectName, exportedProject.ToRequestContent(_modelReaderWriterOptions), exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Triggers a job to import a project. If a project with the same name already exists, the data of that project is replaced. </summary>
@@ -1101,7 +1105,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(exportedProject, nameof(exportedProject));
 
-            return await ImportAsync(waitUntil, projectName, exportedProject, exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ImportAsync(waitUntil, projectName, exportedProject.ToRequestContent(_modelReaderWriterOptions), exportedProjectFormat?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1185,7 +1189,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportProjectState)result, result);
+            return Response.FromValue(ConversationAuthoringExportProjectState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an export job. Once job completes, returns the project metadata, and assets. </summary>
@@ -1201,7 +1205,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportProjectState)result, result);
+            return Response.FromValue(ConversationAuthoringExportProjectState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1285,7 +1289,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringImportProjectState)result, result);
+            return Response.FromValue(ConversationAuthoringImportProjectState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for an import. </summary>
@@ -1301,7 +1305,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringImportProjectState)result, result);
+            return Response.FromValue(ConversationAuthoringImportProjectState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1386,8 +1390,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CopyProjectAuthorizationContent spreadModel = new CopyProjectAuthorizationContent(projectKind, storageInputContainerName, allowOverwrite, default);
-            Response result = AuthorizeProjectCopy(projectName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringCopyProjectDetails)result, result);
+            Response result = AuthorizeProjectCopy(projectName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ConversationAuthoringCopyProjectDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Generates a copy project operation authorization to the current target Azure resource. </summary>
@@ -1404,8 +1408,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CopyProjectAuthorizationContent spreadModel = new CopyProjectAuthorizationContent(projectKind, storageInputContainerName, allowOverwrite, default);
-            Response result = await AuthorizeProjectCopyAsync(projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringCopyProjectDetails)result, result);
+            Response result = await AuthorizeProjectCopyAsync(projectName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ConversationAuthoringCopyProjectDetails.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Copies an existing project to another Azure resource. </summary>
@@ -1474,7 +1478,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return CopyProject(waitUntil, projectName, details, cancellationToken.ToRequestContext());
+            return CopyProject(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Copies an existing project to another Azure resource. </summary>
@@ -1489,7 +1493,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await CopyProjectAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CopyProjectAsync(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1573,7 +1577,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetCopyProjectStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringCopyProjectState)result, result);
+            return Response.FromValue(ConversationAuthoringCopyProjectState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status of an existing copy project job. </summary>
@@ -1589,7 +1593,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetCopyProjectStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringCopyProjectState)result, result);
+            return Response.FromValue(ConversationAuthoringCopyProjectState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -1658,7 +1662,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(Train(waitUntil, projectName, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(Train(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ConversationAuthoringProject.Train");
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -1673,7 +1677,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(await TrainAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(await TrainAsync(waitUntil, projectName, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ConversationAuthoringProject.Train");
         }
 
         /// <summary>
@@ -1757,7 +1761,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetTrainingStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringTrainingState)result, result);
+            return Response.FromValue(ConversationAuthoringTrainingState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for a training job. </summary>
@@ -1773,7 +1777,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetTrainingStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringTrainingState)result, result);
+            return Response.FromValue(ConversationAuthoringTrainingState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -1842,7 +1846,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return ProtocolOperationHelpers.Convert(CancelTrainingJob(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(CancelTrainingJob(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -1857,7 +1861,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return ProtocolOperationHelpers.Convert(await CancelTrainingJobAsync(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(await CancelTrainingJobAsync(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
         }
     }
 }

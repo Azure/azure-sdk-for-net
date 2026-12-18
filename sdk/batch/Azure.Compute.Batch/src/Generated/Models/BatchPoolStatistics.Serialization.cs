@@ -165,7 +165,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    resourceStatistics = BatchPoolResourceStatistics.DeserializeBatchPoolResourceStatistics(prop.Value, options);
+                    resourceStatistics = options.ShouldReadThroughProxy<BatchPoolResourceStatistics>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolResourceStatistics>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolResourceStatistics.DeserializeBatchPoolResourceStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("usageStats"u8))

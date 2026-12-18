@@ -154,7 +154,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    ephemeralOSDiskSettings = BatchDiffDiskSettings.DeserializeBatchDiffDiskSettings(prop.Value, options);
+                    ephemeralOSDiskSettings = options.ShouldReadThroughProxy<BatchDiffDiskSettings>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchDiffDiskSettings>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchDiffDiskSettings.DeserializeBatchDiffDiskSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("caching"u8))
@@ -181,7 +181,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    managedDisk = ManagedDisk.DeserializeManagedDisk(prop.Value, options);
+                    managedDisk = options.ShouldReadThroughProxy<ManagedDisk>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ManagedDisk>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ManagedDisk.DeserializeManagedDisk(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("writeAcceleratorEnabled"u8))

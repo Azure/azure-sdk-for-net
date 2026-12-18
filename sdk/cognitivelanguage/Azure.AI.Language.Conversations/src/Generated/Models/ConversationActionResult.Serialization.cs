@@ -121,7 +121,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    result = AnalyzeConversationResult.DeserializeAnalyzeConversationResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<AnalyzeConversationResult>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : AnalyzeConversationResult.DeserializeAnalyzeConversationResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializePagedQuestionAnsweringProject(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedQuestionAnsweringProject"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedQuestionAnsweringProject FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedQuestionAnsweringProject>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedQuestionAnsweringProject>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedQuestionAnsweringProject(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedQuestionAnsweringProject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<QuestionAnsweringProject> array = new List<QuestionAnsweringProject>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QuestionAnsweringProject.DeserializeQuestionAnsweringProject(item, options));
+                        QuestionAnsweringProject questionAnsweringProject = options.ShouldReadThroughProxy<QuestionAnsweringProject>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QuestionAnsweringProject>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QuestionAnsweringProject.DeserializeQuestionAnsweringProject(item, options);
+                        array.Add(questionAnsweringProject);
                     }
                     value = array;
                     continue;

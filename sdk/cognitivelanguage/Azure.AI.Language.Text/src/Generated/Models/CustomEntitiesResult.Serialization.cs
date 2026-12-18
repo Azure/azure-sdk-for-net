@@ -156,7 +156,8 @@ namespace Azure.AI.Language.Text
                     List<DocumentError> array = new List<DocumentError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentError.DeserializeDocumentError(item, options));
+                        DocumentError documentError = options.ShouldReadThroughProxy<DocumentError>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentError>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentError.DeserializeDocumentError(item, options);
+                        array.Add(documentError);
                     }
                     errors = array;
                     continue;
@@ -167,7 +168,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<RequestStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<RequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("projectName"u8))
@@ -185,7 +186,8 @@ namespace Azure.AI.Language.Text
                     List<CustomEntityActionResult> array = new List<CustomEntityActionResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CustomEntityActionResult.DeserializeCustomEntityActionResult(item, options));
+                        CustomEntityActionResult customEntityActionResult = options.ShouldReadThroughProxy<CustomEntityActionResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<CustomEntityActionResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : CustomEntityActionResult.DeserializeCustomEntityActionResult(item, options);
+                        array.Add(customEntityActionResult);
                     }
                     documents = array;
                     continue;

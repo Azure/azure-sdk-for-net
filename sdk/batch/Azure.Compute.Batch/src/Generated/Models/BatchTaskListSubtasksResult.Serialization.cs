@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchTaskListSubtasksResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchTaskListSubtasksResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchTaskListSubtasksResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchTaskListSubtasksResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchTaskListSubtasksResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchTaskListSubtasksResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchTaskListSubtasksResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchSubtask> array = new List<BatchSubtask>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchSubtask.DeserializeBatchSubtask(item, options));
+                        BatchSubtask batchSubtask = options.ShouldReadThroughProxy<BatchSubtask>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchSubtask>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchSubtask.DeserializeBatchSubtask(item, options);
+                        array.Add(batchSubtask);
                     }
                     value = array;
                     continue;

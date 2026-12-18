@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializePagedConversationAuthoringTrainingConfigVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringTrainingConfigVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedConversationAuthoringTrainingConfigVersion FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedConversationAuthoringTrainingConfigVersion>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedConversationAuthoringTrainingConfigVersion>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedConversationAuthoringTrainingConfigVersion(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedConversationAuthoringTrainingConfigVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringTrainingConfigVersion> array = new List<ConversationAuthoringTrainingConfigVersion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringTrainingConfigVersion.DeserializeConversationAuthoringTrainingConfigVersion(item, options));
+                        ConversationAuthoringTrainingConfigVersion conversationAuthoringTrainingConfigVersion = options.ShouldReadThroughProxy<ConversationAuthoringTrainingConfigVersion>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringTrainingConfigVersion>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringTrainingConfigVersion.DeserializeConversationAuthoringTrainingConfigVersion(item, options);
+                        array.Add(conversationAuthoringTrainingConfigVersion);
                     }
                     value = array;
                     continue;

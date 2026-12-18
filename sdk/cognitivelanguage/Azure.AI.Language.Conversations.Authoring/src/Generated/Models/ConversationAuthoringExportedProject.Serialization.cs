@@ -71,6 +71,13 @@ namespace Azure.AI.Language.Conversations.Authoring
             return RequestContent.Create(conversationAuthoringExportedProject, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringExportedProject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -161,7 +168,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = ConversationAuthoringCreateProjectDetails.DeserializeConversationAuthoringCreateProjectDetails(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<ConversationAuthoringCreateProjectDetails>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringCreateProjectDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringCreateProjectDetails.DeserializeConversationAuthoringCreateProjectDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assets"u8))
@@ -170,7 +177,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    assets = ConversationAuthoringExportedProjectAsset.DeserializeConversationAuthoringExportedProjectAsset(prop.Value, options);
+                    assets = options.ShouldReadThroughProxy<ConversationAuthoringExportedProjectAsset>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringExportedProjectAsset>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringExportedProjectAsset.DeserializeConversationAuthoringExportedProjectAsset(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

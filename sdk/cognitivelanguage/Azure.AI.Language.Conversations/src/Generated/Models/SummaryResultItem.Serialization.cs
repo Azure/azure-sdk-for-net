@@ -160,7 +160,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ItemizedSummaryContext> array = new List<ItemizedSummaryContext>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ItemizedSummaryContext.DeserializeItemizedSummaryContext(item, options));
+                        ItemizedSummaryContext itemizedSummaryContext = options.ShouldReadThroughProxy<ItemizedSummaryContext>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ItemizedSummaryContext>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ItemizedSummaryContext.DeserializeItemizedSummaryContext(item, options);
+                        array.Add(itemizedSummaryContext);
                     }
                     contexts = array;
                     continue;

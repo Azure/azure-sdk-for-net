@@ -164,7 +164,8 @@ namespace Azure.AI.Language.Text.Authoring
                     Dictionary<string, TextAuthoringConfusionMatrixRow> dictionary = new Dictionary<string, TextAuthoringConfusionMatrixRow>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TextAuthoringConfusionMatrixRow.DeserializeTextAuthoringConfusionMatrixRow(prop0.Value, options));
+                        TextAuthoringConfusionMatrixRow textAuthoringConfusionMatrixRow = options.ShouldReadThroughProxy<TextAuthoringConfusionMatrixRow>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringConfusionMatrixRow>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringConfusionMatrixRow.DeserializeTextAuthoringConfusionMatrixRow(prop0.Value, options);
+                        dictionary.Add(prop0.Name, textAuthoringConfusionMatrixRow);
                     }
                     confusionMatrix = dictionary;
                     continue;
@@ -174,7 +175,8 @@ namespace Azure.AI.Language.Text.Authoring
                     Dictionary<string, SentimentEvalSummary> dictionary = new Dictionary<string, SentimentEvalSummary>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, SentimentEvalSummary.DeserializeSentimentEvalSummary(prop0.Value, options));
+                        SentimentEvalSummary sentimentEvalSummary = options.ShouldReadThroughProxy<SentimentEvalSummary>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<SentimentEvalSummary>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : SentimentEvalSummary.DeserializeSentimentEvalSummary(prop0.Value, options);
+                        dictionary.Add(prop0.Name, sentimentEvalSummary);
                     }
                     sentiments = dictionary;
                     continue;

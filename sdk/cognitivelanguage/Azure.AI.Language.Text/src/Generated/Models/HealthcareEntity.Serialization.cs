@@ -203,7 +203,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    assertion = HealthcareAssertion.DeserializeHealthcareAssertion(prop.Value, options);
+                    assertion = options.ShouldReadThroughProxy<HealthcareAssertion>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<HealthcareAssertion>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : HealthcareAssertion.DeserializeHealthcareAssertion(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -220,7 +220,8 @@ namespace Azure.AI.Language.Text
                     List<HealthcareEntityLink> array = new List<HealthcareEntityLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(HealthcareEntityLink.DeserializeHealthcareEntityLink(item, options));
+                        HealthcareEntityLink healthcareEntityLink = options.ShouldReadThroughProxy<HealthcareEntityLink>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<HealthcareEntityLink>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : HealthcareEntityLink.DeserializeHealthcareEntityLink(item, options);
+                        array.Add(healthcareEntityLink);
                     }
                     links = array;
                     continue;

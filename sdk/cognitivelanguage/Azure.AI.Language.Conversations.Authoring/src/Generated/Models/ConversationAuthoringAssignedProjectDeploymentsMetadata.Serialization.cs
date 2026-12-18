@@ -147,7 +147,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringAssignedProjectDeploymentMetadata> array = new List<ConversationAuthoringAssignedProjectDeploymentMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringAssignedProjectDeploymentMetadata.DeserializeConversationAuthoringAssignedProjectDeploymentMetadata(item, options));
+                        ConversationAuthoringAssignedProjectDeploymentMetadata conversationAuthoringAssignedProjectDeploymentMetadata = options.ShouldReadThroughProxy<ConversationAuthoringAssignedProjectDeploymentMetadata>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringAssignedProjectDeploymentMetadata>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringAssignedProjectDeploymentMetadata.DeserializeConversationAuthoringAssignedProjectDeploymentMetadata(item, options);
+                        array.Add(conversationAuthoringAssignedProjectDeploymentMetadata);
                     }
                     deploymentsMetadata = array;
                     continue;

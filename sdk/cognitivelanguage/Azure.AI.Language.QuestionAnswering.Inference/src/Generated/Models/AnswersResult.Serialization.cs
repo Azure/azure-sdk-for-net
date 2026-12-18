@@ -63,6 +63,18 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             return DeserializeAnswersResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnswersResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnswersResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnswersResult>(AzureAILanguageQuestionAnsweringInferenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnswersResult>(response.Content, options, AzureAILanguageQuestionAnsweringInferenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnswersResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnswersResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     List<KnowledgeBaseAnswer> array = new List<KnowledgeBaseAnswer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseAnswer.DeserializeKnowledgeBaseAnswer(item, options));
+                        KnowledgeBaseAnswer knowledgeBaseAnswer = options.ShouldReadThroughProxy<KnowledgeBaseAnswer>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswer>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : KnowledgeBaseAnswer.DeserializeKnowledgeBaseAnswer(item, options);
+                        array.Add(knowledgeBaseAnswer);
                     }
                     answers = array;
                     continue;

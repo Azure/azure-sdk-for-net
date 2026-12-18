@@ -175,7 +175,8 @@ namespace Azure.AI.Language.Text
                     List<AnalyzeTextOperationResult> array = new List<AnalyzeTextOperationResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeTextOperationResult.DeserializeAnalyzeTextOperationResult(item, options));
+                        AnalyzeTextOperationResult analyzeTextOperationResult = options.ShouldReadThroughProxy<AnalyzeTextOperationResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<AnalyzeTextOperationResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : AnalyzeTextOperationResult.DeserializeAnalyzeTextOperationResult(item, options);
+                        array.Add(analyzeTextOperationResult);
                     }
                     items = array;
                     continue;

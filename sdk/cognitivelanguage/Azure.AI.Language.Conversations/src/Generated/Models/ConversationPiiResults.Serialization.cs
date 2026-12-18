@@ -154,7 +154,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<DocumentError> array = new List<DocumentError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentError.DeserializeDocumentError(item, options));
+                        DocumentError documentError = options.ShouldReadThroughProxy<DocumentError>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<DocumentError>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : DocumentError.DeserializeDocumentError(item, options);
+                        array.Add(documentError);
                     }
                     errors = array;
                     continue;
@@ -165,7 +166,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    statistics = RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<RequestStatistics>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<RequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelVersion"u8))
@@ -178,7 +179,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationalPiiResult> array = new List<ConversationalPiiResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationalPiiResult.DeserializeConversationalPiiResult(item, options));
+                        ConversationalPiiResult conversationalPiiResult = options.ShouldReadThroughProxy<ConversationalPiiResult>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationalPiiResult>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationalPiiResult.DeserializeConversationalPiiResult(item, options);
+                        array.Add(conversationalPiiResult);
                     }
                     conversations = array;
                     continue;

@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    actionContent = CustomSingleLabelClassificationActionContent.DeserializeCustomSingleLabelClassificationActionContent(prop.Value, options);
+                    actionContent = options.ShouldReadThroughProxy<CustomSingleLabelClassificationActionContent>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<CustomSingleLabelClassificationActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : CustomSingleLabelClassificationActionContent.DeserializeCustomSingleLabelClassificationActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

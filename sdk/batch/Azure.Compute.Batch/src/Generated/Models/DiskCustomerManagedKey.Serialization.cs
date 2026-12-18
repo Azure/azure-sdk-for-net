@@ -142,7 +142,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    identityReference = BatchPoolIdentityReference.DeserializeBatchPoolIdentityReference(prop.Value, options);
+                    identityReference = options.ShouldReadThroughProxy<BatchPoolIdentityReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolIdentityReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolIdentityReference.DeserializeBatchPoolIdentityReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("keyUrl"u8))

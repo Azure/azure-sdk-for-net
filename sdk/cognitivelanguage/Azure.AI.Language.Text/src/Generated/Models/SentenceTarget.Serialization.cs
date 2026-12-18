@@ -153,7 +153,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("confidenceScores"u8))
                 {
-                    confidenceScores = TargetConfidenceScoreLabel.DeserializeTargetConfidenceScoreLabel(prop.Value, options);
+                    confidenceScores = options.ShouldReadThroughProxy<TargetConfidenceScoreLabel>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<TargetConfidenceScoreLabel>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : TargetConfidenceScoreLabel.DeserializeTargetConfidenceScoreLabel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("offset"u8))
@@ -176,7 +176,8 @@ namespace Azure.AI.Language.Text
                     List<TargetRelation> array = new List<TargetRelation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TargetRelation.DeserializeTargetRelation(item, options));
+                        TargetRelation targetRelation = options.ShouldReadThroughProxy<TargetRelation>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<TargetRelation>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : TargetRelation.DeserializeTargetRelation(item, options);
+                        array.Add(targetRelation);
                     }
                     relations = array;
                     continue;

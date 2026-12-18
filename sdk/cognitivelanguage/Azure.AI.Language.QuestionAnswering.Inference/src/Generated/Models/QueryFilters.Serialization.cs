@@ -152,7 +152,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    metadataFilter = MetadataFilter.DeserializeMetadataFilter(prop.Value, options);
+                    metadataFilter = options.ShouldReadThroughProxy<MetadataFilter>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<MetadataFilter>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : MetadataFilter.DeserializeMetadataFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sourceFilter"u8))

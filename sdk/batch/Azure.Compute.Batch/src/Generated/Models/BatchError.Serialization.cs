@@ -152,7 +152,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    message = BatchErrorMessage.DeserializeBatchErrorMessage(prop.Value, options);
+                    message = options.ShouldReadThroughProxy<BatchErrorMessage>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchErrorMessage>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchErrorMessage.DeserializeBatchErrorMessage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("values"u8))
@@ -164,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchErrorDetail> array = new List<BatchErrorDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchErrorDetail.DeserializeBatchErrorDetail(item, options));
+                        BatchErrorDetail batchErrorDetail = options.ShouldReadThroughProxy<BatchErrorDetail>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchErrorDetail>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchErrorDetail.DeserializeBatchErrorDetail(item, options);
+                        array.Add(batchErrorDetail);
                     }
                     values = array;
                     continue;

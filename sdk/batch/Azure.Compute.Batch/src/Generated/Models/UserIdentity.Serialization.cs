@@ -141,7 +141,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    autoUser = AutoUserSpecification.DeserializeAutoUserSpecification(prop.Value, options);
+                    autoUser = options.ShouldReadThroughProxy<AutoUserSpecification>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<AutoUserSpecification>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : AutoUserSpecification.DeserializeAutoUserSpecification(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

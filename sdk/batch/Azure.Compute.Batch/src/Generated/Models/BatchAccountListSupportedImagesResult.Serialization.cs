@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchAccountListSupportedImagesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchAccountListSupportedImagesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchAccountListSupportedImagesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchAccountListSupportedImagesResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchAccountListSupportedImagesResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchAccountListSupportedImagesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchAccountListSupportedImagesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchSupportedImage> array = new List<BatchSupportedImage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchSupportedImage.DeserializeBatchSupportedImage(item, options));
+                        BatchSupportedImage batchSupportedImage = options.ShouldReadThroughProxy<BatchSupportedImage>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchSupportedImage>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchSupportedImage.DeserializeBatchSupportedImage(item, options);
+                        array.Add(batchSupportedImage);
                     }
                     value = array;
                     continue;

@@ -155,7 +155,8 @@ namespace Azure.AI.Language.Text.Authoring
                     Dictionary<string, MultiLabelClassEvalSummary> dictionary = new Dictionary<string, MultiLabelClassEvalSummary>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, MultiLabelClassEvalSummary.DeserializeMultiLabelClassEvalSummary(prop0.Value, options));
+                        MultiLabelClassEvalSummary multiLabelClassEvalSummary = options.ShouldReadThroughProxy<MultiLabelClassEvalSummary>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<MultiLabelClassEvalSummary>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : MultiLabelClassEvalSummary.DeserializeMultiLabelClassEvalSummary(prop0.Value, options);
+                        dictionary.Add(prop0.Name, multiLabelClassEvalSummary);
                     }
                     classes = dictionary;
                     continue;

@@ -136,7 +136,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("dataGenerationConnectionInfo"u8))
                 {
-                    dataGenerationConnectionInfo = DataGenerationConnectionInfo.DeserializeDataGenerationConnectionInfo(prop.Value, options);
+                    dataGenerationConnectionInfo = options.ShouldReadThroughProxy<DataGenerationConnectionInfo>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DataGenerationConnectionInfo>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DataGenerationConnectionInfo.DeserializeDataGenerationConnectionInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

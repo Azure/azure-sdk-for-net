@@ -153,7 +153,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    metadataFilter = MetadataFilter.DeserializeMetadataFilter(prop.Value, options);
+                    metadataFilter = options.ShouldReadThroughProxy<MetadataFilter>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<MetadataFilter>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : MetadataFilter.DeserializeMetadataFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sourceFilter"u8))
