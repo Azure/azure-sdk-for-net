@@ -72,11 +72,30 @@ namespace Azure.Analytics.PlanetaryComputer
             return RequestContent.Create(renderConfiguration, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RenderConfiguration"/> from. </param>
         public static explicit operator RenderConfiguration(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeRenderConfiguration(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RenderConfiguration"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RenderConfiguration FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RenderConfiguration>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<RenderConfiguration>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRenderConfiguration(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -230,7 +249,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    vectorOptions = RenderOptionVectorOptions.DeserializeRenderOptionVectorOptions(prop.Value, options);
+                    vectorOptions = options.ShouldReadThroughProxy<RenderOptionVectorOptions>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<RenderOptionVectorOptions>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : RenderOptionVectorOptions.DeserializeRenderOptionVectorOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("minZoom"u8))
@@ -248,7 +267,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    legend = RenderOptionLegend.DeserializeRenderOptionLegend(prop.Value, options);
+                    legend = options.ShouldReadThroughProxy<RenderOptionLegend>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<RenderOptionLegend>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : RenderOptionLegend.DeserializeRenderOptionLegend(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("conditions"u8))
@@ -260,7 +279,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<RenderOptionCondition> array = new List<RenderOptionCondition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RenderOptionCondition.DeserializeRenderOptionCondition(item, options));
+                        RenderOptionCondition renderOptionCondition = options.ShouldReadThroughProxy<RenderOptionCondition>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<RenderOptionCondition>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : RenderOptionCondition.DeserializeRenderOptionCondition(item, options);
+                        array.Add(renderOptionCondition);
                     }
                     conditions = array;
                     continue;

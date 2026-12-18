@@ -183,7 +183,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<TileSetLink> array = new List<TileSetLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TileSetLink.DeserializeTileSetLink(item, options));
+                        TileSetLink tileSetLink = options.ShouldReadThroughProxy<TileSetLink>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileSetLink>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileSetLink.DeserializeTileSetLink(item, options);
+                        array.Add(tileSetLink);
                     }
                     links = array;
                     continue;
@@ -194,7 +195,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    boundingBox = TileSetBoundingBox.DeserializeTileSetBoundingBox(prop.Value, options);
+                    boundingBox = options.ShouldReadThroughProxy<TileSetBoundingBox>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileSetBoundingBox>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileSetBoundingBox.DeserializeTileSetBoundingBox(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("accessConstraints"u8))

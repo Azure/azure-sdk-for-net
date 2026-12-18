@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeIngestionSourceSummaryPagedResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="IngestionSourceSummaryPagedResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static IngestionSourceSummaryPagedResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<IngestionSourceSummaryPagedResult>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<IngestionSourceSummaryPagedResult>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeIngestionSourceSummaryPagedResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<IngestionSourceSummaryPagedResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<IngestionSourceSummary> array = new List<IngestionSourceSummary>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IngestionSourceSummary.DeserializeIngestionSourceSummary(item, options));
+                        IngestionSourceSummary ingestionSourceSummary = options.ShouldReadThroughProxy<IngestionSourceSummary>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<IngestionSourceSummary>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : IngestionSourceSummary.DeserializeIngestionSourceSummary(item, options);
+                        array.Add(ingestionSourceSummary);
                     }
                     value = array;
                     continue;

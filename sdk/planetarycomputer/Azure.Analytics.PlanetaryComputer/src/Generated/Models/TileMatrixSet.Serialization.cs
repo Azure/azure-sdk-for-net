@@ -75,6 +75,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeTileMatrixSet(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TileMatrixSet"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TileMatrixSet FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TileMatrixSet>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<TileMatrixSet>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTileMatrixSet(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TileMatrixSet>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -299,7 +311,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    boundingBox = TileMatrixSetBoundingBox.DeserializeTileMatrixSetBoundingBox(prop.Value, options);
+                    boundingBox = options.ShouldReadThroughProxy<TileMatrixSetBoundingBox>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileMatrixSetBoundingBox>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileMatrixSetBoundingBox.DeserializeTileMatrixSetBoundingBox(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tileMatrices"u8))
@@ -307,7 +319,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<TileMatrix> array = new List<TileMatrix>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TileMatrix.DeserializeTileMatrix(item, options));
+                        TileMatrix tileMatrix = options.ShouldReadThroughProxy<TileMatrix>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileMatrix>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileMatrix.DeserializeTileMatrix(item, options);
+                        array.Add(tileMatrix);
                     }
                     tileMatrices = array;
                     continue;
