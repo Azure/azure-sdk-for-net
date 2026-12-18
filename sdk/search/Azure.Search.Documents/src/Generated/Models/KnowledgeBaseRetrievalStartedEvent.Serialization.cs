@@ -153,7 +153,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("reasoningEffort"u8))
                 {
-                    reasoningEffort = KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
+                    reasoningEffort = options.ShouldReadThroughProxy<KnowledgeRetrievalReasoningEffort>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalReasoningEffort>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

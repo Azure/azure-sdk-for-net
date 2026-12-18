@@ -196,7 +196,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    schema = ChatCompletionSchema.DeserializeChatCompletionSchema(prop.Value, options);
+                    schema = options.ShouldReadThroughProxy<ChatCompletionSchema>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ChatCompletionSchema>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ChatCompletionSchema.DeserializeChatCompletionSchema(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

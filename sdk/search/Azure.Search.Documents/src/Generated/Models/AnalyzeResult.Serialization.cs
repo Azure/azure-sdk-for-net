@@ -68,6 +68,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeAnalyzeResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<AnalyzedTokenInfo> array = new List<AnalyzedTokenInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzedTokenInfo.DeserializeAnalyzedTokenInfo(item, options));
+                        AnalyzedTokenInfo analyzedTokenInfo = options.ShouldReadThroughProxy<AnalyzedTokenInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AnalyzedTokenInfo>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AnalyzedTokenInfo.DeserializeAnalyzedTokenInfo(item, options);
+                        array.Add(analyzedTokenInfo);
                     }
                     tokens = array;
                     continue;

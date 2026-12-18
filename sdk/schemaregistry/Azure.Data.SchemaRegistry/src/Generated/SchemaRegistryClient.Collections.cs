@@ -24,6 +24,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaGroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -31,9 +32,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="client"> The SchemaRegistryClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaGroupsCollectionResult(SchemaRegistryClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaGroupsCollectionResult(SchemaRegistryClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -90,6 +93,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaGroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -97,9 +101,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="client"> The SchemaRegistryClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaGroupsAsyncCollectionResult(SchemaRegistryClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaGroupsAsyncCollectionResult(SchemaRegistryClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -173,6 +179,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaGroupsCollectionResultOfT : Pageable<string>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -180,9 +187,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="client"> The SchemaRegistryClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaGroupsCollectionResultOfT(SchemaRegistryClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaGroupsCollectionResultOfT(SchemaRegistryClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -201,7 +210,7 @@ namespace Azure.Data.SchemaRegistry
                     {
                         yield break;
                     }
-                    SchemaGroups result = (SchemaGroups)response;
+                    SchemaGroups result = SchemaGroups.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -234,6 +243,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaGroupsAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -241,9 +251,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="client"> The SchemaRegistryClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaGroupsAsyncCollectionResultOfT(SchemaRegistryClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaGroupsAsyncCollectionResultOfT(SchemaRegistryClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -270,7 +282,7 @@ namespace Azure.Data.SchemaRegistry
                     {
                         yield break;
                     }
-                    SchemaGroups result = (SchemaGroups)response;
+                    SchemaGroups result = SchemaGroups.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -312,6 +324,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaVersionsCollectionResult : Pageable<BinaryData>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _schemaName;
             private readonly RequestContext _context;
@@ -323,9 +336,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="schemaName"> Name of schema. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaVersionsCollectionResult(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaVersionsCollectionResult(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupName = groupName;
                 _schemaName = schemaName;
                 _context = context;
@@ -384,6 +399,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaVersionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _schemaName;
             private readonly RequestContext _context;
@@ -395,9 +411,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="schemaName"> Name of schema. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaVersionsAsyncCollectionResult(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaVersionsAsyncCollectionResult(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupName = groupName;
                 _schemaName = schemaName;
                 _context = context;
@@ -473,6 +491,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaVersionsCollectionResultOfT : Pageable<int>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _schemaName;
             private readonly RequestContext _context;
@@ -484,9 +503,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="schemaName"> Name of schema. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaVersionsCollectionResultOfT(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaVersionsCollectionResultOfT(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupName = groupName;
                 _schemaName = schemaName;
                 _context = context;
@@ -507,7 +528,7 @@ namespace Azure.Data.SchemaRegistry
                     {
                         yield break;
                     }
-                    SchemaVersions result = (SchemaVersions)response;
+                    SchemaVersions result = SchemaVersions.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<int>.FromValues((IReadOnlyList<int>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -540,6 +561,7 @@ namespace Azure.Data.SchemaRegistry
         internal partial class GetSchemaVersionsAsyncCollectionResultOfT : AsyncPageable<int>
         {
             private readonly SchemaRegistryClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupName;
             private readonly string _schemaName;
             private readonly RequestContext _context;
@@ -551,9 +573,11 @@ namespace Azure.Data.SchemaRegistry
             /// <param name="schemaName"> Name of schema. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSchemaVersionsAsyncCollectionResultOfT(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSchemaVersionsAsyncCollectionResultOfT(SchemaRegistryClient client, string groupName, string schemaName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupName = groupName;
                 _schemaName = schemaName;
                 _context = context;
@@ -582,7 +606,7 @@ namespace Azure.Data.SchemaRegistry
                     {
                         yield break;
                     }
-                    SchemaVersions result = (SchemaVersions)response;
+                    SchemaVersions result = SchemaVersions.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<int>.FromValues((IReadOnlyList<int>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

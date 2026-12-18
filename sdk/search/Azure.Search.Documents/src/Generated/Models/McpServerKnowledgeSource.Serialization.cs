@@ -162,12 +162,12 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mcpServerParameters"u8))
                 {
-                    mcpServerParameters = McpServerKnowledgeSourceParameters.DeserializeMcpServerKnowledgeSourceParameters(prop.Value, options);
+                    mcpServerParameters = options.ShouldReadThroughProxy<McpServerKnowledgeSourceParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerKnowledgeSourceParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerKnowledgeSourceParameters.DeserializeMcpServerKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

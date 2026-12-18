@@ -64,6 +64,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeKnowledgeSourceFile(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeSourceFile"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KnowledgeSourceFile FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KnowledgeSourceFile>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<KnowledgeSourceFile>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeSourceFile(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KnowledgeSourceFile>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -322,10 +334,16 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a response to a KnowledgeSourceFile using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static KnowledgeSourceFile FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KnowledgeSourceFile FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeKnowledgeSourceFile(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<KnowledgeSourceFile>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<KnowledgeSourceFile>(element.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default);
+            }
+            return DeserializeKnowledgeSourceFile(element, options);
         }
     }
 }

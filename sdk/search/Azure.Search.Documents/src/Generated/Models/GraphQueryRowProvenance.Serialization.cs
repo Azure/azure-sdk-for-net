@@ -157,7 +157,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    evidenceCount = GraphQueryEvidenceCount.DeserializeGraphQueryEvidenceCount(prop.Value, options);
+                    evidenceCount = options.ShouldReadThroughProxy<GraphQueryEvidenceCount>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryEvidenceCount>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryEvidenceCount.DeserializeGraphQueryEvidenceCount(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evidence"u8))
@@ -169,7 +169,8 @@ namespace Azure.Search.Documents.Models
                     List<GraphQueryEvidence> array = new List<GraphQueryEvidence>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GraphQueryEvidence.DeserializeGraphQueryEvidence(item, options));
+                        GraphQueryEvidence graphQueryEvidence = options.ShouldReadThroughProxy<GraphQueryEvidence>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryEvidence>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryEvidence.DeserializeGraphQueryEvidence(item, options);
+                        array.Add(graphQueryEvidence);
                     }
                     evidence = array;
                     continue;

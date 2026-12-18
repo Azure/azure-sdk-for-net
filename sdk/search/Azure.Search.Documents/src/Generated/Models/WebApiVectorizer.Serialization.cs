@@ -134,7 +134,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    parameters = WebApiVectorizerParameters.DeserializeWebApiVectorizerParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<WebApiVectorizerParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<WebApiVectorizerParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : WebApiVectorizerParameters.DeserializeWebApiVectorizerParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

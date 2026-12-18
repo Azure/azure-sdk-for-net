@@ -142,7 +142,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    text = QueryRewritesValuesDebugInfo.DeserializeQueryRewritesValuesDebugInfo(prop.Value, options);
+                    text = options.ShouldReadThroughProxy<QueryRewritesValuesDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryRewritesValuesDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryRewritesValuesDebugInfo.DeserializeQueryRewritesValuesDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vectors"u8))
@@ -154,7 +154,8 @@ namespace Azure.Search.Documents.Models
                     List<QueryRewritesValuesDebugInfo> array = new List<QueryRewritesValuesDebugInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueryRewritesValuesDebugInfo.DeserializeQueryRewritesValuesDebugInfo(item, options));
+                        QueryRewritesValuesDebugInfo queryRewritesValuesDebugInfo = options.ShouldReadThroughProxy<QueryRewritesValuesDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryRewritesValuesDebugInfo>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryRewritesValuesDebugInfo.DeserializeQueryRewritesValuesDebugInfo(item, options);
+                        array.Add(queryRewritesValuesDebugInfo);
                     }
                     vectors = array;
                     continue;

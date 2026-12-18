@@ -153,7 +153,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    titleField = SemanticField.DeserializeSemanticField(prop.Value, options);
+                    titleField = options.ShouldReadThroughProxy<SemanticField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticField>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticField.DeserializeSemanticField(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prioritizedContentFields"u8))
@@ -165,7 +165,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SemanticField> array = new List<SemanticField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SemanticField.DeserializeSemanticField(item, options));
+                        SemanticField semanticField = options.ShouldReadThroughProxy<SemanticField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticField>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticField.DeserializeSemanticField(item, options);
+                        array.Add(semanticField);
                     }
                     contentFields = array;
                     continue;
@@ -179,7 +180,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SemanticField> array = new List<SemanticField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SemanticField.DeserializeSemanticField(item, options));
+                        SemanticField semanticField = options.ShouldReadThroughProxy<SemanticField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticField>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticField.DeserializeSemanticField(item, options);
+                        array.Add(semanticField);
                     }
                     keywordsFields = array;
                     continue;

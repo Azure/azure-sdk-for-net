@@ -73,11 +73,30 @@ namespace Azure.Search.Documents.Indexes.Models
             return RequestContent.Create(searchIndexerDataSourceConnection, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexerDataSourceConnection"/> from. </param>
         public static explicit operator SearchIndexerDataSourceConnection(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeSearchIndexerDataSourceConnection(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexerDataSourceConnection"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchIndexerDataSourceConnection FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchIndexerDataSourceConnection>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchIndexerDataSourceConnection>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchIndexerDataSourceConnection(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -269,12 +288,12 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("credentials"u8))
                 {
-                    credentialsInternal = DataSourceCredentials.DeserializeDataSourceCredentials(prop.Value, options);
+                    credentialsInternal = options.ShouldReadThroughProxy<DataSourceCredentials>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<DataSourceCredentials>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DataSourceCredentials.DeserializeDataSourceCredentials(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("container"u8))
                 {
-                    container = SearchIndexerDataContainer.DeserializeSearchIndexerDataContainer(prop.Value, options);
+                    container = options.ShouldReadThroughProxy<SearchIndexerDataContainer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerDataContainer>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerDataContainer.DeserializeSearchIndexerDataContainer(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -285,7 +304,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         identity = null;
                         continue;
                     }
-                    identity = SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<SearchIndexerDataIdentity>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerDataIdentity>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexerPermissionOptions"u8))
@@ -311,7 +330,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         dataChangeDetectionPolicy = null;
                         continue;
                     }
-                    dataChangeDetectionPolicy = DataChangeDetectionPolicy.DeserializeDataChangeDetectionPolicy(prop.Value, options);
+                    dataChangeDetectionPolicy = options.ShouldReadThroughProxy<DataChangeDetectionPolicy>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<DataChangeDetectionPolicy>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DataChangeDetectionPolicy.DeserializeDataChangeDetectionPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataDeletionDetectionPolicy"u8))
@@ -322,7 +341,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         dataDeletionDetectionPolicy = null;
                         continue;
                     }
-                    dataDeletionDetectionPolicy = DataDeletionDetectionPolicy.DeserializeDataDeletionDetectionPolicy(prop.Value, options);
+                    dataDeletionDetectionPolicy = options.ShouldReadThroughProxy<DataDeletionDetectionPolicy>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<DataDeletionDetectionPolicy>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DataDeletionDetectionPolicy.DeserializeDataDeletionDetectionPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("encryptionKey"u8))
@@ -333,7 +352,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("@odata.etag"u8))

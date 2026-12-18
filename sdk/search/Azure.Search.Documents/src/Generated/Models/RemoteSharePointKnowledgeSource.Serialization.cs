@@ -165,7 +165,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("remoteSharePointParameters"u8))
@@ -174,7 +174,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    remoteSharePointParameters = RemoteSharePointKnowledgeSourceParameters.DeserializeRemoteSharePointKnowledgeSourceParameters(prop.Value, options);
+                    remoteSharePointParameters = options.ShouldReadThroughProxy<RemoteSharePointKnowledgeSourceParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<RemoteSharePointKnowledgeSourceParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : RemoteSharePointKnowledgeSourceParameters.DeserializeRemoteSharePointKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

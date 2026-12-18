@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("distance"u8))
                 {
-                    parameters = DistanceScoringParameters.DeserializeDistanceScoringParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<DistanceScoringParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<DistanceScoringParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DistanceScoringParameters.DeserializeDistanceScoringParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

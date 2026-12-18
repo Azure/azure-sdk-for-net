@@ -73,11 +73,30 @@ namespace Azure.Search.Documents.Indexes.Models
             return RequestContent.Create(searchIndexerSkillset, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexerSkillset"/> from. </param>
         public static explicit operator SearchIndexerSkillset(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeSearchIndexerSkillset(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexerSkillset"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchIndexerSkillset FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchIndexerSkillset>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchIndexerSkillset>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchIndexerSkillset(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -213,7 +232,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexerSkill> array = new List<SearchIndexerSkill>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexerSkill.DeserializeSearchIndexerSkill(item, options));
+                        SearchIndexerSkill searchIndexerSkill = options.ShouldReadThroughProxy<SearchIndexerSkill>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerSkill>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerSkill.DeserializeSearchIndexerSkill(item, options);
+                        array.Add(searchIndexerSkill);
                     }
                     skills = array;
                     continue;
@@ -224,7 +244,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    cognitiveServicesAccount = CognitiveServicesAccount.DeserializeCognitiveServicesAccount(prop.Value, options);
+                    cognitiveServicesAccount = options.ShouldReadThroughProxy<CognitiveServicesAccount>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CognitiveServicesAccount>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CognitiveServicesAccount.DeserializeCognitiveServicesAccount(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("knowledgeStore"u8))
@@ -233,7 +253,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    knowledgeStore = KnowledgeStore.DeserializeKnowledgeStore(prop.Value, options);
+                    knowledgeStore = options.ShouldReadThroughProxy<KnowledgeStore>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeStore>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeStore.DeserializeKnowledgeStore(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexProjections"u8))
@@ -242,7 +262,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    indexProjection = SearchIndexerIndexProjection.DeserializeSearchIndexerIndexProjection(prop.Value, options);
+                    indexProjection = options.ShouldReadThroughProxy<SearchIndexerIndexProjection>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerIndexProjection>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerIndexProjection.DeserializeSearchIndexerIndexProjection(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("@odata.etag"u8))
@@ -262,7 +282,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

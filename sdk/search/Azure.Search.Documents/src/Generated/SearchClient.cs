@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -23,6 +24,7 @@ namespace Azure.Search.Documents
     public partial class SearchClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "api-key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://search.azure.com/.default" };
         private readonly string _apiVersion;
@@ -138,8 +140,8 @@ namespace Azure.Search.Documents
                 includeDiagnostics,
                 provenance,
                 default);
-            Response result = Graph(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
-            return Response.FromValue((GraphQueryResult)result, result);
+            Response result = Graph(spreadModel.ToRequestContent(_modelReaderWriterOptions), querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
+            return Response.FromValue(GraphQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Executes a graph query over an index with an edge-list graph profile. </summary>
@@ -173,8 +175,8 @@ namespace Azure.Search.Documents
                 includeDiagnostics,
                 provenance,
                 default);
-            Response result = await GraphAsync(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GraphQueryResult)result, result);
+            Response result = await GraphAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(GraphQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Queries the number of documents in the index. </summary>
@@ -359,7 +361,7 @@ namespace Azure.Search.Documents
         internal virtual Response<SearchDocumentsResult> SearchGet(string querySourceAuthorization = default, bool? enableElevatedRead = default, string searchText = default, bool? includeTotalResultCount = default, IEnumerable<string> facets = default, string filter = default, IEnumerable<string> highlightFields = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, string moreLikeThis = default, IEnumerable<string> orderBy = default, SearchQueryType? queryType = default, IEnumerable<string> scoringParameters = default, string scoringProfile = default, IEnumerable<string> searchFields = default, SearchMode? searchMode = default, ScoringStatistics? scoringStatistics = default, string sessionId = default, IEnumerable<string> @select = default, int? skip = default, int? top = default, string semanticConfiguration = default, SemanticErrorMode? semanticErrorHandling = default, int? semanticMaxWaitInMilliseconds = default, QueryAnswerType? answers = default, QueryCaptionType? captions = default, string semanticQuery = default, QueryRewritesType? queryRewrites = default, QueryDebugMode? debug = default, QueryLanguage? queryLanguage = default, QuerySpellerType? speller = default, IEnumerable<string> semanticFields = default, int? agenticMaxRuntimeInSeconds = default, CancellationToken cancellationToken = default)
         {
             Response result = SearchGet(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType?.ToSerialString(), scoringParameters, scoringProfile, searchFields, searchMode?.ToSerialString(), scoringStatistics?.ToSerialString(), sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling?.ToString(), semanticMaxWaitInMilliseconds, answers?.ToString(), captions?.ToString(), semanticQuery, queryRewrites?.ToString(), debug?.ToString(), queryLanguage?.ToString(), speller?.ToString(), semanticFields, agenticMaxRuntimeInSeconds, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            return Response.FromValue(SearchDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Searches for documents in the index. </summary>
@@ -402,7 +404,7 @@ namespace Azure.Search.Documents
         internal virtual async Task<Response<SearchDocumentsResult>> SearchGetAsync(string querySourceAuthorization = default, bool? enableElevatedRead = default, string searchText = default, bool? includeTotalResultCount = default, IEnumerable<string> facets = default, string filter = default, IEnumerable<string> highlightFields = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, string moreLikeThis = default, IEnumerable<string> orderBy = default, SearchQueryType? queryType = default, IEnumerable<string> scoringParameters = default, string scoringProfile = default, IEnumerable<string> searchFields = default, SearchMode? searchMode = default, ScoringStatistics? scoringStatistics = default, string sessionId = default, IEnumerable<string> @select = default, int? skip = default, int? top = default, string semanticConfiguration = default, SemanticErrorMode? semanticErrorHandling = default, int? semanticMaxWaitInMilliseconds = default, QueryAnswerType? answers = default, QueryCaptionType? captions = default, string semanticQuery = default, QueryRewritesType? queryRewrites = default, QueryDebugMode? debug = default, QueryLanguage? queryLanguage = default, QuerySpellerType? speller = default, IEnumerable<string> semanticFields = default, int? agenticMaxRuntimeInSeconds = default, CancellationToken cancellationToken = default)
         {
             Response result = await SearchGetAsync(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType?.ToSerialString(), scoringParameters, scoringProfile, searchFields, searchMode?.ToSerialString(), scoringStatistics?.ToSerialString(), sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling?.ToString(), semanticMaxWaitInMilliseconds, answers?.ToString(), captions?.ToString(), semanticQuery, queryRewrites?.ToString(), debug?.ToString(), queryLanguage?.ToString(), speller?.ToString(), semanticFields, agenticMaxRuntimeInSeconds, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            return Response.FromValue(SearchDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -544,8 +546,8 @@ namespace Azure.Search.Documents
                 vectorFilterMode,
                 hybridSearch,
                 default);
-            Response result = SearchPost(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            Response result = SearchPost(spreadModel.ToRequestContent(_modelReaderWriterOptions), querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
+            return Response.FromValue(SearchDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Searches for documents in the index. </summary>
@@ -627,8 +629,8 @@ namespace Azure.Search.Documents
                 vectorFilterMode,
                 hybridSearch,
                 default);
-            Response result = await SearchPostAsync(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            Response result = await SearchPostAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SearchDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -786,7 +788,7 @@ namespace Azure.Search.Documents
         internal virtual Response<SuggestDocumentsResult> SuggestGet(string searchText, string suggesterName, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> orderBy = default, IEnumerable<string> searchFields = default, IEnumerable<string> @select = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Response result = SuggestGet(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, cancellationToken.ToRequestContext());
-            return Response.FromValue((SuggestDocumentsResult)result, result);
+            return Response.FromValue(SuggestDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Suggests documents in the index that match the given partial query text. </summary>
@@ -806,7 +808,7 @@ namespace Azure.Search.Documents
         internal virtual async Task<Response<SuggestDocumentsResult>> SuggestGetAsync(string searchText, string suggesterName, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> orderBy = default, IEnumerable<string> searchFields = default, IEnumerable<string> @select = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Response result = await SuggestGetAsync(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SuggestDocumentsResult)result, result);
+            return Response.FromValue(SuggestDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -927,8 +929,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<IndexDocumentsResult> Index(IndexBatch batch, CancellationToken cancellationToken = default)
         {
-            Response result = Index(batch, cancellationToken.ToRequestContext());
-            return Response.FromValue((IndexDocumentsResult)result, result);
+            Response result = Index(batch.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(IndexDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Sends a batch of document write actions to the index. </summary>
@@ -937,8 +939,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<IndexDocumentsResult>> IndexAsync(IndexBatch batch, CancellationToken cancellationToken = default)
         {
-            Response result = await IndexAsync(batch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IndexDocumentsResult)result, result);
+            Response result = await IndexAsync(batch.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(IndexDocumentsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1031,7 +1033,7 @@ namespace Azure.Search.Documents
         internal virtual Response<AutocompleteResults> AutocompleteGet(string searchText, string suggesterName, AutocompleteMode? autocompleteMode = default, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> searchFields = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Response result = AutocompleteGet(searchText, suggesterName, autocompleteMode?.ToSerialString(), filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, cancellationToken.ToRequestContext());
-            return Response.FromValue((AutocompleteResults)result, result);
+            return Response.FromValue(AutocompleteResults.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Autocompletes incomplete query terms based on input text and matching terms in the index. </summary>
@@ -1050,7 +1052,7 @@ namespace Azure.Search.Documents
         internal virtual async Task<Response<AutocompleteResults>> AutocompleteGetAsync(string searchText, string suggesterName, AutocompleteMode? autocompleteMode = default, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> searchFields = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Response result = await AutocompleteGetAsync(searchText, suggesterName, autocompleteMode?.ToSerialString(), filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AutocompleteResults)result, result);
+            return Response.FromValue(AutocompleteResults.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

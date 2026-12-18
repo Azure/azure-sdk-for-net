@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("tag"u8))
                 {
-                    parameters = TagScoringParameters.DeserializeTagScoringParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<TagScoringParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<TagScoringParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : TagScoringParameters.DeserializeTagScoringParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

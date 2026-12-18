@@ -206,7 +206,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    indexingParametersConfiguration = IndexingParametersConfiguration.DeserializeIndexingParametersConfiguration(prop.Value, options);
+                    indexingParametersConfiguration = options.ShouldReadThroughProxy<IndexingParametersConfiguration>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexingParametersConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexingParametersConfiguration.DeserializeIndexingParametersConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

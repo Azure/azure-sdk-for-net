@@ -128,7 +128,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    provenance = GraphQueryRowProvenance.DeserializeGraphQueryRowProvenance(prop.Value, options);
+                    provenance = options.ShouldReadThroughProxy<GraphQueryRowProvenance>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryRowProvenance>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryRowProvenance.DeserializeGraphQueryRowProvenance(prop.Value, options);
                     continue;
                 }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());

@@ -137,7 +137,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    queryRewrites = QueryRewritesDebugInfo.DeserializeQueryRewritesDebugInfo(prop.Value, options);
+                    queryRewrites = options.ShouldReadThroughProxy<QueryRewritesDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryRewritesDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryRewritesDebugInfo.DeserializeQueryRewritesDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agentic"u8))
@@ -146,7 +146,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    agentic = AgenticSearchDebugInfo.DeserializeAgenticSearchDebugInfo(prop.Value, options);
+                    agentic = options.ShouldReadThroughProxy<AgenticSearchDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AgenticSearchDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AgenticSearchDebugInfo.DeserializeAgenticSearchDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

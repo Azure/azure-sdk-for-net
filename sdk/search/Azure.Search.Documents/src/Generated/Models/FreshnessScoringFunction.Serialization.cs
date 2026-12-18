@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("freshness"u8))
                 {
-                    parameters = FreshnessScoringParameters.DeserializeFreshnessScoringParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<FreshnessScoringParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FreshnessScoringParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FreshnessScoringParameters.DeserializeFreshnessScoringParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

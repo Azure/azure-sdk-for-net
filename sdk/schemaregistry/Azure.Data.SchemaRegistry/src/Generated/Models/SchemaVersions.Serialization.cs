@@ -69,6 +69,18 @@ namespace Azure.Data.SchemaRegistry.Models
             return DeserializeSchemaVersions(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SchemaVersions"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SchemaVersions FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SchemaVersions>(AzureDataSchemaRegistryContext.Default))
+            {
+                return ModelReaderWriter.Read<SchemaVersions>(response.Content, options, AzureDataSchemaRegistryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSchemaVersions(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SchemaVersions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

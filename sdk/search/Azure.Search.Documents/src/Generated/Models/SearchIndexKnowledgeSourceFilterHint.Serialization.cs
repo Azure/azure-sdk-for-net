@@ -187,7 +187,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    autoConfiguration = SearchIndexKnowledgeSourceFilterHintAutoConfiguration.DeserializeSearchIndexKnowledgeSourceFilterHintAutoConfiguration(prop.Value, options);
+                    autoConfiguration = options.ShouldReadThroughProxy<SearchIndexKnowledgeSourceFilterHintAutoConfiguration>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexKnowledgeSourceFilterHintAutoConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexKnowledgeSourceFilterHintAutoConfiguration.DeserializeSearchIndexKnowledgeSourceFilterHintAutoConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("filterInstructions"u8))
