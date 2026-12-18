@@ -11,6 +11,7 @@ using Azure.Core;
 using Azure.Generator.Extensions;
 using Azure.Generator.Primitives;
 using Azure.Generator.Providers;
+using Azure.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
@@ -33,6 +34,13 @@ namespace Azure.Generator.Visitors
             ClientProvider client,
             ScmMethodProviderCollection? methods)
         {
+            if (serviceMethod is InputLongRunningPagingServiceMethod paging && paging.LongRunningServiceMetadata.OperationIds.Count > 0)
+            {
+                AzureClientGenerator.Instance.Emitter.ReportDiagnostic(
+                    "AZLRO001",
+                    $"Selected LRO operation IDs are not supported for paged operation '{paging.Name}'.",
+                    paging.CrossLanguageDefinitionId);
+            }
             if (serviceMethod is InputLongRunningServiceMethod { Response.Type: InputModelType responseModel } lroServiceMethod)
             {
                 AddFromLroResponseMethod(responseModel, lroServiceMethod, client);
@@ -346,6 +354,11 @@ namespace Azure.Generator.Visitors
                         expression.Arguments[1],
                         scmMethod.Signature.Parameters[0]
                     ]);
+                if (AzureClientGenerator.Instance.TypeFactory.CreateOperationType(serviceMethod, client) is LroOperationProvider operation)
+                {
+                    // Wrap the protocol operation so that Operation.Id returns the selected @lroOperationId value.
+                    return ProtocolOperationHelpersSnippets.ProcessMessageWithMonitor(expression, operation.ResultType, operation.Type, operation.Factory);
+                }
             }
 
             return expression;

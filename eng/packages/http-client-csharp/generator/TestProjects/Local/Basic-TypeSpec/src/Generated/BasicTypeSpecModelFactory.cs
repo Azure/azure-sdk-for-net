@@ -12,6 +12,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Azure.Core;
 using Azure.Core.Expressions.DataFactory;
+using Azure.Core.Foundations;
 
 namespace BasicTypeSpec
 {
@@ -149,6 +150,33 @@ namespace BasicTypeSpec
         public static ReturnsAnonymousModelResult ReturnsAnonymousModelResult()
         {
             return new ReturnsAnonymousModelResult(additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The status of a job, whose operation ID is in the polling URI. </summary>
+        /// <param name="status"> The status of the job. </param>
+        /// <param name="result"> The result of the job. </param>
+        /// <returns> A new <see cref="BasicTypeSpec.JobStatus"/> instance for mocking. </returns>
+        public static JobStatus JobStatus(Azure.Core.Foundations.OperationState status = default, JobResult result = default)
+        {
+            return new JobStatus(status, result, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The result of a job or export. </summary>
+        /// <param name="summary"> A summary of the result. </param>
+        /// <returns> A new <see cref="BasicTypeSpec.JobResult"/> instance for mocking. </returns>
+        public static JobResult JobResult(string summary = default)
+        {
+            return new JobResult(summary, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The status of an export, whose operation ID is in the status monitor. </summary>
+        /// <param name="id"> The server-issued ID of the export. </param>
+        /// <param name="status"> The status of the export. </param>
+        /// <param name="result"> The result of the export. </param>
+        /// <returns> A new <see cref="BasicTypeSpec.ExportStatus"/> instance for mocking. </returns>
+        public static ExportStatus ExportStatus(string id = default, Azure.Core.Foundations.OperationState status = default, JobResult result = default)
+        {
+            return new ExportStatus(id, status, result, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The MultipartRequestContent. </summary>
