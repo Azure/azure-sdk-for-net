@@ -69,6 +69,18 @@ namespace Azure.AI.ContentUnderstanding
             return DeserializeContentAnalyzerAnalyzeOperationStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ContentAnalyzerAnalyzeOperationStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ContentAnalyzerAnalyzeOperationStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ContentAnalyzerAnalyzeOperationStatus>(AzureAIContentUnderstandingContext.Default))
+            {
+                return ModelReaderWriter.Read<ContentAnalyzerAnalyzeOperationStatus>(response.Content, options, AzureAIContentUnderstandingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeContentAnalyzerAnalyzeOperationStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ContentAnalyzerAnalyzeOperationStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -181,7 +193,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    result = AnalysisResult.DeserializeAnalysisResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<AnalysisResult>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<AnalysisResult>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : AnalysisResult.DeserializeAnalysisResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("usage"u8))
@@ -190,7 +202,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    usage = UsageDetails.DeserializeUsageDetails(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<UsageDetails>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<UsageDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : UsageDetails.DeserializeUsageDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

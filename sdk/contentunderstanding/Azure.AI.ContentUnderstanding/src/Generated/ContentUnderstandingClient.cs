@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.ContentUnderstanding
     public partial class ContentUnderstandingClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -63,6 +65,7 @@ namespace Azure.AI.ContentUnderstanding
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -252,8 +255,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(sourceAnalyzerId, nameof(sourceAnalyzerId));
 
             CopyAnalyzerContent spreadModel = new CopyAnalyzerContent(sourceAzureResourceId, sourceRegion, sourceAnalyzerId, default);
-            Operation<BinaryData> result = CopyAnalyzer(waitUntil, analyzerId, spreadModel, allowReplace, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer");
+            Operation<BinaryData> result = CopyAnalyzer(waitUntil, analyzerId, spreadModel.ToRequestContent(_modelReaderWriterOptions), allowReplace, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer");
         }
 
         /// <summary> Create a copy of the source analyzer to the current location. </summary>
@@ -272,8 +275,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(sourceAnalyzerId, nameof(sourceAnalyzerId));
 
             CopyAnalyzerContent spreadModel = new CopyAnalyzerContent(sourceAzureResourceId, sourceRegion, sourceAnalyzerId, default);
-            Operation<BinaryData> result = await CopyAnalyzerAsync(waitUntil, analyzerId, spreadModel, allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer");
+            Operation<BinaryData> result = await CopyAnalyzerAsync(waitUntil, analyzerId, spreadModel.ToRequestContent(_modelReaderWriterOptions), allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.CopyAnalyzer");
         }
 
         /// <summary> Create a new analyzer asynchronously. </summary>
@@ -345,8 +348,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = CreateAnalyzer(waitUntil, analyzerId, resource, allowReplace, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (ContentAnalyzer)response, ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
+            Operation<BinaryData> result = CreateAnalyzer(waitUntil, analyzerId, resource.ToRequestContent(_modelReaderWriterOptions), allowReplace, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
         }
 
         /// <summary> Create a new analyzer asynchronously. </summary>
@@ -362,8 +365,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = await CreateAnalyzerAsync(waitUntil, analyzerId, resource, allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (ContentAnalyzer)response, ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
+            Operation<BinaryData> result = await CreateAnalyzerAsync(waitUntil, analyzerId, resource.ToRequestContent(_modelReaderWriterOptions), allowReplace, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ContentAnalyzer.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.CreateAnalyzer");
         }
 
         /// <summary>
@@ -621,7 +624,7 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
             Response result = GetAnalyzer(analyzerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentAnalyzer)result, result);
+            return Response.FromValue(ContentAnalyzer.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get analyzer properties. </summary>
@@ -635,7 +638,7 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(analyzerId, nameof(analyzerId));
 
             Response result = await GetAnalyzerAsync(analyzerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentAnalyzer)result, result);
+            return Response.FromValue(ContentAnalyzer.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -698,7 +701,7 @@ namespace Azure.AI.ContentUnderstanding
         public virtual Response<ContentUnderstandingDefaults> GetDefaults(CancellationToken cancellationToken = default)
         {
             Response result = GetDefaults(cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentUnderstandingDefaults)result, result);
+            return Response.FromValue(ContentUnderstandingDefaults.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return default settings for this Content Understanding resource. </summary>
@@ -707,7 +710,7 @@ namespace Azure.AI.ContentUnderstanding
         public virtual async Task<Response<ContentUnderstandingDefaults>> GetDefaultsAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetDefaultsAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentUnderstandingDefaults)result, result);
+            return Response.FromValue(ContentUnderstandingDefaults.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -776,7 +779,7 @@ namespace Azure.AI.ContentUnderstanding
         internal virtual Response<ContentAnalyzerOperationStatus> GetOperationStatus(string analyzerId, string operationId, CancellationToken cancellationToken = default)
         {
             Response result = GetOperationStatus(analyzerId, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentAnalyzerOperationStatus)result, result);
+            return Response.FromValue(ContentAnalyzerOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the status of an analyzer creation operation. </summary>
@@ -787,7 +790,7 @@ namespace Azure.AI.ContentUnderstanding
         internal virtual async Task<Response<ContentAnalyzerOperationStatus>> GetOperationStatusAsync(string analyzerId, string operationId, CancellationToken cancellationToken = default)
         {
             Response result = await GetOperationStatusAsync(analyzerId, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentAnalyzerOperationStatus)result, result);
+            return Response.FromValue(ContentAnalyzerOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -853,7 +856,7 @@ namespace Azure.AI.ContentUnderstanding
         internal virtual Response<ContentAnalyzerAnalyzeOperationStatus> GetResult(string operationId, CancellationToken cancellationToken = default)
         {
             Response result = GetResult(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ContentAnalyzerAnalyzeOperationStatus)result, result);
+            return Response.FromValue(ContentAnalyzerAnalyzeOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the result of an analysis operation. </summary>
@@ -863,7 +866,7 @@ namespace Azure.AI.ContentUnderstanding
         internal virtual async Task<Response<ContentAnalyzerAnalyzeOperationStatus>> GetResultAsync(string operationId, CancellationToken cancellationToken = default)
         {
             Response result = await GetResultAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ContentAnalyzerAnalyzeOperationStatus)result, result);
+            return Response.FromValue(ContentAnalyzerAnalyzeOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1048,8 +1051,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(targetAzureResourceId, nameof(targetAzureResourceId));
 
             GrantCopyAuthorizationContent spreadModel = new GrantCopyAuthorizationContent(targetAzureResourceId, targetRegion, default);
-            Response result = GrantCopyAuthorization(analyzerId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((CopyAuthorization)result, result);
+            Response result = GrantCopyAuthorization(analyzerId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CopyAuthorization.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get authorization for copying this analyzer to another location. </summary>
@@ -1066,8 +1069,8 @@ namespace Azure.AI.ContentUnderstanding
             Argument.AssertNotNullOrEmpty(targetAzureResourceId, nameof(targetAzureResourceId));
 
             GrantCopyAuthorizationContent spreadModel = new GrantCopyAuthorizationContent(targetAzureResourceId, targetRegion, default);
-            Response result = await GrantCopyAuthorizationAsync(analyzerId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CopyAuthorization)result, result);
+            Response result = await GrantCopyAuthorizationAsync(analyzerId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CopyAuthorization.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1083,7 +1086,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAnalyzers(RequestContext context)
         {
-            return new GetAnalyzersCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers");
+            return new GetAnalyzersCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1099,7 +1102,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAnalyzersAsync(RequestContext context)
         {
-            return new GetAnalyzersAsyncCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers");
+            return new GetAnalyzersAsyncCollectionResult(this, context, "ContentUnderstandingClient.GetAnalyzers", _modelReaderWriterOptions);
         }
 
         /// <summary> List analyzers. </summary>
@@ -1107,7 +1110,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ContentAnalyzer> GetAnalyzers(CancellationToken cancellationToken = default)
         {
-            return new GetAnalyzersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers");
+            return new GetAnalyzersCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers", _modelReaderWriterOptions);
         }
 
         /// <summary> List analyzers. </summary>
@@ -1115,7 +1118,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ContentAnalyzer> GetAnalyzersAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAnalyzersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers");
+            return new GetAnalyzersAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "ContentUnderstandingClient.GetAnalyzers", _modelReaderWriterOptions);
         }
 
         /// <summary>

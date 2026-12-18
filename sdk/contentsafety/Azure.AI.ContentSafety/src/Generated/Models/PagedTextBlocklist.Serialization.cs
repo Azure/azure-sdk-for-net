@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializePagedTextBlocklist(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextBlocklist"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextBlocklist FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextBlocklist>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextBlocklist>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextBlocklist(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextBlocklist>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.ContentSafety
                     List<TextBlocklist> array = new List<TextBlocklist>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextBlocklist.DeserializeTextBlocklist(item, options));
+                        TextBlocklist textBlocklist = options.ShouldReadThroughProxy<TextBlocklist>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<TextBlocklist>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : TextBlocklist.DeserializeTextBlocklist(item, options);
+                        array.Add(textBlocklist);
                     }
                     value = array;
                     continue;

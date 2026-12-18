@@ -383,7 +383,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentCategoryDefinition> dictionary = new Dictionary<string, ContentCategoryDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ContentCategoryDefinition.DeserializeContentCategoryDefinition(prop0.Value, options));
+                        ContentCategoryDefinition contentCategoryDefinition = options.ShouldReadThroughProxy<ContentCategoryDefinition>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentCategoryDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentCategoryDefinition.DeserializeContentCategoryDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentCategoryDefinition);
                     }
                     contentCategories = dictionary;
                     continue;
@@ -448,7 +449,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    chunkingStrategy = ChunkingStrategy.DeserializeChunkingStrategy(prop.Value, options);
+                    chunkingStrategy = options.ShouldReadThroughProxy<ChunkingStrategy>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ChunkingStrategy>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ChunkingStrategy.DeserializeChunkingStrategy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

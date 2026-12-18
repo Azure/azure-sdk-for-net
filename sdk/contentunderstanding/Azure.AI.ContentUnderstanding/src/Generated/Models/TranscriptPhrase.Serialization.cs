@@ -204,7 +204,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    span = ContentSpan.DeserializeContentSpan(prop.Value, options);
+                    span = options.ShouldReadThroughProxy<ContentSpan>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentSpan>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentSpan.DeserializeContentSpan(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("words"u8))
@@ -212,7 +212,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<TranscriptWord> array = new List<TranscriptWord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranscriptWord.DeserializeTranscriptWord(item, options));
+                        TranscriptWord transcriptWord = options.ShouldReadThroughProxy<TranscriptWord>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<TranscriptWord>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : TranscriptWord.DeserializeTranscriptWord(item, options);
+                        array.Add(transcriptWord);
                     }
                     words = array;
                     continue;

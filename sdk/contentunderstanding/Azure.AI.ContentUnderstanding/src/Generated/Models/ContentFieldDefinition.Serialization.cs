@@ -244,7 +244,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    itemDefinition = DeserializeContentFieldDefinition(prop.Value, options);
+                    itemDefinition = options.ShouldReadThroughProxy<ContentFieldDefinition>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentFieldDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DeserializeContentFieldDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -256,7 +256,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentFieldDefinition> dictionary = new Dictionary<string, ContentFieldDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DeserializeContentFieldDefinition(prop0.Value, options));
+                        ContentFieldDefinition contentFieldDefinition = options.ShouldReadThroughProxy<ContentFieldDefinition>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentFieldDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DeserializeContentFieldDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentFieldDefinition);
                     }
                     properties = dictionary;
                     continue;

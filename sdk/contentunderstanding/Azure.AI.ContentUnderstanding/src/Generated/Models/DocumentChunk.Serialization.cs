@@ -142,7 +142,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<ContentSpan> array = new List<ContentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContentSpan.DeserializeContentSpan(item, options));
+                        ContentSpan contentSpan = options.ShouldReadThroughProxy<ContentSpan>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentSpan>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentSpan.DeserializeContentSpan(item, options);
+                        array.Add(contentSpan);
                     }
                     spans = array;
                     continue;

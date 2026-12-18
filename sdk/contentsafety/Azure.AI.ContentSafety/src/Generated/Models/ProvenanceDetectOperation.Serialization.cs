@@ -69,6 +69,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeProvenanceDetectOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ProvenanceDetectOperation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ProvenanceDetectOperation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ProvenanceDetectOperation>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<ProvenanceDetectOperation>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeProvenanceDetectOperation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ProvenanceDetectOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -193,7 +205,7 @@ namespace Azure.AI.ContentSafety
                     {
                         continue;
                     }
-                    result = DetectProvenanceResult.DeserializeDetectProvenanceResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<DetectProvenanceResult>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<DetectProvenanceResult>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : DetectProvenanceResult.DeserializeDetectProvenanceResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("kind"u8))
