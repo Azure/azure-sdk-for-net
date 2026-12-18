@@ -63,6 +63,18 @@ namespace Azure.Communication.Messages
             return DeserializeCommunicationConversation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CommunicationConversation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CommunicationConversation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CommunicationConversation>(AzureCommunicationMessagesContext.Default))
+            {
+                return ModelReaderWriter.Read<CommunicationConversation>(response.Content, options, AzureCommunicationMessagesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCommunicationConversation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CommunicationConversation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -220,7 +232,8 @@ namespace Azure.Communication.Messages
                     List<ConversationParticipant> array = new List<ConversationParticipant>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationParticipant.DeserializeConversationParticipant(item, options));
+                        ConversationParticipant conversationParticipant = options.ShouldReadThroughProxy<ConversationParticipant>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ConversationParticipant>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ConversationParticipant.DeserializeConversationParticipant(item, options);
+                        array.Add(conversationParticipant);
                     }
                     participants = array;
                     continue;

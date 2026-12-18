@@ -258,7 +258,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    interpreterReuse = InterpreterReusePolicy.DeserializeInterpreterReusePolicy(prop.Value, options);
+                    interpreterReuse = options.ShouldReadThroughProxy<InterpreterReusePolicy>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<InterpreterReusePolicy>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : InterpreterReusePolicy.DeserializeInterpreterReusePolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("js_function"u8))

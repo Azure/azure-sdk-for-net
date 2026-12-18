@@ -63,6 +63,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeClassificationPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ClassificationPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ClassificationPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ClassificationPolicy>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<ClassificationPolicy>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeClassificationPolicy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ClassificationPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -207,7 +219,8 @@ namespace Azure.Communication.JobRouter
                     List<QueueSelectorAttachment> array = new List<QueueSelectorAttachment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueueSelectorAttachment.DeserializeQueueSelectorAttachment(item, options));
+                        QueueSelectorAttachment queueSelectorAttachment = options.ShouldReadThroughProxy<QueueSelectorAttachment>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<QueueSelectorAttachment>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : QueueSelectorAttachment.DeserializeQueueSelectorAttachment(item, options);
+                        array.Add(queueSelectorAttachment);
                     }
                     queueSelectorAttachments = array;
                     continue;
@@ -218,7 +231,7 @@ namespace Azure.Communication.JobRouter
                     {
                         continue;
                     }
-                    prioritizationRule = RouterRule.DeserializeRouterRule(prop.Value, options);
+                    prioritizationRule = options.ShouldReadThroughProxy<RouterRule>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterRule>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterRule.DeserializeRouterRule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workerSelectorAttachments"u8))
@@ -230,7 +243,8 @@ namespace Azure.Communication.JobRouter
                     List<WorkerSelectorAttachment> array = new List<WorkerSelectorAttachment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WorkerSelectorAttachment.DeserializeWorkerSelectorAttachment(item, options));
+                        WorkerSelectorAttachment workerSelectorAttachment = options.ShouldReadThroughProxy<WorkerSelectorAttachment>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<WorkerSelectorAttachment>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : WorkerSelectorAttachment.DeserializeWorkerSelectorAttachment(item, options);
+                        array.Add(workerSelectorAttachment);
                     }
                     workerSelectorAttachments = array;
                     continue;

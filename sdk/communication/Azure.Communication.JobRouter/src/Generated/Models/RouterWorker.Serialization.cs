@@ -63,6 +63,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeRouterWorker(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RouterWorker"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RouterWorker FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RouterWorker>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<RouterWorker>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRouterWorker(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RouterWorker>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -365,7 +377,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterChannel> array = new List<RouterChannel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterChannel.DeserializeRouterChannel(item, options));
+                        RouterChannel routerChannel = options.ShouldReadThroughProxy<RouterChannel>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterChannel>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterChannel.DeserializeRouterChannel(item, options);
+                        array.Add(routerChannel);
                     }
                     channels = array;
                     continue;
@@ -379,7 +392,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterJobOffer> array = new List<RouterJobOffer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterJobOffer.DeserializeRouterJobOffer(item, options));
+                        RouterJobOffer routerJobOffer = options.ShouldReadThroughProxy<RouterJobOffer>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterJobOffer>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterJobOffer.DeserializeRouterJobOffer(item, options);
+                        array.Add(routerJobOffer);
                     }
                     offers = array;
                     continue;
@@ -393,7 +407,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterWorkerAssignment> array = new List<RouterWorkerAssignment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterWorkerAssignment.DeserializeRouterWorkerAssignment(item, options));
+                        RouterWorkerAssignment routerWorkerAssignment = options.ShouldReadThroughProxy<RouterWorkerAssignment>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterWorkerAssignment>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterWorkerAssignment.DeserializeRouterWorkerAssignment(item, options);
+                        array.Add(routerWorkerAssignment);
                     }
                     assignedJobs = array;
                     continue;

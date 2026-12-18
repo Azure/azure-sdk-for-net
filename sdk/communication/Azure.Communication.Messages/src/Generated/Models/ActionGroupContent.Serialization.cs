@@ -136,7 +136,8 @@ namespace Azure.Communication.Messages
                     List<ActionGroup> array = new List<ActionGroup>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ActionGroup.DeserializeActionGroup(item, options));
+                        ActionGroup actionGroup = options.ShouldReadThroughProxy<ActionGroup>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ActionGroup>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ActionGroup.DeserializeActionGroup(item, options);
+                        array.Add(actionGroup);
                     }
                     groups = array;
                     continue;

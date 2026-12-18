@@ -64,6 +64,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializePagedUsers(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedUsers"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedUsers FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedUsers>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedUsers>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedUsers(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedUsers>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +165,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<LedgerUser> array = new List<LedgerUser>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LedgerUser.DeserializeLedgerUser(item, options));
+                        LedgerUser ledgerUser = options.ShouldReadThroughProxy<LedgerUser>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerUser>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerUser.DeserializeLedgerUser(item, options);
+                        array.Add(ledgerUser);
                     }
                     ledgerUsers = array;
                     continue;

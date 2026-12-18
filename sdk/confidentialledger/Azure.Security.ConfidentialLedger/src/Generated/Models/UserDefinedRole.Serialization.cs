@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeUserDefinedRole(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserDefinedRole"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UserDefinedRole FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UserDefinedRole>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<UserDefinedRole>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUserDefinedRole(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UserDefinedRole>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,7 +157,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<LedgerRole> array = new List<LedgerRole>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LedgerRole.DeserializeLedgerRole(item, options));
+                        LedgerRole ledgerRole = options.ShouldReadThroughProxy<LedgerRole>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerRole>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerRole.DeserializeLedgerRole(item, options);
+                        array.Add(ledgerRole);
                     }
                     role = array;
                     continue;

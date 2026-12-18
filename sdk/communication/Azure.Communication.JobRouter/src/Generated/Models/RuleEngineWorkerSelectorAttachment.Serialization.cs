@@ -120,7 +120,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("rule"u8))
                 {
-                    rule = RouterRule.DeserializeRouterRule(prop.Value, options);
+                    rule = options.ShouldReadThroughProxy<RouterRule>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterRule>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterRule.DeserializeRouterRule(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

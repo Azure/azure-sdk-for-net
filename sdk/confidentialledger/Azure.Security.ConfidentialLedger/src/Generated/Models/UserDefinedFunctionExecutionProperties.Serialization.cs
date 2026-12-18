@@ -67,6 +67,13 @@ namespace Azure.Security.ConfidentialLedger.Models
             return RequestContent.Create(userDefinedFunctionExecutionProperties, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UserDefinedFunctionExecutionProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -190,7 +197,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    runtimeOptions = JsRuntimeOptions.DeserializeJsRuntimeOptions(prop.Value, options);
+                    runtimeOptions = options.ShouldReadThroughProxy<JsRuntimeOptions>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<JsRuntimeOptions>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : JsRuntimeOptions.DeserializeJsRuntimeOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

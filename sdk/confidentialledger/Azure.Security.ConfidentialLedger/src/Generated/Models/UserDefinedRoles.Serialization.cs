@@ -73,11 +73,30 @@ namespace Azure.Security.ConfidentialLedger.Models
             return RequestContent.Create(userDefinedRoles, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserDefinedRoles"/> from. </param>
         public static explicit operator UserDefinedRoles(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeUserDefinedRoles(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserDefinedRoles"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UserDefinedRoles FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UserDefinedRoles>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<UserDefinedRoles>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUserDefinedRoles(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -156,7 +175,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<LedgerRole> array = new List<LedgerRole>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LedgerRole.DeserializeLedgerRole(item, options));
+                        LedgerRole ledgerRole = options.ShouldReadThroughProxy<LedgerRole>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerRole>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerRole.DeserializeLedgerRole(item, options);
+                        array.Add(ledgerRole);
                     }
                     roles = array;
                     continue;

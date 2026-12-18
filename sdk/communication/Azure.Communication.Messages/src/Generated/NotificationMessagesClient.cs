@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Communication.Messages
     public partial class NotificationMessagesClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Authorization";
         private const string AuthorizationApiKeyPrefix = "Bearer";
         private static readonly string[] AuthorizationScopes = new string[] { "https://communication.azure.com/.default" };
@@ -43,6 +45,7 @@ namespace Azure.Communication.Messages
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -131,8 +134,8 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(notificationContent, nameof(notificationContent));
 
-            Response result = Send(notificationContent, cancellationToken.ToRequestContext());
-            return Response.FromValue((SendMessageResult)result, result);
+            Response result = Send(notificationContent.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SendMessageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Sends a notification message from Business to User. </summary>
@@ -144,8 +147,8 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(notificationContent, nameof(notificationContent));
 
-            Response result = await SendAsync(notificationContent, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SendMessageResult)result, result);
+            Response result = await SendAsync(notificationContent.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SendMessageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -295,7 +298,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(readReceiptContent, nameof(readReceiptContent));
 
-            return SendReadReceipt(readReceiptContent, cancellationToken.ToRequestContext());
+            return SendReadReceipt(readReceiptContent.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sends a read receipt update from Business to User. </summary>
@@ -307,7 +310,7 @@ namespace Azure.Communication.Messages
         {
             Argument.AssertNotNull(readReceiptContent, nameof(readReceiptContent));
 
-            return await SendReadReceiptAsync(readReceiptContent, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SendReadReceiptAsync(readReceiptContent.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

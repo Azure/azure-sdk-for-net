@@ -120,7 +120,7 @@ namespace Azure.Communication.Messages
                 }
                 if (prop.NameEquals("template"u8))
                 {
-                    template = MessageTemplate.DeserializeMessageTemplate(prop.Value, options);
+                    template = options.ShouldReadThroughProxy<MessageTemplate>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<MessageTemplate>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : MessageTemplate.DeserializeMessageTemplate(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

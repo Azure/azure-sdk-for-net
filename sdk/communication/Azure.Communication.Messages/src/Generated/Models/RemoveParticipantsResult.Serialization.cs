@@ -68,6 +68,18 @@ namespace Azure.Communication.Messages
             return DeserializeRemoveParticipantsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RemoveParticipantsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RemoveParticipantsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RemoveParticipantsResult>(AzureCommunicationMessagesContext.Default))
+            {
+                return ModelReaderWriter.Read<RemoveParticipantsResult>(response.Content, options, AzureCommunicationMessagesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRemoveParticipantsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RemoveParticipantsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.Communication.Messages
                     List<UpdateParticipantsResult> array = new List<UpdateParticipantsResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpdateParticipantsResult.DeserializeUpdateParticipantsResult(item, options));
+                        UpdateParticipantsResult updateParticipantsResult = options.ShouldReadThroughProxy<UpdateParticipantsResult>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<UpdateParticipantsResult>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : UpdateParticipantsResult.DeserializeUpdateParticipantsResult(item, options);
+                        array.Add(updateParticipantsResult);
                     }
                     invalidParticipants = array;
                     continue;

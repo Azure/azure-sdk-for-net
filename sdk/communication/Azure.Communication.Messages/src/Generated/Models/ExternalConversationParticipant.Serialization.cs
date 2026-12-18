@@ -140,7 +140,8 @@ namespace Azure.Communication.Messages
                     List<ConversationContact> array = new List<ConversationContact>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationContact.DeserializeConversationContact(item, options));
+                        ConversationContact conversationContact = options.ShouldReadThroughProxy<ConversationContact>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ConversationContact>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ConversationContact.DeserializeConversationContact(item, options);
+                        array.Add(conversationContact);
                     }
                     contacts = array;
                     continue;

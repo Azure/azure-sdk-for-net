@@ -166,7 +166,7 @@ namespace Azure.Communication.Messages
                 }
                 if (prop.NameEquals("message"u8))
                 {
-                    message = ConversationMessageContent.DeserializeConversationMessageContent(prop.Value, options);
+                    message = options.ShouldReadThroughProxy<ConversationMessageContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ConversationMessageContent>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ConversationMessageContent.DeserializeConversationMessageContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("senderDisplayName"u8))

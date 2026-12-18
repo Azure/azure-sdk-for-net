@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializePagedExceptionPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedExceptionPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedExceptionPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedExceptionPolicy>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedExceptionPolicy>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedExceptionPolicy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedExceptionPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Communication.JobRouter
                     List<ExceptionPolicy> array = new List<ExceptionPolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExceptionPolicy.DeserializeExceptionPolicy(item, options));
+                        ExceptionPolicy exceptionPolicy = options.ShouldReadThroughProxy<ExceptionPolicy>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<ExceptionPolicy>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : ExceptionPolicy.DeserializeExceptionPolicy(item, options);
+                        array.Add(exceptionPolicy);
                     }
                     value = array;
                     continue;
