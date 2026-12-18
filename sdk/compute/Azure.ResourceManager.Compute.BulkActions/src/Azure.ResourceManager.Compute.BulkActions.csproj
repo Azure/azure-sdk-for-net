@@ -8,4 +8,7 @@
     <PackageId>Azure.ResourceManager.Compute.BulkActions</PackageId>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.ResourceManager.Compute" />
+  </ItemGroup>
 </Project>
