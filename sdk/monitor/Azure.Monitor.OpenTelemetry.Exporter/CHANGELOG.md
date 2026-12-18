@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added the `microsoft.exception.problem_id` log attribute. On a log record with an exception, it sets the `problemId` of the exception telemetry instead of the computed value, so that callers can keep their own failure grouping, as the Application Insights `ExceptionTelemetry.ProblemId` does. The attribute does not appear in custom dimensions. When it is absent or empty, the computed problem id is unchanged.
+
 ### Breaking Changes
 
 ### Bugs Fixed
