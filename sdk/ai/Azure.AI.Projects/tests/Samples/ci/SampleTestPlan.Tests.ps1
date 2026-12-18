@@ -15,7 +15,7 @@ Describe 'Dynamic sample queue assignment' {
         $plan.matrix.Contains('q1') | Should Be $true
         $template = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'sample-tests-stages.yml') -Raw
         $template | Should Match "dependsOn: Plan"
-        $template | Should Match 'template: /sdk/ai/Azure\.AI\.Projects/tests/Samples/ci/sample-live-job\.yml'
+        $template | Should Match 'template: \./sample-live-job\.yml'
         $template.IndexOf('Invalid or empty worker assignment.') |
             Should BeLessThan $template.IndexOf('- ${{ parameters.PreSteps }}')
     }

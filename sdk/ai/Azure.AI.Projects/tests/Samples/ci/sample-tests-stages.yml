@@ -56,7 +56,7 @@ extends:
           - template: /eng/pipelines/templates/variables/globals.yml@self
           - template: /eng/pipelines/templates/variables/image.yml@self
         jobs:
-          - template: /sdk/ai/Azure.AI.Projects/tests/Samples/ci/sample-live-job.yml
+          - template: ./sample-live-job.yml
             parameters:
               MaxParallel: ${{ parameters.MaxParallel }}
               EnvVars: ${{ parameters.EnvVars }}
