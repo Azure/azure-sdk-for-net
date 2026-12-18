@@ -139,7 +139,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    function = RunStepDeltaFunction.DeserializeRunStepDeltaFunction(prop.Value, options);
+                    function = options.ShouldReadThroughProxy<RunStepDeltaFunction>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaFunction>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaFunction.DeserializeRunStepDeltaFunction(prop.Value, options);
                     continue;
                 }
             }

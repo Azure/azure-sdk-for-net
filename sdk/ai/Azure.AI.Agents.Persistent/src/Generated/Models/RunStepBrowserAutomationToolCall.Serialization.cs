@@ -126,7 +126,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("browser_automation"u8))
                 {
-                    browserAutomation = BrowserAutomationToolCallDetails.DeserializeBrowserAutomationToolCallDetails(prop.Value, options);
+                    browserAutomation = options.ShouldReadThroughProxy<BrowserAutomationToolCallDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BrowserAutomationToolCallDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BrowserAutomationToolCallDetails.DeserializeBrowserAutomationToolCallDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

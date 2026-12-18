@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("static"u8))
                 {
-                    @static = VectorStoreStaticChunkingStrategyOptions.DeserializeVectorStoreStaticChunkingStrategyOptions(prop.Value, options);
+                    @static = options.ShouldReadThroughProxy<VectorStoreStaticChunkingStrategyOptions>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreStaticChunkingStrategyOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreStaticChunkingStrategyOptions.DeserializeVectorStoreStaticChunkingStrategyOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

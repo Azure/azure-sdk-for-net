@@ -130,7 +130,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RunStepDeltaMcpToolCall> array = new List<RunStepDeltaMcpToolCall>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepDeltaMcpToolCall.DeserializeRunStepDeltaMcpToolCall(item, options));
+                        RunStepDeltaMcpToolCall runStepDeltaMcpToolCall = options.ShouldReadThroughProxy<RunStepDeltaMcpToolCall>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaMcpToolCall>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaMcpToolCall.DeserializeRunStepDeltaMcpToolCall(item, options);
+                        array.Add(runStepDeltaMcpToolCall);
                     }
                     toolCalls = array;
                     continue;

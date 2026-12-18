@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("image_file"u8))
                 {
-                    imageFile = MessageImageFileParam.DeserializeMessageImageFileParam(prop.Value, options);
+                    imageFile = options.ShouldReadThroughProxy<MessageImageFileParam>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageImageFileParam>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageImageFileParam.DeserializeMessageImageFileParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

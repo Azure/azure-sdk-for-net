@@ -189,7 +189,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("auth"u8))
                 {
-                    openApiAuthentication = OpenApiAuthDetails.DeserializeOpenApiAuthDetails(prop.Value, options);
+                    openApiAuthentication = options.ShouldReadThroughProxy<OpenApiAuthDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<OpenApiAuthDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : OpenApiAuthDetails.DeserializeOpenApiAuthDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("default_params"u8))
@@ -222,7 +222,8 @@ namespace Azure.AI.Agents.Persistent
                     List<InternalFunctionDefinition> array = new List<InternalFunctionDefinition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InternalFunctionDefinition.DeserializeInternalFunctionDefinition(item, options));
+                        InternalFunctionDefinition internalFunctionDefinition = options.ShouldReadThroughProxy<InternalFunctionDefinition>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalFunctionDefinition>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalFunctionDefinition.DeserializeInternalFunctionDefinition(item, options);
+                        array.Add(internalFunctionDefinition);
                     }
                     functions = array;
                     continue;

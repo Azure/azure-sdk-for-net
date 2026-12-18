@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("submit_tool_outputs"u8))
                 {
-                    internalDetails = InternalSubmitToolOutputsDetails.DeserializeInternalSubmitToolOutputsDetails(prop.Value, options);
+                    internalDetails = options.ShouldReadThroughProxy<InternalSubmitToolOutputsDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalSubmitToolOutputsDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalSubmitToolOutputsDetails.DeserializeInternalSubmitToolOutputsDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

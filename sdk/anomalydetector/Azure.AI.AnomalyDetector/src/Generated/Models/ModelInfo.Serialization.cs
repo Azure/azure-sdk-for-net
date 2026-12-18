@@ -74,6 +74,13 @@ namespace Azure.AI.AnomalyDetector
             return RequestContent.Create(modelInfo, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ModelInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -237,7 +244,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         continue;
                     }
-                    alignPolicy = AlignPolicy.DeserializeAlignPolicy(prop.Value, options);
+                    alignPolicy = options.ShouldReadThroughProxy<AlignPolicy>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<AlignPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : AlignPolicy.DeserializeAlignPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -258,7 +265,8 @@ namespace Azure.AI.AnomalyDetector
                     List<ErrorResult> array = new List<ErrorResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ErrorResult.DeserializeErrorResult(item, options));
+                        ErrorResult errorResult = options.ShouldReadThroughProxy<ErrorResult>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<ErrorResult>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : ErrorResult.DeserializeErrorResult(item, options);
+                        array.Add(errorResult);
                     }
                     errors = array;
                     continue;
@@ -269,7 +277,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         continue;
                     }
-                    diagnosticsInfo = DiagnosticsInfo.DeserializeDiagnosticsInfo(prop.Value, options);
+                    diagnosticsInfo = options.ShouldReadThroughProxy<DiagnosticsInfo>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<DiagnosticsInfo>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : DiagnosticsInfo.DeserializeDiagnosticsInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

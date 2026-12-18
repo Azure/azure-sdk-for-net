@@ -156,7 +156,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         continue;
                     }
-                    correlationChanges = CorrelationChanges.DeserializeCorrelationChanges(prop.Value, options);
+                    correlationChanges = options.ShouldReadThroughProxy<CorrelationChanges>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<CorrelationChanges>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : CorrelationChanges.DeserializeCorrelationChanges(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

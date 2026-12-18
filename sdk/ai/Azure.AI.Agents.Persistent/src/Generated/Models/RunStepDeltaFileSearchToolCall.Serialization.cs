@@ -139,7 +139,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    fileSearch = RunStepFileSearchToolCallResults.DeserializeRunStepFileSearchToolCallResults(prop.Value, options);
+                    fileSearch = options.ShouldReadThroughProxy<RunStepFileSearchToolCallResults>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepFileSearchToolCallResults>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepFileSearchToolCallResults.DeserializeRunStepFileSearchToolCallResults(prop.Value, options);
                     continue;
                 }
             }

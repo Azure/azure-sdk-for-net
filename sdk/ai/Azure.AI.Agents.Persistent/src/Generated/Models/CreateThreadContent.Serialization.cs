@@ -66,6 +66,13 @@ namespace Azure.AI.Agents.Persistent
             return RequestContent.Create(createThreadContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CreateThreadContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -187,7 +194,8 @@ namespace Azure.AI.Agents.Persistent
                     List<ThreadMessageOptions> array = new List<ThreadMessageOptions>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ThreadMessageOptions.DeserializeThreadMessageOptions(item, options));
+                        ThreadMessageOptions threadMessageOptions = options.ShouldReadThroughProxy<ThreadMessageOptions>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ThreadMessageOptions>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ThreadMessageOptions.DeserializeThreadMessageOptions(item, options);
+                        array.Add(threadMessageOptions);
                     }
                     messages = array;
                     continue;
@@ -200,7 +208,7 @@ namespace Azure.AI.Agents.Persistent
                         toolResources = null;
                         continue;
                     }
-                    toolResources = ToolResources.DeserializeToolResources(prop.Value, options);
+                    toolResources = options.ShouldReadThroughProxy<ToolResources>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolResources>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolResources.DeserializeToolResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

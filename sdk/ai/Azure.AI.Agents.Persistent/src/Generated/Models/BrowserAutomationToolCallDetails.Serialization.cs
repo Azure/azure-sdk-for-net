@@ -152,7 +152,8 @@ namespace Azure.AI.Agents.Persistent
                     List<BrowserAutomationToolCallStep> array = new List<BrowserAutomationToolCallStep>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BrowserAutomationToolCallStep.DeserializeBrowserAutomationToolCallStep(item, options));
+                        BrowserAutomationToolCallStep browserAutomationToolCallStep = options.ShouldReadThroughProxy<BrowserAutomationToolCallStep>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BrowserAutomationToolCallStep>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BrowserAutomationToolCallStep.DeserializeBrowserAutomationToolCallStep(item, options);
+                        array.Add(browserAutomationToolCallStep);
                     }
                     steps = array;
                     continue;

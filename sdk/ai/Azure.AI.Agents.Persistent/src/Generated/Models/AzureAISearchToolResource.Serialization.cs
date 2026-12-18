@@ -138,7 +138,8 @@ namespace Azure.AI.Agents.Persistent
                     List<AISearchIndexResource> array = new List<AISearchIndexResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AISearchIndexResource.DeserializeAISearchIndexResource(item, options));
+                        AISearchIndexResource aiSearchIndexResource = options.ShouldReadThroughProxy<AISearchIndexResource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<AISearchIndexResource>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : AISearchIndexResource.DeserializeAISearchIndexResource(item, options);
+                        array.Add(aiSearchIndexResource);
                     }
                     indexList = array;
                     continue;

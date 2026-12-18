@@ -68,6 +68,18 @@ namespace Azure.AI.AnomalyDetector
             return DeserializeMultivariateDetectionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MultivariateDetectionResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static MultivariateDetectionResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<MultivariateDetectionResult>(AzureAIAnomalyDetectorContext.Default))
+            {
+                return ModelReaderWriter.Read<MultivariateDetectionResult>(response.Content, options, AzureAIAnomalyDetectorContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMultivariateDetectionResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<MultivariateDetectionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,7 @@ namespace Azure.AI.AnomalyDetector
                 }
                 if (prop.NameEquals("summary"u8))
                 {
-                    summary = MultivariateBatchDetectionResultSummary.DeserializeMultivariateBatchDetectionResultSummary(prop.Value, options);
+                    summary = options.ShouldReadThroughProxy<MultivariateBatchDetectionResultSummary>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<MultivariateBatchDetectionResultSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : MultivariateBatchDetectionResultSummary.DeserializeMultivariateBatchDetectionResultSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("results"u8))
@@ -160,7 +172,8 @@ namespace Azure.AI.AnomalyDetector
                     List<AnomalyState> array = new List<AnomalyState>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnomalyState.DeserializeAnomalyState(item, options));
+                        AnomalyState anomalyState = options.ShouldReadThroughProxy<AnomalyState>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<AnomalyState>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : AnomalyState.DeserializeAnomalyState(item, options);
+                        array.Add(anomalyState);
                     }
                     results = array;
                     continue;

@@ -1,0 +1,6 @@
+{
+  "package-name": "Azure.AI.Projects",
+  "plugins": [
+    "/mnt/vss/_work/1/s/sdk/ai/codegen"
+  ]
+}

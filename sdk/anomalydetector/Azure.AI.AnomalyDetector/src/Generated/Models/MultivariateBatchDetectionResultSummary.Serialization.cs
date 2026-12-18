@@ -165,7 +165,8 @@ namespace Azure.AI.AnomalyDetector
                     List<ErrorResult> array = new List<ErrorResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ErrorResult.DeserializeErrorResult(item, options));
+                        ErrorResult errorResult = options.ShouldReadThroughProxy<ErrorResult>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<ErrorResult>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : ErrorResult.DeserializeErrorResult(item, options);
+                        array.Add(errorResult);
                     }
                     errors = array;
                     continue;
@@ -179,14 +180,15 @@ namespace Azure.AI.AnomalyDetector
                     List<VariableState> array = new List<VariableState>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VariableState.DeserializeVariableState(item, options));
+                        VariableState variableState = options.ShouldReadThroughProxy<VariableState>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<VariableState>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : VariableState.DeserializeVariableState(item, options);
+                        array.Add(variableState);
                     }
                     variableStates = array;
                     continue;
                 }
                 if (prop.NameEquals("setupInfo"u8))
                 {
-                    setupInfo = MultivariateBatchDetectionOptions.DeserializeMultivariateBatchDetectionOptions(prop.Value, options);
+                    setupInfo = options.ShouldReadThroughProxy<MultivariateBatchDetectionOptions>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<MultivariateBatchDetectionOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : MultivariateBatchDetectionOptions.DeserializeMultivariateBatchDetectionOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

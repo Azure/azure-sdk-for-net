@@ -144,7 +144,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MessageDeltaContent> array = new List<MessageDeltaContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageDeltaContent.DeserializeMessageDeltaContent(item, options));
+                        MessageDeltaContent messageDeltaContent = options.ShouldReadThroughProxy<MessageDeltaContent>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageDeltaContent>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageDeltaContent.DeserializeMessageDeltaContent(item, options);
+                        array.Add(messageDeltaContent);
                     }
                     content = array;
                     continue;

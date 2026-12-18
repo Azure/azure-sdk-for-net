@@ -167,7 +167,8 @@ namespace Azure.AI.AgentServer.Core.Storage
                     List<StateStoreItemKey> array = new List<StateStoreItemKey>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StateStoreItemKey.DeserializeStateStoreItemKey(item, options));
+                        StateStoreItemKey stateStoreItemKey = options.ShouldReadThroughProxy<StateStoreItemKey>(AzureAIAgentServerCoreContext.Default) ? ModelReaderWriter.Read<StateStoreItemKey>(item.GetUtf8Bytes(), options, AzureAIAgentServerCoreContext.Default) : StateStoreItemKey.DeserializeStateStoreItemKey(item, options);
+                        array.Add(stateStoreItemKey);
                     }
                     data = array;
                     continue;

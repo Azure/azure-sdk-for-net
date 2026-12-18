@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("function"u8))
                 {
-                    internalFunction = InternalFunctionDefinition.DeserializeInternalFunctionDefinition(prop.Value, options);
+                    internalFunction = options.ShouldReadThroughProxy<InternalFunctionDefinition>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalFunctionDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalFunctionDefinition.DeserializeInternalFunctionDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

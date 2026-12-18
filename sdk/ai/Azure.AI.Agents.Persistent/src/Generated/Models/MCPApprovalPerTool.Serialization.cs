@@ -136,7 +136,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    never = MCPToolList.DeserializeMCPToolList(prop.Value, options);
+                    never = options.ShouldReadThroughProxy<MCPToolList>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MCPToolList>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MCPToolList.DeserializeMCPToolList(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("always"u8))
@@ -145,7 +145,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    always = MCPToolList.DeserializeMCPToolList(prop.Value, options);
+                    always = options.ShouldReadThroughProxy<MCPToolList>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MCPToolList>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MCPToolList.DeserializeMCPToolList(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

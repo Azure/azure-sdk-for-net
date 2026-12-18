@@ -128,7 +128,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RunStepDetailsActivity> array = new List<RunStepDetailsActivity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepDetailsActivity.DeserializeRunStepDetailsActivity(item, options));
+                        RunStepDetailsActivity runStepDetailsActivity = options.ShouldReadThroughProxy<RunStepDetailsActivity>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDetailsActivity>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDetailsActivity.DeserializeRunStepDetailsActivity(item, options);
+                        array.Add(runStepDetailsActivity);
                     }
                     activities = array;
                     continue;

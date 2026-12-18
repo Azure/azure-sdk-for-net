@@ -135,7 +135,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RequiredToolCall> array = new List<RequiredToolCall>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RequiredToolCall.DeserializeRequiredToolCall(item, options));
+                        RequiredToolCall requiredToolCall = options.ShouldReadThroughProxy<RequiredToolCall>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RequiredToolCall>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RequiredToolCall.DeserializeRequiredToolCall(item, options);
+                        array.Add(requiredToolCall);
                     }
                     toolCalls = array;
                     continue;

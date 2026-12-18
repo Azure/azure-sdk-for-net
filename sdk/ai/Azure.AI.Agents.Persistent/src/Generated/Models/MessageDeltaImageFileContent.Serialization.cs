@@ -133,7 +133,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    imageFile = MessageDeltaImageFileContentObject.DeserializeMessageDeltaImageFileContentObject(prop.Value, options);
+                    imageFile = options.ShouldReadThroughProxy<MessageDeltaImageFileContentObject>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageDeltaImageFileContentObject>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageDeltaImageFileContentObject.DeserializeMessageDeltaImageFileContentObject(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

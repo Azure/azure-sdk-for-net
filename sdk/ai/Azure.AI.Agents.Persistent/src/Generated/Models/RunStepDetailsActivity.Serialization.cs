@@ -161,7 +161,8 @@ namespace Azure.AI.Agents.Persistent
                     Dictionary<string, ActivityFunctionDefinition> dictionary = new Dictionary<string, ActivityFunctionDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ActivityFunctionDefinition.DeserializeActivityFunctionDefinition(prop0.Value, options));
+                        ActivityFunctionDefinition activityFunctionDefinition = options.ShouldReadThroughProxy<ActivityFunctionDefinition>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ActivityFunctionDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ActivityFunctionDefinition.DeserializeActivityFunctionDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, activityFunctionDefinition);
                     }
                     tools = dictionary;
                     continue;

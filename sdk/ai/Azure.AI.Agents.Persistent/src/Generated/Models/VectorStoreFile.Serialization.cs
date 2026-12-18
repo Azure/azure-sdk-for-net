@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeVectorStoreFile(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="VectorStoreFile"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static VectorStoreFile FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<VectorStoreFile>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<VectorStoreFile>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeVectorStoreFile(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<VectorStoreFile>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -199,12 +211,12 @@ namespace Azure.AI.Agents.Persistent
                         lastError = null;
                         continue;
                     }
-                    lastError = VectorStoreFileError.DeserializeVectorStoreFileError(prop.Value, options);
+                    lastError = options.ShouldReadThroughProxy<VectorStoreFileError>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreFileError>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreFileError.DeserializeVectorStoreFileError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("chunking_strategy"u8))
                 {
-                    chunkingStrategy = VectorStoreChunkingStrategyResponse.DeserializeVectorStoreChunkingStrategyResponse(prop.Value, options);
+                    chunkingStrategy = options.ShouldReadThroughProxy<VectorStoreChunkingStrategyResponse>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreChunkingStrategyResponse>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreChunkingStrategyResponse.DeserializeVectorStoreChunkingStrategyResponse(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -151,7 +151,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    fileCitation = MessageDeltaTextFileCitationAnnotationObject.DeserializeMessageDeltaTextFileCitationAnnotationObject(prop.Value, options);
+                    fileCitation = options.ShouldReadThroughProxy<MessageDeltaTextFileCitationAnnotationObject>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageDeltaTextFileCitationAnnotationObject>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageDeltaTextFileCitationAnnotationObject.DeserializeMessageDeltaTextFileCitationAnnotationObject(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("text"u8))
