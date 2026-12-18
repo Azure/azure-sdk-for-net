@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ProviderHub
         {
             TryGetApiVersion(ResourceType, out string resourceTypeRegistrationApiVersion);
             _resourceTypeRegistrationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ProviderHub", ResourceType.Namespace, Diagnostics);
-            _resourceTypeRegistrationsRestClient = new ResourceTypeRegistrations(_resourceTypeRegistrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceTypeRegistrationApiVersion ?? "2025-10-01");
+            _resourceTypeRegistrationsRestClient = new ResourceTypeRegistrations(_resourceTypeRegistrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceTypeRegistrationApiVersion ?? "2026-10-01");
             ValidateResourceId(id);
         }
 
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -356,7 +356,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -402,40 +402,37 @@ namespace Azure.ResourceManager.ProviderHub
             }
         }
 
-        /// <summary> Gets a collection of NestedResourceTypeFirstSkus in the <see cref="ResourceTypeRegistrationResource"/>. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <returns> An object representing collection of NestedResourceTypeFirstSkus and their operations over a NestedResourceTypeFirstSkuResource. </returns>
-        public virtual NestedResourceTypeFirstSkuCollection GetNestedResourceTypeFirstSkus(string nestedResourceTypeFirst)
+        /// <summary> Gets a collection of NestedResourceTypeFirstRegistrations in the <see cref="ResourceTypeRegistrationResource"/>. </summary>
+        /// <returns> An object representing collection of NestedResourceTypeFirstRegistrations and their operations over a NestedResourceTypeFirstRegistrationResource. </returns>
+        public virtual NestedResourceTypeFirstRegistrationCollection GetNestedResourceTypeFirstRegistrations()
         {
-            return new NestedResourceTypeFirstSkuCollection(Client, Id, nestedResourceTypeFirst);
+            return GetCachedClient(client => new NestedResourceTypeFirstRegistrationCollection(client, Id));
         }
 
-        /// <summary> Gets the sku details for the given resource type and sku name. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="sku"> The SKU. </param>
+        /// <summary> Gets a nested resource type details in the given subscription and provider. </summary>
+        /// <param name="nestedResourceTypeFirst"> The first child resource type. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sku"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sku"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="nestedResourceTypeFirst"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="nestedResourceTypeFirst"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<NestedResourceTypeFirstSkuResource>> GetNestedResourceTypeFirstSkuAsync(string nestedResourceTypeFirst, string sku, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NestedResourceTypeFirstRegistrationResource>> GetNestedResourceTypeFirstRegistrationAsync(string nestedResourceTypeFirst, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sku, nameof(sku));
+            Argument.AssertNotNullOrEmpty(nestedResourceTypeFirst, nameof(nestedResourceTypeFirst));
 
-            return await GetNestedResourceTypeFirstSkus(nestedResourceTypeFirst).GetAsync(sku, cancellationToken).ConfigureAwait(false);
+            return await GetNestedResourceTypeFirstRegistrations().GetAsync(nestedResourceTypeFirst, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets the sku details for the given resource type and sku name. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="sku"> The SKU. </param>
+        /// <summary> Gets a nested resource type details in the given subscription and provider. </summary>
+        /// <param name="nestedResourceTypeFirst"> The first child resource type. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sku"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sku"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="nestedResourceTypeFirst"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="nestedResourceTypeFirst"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<NestedResourceTypeFirstSkuResource> GetNestedResourceTypeFirstSku(string nestedResourceTypeFirst, string sku, CancellationToken cancellationToken = default)
+        public virtual Response<NestedResourceTypeFirstRegistrationResource> GetNestedResourceTypeFirstRegistration(string nestedResourceTypeFirst, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sku, nameof(sku));
+            Argument.AssertNotNullOrEmpty(nestedResourceTypeFirst, nameof(nestedResourceTypeFirst));
 
-            return GetNestedResourceTypeFirstSkus(nestedResourceTypeFirst).Get(sku, cancellationToken);
+            return GetNestedResourceTypeFirstRegistrations().Get(nestedResourceTypeFirst, cancellationToken);
         }
 
         /// <summary> Gets a collection of ResourceTypeSkus in the <see cref="ResourceTypeRegistrationResource"/>. </summary>
@@ -471,85 +468,37 @@ namespace Azure.ResourceManager.ProviderHub
             return GetResourceTypeSkus().Get(sku, cancellationToken);
         }
 
-        /// <summary> Gets a collection of NestedResourceTypeSecondSkus in the <see cref="ResourceTypeRegistrationResource"/>. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <returns> An object representing collection of NestedResourceTypeSecondSkus and their operations over a NestedResourceTypeSecondSkuResource. </returns>
-        public virtual NestedResourceTypeSecondSkuCollection GetNestedResourceTypeSecondSkus(string nestedResourceTypeFirst, string nestedResourceTypeSecond)
+        /// <summary> Gets a collection of EndpointRegistrations in the <see cref="ResourceTypeRegistrationResource"/>. </summary>
+        /// <returns> An object representing collection of EndpointRegistrations and their operations over a EndpointRegistrationResource. </returns>
+        public virtual EndpointRegistrationCollection GetEndpointRegistrations()
         {
-            return new NestedResourceTypeSecondSkuCollection(Client, Id, nestedResourceTypeFirst, nestedResourceTypeSecond);
+            return GetCachedClient(client => new EndpointRegistrationCollection(client, Id));
         }
 
-        /// <summary> Gets the sku details for the given resource type and sku name. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <param name="sku"> The SKU. </param>
+        /// <summary> Gets an endpoint registration. </summary>
+        /// <param name="endpointName"> The endpoint registration name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sku"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sku"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="endpointName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="endpointName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<NestedResourceTypeSecondSkuResource>> GetNestedResourceTypeSecondSkuAsync(string nestedResourceTypeFirst, string nestedResourceTypeSecond, string sku, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EndpointRegistrationResource>> GetEndpointRegistrationAsync(string endpointName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sku, nameof(sku));
+            Argument.AssertNotNullOrEmpty(endpointName, nameof(endpointName));
 
-            return await GetNestedResourceTypeSecondSkus(nestedResourceTypeFirst, nestedResourceTypeSecond).GetAsync(sku, cancellationToken).ConfigureAwait(false);
+            return await GetEndpointRegistrations().GetAsync(endpointName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets the sku details for the given resource type and sku name. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <param name="sku"> The SKU. </param>
+        /// <summary> Gets an endpoint registration. </summary>
+        /// <param name="endpointName"> The endpoint registration name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sku"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sku"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="endpointName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="endpointName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<NestedResourceTypeSecondSkuResource> GetNestedResourceTypeSecondSku(string nestedResourceTypeFirst, string nestedResourceTypeSecond, string sku, CancellationToken cancellationToken = default)
+        public virtual Response<EndpointRegistrationResource> GetEndpointRegistration(string endpointName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(sku, nameof(sku));
+            Argument.AssertNotNullOrEmpty(endpointName, nameof(endpointName));
 
-            return GetNestedResourceTypeSecondSkus(nestedResourceTypeFirst, nestedResourceTypeSecond).Get(sku, cancellationToken);
-        }
-
-        /// <summary> Gets a collection of NestedResourceTypeThirdSkus in the <see cref="ResourceTypeRegistrationResource"/>. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <param name="nestedResourceTypeThird"> The nestedResourceTypeThird for the resource. </param>
-        /// <returns> An object representing collection of NestedResourceTypeThirdSkus and their operations over a NestedResourceTypeThirdSkuResource. </returns>
-        public virtual NestedResourceTypeThirdSkuCollection GetNestedResourceTypeThirdSkus(string nestedResourceTypeFirst, string nestedResourceTypeSecond, string nestedResourceTypeThird)
-        {
-            return new NestedResourceTypeThirdSkuCollection(Client, Id, nestedResourceTypeFirst, nestedResourceTypeSecond, nestedResourceTypeThird);
-        }
-
-        /// <summary> Gets the sku details for the given resource type and sku name. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <param name="nestedResourceTypeThird"> The nestedResourceTypeThird for the resource. </param>
-        /// <param name="sku"> The SKU. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sku"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sku"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<NestedResourceTypeThirdSkuResource>> GetNestedResourceTypeThirdSkuAsync(string nestedResourceTypeFirst, string nestedResourceTypeSecond, string nestedResourceTypeThird, string sku, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(sku, nameof(sku));
-
-            return await GetNestedResourceTypeThirdSkus(nestedResourceTypeFirst, nestedResourceTypeSecond, nestedResourceTypeThird).GetAsync(sku, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary> Gets the sku details for the given resource type and sku name. </summary>
-        /// <param name="nestedResourceTypeFirst"> The nestedResourceTypeFirst for the resource. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <param name="nestedResourceTypeThird"> The nestedResourceTypeThird for the resource. </param>
-        /// <param name="sku"> The SKU. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="sku"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="sku"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<NestedResourceTypeThirdSkuResource> GetNestedResourceTypeThirdSku(string nestedResourceTypeFirst, string nestedResourceTypeSecond, string nestedResourceTypeThird, string sku, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(sku, nameof(sku));
-
-            return GetNestedResourceTypeThirdSkus(nestedResourceTypeFirst, nestedResourceTypeSecond, nestedResourceTypeThird).Get(sku, cancellationToken);
+            return GetEndpointRegistrations().Get(endpointName, cancellationToken);
         }
     }
 }
