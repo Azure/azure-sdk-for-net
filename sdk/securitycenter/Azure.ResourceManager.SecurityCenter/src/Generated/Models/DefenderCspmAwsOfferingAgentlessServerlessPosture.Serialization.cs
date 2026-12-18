@@ -13,52 +13,52 @@ using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
-    /// <summary> Defender CSPM Permissions Management discovery configuration. </summary>
-    internal partial class DefenderCspmAwsOfferingCiemCiemDiscovery : IJsonModel<DefenderCspmAwsOfferingCiemCiemDiscovery>
+    /// <summary> The Microsoft Defender agentless serverless posture configuration. </summary>
+    public partial class DefenderCspmAwsOfferingAgentlessServerlessPosture : IJsonModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DefenderCspmAwsOfferingCiemCiemDiscovery PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual DefenderCspmAwsOfferingAgentlessServerlessPosture PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDefenderCspmAwsOfferingCiemCiemDiscovery(document.RootElement, options);
+                        return DeserializeDefenderCspmAwsOfferingAgentlessServerlessPosture(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemCiemDiscovery)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingAgentlessServerlessPosture)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerSecurityCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemCiemDiscovery)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingAgentlessServerlessPosture)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DefenderCspmAwsOfferingCiemCiemDiscovery IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DefenderCspmAwsOfferingAgentlessServerlessPosture IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DefenderCspmAwsOfferingCiemCiemDiscovery>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemCiemDiscovery)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingAgentlessServerlessPosture)} does not support writing '{format}' format.");
+            }
+            if (Optional.IsDefined(IsEnabled))
+            {
+                writer.WritePropertyName("enabled"u8);
+                writer.WriteBooleanValue(IsEnabled.Value);
             }
             if (Optional.IsDefined(CloudRoleArn))
             {
@@ -98,33 +103,43 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DefenderCspmAwsOfferingCiemCiemDiscovery IJsonModel<DefenderCspmAwsOfferingCiemCiemDiscovery>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DefenderCspmAwsOfferingAgentlessServerlessPosture IJsonModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DefenderCspmAwsOfferingCiemCiemDiscovery JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual DefenderCspmAwsOfferingAgentlessServerlessPosture JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemCiemDiscovery>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingAgentlessServerlessPosture>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemCiemDiscovery)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingAgentlessServerlessPosture)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDefenderCspmAwsOfferingCiemCiemDiscovery(document.RootElement, options);
+            return DeserializeDefenderCspmAwsOfferingAgentlessServerlessPosture(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static DefenderCspmAwsOfferingCiemCiemDiscovery DeserializeDefenderCspmAwsOfferingCiemCiemDiscovery(JsonElement element, ModelReaderWriterOptions options)
+        internal static DefenderCspmAwsOfferingAgentlessServerlessPosture DeserializeDefenderCspmAwsOfferingAgentlessServerlessPosture(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
+            bool? isEnabled = default;
             string cloudRoleArn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("enabled"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    isEnabled = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (prop.NameEquals("cloudRoleArn"u8))
                 {
                     cloudRoleArn = prop.Value.GetString();
@@ -135,7 +150,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DefenderCspmAwsOfferingCiemCiemDiscovery(cloudRoleArn, additionalBinaryDataProperties);
+            return new DefenderCspmAwsOfferingAgentlessServerlessPosture(isEnabled, cloudRoleArn, additionalBinaryDataProperties);
         }
     }
 }

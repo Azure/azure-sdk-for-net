@@ -9,64 +9,56 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure;
 using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
-    /// <summary> Describes the state of a malware scan operation. </summary>
-    public partial class MalwareScan : IJsonModel<MalwareScan>
+    /// <summary> The AWS log collection OIDC (open id connect) connection configuration. </summary>
+    internal partial class DefenderCspmAwsOfferingCiemLogCollectionOidc : IJsonModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual MalwareScan PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual DefenderCspmAwsOfferingCiemLogCollectionOidc PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MalwareScan>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMalwareScan(document.RootElement, options);
+                        return DeserializeDefenderCspmAwsOfferingCiemLogCollectionOidc(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(MalwareScan)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemLogCollectionOidc)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MalwareScan>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerSecurityCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(MalwareScan)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemLogCollectionOidc)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MalwareScan>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MalwareScan IPersistableModel<MalwareScan>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DefenderCspmAwsOfferingCiemLogCollectionOidc IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<MalwareScan>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MalwareScan"/> from. </param>
-        internal static MalwareScan FromResponse(Response response)
-        {
-            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeMalwareScan(document.RootElement, ModelSerializationExtensions.WireOptions);
-        }
+        string IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<MalwareScan>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -77,15 +69,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MalwareScan>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MalwareScan)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemLogCollectionOidc)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Properties))
+            if (Optional.IsDefined(CloudRoleArn))
             {
-                writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WritePropertyName("cloudRoleArn"u8);
+                writer.WriteStringValue(CloudRoleArn);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -106,40 +98,36 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MalwareScan IJsonModel<MalwareScan>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DefenderCspmAwsOfferingCiemLogCollectionOidc IJsonModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual MalwareScan JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual DefenderCspmAwsOfferingCiemLogCollectionOidc JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MalwareScan>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<DefenderCspmAwsOfferingCiemLogCollectionOidc>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MalwareScan)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(DefenderCspmAwsOfferingCiemLogCollectionOidc)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMalwareScan(document.RootElement, options);
+            return DeserializeDefenderCspmAwsOfferingCiemLogCollectionOidc(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static MalwareScan DeserializeMalwareScan(JsonElement element, ModelReaderWriterOptions options)
+        internal static DefenderCspmAwsOfferingCiemLogCollectionOidc DeserializeDefenderCspmAwsOfferingCiemLogCollectionOidc(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            MalwareScanProperties properties = default;
+            string cloudRoleArn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("properties"u8))
+                if (prop.NameEquals("cloudRoleArn"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    properties = MalwareScanProperties.DeserializeMalwareScanProperties(prop.Value, options);
+                    cloudRoleArn = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -147,7 +135,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MalwareScan(properties, additionalBinaryDataProperties);
+            return new DefenderCspmAwsOfferingCiemLogCollectionOidc(cloudRoleArn, additionalBinaryDataProperties);
         }
     }
 }

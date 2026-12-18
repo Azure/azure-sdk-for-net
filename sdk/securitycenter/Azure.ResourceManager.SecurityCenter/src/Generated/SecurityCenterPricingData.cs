@@ -31,14 +31,14 @@ namespace Azure.ResourceManager.SecurityCenter
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Pricing data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecurityCenterPricingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PricingProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SecurityCenterPricingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecurityCenterPricingConfiguration properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Pricing data. </summary>
-        internal PricingProperties Properties { get; set; }
+        internal SecurityCenterPricingConfiguration Properties { get; set; }
 
         /// <summary> Indicates whether the Defender plan is enabled on the selected scope. Microsoft Defender for Cloud is provided in two pricing tiers: free and standard. The standard tier offers advanced security capabilities, while the free tier offers basic security features. </summary>
         public SecurityCenterPricingTier? PricingTier
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.SecurityCenter
                 {
                     if (Properties is null)
                     {
-                        Properties = new PricingProperties();
+                        Properties = new SecurityCenterPricingConfiguration();
                     }
                     Properties.PricingTier = value.Value;
                 }
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 if (Properties is null)
                 {
-                    Properties = new PricingProperties();
+                    Properties = new SecurityCenterPricingConfiguration();
                 }
                 Properties.SubPlan = value;
             }
@@ -106,7 +106,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 if (Properties is null)
                 {
-                    Properties = new PricingProperties();
+                    Properties = new SecurityCenterPricingConfiguration();
                 }
                 Properties.Enforce = value;
             }
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 if (Properties is null)
                 {
-                    Properties = new PricingProperties();
+                    Properties = new SecurityCenterPricingConfiguration();
                 }
                 return Properties.Extensions;
             }
@@ -168,9 +168,44 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 if (Properties is null)
                 {
-                    Properties = new PricingProperties();
+                    Properties = new SecurityCenterPricingConfiguration();
                 }
                 return Properties.ReplacedBy;
+            }
+        }
+
+        /// <summary> Resource ID of the security operator associated with the pricing configuration. </summary>
+        public ResourceIdentifier SecurityOperatorResourceId
+        {
+            get
+            {
+                return Properties is null ? default : Properties.SecurityOperatorResourceId;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new SecurityCenterPricingConfiguration();
+                }
+                Properties.SecurityOperatorResourceId = value;
+            }
+        }
+
+        /// <summary> Indicates the origin of the most recent configuration change. </summary>
+        public SecurityCenterPricingChangeOrigin? OriginatedFrom
+        {
+            get
+            {
+                return Properties is null ? default : Properties.OriginatedFrom;
+            }
+        }
+
+        /// <summary> Indicates who exclusively manages the pricing configuration. </summary>
+        public string ManagedBy
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ManagedBy;
             }
         }
     }
