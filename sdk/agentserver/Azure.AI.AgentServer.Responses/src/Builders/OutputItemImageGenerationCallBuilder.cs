@@ -19,22 +19,22 @@ namespace Azure.AI.AgentServer.Responses;
 /// </para>
 /// </summary>
 [Experimental("OPENAI001")]
-public class OutputItemImageGenCallBuilder : OutputItemBuilder<OutputItemImageGenToolCall>
+public class OutputItemImageGenerationCallBuilder : OutputItemBuilder<OutputItemImageGenToolCall>
 {
-    private long _partialImageIndex;
+    private int _partialImageIndex;
 
     /// <summary>
-    /// Initializes a new instance of <see cref="OutputItemImageGenCallBuilder"/>.
+    /// Initializes a new instance of <see cref="OutputItemImageGenerationCallBuilder"/>.
     /// </summary>
-    internal OutputItemImageGenCallBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemImageGenerationCallBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of <see cref="OutputItemImageGenCallBuilder"/> for mocking.
+    /// Initializes a new instance of <see cref="OutputItemImageGenerationCallBuilder"/> for mocking.
     /// </summary>
-    protected OutputItemImageGenCallBuilder()
+    protected OutputItemImageGenerationCallBuilder()
         : base()
     {
     }
@@ -60,7 +60,7 @@ public class OutputItemImageGenCallBuilder : OutputItemBuilder<OutputItemImageGe
     /// <returns>A <see cref="ResponseImageGenCallInProgressEvent"/>.</returns>
     public virtual ResponseImageGenCallInProgressEvent EmitInProgress()
     {
-        return new ResponseImageGenCallInProgressEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseImageGenCallInProgressEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -69,22 +69,22 @@ public class OutputItemImageGenCallBuilder : OutputItemBuilder<OutputItemImageGe
     /// <returns>A <see cref="ResponseImageGenCallGeneratingEvent"/>.</returns>
     public virtual ResponseImageGenCallGeneratingEvent EmitGenerating()
     {
-        return new ResponseImageGenCallGeneratingEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseImageGenCallGeneratingEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
     /// Produces a <c>response.image_gen_call.partial_image</c> event with the given image data.
     /// Partial images allow clients to display progressive rendering while the image is being generated.
     /// </summary>
-    /// <param name="partialImageB64">
+    /// <param name="partialImageBase64">
     /// Base64-encoded partial image data. For example:
     /// <c>Convert.ToBase64String(partialPngBytes)</c>.
     /// </param>
     /// <returns>A <see cref="ResponseImageGenCallPartialImageEvent"/> with the partial image.</returns>
-    public virtual ResponseImageGenCallPartialImageEvent EmitPartialImage(string partialImageB64)
+    public virtual ResponseImageGenCallPartialImageEvent EmitPartialImage(string partialImageBase64)
     {
         var index = _partialImageIndex++;
-        return new ResponseImageGenCallPartialImageEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId, PartialImageIndex = (int)(index), PartialImageBytes = BinaryData.FromBytes(Convert.FromBase64String(partialImageB64)) };
+        return new ResponseImageGenCallPartialImageEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId, PartialImageIndex = index, PartialImageBytes = BinaryData.FromBytes(Convert.FromBase64String(partialImageBase64)) };
     }
 
     /// <summary>
@@ -93,7 +93,7 @@ public class OutputItemImageGenCallBuilder : OutputItemBuilder<OutputItemImageGe
     /// <returns>A <see cref="ResponseImageGenCallCompletedEvent"/>.</returns>
     public virtual ResponseImageGenCallCompletedEvent EmitCompleted()
     {
-        return new ResponseImageGenCallCompletedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseImageGenCallCompletedEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>

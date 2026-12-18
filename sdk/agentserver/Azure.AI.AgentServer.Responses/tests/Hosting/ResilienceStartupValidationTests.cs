@@ -16,7 +16,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Hosting;
 
 /// <summary>
 /// T006 — Fail-loud startup validation for resilient background composition.
-/// When <see cref="ResponsesServerOptions.ResilientBackground"/> is enabled, the server must
+/// When <see cref="ResponsesServerOptions.IsResilientBackgroundEnabled"/> is enabled, the server must
 /// refuse to start unless a durable (restart-surviving) <see cref="ResponsesProvider"/> is
 /// composed, rather than silently downgrading to weaker durability.
 /// </summary>
@@ -51,14 +51,14 @@ public sealed class ResilienceStartupValidationTests
             {
                 services.AddSingleton<ResponseHandler>(new TestHandler());
                 // Force the in-memory provider to win precedence, then enable resilience.
-                services.AddResponsesServer(o => o.ResilientBackground = true);
+                services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = true);
                 services.AddSingleton<ResponsesProvider>(sp =>
                     sp.GetRequiredService<Azure.AI.AgentServer.Responses.Internal.InMemoryResponsesProvider>());
             });
             host.Start();
         });
 
-        XAssert.Contains("ResilientBackground", ex.Message);
+        XAssert.Contains("IsResilientBackgroundEnabled", ex.Message);
         XAssert.Contains("in-memory", ex.Message);
     }
 
@@ -68,10 +68,10 @@ public sealed class ResilienceStartupValidationTests
         using var host = BuildHost(services =>
         {
             services.AddSingleton<ResponseHandler>(new TestHandler());
-            services.AddResponsesServer(o => o.ResilientBackground = true);
+            services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = true);
         });
 
-        // Default local + ResilientBackground selects the durable file-backed provider → OK.
+        // Default local + IsResilientBackgroundEnabled selects the durable file-backed provider → OK.
         host.Start();
     }
 
@@ -81,7 +81,7 @@ public sealed class ResilienceStartupValidationTests
         using var host = BuildHost(services =>
         {
             services.AddSingleton<ResponseHandler>(new TestHandler());
-            services.AddResponsesServer(o => o.ResilientBackground = false);
+            services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = false);
         });
 
         // Non-resilient explicitly allows in-memory → no fail-loud.
@@ -95,7 +95,7 @@ public sealed class ResilienceStartupValidationTests
         {
             services.AddSingleton<ResponseHandler>(new TestHandler());
             services.AddSingleton<ResponsesProvider>(new DurableStubProvider());
-            services.AddResponsesServer(o => o.ResilientBackground = true);
+            services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = true);
         });
 
         // A consumer-supplied durable provider satisfies the resilient composition requirement.
@@ -105,13 +105,13 @@ public sealed class ResilienceStartupValidationTests
     [Test]
     public void ResilientOptions_Enabled_Via_Separate_Configure_Path_ComposesTaskSubsystem()
     {
-        // ResilientBackground enables Core tasks during options post-configuration, so a separate
+        // IsResilientBackgroundEnabled enables Core tasks during options post-configuration, so a separate
         // Configure call must compose the same runtime as AddResponsesServer(configure).
         using var host = BuildHost(services =>
         {
             services.AddSingleton<ResponseHandler>(new TestHandler());
             services.AddResponsesServer();
-            services.Configure<ResponsesServerOptions>(o => o.ResilientBackground = true);
+            services.Configure<ResponsesServerOptions>(o => o.IsResilientBackgroundEnabled = true);
         });
 
         host.Start();
@@ -128,7 +128,7 @@ public sealed class ResilienceStartupValidationTests
 
     private sealed class DurableStubProvider : ResponsesProvider
     {
-        public override Task CreateResponseAsync(CreateResponsePersistRequest request, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public override Task<ResponseObject> GetResponseAsync(string responseId, PlatformContext context, CancellationToken cancellationToken = default) => throw new ResourceNotFoundException(responseId);
         public override Task UpdateResponseAsync(ResponseObject response, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public override Task DeleteResponseAsync(string responseId, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;

@@ -20,8 +20,8 @@ public class ResponseEventStream
 {
     private readonly ResponseContext _context;
     private readonly ResponseObject _response;
-    private long _sequenceNumber;
-    private long _outputIndex;
+    private int _sequenceNumber;
+    private int _outputIndex;
 
     /// <summary>
     /// Creates a new event stream that builds its own <see cref="Response"/> from the request.
@@ -119,7 +119,7 @@ public class ResponseEventStream
     public virtual ResponseQueuedEvent EmitQueued()
     {
         _response.Status = ResponseStatus.Queued;
-        return new ResponseQueuedEvent { SequenceNumber = (int)(NextSequenceNumber()), Response = _response };
+        return new ResponseQueuedEvent { SequenceNumber = NextSequenceNumber(), Response = _response };
     }
 
     /// <summary>
@@ -136,7 +136,7 @@ public class ResponseEventStream
     public virtual ResponseCreatedEvent EmitCreated(ResponseStatus status = ResponseStatus.InProgress)
     {
         _response.Status = status;
-        return new ResponseCreatedEvent { SequenceNumber = (int)(NextSequenceNumber()), Response = _response };
+        return new ResponseCreatedEvent { SequenceNumber = NextSequenceNumber(), Response = _response };
     }
 
     /// <summary>
@@ -147,7 +147,7 @@ public class ResponseEventStream
     public virtual ResponseInProgressEvent EmitInProgress()
     {
         _response.Status = ResponseStatus.InProgress;
-        return new ResponseInProgressEvent { SequenceNumber = (int)(NextSequenceNumber()), Response = _response };
+        return new ResponseInProgressEvent { SequenceNumber = NextSequenceNumber(), Response = _response };
     }
 
     /// <summary>
@@ -158,7 +158,7 @@ public class ResponseEventStream
     /// <c>yield return stream.CreateCheckpointEvent();</c>. The <c>yield</c> is
     /// <b>backpressured</b> — control does not return to the handler until the persist completes.
     /// The checkpoint is a <b>no-op</b> unless the response is a resilient background response
-    /// (<c>ResilientBackground=true</c> + <c>store=true</c> + <c>background=true</c>). On recovery,
+    /// (<c>IsResilientBackgroundEnabled=true</c> + <c>store=true</c> + <c>background=true</c>). On recovery,
     /// <see cref="ResponseContext.PersistedResponse"/> is hydrated from the last successful
     /// checkpoint, so an idempotent handler resumes from its last phase rather than restarting.
     /// </para>
@@ -177,7 +177,7 @@ public class ResponseEventStream
     public virtual ResponseCompletedEvent EmitCompleted(ResponseUsage? usage = null)
     {
         _response.SetCompleted(usage);
-        return new ResponseCompletedEvent { SequenceNumber = (int)(NextSequenceNumber()), Response = _response };
+        return new ResponseCompletedEvent { SequenceNumber = NextSequenceNumber(), Response = _response };
     }
 
     /// <summary>
@@ -195,7 +195,7 @@ public class ResponseEventStream
         ResponseUsage? usage = null)
     {
         _response.SetFailed(code, message, usage);
-        return new ResponseFailedEvent { SequenceNumber = (int)(NextSequenceNumber()), Response = _response };
+        return new ResponseFailedEvent { SequenceNumber = NextSequenceNumber(), Response = _response };
     }
 
     /// <summary>
@@ -224,7 +224,7 @@ public class ResponseEventStream
         ResponseUsage? usage = null)
     {
         _response.SetIncomplete(reason, usage);
-        return new ResponseIncompleteEvent { SequenceNumber = (int)(NextSequenceNumber()), Response = _response };
+        return new ResponseIncompleteEvent { SequenceNumber = NextSequenceNumber(), Response = _response };
     }
 
     // ── Output Item Accumulation ──────────────────────────────
@@ -235,7 +235,7 @@ public class ResponseEventStream
     /// </summary>
     /// <param name="item">The completed output item.</param>
     /// <param name="outputIndex">The zero-based output index for this item.</param>
-    internal void TrackCompletedOutputItem(OutputItem item, long outputIndex)
+    internal void TrackCompletedOutputItem(OutputItem item, int outputIndex)
     {
         _response.OutputItems.SetOutputItemAtIndex((int)outputIndex, item);
     }
@@ -320,12 +320,12 @@ public class ResponseEventStream
     /// Creates an image generation call output item scope with the next output index
     /// and an auto-generated item ID.
     /// </summary>
-    /// <returns>A new <see cref="OutputItemImageGenCallBuilder"/> for the image generation call output item.</returns>
-    public virtual OutputItemImageGenCallBuilder AddOutputItemImageGenCall()
+    /// <returns>A new <see cref="OutputItemImageGenerationCallBuilder"/> for the image generation call output item.</returns>
+    public virtual OutputItemImageGenerationCallBuilder AddOutputItemImageGenerationCall()
     {
         var outputIndex = _outputIndex++;
-        var itemId = IdGenerator.NewImageGenCallItemId(_context.ResponseId);
-        return new OutputItemImageGenCallBuilder(this, outputIndex, itemId);
+        var itemId = IdGenerator.NewImageGenerationCallItemId(_context.ResponseId);
+        return new OutputItemImageGenerationCallBuilder(this, outputIndex, itemId);
     }
 
     /// <summary>
@@ -502,9 +502,9 @@ public class ResponseEventStream
     /// </summary>
     /// <param name="text">The complete message text.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → text content convenience → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemMessage(string text)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemMessage(string text)
     {
-        return OutputItemMessage(text, Array.Empty<Annotation>());
+        return EmitOutputItemMessage(text, Array.Empty<Annotation>());
     }
 
     /// <summary>
@@ -514,12 +514,12 @@ public class ResponseEventStream
     /// <param name="text">The complete message text.</param>
     /// <param name="annotations">The annotations to attach to the text content part.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → text content convenience (with annotations) → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemMessage(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemMessage(
         string text, IEnumerable<Annotation> annotations)
     {
         var builder = AddOutputItemMessage();
         yield return builder.EmitAdded();
-        foreach (var evt in builder.TextContent(text, annotations))
+        foreach (var evt in builder.EmitTextContent(text, annotations))
         {
             yield return evt;
         }
@@ -533,13 +533,13 @@ public class ResponseEventStream
     /// <param name="chunks">An async enumerable of text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>output_item.added</c> → text content convenience → <c>output_item.done</c>.</returns>
-    public async IAsyncEnumerable<ResponseStreamEvent> OutputItemMessage(
+    public async IAsyncEnumerable<ResponseStreamEvent> EmitOutputItemMessage(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var builder = AddOutputItemMessage();
         yield return builder.EmitAdded();
-        await foreach (var evt in builder.TextContent(chunks, cancellationToken).ConfigureAwait(false))
+        await foreach (var evt in builder.EmitTextContent(chunks, cancellationToken).ConfigureAwait(false))
         {
             yield return evt;
         }
@@ -554,11 +554,11 @@ public class ResponseEventStream
     /// <param name="callId">The call ID.</param>
     /// <param name="arguments">The complete arguments JSON string.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → arguments convenience → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemFunctionCall(string name, string callId, string arguments)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemFunctionCall(string name, string callId, string arguments)
     {
         var builder = AddOutputItemFunctionCall(name, callId);
         yield return builder.EmitAdded();
-        foreach (var evt in builder.Arguments(arguments))
+        foreach (var evt in builder.EmitArguments(arguments))
         {
             yield return evt;
         }
@@ -574,7 +574,7 @@ public class ResponseEventStream
     /// <param name="chunks">An async enumerable of argument chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>output_item.added</c> → arguments convenience → <c>output_item.done</c>.</returns>
-    public async IAsyncEnumerable<ResponseStreamEvent> OutputItemFunctionCall(
+    public async IAsyncEnumerable<ResponseStreamEvent> EmitOutputItemFunctionCall(
         string name,
         string callId,
         IAsyncEnumerable<string> chunks,
@@ -582,7 +582,7 @@ public class ResponseEventStream
     {
         var builder = AddOutputItemFunctionCall(name, callId);
         yield return builder.EmitAdded();
-        await foreach (var evt in builder.Arguments(chunks, cancellationToken).ConfigureAwait(false))
+        await foreach (var evt in builder.EmitArguments(chunks, cancellationToken).ConfigureAwait(false))
         {
             yield return evt;
         }
@@ -601,7 +601,7 @@ public class ResponseEventStream
     /// as an array. A value that is not valid JSON is sent as text.
     /// </param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemFunctionCallOutput(string callId, BinaryData output)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemFunctionCallOutput(string callId, BinaryData output)
     {
         var itemId = IdGenerator.NewFunctionCallOutputItemId(_context.ResponseId);
         var builder = AddOutputItem<OutputItemFunctionToolCallOutput>(itemId);
@@ -622,11 +622,11 @@ public class ResponseEventStream
     /// </summary>
     /// <param name="summaryText">The complete summary text.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → summary part convenience → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemReasoningItem(string summaryText)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemReasoningItem(string summaryText)
     {
         var builder = AddOutputItemReasoningItem();
         yield return builder.EmitAdded();
-        foreach (var evt in builder.SummaryPart(summaryText))
+        foreach (var evt in builder.EmitSummaryPart(summaryText))
         {
             yield return evt;
         }
@@ -640,13 +640,13 @@ public class ResponseEventStream
     /// <param name="chunks">An async enumerable of summary text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>output_item.added</c> → summary part convenience → <c>output_item.done</c>.</returns>
-    public async IAsyncEnumerable<ResponseStreamEvent> OutputItemReasoningItem(
+    public async IAsyncEnumerable<ResponseStreamEvent> EmitOutputItemReasoningItem(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var builder = AddOutputItemReasoningItem();
         yield return builder.EmitAdded();
-        await foreach (var evt in builder.SummaryPart(chunks, cancellationToken).ConfigureAwait(false))
+        await foreach (var evt in builder.EmitSummaryPart(chunks, cancellationToken).ConfigureAwait(false))
         {
             yield return evt;
         }
@@ -667,13 +667,13 @@ public class ResponseEventStream
     /// </returns>
     /// <remarks>
     /// For streaming partial images (progressive rendering), use
-    /// <see cref="AddOutputItemImageGenCall"/> to get a builder and call
-    /// <see cref="OutputItemImageGenCallBuilder.EmitPartialImage"/> between
+    /// <see cref="AddOutputItemImageGenerationCall"/> to get a builder and call
+    /// <see cref="OutputItemImageGenerationCallBuilder.EmitPartialImage"/> between
     /// <c>EmitGenerating()</c> and <c>EmitCompleted()</c>.
     /// </remarks>
-    public IEnumerable<ResponseStreamEvent> OutputItemImageGenCall(string resultBase64)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemImageGenerationCall(string resultBase64)
     {
-        var builder = AddOutputItemImageGenCall();
+        var builder = AddOutputItemImageGenerationCall();
         yield return builder.EmitAdded();
         yield return builder.EmitInProgress();
         yield return builder.EmitGenerating();
@@ -697,7 +697,7 @@ public class ResponseEventStream
     /// </para>
     /// </param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemStructuredOutputs(BinaryData output)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemStructuredOutputs(BinaryData output)
     {
         var builder = AddOutputItemStructuredOutputs();
 #pragma warning disable AAIP002 // AgentStructuredOutputsResponseItem is still tagged experimental upstream in Azure.AI.Extensions.OpenAI.
@@ -717,7 +717,7 @@ public class ResponseEventStream
     /// <param name="pendingSafetyChecks">The safety checks that must pass before execution.</param>
     /// <param name="status">The status of the computer tool call.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemComputerCall(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemComputerCall(
         string callId,
         ComputerAction action,
         IEnumerable<ComputerCallSafetyCheck> pendingSafetyChecks,
@@ -741,7 +741,7 @@ public class ResponseEventStream
     /// <param name="callId">The call ID of the computer tool call this output is for.</param>
     /// <param name="output">The screenshot image output from the computer tool.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemComputerCallOutput(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemComputerCallOutput(
         string callId,
         ComputerCallOutput output)
     {
@@ -760,7 +760,7 @@ public class ResponseEventStream
     /// <param name="status">The status of the apply-patch call.</param>
     /// <param name="operation">The file operation to apply.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemApplyPatchCall(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemApplyPatchCall(
         string callId,
         ApplyPatchCallStatus status,
         ApplyPatchOperation operation)
@@ -783,7 +783,7 @@ public class ResponseEventStream
     /// <param name="callId">The call ID of the apply-patch call this output is for.</param>
     /// <param name="status">The output status.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemApplyPatchCallOutput(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemApplyPatchCallOutput(
         string callId,
         ApplyPatchCallOutputStatus status)
     {
@@ -801,7 +801,7 @@ public class ResponseEventStream
     /// <param name="callId">The call ID of the custom tool call this output is for.</param>
     /// <param name="output">The output data from the custom tool call.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemCustomToolCallOutput(string callId, BinaryData output)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemCustomToolCallOutput(string callId, BinaryData output)
     {
         var builder = AddOutputItemCustomToolCallOutput();
         var item = new global::OpenAI.Responses.CustomToolCallOutputItem(callId, Array.Empty<global::OpenAI.Responses.ResponseContentPart>())
@@ -825,7 +825,7 @@ public class ResponseEventStream
     /// <param name="name">The name of the tool requiring approval.</param>
     /// <param name="arguments">The arguments JSON for the tool call.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemMcpApprovalRequest(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemMcpApprovalRequest(
         string serverLabel,
         string name,
         string arguments)
@@ -842,14 +842,14 @@ public class ResponseEventStream
     /// <c>output_item.done</c>.
     /// </summary>
     /// <param name="approvalRequestId">The ID of the approval request being responded to.</param>
-    /// <param name="approve">Whether the MCP tool call is approved.</param>
+    /// <param name="approved">Whether the MCP tool call is approved.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> OutputItemMcpApprovalResponse(
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemMcpApprovalResponse(
         string approvalRequestId,
-        bool approve)
+        bool approved)
     {
         var builder = AddOutputItemMcpApprovalResponse();
-        var item = new OutputItemMcpApprovalResponseResource(approvalRequestId, approve) { Id = builder.ItemId };
+        var item = new OutputItemMcpApprovalResponseResource(approvalRequestId, approved) { Id = builder.ItemId };
         yield return builder.EmitAdded(item);
         yield return builder.EmitDone(item);
     }
@@ -861,7 +861,7 @@ public class ResponseEventStream
     /// Uses post-increment semantics: returns the current value and then increments.
     /// </summary>
     /// <returns>The next sequence number.</returns>
-    public virtual long NextSequenceNumber() => _sequenceNumber++;
+    public virtual int NextSequenceNumber() => _sequenceNumber++;
 
     /// <summary>
     /// Gets the framework-reserved metadata map that is persisted with the response for recovery and

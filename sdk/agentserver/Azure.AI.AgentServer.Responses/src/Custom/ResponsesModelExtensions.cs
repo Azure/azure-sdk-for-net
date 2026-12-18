@@ -33,7 +33,7 @@ namespace Azure.AI.AgentServer.Responses;
 /// </para>
 /// </remarks>
 [Experimental("OPENAI001")]
-public static class ResponseItemAttributionExtensions
+public static class ResponsesModelExtensions
 {
     private static readonly ReadOnlyMemory<byte> ResponseIdPath = "$.response_id"u8.ToArray();
     private static readonly ReadOnlyMemory<byte> AgentReferencePath = "$.agent_reference"u8.ToArray();
@@ -85,8 +85,10 @@ public static class ResponseItemAttributionExtensions
             set => SetOrClear(ref response.Patch, AgentSessionIdPath.Span, value);
         }
 
+        // Internal: Azure.AI.Extensions.OpenAI exposes the read-only ResponseResult.Agent for the
+        // same field. Make public only once the setter moves to Extensions (see class remarks).
         /// <summary> Gets or sets the agent that produced the response. </summary>
-        public AgentReference? AgentReference
+        internal AgentReference? AgentReference
         {
             get => GetJsonModel<AgentReference>(ref response.Patch, AgentReferencePath.Span);
             set => SetOrClear(ref response.Patch, AgentReferencePath.Span, value);
@@ -98,52 +100,22 @@ public static class ResponseItemAttributionExtensions
             get => GetUnixTime(ref response.Patch, CompletedAtPath.Span);
             set => SetOrClearUnixTime(ref response.Patch, CompletedAtPath.Span, value);
         }
-
-        /// <summary>
-        /// Gets the concatenated text of every output text part across all assistant messages
-        /// in <see cref="ResponseResult.OutputItems"/>, or <see langword="null"/> when the
-        /// response produced no text.
-        /// </summary>
-        public string? OutputText
-        {
-            get
-            {
-                System.Text.StringBuilder? builder = null;
-                foreach (ResponseItem item in response.OutputItems)
-                {
-                    if (item is not MessageResponseItem message)
-                    {
-                        continue;
-                    }
-
-                    foreach (ResponseContentPart part in message.Content)
-                    {
-                        if (part.Kind != ResponseContentPartKind.OutputText)
-                        {
-                            continue;
-                        }
-
-                        builder ??= new System.Text.StringBuilder();
-                        builder.Append(part.Text);
-                    }
-                }
-
-                return builder?.ToString();
-            }
-        }
     }
 
+    // Internal: Azure.AI.Extensions.OpenAI exposes CreateResponseOptions.SessionId and Agent for
+    // the same $.agent_session_id and $.agent_reference fields; public duplicates would give
+    // handlers two names for each.
     extension(CreateResponseOptions options)
     {
         /// <summary> Gets or sets the agent session to run the response in. </summary>
-        public string? AgentSessionId
+        internal string? AgentSessionId
         {
             get => GetString(ref options.Patch, AgentSessionIdPath.Span);
             set => SetOrClear(ref options.Patch, AgentSessionIdPath.Span, value);
         }
 
         /// <summary> Gets or sets the agent that should serve the response. </summary>
-        public AgentReference? AgentReference
+        internal AgentReference? AgentReference
         {
             get => GetJsonModel<AgentReference>(ref options.Patch, AgentReferencePath.Span);
             set => SetOrClear(ref options.Patch, AgentReferencePath.Span, value);
@@ -158,19 +130,36 @@ public static class ResponseItemAttributionExtensions
 
     extension(StreamingResponseUpdate update)
     {
-        /// <summary> Gets or sets the <c>item_id</c> carried by updates that do not model it directly. </summary>
+        /// <summary>
+        /// Gets or sets the <c>item_id</c> of the update. When the runtime type models
+        /// <c>ItemId</c>, this reads and assigns that property; otherwise it uses the JSON patch.
+        /// </summary>
         public string? ItemId
         {
-            get => GetString(ref update.Patch, ItemIdPath.Span);
-            set => SetOrClear(ref update.Patch, ItemIdPath.Span, value);
-        }
-
-        /// <summary> Gets or sets the <c>output_index</c> carried by updates that do not model it directly. </summary>
-        public int? OutputIndex
-        {
-            get => GetInt32(ref update.Patch, OutputIndexPath.Span);
+            get => TryGetTypedProperty(update, "ItemId", out var typed) ? (string?)typed : GetString(ref update.Patch, ItemIdPath.Span);
             set
             {
+                if (!TrySetTypedProperty(update, "ItemId", value))
+                {
+                    SetOrClear(ref update.Patch, ItemIdPath.Span, value);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the <c>output_index</c> of the update. When the runtime type models
+        /// <c>OutputIndex</c>, this reads and assigns that property; otherwise it uses the JSON patch.
+        /// </summary>
+        public int? OutputIndex
+        {
+            get => TryGetTypedProperty(update, "OutputIndex", out var typed) ? (int?)typed : GetInt32(ref update.Patch, OutputIndexPath.Span);
+            set
+            {
+                if (TrySetTypedProperty(update, "OutputIndex", value))
+                {
+                    return;
+                }
+
                 if (value is null)
                 {
                     update.Patch.Remove(OutputIndexPath.Span);
@@ -182,30 +171,51 @@ public static class ResponseItemAttributionExtensions
             }
         }
 
-        /// <summary> Gets or sets the <c>delta</c> carried by updates that do not model it directly. </summary>
+        /// <summary>
+        /// Gets or sets the <c>delta</c> of the update. When the runtime type models
+        /// <c>Delta</c>, this reads and assigns that property; otherwise it uses the JSON patch.
+        /// </summary>
         public string? Delta
         {
-            get => GetString(ref update.Patch, DeltaPath.Span);
-            set => SetOrClear(ref update.Patch, DeltaPath.Span, value);
+            get => TryGetTypedProperty(update, "Delta", out var typed) ? typed?.ToString() : GetString(ref update.Patch, DeltaPath.Span);
+            set
+            {
+                if (!TrySetTypedProperty(update, "Delta", value))
+                {
+                    SetOrClear(ref update.Patch, DeltaPath.Span, value);
+                }
+            }
         }
 
-        /// <summary> Gets or sets the <c>input</c> carried by updates that do not model it directly. </summary>
+        /// <summary>
+        /// Gets or sets the <c>input</c> of the update. When the runtime type models
+        /// <c>Input</c>, this reads and assigns that property; otherwise it uses the JSON patch.
+        /// </summary>
         public string? Input
         {
-            get => GetString(ref update.Patch, InputPath.Span);
-            set => SetOrClear(ref update.Patch, InputPath.Span, value);
+            get => TryGetTypedProperty(update, "Input", out var typed) ? (string?)typed : GetString(ref update.Patch, InputPath.Span);
+            set
+            {
+                if (!TrySetTypedProperty(update, "Input", value))
+                {
+                    SetOrClear(ref update.Patch, InputPath.Span, value);
+                }
+            }
         }
     }
 
     extension(McpToolCallItem mcpCall)
     {
-        /// <summary> Gets or sets the call status, which OpenAI does not model on this item. </summary>
+        /// <summary>
+        /// Gets or sets the call status, which OpenAI does not model on this item. Returns
+        /// <see langword="null"/> when the status is absent or is a value this version does not recognize.
+        /// </summary>
         public Models.McpToolCallStatus? Status
         {
             get
             {
                 var raw = GetString(ref mcpCall.Patch, StatusPath.Span);
-                return raw is null ? null : Models.McpToolCallStatusExtensions.ToMcpToolCallStatus(raw);
+                return raw is not null && Models.McpToolCallStatusExtensions.TryParse(raw, out var status) ? status : null;
             }
 
             set => SetOrClear(ref mcpCall.Patch, StatusPath.Span, value is null ? null : Models.McpToolCallStatusExtensions.ToSerialString(value.Value));
@@ -295,6 +305,50 @@ public static class ResponseItemAttributionExtensions
         /// or <see langword="null"/> otherwise.
         /// </summary>
         public string? Text => (part as ReasoningSummaryTextPart)?.Text;
+    }
+
+    // Most OpenAI update types model item_id, output_index, delta or input as typed properties. Writing
+    // only the patch would change the wire but leave the typed property stale (and the patch still
+    // reflects the original JSON), so read and assign the typed property when the runtime type has one.
+    private static bool TryGetTypedProperty(StreamingResponseUpdate update, string name, out object? value)
+    {
+        var property = update.GetType().GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        if (property?.GetMethod is not { IsPublic: true }
+            || (property.PropertyType != typeof(string) && property.PropertyType != typeof(int) && property.PropertyType != typeof(BinaryData)))
+        {
+            value = null;
+            return false;
+        }
+
+        value = property.GetValue(update);
+        return true;
+    }
+
+    private static bool TrySetTypedProperty(StreamingResponseUpdate update, string name, object? value)
+    {
+        var property = update.GetType().GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        if (property?.SetMethod is not { IsPublic: true })
+        {
+            return false;
+        }
+
+        object? typedValue = value;
+        if (property.PropertyType == typeof(BinaryData) && value is string text)
+        {
+            typedValue = BinaryData.FromString(text);
+        }
+        else if (value is null && property.PropertyType.IsValueType && Nullable.GetUnderlyingType(property.PropertyType) is null)
+        {
+            // A non-nullable typed property cannot hold null; fall back to removing the patch value.
+            return false;
+        }
+        else if (value is not null && !property.PropertyType.IsInstanceOfType(value))
+        {
+            return false;
+        }
+
+        property.SetValue(update, typedValue);
+        return true;
     }
 
     // A JSON null (for example "completed_at": null on an in-progress response) means the value

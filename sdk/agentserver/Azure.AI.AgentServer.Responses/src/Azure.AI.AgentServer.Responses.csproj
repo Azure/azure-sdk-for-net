@@ -10,7 +10,6 @@
     <PackageTags>Microsoft Azure AI Agent Server Responses API SSE Streaming</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Nullable>enable</Nullable>
-    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>
   </PropertyGroup>
 
   <ItemGroup>

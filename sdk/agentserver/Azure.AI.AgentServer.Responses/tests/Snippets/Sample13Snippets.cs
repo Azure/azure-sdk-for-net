@@ -75,7 +75,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     ? $"I received {imageUrls.Count} image(s). First URL: {imageUrls[0]}"
                     : "No images found in the input.";
 
-                foreach (var evt in stream.OutputItemMessage(description))
+                foreach (var evt in stream.EmitOutputItemMessage(description))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -108,9 +108,9 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     .ToList();
 
                 string reply;
-                if (images.Count > 0 && DataUrl.TryDecodeBytes(images[0].InputImageUri, out byte[] imageBytes))
+                if (images.Count > 0 && DataUri.TryDecodeBytes(images[0].InputImageUri, out byte[] imageBytes))
                 {
-                    string? mediaType = DataUrl.GetMediaType(images[0].InputImageUri);
+                    string? mediaType = DataUri.GetMediaType(images[0].InputImageUri);
                     reply = $"Received a {mediaType ?? "unknown"} image ({imageBytes.Length} bytes).";
                 }
                 else
@@ -118,7 +118,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     reply = "No base64 images found in the input.";
                 }
 
-                foreach (var evt in stream.OutputItemMessage(reply))
+                foreach (var evt in stream.EmitOutputItemMessage(reply))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -154,7 +154,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     ? $"Received {images.Count} image(s) by file ID. First: {images[0].InputImageFileId}"
                     : "No file_id images found in the input.";
 
-                foreach (var evt in stream.OutputItemMessage(reply))
+                foreach (var evt in stream.EmitOutputItemMessage(reply))
                     yield return evt;
 
                 yield return stream.EmitCompleted();

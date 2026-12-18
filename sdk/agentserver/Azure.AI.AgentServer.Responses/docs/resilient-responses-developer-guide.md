@@ -8,7 +8,7 @@ coherent.
 
 ## Overview
 
-When `ResilientBackground = true` (opt-in — the default is `false`), the
+When `IsResilientBackgroundEnabled = true` (opt-in — the default is `false`), the
 framework automatically wraps your response handler in a **resilient task**. If
 the server crashes mid-response:
 
@@ -20,10 +20,10 @@ When both Responses options are `false`, stored responses still execute and pers
 normally, but they run in-process: Responses does not activate task storage or
 recover or mark the in-flight response after an ungraceful crash. Another
 protocol's explicit Core opt-in does not change Responses behavior. Enabling
-`SteerableConversations` alone activates durable tasks with mark-failed recovery
+`IsSteeringEnabled` alone activates durable tasks with mark-failed recovery
 rather than handler re-invocation.
 
-**Opting in (`ResilientBackground = true`) gets you the framework half for
+**Opting in (`IsResilientBackgroundEnabled = true`) gets you the framework half for
 free**: re-invocation on restart, event replay for reconnecting clients, and
 conversation continuity — with no handler changes. A naive handler re-invoked
 this way still produces a correct response (it just re-runs the whole turn). The
@@ -34,16 +34,16 @@ it; see [Choosing a resume strategy](#choosing-a-resume-strategy).
 > **Default**: Both Responses feature flags default to `false`; without an
 > Responses opt-in, stored work runs in-process and there is no task-based
 > crash recovery. When steering enables the Responses runtime while
-> `ResilientBackground` remains `false`, the next-lifetime recovery
+> `IsResilientBackgroundEnabled` remains `false`, the next-lifetime recovery
 > scanner marks interrupted work `failed` (`server_error`,
 > `shutdown_reason = crash_recovery`) without re-invoking its handler. Set
-> `ResilientBackground = true` for handler re-invocation.
+> `IsResilientBackgroundEnabled = true` for handler re-invocation.
 
 ## What the Framework Provides (Zero Code)
 
 | Feature | Behavior |
 |---------|----------|
-| Crash recovery | Handler re-invoked on server restart when `store`, `background`, and `ResilientBackground` are all enabled. |
+| Crash recovery | Handler re-invoked on server restart when `store`, `background`, and `IsResilientBackgroundEnabled` are all enabled. |
 | Stream replay | Events are persisted incrementally; reconnecting clients replay from a cursor. |
 | Conversation continuity | `ConversationChainId` stays stable across turns and recovery attempts so application state can use it as a State Store scope. |
 | Conversation lock | Conflicting concurrent writes are rejected instead of forked. |
@@ -78,14 +78,14 @@ await store.SetItemAsync(
 Use steerable conversations for agents that maintain context across turns or
 need to queue a new turn while the current one is still in progress. Steering is
 orthogonal to resilience: you can enable either option independently. The
-options live side by side; set `SteerableConversations` according to whether you
+options live side by side; set `IsSteeringEnabled` according to whether you
 want mid-turn steering for this server.
 
 ```csharp
 var options = new ResponsesServerOptions
 {
-    ResilientBackground = true,       // opt-in crash recovery
-    SteerableConversations = false,   // opt-in mid-turn steering (independent)
+    IsResilientBackgroundEnabled = true,       // opt-in crash recovery
+    IsSteeringEnabled = false,   // opt-in mid-turn steering (independent)
 };
 ```
 
@@ -103,20 +103,20 @@ When steering is enabled:
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `ResilientBackground` | `false` | Opt into crash-recoverable background responses. |
-| `SteerableConversations` | `false` | Enable multi-turn steering with queued follow-up turns. |
+| `IsResilientBackgroundEnabled` | `false` | Opt into crash-recoverable background responses. |
+| `IsSteeringEnabled` | `false` | Enable multi-turn steering with queued follow-up turns. |
 
-`ResilientBackground` and `SteerableConversations` are **independent** options.
+`IsResilientBackgroundEnabled` and `IsSteeringEnabled` are **independent** options.
 Either one enables the Core task runtime; enabling steering does not enable
 handler re-invocation on recovery.
 
 ## Configuration Matrix
 
-Recovery semantics depend on `store`, `background`, and `ResilientBackground`.
+Recovery semantics depend on `store`, `background`, and `IsResilientBackgroundEnabled`.
 The table below is a quick orientation. For the normative per-row and
 per-termination-path contract, see [`resilience-contract.md`](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Responses/docs/resilience-contract.md).
 
-| `store` | `background` | `ResilientBackground` | Summary |
+| `store` | `background` | `IsResilientBackgroundEnabled` | Summary |
 |---|---|---|---|
 | `true` | `true` | `true` | **Full recovery.** Handler is re-invoked with `context.IsRecovery == true`; persisted events replay to reconnecting clients. |
 | `true` | `true` | `false` (default) | **Failed marker.** Response is marked `failed` on restart; handler is not re-invoked. Pre-crash persisted events remain replayable until TTL expires. |
@@ -126,14 +126,14 @@ per-termination-path contract, see [`resilience-contract.md`](https://github.com
 The single decision site is `ResponseResilienceDispatch.ClassifyRow` /
 `DecideDisposition`:
 
-| Row | `store` | `background` | `ResilientBackground` | On interruption |
+| Row | `store` | `background` | `IsResilientBackgroundEnabled` | On interruption |
 |-----|---------|--------------|-----------------------|-----------------|
 | 1 | true | true | true | **Re-invoke** with `IsRecovery = true` |
 | 2 | true | true | false | Mark **failed** (`server_error`) |
 | 3 | true | false | n/a | Mark **failed** (`server_error`) |
 | 4 | false | n/a | n/a | No persisted state, no recovery |
 
-Only Row 1 (`store && background && ResilientBackground`) is re-invoked; every
+Only Row 1 (`store && background && IsResilientBackgroundEnabled`) is re-invoked; every
 other row is marked failed on interruption.
 
 ### Termination paths
@@ -152,13 +152,13 @@ items checkpointed before the crash. A failed response's `output` **may be
 partial**; it is kept, not cleared. A `cancelled` response is the exception:
 cancellation always wins and clears `output` to an empty list.
 
-`SteerableConversations = true` composes orthogonally: it enables multi-turn
+`IsSteeringEnabled = true` composes orthogonally: it enables multi-turn
 steering on top of any row above. Recovery composes with steering; see [`handler-implementation-guide.md`](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Responses/docs/handler-implementation-guide.md)
 for the base handler mechanics that this guide builds on.
 
 ### Steerable conversations: no forking
 
-With `SteerableConversations = true`, a new POST for an in-progress chain is
+With `IsSteeringEnabled = true`, a new POST for an in-progress chain is
 **queued** (`status = queued`) rather than rejected. The running handler observes
 `context.PendingInputCount > 0` and can drain via `context.IsSteeredTurn`.
 
@@ -175,7 +175,7 @@ conversation.
 ### Provider configuration for local-dev recovery testing
 
 Real cross-process recovery requires persistent storage that survives subprocess
-restarts. `ResilientBackground = true` requires a **persistent** response store.
+restarts. `IsResilientBackgroundEnabled = true` requires a **persistent** response store.
 If it is configured with a store that does not survive process crashes (for
 example an explicit in-memory store), the host **refuses to start** with an
 actionable error rather than silently downgrading:
@@ -183,14 +183,14 @@ actionable error rather than silently downgrading:
 > `resilient_background=true` was configured with an explicit in-memory store
 > that does not persist across process crashes. Supply a persistent store, omit
 > the store to use the default file-backed store, or set
-> `ResilientBackground = false`.
+> `IsResilientBackgroundEnabled = false`.
 
 The default file-backed store (created under `${AGENTSERVER_STATE_ROOT}/responses/`)
 never trips this guard.
 
 ## Recovery + steering surface on `ResponseContext`
 
-When `ResilientBackground = true`, the framework populates fields on
+When `IsResilientBackgroundEnabled = true`, the framework populates fields on
 `ResponseContext` for every handler invocation. They mirror the underlying
 resilient task classifiers and are safe to read regardless of `IsRecovery`:
 

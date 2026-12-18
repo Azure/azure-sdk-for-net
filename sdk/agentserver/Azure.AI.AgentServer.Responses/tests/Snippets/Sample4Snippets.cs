@@ -66,7 +66,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     yield return stream.EmitCreated();
                     yield return stream.EmitInProgress();
 
-                    foreach (var evt in stream.OutputItemMessage($"The weather is: {weatherJson}"))
+                    foreach (var evt in stream.EmitOutputItemMessage($"The weather is: {weatherJson}"))
                         yield return evt;
 
                     yield return stream.EmitCompleted();
@@ -79,7 +79,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
                     var arguments = JsonSerializer.Serialize(
                         new { location = "Seattle", unit = "fahrenheit" });
-                    foreach (var evt in stream.OutputItemFunctionCall("get_weather", "call_weather_1", arguments))
+                    foreach (var evt in stream.EmitOutputItemFunctionCall("get_weather", "call_weather_1", arguments))
                         yield return evt;
 
                     yield return stream.EmitCompleted();
