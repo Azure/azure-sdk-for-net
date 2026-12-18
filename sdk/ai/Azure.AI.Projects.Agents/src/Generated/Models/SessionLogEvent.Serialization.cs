@@ -3,6 +3,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
@@ -72,6 +73,19 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SessionLogEvent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="SessionLogEvent"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SessionLogEvent FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<SessionLogEvent>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SessionLogEvent>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSessionLogEvent(document.RootElement, options);
+        }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

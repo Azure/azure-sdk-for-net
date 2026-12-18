@@ -138,7 +138,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    innererror = DeserializeProjectsInnerError(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<ProjectsInnerError>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsInnerError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DeserializeProjectsInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

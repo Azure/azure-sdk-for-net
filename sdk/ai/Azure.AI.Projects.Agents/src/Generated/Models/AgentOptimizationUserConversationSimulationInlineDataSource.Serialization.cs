@@ -125,7 +125,8 @@ namespace Azure.AI.Projects.Agents
                     List<UserConversationSimulationTestCase> array = new List<UserConversationSimulationTestCase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserConversationSimulationTestCase.DeserializeUserConversationSimulationTestCase(item, options));
+                        UserConversationSimulationTestCase userConversationSimulationTestCase = options.ShouldReadThroughProxy<UserConversationSimulationTestCase>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationTestCase>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : UserConversationSimulationTestCase.DeserializeUserConversationSimulationTestCase(item, options);
+                        array.Add(userConversationSimulationTestCase);
                     }
                     testCases = array;
                     continue;

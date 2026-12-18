@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Agents
     public partial class TelephonyCampaigns
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of TelephonyCampaigns for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal TelephonyCampaigns(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal TelephonyCampaigns(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -122,8 +125,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
             Argument.AssertNotNull(campaign, nameof(campaign));
 
-            OperationResult result = Create(waitUntilCompleted, agentName, campaignName, campaign, operationId, ifMatch, cancellationToken.ToRequestOptions());
-            return result;
+            OperationResult result = Create(waitUntilCompleted, agentName, campaignName, campaign.ToBinaryContent(_modelReaderWriterOptions), operationId, ifMatch, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(TelephonyCampaign.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a Campaign or fully replaces failed preparation; no PATCH. All recipients must validate and have CallJobs before dialing. Immediate calls may begin before the preparation poller returns. </summary>
@@ -143,8 +146,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
             Argument.AssertNotNull(campaign, nameof(campaign));
 
-            OperationResult result = await CreateAsync(waitUntilCompleted, agentName, campaignName, campaign, operationId, ifMatch, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return result;
+            OperationResult result = await CreateAsync(waitUntilCompleted, agentName, campaignName, campaign.ToBinaryContent(_modelReaderWriterOptions), operationId, ifMatch, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(TelephonyCampaign.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -231,7 +234,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
 
             ClientResult result = Get(agentName, campaignName, operationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCampaign)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCampaign.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets Campaign configuration and execution state without inline recipients. Absent or deleted Campaigns return 404. </summary>
@@ -248,7 +251,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
 
             ClientResult result = await GetAsync(agentName, campaignName, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCampaign)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCampaign.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Cancels a validating or running Campaign using If-Match. Stops new calls and retries; connected calls finish naturally. Returns 202 with an operation monitor to track completion. </summary>
@@ -330,7 +333,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
 
             OperationResult result = Cancel(waitUntilCompleted, agentName, campaignName, ifMatch, operationId, cancellationToken.ToRequestOptions());
-            return result;
+            return ClientResult.FromValue(TelephonyCampaignOperation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Cancels a validating or running Campaign using If-Match. Stops new calls and retries; connected calls finish naturally. Returns 202 with an operation monitor to track completion. </summary>
@@ -350,7 +353,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
 
             OperationResult result = await CancelAsync(waitUntilCompleted, agentName, campaignName, ifMatch, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return result;
+            return ClientResult.FromValue(TelephonyCampaignOperation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Deletes a terminal Campaign and its recipient/task data asynchronously. Returns bodyless 202 with a monitor, not a tombstone; completion makes GET return 404 and lists omit it. Dataset, connections, Agent, independent jobs and call history are preserved. </summary>
@@ -540,7 +543,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             ClientResult result = GetOperation(agentName, campaignName, operationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCampaignOperation)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCampaignOperation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets the initiating operation's status. PUT/cancel pollers finish with a guarded Campaign GET; deletion completes without a resource result. </summary>
@@ -558,7 +561,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             ClientResult result = await GetOperationAsync(agentName, campaignName, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCampaignOperation)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCampaignOperation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

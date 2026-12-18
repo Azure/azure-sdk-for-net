@@ -20,6 +20,7 @@ using System.Text;
 using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Schema;
 using Azure.Core;
 
 #pragma warning disable SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -393,7 +394,12 @@ namespace Azure.Storage.Blobs
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, options ?? WireOptions, AzureStorageBlobsContext.Default);
+                    options ??= WireOptions;
+                    if (options.Format == "W" && persistableModel.GetFormatFromOptions(options) != "X")
+                    {
+                        options = ModelReaderWriterOptions.Xml;
+                    }
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, options, AzureStorageBlobsContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
@@ -401,23 +407,45 @@ namespace Azure.Storage.Blobs
                             reader.MoveToContent();
                             if (nameHint != null)
                             {
-                                writer.WriteStartElement(nameHint);
+                                writer.WriteStartElement(reader.Prefix, nameHint, reader.NamespaceURI);
                                 writer.WriteAttributes(reader, true);
-                                reader.ReadStartElement();
-                                while (reader.NodeType != XmlNodeType.EndElement)
-                                {
-                                    writer.WriteNode(reader, true);
-                                }
-                                writer.WriteEndElement();
                             }
                             else
                             {
-                                writer.WriteAttributes(reader, true);
+                                while (reader.MoveToNextAttribute())
+                                {
+                                    if (reader.NamespaceURI == XNamespace.Xmlns.NamespaceName)
+                                    {
+                                        continue;
+                                    }
+                                    if (reader.LocalName == "type" && reader.NamespaceURI == XmlSchema.InstanceNamespace)
+                                    {
+                                        string typeName = reader.Value;
+                                        int separator = typeName.IndexOf(':');
+                                        string typeNamespace = reader.LookupNamespace(separator < 0 ? string.Empty : typeName.Substring(0, separator));
+                                        if (typeNamespace != null)
+                                        {
+                                            writer.WriteStartAttribute(reader.Prefix, reader.LocalName, reader.NamespaceURI);
+                                            writer.WriteQualifiedName(typeName.Substring(separator + 1), typeNamespace);
+                                            writer.WriteEndAttribute();
+                                            continue;
+                                        }
+                                    }
+                                    writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
+                                }
+                                reader.MoveToElement();
+                            }
+                            if (!reader.IsEmptyElement)
+                            {
                                 reader.ReadStartElement();
                                 while (reader.NodeType != XmlNodeType.EndElement)
                                 {
                                     writer.WriteNode(reader, true);
                                 }
+                            }
+                            if (nameHint != null)
+                            {
+                                writer.WriteEndElement();
                             }
                         }
                     }

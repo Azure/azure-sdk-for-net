@@ -243,7 +243,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<ChatCompletionTool> array = new List<ChatCompletionTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ChatCompletionTool.DeserializeChatCompletionTool(item, options));
+                        ChatCompletionTool chatCompletionTool = options.ShouldReadThroughProxy<ChatCompletionTool>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ChatCompletionTool>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ChatCompletionTool.DeserializeChatCompletionTool(item, options);
+                        array.Add(chatCompletionTool);
                     }
                     tools = array;
                     continue;

@@ -289,7 +289,7 @@ namespace Azure.AI.Projects.Agents
                         reasoning = null;
                         continue;
                     }
-                    reasoning = LiveDelegationReasoningInputParam.DeserializeLiveDelegationReasoningInputParam(prop.Value, options);
+                    reasoning = options.ShouldReadThroughProxy<LiveDelegationReasoningInputParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDelegationReasoningInputParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDelegationReasoningInputParam.DeserializeLiveDelegationReasoningInputParam(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("text"u8))
@@ -300,7 +300,7 @@ namespace Azure.AI.Projects.Agents
                         text = null;
                         continue;
                     }
-                    text = LiveDelegationTextInputParam.DeserializeLiveDelegationTextInputParam(prop.Value, options);
+                    text = options.ShouldReadThroughProxy<LiveDelegationTextInputParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDelegationTextInputParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDelegationTextInputParam.DeserializeLiveDelegationTextInputParam(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tools"u8))

@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Evaluation
             return DeserializePagedScheduleRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedScheduleRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedScheduleRun FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedScheduleRun>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedScheduleRun>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedScheduleRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedScheduleRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +161,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<ScheduleRun> array = new List<ScheduleRun>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ScheduleRun.DeserializeScheduleRun(item, options));
+                        ScheduleRun scheduleRun = options.ShouldReadThroughProxy<ScheduleRun>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ScheduleRun>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ScheduleRun.DeserializeScheduleRun(item, options);
+                        array.Add(scheduleRun);
                     }
                     value = array;
                     continue;

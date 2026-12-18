@@ -119,7 +119,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    traceSource = TraceSource.DeserializeTraceSource(prop.Value, options);
+                    traceSource = options.ShouldReadThroughProxy<TraceSource>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<TraceSource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : TraceSource.DeserializeTraceSource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

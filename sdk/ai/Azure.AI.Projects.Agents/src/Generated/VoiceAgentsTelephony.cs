@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Agents
     public partial class VoiceAgentsTelephony
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of VoiceAgentsTelephony for mocking. </summary>
@@ -28,12 +29,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal VoiceAgentsTelephony(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal VoiceAgentsTelephony(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -110,8 +113,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyBinding> CreateTelephonyBinding(string agentName, TelephonyBinding binding, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CreateTelephonyBinding(agentName, binding, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            ClientResult result = CreateTelephonyBinding(agentName, binding.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(TelephonyBinding.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a telephony binding for the voice agent named in the path. Creating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. </summary>
@@ -122,8 +125,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyBinding>> CreateTelephonyBindingAsync(string agentName, TelephonyBinding binding, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CreateTelephonyBindingAsync(agentName, binding, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            ClientResult result = await CreateTelephonyBindingAsync(agentName, binding.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(TelephonyBinding.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -195,7 +198,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyBinding> GetTelephonyBinding(string agentName, string bindingId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetTelephonyBinding(agentName, bindingId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyBinding.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a telephony binding owned by the voice agent named in the path. </summary>
@@ -207,7 +210,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyBinding>> GetTelephonyBindingAsync(string agentName, string bindingId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetTelephonyBindingAsync(agentName, bindingId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyBinding)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyBinding.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -429,7 +432,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyCallRecord> GetTelephonyCall(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetTelephonyCall(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a durable inbound call record owned by the voice agent named in the path. </summary>
@@ -441,7 +444,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyCallRecord>> GetTelephonyCallAsync(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetTelephonyCallAsync(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -516,8 +519,8 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyCallRecord> TransferTelephonyCall(string agentName, string callId, string target, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             TransferTelephonyCallContent spreadModel = new TransferTelephonyCallContent(target, default);
-            ClientResult result = TransferTelephonyCall(agentName, callId, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = TransferTelephonyCall(agentName, callId, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(TelephonyCallRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Transfers an active inbound call to a configured target for the voice agent named in the path. Transferring a SIP call requires the `VoiceAgents=V1Preview` opt-in. </summary>
@@ -530,8 +533,8 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyCallRecord>> TransferTelephonyCallAsync(string agentName, string callId, string target, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             TransferTelephonyCallContent spreadModel = new TransferTelephonyCallContent(target, default);
-            ClientResult result = await TransferTelephonyCallAsync(agentName, callId, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            ClientResult result = await TransferTelephonyCallAsync(agentName, callId, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(TelephonyCallRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -603,7 +606,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyCallRecord> EndTelephonyCall(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = EndTelephonyCall(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Ends an active inbound call owned by the voice agent named in the path. Ending a SIP call requires the `VoiceAgents=V1Preview` opt-in. </summary>
@@ -615,7 +618,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyCallRecord>> EndTelephonyCallAsync(string agentName, string callId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await EndTelephonyCallAsync(agentName, callId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -684,7 +687,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyTransferTargets> GetTelephonyTransferTargets(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetTelephonyTransferTargets(agentName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyTransferTargets.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Returns all transfer targets configured for the voice agent named in the path. </summary>
@@ -695,7 +698,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyTransferTargets>> GetTelephonyTransferTargetsAsync(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetTelephonyTransferTargetsAsync(agentName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyTransferTargets.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -770,8 +773,8 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyTransferTargets> ReplaceTelephonyTransferTargets(string agentName, string ifMatch, IEnumerable<TelephonyTransferTarget> transferTargets, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ReplaceTelephonyTransferTargetsContent spreadModel = new ReplaceTelephonyTransferTargetsContent(transferTargets?.ToList() as IList<TelephonyTransferTarget> ?? new ChangeTrackingList<TelephonyTransferTarget>(), default);
-            ClientResult result = ReplaceTelephonyTransferTargets(agentName, ifMatch, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            ClientResult result = ReplaceTelephonyTransferTargets(agentName, ifMatch, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(TelephonyTransferTargets.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Replaces all transfer targets configured for the voice agent named in the path. Configuring a SIP destination requires the `VoiceAgents=V1Preview` opt-in. </summary>
@@ -784,8 +787,8 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyTransferTargets>> ReplaceTelephonyTransferTargetsAsync(string agentName, string ifMatch, IEnumerable<TelephonyTransferTarget> transferTargets, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ReplaceTelephonyTransferTargetsContent spreadModel = new ReplaceTelephonyTransferTargetsContent(transferTargets?.ToList() as IList<TelephonyTransferTarget> ?? new ChangeTrackingList<TelephonyTransferTarget>(), default);
-            ClientResult result = await ReplaceTelephonyTransferTargetsAsync(agentName, ifMatch, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyTransferTargets)result, result.GetRawResponse());
+            ClientResult result = await ReplaceTelephonyTransferTargetsAsync(agentName, ifMatch, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(TelephonyTransferTargets.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -859,8 +862,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallJob> CreateTelephonyCallJob(string agentName, string idempotencyKey, TelephonyCallJobCreate job, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CreateTelephonyCallJob(agentName, idempotencyKey, job, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = CreateTelephonyCallJob(agentName, idempotencyKey, job.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates one durable outbound CallJob. Each attempt pins the Agent endpoint's execution version for validation and its voice session. A call job over a `SipOutbound` connection requires the `VoiceAgents=V1Preview` opt-in. </summary>
@@ -872,8 +875,8 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallJob>> CreateTelephonyCallJobAsync(string agentName, string idempotencyKey, TelephonyCallJobCreate job, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CreateTelephonyCallJobAsync(agentName, idempotencyKey, job, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            ClientResult result = await CreateTelephonyCallJobAsync(agentName, idempotencyKey, job.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -923,7 +926,8 @@ namespace Azure.AI.Projects.Agents
                     before,
                     status,
                     campaignName,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -979,7 +983,8 @@ namespace Azure.AI.Projects.Agents
                     before,
                     status,
                     campaignName,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -1023,7 +1028,8 @@ namespace Azure.AI.Projects.Agents
                 before,
                 status?.ToString(),
                 campaignName,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor). </summary>
@@ -1061,7 +1067,8 @@ namespace Azure.AI.Projects.Agents
                 before,
                 status?.ToString(),
                 campaignName,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1215,7 +1222,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyCallJob> GetTelephonyCallJob(string agentName, string callJobId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetTelephonyCallJob(agentName, callJobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a durable direct or campaign-created outbound call job. </summary>
@@ -1227,7 +1234,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyCallJob>> GetTelephonyCallJobAsync(string agentName, string callJobId, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetTelephonyCallJobAsync(agentName, callJobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1302,7 +1309,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<TelephonyCallJob> CancelTelephonyCallJob(string agentName, string callJobId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = CancelTelephonyCallJob(agentName, callJobId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Cancels future attempts using If-Match; completion may be asynchronous. New cancellation after connection returns 409 and lets the active call finish. Cancelling a SIP call job requires the `VoiceAgents=V1Preview` opt-in. </summary>
@@ -1315,7 +1322,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<TelephonyCallJob>> CancelTelephonyCallJobAsync(string agentName, string callJobId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await CancelTelephonyCallJobAsync(agentName, callJobId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((TelephonyCallJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

@@ -144,7 +144,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentPostCallDestination> array = new List<VoiceAgentPostCallDestination>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentPostCallDestination.DeserializeVoiceAgentPostCallDestination(item, options));
+                        VoiceAgentPostCallDestination voiceAgentPostCallDestination = options.ShouldReadThroughProxy<VoiceAgentPostCallDestination>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentPostCallDestination>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentPostCallDestination.DeserializeVoiceAgentPostCallDestination(item, options);
+                        array.Add(voiceAgentPostCallDestination);
                     }
                     destinations = array;
                     continue;

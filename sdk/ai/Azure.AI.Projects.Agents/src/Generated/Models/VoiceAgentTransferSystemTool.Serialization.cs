@@ -162,7 +162,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentTransferTarget> array = new List<VoiceAgentTransferTarget>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentTransferTarget.DeserializeVoiceAgentTransferTarget(item, options));
+                        VoiceAgentTransferTarget voiceAgentTransferTarget = options.ShouldReadThroughProxy<VoiceAgentTransferTarget>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTransferTarget>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTransferTarget.DeserializeVoiceAgentTransferTarget(item, options);
+                        array.Add(voiceAgentTransferTarget);
                     }
                     targets = array;
                     continue;

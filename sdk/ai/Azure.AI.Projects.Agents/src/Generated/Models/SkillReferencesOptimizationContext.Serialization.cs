@@ -125,7 +125,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationSkillReference> array = new List<AgentOptimizationSkillReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationSkillReference.DeserializeAgentOptimizationSkillReference(item, options));
+                        AgentOptimizationSkillReference agentOptimizationSkillReference = options.ShouldReadThroughProxy<AgentOptimizationSkillReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillReference>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillReference.DeserializeAgentOptimizationSkillReference(item, options);
+                        array.Add(agentOptimizationSkillReference);
                     }
                     skillReferences = array;
                     continue;

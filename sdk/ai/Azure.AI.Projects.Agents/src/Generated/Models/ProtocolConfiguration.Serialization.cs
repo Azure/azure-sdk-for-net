@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    activity = ActivityProtocolConfiguration.DeserializeActivityProtocolConfiguration(prop.Value, options);
+                    activity = options.ShouldReadThroughProxy<ActivityProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ActivityProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ActivityProtocolConfiguration.DeserializeActivityProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("responses"u8))
@@ -166,7 +166,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    responses = ResponsesProtocolConfiguration.DeserializeResponsesProtocolConfiguration(prop.Value, options);
+                    responses = options.ShouldReadThroughProxy<ResponsesProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ResponsesProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ResponsesProtocolConfiguration.DeserializeResponsesProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("a2a"u8))
@@ -175,7 +175,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    a2a = A2AProtocolConfiguration.DeserializeA2AProtocolConfiguration(prop.Value, options);
+                    a2a = options.ShouldReadThroughProxy<A2AProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<A2AProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : A2AProtocolConfiguration.DeserializeA2AProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mcp"u8))
@@ -184,7 +184,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    mcp = McpProtocolConfiguration.DeserializeMcpProtocolConfiguration(prop.Value, options);
+                    mcp = options.ShouldReadThroughProxy<McpProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<McpProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : McpProtocolConfiguration.DeserializeMcpProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("invocations"u8))
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    invocations = InvocationsProtocolConfiguration.DeserializeInvocationsProtocolConfiguration(prop.Value, options);
+                    invocations = options.ShouldReadThroughProxy<InvocationsProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<InvocationsProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : InvocationsProtocolConfiguration.DeserializeInvocationsProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("invocations_ws"u8))
@@ -202,7 +202,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    invocationsWs = InvocationsWsProtocolConfiguration.DeserializeInvocationsWsProtocolConfiguration(prop.Value, options);
+                    invocationsWs = options.ShouldReadThroughProxy<InvocationsWsProtocolConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<InvocationsWsProtocolConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : InvocationsWsProtocolConfiguration.DeserializeInvocationsWsProtocolConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

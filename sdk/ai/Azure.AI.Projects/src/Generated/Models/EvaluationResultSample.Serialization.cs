@@ -160,7 +160,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("evaluationResult"u8))
                 {
-                    evaluationResult = EvalResult.DeserializeEvalResult(prop.Value, options);
+                    evaluationResult = options.ShouldReadThroughProxy<EvalResult>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalResult>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalResult.DeserializeEvalResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

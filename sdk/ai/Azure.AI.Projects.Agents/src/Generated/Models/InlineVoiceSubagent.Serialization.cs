@@ -352,7 +352,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentTool> array = new List<VoiceAgentTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentTool.DeserializeVoiceAgentTool(item, options));
+                        VoiceAgentTool voiceAgentTool = options.ShouldReadThroughProxy<VoiceAgentTool>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTool>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTool.DeserializeVoiceAgentTool(item, options);
+                        array.Add(voiceAgentTool);
                     }
                     tools = array;
                     continue;
@@ -374,7 +375,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audioOutput = VoiceAgentVoiceConfiguration.DeserializeVoiceAgentVoiceConfiguration(prop.Value, options);
+                    audioOutput = options.ShouldReadThroughProxy<VoiceAgentVoiceConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentVoiceConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentVoiceConfiguration.DeserializeVoiceAgentVoiceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("temperature"u8))
@@ -418,7 +419,7 @@ namespace Azure.AI.Projects.Agents
                         voiceAdaptation = null;
                         continue;
                     }
-                    voiceAdaptation = VoiceAgentHandoffVoiceAdaptation.DeserializeVoiceAgentHandoffVoiceAdaptation(prop.Value, options);
+                    voiceAdaptation = options.ShouldReadThroughProxy<VoiceAgentHandoffVoiceAdaptation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentHandoffVoiceAdaptation>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentHandoffVoiceAdaptation.DeserializeVoiceAgentHandoffVoiceAdaptation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("interim_response"u8))
@@ -429,7 +430,7 @@ namespace Azure.AI.Projects.Agents
                         interimResponse = null;
                         continue;
                     }
-                    interimResponse = VoiceAgentInterimResponseConfiguration.DeserializeVoiceAgentInterimResponseConfiguration(prop.Value, options);
+                    interimResponse = options.ShouldReadThroughProxy<VoiceAgentInterimResponseConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentInterimResponseConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentInterimResponseConfiguration.DeserializeVoiceAgentInterimResponseConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parallel_tool_calls"u8))
@@ -450,7 +451,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentHandoffCondition> array = new List<VoiceAgentHandoffCondition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentHandoffCondition.DeserializeVoiceAgentHandoffCondition(item, options));
+                        VoiceAgentHandoffCondition voiceAgentHandoffCondition = options.ShouldReadThroughProxy<VoiceAgentHandoffCondition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentHandoffCondition>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentHandoffCondition.DeserializeVoiceAgentHandoffCondition(item, options);
+                        array.Add(voiceAgentHandoffCondition);
                     }
                     handoffConditions = array;
                     continue;

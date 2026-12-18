@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Evaluation
             return DeserializePagedRedTeam(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedRedTeam"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedRedTeam FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedRedTeam>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedRedTeam>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedRedTeam(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedRedTeam>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +161,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<RedTeam> array = new List<RedTeam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RedTeam.DeserializeRedTeam(item, options));
+                        RedTeam redTeam = options.ShouldReadThroughProxy<RedTeam>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RedTeam>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RedTeam.DeserializeRedTeam(item, options);
+                        array.Add(redTeam);
                     }
                     value = array;
                     continue;

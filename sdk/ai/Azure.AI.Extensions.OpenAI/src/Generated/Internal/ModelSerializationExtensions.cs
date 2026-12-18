@@ -232,7 +232,11 @@ namespace Azure.AI.Extensions.OpenAI
                     writer.WriteNullValue();
                     break;
                 case IJsonModel<T> jsonModel:
-                    jsonModel.Write(writer, options ?? WireOptions);
+                    options ??= WireOptions;
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+                    jsonModel = options.ResolveProxy(jsonModel);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+                    jsonModel.Write(writer, options);
                     break;
                 case byte[] bytes:
                     writer.WriteBase64StringValue(bytes);
@@ -329,6 +333,22 @@ namespace Azure.AI.Extensions.OpenAI
 #else
             return BinaryData.FromString(element.GetRawText());
 #endif
+        }
+
+        public static bool ShouldReadThroughProxy<T>(this ModelReaderWriterOptions options, ModelReaderWriterContext context)
+        {
+            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && context.TryGetTypeBuilder(typeof(T), out _);
+        }
+
+        public static ModelReaderWriterOptions ToWireOptions(this ClientPipelineOptions clientOptions)
+        {
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+            if (!clientOptions.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions options))
+            {
+                return WireOptions;
+            }
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+            return options;
         }
 
         public static ReadOnlySpan<byte> SliceToStartOfPropertyName(this ReadOnlySpan<byte> jsonPath)

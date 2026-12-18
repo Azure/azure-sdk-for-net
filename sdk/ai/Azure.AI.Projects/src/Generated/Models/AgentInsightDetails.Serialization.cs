@@ -144,7 +144,8 @@ namespace Azure.AI.Projects
                     List<AgentInsightHighlightedTrace> array = new List<AgentInsightHighlightedTrace>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentInsightHighlightedTrace.DeserializeAgentInsightHighlightedTrace(item, options));
+                        AgentInsightHighlightedTrace agentInsightHighlightedTrace = options.ShouldReadThroughProxy<AgentInsightHighlightedTrace>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightHighlightedTrace>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightHighlightedTrace.DeserializeAgentInsightHighlightedTrace(item, options);
+                        array.Add(agentInsightHighlightedTrace);
                     }
                     highlightedTraces = array;
                     continue;
@@ -154,14 +155,15 @@ namespace Azure.AI.Projects
                     List<AgentInsightLinkedTrace> array = new List<AgentInsightLinkedTrace>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentInsightLinkedTrace.DeserializeAgentInsightLinkedTrace(item, options));
+                        AgentInsightLinkedTrace agentInsightLinkedTrace = options.ShouldReadThroughProxy<AgentInsightLinkedTrace>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightLinkedTrace>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightLinkedTrace.DeserializeAgentInsightLinkedTrace(item, options);
+                        array.Add(agentInsightLinkedTrace);
                     }
                     linkedTraces = array;
                     continue;
                 }
                 if (prop.NameEquals("recommended_actions"u8))
                 {
-                    recommendedActions = AgentInsightRecommendedAction.DeserializeAgentInsightRecommendedAction(prop.Value, options);
+                    recommendedActions = options.ShouldReadThroughProxy<AgentInsightRecommendedAction>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightRecommendedAction>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightRecommendedAction.DeserializeAgentInsightRecommendedAction(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

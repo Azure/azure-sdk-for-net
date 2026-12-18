@@ -135,7 +135,8 @@ namespace Azure.AI.Projects.Agents
                     List<CredentialRule> array = new List<CredentialRule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CredentialRule.DeserializeCredentialRule(item, options));
+                        CredentialRule credentialRule = options.ShouldReadThroughProxy<CredentialRule>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<CredentialRule>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : CredentialRule.DeserializeCredentialRule(item, options);
+                        array.Add(credentialRule);
                     }
                     credentialRules = array;
                     continue;

@@ -174,7 +174,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<ProjectsError> array = new List<ProjectsError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeProjectsError(item, options));
+                        ProjectsError projectsError = options.ShouldReadThroughProxy<ProjectsError>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsError>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DeserializeProjectsError(item, options);
+                        array.Add(projectsError);
                     }
                     details = array;
                     continue;
@@ -185,7 +186,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    innererror = ProjectsInnerError.DeserializeProjectsInnerError(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<ProjectsInnerError>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsInnerError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsInnerError.DeserializeProjectsInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

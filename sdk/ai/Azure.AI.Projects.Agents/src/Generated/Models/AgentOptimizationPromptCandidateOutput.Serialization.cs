@@ -127,7 +127,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationMutation> array = new List<AgentOptimizationMutation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationMutation.DeserializeAgentOptimizationMutation(item, options));
+                        AgentOptimizationMutation agentOptimizationMutation = options.ShouldReadThroughProxy<AgentOptimizationMutation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationMutation>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationMutation.DeserializeAgentOptimizationMutation(item, options);
+                        array.Add(agentOptimizationMutation);
                     }
                     mutations = array;
                     continue;

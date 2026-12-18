@@ -67,6 +67,19 @@ namespace Azure.AI.Projects.Memory
             return DeserializeMemoryUpdateResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="MemoryUpdateResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static MemoryUpdateResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<MemoryUpdateResult>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<MemoryUpdateResult>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMemoryUpdateResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<MemoryUpdateResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -175,7 +188,7 @@ namespace Azure.AI.Projects.Memory
                     {
                         continue;
                     }
-                    details = MemoryUpdateResultDetails.DeserializeMemoryUpdateResultDetails(prop.Value, options);
+                    details = options.ShouldReadThroughProxy<MemoryUpdateResultDetails>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryUpdateResultDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryUpdateResultDetails.DeserializeMemoryUpdateResultDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -184,7 +197,7 @@ namespace Azure.AI.Projects.Memory
                     {
                         continue;
                     }
-                    internalError = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    internalError = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

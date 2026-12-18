@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("data_channel"u8))
                 {
-                    dataChannel = LiveDataChannelConfigParam.DeserializeLiveDataChannelConfigParam(prop.Value, options);
+                    dataChannel = options.ShouldReadThroughProxy<LiveDataChannelConfigParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDataChannelConfigParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDataChannelConfigParam.DeserializeLiveDataChannelConfigParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

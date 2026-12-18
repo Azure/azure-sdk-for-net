@@ -133,7 +133,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<AzureAISearchToolIndex> array = new List<AzureAISearchToolIndex>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AzureAISearchToolIndex.DeserializeAzureAISearchToolIndex(item, options));
+                        AzureAISearchToolIndex azureAISearchToolIndex = options.ShouldReadThroughProxy<AzureAISearchToolIndex>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AzureAISearchToolIndex>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AzureAISearchToolIndex.DeserializeAzureAISearchToolIndex(item, options);
+                        array.Add(azureAISearchToolIndex);
                     }
                     indexes = array;
                     continue;

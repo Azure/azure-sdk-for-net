@@ -64,12 +64,32 @@ namespace Azure.AI.Projects.Evaluation
             return BinaryContent.Create(evaluationTaxonomy, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluationTaxonomy"/> from. </param>
         public static explicit operator EvaluationTaxonomy(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeEvaluationTaxonomy(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluationTaxonomy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EvaluationTaxonomy FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<EvaluationTaxonomy>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<EvaluationTaxonomy>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEvaluationTaxonomy(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -250,7 +270,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("taxonomyInput"u8))
                 {
-                    taxonomyInput = EvaluationTaxonomyInput.DeserializeEvaluationTaxonomyInput(prop.Value, options);
+                    taxonomyInput = options.ShouldReadThroughProxy<EvaluationTaxonomyInput>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationTaxonomyInput>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationTaxonomyInput.DeserializeEvaluationTaxonomyInput(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("taxonomyCategories"u8))
@@ -262,7 +282,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<TaxonomyCategory> array = new List<TaxonomyCategory>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TaxonomyCategory.DeserializeTaxonomyCategory(item, options));
+                        TaxonomyCategory taxonomyCategory = options.ShouldReadThroughProxy<TaxonomyCategory>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<TaxonomyCategory>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : TaxonomyCategory.DeserializeTaxonomyCategory(item, options);
+                        array.Add(taxonomyCategory);
                     }
                     taxonomyCategories = array;
                     continue;

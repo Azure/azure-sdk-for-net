@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultToolboxVersionObject"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultToolboxVersionObject FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultToolboxVersionObject>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultToolboxVersionObject>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultToolboxVersionObject(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultToolboxVersionObject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +170,8 @@ namespace Azure.AI.Projects.Agents
                     List<ToolboxVersion> array = new List<ToolboxVersion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolboxVersion.DeserializeToolboxVersion(item, options));
+                        ToolboxVersion toolboxVersion = options.ShouldReadThroughProxy<ToolboxVersion>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ToolboxVersion>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ToolboxVersion.DeserializeToolboxVersion(item, options);
+                        array.Add(toolboxVersion);
                     }
                     data = array;
                     continue;

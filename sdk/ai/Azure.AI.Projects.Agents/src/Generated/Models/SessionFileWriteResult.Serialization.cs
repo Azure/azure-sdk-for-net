@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeSessionFileWriteResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="SessionFileWriteResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SessionFileWriteResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<SessionFileWriteResult>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SessionFileWriteResult>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSessionFileWriteResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SessionFileWriteResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

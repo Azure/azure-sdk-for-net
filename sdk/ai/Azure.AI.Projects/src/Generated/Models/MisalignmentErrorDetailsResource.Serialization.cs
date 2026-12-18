@@ -178,7 +178,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    steer = MisalignmentSteer.DeserializeMisalignmentSteer(prop.Value, options);
+                    steer = options.ShouldReadThroughProxy<MisalignmentSteer>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MisalignmentSteer>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MisalignmentSteer.DeserializeMisalignmentSteer(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

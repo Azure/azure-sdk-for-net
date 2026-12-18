@@ -129,7 +129,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    authentication = TelemetryEndpointAuthentication.DeserializeTelemetryEndpointAuthentication(prop.Value, options);
+                    authentication = options.ShouldReadThroughProxy<TelemetryEndpointAuthentication>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelemetryEndpointAuthentication>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelemetryEndpointAuthentication.DeserializeTelemetryEndpointAuthentication(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

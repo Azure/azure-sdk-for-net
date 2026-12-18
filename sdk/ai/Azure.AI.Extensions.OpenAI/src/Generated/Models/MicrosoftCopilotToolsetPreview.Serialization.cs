@@ -146,7 +146,7 @@ namespace Azure.AI.Extensions.OpenAI
                     {
                         continue;
                     }
-                    defaultConfig = MicrosoftCopilotToolsetDefaultConfig.DeserializeMicrosoftCopilotToolsetDefaultConfig(prop.Value, options);
+                    defaultConfig = options.ShouldReadThroughProxy<MicrosoftCopilotToolsetDefaultConfig>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<MicrosoftCopilotToolsetDefaultConfig>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : MicrosoftCopilotToolsetDefaultConfig.DeserializeMicrosoftCopilotToolsetDefaultConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("configs"u8))
@@ -158,7 +158,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<MicrosoftCopilotToolsetConfig> array = new List<MicrosoftCopilotToolsetConfig>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MicrosoftCopilotToolsetConfig.DeserializeMicrosoftCopilotToolsetConfig(item, options));
+                        MicrosoftCopilotToolsetConfig microsoftCopilotToolsetConfig = options.ShouldReadThroughProxy<MicrosoftCopilotToolsetConfig>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<MicrosoftCopilotToolsetConfig>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : MicrosoftCopilotToolsetConfig.DeserializeMicrosoftCopilotToolsetConfig(item, options);
+                        array.Add(microsoftCopilotToolsetConfig);
                     }
                     configs = array;
                     continue;

@@ -140,7 +140,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    invocationsModeration = RaiInvocationModeration.DeserializeRaiInvocationModeration(prop.Value, options);
+                    invocationsModeration = options.ShouldReadThroughProxy<RaiInvocationModeration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<RaiInvocationModeration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : RaiInvocationModeration.DeserializeRaiInvocationModeration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

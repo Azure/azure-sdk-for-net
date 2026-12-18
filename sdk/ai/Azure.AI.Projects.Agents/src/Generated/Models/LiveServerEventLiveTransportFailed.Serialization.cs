@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = LiveTransportCallError.DeserializeLiveTransportCallError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<LiveTransportCallError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveTransportCallError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveTransportCallError.DeserializeLiveTransportCallError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

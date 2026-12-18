@@ -117,7 +117,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = AgentOptimizationTargetCompletionDataSource.DeserializeAgentOptimizationTargetCompletionDataSource(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<AgentOptimizationTargetCompletionDataSource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTargetCompletionDataSource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTargetCompletionDataSource.DeserializeAgentOptimizationTargetCompletionDataSource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Agents
     public partial class BetaVoiceAgentsLiveConversations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of BetaVoiceAgentsLiveConversations for mocking. </summary>
@@ -28,12 +29,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal BetaVoiceAgentsLiveConversations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal BetaVoiceAgentsLiveConversations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -123,7 +126,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = GetLiveAgentConversation(agentName, conversationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceAgentLiveConversation)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAgentLiveConversation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets a stored Live conversation; fetch items separately. Returns 404 if absent or not stored. </summary>
@@ -139,7 +142,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = await GetLiveAgentConversationAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceAgentLiveConversation)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAgentLiveConversation.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -327,7 +330,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = GetLiveAgentConversationItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceAgentLiveConversationItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAgentLiveConversationItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets a stored item by ID. Returns 404 if the item or conversation is absent. </summary>
@@ -345,7 +348,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = await GetLiveAgentConversationItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceAgentLiveConversationItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAgentLiveConversationItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -435,7 +438,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = GetLiveAgentConversationAudioItem(agentName, conversationId, itemId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceAudioItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAudioItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets captured speech-audio metadata. BYOS uses unsigned blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items. </summary>
@@ -453,7 +456,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             ClientResult result = await GetLiveAgentConversationAudioItemAsync(agentName, conversationId, itemId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceAudioItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceAudioItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -645,7 +648,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = GetLiveAgentConversationAudio(agentName, conversationId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((VoiceRecording)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceRecording.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Gets merged stereo recording metadata (user left, assistant right). BYOS uses unsigned blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization; pending responses may include Retry-After. </summary>
@@ -661,7 +664,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             ClientResult result = await GetLiveAgentConversationAudioAsync(agentName, conversationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((VoiceRecording)result, result.GetRawResponse());
+            return ClientResult.FromValue(VoiceRecording.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

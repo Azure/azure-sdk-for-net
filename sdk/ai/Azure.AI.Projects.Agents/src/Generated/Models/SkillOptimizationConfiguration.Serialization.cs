@@ -137,7 +137,8 @@ namespace Azure.AI.Projects.Agents
                     List<OptimizationContext> array = new List<OptimizationContext>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OptimizationContext.DeserializeOptimizationContext(item, options));
+                        OptimizationContext optimizationContext = options.ShouldReadThroughProxy<OptimizationContext>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<OptimizationContext>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : OptimizationContext.DeserializeOptimizationContext(item, options);
+                        array.Add(optimizationContext);
                     }
                     context = array;
                     continue;
@@ -157,7 +158,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    evaluationConfiguration = SkillOptimizationEvaluationConfiguration.DeserializeSkillOptimizationEvaluationConfiguration(prop.Value, options);
+                    evaluationConfiguration = options.ShouldReadThroughProxy<SkillOptimizationEvaluationConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<SkillOptimizationEvaluationConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : SkillOptimizationEvaluationConfiguration.DeserializeSkillOptimizationEvaluationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

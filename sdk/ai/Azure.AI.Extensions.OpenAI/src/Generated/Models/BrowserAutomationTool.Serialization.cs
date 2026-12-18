@@ -128,7 +128,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("browser_automation"u8))
                 {
-                    browserAutomation = BrowserAutomationToolOptions.DeserializeBrowserAutomationToolOptions(prop.Value, options);
+                    browserAutomation = options.ShouldReadThroughProxy<BrowserAutomationToolOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<BrowserAutomationToolOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : BrowserAutomationToolOptions.DeserializeBrowserAutomationToolOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

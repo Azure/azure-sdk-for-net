@@ -74,6 +74,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeVoiceRecording(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="VoiceRecording"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static VoiceRecording FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<VoiceRecording>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<VoiceRecording>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeVoiceRecording(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<VoiceRecording>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -183,7 +196,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("channel_layout"u8))
                 {
-                    channelLayout = VoiceRecordingChannelLayout.DeserializeVoiceRecordingChannelLayout(prop.Value, options);
+                    channelLayout = options.ShouldReadThroughProxy<VoiceRecordingChannelLayout>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceRecordingChannelLayout>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceRecordingChannelLayout.DeserializeVoiceRecordingChannelLayout(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("duration_ms"u8))

@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("latest"u8))
                 {
-                    latest = ProjectsAgentVersion.DeserializeProjectsAgentVersion(prop.Value, options);
+                    latest = options.ShouldReadThroughProxy<ProjectsAgentVersion>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ProjectsAgentVersion>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ProjectsAgentVersion.DeserializeProjectsAgentVersion(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

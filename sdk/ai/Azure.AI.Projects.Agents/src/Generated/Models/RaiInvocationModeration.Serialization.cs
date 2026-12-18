@@ -252,7 +252,8 @@ namespace Azure.AI.Projects.Agents
                     List<RaiSseTextSelector> array = new List<RaiSseTextSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RaiSseTextSelector.DeserializeRaiSseTextSelector(item, options));
+                        RaiSseTextSelector raiSseTextSelector = options.ShouldReadThroughProxy<RaiSseTextSelector>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<RaiSseTextSelector>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : RaiSseTextSelector.DeserializeRaiSseTextSelector(item, options);
+                        array.Add(raiSseTextSelector);
                     }
                     streamSelectors = array;
                     continue;

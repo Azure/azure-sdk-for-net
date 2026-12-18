@@ -150,7 +150,8 @@ namespace Azure.AI.Projects.Agents
                     List<CredentialMatch> array = new List<CredentialMatch>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CredentialMatch.DeserializeCredentialMatch(item, options));
+                        CredentialMatch credentialMatch = options.ShouldReadThroughProxy<CredentialMatch>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<CredentialMatch>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : CredentialMatch.DeserializeCredentialMatch(item, options);
+                        array.Add(credentialMatch);
                     }
                     match = array;
                     continue;
@@ -164,7 +165,8 @@ namespace Azure.AI.Projects.Agents
                     List<CredentialHeader> array = new List<CredentialHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CredentialHeader.DeserializeCredentialHeader(item, options));
+                        CredentialHeader credentialHeader = options.ShouldReadThroughProxy<CredentialHeader>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<CredentialHeader>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : CredentialHeader.DeserializeCredentialHeader(item, options);
+                        array.Add(credentialHeader);
                     }
                     headers = array;
                     continue;

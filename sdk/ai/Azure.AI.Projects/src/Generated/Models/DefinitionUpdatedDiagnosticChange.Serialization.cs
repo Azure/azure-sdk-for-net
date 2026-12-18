@@ -155,7 +155,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("actor"u8))
                 {
-                    actor = EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
+                    actor = options.ShouldReadThroughProxy<EvaluatorDiagnosticActor>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorDiagnosticActor>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("field_changes"u8))
@@ -163,7 +163,8 @@ namespace Azure.AI.Projects
                     List<EvaluatorFieldChange> array = new List<EvaluatorFieldChange>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvaluatorFieldChange.DeserializeEvaluatorFieldChange(item, options));
+                        EvaluatorFieldChange evaluatorFieldChange = options.ShouldReadThroughProxy<EvaluatorFieldChange>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorFieldChange>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorFieldChange.DeserializeEvaluatorFieldChange(item, options);
+                        array.Add(evaluatorFieldChange);
                     }
                     fieldChanges = array;
                     continue;

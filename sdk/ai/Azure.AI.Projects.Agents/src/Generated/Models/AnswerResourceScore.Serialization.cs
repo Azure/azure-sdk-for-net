@@ -156,7 +156,8 @@ namespace Azure.AI.Projects.Agents
                     List<ScoreProbabilityResource> array = new List<ScoreProbabilityResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ScoreProbabilityResource.DeserializeScoreProbabilityResource(item, options));
+                        ScoreProbabilityResource scoreProbabilityResource = options.ShouldReadThroughProxy<ScoreProbabilityResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ScoreProbabilityResource>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ScoreProbabilityResource.DeserializeScoreProbabilityResource(item, options);
+                        array.Add(scoreProbabilityResource);
                     }
                     probabilities = array;
                     continue;

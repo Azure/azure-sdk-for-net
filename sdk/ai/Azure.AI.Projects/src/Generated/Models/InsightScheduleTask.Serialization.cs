@@ -140,7 +140,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("insight"u8))
                 {
-                    insight = ProjectsInsight.DeserializeProjectsInsight(prop.Value, options);
+                    insight = options.ShouldReadThroughProxy<ProjectsInsight>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsInsight>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsInsight.DeserializeProjectsInsight(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -69,12 +69,32 @@ namespace Azure.AI.Projects.Evaluation
             return BinaryContent.Create(projectsSchedule, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectsSchedule"/> from. </param>
         public static explicit operator ProjectsSchedule(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeProjectsSchedule(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectsSchedule"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ProjectsSchedule FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<ProjectsSchedule>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<ProjectsSchedule>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeProjectsSchedule(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -255,12 +275,12 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("trigger"u8))
                 {
-                    trigger = ScheduleTrigger.DeserializeScheduleTrigger(prop.Value, options);
+                    trigger = options.ShouldReadThroughProxy<ScheduleTrigger>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ScheduleTrigger>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ScheduleTrigger.DeserializeScheduleTrigger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("task"u8))
                 {
-                    task = ProjectsScheduleTask.DeserializeProjectsScheduleTask(prop.Value, options);
+                    task = options.ShouldReadThroughProxy<ProjectsScheduleTask>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsScheduleTask>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsScheduleTask.DeserializeProjectsScheduleTask(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
