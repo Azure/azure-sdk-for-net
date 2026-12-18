@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Security.KeyVault.Administration
     public partial class KeyVaultAccessControlClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://vault.azure.net/.default" };
         private readonly string _apiVersion;
 
@@ -102,7 +104,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual Response<KeyVaultRoleDefinition> DeleteRoleDefinition(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
             Response result = DeleteRoleDefinition(scope, roleDefinitionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            return Response.FromValue(KeyVaultRoleDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes a custom role definition. </summary>
@@ -113,7 +115,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual async Task<Response<KeyVaultRoleDefinition>> DeleteRoleDefinitionAsync(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
             Response result = await DeleteRoleDefinitionAsync(scope, roleDefinitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            return Response.FromValue(KeyVaultRoleDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -184,8 +186,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleDefinition> CreateOrUpdateRoleDefinition(string scope, string roleDefinitionName, RoleDefinitionCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateRoleDefinition(scope, roleDefinitionName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = CreateOrUpdateRoleDefinition(scope, roleDefinitionName, parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(KeyVaultRoleDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates or updates a custom role definition. </summary>
@@ -196,8 +198,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleDefinition>> CreateOrUpdateRoleDefinitionAsync(string scope, string roleDefinitionName, RoleDefinitionCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateRoleDefinitionAsync(scope, roleDefinitionName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            Response result = await CreateOrUpdateRoleDefinitionAsync(scope, roleDefinitionName, parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(KeyVaultRoleDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -266,7 +268,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual Response<KeyVaultRoleDefinition> GetRoleDefinition(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
             Response result = GetRoleDefinition(scope, roleDefinitionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            return Response.FromValue(KeyVaultRoleDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the specified role definition. </summary>
@@ -277,7 +279,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual async Task<Response<KeyVaultRoleDefinition>> GetRoleDefinitionAsync(string scope, string roleDefinitionName, CancellationToken cancellationToken = default)
         {
             Response result = await GetRoleDefinitionAsync(scope, roleDefinitionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleDefinition)result, result);
+            return Response.FromValue(KeyVaultRoleDefinition.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -295,7 +297,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetRoleDefinitions(string scope, string filter, RequestContext context)
         {
-            return new GetRoleDefinitionsCollectionResult(this, scope, filter, context, "KeyVaultAccessControlClient.GetRoleDefinitions");
+            return new GetRoleDefinitionsCollectionResult(
+                this,
+                scope,
+                filter,
+                context,
+                "KeyVaultAccessControlClient.GetRoleDefinitions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -313,7 +321,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetRoleDefinitionsAsync(string scope, string filter, RequestContext context)
         {
-            return new GetRoleDefinitionsAsyncCollectionResult(this, scope, filter, context, "KeyVaultAccessControlClient.GetRoleDefinitions");
+            return new GetRoleDefinitionsAsyncCollectionResult(
+                this,
+                scope,
+                filter,
+                context,
+                "KeyVaultAccessControlClient.GetRoleDefinitions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get all role definitions that are applicable at scope and above. </summary>
@@ -323,7 +337,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<KeyVaultRoleDefinition> GetRoleDefinitions(string scope, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoleDefinitionsCollectionResultOfT(this, scope, filter, cancellationToken.ToRequestContext(), "KeyVaultAccessControlClient.GetRoleDefinitions");
+            return new GetRoleDefinitionsCollectionResultOfT(
+                this,
+                scope,
+                filter,
+                cancellationToken.ToRequestContext(),
+                "KeyVaultAccessControlClient.GetRoleDefinitions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get all role definitions that are applicable at scope and above. </summary>
@@ -333,7 +353,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<KeyVaultRoleDefinition> GetRoleDefinitionsAsync(string scope, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoleDefinitionsAsyncCollectionResultOfT(this, scope, filter, cancellationToken.ToRequestContext(), "KeyVaultAccessControlClient.GetRoleDefinitions");
+            return new GetRoleDefinitionsAsyncCollectionResultOfT(
+                this,
+                scope,
+                filter,
+                cancellationToken.ToRequestContext(),
+                "KeyVaultAccessControlClient.GetRoleDefinitions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -402,7 +428,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual Response<KeyVaultRoleAssignment> DeleteRoleAssignment(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
             Response result = DeleteRoleAssignment(scope, roleAssignmentName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            return Response.FromValue(KeyVaultRoleAssignment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes a role assignment. </summary>
@@ -413,7 +439,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual async Task<Response<KeyVaultRoleAssignment>> DeleteRoleAssignmentAsync(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
             Response result = await DeleteRoleAssignmentAsync(scope, roleAssignmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            return Response.FromValue(KeyVaultRoleAssignment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -484,8 +510,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<KeyVaultRoleAssignment> CreateRoleAssignment(string scope, string roleAssignmentName, RoleAssignmentCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = CreateRoleAssignment(scope, roleAssignmentName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = CreateRoleAssignment(scope, roleAssignmentName, parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(KeyVaultRoleAssignment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a role assignment. </summary>
@@ -496,8 +522,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<KeyVaultRoleAssignment>> CreateRoleAssignmentAsync(string scope, string roleAssignmentName, RoleAssignmentCreateParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateRoleAssignmentAsync(scope, roleAssignmentName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            Response result = await CreateRoleAssignmentAsync(scope, roleAssignmentName, parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(KeyVaultRoleAssignment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -566,7 +592,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual Response<KeyVaultRoleAssignment> GetRoleAssignment(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
             Response result = GetRoleAssignment(scope, roleAssignmentName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            return Response.FromValue(KeyVaultRoleAssignment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the specified role assignment. </summary>
@@ -577,7 +603,7 @@ namespace Azure.Security.KeyVault.Administration
         internal virtual async Task<Response<KeyVaultRoleAssignment>> GetRoleAssignmentAsync(string scope, string roleAssignmentName, CancellationToken cancellationToken = default)
         {
             Response result = await GetRoleAssignmentAsync(scope, roleAssignmentName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KeyVaultRoleAssignment)result, result);
+            return Response.FromValue(KeyVaultRoleAssignment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -595,7 +621,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetRoleAssignments(string scope, string filter, RequestContext context)
         {
-            return new GetRoleAssignmentsCollectionResult(this, scope, filter, context, "KeyVaultAccessControlClient.GetRoleAssignments");
+            return new GetRoleAssignmentsCollectionResult(
+                this,
+                scope,
+                filter,
+                context,
+                "KeyVaultAccessControlClient.GetRoleAssignments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -613,7 +645,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetRoleAssignmentsAsync(string scope, string filter, RequestContext context)
         {
-            return new GetRoleAssignmentsAsyncCollectionResult(this, scope, filter, context, "KeyVaultAccessControlClient.GetRoleAssignments");
+            return new GetRoleAssignmentsAsyncCollectionResult(
+                this,
+                scope,
+                filter,
+                context,
+                "KeyVaultAccessControlClient.GetRoleAssignments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Gets role assignments for a scope. </summary>
@@ -623,7 +661,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<KeyVaultRoleAssignment> GetRoleAssignments(string scope, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoleAssignmentsCollectionResultOfT(this, scope, filter, cancellationToken.ToRequestContext(), "KeyVaultAccessControlClient.GetRoleAssignments");
+            return new GetRoleAssignmentsCollectionResultOfT(
+                this,
+                scope,
+                filter,
+                cancellationToken.ToRequestContext(),
+                "KeyVaultAccessControlClient.GetRoleAssignments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Gets role assignments for a scope. </summary>
@@ -633,7 +677,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<KeyVaultRoleAssignment> GetRoleAssignmentsAsync(string scope, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new GetRoleAssignmentsAsyncCollectionResultOfT(this, scope, filter, cancellationToken.ToRequestContext(), "KeyVaultAccessControlClient.GetRoleAssignments");
+            return new GetRoleAssignmentsAsyncCollectionResultOfT(
+                this,
+                scope,
+                filter,
+                cancellationToken.ToRequestContext(),
+                "KeyVaultAccessControlClient.GetRoleAssignments",
+                _modelReaderWriterOptions);
         }
     }
 }

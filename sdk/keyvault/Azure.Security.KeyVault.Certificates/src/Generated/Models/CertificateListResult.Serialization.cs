@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return DeserializeCertificateListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CertificateListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CertificateListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CertificateListResult>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<CertificateListResult>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCertificateListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CertificateListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     List<CertificateItem> array = new List<CertificateItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CertificateItem.DeserializeCertificateItem(item, options));
+                        CertificateItem certificateItem = options.ShouldReadThroughProxy<CertificateItem>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<CertificateItem>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : CertificateItem.DeserializeCertificateItem(item, options);
+                        array.Add(certificateItem);
                     }
                     value = array;
                     continue;

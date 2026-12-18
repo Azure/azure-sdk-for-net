@@ -71,6 +71,13 @@ namespace Azure.Security.KeyVault.Secrets.Models
             return RequestContent.Create(secretSetParameters, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SecretSetParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -203,7 +210,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                     {
                         continue;
                     }
-                    secretAttributes = SecretAttributesBundle.DeserializeSecretAttributesBundle(prop.Value, options);
+                    secretAttributes = options.ShouldReadThroughProxy<SecretAttributesBundle>(AzureSecurityKeyVaultSecretsContext.Default) ? ModelReaderWriter.Read<SecretAttributesBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultSecretsContext.Default) : SecretAttributesBundle.DeserializeSecretAttributesBundle(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

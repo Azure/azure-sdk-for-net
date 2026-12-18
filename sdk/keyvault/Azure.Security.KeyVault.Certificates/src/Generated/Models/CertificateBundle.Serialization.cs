@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return DeserializeCertificateBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CertificateBundle"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CertificateBundle FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CertificateBundle>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<CertificateBundle>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCertificateBundle(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CertificateBundle>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -227,7 +239,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    policy = CertificatePolicyBundle.DeserializeCertificatePolicyBundle(prop.Value, options);
+                    policy = options.ShouldReadThroughProxy<CertificatePolicyBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<CertificatePolicyBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : CertificatePolicyBundle.DeserializeCertificatePolicyBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cer"u8))
@@ -250,7 +262,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    attributes = CertificateAttributesBundle.DeserializeCertificateAttributesBundle(prop.Value, options);
+                    attributes = options.ShouldReadThroughProxy<CertificateAttributesBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<CertificateAttributesBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : CertificateAttributesBundle.DeserializeCertificateAttributesBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

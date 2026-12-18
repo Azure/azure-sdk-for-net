@@ -170,7 +170,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                     {
                         continue;
                     }
-                    attributes = SecretAttributesBundle.DeserializeSecretAttributesBundle(prop.Value, options);
+                    attributes = options.ShouldReadThroughProxy<SecretAttributesBundle>(AzureSecurityKeyVaultSecretsContext.Default) ? ModelReaderWriter.Read<SecretAttributesBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultSecretsContext.Default) : SecretAttributesBundle.DeserializeSecretAttributesBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

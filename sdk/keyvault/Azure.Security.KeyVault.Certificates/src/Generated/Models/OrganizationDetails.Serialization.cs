@@ -149,7 +149,8 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     List<AdministratorDetails> array = new List<AdministratorDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AdministratorDetails.DeserializeAdministratorDetails(item, options));
+                        AdministratorDetails administratorDetails = options.ShouldReadThroughProxy<AdministratorDetails>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<AdministratorDetails>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : AdministratorDetails.DeserializeAdministratorDetails(item, options);
+                        array.Add(administratorDetails);
                     }
                     adminDetails = array;
                     continue;

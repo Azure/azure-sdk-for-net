@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Security.KeyVault.Secrets
     internal partial class KeyVaultSecretsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://vault.azure.net/.default" };
         private readonly string _apiVersion;
 
@@ -52,6 +54,7 @@ namespace Azure.Security.KeyVault.Secrets
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -135,8 +138,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SecretBundle> SetSecret(string secretName, SecretSetParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = SetSecret(secretName, parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = SetSecret(secretName, parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The SET operation adds a secret to the Azure Key Vault. If the named secret already exists, Azure Key Vault creates a new version of that secret. This operation requires the secrets/set permission. </summary>
@@ -146,8 +149,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SecretBundle>> SetSecretAsync(string secretName, SecretSetParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await SetSecretAsync(secretName, parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = await SetSecretAsync(secretName, parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -213,7 +216,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual Response<DeletedSecretBundle> DeleteSecret(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = DeleteSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            return Response.FromValue(DeletedSecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The DELETE operation applies to any secret stored in Azure Key Vault. DELETE cannot be applied to an individual version of a secret. This operation requires the secrets/delete permission. </summary>
@@ -223,7 +226,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual async Task<Response<DeletedSecretBundle>> DeleteSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = await DeleteSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            return Response.FromValue(DeletedSecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -355,7 +358,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual Response<SecretBundle> GetSecret(string secretName, string secretVersion, Models.ContentType? outContentType = default, CancellationToken cancellationToken = default)
         {
             Response result = GetSecret(secretName, secretVersion, outContentType?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The GET operation is applicable to any secret stored in Azure Key Vault. This operation requires the secrets/get permission. </summary>
@@ -367,7 +370,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual async Task<Response<SecretBundle>> GetSecretAsync(string secretName, string secretVersion, Models.ContentType? outContentType = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetSecretAsync(secretName, secretVersion, outContentType?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -384,7 +387,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetSecrets(int? maxresults, RequestContext context)
         {
-            return new GetSecretsCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetSecrets");
+            return new GetSecretsCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -401,7 +404,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetSecretsAsync(int? maxresults, RequestContext context)
         {
-            return new GetSecretsAsyncCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetSecrets");
+            return new GetSecretsAsyncCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary> The Get Secrets operation is applicable to the entire vault. However, only the base secret identifier and its attributes are provided in the response. Individual secret versions are not listed in the response. This operation requires the secrets/list permission. </summary>
@@ -410,7 +413,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<SecretItem> GetSecrets(int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetSecretsCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetSecrets");
+            return new GetSecretsCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary> The Get Secrets operation is applicable to the entire vault. However, only the base secret identifier and its attributes are provided in the response. Individual secret versions are not listed in the response. This operation requires the secrets/list permission. </summary>
@@ -419,7 +422,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<SecretItem> GetSecretsAsync(int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetSecretsAsyncCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetSecrets");
+            return new GetSecretsAsyncCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -437,7 +440,13 @@ namespace Azure.Security.KeyVault.Secrets
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetSecretVersions(string secretName, int? maxresults, RequestContext context)
         {
-            return new GetSecretVersionsCollectionResult(this, secretName, maxresults, context, "KeyVaultSecretsClient.GetSecretVersions");
+            return new GetSecretVersionsCollectionResult(
+                this,
+                secretName,
+                maxresults,
+                context,
+                "KeyVaultSecretsClient.GetSecretVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -455,7 +464,13 @@ namespace Azure.Security.KeyVault.Secrets
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetSecretVersionsAsync(string secretName, int? maxresults, RequestContext context)
         {
-            return new GetSecretVersionsAsyncCollectionResult(this, secretName, maxresults, context, "KeyVaultSecretsClient.GetSecretVersions");
+            return new GetSecretVersionsAsyncCollectionResult(
+                this,
+                secretName,
+                maxresults,
+                context,
+                "KeyVaultSecretsClient.GetSecretVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> The full secret identifier and attributes are provided in the response. No values are returned for the secrets. This operations requires the secrets/list permission. </summary>
@@ -465,7 +480,13 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<SecretItem> GetSecretVersions(string secretName, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetSecretVersionsCollectionResultOfT(this, secretName, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetSecretVersions");
+            return new GetSecretVersionsCollectionResultOfT(
+                this,
+                secretName,
+                maxresults,
+                cancellationToken.ToRequestContext(),
+                "KeyVaultSecretsClient.GetSecretVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> The full secret identifier and attributes are provided in the response. No values are returned for the secrets. This operations requires the secrets/list permission. </summary>
@@ -475,7 +496,13 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<SecretItem> GetSecretVersionsAsync(string secretName, int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetSecretVersionsAsyncCollectionResultOfT(this, secretName, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetSecretVersions");
+            return new GetSecretVersionsAsyncCollectionResultOfT(
+                this,
+                secretName,
+                maxresults,
+                cancellationToken.ToRequestContext(),
+                "KeyVaultSecretsClient.GetSecretVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -492,7 +519,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetDeletedSecrets(int? maxresults, RequestContext context)
         {
-            return new GetDeletedSecretsCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetDeletedSecrets");
+            return new GetDeletedSecretsCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetDeletedSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -509,7 +536,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetDeletedSecretsAsync(int? maxresults, RequestContext context)
         {
-            return new GetDeletedSecretsAsyncCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetDeletedSecrets");
+            return new GetDeletedSecretsAsyncCollectionResult(this, maxresults, context, "KeyVaultSecretsClient.GetDeletedSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary> The Get Deleted Secrets operation returns the secrets that have been deleted for a vault enabled for soft-delete. This operation requires the secrets/list permission. </summary>
@@ -518,7 +545,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<DeletedSecretItem> GetDeletedSecrets(int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeletedSecretsCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetDeletedSecrets");
+            return new GetDeletedSecretsCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetDeletedSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary> The Get Deleted Secrets operation returns the secrets that have been deleted for a vault enabled for soft-delete. This operation requires the secrets/list permission. </summary>
@@ -527,7 +554,7 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<DeletedSecretItem> GetDeletedSecretsAsync(int? maxresults = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeletedSecretsAsyncCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetDeletedSecrets");
+            return new GetDeletedSecretsAsyncCollectionResultOfT(this, maxresults, cancellationToken.ToRequestContext(), "KeyVaultSecretsClient.GetDeletedSecrets", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -593,7 +620,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual Response<DeletedSecretBundle> GetDeletedSecret(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = GetDeletedSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            return Response.FromValue(DeletedSecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The Get Deleted Secret operation returns the specified deleted secret along with its attributes. This operation requires the secrets/get permission. </summary>
@@ -603,7 +630,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual async Task<Response<DeletedSecretBundle>> GetDeletedSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = await GetDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeletedSecretBundle)result, result);
+            return Response.FromValue(DeletedSecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -743,7 +770,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual Response<SecretBundle> RecoverDeletedSecret(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = RecoverDeletedSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Recovers the deleted secret in the specified vault. This operation can only be performed on a soft-delete enabled vault. This operation requires the secrets/recover permission. </summary>
@@ -753,7 +780,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual async Task<Response<SecretBundle>> RecoverDeletedSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = await RecoverDeletedSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -819,7 +846,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual Response<BackupSecretResult> BackupSecret(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = BackupSecret(secretName, cancellationToken.ToRequestContext());
-            return Response.FromValue((BackupSecretResult)result, result);
+            return Response.FromValue(BackupSecretResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Requests that a backup of the specified secret be downloaded to the client. All versions of the secret will be downloaded. This operation requires the secrets/backup permission. </summary>
@@ -829,7 +856,7 @@ namespace Azure.Security.KeyVault.Secrets
         internal virtual async Task<Response<BackupSecretResult>> BackupSecretAsync(string secretName, CancellationToken cancellationToken = default)
         {
             Response result = await BackupSecretAsync(secretName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BackupSecretResult)result, result);
+            return Response.FromValue(BackupSecretResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -894,8 +921,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SecretBundle> RestoreSecret(SecretRestoreParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = RestoreSecret(parameters, cancellationToken.ToRequestContext());
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = RestoreSecret(parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Restores a backed up secret, and all its versions, to a vault. This operation requires the secrets/restore permission. </summary>
@@ -904,8 +931,8 @@ namespace Azure.Security.KeyVault.Secrets
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SecretBundle>> RestoreSecretAsync(SecretRestoreParameters parameters, CancellationToken cancellationToken = default)
         {
-            Response result = await RestoreSecretAsync(parameters, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SecretBundle)result, result);
+            Response result = await RestoreSecretAsync(parameters.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SecretBundle.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }
