@@ -66,11 +66,9 @@ extends:
               Location: East US
               DeployTestResources: false
               UseFederatedAuth: true
-              IgnoreTestFailures: false
               CloudConfig:
                 Cloud: Public
                 ServiceConnection: azure-sdk-tests
-                UseAzureCliForTests: true
                 SubscriptionConfiguration:
                 SubscriptionConfigurations:
                 SubscriptionConfigurationFilePaths:

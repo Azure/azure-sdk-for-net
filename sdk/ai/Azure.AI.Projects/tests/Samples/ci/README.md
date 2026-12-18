@@ -113,17 +113,14 @@ Preflight checks do not reserve capacity across parallel workers.
   Overrides must support the selected APIs: reasoning models can reject
   sampling defaults used internally by the classic Agents service even when
   the sample does not set sampling parameters.
-- Build and live tests opt into the shared template's Azure CLI task through
-  `CloudConfig.Public.UseAzureCliForTests`. The task authenticates the same
-  service connection and sets `AZURE_TOKEN_CREDENTIALS=AzureCliCredential`,
-  restricting the samples' unmodified `DefaultAzureCredential` to that scoped
-  CLI session rather than the agent's managed identity. This selector requires
-  Azure.Identity 1.15.0 or later. Other pipelines keep their existing test task
-  unless they opt in.
-  The three test environments still use `AzurePipelinesCredential` with the task's service-connection
-  tenant/client/connection IDs and the runtime `SYSTEM_ACCESSTOKEN`. Missing
-  metadata or a mismatched target tenant fails without falling back to the
-  agent's managed identity. Tokens are not written to state or artifacts.
+- Build and live tests use the shared template's existing federated-auth
+  `AzurePowerShell@5` task and its service connection. The samples'
+  `DefaultAzureCredential` uses the scoped Azure PowerShell login; the test
+  environments use `AzurePipelinesCredential` with the task's
+  service-connection tenant/client/connection IDs and runtime
+  `SYSTEM_ACCESSTOKEN`. Missing metadata or a mismatched target tenant fails
+  without falling back to the agent's managed identity. Tokens are not written
+  to state or artifacts.
   Local developer runs still use `DefaultAzureCredential`. Failed tests fail
   the job.
 - An always-run step calls the existing ownership-checked cleanup script.
