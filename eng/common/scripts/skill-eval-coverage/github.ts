@@ -159,9 +159,10 @@ async function getChangedPaths(api: GitHubApi, repo: string, pr: PullRequest): P
 }
 
 export function shouldRunLint(paths: string[]): boolean {
-  // The original blocking lint scope must not depend on PR-editable coverage configuration.
+  // The blocking lint scope must not depend on PR-editable coverage configuration.
   return paths.some((file) => file.startsWith(".github/skills/") ||
-    file.startsWith("eng/skill-eval/") || file === ".github/workflows/skill-eval.yml");
+    file.startsWith("eng/skill-eval/") || file === ".github/workflows/skill-eval.yml" ||
+    file === "package.json" || file === "pnpm-lock.yaml" || file === "pnpm-workspace.yaml");
 }
 
 function affectsCoverage(paths: string[], config: CoverageConfig): boolean {

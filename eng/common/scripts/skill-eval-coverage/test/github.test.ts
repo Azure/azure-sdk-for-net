@@ -171,9 +171,9 @@ test("pipeline-only changes neither read skill trees nor create coverage comment
   assert.ok(f.calls.every((route) => !route.includes("/git/")));
 });
 
-test("lint selection preserves original paths even when skill coverage is missing", () => {
+test("lint selection includes skill, workflow, and workspace dependency changes", () => {
   for (const file of [skillFile, evalFile, ".github/skills/example/references/guide.md",
-    "eng/skill-eval/package-lock.json", config.workflow]) {
+    "eng/skill-eval/package.json", config.workflow, "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) {
     assert.equal(shouldRunLint([file]), true, file);
   }
   for (const file of ["README.md", "tools/example/file.ts", "eng/common/scripts/skill-eval-coverage/check.ts"]) {
@@ -182,13 +182,13 @@ test("lint selection preserves original paths even when skill coverage is missin
   assert.equal(shouldRunLint([]), false);
 });
 
-test("nondefault coverage configuration cannot disable the original blocking lint selectors", async () => {
+test("nondefault coverage configuration cannot disable the blocking lint selectors", async () => {
   const alternate = parseConfig(JSON.stringify({ ...config,
     skillsRoot: ".github/other-skills", workflow: ".github/workflows/other-coverage.yml" }));
   const f = fixture();
-  const originalPaths = [skillFile, "eng/skill-eval/package-lock.json", ".github/workflows/skill-eval.yml"];
+  const lintPaths = [skillFile, "eng/skill-eval/package.json", ".github/workflows/skill-eval.yml", "pnpm-lock.yaml"];
   assert.deepEqual((await checkPullRequest(f.api, repo, f.pr, alternate, [skillFile])).skills, []);
-  for (const file of originalPaths) {
+  for (const file of lintPaths) {
     assert.equal(shouldRunLint([file, ".github/skill-eval-coverage.json"]), true, file);
   }
   assert.equal(shouldRunLint([".github/other-skills/example/SKILL.md"]), false);
