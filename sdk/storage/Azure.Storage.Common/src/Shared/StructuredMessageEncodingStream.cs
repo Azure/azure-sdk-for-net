@@ -35,7 +35,7 @@ internal class StructuredMessageEncodingStream : Stream
     /// Gets the 1-indexed segment number the underlying stream is currently positioned in.
     /// 1-indexed to match segment labelling as specified by SM spec.
     /// </summary>
-    private int CurrentInnerSegment => (int)Math.Floor(_innerStream.Position / (float)_segmentContentLength) + 1;
+    private int CurrentInnerSegment => (int)(_innerStream.Position / _segmentContentLength) + 1;
 
     /// <summary>
     /// Gets the 1-indexed segment number the encoded data stream is currently positioned in.
@@ -68,7 +68,7 @@ internal class StructuredMessageEncodingStream : Stream
     private int TotalSegments => GetTotalSegments(_innerStream, _segmentContentLength);
     private static int GetTotalSegments(Stream innerStream, long segmentContentLength)
     {
-        return (int)Math.Ceiling(innerStream.Length / (float)segmentContentLength);
+        return (int)((innerStream.Length + segmentContentLength - 1) / segmentContentLength);
     }
     #endregion
 
