@@ -19,7 +19,7 @@ namespace Payload.Xml
     {
         protected ModelWithUnwrappedModelArrayValue() => throw null;
 
-        internal ModelWithUnwrappedModelArrayValue(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
+        internal ModelWithUnwrappedModelArrayValue(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

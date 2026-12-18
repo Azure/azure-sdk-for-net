@@ -19,7 +19,7 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization._IndividuallyPar
     {
         protected NestedWithMultipleClient() => throw null;
 
-        internal NestedWithMultipleClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string name, string region) => throw null;
+        internal NestedWithMultipleClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string name, string region, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public NestedWithMultipleClient(string name, string region) : this(new Uri("http://localhost:3000"), name, region, new IndividuallyParentClientOptions()) => throw null;
 

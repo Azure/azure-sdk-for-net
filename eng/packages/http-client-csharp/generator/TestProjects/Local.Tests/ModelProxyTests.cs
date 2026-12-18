@@ -433,6 +433,41 @@ namespace TestProjects.Local.Tests
             Assert.AreEqual(1, proxy.ReadCount);
         }
 
+        // Customizations can construct sub-clients without the options, as they did before model proxies. Those sub-clients
+        // use the shared wire options: no proxies, and XML bodies keep the XmlWriterContent serialization.
+        [Test]
+        public void SubClientsConstructedWithoutOptionsUseWireOptions()
+        {
+            var proxy = new TreeProxy();
+            var handler = new StubHandler(("""<Tree><species>tree</species><id>response</id><height>10</height><age>5</age></Tree>""", "application/xml"));
+            var client = CreateClient(handler, proxy);
+            var plants = new PlantOperations(client.ClientDiagnostics, client.Pipeline, new Uri("https://example.com"));
+
+            var result = plants.UpdateTree(new Tree("request", 10, 5));
+
+            Assert.AreEqual("<Tree><species>tree</species><id>request</id><height>10</height><age>5</age></Tree>", ReadXmlWriterContent(handler.RawRequestBodies.Single()));
+            Assert.AreEqual("response", result.Value.Id);
+            Assert.AreEqual(0, proxy.WriteCount);
+            Assert.AreEqual(0, proxy.ReadCount);
+        }
+
+        // Customizations can construct collection results without the options, passing the diagnostic scope last as they did
+        // before model proxies. Those collection results read their pages with the shared wire options.
+        [Test]
+        public void CollectionResultsConstructedWithoutOptionsUseWireOptions()
+        {
+            var proxy = new ThingProxy();
+            var handler = new StubHandler(
+                ("""{"things":[{"name":"first"}],"next":"https://example.com/link?page=2"}""", "application/json"),
+                ("""{"things":[{"name":"second"}]}""", "application/json"));
+            var client = CreateClient(handler, proxy);
+
+            var items = new BasicTypeSpecClient.GetWithNextLinkCollectionResultOfT(client, null, "BasicTypeSpecClient.GetWithNextLink").ToArray();
+
+            Assert.AreEqual(new[] { "first", "second" }, items.Select(item => item.Name));
+            Assert.AreEqual(0, proxy.ReadCount);
+        }
+
         // Clients read and write models that also support JSON with the XML copy of their options when the payload is XML.
         // Proxies registered for other types don't change those operations: they match a client without proxies.
         [Test]

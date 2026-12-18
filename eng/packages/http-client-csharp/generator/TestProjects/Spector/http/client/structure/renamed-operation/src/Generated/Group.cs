@@ -19,7 +19,7 @@ namespace Client.Structure.RenamedOperation
     {
         protected Group() => throw null;
 
-        internal Group(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, ClientType client) => throw null;
+        internal Group(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ClientType client, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

@@ -19,7 +19,7 @@ namespace Client.Structure.Service._Qux
     {
         protected Qux() => throw null;
 
-        internal Qux(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, ClientType client) => throw null;
+        internal Qux(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ClientType client, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

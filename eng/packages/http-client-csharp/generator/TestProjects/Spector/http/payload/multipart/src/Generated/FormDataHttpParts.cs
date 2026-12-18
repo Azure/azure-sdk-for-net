@@ -23,7 +23,7 @@ namespace Payload.MultiPart._FormData.HttpParts
     {
         protected FormDataHttpParts() => throw null;
 
-        internal FormDataHttpParts(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
+        internal FormDataHttpParts(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

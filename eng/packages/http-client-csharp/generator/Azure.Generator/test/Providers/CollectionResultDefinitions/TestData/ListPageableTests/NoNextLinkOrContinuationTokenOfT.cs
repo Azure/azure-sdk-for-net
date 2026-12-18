@@ -25,14 +25,14 @@ namespace Samples
 
         /// <summary> Initializes a new instance of GetCatsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The CatClient client used to send requests. </param>
-        /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
         /// <param name="animalKind"> animalKind description. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public GetCatsCollectionResultOfT(global::Samples.CatClient client, global::System.ClientModel.Primitives.ModelReaderWriterOptions modelReaderWriterOptions, string animalKind, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
+        /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+        public GetCatsCollectionResultOfT(global::Samples.CatClient client, string animalKind, global::Azure.RequestContext context, string diagnosticScope, global::System.ClientModel.Primitives.ModelReaderWriterOptions modelReaderWriterOptions = null) : base((context?.CancellationToken ?? default))
         {
             _client = client;
-            _modelReaderWriterOptions = modelReaderWriterOptions;
+            _modelReaderWriterOptions = (modelReaderWriterOptions ?? global::Samples.ModelSerializationExtensions.WireOptions);
             _animalKind = animalKind;
             _context = context;
             _diagnosticScope = diagnosticScope;

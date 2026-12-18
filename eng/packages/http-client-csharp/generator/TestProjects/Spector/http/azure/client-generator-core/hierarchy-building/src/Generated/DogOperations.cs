@@ -19,7 +19,7 @@ namespace Specs.Azure.ClientGenerator.Core.HierarchyBuilding
     {
         protected DogOperations() => throw null;
 
-        internal DogOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
+        internal DogOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

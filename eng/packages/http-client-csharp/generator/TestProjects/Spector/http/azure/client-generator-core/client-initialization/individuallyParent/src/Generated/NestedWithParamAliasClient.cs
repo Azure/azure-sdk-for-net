@@ -19,7 +19,7 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization._IndividuallyPar
     {
         protected NestedWithParamAliasClient() => throw null;
 
-        internal NestedWithParamAliasClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint, string blobName) => throw null;
+        internal NestedWithParamAliasClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string blobName, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public NestedWithParamAliasClient(string blobName) : this(new Uri("http://localhost:3000"), blobName, new IndividuallyParentClientOptions()) => throw null;
 

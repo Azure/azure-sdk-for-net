@@ -62,19 +62,19 @@ namespace Samples
         /// <summary> Initializes a new instance of Animal. </summary>
         public virtual global::Samples.Animal GetAnimalClient()
         {
-            return (global::System.Threading.Volatile.Read(ref _cachedAnimal) ?? (global::System.Threading.Interlocked.CompareExchange(ref _cachedAnimal, new global::Samples.Animal(Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedAnimal));
+            return (global::System.Threading.Volatile.Read(ref _cachedAnimal) ?? (global::System.Threading.Interlocked.CompareExchange(ref _cachedAnimal, new global::Samples.Animal(Pipeline, _endpoint, _modelReaderWriterOptions), null) ?? _cachedAnimal));
         }
 
         /// <summary> Initializes a new instance of Dog. </summary>
         public virtual global::Samples.Dog GetDogClient()
         {
-            return (global::System.Threading.Volatile.Read(ref _cachedDog) ?? (global::System.Threading.Interlocked.CompareExchange(ref _cachedDog, new global::Samples.Dog(Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedDog));
+            return (global::System.Threading.Volatile.Read(ref _cachedDog) ?? (global::System.Threading.Interlocked.CompareExchange(ref _cachedDog, new global::Samples.Dog(Pipeline, _endpoint, _modelReaderWriterOptions), null) ?? _cachedDog));
         }
 
         /// <summary> Initializes a new instance of Husky. </summary>
         public virtual global::Samples.Husky GetHuskyClient()
         {
-            return (global::System.Threading.Volatile.Read(ref _cachedHusky) ?? (global::System.Threading.Interlocked.CompareExchange(ref _cachedHusky, new global::Samples.Husky(Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedHusky));
+            return (global::System.Threading.Volatile.Read(ref _cachedHusky) ?? (global::System.Threading.Interlocked.CompareExchange(ref _cachedHusky, new global::Samples.Husky(Pipeline, _endpoint, _modelReaderWriterOptions), null) ?? _cachedHusky));
         }
     }
 }

@@ -17,7 +17,7 @@ namespace Routes._QueryParameters.QueryContinuation
     {
         protected QueryParametersQueryContinuation() => throw null;
 
-        internal QueryParametersQueryContinuation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
+        internal QueryParametersQueryContinuation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

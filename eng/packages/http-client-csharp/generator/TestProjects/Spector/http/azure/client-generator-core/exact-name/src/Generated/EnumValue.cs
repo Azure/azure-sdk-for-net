@@ -19,7 +19,7 @@ namespace Specs.Azure.ClientGenerator.Core.ExactName._EnumValue
     {
         protected EnumValue() => throw null;
 
-        internal EnumValue(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
+        internal EnumValue(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

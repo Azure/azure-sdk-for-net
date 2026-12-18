@@ -396,7 +396,7 @@ namespace Azure.Generator.Visitors
                 [
                     Return(new NewInstanceExpression(
                         newInstance.Type,
-                        [.. newInstance.Parameters, Literal(scopeName)],
+                        InsertScopeArgument(newInstance.Parameters, Literal(scopeName), method.EnclosingType),
                         newInstance.InitExpression))
                 ];
                 method.Update(bodyStatements: updatedStatements);
@@ -417,13 +417,23 @@ namespace Azure.Generator.Visitors
                     {
                         keyword.Update(keyword.Keyword, new NewInstanceExpression(
                             returnNewInstance.Type,
-                            [.. returnNewInstance.Parameters, Literal(scopeName)],
+                            InsertScopeArgument(returnNewInstance.Parameters, Literal(scopeName), method.EnclosingType),
                             returnNewInstance.InitExpression));
                     }
                     updatedStatements.Add(statement);
                 }
                 method.Update(bodyStatements: updatedStatements);
             }
+        }
+
+        // Collection results that read their pages take the client's model reader/writer options as their last, optional
+        // argument, so the scope goes before them, matching the order of the collection result's constructor parameters.
+        private static IReadOnlyList<ValueExpression> InsertScopeArgument(IReadOnlyList<ValueExpression> arguments, ValueExpression scope, TypeProvider enclosingType)
+        {
+            var options = (enclosingType as ClientProvider)?.ModelReaderWriterOptionsField?.AsValueExpression;
+            return options != null && arguments.Count > 0 && ReferenceEquals(arguments[^1], options)
+                ? [.. arguments.Take(arguments.Count - 1), scope, options]
+                : [.. arguments, scope];
         }
 
         private static bool IsSubClientFactoryMethod(ScmMethodProvider method)

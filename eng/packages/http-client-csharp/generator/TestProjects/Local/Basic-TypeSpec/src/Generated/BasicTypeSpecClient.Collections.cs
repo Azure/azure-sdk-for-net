@@ -29,13 +29,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithNextLinkCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -98,13 +98,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithNextLinkAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkAsyncCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -184,13 +184,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithNextLinkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -248,13 +248,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithNextLinkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -329,13 +329,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithStringNextLinkCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -399,13 +399,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithStringNextLinkAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkAsyncCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -486,13 +486,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithStringNextLinkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -551,13 +551,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithStringNextLinkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -796,13 +796,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithHeaderNextLinkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -867,13 +867,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithHeaderNextLinkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1127,14 +1127,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithHeaderNextLinkWithMaxPageCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1202,14 +1202,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1294,14 +1294,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1366,14 +1366,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenAsyncCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1455,14 +1455,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1522,14 +1522,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1607,15 +1607,15 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenWithMaxPageCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="numElements"></param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1683,15 +1683,15 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenWithMaxPageAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="numElements"></param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1776,15 +1776,15 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenWithMaxPageCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="numElements"></param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1847,15 +1847,15 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="numElements"></param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -2103,14 +2103,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenHeaderResponseCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenHeaderResponseCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -2177,14 +2177,14 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -2390,13 +2390,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithPagingCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPagingCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2441,13 +2441,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithPagingAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPagingAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2509,13 +2509,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithPublicPageModelCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPublicPageModelCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2578,13 +2578,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithPublicPageModelAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPublicPageModelAsyncCollectionResult(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2664,13 +2664,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithPublicPageModelCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPublicPageModelCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2728,13 +2728,13 @@ namespace BasicTypeSpec
 
             /// <summary> Initializes a new instance of GetWithPublicPageModelAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
-            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPublicPageModelAsyncCollectionResultOfT(BasicTypeSpecClient client, ModelReaderWriterOptions modelReaderWriterOptions, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _modelReaderWriterOptions = modelReaderWriterOptions;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }

@@ -19,7 +19,7 @@ namespace Specs.Azure.ClientGenerator.Core.ClientDoc._Documentation
     {
         protected Documentation() => throw null;
 
-        internal Documentation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint) => throw null;
+        internal Documentation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

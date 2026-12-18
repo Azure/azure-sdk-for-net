@@ -403,8 +403,12 @@ namespace Azure.Generator.Providers
             var ctors = base.BuildConstructors();
             foreach (var ctor in ctors)
             {
+                // The base constructor takes the model reader/writer options last and optional, so the scope goes before them:
+                // a required parameter can't follow an optional one, and handwritten callers pass the scope last.
+                var parameters = ctor.Signature.Parameters;
+                int scopeIndex = ModelReaderWriterOptionsField != null && parameters.Count > 0 ? parameters.Count - 1 : parameters.Count;
                 ctor.Signature.Update(
-                    parameters: [.. ctor.Signature.Parameters, ScopeParameter],
+                    parameters: [.. parameters.Take(scopeIndex), ScopeParameter, .. parameters.Skip(scopeIndex)],
                     initializer: new ConstructorInitializer(
                         true,
                         // Pass the request context cancellation token to the base Pageable constructor
@@ -415,10 +419,18 @@ namespace Azure.Generator.Providers
                     ? [ctor.BodyStatements, _scopeField.Assign(ScopeParameter).Terminate()]
                     : [_scopeField.Assign(ScopeParameter).Terminate()];
 
-                // Add XML doc for the scope parameter
+                // Add XML doc for the scope parameter, in the same position as the parameter
                 if (ctor.XmlDocs != null)
                 {
-                    List<XmlDocParamStatement> updatedParams = [.. ctor.XmlDocs.Parameters, new XmlDocParamStatement(ScopeParameter)];
+                    var docParameters = ctor.XmlDocs.Parameters;
+                    int docIndex = scopeIndex < parameters.Count
+                        ? docParameters.ToList().FindIndex(p => p.Parameter.Name == parameters[scopeIndex].Name)
+                        : -1;
+                    if (docIndex < 0)
+                    {
+                        docIndex = docParameters.Count;
+                    }
+                    List<XmlDocParamStatement> updatedParams = [.. docParameters.Take(docIndex), new XmlDocParamStatement(ScopeParameter), .. docParameters.Skip(docIndex)];
                     ctor.XmlDocs.Update(parameters: updatedParams);
                 }
 
