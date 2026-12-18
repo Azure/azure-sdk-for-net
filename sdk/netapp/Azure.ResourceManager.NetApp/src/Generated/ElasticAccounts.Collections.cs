@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticAccountListResult result = ElasticAccountListResult.FromResponse(response);
+                    NetAppElasticAccountListResult result = NetAppElasticAccountListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticAccountData>.FromValues((IReadOnlyList<NetAppElasticAccountData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticAccountListResult result = ElasticAccountListResult.FromResponse(response);
+                    NetAppElasticAccountListResult result = NetAppElasticAccountListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticAccountData>.FromValues((IReadOnlyList<NetAppElasticAccountData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticAccountListResult result = ElasticAccountListResult.FromResponse(response);
+                    NetAppElasticAccountListResult result = NetAppElasticAccountListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticAccountData>.FromValues((IReadOnlyList<NetAppElasticAccountData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticAccountListResult result = ElasticAccountListResult.FromResponse(response);
+                    NetAppElasticAccountListResult result = NetAppElasticAccountListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticAccountData>.FromValues((IReadOnlyList<NetAppElasticAccountData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

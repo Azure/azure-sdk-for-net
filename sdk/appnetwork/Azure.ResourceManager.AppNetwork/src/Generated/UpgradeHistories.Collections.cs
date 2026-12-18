@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.AppNetwork
                     {
                         yield break;
                     }
-                    UpgradeHistoryListResult result = UpgradeHistoryListResult.FromResponse(response);
+                    AppLinkUpgradeHistoryListResult result = AppLinkUpgradeHistoryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppLinkUpgradeHistory>.FromValues((IReadOnlyList<AppLinkUpgradeHistory>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.AppNetwork
                     {
                         yield break;
                     }
-                    UpgradeHistoryListResult result = UpgradeHistoryListResult.FromResponse(response);
+                    AppLinkUpgradeHistoryListResult result = AppLinkUpgradeHistoryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppLinkUpgradeHistory>.FromValues((IReadOnlyList<AppLinkUpgradeHistory>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    RoutingRuleListResult result = RoutingRuleListResult.FromResponse(response);
+                    NetworkManagerRoutingRuleListResult result = NetworkManagerRoutingRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkManagerRoutingRuleData>.FromValues((IReadOnlyList<NetworkManagerRoutingRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    RoutingRuleListResult result = RoutingRuleListResult.FromResponse(response);
+                    NetworkManagerRoutingRuleListResult result = NetworkManagerRoutingRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkManagerRoutingRuleData>.FromValues((IReadOnlyList<NetworkManagerRoutingRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

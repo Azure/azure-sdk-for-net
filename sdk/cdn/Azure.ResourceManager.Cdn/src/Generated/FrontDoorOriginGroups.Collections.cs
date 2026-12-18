@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    AFDOriginGroupListResult result = AFDOriginGroupListResult.FromResponse(response);
+                    FrontDoorOriginGroupListResult result = FrontDoorOriginGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorOriginGroupData>.FromValues((IReadOnlyList<FrontDoorOriginGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    AFDOriginGroupListResult result = AFDOriginGroupListResult.FromResponse(response);
+                    FrontDoorOriginGroupListResult result = FrontDoorOriginGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorOriginGroupData>.FromValues((IReadOnlyList<FrontDoorOriginGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

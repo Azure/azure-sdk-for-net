@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    ClusterList result = ClusterList.FromResponse(response);
+                    AvsPrivateCloudClusterList result = AvsPrivateCloudClusterList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudClusterData>.FromValues((IReadOnlyList<AvsPrivateCloudClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    ClusterList result = ClusterList.FromResponse(response);
+                    AvsPrivateCloudClusterList result = AvsPrivateCloudClusterList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudClusterData>.FromValues((IReadOnlyList<AvsPrivateCloudClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

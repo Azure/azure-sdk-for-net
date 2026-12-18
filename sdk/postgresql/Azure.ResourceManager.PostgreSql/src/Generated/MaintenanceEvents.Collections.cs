@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                     {
                         yield break;
                     }
-                    MaintenanceEventResourceListResult result = MaintenanceEventResourceListResult.FromResponse(response);
+                    PostgreSqlFlexibleServerMaintenanceEventListResult result = PostgreSqlFlexibleServerMaintenanceEventListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PostgreSqlFlexibleServerMaintenanceEventData>.FromValues((IReadOnlyList<PostgreSqlFlexibleServerMaintenanceEventData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
                     {
                         yield break;
                     }
-                    MaintenanceEventResourceListResult result = MaintenanceEventResourceListResult.FromResponse(response);
+                    PostgreSqlFlexibleServerMaintenanceEventListResult result = PostgreSqlFlexibleServerMaintenanceEventListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PostgreSqlFlexibleServerMaintenanceEventData>.FromValues((IReadOnlyList<PostgreSqlFlexibleServerMaintenanceEventData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

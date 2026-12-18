@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    CatalogListResult result = CatalogListResult.FromResponse(response);
+                    SphereCatalogListResult result = SphereCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereCatalogData>.FromValues((IReadOnlyList<SphereCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    CatalogListResult result = CatalogListResult.FromResponse(response);
+                    SphereCatalogListResult result = SphereCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereCatalogData>.FromValues((IReadOnlyList<SphereCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    CatalogListResult result = CatalogListResult.FromResponse(response);
+                    SphereCatalogListResult result = SphereCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereCatalogData>.FromValues((IReadOnlyList<SphereCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    CatalogListResult result = CatalogListResult.FromResponse(response);
+                    SphereCatalogListResult result = SphereCatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereCatalogData>.FromValues((IReadOnlyList<SphereCatalogData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeploymentListResult result = DeploymentListResult.FromResponse(response);
+                    SphereDeploymentListResult result = SphereDeploymentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeploymentData>.FromValues((IReadOnlyList<SphereDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -457,7 +457,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeploymentListResult result = DeploymentListResult.FromResponse(response);
+                    SphereDeploymentListResult result = SphereDeploymentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeploymentData>.FromValues((IReadOnlyList<SphereDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -551,7 +551,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceGroupListResult result = DeviceGroupListResult.FromResponse(response);
+                    SphereDeviceGroupListResult result = SphereDeviceGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceGroupData>.FromValues((IReadOnlyList<SphereDeviceGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -644,7 +644,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceGroupListResult result = DeviceGroupListResult.FromResponse(response);
+                    SphereDeviceGroupListResult result = SphereDeviceGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceGroupData>.FromValues((IReadOnlyList<SphereDeviceGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -916,7 +916,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceListResult result = DeviceListResult.FromResponse(response);
+                    SphereDeviceListResult result = SphereDeviceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceData>.FromValues((IReadOnlyList<SphereDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1006,7 +1006,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeviceListResult result = DeviceListResult.FromResponse(response);
+                    SphereDeviceListResult result = SphereDeviceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeviceData>.FromValues((IReadOnlyList<SphereDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

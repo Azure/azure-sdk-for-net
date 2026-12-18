@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    EnvironmentListResult result = EnvironmentListResult.FromResponse(response);
+                    ApiCenterEnvironmentListResult result = ApiCenterEnvironmentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterEnvironmentData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    EnvironmentListResult result = EnvironmentListResult.FromResponse(response);
+                    ApiCenterEnvironmentListResult result = ApiCenterEnvironmentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterEnvironmentData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

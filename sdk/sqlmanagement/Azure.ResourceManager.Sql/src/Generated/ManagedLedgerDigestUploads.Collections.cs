@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ManagedLedgerDigestUploadsListResult result = ManagedLedgerDigestUploadsListResult.FromResponse(response);
+                    ManagedLedgerDigestUploadListResult result = ManagedLedgerDigestUploadListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedLedgerDigestUploadData>.FromValues((IReadOnlyList<ManagedLedgerDigestUploadData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ManagedLedgerDigestUploadsListResult result = ManagedLedgerDigestUploadsListResult.FromResponse(response);
+                    ManagedLedgerDigestUploadListResult result = ManagedLedgerDigestUploadListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedLedgerDigestUploadData>.FromValues((IReadOnlyList<ManagedLedgerDigestUploadData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

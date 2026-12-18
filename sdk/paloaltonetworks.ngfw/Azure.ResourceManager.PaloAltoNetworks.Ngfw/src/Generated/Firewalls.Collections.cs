@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    FirewallResourceListResult result = FirewallResourceListResult.FromResponse(response);
+                    PaloAltoNetworksFirewallListResult result = PaloAltoNetworksFirewallListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PaloAltoNetworksFirewallData>.FromValues((IReadOnlyList<PaloAltoNetworksFirewallData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    FirewallResourceListResult result = FirewallResourceListResult.FromResponse(response);
+                    PaloAltoNetworksFirewallListResult result = PaloAltoNetworksFirewallListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PaloAltoNetworksFirewallData>.FromValues((IReadOnlyList<PaloAltoNetworksFirewallData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    FirewallResourceListResult result = FirewallResourceListResult.FromResponse(response);
+                    PaloAltoNetworksFirewallListResult result = PaloAltoNetworksFirewallListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PaloAltoNetworksFirewallData>.FromValues((IReadOnlyList<PaloAltoNetworksFirewallData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    FirewallResourceListResult result = FirewallResourceListResult.FromResponse(response);
+                    PaloAltoNetworksFirewallListResult result = PaloAltoNetworksFirewallListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PaloAltoNetworksFirewallData>.FromValues((IReadOnlyList<PaloAltoNetworksFirewallData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

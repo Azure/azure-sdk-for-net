@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    EmailConfigurationModelListResult result = EmailConfigurationModelListResult.FromResponse(response);
+                    DataReplicationEmailConfigurationListResult result = DataReplicationEmailConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationEmailConfigurationData>.FromValues((IReadOnlyList<DataReplicationEmailConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    EmailConfigurationModelListResult result = EmailConfigurationModelListResult.FromResponse(response);
+                    DataReplicationEmailConfigurationListResult result = DataReplicationEmailConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationEmailConfigurationData>.FromValues((IReadOnlyList<DataReplicationEmailConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

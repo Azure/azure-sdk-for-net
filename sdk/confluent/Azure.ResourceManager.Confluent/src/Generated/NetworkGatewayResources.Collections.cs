@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Confluent
                     {
                         yield break;
                     }
-                    NetworkGatewayResourceListResult result = NetworkGatewayResourceListResult.FromResponse(response);
+                    ConfluentNetworkGatewayListResult result = ConfluentNetworkGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConfluentNetworkGatewayData>.FromValues((IReadOnlyList<ConfluentNetworkGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Confluent
                     {
                         yield break;
                     }
-                    NetworkGatewayResourceListResult result = NetworkGatewayResourceListResult.FromResponse(response);
+                    ConfluentNetworkGatewayListResult result = ConfluentNetworkGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConfluentNetworkGatewayData>.FromValues((IReadOnlyList<ConfluentNetworkGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

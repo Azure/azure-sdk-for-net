@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ScVmm
                     {
                         yield break;
                     }
-                    CloudListResult result = CloudListResult.FromResponse(response);
+                    ScVmmCloudListResult result = ScVmmCloudListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ScVmmCloudData>.FromValues((IReadOnlyList<ScVmmCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ScVmm
                     {
                         yield break;
                     }
-                    CloudListResult result = CloudListResult.FromResponse(response);
+                    ScVmmCloudListResult result = ScVmmCloudListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ScVmmCloudData>.FromValues((IReadOnlyList<ScVmmCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ScVmm
                     {
                         yield break;
                     }
-                    CloudListResult result = CloudListResult.FromResponse(response);
+                    ScVmmCloudListResult result = ScVmmCloudListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ScVmmCloudData>.FromValues((IReadOnlyList<ScVmmCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ScVmm
                     {
                         yield break;
                     }
-                    CloudListResult result = CloudListResult.FromResponse(response);
+                    ScVmmCloudListResult result = ScVmmCloudListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ScVmmCloudData>.FromValues((IReadOnlyList<ScVmmCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
