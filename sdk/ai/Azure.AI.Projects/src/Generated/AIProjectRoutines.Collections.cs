@@ -17,6 +17,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutinesCollectionResult : CollectionResult
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly int? _limit;
             private readonly string _after;
@@ -33,9 +34,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutinesCollectionResult(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutinesCollectionResult(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _foundryFeatures = foundryFeatures;
                 _limit = limit;
                 _after = after;
@@ -54,7 +57,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutine)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutine.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -68,7 +71,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutine)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutine.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -100,6 +103,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutinesAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly int? _limit;
             private readonly string _after;
@@ -116,9 +120,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutinesAsyncCollectionResult(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutinesAsyncCollectionResult(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _foundryFeatures = foundryFeatures;
                 _limit = limit;
                 _after = after;
@@ -137,7 +143,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutine)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutine.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -151,7 +157,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutine)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutine.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -184,6 +190,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutinesCollectionResultOfT : CollectionResult<ProjectsRoutine>
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly int? _limit;
             private readonly string _after;
@@ -200,9 +207,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutinesCollectionResultOfT(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutinesCollectionResultOfT(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _foundryFeatures = foundryFeatures;
                 _limit = limit;
                 _after = after;
@@ -221,7 +230,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutine)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutine.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -235,7 +244,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutine)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutine.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -251,7 +260,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ProjectsRoutine> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedResultWithNextLinkRoutine)page).Data;
+                return PagedResultWithNextLinkRoutine.FromClientResult(page, _modelReaderWriterOptions).Data;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -276,6 +285,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutinesAsyncCollectionResultOfT : AsyncCollectionResult<ProjectsRoutine>
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _foundryFeatures;
             private readonly int? _limit;
             private readonly string _after;
@@ -292,9 +302,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutinesAsyncCollectionResultOfT(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutinesAsyncCollectionResultOfT(AIProjectRoutines client, string foundryFeatures, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _foundryFeatures = foundryFeatures;
                 _limit = limit;
                 _after = after;
@@ -313,7 +325,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutine)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutine.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -327,7 +339,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutine)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutine.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -343,7 +355,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ProjectsRoutine> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ProjectsRoutine item in ((PagedResultWithNextLinkRoutine)page).Data)
+                foreach (ProjectsRoutine item in PagedResultWithNextLinkRoutine.FromClientResult(page, _modelReaderWriterOptions).Data)
                 {
                     yield return item;
                     await Task.Yield();
@@ -371,6 +383,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutineRunsCollectionResult : CollectionResult
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _routineName;
             private readonly string _foundryFeatures;
             private readonly string _filter;
@@ -391,9 +404,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutineRunsCollectionResult(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutineRunsCollectionResult(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _routineName = routineName;
                 _foundryFeatures = foundryFeatures;
                 _filter = filter;
@@ -414,7 +429,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutineRun)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutineRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -428,7 +443,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutineRun)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutineRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -460,6 +475,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutineRunsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _routineName;
             private readonly string _foundryFeatures;
             private readonly string _filter;
@@ -480,9 +496,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutineRunsAsyncCollectionResult(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutineRunsAsyncCollectionResult(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _routineName = routineName;
                 _foundryFeatures = foundryFeatures;
                 _filter = filter;
@@ -503,7 +521,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutineRun)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutineRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -517,7 +535,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutineRun)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutineRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -550,6 +568,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutineRunsCollectionResultOfT : CollectionResult<RoutineRun>
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _routineName;
             private readonly string _foundryFeatures;
             private readonly string _filter;
@@ -570,9 +589,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutineRunsCollectionResultOfT(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutineRunsCollectionResultOfT(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _routineName = routineName;
                 _foundryFeatures = foundryFeatures;
                 _filter = filter;
@@ -593,7 +614,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutineRun)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutineRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -607,7 +628,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutineRun)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutineRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -623,7 +644,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<RoutineRun> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedResultWithNextLinkRoutineRun)page).Data;
+                return PagedResultWithNextLinkRoutineRun.FromClientResult(page, _modelReaderWriterOptions).Data;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -648,6 +669,7 @@ namespace Azure.AI.Projects
         internal partial class GetRoutineRunsAsyncCollectionResultOfT : AsyncCollectionResult<RoutineRun>
         {
             private readonly AIProjectRoutines _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _routineName;
             private readonly string _foundryFeatures;
             private readonly string _filter;
@@ -668,9 +690,11 @@ namespace Azure.AI.Projects
             /// for descending order.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetRoutineRunsAsyncCollectionResultOfT(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetRoutineRunsAsyncCollectionResultOfT(AIProjectRoutines client, string routineName, string foundryFeatures, string filter, int? limit, string after, string order, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _routineName = routineName;
                 _foundryFeatures = foundryFeatures;
                 _filter = filter;
@@ -691,7 +715,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedResultWithNextLinkRoutineRun)result).NextLink;
+                    nextPageUri = PagedResultWithNextLinkRoutineRun.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -705,7 +729,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedResultWithNextLinkRoutineRun)page).NextLink;
+                Uri nextPage = PagedResultWithNextLinkRoutineRun.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -721,7 +745,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<RoutineRun> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (RoutineRun item in ((PagedResultWithNextLinkRoutineRun)page).Data)
+                foreach (RoutineRun item in PagedResultWithNextLinkRoutineRun.FromClientResult(page, _modelReaderWriterOptions).Data)
                 {
                     yield return item;
                     await Task.Yield();

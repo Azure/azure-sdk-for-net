@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializeAgentsPagedResultAgentInsightMonitorListItem(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultAgentInsightMonitorListItem"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultAgentInsightMonitorListItem FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultAgentInsightMonitorListItem>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultAgentInsightMonitorListItem>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultAgentInsightMonitorListItem(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultAgentInsightMonitorListItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +170,8 @@ namespace Azure.AI.Projects
                     List<AgentInsightMonitorListItem> array = new List<AgentInsightMonitorListItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentInsightMonitorListItem.DeserializeAgentInsightMonitorListItem(item, options));
+                        AgentInsightMonitorListItem agentInsightMonitorListItem = options.ShouldReadThroughProxy<AgentInsightMonitorListItem>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightMonitorListItem>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightMonitorListItem.DeserializeAgentInsightMonitorListItem(item, options);
+                        array.Add(agentInsightMonitorListItem);
                     }
                     data = array;
                     continue;

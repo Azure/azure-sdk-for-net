@@ -132,7 +132,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("responses"u8))
                 {
-                    responses = LiveResponsesDelegationSettingsInputParam.DeserializeLiveResponsesDelegationSettingsInputParam(prop.Value, options);
+                    responses = options.ShouldReadThroughProxy<LiveResponsesDelegationSettingsInputParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveResponsesDelegationSettingsInputParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveResponsesDelegationSettingsInputParam.DeserializeLiveResponsesDelegationSettingsInputParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

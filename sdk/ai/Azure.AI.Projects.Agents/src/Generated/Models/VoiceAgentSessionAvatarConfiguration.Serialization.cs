@@ -177,7 +177,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    video = VoiceAgentAvatarVideoParameters.DeserializeVoiceAgentAvatarVideoParameters(prop.Value, options);
+                    video = options.ShouldReadThroughProxy<VoiceAgentAvatarVideoParameters>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarVideoParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarVideoParameters.DeserializeVoiceAgentAvatarVideoParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scene"u8))
@@ -186,7 +186,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    scene = VoiceAgentAvatarScene.DeserializeVoiceAgentAvatarScene(prop.Value, options);
+                    scene = options.ShouldReadThroughProxy<VoiceAgentAvatarScene>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarScene>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarScene.DeserializeVoiceAgentAvatarScene(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_audit_audio"u8))
@@ -208,7 +208,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentAvatarIceServer> array = new List<VoiceAgentAvatarIceServer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentAvatarIceServer.DeserializeVoiceAgentAvatarIceServer(item, options));
+                        VoiceAgentAvatarIceServer voiceAgentAvatarIceServer = options.ShouldReadThroughProxy<VoiceAgentAvatarIceServer>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarIceServer>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarIceServer.DeserializeVoiceAgentAvatarIceServer(item, options);
+                        array.Add(voiceAgentAvatarIceServer);
                     }
                     iceServers = array;
                     continue;

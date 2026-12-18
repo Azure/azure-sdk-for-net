@@ -171,7 +171,8 @@ namespace Azure.AI.Projects.Evaluation
                     Dictionary<string, EvaluatorMetric> dictionary = new Dictionary<string, EvaluatorMetric>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, EvaluatorMetric.DeserializeEvaluatorMetric(prop0.Value, options));
+                        EvaluatorMetric evaluatorMetric = options.ShouldReadThroughProxy<EvaluatorMetric>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorMetric>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorMetric.DeserializeEvaluatorMetric(prop0.Value, options);
+                        dictionary.Add(prop0.Name, evaluatorMetric);
                     }
                     metrics = dictionary;
                     continue;

@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Evaluation
             return DeserializePagedEvaluationTaxonomy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedEvaluationTaxonomy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedEvaluationTaxonomy FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedEvaluationTaxonomy>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedEvaluationTaxonomy>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedEvaluationTaxonomy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedEvaluationTaxonomy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +161,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvaluationTaxonomy> array = new List<EvaluationTaxonomy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvaluationTaxonomy.DeserializeEvaluationTaxonomy(item, options));
+                        EvaluationTaxonomy evaluationTaxonomy = options.ShouldReadThroughProxy<EvaluationTaxonomy>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationTaxonomy>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationTaxonomy.DeserializeEvaluationTaxonomy(item, options);
+                        array.Add(evaluationTaxonomy);
                     }
                     value = array;
                     continue;

@@ -68,12 +68,32 @@ namespace Azure.AI.Projects
             return BinaryContent.Create(modelVersion, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ModelVersion"/> from. </param>
         public static explicit operator ModelVersion(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeModelVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ModelVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ModelVersion FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<ModelVersion>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<ModelVersion>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeModelVersion(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -249,7 +269,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    source = ModelSourceData.DeserializeModelSourceData(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<ModelSourceData>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ModelSourceData>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ModelSourceData.DeserializeModelSourceData(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("loraConfig"u8))
@@ -258,7 +278,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    loraConfig = LoraConfig.DeserializeLoraConfig(prop.Value, options);
+                    loraConfig = options.ShouldReadThroughProxy<LoraConfig>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<LoraConfig>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : LoraConfig.DeserializeLoraConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("artifactProfile"u8))
@@ -267,7 +287,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    artifactProfile = ArtifactProfile.DeserializeArtifactProfile(prop.Value, options);
+                    artifactProfile = options.ShouldReadThroughProxy<ArtifactProfile>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ArtifactProfile>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ArtifactProfile.DeserializeArtifactProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warnings"u8))
@@ -279,7 +299,8 @@ namespace Azure.AI.Projects
                     List<FoundryModelWarning> array = new List<FoundryModelWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FoundryModelWarning.DeserializeFoundryModelWarning(item, options));
+                        FoundryModelWarning foundryModelWarning = options.ShouldReadThroughProxy<FoundryModelWarning>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<FoundryModelWarning>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : FoundryModelWarning.DeserializeFoundryModelWarning(item, options);
+                        array.Add(foundryModelWarning);
                     }
                     warnings = array;
                     continue;

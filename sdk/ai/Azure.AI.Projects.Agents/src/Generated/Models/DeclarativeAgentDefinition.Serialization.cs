@@ -254,7 +254,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = options.ShouldReadThroughProxy<ContentFilterConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ContentFilterConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("harness"u8))
@@ -263,7 +263,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    harness = AgentHarness.DeserializeAgentHarness(prop.Value, options);
+                    harness = options.ShouldReadThroughProxy<AgentHarness>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentHarness>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentHarness.DeserializeAgentHarness(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model"u8))
@@ -291,7 +291,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentSkillReference> array = new List<AgentSkillReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentSkillReference.DeserializeAgentSkillReference(item, options));
+                        AgentSkillReference agentSkillReference = options.ShouldReadThroughProxy<AgentSkillReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentSkillReference>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentSkillReference.DeserializeAgentSkillReference(item, options);
+                        array.Add(agentSkillReference);
                     }
                     skills = array;
                     continue;
@@ -351,7 +352,8 @@ namespace Azure.AI.Projects.Agents
                     Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options));
+                        StructuredInputDefinition structuredInputDefinition = options.ShouldReadThroughProxy<StructuredInputDefinition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<StructuredInputDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, structuredInputDefinition);
                     }
                     structuredInputs = dictionary;
                     continue;

@@ -255,7 +255,7 @@ namespace Azure.AI.Extensions.OpenAI
                     {
                         continue;
                     }
-                    misalignment = MisalignmentErrorDetailsResource.DeserializeMisalignmentErrorDetailsResource(prop.Value, options);
+                    misalignment = options.ShouldReadThroughProxy<MisalignmentErrorDetailsResource>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<MisalignmentErrorDetailsResource>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : MisalignmentErrorDetailsResource.DeserializeMisalignmentErrorDetailsResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("details"u8))
@@ -267,7 +267,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<FoundryOpenAIError> array = new List<FoundryOpenAIError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeFoundryOpenAIError(item, options));
+                        FoundryOpenAIError foundryOpenAIError = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : DeserializeFoundryOpenAIError(item, options);
+                        array.Add(foundryOpenAIError);
                     }
                     details = array;
                     continue;

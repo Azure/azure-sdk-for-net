@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

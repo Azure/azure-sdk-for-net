@@ -131,7 +131,8 @@ namespace Azure.AI.Projects.Agents
                     List<InlineVoiceSubagent> array = new List<InlineVoiceSubagent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InlineVoiceSubagent.DeserializeInlineVoiceSubagent(item, options));
+                        InlineVoiceSubagent inlineVoiceSubagent = options.ShouldReadThroughProxy<InlineVoiceSubagent>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<InlineVoiceSubagent>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : InlineVoiceSubagent.DeserializeInlineVoiceSubagent(item, options);
+                        array.Add(inlineVoiceSubagent);
                     }
                     subagents = array;
                     continue;
@@ -142,7 +143,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    handoffPolicy = VoiceAgentHandoffPolicy.DeserializeVoiceAgentHandoffPolicy(prop.Value, options);
+                    handoffPolicy = options.ShouldReadThroughProxy<VoiceAgentHandoffPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentHandoffPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentHandoffPolicy.DeserializeVoiceAgentHandoffPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

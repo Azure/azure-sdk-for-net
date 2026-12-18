@@ -167,7 +167,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("schedule"u8))
                 {
-                    schedule = RecurrenceSchedule.DeserializeRecurrenceSchedule(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<RecurrenceSchedule>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RecurrenceSchedule>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RecurrenceSchedule.DeserializeRecurrenceSchedule(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

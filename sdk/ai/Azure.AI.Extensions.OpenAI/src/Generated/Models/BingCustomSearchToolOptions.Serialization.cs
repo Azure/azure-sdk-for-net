@@ -133,7 +133,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<BingCustomSearchOptions> array = new List<BingCustomSearchOptions>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BingCustomSearchOptions.DeserializeBingCustomSearchOptions(item, options));
+                        BingCustomSearchOptions bingCustomSearchOptions = options.ShouldReadThroughProxy<BingCustomSearchOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<BingCustomSearchOptions>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : BingCustomSearchOptions.DeserializeBingCustomSearchOptions(item, options);
+                        array.Add(bingCustomSearchOptions);
                     }
                     searchConfigurations = array;
                     continue;

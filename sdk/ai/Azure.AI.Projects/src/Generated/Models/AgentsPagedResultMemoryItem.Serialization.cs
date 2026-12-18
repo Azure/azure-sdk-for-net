@@ -67,6 +67,19 @@ namespace Azure.AI.Projects
             return DeserializeAgentsPagedResultMemoryItem(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultMemoryItem"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultMemoryItem FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultMemoryItem>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultMemoryItem>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultMemoryItem(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultMemoryItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -158,7 +171,8 @@ namespace Azure.AI.Projects
                     List<MemoryItem> array = new List<MemoryItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MemoryItem.DeserializeMemoryItem(item, options));
+                        MemoryItem memoryItem = options.ShouldReadThroughProxy<MemoryItem>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryItem>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryItem.DeserializeMemoryItem(item, options);
+                        array.Add(memoryItem);
                     }
                     data = array;
                     continue;

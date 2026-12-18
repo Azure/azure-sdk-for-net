@@ -129,7 +129,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvalRunResultComparison> array = new List<EvalRunResultComparison>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvalRunResultComparison.DeserializeEvalRunResultComparison(item, options));
+                        EvalRunResultComparison evalRunResultComparison = options.ShouldReadThroughProxy<EvalRunResultComparison>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalRunResultComparison>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalRunResultComparison.DeserializeEvalRunResultComparison(item, options);
+                        array.Add(evalRunResultComparison);
                     }
                     comparisons = array;
                     continue;

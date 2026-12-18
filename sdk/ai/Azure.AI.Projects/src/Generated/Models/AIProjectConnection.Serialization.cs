@@ -61,6 +61,19 @@ namespace Azure.AI.Projects
             return DeserializeAIProjectConnection(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AIProjectConnection"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AIProjectConnection FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AIProjectConnection>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AIProjectConnection>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAIProjectConnection(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AIProjectConnection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -204,7 +217,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("credentials"u8))
                 {
-                    credentials = AIProjectConnectionBaseCredential.DeserializeAIProjectConnectionBaseCredential(prop.Value, options);
+                    credentials = options.ShouldReadThroughProxy<AIProjectConnectionBaseCredential>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AIProjectConnectionBaseCredential>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AIProjectConnectionBaseCredential.DeserializeAIProjectConnectionBaseCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

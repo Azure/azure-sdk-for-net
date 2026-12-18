@@ -201,7 +201,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    blueprintReference = AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
+                    blueprintReference = options.ShouldReadThroughProxy<AgentBlueprintReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentBlueprintReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("digital_worker_type"u8))

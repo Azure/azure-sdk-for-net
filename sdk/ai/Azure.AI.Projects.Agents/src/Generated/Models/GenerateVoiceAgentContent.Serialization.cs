@@ -226,7 +226,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentTool> array = new List<VoiceAgentTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentTool.DeserializeVoiceAgentTool(item, options));
+                        VoiceAgentTool voiceAgentTool = options.ShouldReadThroughProxy<VoiceAgentTool>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTool>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTool.DeserializeVoiceAgentTool(item, options);
+                        array.Add(voiceAgentTool);
                     }
                     tools = array;
                     continue;

@@ -15,6 +15,7 @@ namespace Azure.AI.Projects
     public partial class ProjectSchedules
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ProjectSchedules for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ProjectSchedules(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ProjectSchedules(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -206,7 +209,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             ClientResult result = Get(id, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified schedule resource. </summary>
@@ -220,7 +223,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             ClientResult result = await GetAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -242,7 +245,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(this, @type, enabled, options);
+                return new GetAllCollectionResult(this, @type, enabled, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -270,7 +273,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(this, @type, enabled, options);
+                return new GetAllAsyncCollectionResult(this, @type, enabled, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -286,7 +289,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ProjectsSchedule> GetAll(ScheduleTaskType? @type = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary> Returns schedules that match the supplied type and enabled filters. </summary>
@@ -296,7 +299,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ProjectsSchedule> GetAllAsync(ScheduleTaskType? @type = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -379,8 +382,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            ClientResult result = CreateOrUpdate(id, resource, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            ClientResult result = CreateOrUpdate(id, resource.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a new schedule or updates an existing schedule with the supplied definition. </summary>
@@ -395,8 +398,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            ClientResult result = await CreateOrUpdateAsync(id, resource, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            ClientResult result = await CreateOrUpdateAsync(id, resource.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ProjectsSchedule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -480,7 +483,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
             ClientResult result = GetRun(scheduleId, runId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ScheduleRun)result, result.GetRawResponse());
+            return ClientResult.FromValue(ScheduleRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified run for a schedule. </summary>
@@ -496,7 +499,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
             ClientResult result = await GetRunAsync(scheduleId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ScheduleRun)result, result.GetRawResponse());
+            return ClientResult.FromValue(ScheduleRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -523,7 +526,13 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                return new GetRunsCollectionResult(this, id, @type, enabled, options);
+                return new GetRunsCollectionResult(
+                    this,
+                    id,
+                    @type,
+                    enabled,
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -556,7 +565,13 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                return new GetRunsAsyncCollectionResult(this, id, @type, enabled, options);
+                return new GetRunsAsyncCollectionResult(
+                    this,
+                    id,
+                    @type,
+                    enabled,
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -577,7 +592,13 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return new GetRunsCollectionResultOfT(this, id, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetRunsCollectionResultOfT(
+                this,
+                id,
+                @type?.ToString(),
+                enabled,
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Returns schedule runs that match the supplied filters. </summary>
@@ -592,7 +613,13 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return new GetRunsAsyncCollectionResultOfT(this, id, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetRunsAsyncCollectionResultOfT(
+                this,
+                id,
+                @type?.ToString(),
+                enabled,
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
     }
 }

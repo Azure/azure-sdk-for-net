@@ -66,6 +66,19 @@ namespace Azure.AI.Speech.Transcription
             return DeserializeTranscriptionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TranscriptionResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TranscriptionResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<TranscriptionResult>(AzureAISpeechTranscriptionContext.Default))
+            {
+                return ModelReaderWriter.Read<TranscriptionResult>(response.Content, options, AzureAISpeechTranscriptionContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTranscriptionResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TranscriptionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -158,7 +171,8 @@ namespace Azure.AI.Speech.Transcription
                     List<ChannelCombinedPhrases> array = new List<ChannelCombinedPhrases>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ChannelCombinedPhrases.DeserializeChannelCombinedPhrases(item, options));
+                        ChannelCombinedPhrases channelCombinedPhrases = options.ShouldReadThroughProxy<ChannelCombinedPhrases>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<ChannelCombinedPhrases>(item.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : ChannelCombinedPhrases.DeserializeChannelCombinedPhrases(item, options);
+                        array.Add(channelCombinedPhrases);
                     }
                     combinedPhrases = array;
                     continue;
@@ -168,7 +182,8 @@ namespace Azure.AI.Speech.Transcription
                     List<TranscribedPhrase> array = new List<TranscribedPhrase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranscribedPhrase.DeserializeTranscribedPhrase(item, options));
+                        TranscribedPhrase transcribedPhrase = options.ShouldReadThroughProxy<TranscribedPhrase>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<TranscribedPhrase>(item.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : TranscribedPhrase.DeserializeTranscribedPhrase(item, options);
+                        array.Add(transcribedPhrase);
                     }
                     phrases = array;
                     continue;

@@ -144,7 +144,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = EvalJsonlFileContentSource.DeserializeEvalJsonlFileContentSource(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<EvalJsonlFileContentSource>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalJsonlFileContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalJsonlFileContentSource.DeserializeEvalJsonlFileContentSource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

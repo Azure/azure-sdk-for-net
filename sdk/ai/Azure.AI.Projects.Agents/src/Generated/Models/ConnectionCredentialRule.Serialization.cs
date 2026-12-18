@@ -154,7 +154,8 @@ namespace Azure.AI.Projects.Agents
                     List<CredentialDestination> array = new List<CredentialDestination>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CredentialDestination.DeserializeCredentialDestination(item, options));
+                        CredentialDestination credentialDestination = options.ShouldReadThroughProxy<CredentialDestination>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<CredentialDestination>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : CredentialDestination.DeserializeCredentialDestination(item, options);
+                        array.Add(credentialDestination);
                     }
                     destinations = array;
                     continue;

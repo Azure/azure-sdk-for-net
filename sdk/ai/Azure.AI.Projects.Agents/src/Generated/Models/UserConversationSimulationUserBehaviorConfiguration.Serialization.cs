@@ -127,7 +127,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    interruption = UserConversationSimulationInterruptionConfiguration.DeserializeUserConversationSimulationInterruptionConfiguration(prop.Value, options);
+                    interruption = options.ShouldReadThroughProxy<UserConversationSimulationInterruptionConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationInterruptionConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : UserConversationSimulationInterruptionConfiguration.DeserializeUserConversationSimulationInterruptionConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

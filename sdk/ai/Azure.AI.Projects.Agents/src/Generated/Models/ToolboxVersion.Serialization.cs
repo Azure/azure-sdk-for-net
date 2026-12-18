@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeToolboxVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ToolboxVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ToolboxVersion FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<ToolboxVersion>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ToolboxVersion>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeToolboxVersion(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ToolboxVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -245,7 +258,8 @@ namespace Azure.AI.Projects.Agents
                     List<ToolboxTool> array = new List<ToolboxTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolboxTool.DeserializeToolboxTool(item, options));
+                        ToolboxTool toolboxTool = options.ShouldReadThroughProxy<ToolboxTool>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ToolboxTool>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ToolboxTool.DeserializeToolboxTool(item, options);
+                        array.Add(toolboxTool);
                     }
                     tools = array;
                     continue;
@@ -259,7 +273,8 @@ namespace Azure.AI.Projects.Agents
                     List<ToolboxSkill> array = new List<ToolboxSkill>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolboxSkill.DeserializeToolboxSkill(item, options));
+                        ToolboxSkill toolboxSkill = options.ShouldReadThroughProxy<ToolboxSkill>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ToolboxSkill>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ToolboxSkill.DeserializeToolboxSkill(item, options);
+                        array.Add(toolboxSkill);
                     }
                     skills = array;
                     continue;
@@ -270,7 +285,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    policies = ToolboxPolicies.DeserializeToolboxPolicies(prop.Value, options);
+                    policies = options.ShouldReadThroughProxy<ToolboxPolicies>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ToolboxPolicies>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ToolboxPolicies.DeserializeToolboxPolicies(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

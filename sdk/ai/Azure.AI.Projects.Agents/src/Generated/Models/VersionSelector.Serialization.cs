@@ -128,7 +128,8 @@ namespace Azure.AI.Projects.Agents
                     List<VersionSelectionRule> array = new List<VersionSelectionRule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VersionSelectionRule.DeserializeVersionSelectionRule(item, options));
+                        VersionSelectionRule versionSelectionRule = options.ShouldReadThroughProxy<VersionSelectionRule>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VersionSelectionRule>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VersionSelectionRule.DeserializeVersionSelectionRule(item, options);
+                        array.Add(versionSelectionRule);
                     }
                     versionSelectionRules = array;
                     continue;

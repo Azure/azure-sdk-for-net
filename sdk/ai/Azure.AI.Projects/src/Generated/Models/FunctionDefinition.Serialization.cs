@@ -166,7 +166,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    parameters = FunctionParameters.DeserializeFunctionParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<FunctionParameters>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<FunctionParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : FunctionParameters.DeserializeFunctionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("strict"u8))

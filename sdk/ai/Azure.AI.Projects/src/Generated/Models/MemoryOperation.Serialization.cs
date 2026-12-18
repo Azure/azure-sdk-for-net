@@ -134,7 +134,7 @@ namespace Azure.AI.Projects.Memory
                 }
                 if (prop.NameEquals("memory_item"u8))
                 {
-                    memoryItem = MemoryItem.DeserializeMemoryItem(prop.Value, options);
+                    memoryItem = options.ShouldReadThroughProxy<MemoryItem>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryItem>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryItem.DeserializeMemoryItem(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -151,7 +151,8 @@ namespace Azure.AI.Projects.Agents
                     List<LiveDecisionScoreLevelParam> array = new List<LiveDecisionScoreLevelParam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LiveDecisionScoreLevelParam.DeserializeLiveDecisionScoreLevelParam(item, options));
+                        LiveDecisionScoreLevelParam liveDecisionScoreLevelParam = options.ShouldReadThroughProxy<LiveDecisionScoreLevelParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionScoreLevelParam>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionScoreLevelParam.DeserializeLiveDecisionScoreLevelParam(item, options);
+                        array.Add(liveDecisionScoreLevelParam);
                     }
                     levels = array;
                     continue;

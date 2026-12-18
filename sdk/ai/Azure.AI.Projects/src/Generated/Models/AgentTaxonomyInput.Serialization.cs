@@ -121,7 +121,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("target"u8))
                 {
-                    target = EvaluationTarget.DeserializeEvaluationTarget(prop.Value, options);
+                    target = options.ShouldReadThroughProxy<EvaluationTarget>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationTarget>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationTarget.DeserializeEvaluationTarget(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("riskCategories"u8))

@@ -117,7 +117,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("input_audio"u8))
                 {
-                    inputAudioProperty = InputAudioInputAudio.DeserializeInputAudioInputAudio(prop.Value, options);
+                    inputAudioProperty = options.ShouldReadThroughProxy<InputAudioInputAudio>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InputAudioInputAudio>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InputAudioInputAudio.DeserializeInputAudioInputAudio(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

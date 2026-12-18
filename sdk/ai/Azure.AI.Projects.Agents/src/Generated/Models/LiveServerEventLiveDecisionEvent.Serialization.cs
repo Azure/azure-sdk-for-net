@@ -205,7 +205,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("event"u8))
                 {
-                    @event = LiveDecisionCompleted.DeserializeLiveDecisionCompleted(prop.Value, options);
+                    @event = options.ShouldReadThroughProxy<LiveDecisionCompleted>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionCompleted>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionCompleted.DeserializeLiveDecisionCompleted(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

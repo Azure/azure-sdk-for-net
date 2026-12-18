@@ -15,6 +15,7 @@ namespace Azure.AI.Projects
     public partial class AIProjectRoutines
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectRoutines for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectRoutines(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AIProjectRoutines(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -120,8 +123,8 @@ namespace Azure.AI.Projects
                 action,
                 authorization,
                 default);
-            ClientResult result = CreateOrUpdate(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = CreateOrUpdate(routineName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a new routine or replaces an existing routine with the supplied definition. </summary>
@@ -143,8 +146,8 @@ namespace Azure.AI.Projects
                 action,
                 authorization,
                 default);
-            ClientResult result = await CreateOrUpdateAsync(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            ClientResult result = await CreateOrUpdateAsync(routineName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -213,7 +216,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<ProjectsRoutine> Get(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = Get(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified routine and its current configuration. </summary>
@@ -224,7 +227,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<ProjectsRoutine>> GetAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -293,7 +296,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<ProjectsRoutine> Enable(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = Enable(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Enables the specified routine so it can be dispatched. </summary>
@@ -304,7 +307,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<ProjectsRoutine>> EnableAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await EnableAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -373,7 +376,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<ProjectsRoutine> Disable(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = Disable(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Disables the specified routine so it no longer runs. </summary>
@@ -384,7 +387,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<ProjectsRoutine>> DisableAsync(string routineName, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await DisableAsync(routineName, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsRoutine)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsRoutine.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -417,7 +420,8 @@ namespace Azure.AI.Projects
                     limit,
                     after,
                     order,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -456,7 +460,8 @@ namespace Azure.AI.Projects
                     limit,
                     after,
                     order,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -577,7 +582,8 @@ namespace Azure.AI.Projects
                     limit,
                     after,
                     order,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -620,7 +626,8 @@ namespace Azure.AI.Projects
                     limit,
                     after,
                     order,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -698,8 +705,8 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<DispatchRoutineResult> Dispatch(string routineName, RoutineDispatchPayload payload = default, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             DispatchRoutineAsyncRequest spreadModel = new DispatchRoutineAsyncRequest(payload, default);
-            ClientResult result = Dispatch(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DispatchRoutineResult)result, result.GetRawResponse());
+            ClientResult result = Dispatch(routineName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(DispatchRoutineResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Queues an asynchronous dispatch for the specified routine. </summary>
@@ -711,8 +718,8 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<DispatchRoutineResult>> DispatchAsync(string routineName, RoutineDispatchPayload payload = default, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             DispatchRoutineAsyncRequest spreadModel = new DispatchRoutineAsyncRequest(payload, default);
-            ClientResult result = await DispatchAsync(routineName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DispatchRoutineResult)result, result.GetRawResponse());
+            ClientResult result = await DispatchAsync(routineName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(DispatchRoutineResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentOptimizationJobCandidates
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AgentOptimizationJobCandidates for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentOptimizationJobCandidates(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AgentOptimizationJobCandidates(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -79,7 +82,8 @@ namespace Azure.AI.Projects.Agents
                     order,
                     after,
                     before,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -126,7 +130,8 @@ namespace Azure.AI.Projects.Agents
                     order,
                     after,
                     before,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -161,7 +166,8 @@ namespace Azure.AI.Projects.Agents
                 order?.ToString(),
                 after,
                 before,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists candidates for the given optimization job with cursor pagination. Agent optimization can include the original baseline and multiple generated candidates; prompt and skill optimization generate a single candidate. Evaluated skill jobs also expose the original baseline for reporting through the existing evaluation field; the baseline is not a generated alternative. A generated skill candidate contains zero or more skill outcomes, not one candidate per skill. Each `output.mutations` item identifies a changed attribute by `type`; mutation `value` fields are omitted unless the client passes `expand=mutations`. </summary>
@@ -190,7 +196,8 @@ namespace Azure.AI.Projects.Agents
                 order?.ToString(),
                 after,
                 before,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -274,7 +281,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = GetCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a single candidate. Mutation values are always included. Skill optimization detail includes independent skill results, resolved context, and the persisted execution snapshot when available; these detail fields are omitted from candidate lists. </summary>
@@ -290,7 +297,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = await GetCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -374,7 +381,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = PromoteCandidate(jobId, candidateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Promotes a supported completed candidate to the Foundry agent stored in the parent job's target configuration. A skill-optimization candidate must be the evaluated learned candidate for a supported Prompt or Managed target; baseline, unevaluated, agentless, and unsupported-runtime skill candidates cannot be promoted. Skill promotion releases the exact evaluated candidate configuration without regenerating skills. Prompt-agent promotion creates a new agent version. Hosted-agent promotion currently records promotion metadata without deploying a new hosted-agent version. </summary>
@@ -390,7 +397,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(candidateId, nameof(candidateId));
 
             ClientResult result = await PromoteCandidateAsync(jobId, candidateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentOptimizationCandidate)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentOptimizationCandidate.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeTelephonyCallRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyCallRecord"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TelephonyCallRecord FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<TelephonyCallRecord>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<TelephonyCallRecord>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTelephonyCallRecord(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TelephonyCallRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -355,7 +368,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("timing"u8))
                 {
-                    timing = TelephonyCallTiming.DeserializeTelephonyCallTiming(prop.Value, options);
+                    timing = options.ShouldReadThroughProxy<TelephonyCallTiming>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallTiming>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallTiming.DeserializeTelephonyCallTiming(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("trace"u8))
@@ -364,7 +377,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    trace = TelephonyCallTrace.DeserializeTelephonyCallTrace(prop.Value, options);
+                    trace = options.ShouldReadThroughProxy<TelephonyCallTrace>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallTrace>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallTrace.DeserializeTelephonyCallTrace(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("events"u8))
@@ -372,7 +385,8 @@ namespace Azure.AI.Projects.Agents
                     List<TelephonyCallLifecycleEvent> array = new List<TelephonyCallLifecycleEvent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TelephonyCallLifecycleEvent.DeserializeTelephonyCallLifecycleEvent(item, options));
+                        TelephonyCallLifecycleEvent telephonyCallLifecycleEvent = options.ShouldReadThroughProxy<TelephonyCallLifecycleEvent>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallLifecycleEvent>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallLifecycleEvent.DeserializeTelephonyCallLifecycleEvent(item, options);
+                        array.Add(telephonyCallLifecycleEvent);
                     }
                     events = array;
                     continue;

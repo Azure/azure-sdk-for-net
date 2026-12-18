@@ -179,7 +179,7 @@ namespace Azure.AI.Extensions.OpenAI.Internal
                     {
                         continue;
                     }
-                    steer = MisalignmentSteer.DeserializeMisalignmentSteer(prop.Value, options);
+                    steer = options.ShouldReadThroughProxy<MisalignmentSteer>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<MisalignmentSteer>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : MisalignmentSteer.DeserializeMisalignmentSteer(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

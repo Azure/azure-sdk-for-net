@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializeDataGenerationJobResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="DataGenerationJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DataGenerationJobResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<DataGenerationJobResult>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<DataGenerationJobResult>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDataGenerationJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DataGenerationJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -169,7 +182,8 @@ namespace Azure.AI.Projects
                     List<DataGenerationJobOutput> array = new List<DataGenerationJobOutput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataGenerationJobOutput.DeserializeDataGenerationJobOutput(item, options));
+                        DataGenerationJobOutput dataGenerationJobOutput = options.ShouldReadThroughProxy<DataGenerationJobOutput>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationJobOutput>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationJobOutput.DeserializeDataGenerationJobOutput(item, options);
+                        array.Add(dataGenerationJobOutput);
                     }
                     outputs = array;
                     continue;
@@ -185,7 +199,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    tokenUsage = DataGenerationTokenUsage.DeserializeDataGenerationTokenUsage(prop.Value, options);
+                    tokenUsage = options.ShouldReadThroughProxy<DataGenerationTokenUsage>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationTokenUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationTokenUsage.DeserializeDataGenerationTokenUsage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warnings"u8))
@@ -197,7 +211,8 @@ namespace Azure.AI.Projects
                     List<DataGenerationWarning> array = new List<DataGenerationWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataGenerationWarning.DeserializeDataGenerationWarning(item, options));
+                        DataGenerationWarning dataGenerationWarning = options.ShouldReadThroughProxy<DataGenerationWarning>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationWarning>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationWarning.DeserializeDataGenerationWarning(item, options);
+                        array.Add(dataGenerationWarning);
                     }
                     warnings = array;
                     continue;

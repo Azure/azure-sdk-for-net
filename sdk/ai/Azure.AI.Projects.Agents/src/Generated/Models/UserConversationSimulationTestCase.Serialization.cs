@@ -160,7 +160,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    simulationConfiguration = UserConversationSimulationConfiguration.DeserializeUserConversationSimulationConfiguration(prop.Value, options);
+                    simulationConfiguration = options.ShouldReadThroughProxy<UserConversationSimulationConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : UserConversationSimulationConfiguration.DeserializeUserConversationSimulationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

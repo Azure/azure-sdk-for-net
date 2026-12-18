@@ -157,7 +157,7 @@ namespace Azure.AI.Extensions.OpenAI
                     {
                         continue;
                     }
-                    searchOptions = MemorySearchResultOptions.DeserializeMemorySearchResultOptions(prop.Value, options);
+                    searchOptions = options.ShouldReadThroughProxy<MemorySearchResultOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<MemorySearchResultOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : MemorySearchResultOptions.DeserializeMemorySearchResultOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("update_delay"u8))

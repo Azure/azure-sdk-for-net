@@ -69,12 +69,32 @@ namespace Azure.AI.Projects.Evaluation
             return BinaryContent.Create(projectsInsight, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectsInsight"/> from. </param>
         public static explicit operator ProjectsInsight(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeProjectsInsight(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectsInsight"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ProjectsInsight FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<ProjectsInsight>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<ProjectsInsight>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeProjectsInsight(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -177,7 +197,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = InsightsMetadata.DeserializeInsightsMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<InsightsMetadata>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightsMetadata>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightsMetadata.DeserializeInsightsMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("state"u8))
@@ -192,7 +212,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("request"u8))
                 {
-                    request = InsightRequest.DeserializeInsightRequest(prop.Value, options);
+                    request = options.ShouldReadThroughProxy<InsightRequest>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightRequest>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightRequest.DeserializeInsightRequest(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
@@ -201,7 +221,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    result = InsightResult.DeserializeInsightResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<InsightResult>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightResult>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightResult.DeserializeInsightResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
