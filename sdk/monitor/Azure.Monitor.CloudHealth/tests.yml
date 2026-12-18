@@ -1,0 +1,13 @@
+trigger: none
+
+extends:
+  template: /eng/pipelines/templates/stages/archetype-sdk-tests.yml
+  parameters:
+    ServiceDirectory: monitor
+    Project: Azure.Monitor.CloudHealth
+    SupportedClouds: 'Public'
+    Location: eastus
+    TestResourceDirectories:
+      - monitor/Azure.Monitor.CloudHealth/
+    EnvVars:
+      AZURE_DISABLE_BOOTSTRAPPING: true
