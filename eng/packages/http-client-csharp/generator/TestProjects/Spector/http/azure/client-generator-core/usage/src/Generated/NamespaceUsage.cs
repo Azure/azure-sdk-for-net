@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
@@ -17,7 +18,7 @@ namespace Specs.Azure.ClientGenerator.Core.Usage._NamespaceUsage
     {
         protected NamespaceUsage() => throw null;
 
-        internal NamespaceUsage(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal NamespaceUsage(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

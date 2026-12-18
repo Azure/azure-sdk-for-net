@@ -1,5 +1,4 @@
-global::System.ClientModel.Primitives.ModelReaderWriterOptions options = new global::System.ClientModel.Primitives.ModelReaderWriterOptions(format);
-switch (format)
+switch (options.Format)
 {
     case "X":
         global::Azure.Core.XmlWriterContent content = new global::Azure.Core.XmlWriterContent();

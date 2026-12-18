@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System;
-using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -12,7 +11,9 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Generator.Extensions;
 using Azure.Generator.Providers.Abstraction;
+using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
@@ -73,10 +74,12 @@ namespace Azure.Generator.Providers
         private string CreateRequestMethodName
             => Client.RestClient.GetCreateRequestMethod(_operation).Signature.Name;
 
+        // Protocol pages return each item as the service sent it, rebuilt by writing the item back with the shared JSON or XML
+        // options. The client's wire options can't be used: the wire format leaves out members such as read-only properties.
         private ValueExpression ProtocolSerializationOptions
             => _operation.Responses.First(r => !r.IsErrorResponse).SerializationOptions?.Xml != null
-                ? Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Xml))
-                : Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Json));
+                ? ModelReaderWriterOptionsSnippets.XmlFormatProperty
+                : ModelReaderWriterOptionsSnippets.JsonFormatProperty;
 
         // We use "_diagnosticScope" rather than "_scope" to reduce collision risk with API parameters.
         // If a collision does occur, the framework's CodeWriter dedup renames declarations but not
@@ -158,7 +161,7 @@ namespace Azure.Generator.Providers
                     out var responseVariable),
                 // Early exit if response is null
                 new IfStatement(responseVariable.Is(Null)) { new YieldBreakStatement() },
-                Declare("result", ResponseModelType, responseVariable.CastTo(ResponseModelType), out var resultVariable),
+                Declare("result", ResponseModelType, ToResponseModel(responseVariable), out var resultVariable),
             };
 
             // Determine the next page link/token from the current response BEFORE yielding, so that the
@@ -248,6 +251,15 @@ namespace Azure.Generator.Providers
             return new IfStatement(condition) { new YieldBreakStatement() };
         }
 
+        // Pages, including their next link or continuation token, are read with the client's options so the model proxies
+        // configured on the client options apply. The explicit cast operator can't take those options. Protocol pages keep
+        // the cast: their items are written back to BinaryData without proxies (see ProtocolSerializationOptions), so reading
+        // the page through the proxies would hand those writes items the proxies changed instead of what the service sent.
+        private ValueExpression ToResponseModel(ValueExpression response)
+            => !_isProtocol && ModelReaderWriterOptionsField != null && ModelProxyHelpers.HasFromResponseWithOptions(ResponseModel)
+                ? ModelProxyHelpers.FromResponse(ResponseModelType, response, ModelReaderWriterOptionsField)
+                : response.CastTo(ResponseModelType);
+
         private MethodBodyStatement[] ConvertItemsToListOfBinaryData(VariableExpression responseVariable, out VariableExpression itemsVariable)
         {
             return
@@ -256,12 +268,7 @@ namespace Azure.Generator.Providers
                     New.Instance(new CSharpType(typeof(List<>), typeof(BinaryData))), out itemsVariable),
                 new ForEachStatement("item", BuildGetPropertyExpression(Paging.ItemPropertySegments, responseVariable).As<IEnumerable<object>>(), out var itemVariable)
                 {
-                    itemsVariable.Invoke("Add", Static(typeof(ModelReaderWriter)).Invoke(nameof(ModelReaderWriter.Write),
-                        [
-                            itemVariable,
-                            ProtocolSerializationOptions,
-                            Static<ModelReaderWriterContextDefinition>().Property("Default")
-                        ])).Terminate()
+                    itemsVariable.Invoke("Add", ModelReaderWriterSnippets.Write(itemVariable, ProtocolSerializationOptions)).Terminate()
                 }
             ];
         }
@@ -275,7 +282,7 @@ namespace Azure.Generator.Providers
                         ? [PageSizeHintParameter, Null, EnumerationCancellationTokenParameter]
                         : [PageSizeHintParameter, Null], IsAsync),
                     out var responseVariable),
-                Declare("result", ResponseModelType, responseVariable.CastTo(ResponseModelType), out var resultVariable),
+                Declare("result", ResponseModelType, ToResponseModel(responseVariable), out var resultVariable),
             };
 
             if (_isProtocol)
@@ -396,8 +403,12 @@ namespace Azure.Generator.Providers
             var ctors = base.BuildConstructors();
             foreach (var ctor in ctors)
             {
+                // The base constructor takes the model reader/writer options last and optional, so the scope goes before them:
+                // a required parameter can't follow an optional one, and handwritten callers pass the scope last.
+                var parameters = ctor.Signature.Parameters;
+                int scopeIndex = ModelReaderWriterOptionsField != null && parameters.Count > 0 ? parameters.Count - 1 : parameters.Count;
                 ctor.Signature.Update(
-                    parameters: [.. ctor.Signature.Parameters, ScopeParameter],
+                    parameters: [.. parameters.Take(scopeIndex), ScopeParameter, .. parameters.Skip(scopeIndex)],
                     initializer: new ConstructorInitializer(
                         true,
                         // Pass the request context cancellation token to the base Pageable constructor
@@ -408,10 +419,18 @@ namespace Azure.Generator.Providers
                     ? [ctor.BodyStatements, _scopeField.Assign(ScopeParameter).Terminate()]
                     : [_scopeField.Assign(ScopeParameter).Terminate()];
 
-                // Add XML doc for the scope parameter
+                // Add XML doc for the scope parameter, in the same position as the parameter
                 if (ctor.XmlDocs != null)
                 {
-                    List<XmlDocParamStatement> updatedParams = [.. ctor.XmlDocs.Parameters, new XmlDocParamStatement(ScopeParameter)];
+                    var docParameters = ctor.XmlDocs.Parameters;
+                    int docIndex = scopeIndex < parameters.Count
+                        ? docParameters.ToList().FindIndex(p => p.Parameter.Name == parameters[scopeIndex].Name)
+                        : -1;
+                    if (docIndex < 0)
+                    {
+                        docIndex = docParameters.Count;
+                    }
+                    List<XmlDocParamStatement> updatedParams = [.. docParameters.Take(docIndex), new XmlDocParamStatement(ScopeParameter), .. docParameters.Skip(docIndex)];
                     ctor.XmlDocs.Update(parameters: updatedParams);
                 }
 

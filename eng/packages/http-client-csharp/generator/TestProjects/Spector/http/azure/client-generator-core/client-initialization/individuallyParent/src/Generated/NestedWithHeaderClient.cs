@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,7 +19,7 @@ namespace Specs.Azure.ClientGenerator.Core.ClientInitialization._IndividuallyPar
     {
         protected NestedWithHeaderClient() => throw null;
 
-        internal NestedWithHeaderClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string name) => throw null;
+        internal NestedWithHeaderClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string name, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public NestedWithHeaderClient(string name) : this(new Uri("http://localhost:3000"), name, new IndividuallyParentClientOptions()) => throw null;
 
