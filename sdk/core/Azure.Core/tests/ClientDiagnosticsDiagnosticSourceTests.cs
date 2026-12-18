@@ -298,6 +298,23 @@ namespace Azure.Core.Tests
             Assert.AreEqual("Microsoft.Azure.Core.Cool.Tests", ClientDiagnostics.GetResourceProviderNamespace(GetType().Assembly));
         }
 
+#if NETCOREAPP
+        [TestCase(typeof(ClientDiagnosticsDiagnosticSourceTests), "Microsoft.Azure.Core.Cool.Tests")]
+        [TestCase(typeof(object), null)]
+        public void GetResourceProviderNamespaceDoesNotAllocateOnRepeatedCalls(Type typeInAssembly, string expected)
+        {
+            Assembly assembly = typeInAssembly.Assembly;
+            ClientDiagnostics.GetResourceProviderNamespace(assembly);
+
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            string actual = ClientDiagnostics.GetResourceProviderNamespace(assembly);
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+            Assert.AreEqual(expected, actual);
+            Assert.AreEqual(0, allocated);
+        }
+#endif
+
         [Test]
         public void CreatesASingleListenerPerNamespace()
         {
