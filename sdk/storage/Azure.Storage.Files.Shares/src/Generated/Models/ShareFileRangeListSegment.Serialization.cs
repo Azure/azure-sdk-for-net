@@ -86,6 +86,23 @@ namespace Azure.Storage.Files.Shares.Models
             return DeserializeShareFileRangeListSegment(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ShareFileRangeListSegment"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ShareFileRangeListSegment FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ShareFileRangeListSegment>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<ShareFileRangeListSegment>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeShareFileRangeListSegment(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -162,7 +179,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         ranges = new List<FileRange>();
                     }
-                    ranges.Add(FileRange.DeserializeFileRange(child, options));
+                    FileRange fileRange = options.ShouldReadThroughProxy<FileRange>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<FileRange>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : FileRange.DeserializeFileRange(child, options);
+                    ranges.Add(fileRange);
                     continue;
                 }
                 if (localName == "ClearRange")
@@ -171,7 +189,8 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         clearRanges = new List<ClearRange>();
                     }
-                    clearRanges.Add(ClearRange.DeserializeClearRange(child, options));
+                    ClearRange clearRange = options.ShouldReadThroughProxy<ClearRange>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ClearRange>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ClearRange.DeserializeClearRange(child, options);
+                    clearRanges.Add(clearRange);
                     continue;
                 }
                 if (localName == "NextMarker")

@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    actionContent = AbstractiveSummarizationActionContent.DeserializeAbstractiveSummarizationActionContent(prop.Value, options);
+                    actionContent = options.ShouldReadThroughProxy<AbstractiveSummarizationActionContent>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<AbstractiveSummarizationActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : AbstractiveSummarizationActionContent.DeserializeAbstractiveSummarizationActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

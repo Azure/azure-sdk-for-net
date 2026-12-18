@@ -249,7 +249,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    relationshipAttributes = AtlasStruct.DeserializeAtlasStruct(prop.Value, options);
+                    relationshipAttributes = options.ShouldReadThroughProxy<AtlasStruct>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasStruct>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasStruct.DeserializeAtlasStruct(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("relationshipGuid"u8))

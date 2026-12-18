@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return DeserializeBackupCertificateResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BackupCertificateResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BackupCertificateResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BackupCertificateResult>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<BackupCertificateResult>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBackupCertificateResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BackupCertificateResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

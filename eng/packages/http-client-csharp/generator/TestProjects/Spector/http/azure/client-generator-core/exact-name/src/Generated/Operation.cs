@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,7 +18,7 @@ namespace Specs.Azure.ClientGenerator.Core.ExactName._Operation
     {
         protected Operation() => throw null;
 
-        internal Operation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal Operation(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

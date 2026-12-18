@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeDetectTextProtectedMaterialResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DetectTextProtectedMaterialResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DetectTextProtectedMaterialResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DetectTextProtectedMaterialResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<DetectTextProtectedMaterialResult>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDetectTextProtectedMaterialResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DetectTextProtectedMaterialResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -136,7 +148,7 @@ namespace Azure.AI.ContentSafety
             {
                 if (prop.NameEquals("protectedMaterialAnalysis"u8))
                 {
-                    protectedMaterialAnalysis = TextProtectedMaterialAnalysisResult.DeserializeTextProtectedMaterialAnalysisResult(prop.Value, options);
+                    protectedMaterialAnalysis = options.ShouldReadThroughProxy<TextProtectedMaterialAnalysisResult>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<TextProtectedMaterialAnalysisResult>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : TextProtectedMaterialAnalysisResult.DeserializeTextProtectedMaterialAnalysisResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

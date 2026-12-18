@@ -144,12 +144,14 @@ namespace Azure.Storage.Files.DataLake.Models
                     {
                         blobPrefixes = new List<BlobPrefix>();
                     }
-                    blobPrefixes.Add(BlobPrefix.DeserializeBlobPrefix(child, options));
+                    BlobPrefix blobPrefix = options.ShouldReadThroughProxy<BlobPrefix>(AzureStorageFilesDataLakeContext.Default) ? ModelReaderWriter.Read<BlobPrefix>(child.GetUtf8Bytes(), options, AzureStorageFilesDataLakeContext.Default) : BlobPrefix.DeserializeBlobPrefix(child, options);
+                    blobPrefixes.Add(blobPrefix);
                     continue;
                 }
                 if (localName == "Blob")
                 {
-                    blobItems.Add(BlobItemInternal.DeserializeBlobItemInternal(child, options));
+                    BlobItemInternal blobItemInternal = options.ShouldReadThroughProxy<BlobItemInternal>(AzureStorageFilesDataLakeContext.Default) ? ModelReaderWriter.Read<BlobItemInternal>(child.GetUtf8Bytes(), options, AzureStorageFilesDataLakeContext.Default) : BlobItemInternal.DeserializeBlobItemInternal(child, options);
+                    blobItems.Add(blobItemInternal);
                     continue;
                 }
             }

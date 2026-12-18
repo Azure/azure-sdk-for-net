@@ -169,7 +169,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("communicationUser"u8))
                 {
-                    communicationUser = CommunicationUserIdentifierModel.DeserializeCommunicationUserIdentifierModel(prop.Value, options);
+                    communicationUser = options.ShouldReadThroughProxy<CommunicationUserIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationUserIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationUserIdentifierModel.DeserializeCommunicationUserIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("phoneNumber"u8))
@@ -178,7 +178,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    phoneNumber = PhoneNumberIdentifierModel.DeserializePhoneNumberIdentifierModel(prop.Value, options);
+                    phoneNumber = options.ShouldReadThroughProxy<PhoneNumberIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<PhoneNumberIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : PhoneNumberIdentifierModel.DeserializePhoneNumberIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("microsoftTeamsUser"u8))
@@ -187,7 +187,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    microsoftTeamsUser = MicrosoftTeamsUserIdentifierModel.DeserializeMicrosoftTeamsUserIdentifierModel(prop.Value, options);
+                    microsoftTeamsUser = options.ShouldReadThroughProxy<MicrosoftTeamsUserIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<MicrosoftTeamsUserIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : MicrosoftTeamsUserIdentifierModel.DeserializeMicrosoftTeamsUserIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("microsoftTeamsApp"u8))
@@ -196,7 +196,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    microsoftTeamsApp = AcsMicrosoftTeamsAppIdentifier.DeserializeAcsMicrosoftTeamsAppIdentifier(prop.Value, options);
+                    microsoftTeamsApp = options.ShouldReadThroughProxy<AcsMicrosoftTeamsAppIdentifier>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMicrosoftTeamsAppIdentifier>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMicrosoftTeamsAppIdentifier.DeserializeAcsMicrosoftTeamsAppIdentifier(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

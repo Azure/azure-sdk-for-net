@@ -182,7 +182,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<Error> array = new List<Error>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeError(item, options));
+                        Error error = options.ShouldReadThroughProxy<Error>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Error>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeserializeError(item, options);
+                        array.Add(error);
                     }
                     details = array;
                     continue;
@@ -193,7 +194,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    innererror = InnerError.DeserializeInnerError(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerError>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<InnerError>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : InnerError.DeserializeInnerError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("occurredDateTime"u8))

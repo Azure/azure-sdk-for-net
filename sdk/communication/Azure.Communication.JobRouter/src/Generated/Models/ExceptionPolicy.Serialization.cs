@@ -63,6 +63,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeExceptionPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExceptionPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ExceptionPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ExceptionPolicy>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<ExceptionPolicy>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeExceptionPolicy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ExceptionPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -179,7 +191,8 @@ namespace Azure.Communication.JobRouter
                     List<ExceptionRule> array = new List<ExceptionRule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExceptionRule.DeserializeExceptionRule(item, options));
+                        ExceptionRule exceptionRule = options.ShouldReadThroughProxy<ExceptionRule>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<ExceptionRule>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : ExceptionRule.DeserializeExceptionRule(item, options);
+                        array.Add(exceptionRule);
                     }
                     exceptionRules = array;
                     continue;

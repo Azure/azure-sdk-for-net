@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeManagedIdentityMetadataPagedResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ManagedIdentityMetadataPagedResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ManagedIdentityMetadataPagedResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ManagedIdentityMetadataPagedResult>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<ManagedIdentityMetadataPagedResult>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeManagedIdentityMetadataPagedResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ManagedIdentityMetadataPagedResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<ManagedIdentityMetadata> array = new List<ManagedIdentityMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ManagedIdentityMetadata.DeserializeManagedIdentityMetadata(item, options));
+                        ManagedIdentityMetadata managedIdentityMetadata = options.ShouldReadThroughProxy<ManagedIdentityMetadata>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<ManagedIdentityMetadata>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : ManagedIdentityMetadata.DeserializeManagedIdentityMetadata(item, options);
+                        array.Add(managedIdentityMetadata);
                     }
                     value = array;
                     continue;

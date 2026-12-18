@@ -354,7 +354,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentField> array = new List<DocumentField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeDocumentField(item, options));
+                        DocumentField documentField = options.ShouldReadThroughProxy<DocumentField>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentField>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DeserializeDocumentField(item, options);
+                        array.Add(documentField);
                     }
                     valueList = array;
                     continue;
@@ -368,7 +369,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, DocumentField> dictionary = new Dictionary<string, DocumentField>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DeserializeDocumentField(prop0.Value, options));
+                        DocumentField documentField = options.ShouldReadThroughProxy<DocumentField>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentField>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DeserializeDocumentField(prop0.Value, options);
+                        dictionary.Add(prop0.Name, documentField);
                     }
                     valueObject = dictionary;
                     continue;
@@ -379,7 +381,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    valueCurrency = CurrencyValue.DeserializeCurrencyValue(prop.Value, options);
+                    valueCurrency = options.ShouldReadThroughProxy<CurrencyValue>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<CurrencyValue>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : CurrencyValue.DeserializeCurrencyValue(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("valueAddress"u8))
@@ -388,7 +390,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    valueAddress = AddressValue.DeserializeAddressValue(prop.Value, options);
+                    valueAddress = options.ShouldReadThroughProxy<AddressValue>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<AddressValue>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : AddressValue.DeserializeAddressValue(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("valueBoolean"u8))
@@ -435,7 +437,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<BoundingRegion> array = new List<BoundingRegion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BoundingRegion.DeserializeBoundingRegion(item, options));
+                        BoundingRegion boundingRegion = options.ShouldReadThroughProxy<BoundingRegion>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BoundingRegion>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BoundingRegion.DeserializeBoundingRegion(item, options);
+                        array.Add(boundingRegion);
                     }
                     boundingRegions = array;
                     continue;
@@ -449,7 +452,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSpan> array = new List<DocumentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSpan.DeserializeDocumentSpan(item, options));
+                        DocumentSpan documentSpan = options.ShouldReadThroughProxy<DocumentSpan>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSpan>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSpan.DeserializeDocumentSpan(item, options);
+                        array.Add(documentSpan);
                     }
                     spans = array;
                     continue;

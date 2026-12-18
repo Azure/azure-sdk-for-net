@@ -149,7 +149,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedEntityListSynonym> array = new List<TextAuthoringExportedEntityListSynonym>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedEntityListSynonym.DeserializeTextAuthoringExportedEntityListSynonym(item, options));
+                        TextAuthoringExportedEntityListSynonym textAuthoringExportedEntityListSynonym = options.ShouldReadThroughProxy<TextAuthoringExportedEntityListSynonym>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedEntityListSynonym>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedEntityListSynonym.DeserializeTextAuthoringExportedEntityListSynonym(item, options);
+                        array.Add(textAuthoringExportedEntityListSynonym);
                     }
                     synonyms = array;
                     continue;

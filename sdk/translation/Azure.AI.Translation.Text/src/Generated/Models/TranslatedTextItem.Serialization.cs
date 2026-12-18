@@ -141,7 +141,7 @@ namespace Azure.AI.Translation.Text
                     {
                         continue;
                     }
-                    detectedLanguage = DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
+                    detectedLanguage = options.ShouldReadThroughProxy<DetectedLanguage>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<DetectedLanguage>(prop.Value.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("translations"u8))
@@ -149,7 +149,8 @@ namespace Azure.AI.Translation.Text
                     List<TranslationText> array = new List<TranslationText>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslationText.DeserializeTranslationText(item, options));
+                        TranslationText translationText = options.ShouldReadThroughProxy<TranslationText>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<TranslationText>(item.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : TranslationText.DeserializeTranslationText(item, options);
+                        array.Add(translationText);
                     }
                     translations = array;
                     continue;

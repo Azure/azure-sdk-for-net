@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializePagedTextAuthoringAssignedDeploymentResource(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAuthoringAssignedDeploymentResource"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextAuthoringAssignedDeploymentResource FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextAuthoringAssignedDeploymentResource>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextAuthoringAssignedDeploymentResource>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextAuthoringAssignedDeploymentResource(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextAuthoringAssignedDeploymentResource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringAssignedDeploymentResource> array = new List<TextAuthoringAssignedDeploymentResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringAssignedDeploymentResource.DeserializeTextAuthoringAssignedDeploymentResource(item, options));
+                        TextAuthoringAssignedDeploymentResource textAuthoringAssignedDeploymentResource = options.ShouldReadThroughProxy<TextAuthoringAssignedDeploymentResource>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringAssignedDeploymentResource>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringAssignedDeploymentResource.DeserializeTextAuthoringAssignedDeploymentResource(item, options);
+                        array.Add(textAuthoringAssignedDeploymentResource);
                     }
                     value = array;
                     continue;

@@ -67,11 +67,30 @@ namespace Azure.Analytics.Purview.DataMap
             return RequestContent.Create(atlasTypesDef, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasTypesDef"/> from. </param>
         public static explicit operator AtlasTypesDef(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeAtlasTypesDef(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasTypesDef"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasTypesDef FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasTypesDef>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasTypesDef>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasTypesDef(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -223,7 +242,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasBusinessMetadataDef> array = new List<AtlasBusinessMetadataDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasBusinessMetadataDef.DeserializeAtlasBusinessMetadataDef(item, options));
+                        AtlasBusinessMetadataDef atlasBusinessMetadataDef = options.ShouldReadThroughProxy<AtlasBusinessMetadataDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasBusinessMetadataDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasBusinessMetadataDef.DeserializeAtlasBusinessMetadataDef(item, options);
+                        array.Add(atlasBusinessMetadataDef);
                     }
                     businessMetadataDefs = array;
                     continue;
@@ -237,7 +257,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasClassificationDef> array = new List<AtlasClassificationDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasClassificationDef.DeserializeAtlasClassificationDef(item, options));
+                        AtlasClassificationDef atlasClassificationDef = options.ShouldReadThroughProxy<AtlasClassificationDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasClassificationDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasClassificationDef.DeserializeAtlasClassificationDef(item, options);
+                        array.Add(atlasClassificationDef);
                     }
                     classificationDefs = array;
                     continue;
@@ -251,7 +272,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasEntityDef> array = new List<AtlasEntityDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasEntityDef.DeserializeAtlasEntityDef(item, options));
+                        AtlasEntityDef atlasEntityDef = options.ShouldReadThroughProxy<AtlasEntityDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntityDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntityDef.DeserializeAtlasEntityDef(item, options);
+                        array.Add(atlasEntityDef);
                     }
                     entityDefs = array;
                     continue;
@@ -265,7 +287,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasEnumDef> array = new List<AtlasEnumDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasEnumDef.DeserializeAtlasEnumDef(item, options));
+                        AtlasEnumDef atlasEnumDef = options.ShouldReadThroughProxy<AtlasEnumDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEnumDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEnumDef.DeserializeAtlasEnumDef(item, options);
+                        array.Add(atlasEnumDef);
                     }
                     enumDefs = array;
                     continue;
@@ -279,7 +302,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasRelationshipDef> array = new List<AtlasRelationshipDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasRelationshipDef.DeserializeAtlasRelationshipDef(item, options));
+                        AtlasRelationshipDef atlasRelationshipDef = options.ShouldReadThroughProxy<AtlasRelationshipDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelationshipDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelationshipDef.DeserializeAtlasRelationshipDef(item, options);
+                        array.Add(atlasRelationshipDef);
                     }
                     relationshipDefs = array;
                     continue;
@@ -293,7 +317,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasStructDef> array = new List<AtlasStructDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasStructDef.DeserializeAtlasStructDef(item, options));
+                        AtlasStructDef atlasStructDef = options.ShouldReadThroughProxy<AtlasStructDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasStructDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasStructDef.DeserializeAtlasStructDef(item, options);
+                        array.Add(atlasStructDef);
                     }
                     structDefs = array;
                     continue;
@@ -307,7 +332,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<TermTemplateDef> array = new List<TermTemplateDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TermTemplateDef.DeserializeTermTemplateDef(item, options));
+                        TermTemplateDef termTemplateDef = options.ShouldReadThroughProxy<TermTemplateDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<TermTemplateDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : TermTemplateDef.DeserializeTermTemplateDef(item, options);
+                        array.Add(termTemplateDef);
                     }
                     termTemplateDefs = array;
                     continue;

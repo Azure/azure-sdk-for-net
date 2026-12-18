@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAtlasLineageInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasLineageInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasLineageInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasLineageInfo>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasLineageInfo>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasLineageInfo(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AtlasLineageInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -239,7 +251,8 @@ namespace Azure.Analytics.Purview.DataMap
                     Dictionary<string, AtlasEntityHeader> dictionary = new Dictionary<string, AtlasEntityHeader>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AtlasEntityHeader.DeserializeAtlasEntityHeader(prop0.Value, options));
+                        AtlasEntityHeader atlasEntityHeader = options.ShouldReadThroughProxy<AtlasEntityHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntityHeader>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntityHeader.DeserializeAtlasEntityHeader(prop0.Value, options);
+                        dictionary.Add(prop0.Name, atlasEntityHeader);
                     }
                     guidEntityMap = dictionary;
                     continue;
@@ -322,7 +335,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<ParentRelation> array = new List<ParentRelation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ParentRelation.DeserializeParentRelation(item, options));
+                        ParentRelation parentRelation = options.ShouldReadThroughProxy<ParentRelation>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<ParentRelation>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : ParentRelation.DeserializeParentRelation(item, options);
+                        array.Add(parentRelation);
                     }
                     parentRelations = array;
                     continue;
@@ -336,7 +350,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<LineageRelation> array = new List<LineageRelation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LineageRelation.DeserializeLineageRelation(item, options));
+                        LineageRelation lineageRelation = options.ShouldReadThroughProxy<LineageRelation>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<LineageRelation>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : LineageRelation.DeserializeLineageRelation(item, options);
+                        array.Add(lineageRelation);
                     }
                     relations = array;
                     continue;

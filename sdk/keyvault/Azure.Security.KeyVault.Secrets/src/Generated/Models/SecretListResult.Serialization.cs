@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Secrets.Models
             return DeserializeSecretListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SecretListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SecretListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SecretListResult>(AzureSecurityKeyVaultSecretsContext.Default))
+            {
+                return ModelReaderWriter.Read<SecretListResult>(response.Content, options, AzureSecurityKeyVaultSecretsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSecretListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SecretListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Security.KeyVault.Secrets.Models
                     List<SecretItem> array = new List<SecretItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SecretItem.DeserializeSecretItem(item, options));
+                        SecretItem secretItem = options.ShouldReadThroughProxy<SecretItem>(AzureSecurityKeyVaultSecretsContext.Default) ? ModelReaderWriter.Read<SecretItem>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultSecretsContext.Default) : SecretItem.DeserializeSecretItem(item, options);
+                        array.Add(secretItem);
                     }
                     value = array;
                     continue;

@@ -71,6 +71,13 @@ namespace Azure.Compute.Batch
             return RequestContent.Create(batchPoolReplaceOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchPoolReplaceOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -162,7 +169,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    startTask = BatchStartTask.DeserializeBatchStartTask(prop.Value, options);
+                    startTask = options.ShouldReadThroughProxy<BatchStartTask>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchStartTask>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchStartTask.DeserializeBatchStartTask(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("applicationPackageReferences"u8))
@@ -170,7 +177,8 @@ namespace Azure.Compute.Batch
                     List<BatchApplicationPackageReference> array = new List<BatchApplicationPackageReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchApplicationPackageReference.DeserializeBatchApplicationPackageReference(item, options));
+                        BatchApplicationPackageReference batchApplicationPackageReference = options.ShouldReadThroughProxy<BatchApplicationPackageReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchApplicationPackageReference>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchApplicationPackageReference.DeserializeBatchApplicationPackageReference(item, options);
+                        array.Add(batchApplicationPackageReference);
                     }
                     applicationPackageReferences = array;
                     continue;
@@ -180,7 +188,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;

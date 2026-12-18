@@ -231,7 +231,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AuditTrailItem> array = new List<AuditTrailItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AuditTrailItem.DeserializeAuditTrailItem(item, options));
+                        AuditTrailItem auditTrailItem = options.ShouldReadThroughProxy<AuditTrailItem>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AuditTrailItem>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AuditTrailItem.DeserializeAuditTrailItem(item, options);
+                        array.Add(auditTrailItem);
                     }
                     auditTrail = array;
                     continue;
@@ -243,7 +244,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("asset"u8))
                 {
-                    asset = PageAsset.DeserializePageAsset(prop.Value, options);
+                    asset = options.ShouldReadThroughProxy<PageAsset>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<PageAsset>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : PageAsset.DeserializePageAsset(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

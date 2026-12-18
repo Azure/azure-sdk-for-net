@@ -156,7 +156,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         jsonSchemaProperties = null;
                         continue;
                     }
-                    jsonSchemaProperties = ChatCompletionSchemaProperties.DeserializeChatCompletionSchemaProperties(prop.Value, options);
+                    jsonSchemaProperties = options.ShouldReadThroughProxy<ChatCompletionSchemaProperties>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ChatCompletionSchemaProperties>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ChatCompletionSchemaProperties.DeserializeChatCompletionSchemaProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

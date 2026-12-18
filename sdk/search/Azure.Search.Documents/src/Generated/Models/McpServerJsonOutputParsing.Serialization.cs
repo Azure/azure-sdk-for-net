@@ -121,7 +121,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("jsonParameters"u8))
                 {
-                    jsonParameters = McpServerOutputParsingJsonParameters.DeserializeMcpServerOutputParsingJsonParameters(prop.Value, options);
+                    jsonParameters = options.ShouldReadThroughProxy<McpServerOutputParsingJsonParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerOutputParsingJsonParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerOutputParsingJsonParameters.DeserializeMcpServerOutputParsingJsonParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -136,7 +136,8 @@ namespace Azure.AI.Agents.Persistent
                     List<BingCustomSearchConfiguration> array = new List<BingCustomSearchConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BingCustomSearchConfiguration.DeserializeBingCustomSearchConfiguration(item, options));
+                        BingCustomSearchConfiguration bingCustomSearchConfiguration = options.ShouldReadThroughProxy<BingCustomSearchConfiguration>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BingCustomSearchConfiguration>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BingCustomSearchConfiguration.DeserializeBingCustomSearchConfiguration(item, options);
+                        array.Add(bingCustomSearchConfiguration);
                     }
                     searchConfigurations = array;
                     continue;

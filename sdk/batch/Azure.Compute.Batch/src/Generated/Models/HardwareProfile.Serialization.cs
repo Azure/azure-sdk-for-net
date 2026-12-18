@@ -130,7 +130,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    vmSizeProperties = VirtualMachineSizeProperties.DeserializeVirtualMachineSizeProperties(prop.Value, options);
+                    vmSizeProperties = options.ShouldReadThroughProxy<VirtualMachineSizeProperties>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VirtualMachineSizeProperties>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VirtualMachineSizeProperties.DeserializeVirtualMachineSizeProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

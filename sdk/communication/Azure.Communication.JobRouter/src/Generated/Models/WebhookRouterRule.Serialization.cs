@@ -143,7 +143,7 @@ namespace Azure.Communication.JobRouter
                     {
                         continue;
                     }
-                    clientCredential = OAuth2WebhookClientCredential.DeserializeOAuth2WebhookClientCredential(prop.Value, options);
+                    clientCredential = options.ShouldReadThroughProxy<OAuth2WebhookClientCredential>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<OAuth2WebhookClientCredential>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : OAuth2WebhookClientCredential.DeserializeOAuth2WebhookClientCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("webhookUri"u8))

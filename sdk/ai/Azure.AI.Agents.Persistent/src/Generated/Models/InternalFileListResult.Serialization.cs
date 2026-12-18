@@ -67,6 +67,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeInternalFileListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="InternalFileListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static InternalFileListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<InternalFileListResult>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<InternalFileListResult>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeInternalFileListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<InternalFileListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.AI.Agents.Persistent
                     List<PersistentAgentFileInfo> array = new List<PersistentAgentFileInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PersistentAgentFileInfo.DeserializePersistentAgentFileInfo(item, options));
+                        PersistentAgentFileInfo persistentAgentFileInfo = options.ShouldReadThroughProxy<PersistentAgentFileInfo>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<PersistentAgentFileInfo>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : PersistentAgentFileInfo.DeserializePersistentAgentFileInfo(item, options);
+                        array.Add(persistentAgentFileInfo);
                     }
                     data = array;
                     continue;

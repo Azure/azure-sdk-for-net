@@ -71,6 +71,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeviceClassSubgroupUpdatableDevices(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceClassSubgroupUpdatableDevices"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeviceClassSubgroupUpdatableDevices FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeviceClassSubgroupUpdatableDevices>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeviceClassSubgroupUpdatableDevices>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeviceClassSubgroupUpdatableDevices(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeviceClassSubgroupUpdatableDevices>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -158,7 +170,7 @@ namespace Azure.IoT.DeviceUpdate
                 }
                 if (prop.NameEquals("update"u8))
                 {
-                    update = UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
+                    update = options.ShouldReadThroughProxy<UpdateInfo>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateInfo>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deviceCount"u8))

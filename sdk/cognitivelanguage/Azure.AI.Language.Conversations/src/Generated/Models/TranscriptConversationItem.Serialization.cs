@@ -239,7 +239,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<WordLevelTiming> array = new List<WordLevelTiming>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WordLevelTiming.DeserializeWordLevelTiming(item, options));
+                        WordLevelTiming wordLevelTiming = options.ShouldReadThroughProxy<WordLevelTiming>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<WordLevelTiming>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : WordLevelTiming.DeserializeWordLevelTiming(item, options);
+                        array.Add(wordLevelTiming);
                     }
                     wordLevelTimings = array;
                     continue;
@@ -250,7 +251,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    conversationItemLevelTiming = ConversationItemLevelTiming.DeserializeConversationItemLevelTiming(prop.Value, options);
+                    conversationItemLevelTiming = options.ShouldReadThroughProxy<ConversationItemLevelTiming>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationItemLevelTiming>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationItemLevelTiming.DeserializeConversationItemLevelTiming(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

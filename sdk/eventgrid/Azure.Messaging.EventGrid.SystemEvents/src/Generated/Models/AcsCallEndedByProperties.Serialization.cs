@@ -137,7 +137,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("communicationIdentifier"u8))
                 {
-                    communicationIdentifier = CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
+                    communicationIdentifier = options.ShouldReadThroughProxy<CommunicationIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("type"u8))

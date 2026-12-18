@@ -160,7 +160,8 @@ namespace Azure.Compute.Batch
                     List<InstanceViewStatus> array = new List<InstanceViewStatus>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InstanceViewStatus.DeserializeInstanceViewStatus(item, options));
+                        InstanceViewStatus instanceViewStatus = options.ShouldReadThroughProxy<InstanceViewStatus>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<InstanceViewStatus>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : InstanceViewStatus.DeserializeInstanceViewStatus(item, options);
+                        array.Add(instanceViewStatus);
                     }
                     statuses = array;
                     continue;
@@ -174,7 +175,8 @@ namespace Azure.Compute.Batch
                     List<InstanceViewStatus> array = new List<InstanceViewStatus>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InstanceViewStatus.DeserializeInstanceViewStatus(item, options));
+                        InstanceViewStatus instanceViewStatus = options.ShouldReadThroughProxy<InstanceViewStatus>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<InstanceViewStatus>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : InstanceViewStatus.DeserializeInstanceViewStatus(item, options);
+                        array.Add(instanceViewStatus);
                     }
                     subStatuses = array;
                     continue;

@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeAnalyzeImageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeImageResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeImageResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeImageResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeImageResult>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeImageResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeImageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.AI.ContentSafety
                     List<ImageCategoriesAnalysis> array = new List<ImageCategoriesAnalysis>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImageCategoriesAnalysis.DeserializeImageCategoriesAnalysis(item, options));
+                        ImageCategoriesAnalysis imageCategoriesAnalysis = options.ShouldReadThroughProxy<ImageCategoriesAnalysis>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<ImageCategoriesAnalysis>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : ImageCategoriesAnalysis.DeserializeImageCategoriesAnalysis(item, options);
+                        array.Add(imageCategoriesAnalysis);
                     }
                     categoriesAnalysis = array;
                     continue;

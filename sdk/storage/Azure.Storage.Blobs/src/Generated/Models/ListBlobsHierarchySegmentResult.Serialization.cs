@@ -90,6 +90,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeListBlobsHierarchySegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListBlobsHierarchySegmentResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListBlobsHierarchySegmentResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListBlobsHierarchySegmentResult>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListBlobsHierarchySegmentResult>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListBlobsHierarchySegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -217,7 +234,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "Blobs")
                 {
-                    hierarchicalList = BlobHierarchyList.DeserializeBlobHierarchyList(child, options);
+                    hierarchicalList = options.ShouldReadThroughProxy<BlobHierarchyList>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobHierarchyList>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobHierarchyList.DeserializeBlobHierarchyList(child, options);
                     continue;
                 }
                 if (localName == "NextMarker")

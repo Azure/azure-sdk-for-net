@@ -68,11 +68,30 @@ namespace Azure.AI.ContentUnderstanding
             return RequestContent.Create(contentAnalyzer, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ContentAnalyzer"/> from. </param>
         public static explicit operator ContentAnalyzer(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeContentAnalyzer(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ContentAnalyzer"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ContentAnalyzer FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ContentAnalyzer>(AzureAIContentUnderstandingContext.Default))
+            {
+                return ModelReaderWriter.Read<ContentAnalyzer>(response.Content, options, AzureAIContentUnderstandingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeContentAnalyzer(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -343,7 +362,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    config = ContentAnalyzerConfig.DeserializeContentAnalyzerConfig(prop.Value, options);
+                    config = options.ShouldReadThroughProxy<ContentAnalyzerConfig>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentAnalyzerConfig>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentAnalyzerConfig.DeserializeContentAnalyzerConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fieldSchema"u8))
@@ -352,7 +371,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    fieldSchema = ContentFieldSchema.DeserializeContentFieldSchema(prop.Value, options);
+                    fieldSchema = options.ShouldReadThroughProxy<ContentFieldSchema>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentFieldSchema>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentFieldSchema.DeserializeContentFieldSchema(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dynamicFieldSchema"u8))
@@ -382,7 +401,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<KnowledgeSource> array = new List<KnowledgeSource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeSource.DeserializeKnowledgeSource(item, options));
+                        KnowledgeSource knowledgeSource = options.ShouldReadThroughProxy<KnowledgeSource>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<KnowledgeSource>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : KnowledgeSource.DeserializeKnowledgeSource(item, options);
+                        array.Add(knowledgeSource);
                     }
                     knowledgeSources = array;
                     continue;
@@ -414,7 +434,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    supportedModels = SupportedModels.DeserializeSupportedModels(prop.Value, options);
+                    supportedModels = options.ShouldReadThroughProxy<SupportedModels>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<SupportedModels>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : SupportedModels.DeserializeSupportedModels(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -443,10 +463,16 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a response to a ContentAnalyzer using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static ContentAnalyzer FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ContentAnalyzer FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeContentAnalyzer(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<ContentAnalyzer>(AzureAIContentUnderstandingContext.Default))
+            {
+                return ModelReaderWriter.Read<ContentAnalyzer>(element.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default);
+            }
+            return DeserializeContentAnalyzer(element, options);
         }
     }
 }

@@ -72,11 +72,30 @@ namespace Azure.Analytics.PlanetaryComputer
             return RequestContent.Create(stacQueryable, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacQueryable"/> from. </param>
         public static explicit operator StacQueryable(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeStacQueryable(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacQueryable"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static StacQueryable FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<StacQueryable>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<StacQueryable>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeStacQueryable(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>

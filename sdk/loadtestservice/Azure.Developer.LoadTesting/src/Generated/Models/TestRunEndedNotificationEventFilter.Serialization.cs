@@ -122,7 +122,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    condition = TestRunEndedEventCondition.DeserializeTestRunEndedEventCondition(prop.Value, options);
+                    condition = options.ShouldReadThroughProxy<TestRunEndedEventCondition>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunEndedEventCondition>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunEndedEventCondition.DeserializeTestRunEndedEventCondition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

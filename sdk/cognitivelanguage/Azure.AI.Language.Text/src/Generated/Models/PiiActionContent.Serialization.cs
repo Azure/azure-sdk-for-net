@@ -270,7 +270,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    valueExclusionPolicy = ValueExclusionPolicy.DeserializeValueExclusionPolicy(prop.Value, options);
+                    valueExclusionPolicy = options.ShouldReadThroughProxy<ValueExclusionPolicy>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<ValueExclusionPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : ValueExclusionPolicy.DeserializeValueExclusionPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("entitySynonyms"u8))
@@ -282,7 +282,8 @@ namespace Azure.AI.Language.Text
                     List<EntitySynonyms> array = new List<EntitySynonyms>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Text.EntitySynonyms.DeserializeEntitySynonyms(item, options));
+                        EntitySynonyms entitySynonyms0 = options.ShouldReadThroughProxy<EntitySynonyms>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntitySynonyms>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : Text.EntitySynonyms.DeserializeEntitySynonyms(item, options);
+                        array.Add(entitySynonyms0);
                     }
                     entitySynonyms = array;
                     continue;
@@ -296,7 +297,8 @@ namespace Azure.AI.Language.Text
                     List<BaseRedactionPolicy> array = new List<BaseRedactionPolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BaseRedactionPolicy.DeserializeBaseRedactionPolicy(item, options));
+                        BaseRedactionPolicy baseRedactionPolicy = options.ShouldReadThroughProxy<BaseRedactionPolicy>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<BaseRedactionPolicy>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : BaseRedactionPolicy.DeserializeBaseRedactionPolicy(item, options);
+                        array.Add(baseRedactionPolicy);
                     }
                     redactionPolicies = array;
                     continue;
@@ -307,7 +309,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    confidenceScoreThreshold = ConfidenceScoreThreshold.DeserializeConfidenceScoreThreshold(prop.Value, options);
+                    confidenceScoreThreshold = options.ShouldReadThroughProxy<ConfidenceScoreThreshold>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<ConfidenceScoreThreshold>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : ConfidenceScoreThreshold.DeserializeConfidenceScoreThreshold(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("disableEntityValidation"u8))

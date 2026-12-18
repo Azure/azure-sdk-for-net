@@ -151,7 +151,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    graphStatistics = KnowledgeSourceGraphStatistics.DeserializeKnowledgeSourceGraphStatistics(prop.Value, options);
+                    graphStatistics = options.ShouldReadThroughProxy<KnowledgeSourceGraphStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphStatistics.DeserializeKnowledgeSourceGraphStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))

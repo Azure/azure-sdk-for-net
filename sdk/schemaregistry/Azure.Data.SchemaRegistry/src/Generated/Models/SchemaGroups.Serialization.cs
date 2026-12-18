@@ -69,6 +69,18 @@ namespace Azure.Data.SchemaRegistry.Models
             return DeserializeSchemaGroups(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SchemaGroups"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SchemaGroups FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SchemaGroups>(AzureDataSchemaRegistryContext.Default))
+            {
+                return ModelReaderWriter.Read<SchemaGroups>(response.Content, options, AzureDataSchemaRegistryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSchemaGroups(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SchemaGroups>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

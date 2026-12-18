@@ -121,7 +121,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("image"u8))
                 {
-                    image = KnowledgeBaseImageContent.DeserializeKnowledgeBaseImageContent(prop.Value, options);
+                    image = options.ShouldReadThroughProxy<KnowledgeBaseImageContent>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseImageContent>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseImageContent.DeserializeKnowledgeBaseImageContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

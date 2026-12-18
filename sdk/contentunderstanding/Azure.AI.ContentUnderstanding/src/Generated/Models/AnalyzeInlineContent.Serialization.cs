@@ -71,6 +71,13 @@ namespace Azure.AI.ContentUnderstanding
             return RequestContent.Create(analyzeInlineContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeInlineContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -164,7 +171,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<AnalysisInput> array = new List<AnalysisInput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalysisInput.DeserializeAnalysisInput(item, options));
+                        AnalysisInput analysisInput = options.ShouldReadThroughProxy<AnalysisInput>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<AnalysisInput>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : AnalysisInput.DeserializeAnalysisInput(item, options);
+                        array.Add(analysisInput);
                     }
                     inputs = array;
                     continue;

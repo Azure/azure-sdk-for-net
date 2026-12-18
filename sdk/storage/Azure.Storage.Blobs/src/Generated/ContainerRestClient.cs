@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Blobs
     internal partial class ContainerRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of ContainerRestClient for mocking. </summary>
@@ -31,12 +33,14 @@ namespace Azure.Storage.Blobs
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal ContainerRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ContainerRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _version = version;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -491,7 +495,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<BlobSignedIdentifiers> GetAccessPolicy(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAccessPolicy(timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlobSignedIdentifiers)result, result);
+            return Response.FromValue(BlobSignedIdentifiers.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the permissions for the specified container. </summary>
@@ -502,7 +506,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<BlobSignedIdentifiers>> GetAccessPolicyAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAccessPolicyAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlobSignedIdentifiers)result, result);
+            return Response.FromValue(BlobSignedIdentifiers.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -597,7 +601,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetAccessPolicy(BlobSignedIdentifiers containerAcl = default, int? timeout = default, string leaseId = default, PublicAccessType? access = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return SetAccessPolicy(containerAcl, timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext());
+            return SetAccessPolicy(containerAcl?.ToRequestContent(_modelReaderWriterOptions), timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the permissions for the specified container. </summary>
@@ -610,7 +614,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetAccessPolicyAsync(BlobSignedIdentifiers containerAcl = default, int? timeout = default, string leaseId = default, PublicAccessType? access = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await SetAccessPolicyAsync(containerAcl, timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetAccessPolicyAsync(containerAcl?.ToRequestContent(_modelReaderWriterOptions), timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -842,8 +846,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CreateSessionResponse> CreateSession(CreateSessionConfiguration createSessionConfiguration, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateSession(createSessionConfiguration, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((CreateSessionResponse)result, result);
+            Response result = CreateSession(createSessionConfiguration.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(CreateSessionResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The Create Session operation enables users to create a session scoped to a container. </summary>
@@ -853,8 +857,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CreateSessionResponse>> CreateSessionAsync(CreateSessionConfiguration createSessionConfiguration, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateSessionAsync(createSessionConfiguration, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CreateSessionResponse)result, result);
+            Response result = await CreateSessionAsync(createSessionConfiguration.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CreateSessionResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -994,7 +998,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<FilterBlobSegment> FilterBlobs(string filterExpression, int? timeout = default, string marker = default, int? maxresults = default, IEnumerable<FilterBlobsIncludeItem> include = default, CancellationToken cancellationToken = default)
         {
             Response result = FilterBlobs(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((FilterBlobSegment)result, result);
+            return Response.FromValue(FilterBlobSegment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Lists blobs in the specified container whose tags match a given search expression. </summary>
@@ -1008,7 +1012,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<FilterBlobSegment>> FilterBlobsAsync(string filterExpression, int? timeout = default, string marker = default, int? maxresults = default, IEnumerable<FilterBlobsIncludeItem> include = default, CancellationToken cancellationToken = default)
         {
             Response result = await FilterBlobsAsync(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((FilterBlobSegment)result, result);
+            return Response.FromValue(FilterBlobSegment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1597,7 +1601,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<ListBlobsFlatSegmentResult> GetBlobFlatSegment(string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
             Response result = GetBlobFlatSegment(prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListBlobsFlatSegmentResult)result, result);
+            return Response.FromValue(ListBlobsFlatSegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns a list of the blobs in the specified container. </summary>
@@ -1612,7 +1616,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<ListBlobsFlatSegmentResult>> GetBlobFlatSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetBlobFlatSegmentAsync(prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListBlobsFlatSegmentResult)result, result);
+            return Response.FromValue(ListBlobsFlatSegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1764,7 +1768,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<ListBlobsHierarchySegmentResult> GetBlobHierarchySegment(string delimiter, string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
             Response result = GetBlobHierarchySegment(delimiter, prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            return Response.FromValue(ListBlobsHierarchySegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns a list of the blobs in the specified container. A delimiter can be used to traverse a virtual hierarchy of blobs as though it were a file system. </summary>
@@ -1780,7 +1784,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<ListBlobsHierarchySegmentResult>> GetBlobHierarchySegmentAsync(string delimiter, string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetBlobHierarchySegmentAsync(delimiter, prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            return Response.FromValue(ListBlobsHierarchySegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

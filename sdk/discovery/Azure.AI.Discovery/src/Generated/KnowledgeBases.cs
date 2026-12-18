@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Discovery
     public partial class KnowledgeBases
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of KnowledgeBases for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.Discovery
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal KnowledgeBases(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal KnowledgeBases(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -119,7 +123,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             Response result = Get(knowledgeBaseName, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBase)result, result);
+            return Response.FromValue(KnowledgeBase.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Fetch a KnowledgeBase by name. </summary>
@@ -133,7 +137,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             Response result = await GetAsync(knowledgeBaseName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBase)result, result);
+            return Response.FromValue(KnowledgeBase.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -149,7 +153,7 @@ namespace Azure.AI.Discovery
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAll(RequestContext context)
         {
-            return new GetAllCollectionResult(this, context, "KnowledgeBases.GetAll");
+            return new GetAllCollectionResult(this, context, "KnowledgeBases.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -165,7 +169,7 @@ namespace Azure.AI.Discovery
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllAsync(RequestContext context)
         {
-            return new GetAllAsyncCollectionResult(this, context, "KnowledgeBases.GetAll");
+            return new GetAllAsyncCollectionResult(this, context, "KnowledgeBases.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary> List KnowledgeBase resources. </summary>
@@ -173,7 +177,7 @@ namespace Azure.AI.Discovery
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<KnowledgeBase> GetAll(CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, cancellationToken.ToRequestContext(), "KnowledgeBases.GetAll");
+            return new GetAllCollectionResultOfT(this, cancellationToken.ToRequestContext(), "KnowledgeBases.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary> List KnowledgeBase resources. </summary>
@@ -181,7 +185,7 @@ namespace Azure.AI.Discovery
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<KnowledgeBase> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "KnowledgeBases.GetAll");
+            return new GetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "KnowledgeBases.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -265,7 +269,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetOperationStatus(knowledgeBaseName, operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((KnowledgeBaseOperationResult)result, result);
+            return Response.FromValue(KnowledgeBaseOperationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the status of a long-running operation. </summary>
@@ -281,7 +285,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetOperationStatusAsync(knowledgeBaseName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((KnowledgeBaseOperationResult)result, result);
+            return Response.FromValue(KnowledgeBaseOperationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Start indexing. </summary>
@@ -351,7 +355,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             StartIndexingContent spreadModel = new StartIndexingContent(nodePoolId, projectId, default);
-            return StartIndexing(waitUntil, knowledgeBaseName, spreadModel, cancellationToken.ToRequestContext());
+            return StartIndexing(waitUntil, knowledgeBaseName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Start indexing. </summary>
@@ -367,7 +371,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             StartIndexingContent spreadModel = new StartIndexingContent(nodePoolId, projectId, default);
-            return await StartIndexingAsync(waitUntil, knowledgeBaseName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await StartIndexingAsync(waitUntil, knowledgeBaseName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Cancel indexing. </summary>
@@ -512,7 +516,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return Search(waitUntil, knowledgeBaseName, body, cancellationToken.ToRequestContext());
+            return Search(waitUntil, knowledgeBaseName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Search the knowledge base. </summary>
@@ -527,7 +531,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await SearchAsync(waitUntil, knowledgeBaseName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SearchAsync(waitUntil, knowledgeBaseName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Delete a KnowledgeBase. </summary>

@@ -155,7 +155,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    domains = WebKnowledgeSourceDomains.DeserializeWebKnowledgeSourceDomains(prop.Value, options);
+                    domains = options.ShouldReadThroughProxy<WebKnowledgeSourceDomains>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<WebKnowledgeSourceDomains>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : WebKnowledgeSourceDomains.DeserializeWebKnowledgeSourceDomains(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("language"u8))

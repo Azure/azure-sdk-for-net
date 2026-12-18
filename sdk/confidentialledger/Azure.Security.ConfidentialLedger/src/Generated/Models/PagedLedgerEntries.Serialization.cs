@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializePagedLedgerEntries(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedLedgerEntries"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedLedgerEntries FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedLedgerEntries>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedLedgerEntries>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedLedgerEntries(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedLedgerEntries>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -164,7 +176,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<LedgerEntry> array = new List<LedgerEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LedgerEntry.DeserializeLedgerEntry(item, options));
+                        LedgerEntry ledgerEntry = options.ShouldReadThroughProxy<LedgerEntry>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerEntry>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerEntry.DeserializeLedgerEntry(item, options);
+                        array.Add(ledgerEntry);
                     }
                     entries = array;
                     continue;

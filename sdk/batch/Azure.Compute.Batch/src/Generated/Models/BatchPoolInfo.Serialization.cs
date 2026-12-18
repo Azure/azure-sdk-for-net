@@ -141,7 +141,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    autoPoolSpecification = BatchAutoPoolSpecification.DeserializeBatchAutoPoolSpecification(prop.Value, options);
+                    autoPoolSpecification = options.ShouldReadThroughProxy<BatchAutoPoolSpecification>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchAutoPoolSpecification>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchAutoPoolSpecification.DeserializeBatchAutoPoolSpecification(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

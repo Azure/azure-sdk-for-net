@@ -195,7 +195,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    executionInfo = BatchTaskExecutionInfo.DeserializeBatchTaskExecutionInfo(prop.Value, options);
+                    executionInfo = options.ShouldReadThroughProxy<BatchTaskExecutionInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskExecutionInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskExecutionInfo.DeserializeBatchTaskExecutionInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

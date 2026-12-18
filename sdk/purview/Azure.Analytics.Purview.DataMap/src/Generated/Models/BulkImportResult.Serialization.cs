@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeBulkImportResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BulkImportResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BulkImportResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BulkImportResult>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<BulkImportResult>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBulkImportResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BulkImportResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +169,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<ImportInfo> array = new List<ImportInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImportInfo.DeserializeImportInfo(item, options));
+                        ImportInfo importInfo = options.ShouldReadThroughProxy<ImportInfo>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<ImportInfo>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : ImportInfo.DeserializeImportInfo(item, options);
+                        array.Add(importInfo);
                     }
                     failedImportInfoList = array;
                     continue;
@@ -171,7 +184,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<ImportInfo> array = new List<ImportInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImportInfo.DeserializeImportInfo(item, options));
+                        ImportInfo importInfo = options.ShouldReadThroughProxy<ImportInfo>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<ImportInfo>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : ImportInfo.DeserializeImportInfo(item, options);
+                        array.Add(importInfo);
                     }
                     successImportInfoList = array;
                     continue;

@@ -131,12 +131,12 @@ namespace Azure.IoT.DeviceUpdate
             {
                 if (prop.NameEquals("update"u8))
                 {
-                    update = UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
+                    update = options.ShouldReadThroughProxy<UpdateInfo>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateInfo>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("failure"u8))
                 {
-                    failure = CloudInitiatedRollbackPolicyFailure.DeserializeCloudInitiatedRollbackPolicyFailure(prop.Value, options);
+                    failure = options.ShouldReadThroughProxy<CloudInitiatedRollbackPolicyFailure>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<CloudInitiatedRollbackPolicyFailure>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : CloudInitiatedRollbackPolicyFailure.DeserializeCloudInitiatedRollbackPolicyFailure(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

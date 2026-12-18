@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeTextBlocklistItem(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextBlocklistItem"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextBlocklistItem FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextBlocklistItem>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<TextBlocklistItem>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextBlocklistItem(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextBlocklistItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

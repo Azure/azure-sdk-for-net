@@ -130,7 +130,7 @@ namespace Azure.Communication.JobRouter
                     {
                         continue;
                     }
-                    credential = FunctionRouterRuleCredential.DeserializeFunctionRouterRuleCredential(prop.Value, options);
+                    credential = options.ShouldReadThroughProxy<FunctionRouterRuleCredential>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<FunctionRouterRuleCredential>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : FunctionRouterRuleCredential.DeserializeFunctionRouterRuleCredential(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

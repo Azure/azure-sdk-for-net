@@ -69,6 +69,18 @@ namespace Azure.AI.Discovery
             return DeserializeInvestigationOperationStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="InvestigationOperationStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static InvestigationOperationStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<InvestigationOperationStatus>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<InvestigationOperationStatus>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeInvestigationOperationStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<InvestigationOperationStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -175,7 +187,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    result = DiscoveryInvestigation.DeserializeDiscoveryInvestigation(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<DiscoveryInvestigation>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<DiscoveryInvestigation>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : DiscoveryInvestigation.DeserializeDiscoveryInvestigation(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

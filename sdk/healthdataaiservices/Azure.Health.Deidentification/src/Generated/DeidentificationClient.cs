@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Health.Deidentification
     public partial class DeidentificationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://deid.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -54,6 +56,7 @@ namespace Azure.Health.Deidentification
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -155,7 +158,7 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
             Response result = GetJob(jobName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeidentificationJob)result, result);
+            return Response.FromValue(DeidentificationJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Resource read operation template. </summary>
@@ -169,7 +172,7 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
             Response result = await GetJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeidentificationJob)result, result);
+            return Response.FromValue(DeidentificationJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Long-running resource create or replace operation template. </summary>
@@ -238,8 +241,8 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = DeidentifyDocuments(waitUntil, jobName, resource, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (DeidentificationJob)response, ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
+            Operation<BinaryData> result = DeidentifyDocuments(waitUntil, jobName, resource.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => DeidentificationJob.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
         }
 
         /// <summary> Long-running resource create or replace operation template. </summary>
@@ -254,8 +257,8 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            Operation<BinaryData> result = await DeidentifyDocumentsAsync(waitUntil, jobName, resource, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (DeidentificationJob)response, ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
+            Operation<BinaryData> result = await DeidentifyDocumentsAsync(waitUntil, jobName, resource.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => DeidentificationJob.FromResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DeidentificationClient.DeidentifyDocuments");
         }
 
         /// <summary>
@@ -273,7 +276,13 @@ namespace Azure.Health.Deidentification
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetJobsInternal(int? maxPageSize, string continuationToken, RequestContext context)
         {
-            return new GetJobsInternalCollectionResult(this, maxPageSize, continuationToken, context, "DeidentificationClient.GetJobsInternal");
+            return new GetJobsInternalCollectionResult(
+                this,
+                maxPageSize,
+                continuationToken,
+                context,
+                "DeidentificationClient.GetJobsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -291,7 +300,13 @@ namespace Azure.Health.Deidentification
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetJobsInternalAsync(int? maxPageSize, string continuationToken, RequestContext context)
         {
-            return new GetJobsInternalAsyncCollectionResult(this, maxPageSize, continuationToken, context, "DeidentificationClient.GetJobsInternal");
+            return new GetJobsInternalAsyncCollectionResult(
+                this,
+                maxPageSize,
+                continuationToken,
+                context,
+                "DeidentificationClient.GetJobsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Resource list operation template. </summary>
@@ -301,7 +316,13 @@ namespace Azure.Health.Deidentification
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<DeidentificationJob> GetJobsInternal(int? maxPageSize = default, string continuationToken = default, CancellationToken cancellationToken = default)
         {
-            return new GetJobsInternalCollectionResultOfT(this, maxPageSize, continuationToken, cancellationToken.ToRequestContext(), "DeidentificationClient.GetJobsInternal");
+            return new GetJobsInternalCollectionResultOfT(
+                this,
+                maxPageSize,
+                continuationToken,
+                cancellationToken.ToRequestContext(),
+                "DeidentificationClient.GetJobsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Resource list operation template. </summary>
@@ -311,7 +332,13 @@ namespace Azure.Health.Deidentification
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<DeidentificationJob> GetJobsInternalAsync(int? maxPageSize = default, string continuationToken = default, CancellationToken cancellationToken = default)
         {
-            return new GetJobsInternalAsyncCollectionResultOfT(this, maxPageSize, continuationToken, cancellationToken.ToRequestContext(), "DeidentificationClient.GetJobsInternal");
+            return new GetJobsInternalAsyncCollectionResultOfT(
+                this,
+                maxPageSize,
+                continuationToken,
+                cancellationToken.ToRequestContext(),
+                "DeidentificationClient.GetJobsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -336,7 +363,8 @@ namespace Azure.Health.Deidentification
                 maxPageSize,
                 continuationToken,
                 context,
-                "DeidentificationClient.GetJobDocumentsInternal");
+                "DeidentificationClient.GetJobDocumentsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -361,7 +389,8 @@ namespace Azure.Health.Deidentification
                 maxPageSize,
                 continuationToken,
                 context,
-                "DeidentificationClient.GetJobDocumentsInternal");
+                "DeidentificationClient.GetJobDocumentsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Resource list operation template. </summary>
@@ -378,7 +407,8 @@ namespace Azure.Health.Deidentification
                 maxPageSize,
                 continuationToken,
                 cancellationToken.ToRequestContext(),
-                "DeidentificationClient.GetJobDocumentsInternal");
+                "DeidentificationClient.GetJobDocumentsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Resource list operation template. </summary>
@@ -395,7 +425,8 @@ namespace Azure.Health.Deidentification
                 maxPageSize,
                 continuationToken,
                 cancellationToken.ToRequestContext(),
-                "DeidentificationClient.GetJobDocumentsInternal");
+                "DeidentificationClient.GetJobDocumentsInternal",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -481,7 +512,7 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
             Response result = CancelJob(jobName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeidentificationJob)result, result);
+            return Response.FromValue(DeidentificationJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -499,7 +530,7 @@ namespace Azure.Health.Deidentification
             Argument.AssertNotNullOrEmpty(jobName, nameof(jobName));
 
             Response result = await CancelJobAsync(jobName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeidentificationJob)result, result);
+            return Response.FromValue(DeidentificationJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -663,8 +694,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            Response result = DeidentifyText(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeidentificationResult)result, result);
+            Response result = DeidentifyText(content.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DeidentificationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A remote procedure call (RPC) operation. </summary>
@@ -676,8 +707,8 @@ namespace Azure.Health.Deidentification
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            Response result = await DeidentifyTextAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeidentificationResult)result, result);
+            Response result = await DeidentifyTextAsync(content.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DeidentificationResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

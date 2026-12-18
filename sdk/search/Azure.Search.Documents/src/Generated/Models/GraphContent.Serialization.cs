@@ -72,6 +72,13 @@ namespace Azure.Search.Documents.Models
             return RequestContent.Create(graphContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<GraphContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -220,7 +227,8 @@ namespace Azure.Search.Documents.Models
                     List<VectorQuery> array = new List<VectorQuery>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorQuery.DeserializeVectorQuery(item, options));
+                        VectorQuery vectorQuery = options.ShouldReadThroughProxy<VectorQuery>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQuery>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQuery.DeserializeVectorQuery(item, options);
+                        array.Add(vectorQuery);
                     }
                     vectorQueries = array;
                     continue;
@@ -272,7 +280,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    provenance = GraphQueryProvenanceParameters.DeserializeGraphQueryProvenanceParameters(prop.Value, options);
+                    provenance = options.ShouldReadThroughProxy<GraphQueryProvenanceParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryProvenanceParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryProvenanceParameters.DeserializeGraphQueryProvenanceParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

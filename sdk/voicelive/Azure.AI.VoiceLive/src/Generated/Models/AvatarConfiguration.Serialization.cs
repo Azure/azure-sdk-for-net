@@ -200,7 +200,8 @@ namespace Azure.AI.VoiceLive
                     List<IceServer> array = new List<IceServer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IceServer.DeserializeIceServer(item, options));
+                        IceServer iceServer = options.ShouldReadThroughProxy<IceServer>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<IceServer>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : IceServer.DeserializeIceServer(item, options);
+                        array.Add(iceServer);
                     }
                     iceServers = array;
                     continue;
@@ -235,7 +236,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    video = VideoParams.DeserializeVideoParams(prop.Value, options);
+                    video = options.ShouldReadThroughProxy<VideoParams>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VideoParams>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VideoParams.DeserializeVideoParams(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scene"u8))
@@ -244,7 +245,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    scene = SceneParams.DeserializeSceneParams(prop.Value, options);
+                    scene = options.ShouldReadThroughProxy<SceneParams>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<SceneParams>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : SceneParams.DeserializeSceneParams(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_protocol"u8))

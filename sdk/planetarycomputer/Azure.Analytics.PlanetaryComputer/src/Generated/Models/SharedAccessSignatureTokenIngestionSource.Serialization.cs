@@ -136,7 +136,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("connectionInfo"u8))
                 {
-                    connectionInfo = SharedAccessSignatureTokenConnection.DeserializeSharedAccessSignatureTokenConnection(prop.Value, options);
+                    connectionInfo = options.ShouldReadThroughProxy<SharedAccessSignatureTokenConnection>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<SharedAccessSignatureTokenConnection>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : SharedAccessSignatureTokenConnection.DeserializeSharedAccessSignatureTokenConnection(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -179,7 +179,8 @@ namespace Azure.Compute.Batch
                     List<BatchTaskIdRange> array = new List<BatchTaskIdRange>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchTaskIdRange.DeserializeBatchTaskIdRange(item, options));
+                        BatchTaskIdRange batchTaskIdRange = options.ShouldReadThroughProxy<BatchTaskIdRange>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskIdRange>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskIdRange.DeserializeBatchTaskIdRange(item, options);
+                        array.Add(batchTaskIdRange);
                     }
                     taskIdRanges = array;
                     continue;

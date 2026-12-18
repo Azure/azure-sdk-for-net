@@ -68,6 +68,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializePagedProjectDeployment(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedProjectDeployment"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedProjectDeployment FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedProjectDeployment>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedProjectDeployment>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedProjectDeployment(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedProjectDeployment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<ProjectDeployment> array = new List<ProjectDeployment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProjectDeployment.DeserializeProjectDeployment(item, options));
+                        ProjectDeployment projectDeployment = options.ShouldReadThroughProxy<ProjectDeployment>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<ProjectDeployment>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : ProjectDeployment.DeserializeProjectDeployment(item, options);
+                        array.Add(projectDeployment);
                     }
                     value = array;
                     continue;

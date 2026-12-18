@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("customSingleLabelClassificationResult"u8))
                 {
-                    customSingleLabelClassificationResult = DocumentSingleLabelClassificationEvalResult.DeserializeDocumentSingleLabelClassificationEvalResult(prop.Value, options);
+                    customSingleLabelClassificationResult = options.ShouldReadThroughProxy<DocumentSingleLabelClassificationEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentSingleLabelClassificationEvalResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentSingleLabelClassificationEvalResult.DeserializeDocumentSingleLabelClassificationEvalResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

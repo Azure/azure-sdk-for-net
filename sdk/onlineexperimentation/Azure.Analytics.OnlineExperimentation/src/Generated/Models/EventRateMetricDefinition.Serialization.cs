@@ -118,7 +118,7 @@ namespace Azure.Analytics.OnlineExperimentation
                 }
                 if (prop.NameEquals("event"u8))
                 {
-                    @event = ObservedEvent.DeserializeObservedEvent(prop.Value, options);
+                    @event = options.ShouldReadThroughProxy<ObservedEvent>(AzureAnalyticsOnlineExperimentationContext.Default) ? ModelReaderWriter.Read<ObservedEvent>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsOnlineExperimentationContext.Default) : ObservedEvent.DeserializeObservedEvent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rateCondition"u8))

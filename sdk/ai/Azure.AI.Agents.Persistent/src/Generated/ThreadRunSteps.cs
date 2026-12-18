@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,6 +23,7 @@ namespace Azure.AI.Agents.Persistent
     public partial class ThreadRunSteps
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ThreadRunSteps for mocking. </summary>
@@ -34,12 +36,14 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ThreadRunSteps(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ThreadRunSteps(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -147,7 +151,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(stepId, nameof(stepId));
 
             Response result = GetRunStep(threadId, runId, stepId, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((RunStep)result, result);
+            return Response.FromValue(RunStep.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a single run step from a thread run. </summary>
@@ -169,7 +173,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(stepId, nameof(stepId));
 
             Response result = await GetRunStepAsync(threadId, runId, stepId, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RunStep)result, result);
+            return Response.FromValue(RunStep.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

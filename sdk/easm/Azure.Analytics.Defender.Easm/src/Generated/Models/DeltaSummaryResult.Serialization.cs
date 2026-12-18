@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeDeltaSummaryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeltaSummaryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeltaSummaryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeltaSummaryResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<DeltaSummaryResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeltaSummaryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeltaSummaryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 if (prop.NameEquals("summary"u8))
                 {
-                    summary = DeltaRangeResult.DeserializeDeltaRangeResult(prop.Value, options);
+                    summary = options.ShouldReadThroughProxy<DeltaRangeResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DeltaRangeResult>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DeltaRangeResult.DeserializeDeltaRangeResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("daily"u8))
@@ -152,7 +164,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DeltaDateResult> array = new List<DeltaDateResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeltaDateResult.DeserializeDeltaDateResult(item, options));
+                        DeltaDateResult deltaDateResult = options.ShouldReadThroughProxy<DeltaDateResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DeltaDateResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DeltaDateResult.DeserializeDeltaDateResult(item, options);
+                        array.Add(deltaDateResult);
                     }
                     daily = array;
                     continue;

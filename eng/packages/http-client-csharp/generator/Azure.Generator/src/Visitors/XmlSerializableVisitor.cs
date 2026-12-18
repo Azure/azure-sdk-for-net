@@ -6,6 +6,7 @@ using Azure.Generator.Providers;
 using Azure.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
@@ -78,20 +79,23 @@ namespace Azure.Generator.Visitors
             {
                 if (_xmlSerializationProviders.TryGetValue(serializationProvider, out var inputModel))
                 {
-                    AddIXmlSerializableImplementation(serializationProvider);
+                    bool supportsJson = inputModel.Usage.HasFlag(InputModelTypeUsage.Json);
+                    AddIXmlSerializableImplementation(serializationProvider, supportsJson);
 
                     string? xmlElementName = inputModel.SerializationOptions?.Xml?.Name;
-                    if (inputModel.Usage.HasFlag(InputModelTypeUsage.Json))
+                    if (supportsJson)
                     {
                         UpdateImplicitRequestContentOperatorForJsonAndXml(serializationProvider);
                         if (xmlElementName is not null)
                         {
                             UpdateToRequestContentMethod(serializationProvider, xmlElementName);
+                            UpdateToRequestContentWithOptionsMethod(serializationProvider, xmlElementName, supportsJson: true);
                         }
                     }
                     else if (xmlElementName is not null)
                     {
                         UpdateImplicitRequestContentOperatorForXmlOnly(serializationProvider, xmlElementName);
+                        UpdateToRequestContentWithOptionsMethod(serializationProvider, xmlElementName, supportsJson: false);
                     }
                 }
             }
@@ -107,7 +111,7 @@ namespace Azure.Generator.Visitors
             return type;
         }
 
-        private static void AddIXmlSerializableImplementation(TypeProvider serializationProvider)
+        private static void AddIXmlSerializableImplementation(TypeProvider serializationProvider, bool supportsJson)
         {
             var writerParameter = new ParameterProvider("writer", $"The XML writer.", typeof(XmlWriter));
             var nameHintParameter = new ParameterProvider("nameHint", $"An optional name hint.", new CSharpType(typeof(string)));
@@ -121,9 +125,13 @@ namespace Azure.Generator.Visitors
                 [writerParameter, nameHintParameter],
                 ExplicitInterface: IXmlSerializableType);
 
+            // A model that also supports JSON resolves the wire options to JSON, so it writes its XML with the XML options.
+            ValueExpression writeOptions = supportsJson
+                ? ModelReaderWriterOptionsSnippets.XmlFormatProperty
+                : ModelSerializationExtensionsSnippets.Wire;
             var bodyExpression = This.Invoke(
                 WriteMethodName,
-                [writerParameter, Static<ModelSerializationExtensionsDefinition>().Property("WireOptions"), nameHintParameter]);
+                [writerParameter, writeOptions, nameHintParameter]);
 
             var ixmlSerializableWriteMethod = new MethodProvider(methodSignature, bodyExpression, serializationProvider);
 
@@ -165,11 +173,21 @@ namespace Azure.Generator.Visitors
                 xmlSerializableVar.Invoke(IXmlSerializableWriteMethodName, [writerParam, nameHintParam]).Terminate(),
                 Break
             ]);
+            ParameterProvider? optionsParam = AzureClientGenerator.Instance.TypeFactory.ClientPipelineApi.ClientPipelineOptionsSupportsModelProxies
+                ? writeObjectValueMethod.Signature.Parameters.FirstOrDefault(p => p.Type.WithNullable(false).Equals(ModelReaderWriterOptionsType))
+                : null;
+            ValueExpression ixmlSerializableMatch = optionsParam is null
+                ? caseMatch
+                : new SwitchCaseWhenExpression(caseMatch, Not(optionsParam.As<ModelReaderWriterOptions>().ShouldWriteThroughProxy()));
             var ixmlSerializableCase = new SwitchCaseStatement(
-                caseMatch,
+                ixmlSerializableMatch,
                 caseBody);
 
-            List<MethodBodyStatement> newBodyStatements = [];
+            // Callers can omit the options; like ShouldReadThroughProxy, ShouldWriteThroughProxy takes the options to use:
+            // options ??= ModelSerializationExtensions.WireOptions;
+            List<MethodBodyStatement> newBodyStatements = optionsParam is null
+                ? []
+                : [optionsParam.Assign(ModelSerializationExtensionsSnippets.Wire, nullCoalesce: true).Terminate()];
             bool caseAdded = false;
 
             // Handle different body statement structures
@@ -183,10 +201,7 @@ namespace Azure.Generator.Visitors
             {
                 if (statement is SwitchStatement switchStatement && !caseAdded)
                 {
-                    var newCases = new List<SwitchCaseStatement> { ixmlSerializableCase };
-                    newCases.AddRange(switchStatement.Cases);
-
-                    var newSwitchStatement = new SwitchStatement(switchStatement.MatchExpression, [.. newCases]);
+                    var newSwitchStatement = new SwitchStatement(switchStatement.MatchExpression, [ixmlSerializableCase, .. switchStatement.Cases]);
                     newBodyStatements.Add(newSwitchStatement);
                     caseAdded = true;
                 }
@@ -199,37 +214,102 @@ namespace Azure.Generator.Visitors
             if (caseAdded)
             {
                 writeObjectValueMethod.Update(bodyStatements: newBodyStatements);
+                if (optionsParam is not null)
+                {
+                    AddShouldWriteThroughProxyMethod(type);
+                }
             }
+        }
+
+        // Like ShouldReadThroughProxy, tells whether options may carry model proxies. System.ClientModel doesn't expose whether
+        // options have proxies. Proxies can't be added to the shared Json and Xml options, and clients only use WireOptions when
+        // no proxies were added, so writes with those options keep the IXmlSerializable serialization. Unlike reads, writes
+        // don't need the context to build the model, since ModelReaderWriter writes the instance:
+        // public static bool ShouldWriteThroughProxy(this ModelReaderWriterOptions options)
+        // {
+        //     return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
+        // }
+        private static void AddShouldWriteThroughProxyMethod(ModelSerializationExtensionsDefinition type)
+        {
+            var optionsParameter = new ParameterProvider("options", $"", ModelReaderWriterOptionsType);
+            var signature = new MethodSignature(
+                AzureModelSerializationExtensionsSnippets.ShouldWriteThroughProxyMethodName,
+                null,
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static | MethodSignatureModifiers.Extension,
+                typeof(bool),
+                null,
+                [optionsParameter]);
+            var options = optionsParameter.As<ModelReaderWriterOptions>();
+            var mayHaveProxies = options.NotEqual(ModelSerializationExtensionsSnippets.Wire)
+                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.JsonFormatProperty))
+                .And(options.NotEqual(ModelReaderWriterOptionsSnippets.XmlFormatProperty));
+            var shouldWriteThroughProxy = new MethodProvider(signature, Return(mayHaveProxies), type, XmlDocProvider.Empty);
+            type.Update(methods: [.. type.Methods, shouldWriteThroughProxy]);
         }
 
         private static void UpdateFromEnumerableMethod(TypeProvider type)
         {
-            var fromEnumerableMethod = type.Methods
-                .FirstOrDefault(m => m.Signature.Name == FromEnumerableMethodName &&
-                                    m.Signature.GenericArguments?.Count == 1 &&
-                                    m.Signature.Parameters.Count == 3 &&
-                                    m.Signature.Parameters[0].Name == "enumerable" &&
-                                    m.Signature.Parameters[1].Name == "rootNameHint" &&
-                                    m.Signature.Parameters[2].Name == "childNameHint");
+            // When the client options carry model proxies, the method also takes an optional ModelReaderWriterOptions
+            // parameter that clients pass their options through.
+            MethodProvider? fromEnumerableMethod = null;
+            ParameterProvider? enumerableParameter = null, rootNameHintParameter = null, childNameHintParameter = null, optionsParameter = null;
+            foreach (var method in type.Methods)
+            {
+                if (method.Signature.Name != FromEnumerableMethodName || method.Signature.GenericArguments?.Count != 1)
+                {
+                    continue;
+                }
+
+                enumerableParameter = rootNameHintParameter = childNameHintParameter = optionsParameter = null;
+                foreach (var parameter in method.Signature.Parameters)
+                {
+                    switch (parameter.Name)
+                    {
+                        case "enumerable":
+                            enumerableParameter = parameter;
+                            break;
+                        case "rootNameHint":
+                            rootNameHintParameter = parameter;
+                            break;
+                        case "childNameHint":
+                            childNameHintParameter = parameter;
+                            break;
+                        default:
+                            if (parameter.Type.WithNullable(false).Equals(ModelReaderWriterOptionsType))
+                            {
+                                optionsParameter = parameter;
+                            }
+                            break;
+                    }
+                }
+
+                if (enumerableParameter != null && rootNameHintParameter != null && childNameHintParameter != null)
+                {
+                    fromEnumerableMethod = method;
+                    break;
+                }
+            }
 
             if (fromEnumerableMethod is null)
             {
                 return;
             }
 
-            var enumerableParameter = fromEnumerableMethod.Signature.Parameters[0];
-            var rootNameHintParameter = fromEnumerableMethod.Signature.Parameters[1];
-            var childNameHintParameter = fromEnumerableMethod.Signature.Parameters[2];
+            ValueExpression writeOptions = optionsParameter != null ? optionsParameter : ModelSerializationExtensionsSnippets.Wire;
 
             var body = new MethodBodyStatements(
             [
+                // options ??= ModelSerializationExtensions.WireOptions;
+                optionsParameter != null
+                    ? optionsParameter.Assign(ModelSerializationExtensionsSnippets.Wire, nullCoalesce: true).Terminate()
+                    : MethodBodyStatement.Empty,
                 Declare("content", typeof(XmlWriterContent), New.Instance(typeof(XmlWriterContent)), out var content),
-                content.As<XmlWriterContent>().XmlWriter().Invoke(nameof(XmlWriter.WriteStartElement), [rootNameHintParameter]).Terminate(),
-                new ForEachStatement("item", enumerableParameter.As(enumerableParameter.Type), out var itemVariable)
+                content.As<XmlWriterContent>().XmlWriter().WriteStartElement(rootNameHintParameter!),
+                new ForEachStatement("item", enumerableParameter!.As(enumerableParameter!.Type), out var itemVariable)
                 {
-                    content.As<XmlWriterContent>().XmlWriter().Invoke(WriteObjectValueMethodName, [itemVariable, Static<ModelSerializationExtensionsDefinition>().Property("WireOptions"), childNameHintParameter]).Terminate()
+                    content.As<XmlWriterContent>().XmlWriter().WriteObjectValue(itemVariable.As(itemVariable.Type), writeOptions, childNameHintParameter!)
                 },
-                content.As<XmlWriterContent>().XmlWriter().Invoke(nameof(XmlWriter.WriteEndElement), []).Terminate(),
+                content.As<XmlWriterContent>().XmlWriter().WriteEndElement(),
                 Return(content)
             ]);
 
@@ -329,6 +409,53 @@ namespace Azure.Generator.Visitors
             ]);
 
             toRequestContentMethod.Update(bodyStatements: newBody);
+        }
+
+        // When the client options carry model proxies, clients pass their options to ToRequestContent(ModelReaderWriterOptions),
+        // which the base generator writes through ModelReaderWriter. XML bodies keep the XmlWriterContent serialization Azure
+        // clients have always sent; WriteObjectValue applies the proxies only when the client options carry them.
+        private static void UpdateToRequestContentWithOptionsMethod(TypeProvider serializationProvider, string xmlElementName, bool supportsJson)
+        {
+            var toRequestContentMethod = serializationProvider.Methods
+                .FirstOrDefault(m => m.Signature.Name == ToRequestContentMethodName &&
+                                    m.Signature.ReturnType?.Equals(RequestContentType) == true &&
+                                    m.Signature.Parameters.Count == 1 &&
+                                    m.Signature.Parameters[0].Type.Equals(ModelReaderWriterOptionsType));
+
+            if (toRequestContentMethod is null)
+            {
+                return;
+            }
+
+            // XmlWriterContent content = new XmlWriterContent();
+            // content.XmlWriter.WriteObjectValue(this, options, "XmlElementName");
+            // return content;
+            var optionsParameter = toRequestContentMethod.Signature.Parameters[0];
+            var writeXmlContent = RequestContentProvider.CreateXml(This, optionsParameter, xmlElementName);
+            if (!supportsJson)
+            {
+                toRequestContentMethod.Update(bodyStatements: new MethodBodyStatements(writeXmlContent));
+                return;
+            }
+
+            // Clients pass the XML options for XML bodies of a model that also supports JSON:
+            // switch (options.Format)
+            // {
+            //     case "X": <XML content>
+            //     case "J": return RequestContent.Create(this, options);
+            //     default: return RequestContent.Create(this, options);
+            // }
+            var body = new MethodBodyStatements(
+            [
+                new SwitchStatement(optionsParameter.As<ModelReaderWriterOptions>().Format(),
+                [
+                    new SwitchCaseStatement(Literal("X"), new MethodBodyStatements(writeXmlContent)),
+                    new SwitchCaseStatement(Literal("J"), new MethodBodyStatements(RequestContentProvider.Create(This, optionsParameter))),
+                    SwitchCaseStatement.Default(new MethodBodyStatements(RequestContentProvider.Create(This, optionsParameter)))
+                ])
+            ]);
+
+            toRequestContentMethod.Update(bodyStatements: body);
         }
     }
 }

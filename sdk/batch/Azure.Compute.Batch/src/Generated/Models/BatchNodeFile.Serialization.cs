@@ -171,7 +171,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    properties = FileProperties.DeserializeFileProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<FileProperties>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<FileProperties>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : FileProperties.DeserializeFileProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

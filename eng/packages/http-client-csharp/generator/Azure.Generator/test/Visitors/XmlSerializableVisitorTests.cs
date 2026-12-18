@@ -178,6 +178,10 @@ namespace Azure.Generator.Tests.Visitors
                 .FirstOrDefault(m => m.Signature.Name == "Write" &&
                                     m.Signature.ExplicitInterface?.Name == nameof(IXmlSerializable));
             Assert.IsNotNull(writeMethod, "IXmlSerializable.Write method should be added");
+            // The wire format resolves to JSON for this model, so it writes its XML with the XML options.
+            Assert.AreEqual(
+                "this.WriteXml(writer, global::System.ClientModel.Primitives.ModelReaderWriterOptions.Xml, nameHint)",
+                writeMethod!.BodyExpression?.ToDisplayString());
         }
 
         [Test]
@@ -245,6 +249,41 @@ namespace Azure.Generator.Tests.Visitors
             Assert.IsTrue(iPersistableModelIndex >= 0, "Should contain IPersistableModel case");
             Assert.IsTrue(ixmlSerializableIndex < iPersistableModelIndex,
                 "IXmlSerializable case should come before IPersistableModel case");
+        }
+
+        // Options that can't carry model proxies keep the IXmlSerializable serialization; options that may carry proxies fall
+        // through to the IPersistableModel case, which writes the model through ModelReaderWriter and copies its XML. The
+        // visitor also adds ShouldWriteThroughProxy, which makes for writes the decision ShouldReadThroughProxy makes for reads.
+        [Test]
+        public void UpdatesModelSerializationExtensionsForModelProxies()
+        {
+            var visitor = new TestXmlSerializableVisitor();
+            var inputModel = InputFactory.Model(
+                "TestXmlModel",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml);
+            MockHelpers.LoadMockGenerator(inputModels: () => [inputModel]);
+
+            var modelSerializationExtensions = new ModelSerializationExtensionsDefinition();
+            visitor.InvokeVisitType(modelSerializationExtensions);
+
+            var writeObjectValue = modelSerializationExtensions.Methods
+                .Single(m => m.Signature.Name == "WriteObjectValue" && m.Signature.Parameters[0].Type.Equals(typeof(XmlWriter)));
+            var body = writeObjectValue.BodyStatements!;
+            // The visitor prepends the options default and the guarded IXmlSerializable case; the other cases are the base generator's.
+            Assert.AreEqual(
+                "options ??= global::Samples.ModelSerializationExtensions.WireOptions;\n",
+                ((MethodBodyStatements)body).Statements.First().ToDisplayString());
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), GetSwitchStatement(body)!.Cases.First().ToDisplayString());
+
+            var shouldWriteThroughProxy = modelSerializationExtensions.Methods.Single(m => m.Signature.Name == "ShouldWriteThroughProxy");
+            Assert.AreEqual(
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static | MethodSignatureModifiers.Extension,
+                shouldWriteThroughProxy.Signature.Modifiers);
+            Assert.AreEqual(typeof(bool), shouldWriteThroughProxy.Signature.ReturnType?.FrameworkType);
+            Assert.AreEqual(typeof(ModelReaderWriterOptions), shouldWriteThroughProxy.Signature.Parameters.Single().Type.FrameworkType);
+            Assert.AreEqual(
+                "return (((options != global::Samples.ModelSerializationExtensions.WireOptions) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Json)) && (options != global::System.ClientModel.Primitives.ModelReaderWriterOptions.Xml));\n",
+                shouldWriteThroughProxy.BodyStatements?.ToDisplayString());
         }
 
         [Test]
@@ -378,10 +417,31 @@ namespace Azure.Generator.Tests.Visitors
         [Test]
         public void JsonAndXmlModel_ToRequestContentMethodUpdatedWithSwitch()
         {
+            var toRequestContent = GetVisitedToRequestContentWithOptionsMethod(
+                "DualFormatModel",
+                InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml | InputModelTypeUsage.Json);
+
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), toRequestContent.BodyStatements?.ToDisplayString());
+        }
+
+        [Test]
+        public void XmlOnlyModel_ToRequestContentMethodUsesXmlWriterContent()
+        {
+            var toRequestContent = GetVisitedToRequestContentWithOptionsMethod(
+                "XmlOnlyModel",
+                InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml);
+
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), toRequestContent.BodyStatements?.ToDisplayString());
+        }
+
+        // Clients pass their options to ToRequestContent(ModelReaderWriterOptions); XML bodies keep the XmlWriterContent
+        // serialization of the implicit operator.
+        private static MethodProvider GetVisitedToRequestContentWithOptionsMethod(string modelName, InputModelTypeUsage usage)
+        {
             var visitor = new TestXmlSerializableVisitor();
             var inputModel = InputFactory.Model(
-                "DualFormatModel",
-                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml | InputModelTypeUsage.Json,
+                modelName,
+                usage: usage,
                 serializationOptions: new InputSerializationOptions(
                     json: null,
                     xml: new InputXmlSerializationOptions("TestElement", false, null)));
@@ -399,17 +459,12 @@ namespace Azure.Generator.Tests.Visitors
             var serializationProvider = modelProvider!.SerializationProviders[0];
             visitor.InvokeVisitType(serializationProvider);
 
-            var toRequestContentMethod = serializationProvider.Methods
-                .FirstOrDefault(m => m.Signature.Name == "ToRequestContent" &&
-                                    m.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Internal) &&
-                                    m.Signature.ReturnType?.Equals(typeof(RequestContent)) == true &&
-                                    m.Signature.Parameters.Count == 1 &&
-                                    m.Signature.Parameters[0].Type.Equals(typeof(string)));
-            Assert.IsNotNull(toRequestContentMethod, "ToRequestContent method should exist");
-
-            var bodyString = toRequestContentMethod!.BodyStatements?.ToDisplayString();
-            Assert.IsNotNull(bodyString);
-            Assert.AreEqual(Helpers.GetExpectedFromFile(), bodyString);
+            var toRequestContent = serializationProvider.Methods
+                .SingleOrDefault(m => m.Signature.Name == "ToRequestContent" &&
+                                      m.Signature.Parameters.Count == 1 &&
+                                      m.Signature.Parameters[0].Type.Equals(typeof(ModelReaderWriterOptions)));
+            Assert.IsNotNull(toRequestContent, "ToRequestContent(ModelReaderWriterOptions) should exist");
+            return toRequestContent!;
         }
 
         [Test]
@@ -425,10 +480,11 @@ namespace Azure.Generator.Tests.Visitors
             var fromEnumerableMethod = bch!.Methods
                 .FirstOrDefault(m => m.Signature.Name == "FromEnumerable" &&
                                      m.Signature.GenericArguments?.Count == 1 &&
-                                     m.Signature.Parameters.Count == 3 &&
+                                     m.Signature.Parameters.Count == 4 &&
                                      m.Signature.Parameters[0].Name == "enumerable" &&
                                      m.Signature.Parameters[1].Name == "rootNameHint" &&
-                                     m.Signature.Parameters[2].Name == "childNameHint");
+                                     m.Signature.Parameters[2].Name == "childNameHint" &&
+                                     m.Signature.Parameters[3].Type.Equals(typeof(ModelReaderWriterOptions)));
             Assert.IsNotNull(fromEnumerableMethod, "FromEnumerable method should exist in BinaryContentHelper");
 
             var bodyBefore = fromEnumerableMethod!.BodyStatements?.ToDisplayString();

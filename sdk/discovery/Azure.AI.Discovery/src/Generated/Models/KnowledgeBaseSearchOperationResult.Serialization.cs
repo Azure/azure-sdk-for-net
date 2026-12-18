@@ -151,7 +151,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    searchResult = SearchResult.DeserializeSearchResult(prop.Value, options);
+                    searchResult = options.ShouldReadThroughProxy<SearchResult>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<SearchResult>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : SearchResult.DeserializeSearchResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

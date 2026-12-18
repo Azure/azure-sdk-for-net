@@ -23,6 +23,7 @@ namespace BasicTypeSpec
         internal partial class GetWithNextLinkCollectionResult : Pageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -30,9 +31,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -89,6 +92,7 @@ namespace BasicTypeSpec
         internal partial class GetWithNextLinkAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -96,9 +100,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -172,6 +178,7 @@ namespace BasicTypeSpec
         internal partial class GetWithNextLinkCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -179,9 +186,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -200,7 +209,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithNextLinkResult result = (ListWithNextLinkResult)response;
+                    ListWithNextLinkResult result = ListWithNextLinkResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.Next;
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -233,6 +242,7 @@ namespace BasicTypeSpec
         internal partial class GetWithNextLinkAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -240,9 +250,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -269,7 +281,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithNextLinkResult result = (ListWithNextLinkResult)response;
+                    ListWithNextLinkResult result = ListWithNextLinkResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.Next;
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -311,6 +323,7 @@ namespace BasicTypeSpec
         internal partial class GetWithStringNextLinkCollectionResult : Pageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -318,9 +331,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -378,6 +393,7 @@ namespace BasicTypeSpec
         internal partial class GetWithStringNextLinkAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -385,9 +401,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -462,6 +480,7 @@ namespace BasicTypeSpec
         internal partial class GetWithStringNextLinkCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -469,9 +488,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -490,7 +511,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithStringNextLinkResult result = (ListWithStringNextLinkResult)response;
+                    ListWithStringNextLinkResult result = ListWithStringNextLinkResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.Next;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -524,6 +545,7 @@ namespace BasicTypeSpec
         internal partial class GetWithStringNextLinkAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -531,9 +553,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithStringNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithStringNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -560,7 +584,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithStringNextLinkResult result = (ListWithStringNextLinkResult)response;
+                    ListWithStringNextLinkResult result = ListWithStringNextLinkResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.Next;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -766,6 +790,7 @@ namespace BasicTypeSpec
         internal partial class GetWithHeaderNextLinkCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -773,9 +798,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -794,7 +821,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkResult result = (ListWithHeaderNextLinkResult)response;
+                    ListWithHeaderNextLinkResult result = ListWithHeaderNextLinkResult.FromResponse(response, _modelReaderWriterOptions);
                     if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
@@ -834,6 +861,7 @@ namespace BasicTypeSpec
         internal partial class GetWithHeaderNextLinkAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -841,9 +869,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -870,7 +900,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkResult result = (ListWithHeaderNextLinkResult)response;
+                    ListWithHeaderNextLinkResult result = ListWithHeaderNextLinkResult.FromResponse(response, _modelReaderWriterOptions);
                     if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
@@ -1090,6 +1120,7 @@ namespace BasicTypeSpec
         internal partial class GetWithHeaderNextLinkWithMaxPageCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int _numElements;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1099,9 +1130,11 @@ namespace BasicTypeSpec
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1121,7 +1154,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkWithMaxPageResult result = (ListWithHeaderNextLinkWithMaxPageResult)response;
+                    ListWithHeaderNextLinkWithMaxPageResult result = ListWithHeaderNextLinkWithMaxPageResult.FromResponse(response, _modelReaderWriterOptions);
                     if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
@@ -1162,6 +1195,7 @@ namespace BasicTypeSpec
         internal partial class GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int _numElements;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1171,9 +1205,11 @@ namespace BasicTypeSpec
             /// <param name="numElements"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1201,7 +1237,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithHeaderNextLinkWithMaxPageResult result = (ListWithHeaderNextLinkWithMaxPageResult)response;
+                    ListWithHeaderNextLinkWithMaxPageResult result = ListWithHeaderNextLinkWithMaxPageResult.FromResponse(response, _modelReaderWriterOptions);
                     if (response.Headers.TryGetValue("next", out string value) && !string.IsNullOrEmpty(value))
                     {
                         nextPage = new Uri(value, UriKind.RelativeOrAbsolute);
@@ -1251,6 +1287,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenCollectionResult : Pageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _token;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1260,9 +1297,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1320,6 +1359,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _token;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1329,9 +1369,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenAsyncCollectionResult(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1406,6 +1448,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _token;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1415,9 +1458,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1437,7 +1482,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenResult result = (ListWithContinuationTokenResult)response;
+                    ListWithContinuationTokenResult result = ListWithContinuationTokenResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextToken;
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
@@ -1470,6 +1515,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _token;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1479,9 +1525,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1509,7 +1557,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenResult result = (ListWithContinuationTokenResult)response;
+                    ListWithContinuationTokenResult result = ListWithContinuationTokenResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextToken;
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
@@ -1551,6 +1599,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenWithMaxPageCollectionResult : Pageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int _numElements;
             private readonly string _token;
             private readonly RequestContext _context;
@@ -1562,9 +1611,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1624,6 +1675,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenWithMaxPageAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int _numElements;
             private readonly string _token;
             private readonly RequestContext _context;
@@ -1635,9 +1687,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageAsyncCollectionResult(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1714,6 +1768,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenWithMaxPageCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int _numElements;
             private readonly string _token;
             private readonly RequestContext _context;
@@ -1725,9 +1780,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1748,7 +1805,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenWithMaxPageResult result = (ListWithContinuationTokenWithMaxPageResult)response;
+                    ListWithContinuationTokenWithMaxPageResult result = ListWithContinuationTokenWithMaxPageResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextToken;
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
@@ -1782,6 +1839,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int _numElements;
             private readonly string _token;
             private readonly RequestContext _context;
@@ -1793,9 +1851,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(BasicTypeSpecClient client, int numElements, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _numElements = numElements;
                 _token = token;
                 _context = context;
@@ -1824,7 +1884,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenWithMaxPageResult result = (ListWithContinuationTokenWithMaxPageResult)response;
+                    ListWithContinuationTokenWithMaxPageResult result = ListWithContinuationTokenWithMaxPageResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextToken;
                     yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage, response);
                     if (string.IsNullOrEmpty(nextPage))
@@ -2036,6 +2096,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenHeaderResponseCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _token;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -2045,9 +2106,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenHeaderResponseCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -2067,7 +2130,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenHeaderResponseResult result = (ListWithContinuationTokenHeaderResponseResult)response;
+                    ListWithContinuationTokenHeaderResponseResult result = ListWithContinuationTokenHeaderResponseResult.FromResponse(response, _modelReaderWriterOptions);
                     if (response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value))
                     {
                         nextPage = value;
@@ -2107,6 +2170,7 @@ namespace BasicTypeSpec
         internal partial class GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _token;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -2116,9 +2180,11 @@ namespace BasicTypeSpec
             /// <param name="token"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(BasicTypeSpecClient client, string token, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _token = token;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -2146,7 +2212,7 @@ namespace BasicTypeSpec
                     {
                         yield break;
                     }
-                    ListWithContinuationTokenHeaderResponseResult result = (ListWithContinuationTokenHeaderResponseResult)response;
+                    ListWithContinuationTokenHeaderResponseResult result = ListWithContinuationTokenHeaderResponseResult.FromResponse(response, _modelReaderWriterOptions);
                     if (response.Headers.TryGetValue("next-token", out string value) && !string.IsNullOrEmpty(value))
                     {
                         nextPage = value;
@@ -2318,6 +2384,7 @@ namespace BasicTypeSpec
         internal partial class GetWithPagingCollectionResultOfT : Pageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -2325,9 +2392,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPagingCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2339,7 +2408,7 @@ namespace BasicTypeSpec
             public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
-                PageThingModel result = (PageThingModel)response;
+                PageThingModel result = PageThingModel.FromResponse(response, _modelReaderWriterOptions);
                 yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Items, null, response);
             }
 
@@ -2366,6 +2435,7 @@ namespace BasicTypeSpec
         internal partial class GetWithPagingAsyncCollectionResultOfT : AsyncPageable<ThingModel>
         {
             private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -2373,9 +2443,11 @@ namespace BasicTypeSpec
             /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetWithPagingAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPagingAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2395,7 +2467,7 @@ namespace BasicTypeSpec
             private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                PageThingModel result = (PageThingModel)response;
+                PageThingModel result = PageThingModel.FromResponse(response, _modelReaderWriterOptions);
                 yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Items, null, response);
             }
 
@@ -2406,6 +2478,306 @@ namespace BasicTypeSpec
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken, CancellationToken cancellationToken)
             {
                 HttpMessage message = _client.CreateGetWithPagingRequest(_context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetWithPublicPageModelCollectionResult : Pageable<BinaryData>
+        {
+            private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetWithPublicPageModelCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetWithPublicPageModelCollectionResult as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetWithPublicPageModelCollectionResult as an enumerable collection. </returns>
+            public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    ThingPage result = (ThingPage)response;
+                    nextPage = result.Next;
+                    List<BinaryData> items = new List<BinaryData>();
+                    foreach (var item in result.Things)
+                    {
+                        items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
+                    }
+                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetWithPublicPageModelRequest(nextLink, _context) : _client.CreateGetWithPublicPageModelRequest(_context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetWithPublicPageModelAsyncCollectionResult : AsyncPageable<BinaryData>
+        {
+            private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetWithPublicPageModelAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelAsyncCollectionResult(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetWithPublicPageModelAsyncCollectionResult as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetWithPublicPageModelAsyncCollectionResult as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    ThingPage result = (ThingPage)response;
+                    nextPage = result.Next;
+                    List<BinaryData> items = new List<BinaryData>();
+                    foreach (var item in result.Things)
+                    {
+                        items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, BasicTypeSpecContext.Default));
+                    }
+                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetWithPublicPageModelRequest(nextLink, _context) : _client.CreateGetWithPublicPageModelRequest(_context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetWithPublicPageModelCollectionResultOfT : Pageable<ThingModel>
+        {
+            private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetWithPublicPageModelCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetWithPublicPageModelCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetWithPublicPageModelCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    ThingPage result = ThingPage.FromResponse(response, _modelReaderWriterOptions);
+                    nextPage = result.Next;
+                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetWithPublicPageModelRequest(nextLink, _context) : _client.CreateGetWithPublicPageModelRequest(_context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetWithPublicPageModelAsyncCollectionResultOfT : AsyncPageable<ThingModel>
+        {
+            private readonly BasicTypeSpecClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetWithPublicPageModelAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BasicTypeSpecClient client used to send requests. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetWithPublicPageModelAsyncCollectionResultOfT(BasicTypeSpecClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetWithPublicPageModelAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetWithPublicPageModelAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<ThingModel>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<ThingModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    ThingPage result = ThingPage.FromResponse(response, _modelReaderWriterOptions);
+                    nextPage = result.Next;
+                    yield return Page<ThingModel>.FromValues((IReadOnlyList<ThingModel>)result.Things, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetWithPublicPageModelRequest(nextLink, _context) : _client.CreateGetWithPublicPageModelRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

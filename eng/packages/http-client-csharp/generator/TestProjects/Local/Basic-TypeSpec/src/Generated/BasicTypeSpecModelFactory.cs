@@ -151,6 +151,17 @@ namespace BasicTypeSpec
             return new ReturnsAnonymousModelResult(additionalBinaryDataProperties: null);
         }
 
+        /// <summary> A page of things whose model is public, so model proxies registered for it apply to paging. </summary>
+        /// <param name="things"></param>
+        /// <param name="next"></param>
+        /// <returns> A new <see cref="BasicTypeSpec.ThingPage"/> instance for mocking. </returns>
+        public static ThingPage ThingPage(IEnumerable<ThingModel> things = default, Uri next = default)
+        {
+            things ??= new ChangeTrackingList<ThingModel>();
+
+            return new ThingPage(things.ToList(), next, additionalBinaryDataProperties: null);
+        }
+
         /// <summary> The MultipartRequestContent. </summary>
         /// <param name="name"></param>
         /// <returns> A new <see cref="BasicTypeSpec.MultipartRequestContent"/> instance for mocking. </returns>
@@ -371,6 +382,37 @@ namespace BasicTypeSpec
             ids ??= new ChangeTrackingList<ResourceIdentifier>();
 
             return new ResourceIdentifierModel(id, optionalId, nullableId, ids.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Base animal with discriminator
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BasicTypeSpec.Dog"/> and <see cref="BasicTypeSpec.Pet"/>.
+        /// </summary>
+        /// <param name="kind"> The kind of animal. </param>
+        /// <param name="name"> Name of the animal. </param>
+        /// <returns> A new <see cref="BasicTypeSpec.Animal"/> instance for mocking. </returns>
+        public static Animal Animal(string kind = default, string name = default)
+        {
+            return new UnknownAnimal(kind, name, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Pet is a discriminated animal. </summary>
+        /// <param name="name"> Name of the animal. </param>
+        /// <param name="trained"> Whether the pet is trained. </param>
+        /// <returns> A new <see cref="BasicTypeSpec.Pet"/> instance for mocking. </returns>
+        public static Pet Pet(string name = default, bool trained = default)
+        {
+            return new Pet("pet", name, additionalBinaryDataProperties: null, trained);
+        }
+
+        /// <summary> Dog is a specific type of pet with hierarchy building. </summary>
+        /// <param name="name"> Name of the animal. </param>
+        /// <param name="trained"> Whether the pet is trained. </param>
+        /// <param name="breed"> The breed of the dog. </param>
+        /// <returns> A new <see cref="BasicTypeSpec.Dog"/> instance for mocking. </returns>
+        public static Dog Dog(string name = default, bool trained = default, string breed = default)
+        {
+            return new Dog("pet", name, additionalBinaryDataProperties: null, trained, breed);
         }
 
         /// <summary> Tree is a specific type of plant. </summary>

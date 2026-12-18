@@ -23,6 +23,7 @@ namespace Azure.AI.AnomalyDetector
         internal partial class GetMultivariateModelsCollectionResult : Pageable<BinaryData>
         {
             private readonly MultivariateDetector _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxCount;
             private readonly RequestContext _context;
@@ -34,9 +35,11 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetMultivariateModelsCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _skip = skip;
                 _maxCount = maxCount;
                 _context = context;
@@ -96,6 +99,7 @@ namespace Azure.AI.AnomalyDetector
         internal partial class GetMultivariateModelsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly MultivariateDetector _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxCount;
             private readonly RequestContext _context;
@@ -107,9 +111,11 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsAsyncCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetMultivariateModelsAsyncCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _skip = skip;
                 _maxCount = maxCount;
                 _context = context;
@@ -186,6 +192,7 @@ namespace Azure.AI.AnomalyDetector
         internal partial class GetMultivariateModelsCollectionResultOfT : Pageable<AnomalyDetectionModel>
         {
             private readonly MultivariateDetector _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxCount;
             private readonly RequestContext _context;
@@ -197,9 +204,11 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetMultivariateModelsCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _skip = skip;
                 _maxCount = maxCount;
                 _context = context;
@@ -220,7 +229,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         yield break;
                     }
-                    ModelList result = (ModelList)response;
+                    ModelList result = ModelList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<AnomalyDetectionModel>.FromValues((IReadOnlyList<AnomalyDetectionModel>)result.Models, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -254,6 +263,7 @@ namespace Azure.AI.AnomalyDetector
         internal partial class GetMultivariateModelsAsyncCollectionResultOfT : AsyncPageable<AnomalyDetectionModel>
         {
             private readonly MultivariateDetector _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _skip;
             private readonly int? _maxCount;
             private readonly RequestContext _context;
@@ -265,9 +275,11 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsAsyncCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetMultivariateModelsAsyncCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _skip = skip;
                 _maxCount = maxCount;
                 _context = context;
@@ -296,7 +308,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         yield break;
                     }
-                    ModelList result = (ModelList)response;
+                    ModelList result = ModelList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<AnomalyDetectionModel>.FromValues((IReadOnlyList<AnomalyDetectionModel>)result.Models, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

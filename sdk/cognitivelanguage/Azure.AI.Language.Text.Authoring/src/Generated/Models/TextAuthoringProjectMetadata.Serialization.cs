@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializeTextAuthoringProjectMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringProjectMetadata"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringProjectMetadata FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextAuthoringProjectMetadata>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringProjectMetadata>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextAuthoringProjectMetadata(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringProjectMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -226,7 +238,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    settings = TextAuthoringProjectSettings.DeserializeTextAuthoringProjectSettings(prop.Value, options);
+                    settings = options.ShouldReadThroughProxy<TextAuthoringProjectSettings>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringProjectSettings>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringProjectSettings.DeserializeTextAuthoringProjectSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("projectName"u8))

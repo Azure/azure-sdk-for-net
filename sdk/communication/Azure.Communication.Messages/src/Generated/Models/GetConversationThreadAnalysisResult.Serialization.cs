@@ -68,6 +68,18 @@ namespace Azure.Communication.Messages
             return DeserializeGetConversationThreadAnalysisResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GetConversationThreadAnalysisResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static GetConversationThreadAnalysisResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<GetConversationThreadAnalysisResult>(AzureCommunicationMessagesContext.Default))
+            {
+                return ModelReaderWriter.Read<GetConversationThreadAnalysisResult>(response.Content, options, AzureCommunicationMessagesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeGetConversationThreadAnalysisResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<GetConversationThreadAnalysisResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

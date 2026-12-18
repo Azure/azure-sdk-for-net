@@ -62,6 +62,18 @@ namespace Azure.Security.Attestation
             return DeserializeJsonWebKeySet(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="JsonWebKeySet"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static JsonWebKeySet FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<JsonWebKeySet>(AzureSecurityAttestationContext.Default))
+            {
+                return ModelReaderWriter.Read<JsonWebKeySet>(response.Content, options, AzureSecurityAttestationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeJsonWebKeySet(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<JsonWebKeySet>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,7 +157,8 @@ namespace Azure.Security.Attestation
                     List<JsonWebKey> array = new List<JsonWebKey>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(JsonWebKey.DeserializeJsonWebKey(item, options));
+                        JsonWebKey jsonWebKey = options.ShouldReadThroughProxy<JsonWebKey>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<JsonWebKey>(item.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : JsonWebKey.DeserializeJsonWebKey(item, options);
+                        array.Add(jsonWebKey);
                     }
                     keys = array;
                     continue;

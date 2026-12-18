@@ -91,6 +91,23 @@ namespace Azure.Storage.Files.Shares.Models
             return DeserializeHardLinkList(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="HardLinkList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static HardLinkList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<HardLinkList>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<HardLinkList>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeHardLinkList(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -143,7 +160,8 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "HardLink")
                 {
-                    hardLinks.Add(HardLink.DeserializeHardLink(child, options));
+                    HardLink hardLink = options.ShouldReadThroughProxy<HardLink>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<HardLink>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : HardLink.DeserializeHardLink(child, options);
+                    hardLinks.Add(hardLink);
                     continue;
                 }
             }

@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializeConversationAuthoringEvalSummary(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringEvalSummary"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConversationAuthoringEvalSummary FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConversationAuthoringEvalSummary>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ConversationAuthoringEvalSummary>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConversationAuthoringEvalSummary(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringEvalSummary>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,12 +157,12 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 if (prop.NameEquals("entitiesEvaluation"u8))
                 {
-                    entitiesEvaluation = EntitiesEvaluationSummary.DeserializeEntitiesEvaluationSummary(prop.Value, options);
+                    entitiesEvaluation = options.ShouldReadThroughProxy<EntitiesEvaluationSummary>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<EntitiesEvaluationSummary>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : EntitiesEvaluationSummary.DeserializeEntitiesEvaluationSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("intentsEvaluation"u8))
                 {
-                    intentsEvaluation = IntentsEvaluationSummary.DeserializeIntentsEvaluationSummary(prop.Value, options);
+                    intentsEvaluation = options.ShouldReadThroughProxy<IntentsEvaluationSummary>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<IntentsEvaluationSummary>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : IntentsEvaluationSummary.DeserializeIntentsEvaluationSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evaluationOptions"u8))
@@ -159,7 +171,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    evaluationOptions = ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
+                    evaluationOptions = options.ShouldReadThroughProxy<ConversationAuthoringEvaluationDetails>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringEvaluationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

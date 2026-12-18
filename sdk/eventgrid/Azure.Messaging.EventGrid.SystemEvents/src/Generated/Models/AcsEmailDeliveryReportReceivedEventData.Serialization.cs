@@ -186,7 +186,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("deliveryStatusDetails"u8))
                 {
-                    deliveryStatusDetails = AcsEmailDeliveryReportStatusDetails.DeserializeAcsEmailDeliveryReportStatusDetails(prop.Value, options);
+                    deliveryStatusDetails = options.ShouldReadThroughProxy<AcsEmailDeliveryReportStatusDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsEmailDeliveryReportStatusDetails>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsEmailDeliveryReportStatusDetails.DeserializeAcsEmailDeliveryReportStatusDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deliveryAttemptTimestamp"u8))

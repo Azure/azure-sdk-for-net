@@ -132,7 +132,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             {
                 if (prop.NameEquals("brokerProperties"u8))
                 {
-                    brokerProperties = BrokerProperties.DeserializeBrokerProperties(prop.Value, options);
+                    brokerProperties = options.ShouldReadThroughProxy<BrokerProperties>(AzureMessagingEventGridNamespacesContext.Default) ? ModelReaderWriter.Read<BrokerProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridNamespacesContext.Default) : BrokerProperties.DeserializeBrokerProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("event"u8))

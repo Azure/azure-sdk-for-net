@@ -176,7 +176,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentIntelligenceError> array = new List<DocumentIntelligenceError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeDocumentIntelligenceError(item, options));
+                        DocumentIntelligenceError documentIntelligenceError = options.ShouldReadThroughProxy<DocumentIntelligenceError>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceError>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DeserializeDocumentIntelligenceError(item, options);
+                        array.Add(documentIntelligenceError);
                     }
                     details = array;
                     continue;
@@ -187,7 +188,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    innerError = DocumentIntelligenceInnerError.DeserializeDocumentIntelligenceInnerError(prop.Value, options);
+                    innerError = options.ShouldReadThroughProxy<DocumentIntelligenceInnerError>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceInnerError>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceInnerError.DeserializeDocumentIntelligenceInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.Messaging.WebPubSub.Chat
             return DeserializePagedWebPubSubChatUser(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWebPubSubChatUser"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedWebPubSubChatUser FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedWebPubSubChatUser>(AzureMessagingWebPubSubChatContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedWebPubSubChatUser>(response.Content, options, AzureMessagingWebPubSubChatContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedWebPubSubChatUser(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedWebPubSubChatUser>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Messaging.WebPubSub.Chat
                     List<WebPubSubChatUser> array = new List<WebPubSubChatUser>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebPubSubChatUser.DeserializeWebPubSubChatUser(item, options));
+                        WebPubSubChatUser webPubSubChatUser = options.ShouldReadThroughProxy<WebPubSubChatUser>(AzureMessagingWebPubSubChatContext.Default) ? ModelReaderWriter.Read<WebPubSubChatUser>(item.GetUtf8Bytes(), options, AzureMessagingWebPubSubChatContext.Default) : WebPubSubChatUser.DeserializeWebPubSubChatUser(item, options);
+                        array.Add(webPubSubChatUser);
                     }
                     value = array;
                     continue;

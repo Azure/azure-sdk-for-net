@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializeDocumentIntelligenceResourceDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentIntelligenceResourceDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentIntelligenceResourceDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DocumentIntelligenceResourceDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentIntelligenceResourceDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDocumentIntelligenceResourceDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DocumentIntelligenceResourceDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -136,7 +148,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 if (prop.NameEquals("customDocumentModels"u8))
                 {
-                    customDocumentModels = CustomDocumentModelsDetails.DeserializeCustomDocumentModelsDetails(prop.Value, options);
+                    customDocumentModels = options.ShouldReadThroughProxy<CustomDocumentModelsDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<CustomDocumentModelsDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : CustomDocumentModelsDetails.DeserializeCustomDocumentModelsDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

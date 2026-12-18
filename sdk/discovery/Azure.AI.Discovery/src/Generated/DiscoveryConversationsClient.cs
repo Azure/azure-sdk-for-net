@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Discovery
     public partial class DiscoveryConversationsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DiscoveryConversationsClient for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.Discovery
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DiscoveryConversationsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal DiscoveryConversationsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -119,7 +123,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
             Response result = Get(conversationName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryConversation)result, result);
+            return Response.FromValue(DiscoveryConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Fetch a Conversation by name. </summary>
@@ -133,7 +137,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(conversationName, nameof(conversationName));
 
             Response result = await GetAsync(conversationName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryConversation)result, result);
+            return Response.FromValue(DiscoveryConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -211,8 +215,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CreateContent spreadModel = new CreateContent(projectName, investigationName, displayName, default);
-            Response result = Create(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryConversation)result, result);
+            Response result = Create(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a Conversation. </summary>
@@ -228,8 +232,8 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CreateContent spreadModel = new CreateContent(projectName, investigationName, displayName, default);
-            Response result = await CreateAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryConversation)result, result);
+            Response result = await CreateAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -468,7 +472,7 @@ namespace Azure.AI.Discovery
         public virtual Response<PagedDiscoveryConversation> GetAll(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAll(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedDiscoveryConversation)result, result);
+            return Response.FromValue(PagedDiscoveryConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List Conversation resources. </summary>
@@ -483,7 +487,7 @@ namespace Azure.AI.Discovery
         public virtual async Task<Response<PagedDiscoveryConversation>> GetAllAsync(string investigationName = default, string projectName = default, DateTimeOffset? createdSince = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAllAsync(investigationName, projectName, createdSince, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedDiscoveryConversation)result, result);
+            return Response.FromValue(PagedDiscoveryConversation.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

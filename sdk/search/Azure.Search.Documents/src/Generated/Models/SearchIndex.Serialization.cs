@@ -73,11 +73,30 @@ namespace Azure.Search.Documents.Indexes.Models
             return RequestContent.Create(searchIndex, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndex"/> from. </param>
         public static explicit operator SearchIndex(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeSearchIndex(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndex"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchIndex FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchIndex>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchIndex>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchIndex(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -373,7 +392,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    graphProfile = GraphProfile.DeserializeGraphProfile(prop.Value, options);
+                    graphProfile = options.ShouldReadThroughProxy<GraphProfile>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphProfile>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphProfile.DeserializeGraphProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scoringProfiles"u8))
@@ -385,7 +404,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<ScoringProfile> array = new List<ScoringProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ScoringProfile.DeserializeScoringProfile(item, options));
+                        ScoringProfile scoringProfile = options.ShouldReadThroughProxy<ScoringProfile>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ScoringProfile>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ScoringProfile.DeserializeScoringProfile(item, options);
+                        array.Add(scoringProfile);
                     }
                     scoringProfiles = array;
                     continue;
@@ -403,7 +423,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         corsOptions = null;
                         continue;
                     }
-                    corsOptions = CorsOptions.DeserializeCorsOptions(prop.Value, options);
+                    corsOptions = options.ShouldReadThroughProxy<CorsOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CorsOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CorsOptions.DeserializeCorsOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("suggesters"u8))
@@ -415,7 +435,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchSuggester> array = new List<SearchSuggester>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchSuggester.DeserializeSearchSuggester(item, options));
+                        SearchSuggester searchSuggester = options.ShouldReadThroughProxy<SearchSuggester>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchSuggester>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchSuggester.DeserializeSearchSuggester(item, options);
+                        array.Add(searchSuggester);
                     }
                     suggesters = array;
                     continue;
@@ -429,7 +450,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<LexicalAnalyzer> array = new List<LexicalAnalyzer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LexicalAnalyzer.DeserializeLexicalAnalyzer(item, options));
+                        LexicalAnalyzer lexicalAnalyzer = options.ShouldReadThroughProxy<LexicalAnalyzer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<LexicalAnalyzer>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : LexicalAnalyzer.DeserializeLexicalAnalyzer(item, options);
+                        array.Add(lexicalAnalyzer);
                     }
                     analyzers = array;
                     continue;
@@ -443,7 +465,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<LexicalTokenizer> array = new List<LexicalTokenizer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LexicalTokenizer.DeserializeLexicalTokenizer(item, options));
+                        LexicalTokenizer lexicalTokenizer = options.ShouldReadThroughProxy<LexicalTokenizer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<LexicalTokenizer>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : LexicalTokenizer.DeserializeLexicalTokenizer(item, options);
+                        array.Add(lexicalTokenizer);
                     }
                     tokenizers = array;
                     continue;
@@ -457,7 +480,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<TokenFilter> array = new List<TokenFilter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TokenFilter.DeserializeTokenFilter(item, options));
+                        TokenFilter tokenFilter = options.ShouldReadThroughProxy<TokenFilter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<TokenFilter>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : TokenFilter.DeserializeTokenFilter(item, options);
+                        array.Add(tokenFilter);
                     }
                     tokenFilters = array;
                     continue;
@@ -471,7 +495,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<CharFilter> array = new List<CharFilter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CharFilter.DeserializeCharFilter(item, options));
+                        CharFilter charFilter = options.ShouldReadThroughProxy<CharFilter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CharFilter>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CharFilter.DeserializeCharFilter(item, options);
+                        array.Add(charFilter);
                     }
                     charFilters = array;
                     continue;
@@ -485,7 +510,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<LexicalNormalizer> array = new List<LexicalNormalizer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LexicalNormalizer.DeserializeLexicalNormalizer(item, options));
+                        LexicalNormalizer lexicalNormalizer = options.ShouldReadThroughProxy<LexicalNormalizer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<LexicalNormalizer>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : LexicalNormalizer.DeserializeLexicalNormalizer(item, options);
+                        array.Add(lexicalNormalizer);
                     }
                     normalizers = array;
                     continue;
@@ -498,7 +524,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("similarity"u8))
@@ -507,7 +533,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    similarity = SimilarityAlgorithm.DeserializeSimilarityAlgorithm(prop.Value, options);
+                    similarity = options.ShouldReadThroughProxy<SimilarityAlgorithm>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SimilarityAlgorithm>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SimilarityAlgorithm.DeserializeSimilarityAlgorithm(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("semantic"u8))
@@ -518,7 +544,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         semanticSearch = null;
                         continue;
                     }
-                    semanticSearch = SemanticSearch.DeserializeSemanticSearch(prop.Value, options);
+                    semanticSearch = options.ShouldReadThroughProxy<SemanticSearch>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticSearch>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticSearch.DeserializeSemanticSearch(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vectorSearch"u8))
@@ -529,7 +555,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         vectorSearch = null;
                         continue;
                     }
-                    vectorSearch = VectorSearch.DeserializeVectorSearch(prop.Value, options);
+                    vectorSearch = options.ShouldReadThroughProxy<VectorSearch>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorSearch>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorSearch.DeserializeVectorSearch(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("permissionFilterOption"u8))
@@ -560,7 +586,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    sharePointConnectorAppRegistration = SharePointConnectorAppRegistration.DeserializeSharePointConnectorAppRegistration(prop.Value, options);
+                    sharePointConnectorAppRegistration = options.ShouldReadThroughProxy<SharePointConnectorAppRegistration>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SharePointConnectorAppRegistration>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SharePointConnectorAppRegistration.DeserializeSharePointConnectorAppRegistration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("oneLakeSecuritySource"u8))
@@ -569,7 +595,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    oneLakeSecuritySource = OneLakeSecuritySource.DeserializeOneLakeSecuritySource(prop.Value, options);
+                    oneLakeSecuritySource = options.ShouldReadThroughProxy<OneLakeSecuritySource>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<OneLakeSecuritySource>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : OneLakeSecuritySource.DeserializeOneLakeSecuritySource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fields"u8))
@@ -577,7 +603,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchField> array = new List<SearchField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchField.DeserializeSearchField(item, options));
+                        SearchField searchField = options.ShouldReadThroughProxy<SearchField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchField>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchField.DeserializeSearchField(item, options);
+                        array.Add(searchField);
                     }
                     fields = array;
                     continue;

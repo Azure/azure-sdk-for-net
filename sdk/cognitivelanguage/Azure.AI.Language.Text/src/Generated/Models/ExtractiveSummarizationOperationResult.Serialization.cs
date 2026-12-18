@@ -138,7 +138,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("results"u8))
                 {
-                    results = ExtractiveSummarizationResult.DeserializeExtractiveSummarizationResult(prop.Value, options);
+                    results = options.ShouldReadThroughProxy<ExtractiveSummarizationResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<ExtractiveSummarizationResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : ExtractiveSummarizationResult.DeserializeExtractiveSummarizationResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

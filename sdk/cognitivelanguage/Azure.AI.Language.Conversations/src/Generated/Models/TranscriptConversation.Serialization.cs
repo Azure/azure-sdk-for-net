@@ -151,7 +151,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<TranscriptConversationItem> array = new List<TranscriptConversationItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranscriptConversationItem.DeserializeTranscriptConversationItem(item, options));
+                        TranscriptConversationItem transcriptConversationItem = options.ShouldReadThroughProxy<TranscriptConversationItem>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<TranscriptConversationItem>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : TranscriptConversationItem.DeserializeTranscriptConversationItem(item, options);
+                        array.Add(transcriptConversationItem);
                     }
                     conversationItems = array;
                     continue;

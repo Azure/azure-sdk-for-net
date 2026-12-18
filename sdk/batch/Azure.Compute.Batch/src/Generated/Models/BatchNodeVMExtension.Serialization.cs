@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchNodeVMExtension(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchNodeVMExtension"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchNodeVMExtension FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchNodeVMExtension>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchNodeVMExtension>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchNodeVMExtension(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchNodeVMExtension>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -155,7 +167,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    vmExtension = VMExtension.DeserializeVMExtension(prop.Value, options);
+                    vmExtension = options.ShouldReadThroughProxy<VMExtension>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VMExtension>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VMExtension.DeserializeVMExtension(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("instanceView"u8))
@@ -164,7 +176,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    instanceView = VMExtensionInstanceView.DeserializeVMExtensionInstanceView(prop.Value, options);
+                    instanceView = options.ShouldReadThroughProxy<VMExtensionInstanceView>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VMExtensionInstanceView>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VMExtensionInstanceView.DeserializeVMExtensionInstanceView(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -91,6 +91,23 @@ namespace Azure.Storage.Queues.Models
             return DeserializePeekedMessages(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PeekedMessages"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PeekedMessages FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PeekedMessages>(AzureStorageQueuesContext.Default))
+            {
+                return ModelReaderWriter.Read<PeekedMessages>(response.Content, options, AzureStorageQueuesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializePeekedMessages(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -143,7 +160,8 @@ namespace Azure.Storage.Queues.Models
                 string localName = child.Name.LocalName;
                 if (localName == "QueueMessage")
                 {
-                    items.Add(PeekedMessage.DeserializePeekedMessage(child, options));
+                    PeekedMessage peekedMessage = options.ShouldReadThroughProxy<PeekedMessage>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<PeekedMessage>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : PeekedMessage.DeserializePeekedMessage(child, options);
+                    items.Add(peekedMessage);
                     continue;
                 }
             }

@@ -63,6 +63,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeLoadTestRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LoadTestRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LoadTestRun FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LoadTestRun>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<LoadTestRun>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLoadTestRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LoadTestRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -393,7 +405,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    passFailCriteria = PassFailCriteria.DeserializePassFailCriteria(prop.Value, options);
+                    passFailCriteria = options.ShouldReadThroughProxy<PassFailCriteria>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<PassFailCriteria>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : PassFailCriteria.DeserializePassFailCriteria(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("autoStopCriteria"u8))
@@ -402,7 +414,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    autoStopCriteria = AutoStopCriteria.DeserializeAutoStopCriteria(prop.Value, options);
+                    autoStopCriteria = options.ShouldReadThroughProxy<AutoStopCriteria>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<AutoStopCriteria>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : AutoStopCriteria.DeserializeAutoStopCriteria(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("secrets"u8))
@@ -414,7 +426,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, TestSecret> dictionary = new Dictionary<string, TestSecret>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TestSecret.DeserializeTestSecret(prop0.Value, options));
+                        TestSecret testSecret = options.ShouldReadThroughProxy<TestSecret>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestSecret>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestSecret.DeserializeTestSecret(prop0.Value, options);
+                        dictionary.Add(prop0.Name, testSecret);
                     }
                     secrets = dictionary;
                     continue;
@@ -425,7 +438,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    certificate = TestCertificate.DeserializeTestCertificate(prop.Value, options);
+                    certificate = options.ShouldReadThroughProxy<TestCertificate>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestCertificate>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestCertificate.DeserializeTestCertificate(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("environmentVariables"u8))
@@ -458,7 +471,8 @@ namespace Azure.Developer.LoadTesting
                     List<ErrorDetails> array = new List<ErrorDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LoadTesting.ErrorDetails.DeserializeErrorDetails(item, options));
+                        ErrorDetails errorDetails0 = options.ShouldReadThroughProxy<ErrorDetails>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<ErrorDetails>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTesting.ErrorDetails.DeserializeErrorDetails(item, options);
+                        array.Add(errorDetails0);
                     }
                     errorDetails = array;
                     continue;
@@ -472,7 +486,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, TestRunStatistics> dictionary = new Dictionary<string, TestRunStatistics>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, LoadTesting.TestRunStatistics.DeserializeTestRunStatistics(prop0.Value, options));
+                        TestRunStatistics testRunStatistics0 = options.ShouldReadThroughProxy<TestRunStatistics>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunStatistics>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTesting.TestRunStatistics.DeserializeTestRunStatistics(prop0.Value, options);
+                        dictionary.Add(prop0.Name, testRunStatistics0);
                     }
                     testRunStatistics = dictionary;
                     continue;
@@ -486,7 +501,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, TestRunStatistics> dictionary = new Dictionary<string, TestRunStatistics>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, LoadTesting.TestRunStatistics.DeserializeTestRunStatistics(prop0.Value, options));
+                        TestRunStatistics testRunStatistics0 = options.ShouldReadThroughProxy<TestRunStatistics>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunStatistics>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTesting.TestRunStatistics.DeserializeTestRunStatistics(prop0.Value, options);
+                        dictionary.Add(prop0.Name, testRunStatistics0);
                     }
                     regionalStatistics = dictionary;
                     continue;
@@ -497,7 +513,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    loadTestConfiguration = LoadTestConfiguration.DeserializeLoadTestConfiguration(prop.Value, options);
+                    loadTestConfiguration = options.ShouldReadThroughProxy<LoadTestConfiguration>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<LoadTestConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTestConfiguration.DeserializeLoadTestConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("testArtifacts"u8))
@@ -506,7 +522,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    testArtifacts = TestRunArtifacts.DeserializeTestRunArtifacts(prop.Value, options);
+                    testArtifacts = options.ShouldReadThroughProxy<TestRunArtifacts>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunArtifacts>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunArtifacts.DeserializeTestRunArtifacts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("testResult"u8))

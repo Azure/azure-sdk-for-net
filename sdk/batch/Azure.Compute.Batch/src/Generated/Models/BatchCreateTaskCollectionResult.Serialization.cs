@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchCreateTaskCollectionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchCreateTaskCollectionResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchCreateTaskCollectionResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchCreateTaskCollectionResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchCreateTaskCollectionResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchCreateTaskCollectionResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchCreateTaskCollectionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Compute.Batch
                     List<BatchTaskCreateResult> array = new List<BatchTaskCreateResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchTaskCreateResult.DeserializeBatchTaskCreateResult(item, options));
+                        BatchTaskCreateResult batchTaskCreateResult = options.ShouldReadThroughProxy<BatchTaskCreateResult>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskCreateResult>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskCreateResult.DeserializeBatchTaskCreateResult(item, options);
+                        array.Add(batchTaskCreateResult);
                     }
                     results = array;
                     continue;

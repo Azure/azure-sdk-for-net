@@ -174,7 +174,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<InputFieldMappingEntry> array = new List<InputFieldMappingEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeInputFieldMappingEntry(item, options));
+                        InputFieldMappingEntry inputFieldMappingEntry = options.ShouldReadThroughProxy<InputFieldMappingEntry>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<InputFieldMappingEntry>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DeserializeInputFieldMappingEntry(item, options);
+                        array.Add(inputFieldMappingEntry);
                     }
                     inputs = array;
                     continue;

@@ -120,7 +120,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("queueSelector"u8))
                 {
-                    queueSelector = RouterQueueSelector.DeserializeRouterQueueSelector(prop.Value, options);
+                    queueSelector = options.ShouldReadThroughProxy<RouterQueueSelector>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterQueueSelector>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterQueueSelector.DeserializeRouterQueueSelector(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

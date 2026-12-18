@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.AI.Language.Conversations
     public partial class ConversationAnalysisClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -64,6 +66,7 @@ namespace Azure.AI.Language.Conversations
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -170,8 +173,8 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationInput, nameof(analyzeConversationInput));
 
-            Response result = AnalyzeConversation(analyzeConversationInput, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeConversationActionResult)result, result);
+            Response result = AnalyzeConversation(analyzeConversationInput.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AnalyzeConversationActionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Analyzes the input conversation utterance. </summary>
@@ -183,8 +186,8 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationInput, nameof(analyzeConversationInput));
 
-            Response result = await AnalyzeConversationAsync(analyzeConversationInput, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeConversationActionResult)result, result);
+            Response result = await AnalyzeConversationAsync(analyzeConversationInput.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnalyzeConversationActionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -253,7 +256,7 @@ namespace Azure.AI.Language.Conversations
         public virtual Response<AnalyzeConversationOperationState> GetAnalyzeConversationJobStatus(Guid jobId, bool? showStatistics = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAnalyzeConversationJobStatus(jobId, showStatistics, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeConversationOperationState)result, result);
+            return Response.FromValue(AnalyzeConversationOperationState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the status of an analysis job. A job can consist of one or more tasks. After all tasks succeed, the job transitions to the succeeded state and results are available for each task. </summary>
@@ -264,7 +267,7 @@ namespace Azure.AI.Language.Conversations
         public virtual async Task<Response<AnalyzeConversationOperationState>> GetAnalyzeConversationJobStatusAsync(Guid jobId, bool? showStatistics = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAnalyzeConversationJobStatusAsync(jobId, showStatistics, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeConversationOperationState)result, result);
+            return Response.FromValue(AnalyzeConversationOperationState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Analyzes the input conversation utterance. </summary>
@@ -324,7 +327,7 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationOperationInput, nameof(analyzeConversationOperationInput));
 
-            return AnalyzeConversationSubmitOperation(waitUntil, analyzeConversationOperationInput, cancellationToken.ToRequestContext());
+            return AnalyzeConversationSubmitOperation(waitUntil, analyzeConversationOperationInput.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Analyzes the input conversation utterance. </summary>
@@ -336,7 +339,7 @@ namespace Azure.AI.Language.Conversations
         {
             Argument.AssertNotNull(analyzeConversationOperationInput, nameof(analyzeConversationOperationInput));
 
-            return await AnalyzeConversationSubmitOperationAsync(waitUntil, analyzeConversationOperationInput, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await AnalyzeConversationSubmitOperationAsync(waitUntil, analyzeConversationOperationInput.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Cancel a long-running job for text analysis of conversations. </summary>

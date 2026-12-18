@@ -153,7 +153,8 @@ namespace Azure.Monitor.Query.Metrics.Models
                     List<MetadataValue> array = new List<MetadataValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetadataValue.DeserializeMetadataValue(item, options));
+                        MetadataValue metadataValue = options.ShouldReadThroughProxy<MetadataValue>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<MetadataValue>(item.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : MetadataValue.DeserializeMetadataValue(item, options);
+                        array.Add(metadataValue);
                     }
                     metadatavalues = array;
                     continue;
@@ -167,7 +168,8 @@ namespace Azure.Monitor.Query.Metrics.Models
                     List<MetricValue> array = new List<MetricValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricValue.DeserializeMetricValue(item, options));
+                        MetricValue metricValue = options.ShouldReadThroughProxy<MetricValue>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<MetricValue>(item.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : MetricValue.DeserializeMetricValue(item, options);
+                        array.Add(metricValue);
                     }
                     values = array;
                     continue;

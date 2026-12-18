@@ -69,6 +69,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializeConversationAuthoringProjectDeletionState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringProjectDeletionState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConversationAuthoringProjectDeletionState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConversationAuthoringProjectDeletionState>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ConversationAuthoringProjectDeletionState>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConversationAuthoringProjectDeletionState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringProjectDeletionState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeDiscoveryGroup(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryGroup"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryGroup FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DiscoveryGroup>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryGroup>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDiscoveryGroup(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DiscoveryGroup>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -261,7 +273,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     seeds = array;
                     continue;
@@ -296,7 +309,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     excludes = array;
                     continue;
@@ -307,7 +321,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    latestRun = DiscoveryRunResult.DeserializeDiscoveryRunResult(prop.Value, options);
+                    latestRun = options.ShouldReadThroughProxy<DiscoveryRunResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoveryRunResult>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoveryRunResult.DeserializeDiscoveryRunResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDate"u8))

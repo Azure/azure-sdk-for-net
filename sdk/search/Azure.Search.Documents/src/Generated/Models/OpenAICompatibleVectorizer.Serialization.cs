@@ -127,7 +127,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("openAICompatibleParameters"u8))
                 {
-                    openAICompatibleParameters = OpenAICompatibleVectorizerParameters.DeserializeOpenAICompatibleVectorizerParameters(prop.Value, options);
+                    openAICompatibleParameters = options.ShouldReadThroughProxy<OpenAICompatibleVectorizerParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<OpenAICompatibleVectorizerParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : OpenAICompatibleVectorizerParameters.DeserializeOpenAICompatibleVectorizerParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

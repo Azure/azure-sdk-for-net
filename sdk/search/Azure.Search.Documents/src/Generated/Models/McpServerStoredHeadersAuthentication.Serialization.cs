@@ -121,7 +121,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("storedHeadersParameters"u8))
                 {
-                    storedHeadersParameters = McpServerStoredHeadersParameters.DeserializeMcpServerStoredHeadersParameters(prop.Value, options);
+                    storedHeadersParameters = options.ShouldReadThroughProxy<McpServerStoredHeadersParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerStoredHeadersParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerStoredHeadersParameters.DeserializeMcpServerStoredHeadersParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

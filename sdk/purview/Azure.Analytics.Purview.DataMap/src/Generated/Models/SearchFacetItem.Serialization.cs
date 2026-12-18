@@ -156,7 +156,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    sort = SearchFacetSort.DeserializeSearchFacetSort(prop.Value, options);
+                    sort = options.ShouldReadThroughProxy<SearchFacetSort>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetSort>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetSort.DeserializeSearchFacetSort(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

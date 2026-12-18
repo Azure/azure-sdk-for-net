@@ -157,7 +157,7 @@ namespace Azure.Storage.Queues.Models
                 }
                 if (localName == "RetentionPolicy")
                 {
-                    retentionPolicy = QueueRetentionPolicy.DeserializeQueueRetentionPolicy(child, options);
+                    retentionPolicy = options.ShouldReadThroughProxy<QueueRetentionPolicy>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueRetentionPolicy>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueRetentionPolicy.DeserializeQueueRetentionPolicy(child, options);
                     continue;
                 }
             }

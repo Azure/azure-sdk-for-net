@@ -165,7 +165,8 @@ namespace Azure.AI.Language.Text
                     List<EntityLinkingMatch> array = new List<EntityLinkingMatch>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityLinkingMatch.DeserializeEntityLinkingMatch(item, options));
+                        EntityLinkingMatch entityLinkingMatch = options.ShouldReadThroughProxy<EntityLinkingMatch>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntityLinkingMatch>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntityLinkingMatch.DeserializeEntityLinkingMatch(item, options);
+                        array.Add(entityLinkingMatch);
                     }
                     matches = array;
                     continue;

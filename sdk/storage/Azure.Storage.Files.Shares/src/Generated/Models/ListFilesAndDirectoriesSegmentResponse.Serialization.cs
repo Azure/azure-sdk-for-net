@@ -89,6 +89,23 @@ namespace Azure.Storage.Files.Shares.Models
             return DeserializeListFilesAndDirectoriesSegmentResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListFilesAndDirectoriesSegmentResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListFilesAndDirectoriesSegmentResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListFilesAndDirectoriesSegmentResponse>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<ListFilesAndDirectoriesSegmentResponse>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListFilesAndDirectoriesSegmentResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -223,7 +240,7 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Prefix")
                 {
-                    prefix = StringEncoded.DeserializeStringEncoded(child, options);
+                    prefix = options.ShouldReadThroughProxy<StringEncoded>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<StringEncoded>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : StringEncoded.DeserializeStringEncoded(child, options);
                     continue;
                 }
                 if (localName == "Marker")
@@ -238,7 +255,7 @@ namespace Azure.Storage.Files.Shares.Models
                 }
                 if (localName == "Entries")
                 {
-                    segment = FilesAndDirectoriesListSegment.DeserializeFilesAndDirectoriesListSegment(child, options);
+                    segment = options.ShouldReadThroughProxy<FilesAndDirectoriesListSegment>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<FilesAndDirectoriesListSegment>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : FilesAndDirectoriesListSegment.DeserializeFilesAndDirectoriesListSegment(child, options);
                     continue;
                 }
                 if (localName == "NextMarker")

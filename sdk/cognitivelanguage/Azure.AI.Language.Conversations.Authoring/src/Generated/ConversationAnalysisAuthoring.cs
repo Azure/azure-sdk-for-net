@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public partial class ConversationAnalysisAuthoring
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -66,6 +68,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -123,7 +126,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetProjects");
+                "ConversationAnalysisAuthoring.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -148,7 +152,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetProjects");
+                "ConversationAnalysisAuthoring.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the existing projects. </summary>
@@ -165,7 +170,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetProjects");
+                "ConversationAnalysisAuthoring.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the existing projects. </summary>
@@ -182,7 +188,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetProjects");
+                "ConversationAnalysisAuthoring.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -209,7 +216,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetSupportedLanguages");
+                "ConversationAnalysisAuthoring.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -236,7 +244,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetSupportedLanguages");
+                "ConversationAnalysisAuthoring.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported languages for the given project type. </summary>
@@ -255,7 +264,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetSupportedLanguages");
+                "ConversationAnalysisAuthoring.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported languages for the given project type. </summary>
@@ -274,7 +284,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetSupportedLanguages");
+                "ConversationAnalysisAuthoring.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -299,7 +310,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments");
+                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -324,7 +336,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments");
+                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments to which an Azure resource is assigned. This doesn't return deployments belonging to projects owned by this resource. It only returns deployments belonging to projects owned by other resources. </summary>
@@ -341,7 +354,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments");
+                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments to which an Azure resource is assigned. This doesn't return deployments belonging to projects owned by this resource. It only returns deployments belonging to projects owned by other resources. </summary>
@@ -358,7 +372,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments");
+                "ConversationAnalysisAuthoring.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -387,7 +402,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 language,
                 multilingual,
                 context,
-                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities");
+                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -416,7 +432,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 language,
                 multilingual,
                 context,
-                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities");
+                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -437,7 +454,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 language,
                 multilingual,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities");
+                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -458,7 +476,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 language,
                 multilingual,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities");
+                "ConversationAnalysisAuthoring.GetSupportedPrebuiltEntities",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -485,7 +504,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetTrainingConfigVersions");
+                "ConversationAnalysisAuthoring.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -512,7 +532,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetTrainingConfigVersions");
+                "ConversationAnalysisAuthoring.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the support training config version for a given project type. </summary>
@@ -531,7 +552,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetTrainingConfigVersions");
+                "ConversationAnalysisAuthoring.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the support training config version for a given project type. </summary>
@@ -550,7 +572,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetTrainingConfigVersions");
+                "ConversationAnalysisAuthoring.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -581,7 +604,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetTrainedModels");
+                "ConversationAnalysisAuthoring.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -612,7 +636,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetTrainedModels");
+                "ConversationAnalysisAuthoring.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the trained models belonging to a project. </summary>
@@ -635,7 +660,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetTrainedModels");
+                "ConversationAnalysisAuthoring.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the trained models belonging to a project. </summary>
@@ -658,7 +684,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetTrainedModels");
+                "ConversationAnalysisAuthoring.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -689,7 +716,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetTrainingJobs");
+                "ConversationAnalysisAuthoring.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -720,7 +748,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetTrainingJobs");
+                "ConversationAnalysisAuthoring.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the non-expired training jobs created for a project. </summary>
@@ -743,7 +772,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetTrainingJobs");
+                "ConversationAnalysisAuthoring.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the non-expired training jobs created for a project. </summary>
@@ -766,7 +796,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetTrainingJobs");
+                "ConversationAnalysisAuthoring.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -797,7 +828,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetDeploymentResources");
+                "ConversationAnalysisAuthoring.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -828,7 +860,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetDeploymentResources");
+                "ConversationAnalysisAuthoring.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Language or AIService resources assigned to the project. </summary>
@@ -851,7 +884,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetDeploymentResources");
+                "ConversationAnalysisAuthoring.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Language or AIService resources assigned to the project. </summary>
@@ -874,7 +908,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetDeploymentResources");
+                "ConversationAnalysisAuthoring.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -905,7 +940,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetDeployments");
+                "ConversationAnalysisAuthoring.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -936,7 +972,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetDeployments");
+                "ConversationAnalysisAuthoring.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments belonging to a project. </summary>
@@ -959,7 +996,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetDeployments");
+                "ConversationAnalysisAuthoring.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments belonging to a project. </summary>
@@ -982,7 +1020,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetDeployments");
+                "ConversationAnalysisAuthoring.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1013,7 +1052,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetExportedModels");
+                "ConversationAnalysisAuthoring.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1044,7 +1084,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAnalysisAuthoring.GetExportedModels");
+                "ConversationAnalysisAuthoring.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the exported models belonging to a project. </summary>
@@ -1067,7 +1108,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetExportedModels");
+                "ConversationAnalysisAuthoring.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the exported models belonging to a project. </summary>
@@ -1090,31 +1132,32 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAnalysisAuthoring.GetExportedModels");
+                "ConversationAnalysisAuthoring.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringProject. </summary>
         public virtual ConversationAuthoringProject GetConversationAuthoringProjectClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringProject) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringProject;
+            return Volatile.Read(ref _cachedConversationAuthoringProject) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringProject, new ConversationAuthoringProject(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedConversationAuthoringProject;
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringDeployment. </summary>
         public virtual ConversationAuthoringDeployment GetConversationAuthoringDeploymentClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringDeployment;
+            return Volatile.Read(ref _cachedConversationAuthoringDeployment) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringDeployment, new ConversationAuthoringDeployment(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedConversationAuthoringDeployment;
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringExportedModel. </summary>
         public virtual ConversationAuthoringExportedModel GetConversationAuthoringExportedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringExportedModel;
+            return Volatile.Read(ref _cachedConversationAuthoringExportedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringExportedModel, new ConversationAuthoringExportedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedConversationAuthoringExportedModel;
         }
 
         /// <summary> Initializes a new instance of ConversationAuthoringTrainedModel. </summary>
         public virtual ConversationAuthoringTrainedModel GetConversationAuthoringTrainedModelClient()
         {
-            return Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversationAuthoringTrainedModel;
+            return Volatile.Read(ref _cachedConversationAuthoringTrainedModel) ?? Interlocked.CompareExchange(ref _cachedConversationAuthoringTrainedModel, new ConversationAuthoringTrainedModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedConversationAuthoringTrainedModel;
         }
     }
 }

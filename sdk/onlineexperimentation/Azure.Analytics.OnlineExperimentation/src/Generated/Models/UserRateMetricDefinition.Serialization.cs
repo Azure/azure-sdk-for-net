@@ -118,12 +118,12 @@ namespace Azure.Analytics.OnlineExperimentation
                 }
                 if (prop.NameEquals("startEvent"u8))
                 {
-                    startEvent = ObservedEvent.DeserializeObservedEvent(prop.Value, options);
+                    startEvent = options.ShouldReadThroughProxy<ObservedEvent>(AzureAnalyticsOnlineExperimentationContext.Default) ? ModelReaderWriter.Read<ObservedEvent>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsOnlineExperimentationContext.Default) : ObservedEvent.DeserializeObservedEvent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("endEvent"u8))
                 {
-                    endEvent = ObservedEvent.DeserializeObservedEvent(prop.Value, options);
+                    endEvent = options.ShouldReadThroughProxy<ObservedEvent>(AzureAnalyticsOnlineExperimentationContext.Default) ? ModelReaderWriter.Read<ObservedEvent>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsOnlineExperimentationContext.Default) : ObservedEvent.DeserializeObservedEvent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

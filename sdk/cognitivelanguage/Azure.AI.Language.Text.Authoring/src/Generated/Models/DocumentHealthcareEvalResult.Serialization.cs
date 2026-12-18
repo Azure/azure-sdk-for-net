@@ -136,7 +136,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<DocumentEntityRegionEvalResult> array = new List<DocumentEntityRegionEvalResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentEntityRegionEvalResult.DeserializeDocumentEntityRegionEvalResult(item, options));
+                        DocumentEntityRegionEvalResult documentEntityRegionEvalResult = options.ShouldReadThroughProxy<DocumentEntityRegionEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentEntityRegionEvalResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentEntityRegionEvalResult.DeserializeDocumentEntityRegionEvalResult(item, options);
+                        array.Add(documentEntityRegionEvalResult);
                     }
                     entities = array;
                     continue;

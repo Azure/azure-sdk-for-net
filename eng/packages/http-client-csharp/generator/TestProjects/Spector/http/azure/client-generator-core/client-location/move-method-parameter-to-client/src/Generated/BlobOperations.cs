@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,7 +18,7 @@ namespace Specs.Azure.ClientGenerator.Core.ClientLocation._MoveMethodParameterTo
     {
         protected BlobOperations() => throw null;
 
-        internal BlobOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string storageAccount) => throw null;
+        internal BlobOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string storageAccount, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

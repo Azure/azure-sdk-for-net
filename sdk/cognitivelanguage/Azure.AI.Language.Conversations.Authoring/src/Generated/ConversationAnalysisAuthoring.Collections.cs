@@ -23,6 +23,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetProjectsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -36,9 +37,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProjectsCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -99,6 +102,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetProjectsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -112,9 +116,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsAsyncCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProjectsAsyncCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -192,6 +198,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetProjectsCollectionResultOfT : Pageable<ConversationAuthoringProjectMetadata>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -205,9 +212,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProjectsCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -229,7 +238,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringProjectMetadata result = (PagedConversationAuthoringProjectMetadata)response;
+                    PagedConversationAuthoringProjectMetadata result = PagedConversationAuthoringProjectMetadata.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectMetadata>.FromValues((IReadOnlyList<ConversationAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -263,6 +272,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetProjectsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringProjectMetadata>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -276,9 +286,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProjectsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProjectsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -308,7 +320,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringProjectMetadata result = (PagedConversationAuthoringProjectMetadata)response;
+                    PagedConversationAuthoringProjectMetadata result = PagedConversationAuthoringProjectMetadata.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectMetadata>.FromValues((IReadOnlyList<ConversationAuthoringProjectMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -351,6 +363,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedLanguagesCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -366,9 +379,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedLanguagesCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -430,6 +445,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedLanguagesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -445,9 +461,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedLanguagesAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -526,6 +544,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedLanguagesCollectionResultOfT : Pageable<ConversationAuthoringSupportedLanguage>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -541,9 +560,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedLanguagesCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -566,7 +587,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringSupportedLanguage result = (PagedConversationAuthoringSupportedLanguage)response;
+                    PagedConversationAuthoringSupportedLanguage result = PagedConversationAuthoringSupportedLanguage.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringSupportedLanguage>.FromValues((IReadOnlyList<ConversationAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -600,6 +621,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedLanguagesAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringSupportedLanguage>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -615,9 +637,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedLanguagesAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedLanguagesAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -648,7 +672,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringSupportedLanguage result = (PagedConversationAuthoringSupportedLanguage)response;
+                    PagedConversationAuthoringSupportedLanguage result = PagedConversationAuthoringSupportedLanguage.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringSupportedLanguage>.FromValues((IReadOnlyList<ConversationAuthoringSupportedLanguage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -691,6 +715,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetAssignedResourceDeploymentsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -704,9 +729,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAssignedResourceDeploymentsCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -767,6 +794,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetAssignedResourceDeploymentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -780,9 +808,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsAsyncCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAssignedResourceDeploymentsAsyncCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -860,6 +890,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetAssignedResourceDeploymentsCollectionResultOfT : Pageable<ConversationAuthoringAssignedProjectDeploymentsMetadata>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -873,9 +904,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAssignedResourceDeploymentsCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -897,7 +930,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedConversationAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = PagedConversationAuthoringAssignedProjectDeploymentsMetadata.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<ConversationAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -931,6 +964,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetAssignedResourceDeploymentsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringAssignedProjectDeploymentsMetadata>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -944,9 +978,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssignedResourceDeploymentsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAssignedResourceDeploymentsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -976,7 +1012,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = (PagedConversationAuthoringAssignedProjectDeploymentsMetadata)response;
+                    PagedConversationAuthoringAssignedProjectDeploymentsMetadata result = PagedConversationAuthoringAssignedProjectDeploymentsMetadata.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedProjectDeploymentsMetadata>.FromValues((IReadOnlyList<ConversationAuthoringAssignedProjectDeploymentsMetadata>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1019,6 +1055,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedPrebuiltEntitiesCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1036,9 +1073,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="multilingual"> Whether to get the support prebuilt entities for multilingual or monolingual projects. If true, the language parameter is ignored. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedPrebuiltEntitiesCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1101,6 +1140,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedPrebuiltEntitiesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1118,9 +1158,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="multilingual"> Whether to get the support prebuilt entities for multilingual or monolingual projects. If true, the language parameter is ignored. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesAsyncCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedPrebuiltEntitiesAsyncCollectionResult(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1200,6 +1242,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedPrebuiltEntitiesCollectionResultOfT : Pageable<ConversationAuthoringPrebuiltEntity>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1217,9 +1260,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="multilingual"> Whether to get the support prebuilt entities for multilingual or monolingual projects. If true, the language parameter is ignored. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedPrebuiltEntitiesCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1243,7 +1288,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringPrebuiltEntity result = (PagedConversationAuthoringPrebuiltEntity)response;
+                    PagedConversationAuthoringPrebuiltEntity result = PagedConversationAuthoringPrebuiltEntity.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<ConversationAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1277,6 +1322,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringPrebuiltEntity>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxCount;
             private readonly int? _skip;
             private readonly int? _maxPageSize;
@@ -1294,9 +1340,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="multilingual"> Whether to get the support prebuilt entities for multilingual or monolingual projects. If true, the language parameter is ignored. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, int? maxCount, int? skip, int? maxPageSize, string language, string multilingual, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxCount = maxCount;
                 _skip = skip;
                 _maxPageSize = maxPageSize;
@@ -1328,7 +1376,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringPrebuiltEntity result = (PagedConversationAuthoringPrebuiltEntity)response;
+                    PagedConversationAuthoringPrebuiltEntity result = PagedConversationAuthoringPrebuiltEntity.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringPrebuiltEntity>.FromValues((IReadOnlyList<ConversationAuthoringPrebuiltEntity>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1371,6 +1419,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingConfigVersionsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1386,9 +1435,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingConfigVersionsCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1450,6 +1501,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingConfigVersionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1465,9 +1517,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingConfigVersionsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1546,6 +1600,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingConfigVersionsCollectionResultOfT : Pageable<ConversationAuthoringTrainingConfigVersion>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1561,9 +1616,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingConfigVersionsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1586,7 +1643,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringTrainingConfigVersion result = (PagedConversationAuthoringTrainingConfigVersion)response;
+                    PagedConversationAuthoringTrainingConfigVersion result = PagedConversationAuthoringTrainingConfigVersion.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<ConversationAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1620,6 +1677,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingConfigVersionsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringTrainingConfigVersion>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectKind;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1635,9 +1693,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingConfigVersionsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingConfigVersionsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectKind, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectKind = projectKind;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1668,7 +1728,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringTrainingConfigVersion result = (PagedConversationAuthoringTrainingConfigVersion)response;
+                    PagedConversationAuthoringTrainingConfigVersion result = PagedConversationAuthoringTrainingConfigVersion.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingConfigVersion>.FromValues((IReadOnlyList<ConversationAuthoringTrainingConfigVersion>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1711,6 +1771,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainedModelsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1726,9 +1787,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainedModelsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1790,6 +1853,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainedModelsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1805,9 +1869,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainedModelsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1886,6 +1952,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainedModelsCollectionResultOfT : Pageable<ConversationAuthoringProjectTrainedModel>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1901,9 +1968,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainedModelsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -1926,7 +1995,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringProjectTrainedModel result = (PagedConversationAuthoringProjectTrainedModel)response;
+                    PagedConversationAuthoringProjectTrainedModel result = PagedConversationAuthoringProjectTrainedModel.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1960,6 +2029,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainedModelsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringProjectTrainedModel>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -1975,9 +2045,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainedModelsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainedModelsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2008,7 +2080,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringProjectTrainedModel result = (PagedConversationAuthoringProjectTrainedModel)response;
+                    PagedConversationAuthoringProjectTrainedModel result = PagedConversationAuthoringProjectTrainedModel.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringProjectTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2051,6 +2123,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingJobsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2066,9 +2139,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingJobsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2130,6 +2205,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingJobsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2145,9 +2221,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingJobsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2226,6 +2304,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingJobsCollectionResultOfT : Pageable<ConversationAuthoringTrainingState>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2241,9 +2320,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingJobsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2266,7 +2347,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringTrainingState result = (PagedConversationAuthoringTrainingState)response;
+                    PagedConversationAuthoringTrainingState result = PagedConversationAuthoringTrainingState.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingState>.FromValues((IReadOnlyList<ConversationAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2300,6 +2381,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetTrainingJobsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringTrainingState>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2315,9 +2397,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTrainingJobsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTrainingJobsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2348,7 +2432,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringTrainingState result = (PagedConversationAuthoringTrainingState)response;
+                    PagedConversationAuthoringTrainingState result = PagedConversationAuthoringTrainingState.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringTrainingState>.FromValues((IReadOnlyList<ConversationAuthoringTrainingState>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2391,6 +2475,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentResourcesCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2406,9 +2491,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentResourcesCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2470,6 +2557,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentResourcesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2485,9 +2573,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentResourcesAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2566,6 +2656,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentResourcesCollectionResultOfT : Pageable<ConversationAuthoringAssignedDeploymentResource>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2581,9 +2672,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentResourcesCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2606,7 +2699,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringAssignedDeploymentResource result = (PagedConversationAuthoringAssignedDeploymentResource)response;
+                    PagedConversationAuthoringAssignedDeploymentResource result = PagedConversationAuthoringAssignedDeploymentResource.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<ConversationAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2640,6 +2733,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentResourcesAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringAssignedDeploymentResource>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2655,9 +2749,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentResourcesAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentResourcesAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2688,7 +2784,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringAssignedDeploymentResource result = (PagedConversationAuthoringAssignedDeploymentResource)response;
+                    PagedConversationAuthoringAssignedDeploymentResource result = PagedConversationAuthoringAssignedDeploymentResource.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringAssignedDeploymentResource>.FromValues((IReadOnlyList<ConversationAuthoringAssignedDeploymentResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2731,6 +2827,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2746,9 +2843,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2810,6 +2909,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2825,9 +2925,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2906,6 +3008,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentsCollectionResultOfT : Pageable<ConversationAuthoringProjectDeployment>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2921,9 +3024,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -2946,7 +3051,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringProjectDeployment result = (PagedConversationAuthoringProjectDeployment)response;
+                    PagedConversationAuthoringProjectDeployment result = PagedConversationAuthoringProjectDeployment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectDeployment>.FromValues((IReadOnlyList<ConversationAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2980,6 +3085,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetDeploymentsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringProjectDeployment>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -2995,9 +3101,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -3028,7 +3136,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringProjectDeployment result = (PagedConversationAuthoringProjectDeployment)response;
+                    PagedConversationAuthoringProjectDeployment result = PagedConversationAuthoringProjectDeployment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringProjectDeployment>.FromValues((IReadOnlyList<ConversationAuthoringProjectDeployment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3071,6 +3179,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetExportedModelsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -3086,9 +3195,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExportedModelsCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -3150,6 +3261,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetExportedModelsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -3165,9 +3277,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExportedModelsAsyncCollectionResult(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -3246,6 +3360,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetExportedModelsCollectionResultOfT : Pageable<ConversationAuthoringExportedTrainedModel>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -3261,9 +3376,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExportedModelsCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -3286,7 +3403,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringExportedTrainedModel result = (PagedConversationAuthoringExportedTrainedModel)response;
+                    PagedConversationAuthoringExportedTrainedModel result = PagedConversationAuthoringExportedTrainedModel.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3320,6 +3437,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         internal partial class GetExportedModelsAsyncCollectionResultOfT : AsyncPageable<ConversationAuthoringExportedTrainedModel>
         {
             private readonly ConversationAnalysisAuthoring _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -3335,9 +3453,11 @@ namespace Azure.AI.Language.Conversations.Authoring
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExportedModelsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExportedModelsAsyncCollectionResultOfT(ConversationAnalysisAuthoring client, string projectName, int? maxCount, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -3368,7 +3488,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         yield break;
                     }
-                    PagedConversationAuthoringExportedTrainedModel result = (PagedConversationAuthoringExportedTrainedModel)response;
+                    PagedConversationAuthoringExportedTrainedModel result = PagedConversationAuthoringExportedTrainedModel.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ConversationAuthoringExportedTrainedModel>.FromValues((IReadOnlyList<ConversationAuthoringExportedTrainedModel>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

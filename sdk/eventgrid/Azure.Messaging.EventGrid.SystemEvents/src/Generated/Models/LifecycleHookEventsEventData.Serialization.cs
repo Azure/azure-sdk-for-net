@@ -149,12 +149,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = VirtualMachineScaleSetLifecycleHookEventProperties.DeserializeVirtualMachineScaleSetLifecycleHookEventProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<VirtualMachineScaleSetLifecycleHookEventProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<VirtualMachineScaleSetLifecycleHookEventProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : VirtualMachineScaleSetLifecycleHookEventProperties.DeserializeVirtualMachineScaleSetLifecycleHookEventProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("operationalInfo"u8))
                 {
-                    operationalInfo = OperationalInfo.DeserializeOperationalInfo(prop.Value, options);
+                    operationalInfo = options.ShouldReadThroughProxy<OperationalInfo>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<OperationalInfo>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : OperationalInfo.DeserializeOperationalInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

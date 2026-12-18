@@ -23,6 +23,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllCollectionResult : Pageable<BinaryData>
         {
             private readonly KnowledgeBases _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -30,9 +31,11 @@ namespace Azure.AI.Discovery
             /// <param name="client"> The KnowledgeBases client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResult(KnowledgeBases client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResult(KnowledgeBases client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -89,6 +92,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly KnowledgeBases _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -96,9 +100,11 @@ namespace Azure.AI.Discovery
             /// <param name="client"> The KnowledgeBases client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResult(KnowledgeBases client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResult(KnowledgeBases client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -172,6 +178,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllCollectionResultOfT : Pageable<KnowledgeBase>
         {
             private readonly KnowledgeBases _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -179,9 +186,11 @@ namespace Azure.AI.Discovery
             /// <param name="client"> The KnowledgeBases client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(KnowledgeBases client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResultOfT(KnowledgeBases client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -200,7 +209,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedKnowledgeBase result = (PagedKnowledgeBase)response;
+                    PagedKnowledgeBase result = PagedKnowledgeBase.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<KnowledgeBase>.FromValues((IReadOnlyList<KnowledgeBase>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -233,6 +242,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<KnowledgeBase>
         {
             private readonly KnowledgeBases _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -240,9 +250,11 @@ namespace Azure.AI.Discovery
             /// <param name="client"> The KnowledgeBases client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(KnowledgeBases client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResultOfT(KnowledgeBases client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -269,7 +281,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedKnowledgeBase result = (PagedKnowledgeBase)response;
+                    PagedKnowledgeBase result = PagedKnowledgeBase.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<KnowledgeBase>.FromValues((IReadOnlyList<KnowledgeBase>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

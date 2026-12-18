@@ -136,7 +136,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("storage_queue"u8))
                 {
-                    storageQueue = AzureFunctionStorageQueue.DeserializeAzureFunctionStorageQueue(prop.Value, options);
+                    storageQueue = options.ShouldReadThroughProxy<AzureFunctionStorageQueue>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<AzureFunctionStorageQueue>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : AzureFunctionStorageQueue.DeserializeAzureFunctionStorageQueue(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

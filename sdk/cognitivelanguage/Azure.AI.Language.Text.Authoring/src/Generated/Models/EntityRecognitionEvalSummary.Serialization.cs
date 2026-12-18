@@ -164,7 +164,8 @@ namespace Azure.AI.Language.Text.Authoring
                     Dictionary<string, TextAuthoringConfusionMatrixRow> dictionary = new Dictionary<string, TextAuthoringConfusionMatrixRow>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TextAuthoringConfusionMatrixRow.DeserializeTextAuthoringConfusionMatrixRow(prop0.Value, options));
+                        TextAuthoringConfusionMatrixRow textAuthoringConfusionMatrixRow = options.ShouldReadThroughProxy<TextAuthoringConfusionMatrixRow>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringConfusionMatrixRow>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringConfusionMatrixRow.DeserializeTextAuthoringConfusionMatrixRow(prop0.Value, options);
+                        dictionary.Add(prop0.Name, textAuthoringConfusionMatrixRow);
                     }
                     confusionMatrix = dictionary;
                     continue;
@@ -174,7 +175,8 @@ namespace Azure.AI.Language.Text.Authoring
                     Dictionary<string, TextAuthoringEntityEvalSummary> dictionary = new Dictionary<string, TextAuthoringEntityEvalSummary>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TextAuthoringEntityEvalSummary.DeserializeTextAuthoringEntityEvalSummary(prop0.Value, options));
+                        TextAuthoringEntityEvalSummary textAuthoringEntityEvalSummary = options.ShouldReadThroughProxy<TextAuthoringEntityEvalSummary>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringEntityEvalSummary>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringEntityEvalSummary.DeserializeTextAuthoringEntityEvalSummary(prop0.Value, options);
+                        dictionary.Add(prop0.Name, textAuthoringEntityEvalSummary);
                     }
                     entities = dictionary;
                     continue;

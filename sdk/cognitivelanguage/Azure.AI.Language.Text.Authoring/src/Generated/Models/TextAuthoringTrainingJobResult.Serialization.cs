@@ -61,6 +61,18 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TextAuthoringTrainingJobResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringTrainingJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringTrainingJobResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextAuthoringTrainingJobResult>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringTrainingJobResult>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextAuthoringTrainingJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringTrainingJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +169,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("trainingStatus"u8))
                 {
-                    trainingStatus = TextAuthoringSubTrainingState.DeserializeTextAuthoringSubTrainingState(prop.Value, options);
+                    trainingStatus = options.ShouldReadThroughProxy<TextAuthoringSubTrainingState>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringSubTrainingState>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringSubTrainingState.DeserializeTextAuthoringSubTrainingState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evaluationStatus"u8))
@@ -166,7 +178,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    evaluationStatus = TextAuthoringSubTrainingState.DeserializeTextAuthoringSubTrainingState(prop.Value, options);
+                    evaluationStatus = options.ShouldReadThroughProxy<TextAuthoringSubTrainingState>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringSubTrainingState>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringSubTrainingState.DeserializeTextAuthoringSubTrainingState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("estimatedEndDateTime"u8))
@@ -194,10 +206,16 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary> Converts a response to a TextAuthoringTrainingJobResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static TextAuthoringTrainingJobResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringTrainingJobResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeTextAuthoringTrainingJobResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<TextAuthoringTrainingJobResult>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringTrainingJobResult>(element.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            return DeserializeTextAuthoringTrainingJobResult(element, options);
         }
     }
 }

@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchNodeVMExtensionListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchNodeVMExtensionListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchNodeVMExtensionListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchNodeVMExtensionListResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchNodeVMExtensionListResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchNodeVMExtensionListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchNodeVMExtensionListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchNodeVMExtension> array = new List<BatchNodeVMExtension>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchNodeVMExtension.DeserializeBatchNodeVMExtension(item, options));
+                        BatchNodeVMExtension batchNodeVMExtension = options.ShouldReadThroughProxy<BatchNodeVMExtension>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodeVMExtension>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodeVMExtension.DeserializeBatchNodeVMExtension(item, options);
+                        array.Add(batchNodeVMExtension);
                     }
                     value = array;
                     continue;

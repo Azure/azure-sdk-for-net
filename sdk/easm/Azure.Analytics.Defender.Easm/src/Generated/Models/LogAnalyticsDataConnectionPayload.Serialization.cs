@@ -156,7 +156,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = LogAnalyticsDataConnectionProperties.DeserializeLogAnalyticsDataConnectionProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<LogAnalyticsDataConnectionProperties>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<LogAnalyticsDataConnectionProperties>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : LogAnalyticsDataConnectionProperties.DeserializeLogAnalyticsDataConnectionProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

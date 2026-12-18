@@ -227,7 +227,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    overlapPolicy = EntityOverlapPolicy.DeserializeEntityOverlapPolicy(prop.Value, options);
+                    overlapPolicy = options.ShouldReadThroughProxy<EntityOverlapPolicy>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntityOverlapPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntityOverlapPolicy.DeserializeEntityOverlapPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("inferenceOptions"u8))
@@ -236,7 +236,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    inferenceOptions = EntityInferenceConfig.DeserializeEntityInferenceConfig(prop.Value, options);
+                    inferenceOptions = options.ShouldReadThroughProxy<EntityInferenceConfig>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntityInferenceConfig>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntityInferenceConfig.DeserializeEntityInferenceConfig(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

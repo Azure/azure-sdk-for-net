@@ -69,6 +69,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListKnowledgeSourceFileIngestionOperationsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListKnowledgeSourceFileIngestionOperationsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListKnowledgeSourceFileIngestionOperationsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListKnowledgeSourceFileIngestionOperationsResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListKnowledgeSourceFileIngestionOperationsResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListKnowledgeSourceFileIngestionOperationsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListKnowledgeSourceFileIngestionOperationsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeSourceFileIngestionInfo> array = new List<KnowledgeSourceFileIngestionInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeSourceFileIngestionInfo.DeserializeKnowledgeSourceFileIngestionInfo(item, options));
+                        KnowledgeSourceFileIngestionInfo knowledgeSourceFileIngestionInfo = options.ShouldReadThroughProxy<KnowledgeSourceFileIngestionInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceFileIngestionInfo>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceFileIngestionInfo.DeserializeKnowledgeSourceFileIngestionInfo(item, options);
+                        array.Add(knowledgeSourceFileIngestionInfo);
                     }
                     value = array;
                     continue;

@@ -24,6 +24,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllEnvironmentsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -33,9 +34,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllEnvironmentsCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllEnvironmentsCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -93,6 +96,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllEnvironmentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -102,9 +106,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllEnvironmentsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllEnvironmentsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -179,6 +185,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllEnvironmentsCollectionResultOfT : Pageable<DevCenterEnvironment>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -188,9 +195,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllEnvironmentsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllEnvironmentsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -210,7 +219,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
+                    PagedDevCenterEnvironment result = PagedDevCenterEnvironment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -243,6 +252,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetAllEnvironmentsAsyncCollectionResultOfT : AsyncPageable<DevCenterEnvironment>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -252,9 +262,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllEnvironmentsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllEnvironmentsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -282,7 +294,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
+                    PagedDevCenterEnvironment result = PagedDevCenterEnvironment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -324,6 +336,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -335,9 +348,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentsCollectionResult(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentsCollectionResult(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -396,6 +411,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -407,9 +423,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -485,6 +503,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentsCollectionResultOfT : Pageable<DevCenterEnvironment>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -496,9 +515,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -519,7 +540,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
+                    PagedDevCenterEnvironment result = PagedDevCenterEnvironment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -552,6 +573,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentsAsyncCollectionResultOfT : AsyncPageable<DevCenterEnvironment>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _userId;
             private readonly RequestContext _context;
@@ -563,9 +585,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="userId"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string userId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _userId = userId;
                 _context = context;
@@ -594,7 +618,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
+                    PagedDevCenterEnvironment result = PagedDevCenterEnvironment.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -636,6 +660,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetCatalogsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -645,9 +670,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCatalogsCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCatalogsCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -705,6 +732,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetCatalogsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -714,9 +742,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCatalogsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCatalogsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -791,6 +821,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetCatalogsCollectionResultOfT : Pageable<DevCenterCatalog>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -800,9 +831,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCatalogsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCatalogsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -822,7 +855,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterCatalog result = (PagedDevCenterCatalog)response;
+                    PagedDevCenterCatalog result = PagedDevCenterCatalog.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterCatalog>.FromValues((IReadOnlyList<DevCenterCatalog>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -855,6 +888,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetCatalogsAsyncCollectionResultOfT : AsyncPageable<DevCenterCatalog>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -864,9 +898,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCatalogsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCatalogsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -894,7 +930,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterCatalog result = (PagedDevCenterCatalog)response;
+                    PagedDevCenterCatalog result = PagedDevCenterCatalog.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterCatalog>.FromValues((IReadOnlyList<DevCenterCatalog>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -936,6 +972,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -945,9 +982,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1005,6 +1044,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1014,9 +1054,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1091,6 +1133,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsCollectionResultOfT : Pageable<EnvironmentDefinition>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1100,9 +1143,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1122,7 +1167,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentDefinition result = (PagedEnvironmentDefinition)response;
+                    PagedEnvironmentDefinition result = PagedEnvironmentDefinition.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<EnvironmentDefinition>.FromValues((IReadOnlyList<EnvironmentDefinition>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1155,6 +1200,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsAsyncCollectionResultOfT : AsyncPageable<EnvironmentDefinition>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1164,9 +1210,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> The DevCenter Project upon which to execute operations. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1194,7 +1242,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentDefinition result = (PagedEnvironmentDefinition)response;
+                    PagedEnvironmentDefinition result = PagedEnvironmentDefinition.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<EnvironmentDefinition>.FromValues((IReadOnlyList<EnvironmentDefinition>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1236,6 +1284,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsByCatalogCollectionResult : Pageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _catalogName;
             private readonly RequestContext _context;
@@ -1247,9 +1296,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="catalogName"> The name of the catalog. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsByCatalogCollectionResult(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsByCatalogCollectionResult(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _catalogName = catalogName;
                 _context = context;
@@ -1308,6 +1359,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsByCatalogAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _catalogName;
             private readonly RequestContext _context;
@@ -1319,9 +1371,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="catalogName"> The name of the catalog. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsByCatalogAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsByCatalogAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _catalogName = catalogName;
                 _context = context;
@@ -1397,6 +1451,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsByCatalogCollectionResultOfT : Pageable<EnvironmentDefinition>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _catalogName;
             private readonly RequestContext _context;
@@ -1408,9 +1463,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="catalogName"> The name of the catalog. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsByCatalogCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsByCatalogCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _catalogName = catalogName;
                 _context = context;
@@ -1431,7 +1488,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentDefinition result = (PagedEnvironmentDefinition)response;
+                    PagedEnvironmentDefinition result = PagedEnvironmentDefinition.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<EnvironmentDefinition>.FromValues((IReadOnlyList<EnvironmentDefinition>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1464,6 +1521,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentDefinitionsByCatalogAsyncCollectionResultOfT : AsyncPageable<EnvironmentDefinition>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _catalogName;
             private readonly RequestContext _context;
@@ -1475,9 +1533,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="catalogName"> The name of the catalog. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentDefinitionsByCatalogAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentDefinitionsByCatalogAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, string catalogName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _catalogName = catalogName;
                 _context = context;
@@ -1506,7 +1566,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentDefinition result = (PagedEnvironmentDefinition)response;
+                    PagedEnvironmentDefinition result = PagedEnvironmentDefinition.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<EnvironmentDefinition>.FromValues((IReadOnlyList<EnvironmentDefinition>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1548,6 +1608,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentTypesCollectionResult : Pageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1557,9 +1618,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentTypesCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentTypesCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1617,6 +1680,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentTypesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1626,9 +1690,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentTypesAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentTypesAsyncCollectionResult(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1703,6 +1769,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentTypesCollectionResultOfT : Pageable<DevCenterEnvironmentType>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1712,9 +1779,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentTypesCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentTypesCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1734,7 +1803,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterEnvironmentType result = (PagedDevCenterEnvironmentType)response;
+                    PagedDevCenterEnvironmentType result = PagedDevCenterEnvironmentType.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironmentType>.FromValues((IReadOnlyList<DevCenterEnvironmentType>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1767,6 +1836,7 @@ namespace Azure.Developer.DevCenter
         internal partial class GetEnvironmentTypesAsyncCollectionResultOfT : AsyncPageable<DevCenterEnvironmentType>
         {
             private readonly DeploymentEnvironmentsClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1776,9 +1846,11 @@ namespace Azure.Developer.DevCenter
             /// <param name="projectName"> Name of the project. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEnvironmentTypesAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetEnvironmentTypesAsyncCollectionResultOfT(DeploymentEnvironmentsClient client, string projectName, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1806,7 +1878,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedDevCenterEnvironmentType result = (PagedDevCenterEnvironmentType)response;
+                    PagedDevCenterEnvironmentType result = PagedDevCenterEnvironmentType.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironmentType>.FromValues((IReadOnlyList<DevCenterEnvironmentType>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

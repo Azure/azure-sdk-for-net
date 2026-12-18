@@ -149,7 +149,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    dedicated = BatchNodeCounts.DeserializeBatchNodeCounts(prop.Value, options);
+                    dedicated = options.ShouldReadThroughProxy<BatchNodeCounts>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodeCounts>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodeCounts.DeserializeBatchNodeCounts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("lowPriority"u8))
@@ -158,7 +158,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    lowPriority = BatchNodeCounts.DeserializeBatchNodeCounts(prop.Value, options);
+                    lowPriority = options.ShouldReadThroughProxy<BatchNodeCounts>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodeCounts>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodeCounts.DeserializeBatchNodeCounts(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

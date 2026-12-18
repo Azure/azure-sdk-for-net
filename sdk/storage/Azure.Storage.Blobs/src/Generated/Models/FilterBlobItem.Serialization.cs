@@ -161,7 +161,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "Tags")
                 {
-                    tags = BlobTags.DeserializeBlobTags(child, options);
+                    tags = options.ShouldReadThroughProxy<BlobTags>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobTags>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobTags.DeserializeBlobTags(child, options);
                     continue;
                 }
                 if (localName == "VersionId")

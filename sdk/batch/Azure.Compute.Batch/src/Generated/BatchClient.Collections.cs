@@ -23,6 +23,7 @@ namespace Azure.Compute.Batch
         internal partial class GetApplicationsCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -43,9 +44,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetApplicationsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -105,6 +108,7 @@ namespace Azure.Compute.Batch
         internal partial class GetApplicationsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -125,9 +129,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetApplicationsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -204,6 +210,7 @@ namespace Azure.Compute.Batch
         internal partial class GetApplicationsCollectionResultOfT : Pageable<BatchApplication>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -224,9 +231,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetApplicationsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -248,7 +257,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchApplicationListResult result = (BatchApplicationListResult)response;
+                    BatchApplicationListResult result = BatchApplicationListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchApplication>.FromValues((IReadOnlyList<BatchApplication>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -281,6 +290,7 @@ namespace Azure.Compute.Batch
         internal partial class GetApplicationsAsyncCollectionResultOfT : AsyncPageable<BatchApplication>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -301,9 +311,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApplicationsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetApplicationsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -333,7 +345,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchApplicationListResult result = (BatchApplicationListResult)response;
+                    BatchApplicationListResult result = BatchApplicationListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchApplication>.FromValues((IReadOnlyList<BatchApplication>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -375,6 +387,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolsCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -404,9 +417,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -469,6 +484,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -498,9 +514,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -580,6 +598,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolsCollectionResultOfT : Pageable<BatchPool>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -609,9 +628,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -636,7 +657,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchPoolListResult result = (BatchPoolListResult)response;
+                    BatchPoolListResult result = BatchPoolListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchPool>.FromValues((IReadOnlyList<BatchPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -669,6 +690,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolsAsyncCollectionResultOfT : AsyncPageable<BatchPool>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -698,9 +720,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -733,7 +757,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchPoolListResult result = (BatchPoolListResult)response;
+                    BatchPoolListResult result = BatchPoolListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchPool>.FromValues((IReadOnlyList<BatchPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -775,6 +799,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSupportedImagesCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -800,9 +825,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedImagesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -863,6 +890,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSupportedImagesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -888,9 +916,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedImagesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -968,6 +998,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSupportedImagesCollectionResultOfT : Pageable<BatchSupportedImage>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -993,9 +1024,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedImagesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1018,7 +1051,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchAccountListSupportedImagesResult result = (BatchAccountListSupportedImagesResult)response;
+                    BatchAccountListSupportedImagesResult result = BatchAccountListSupportedImagesResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchSupportedImage>.FromValues((IReadOnlyList<BatchSupportedImage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1051,6 +1084,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSupportedImagesAsyncCollectionResultOfT : AsyncPageable<BatchSupportedImage>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1076,9 +1110,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSupportedImagesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSupportedImagesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1109,7 +1145,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchAccountListSupportedImagesResult result = (BatchAccountListSupportedImagesResult)response;
+                    BatchAccountListSupportedImagesResult result = BatchAccountListSupportedImagesResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchSupportedImage>.FromValues((IReadOnlyList<BatchSupportedImage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1151,6 +1187,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolNodeCountsCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1176,9 +1213,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolNodeCountsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1239,6 +1278,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolNodeCountsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1264,9 +1304,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolNodeCountsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1344,6 +1386,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolNodeCountsCollectionResultOfT : Pageable<BatchPoolNodeCounts>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1369,9 +1412,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolNodeCountsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1394,7 +1439,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchPoolNodeCountsListResult result = (BatchPoolNodeCountsListResult)response;
+                    BatchPoolNodeCountsListResult result = BatchPoolNodeCountsListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchPoolNodeCounts>.FromValues((IReadOnlyList<BatchPoolNodeCounts>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1427,6 +1472,7 @@ namespace Azure.Compute.Batch
         internal partial class GetPoolNodeCountsAsyncCollectionResultOfT : AsyncPageable<BatchPoolNodeCounts>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1452,9 +1498,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoolNodeCountsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetPoolNodeCountsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1485,7 +1533,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchPoolNodeCountsListResult result = (BatchPoolNodeCountsListResult)response;
+                    BatchPoolNodeCountsListResult result = BatchPoolNodeCountsListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchPoolNodeCounts>.FromValues((IReadOnlyList<BatchPoolNodeCounts>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1527,6 +1575,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1556,9 +1605,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1621,6 +1672,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1650,9 +1702,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1732,6 +1786,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsCollectionResultOfT : Pageable<BatchJob>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1761,9 +1816,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1788,7 +1845,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = BatchJobListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1821,6 +1878,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsAsyncCollectionResultOfT : AsyncPageable<BatchJob>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -1850,9 +1908,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -1885,7 +1945,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = BatchJobListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1927,6 +1987,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsFromScheduleCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobScheduleId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -1958,9 +2019,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsFromScheduleCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobScheduleId = jobScheduleId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2024,6 +2087,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsFromScheduleAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobScheduleId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2055,9 +2119,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleAsyncCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsFromScheduleAsyncCollectionResult(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobScheduleId = jobScheduleId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2138,6 +2204,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsFromScheduleCollectionResultOfT : Pageable<BatchJob>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobScheduleId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2169,9 +2236,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsFromScheduleCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobScheduleId = jobScheduleId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2197,7 +2266,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = BatchJobListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2230,6 +2299,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobsFromScheduleAsyncCollectionResultOfT : AsyncPageable<BatchJob>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobScheduleId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2261,9 +2331,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsFromScheduleAsyncCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsFromScheduleAsyncCollectionResultOfT(BatchClient client, string jobScheduleId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobScheduleId = jobScheduleId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2297,7 +2369,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobListResult result = (BatchJobListResult)response;
+                    BatchJobListResult result = BatchJobListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJob>.FromValues((IReadOnlyList<BatchJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2339,6 +2411,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobPreparationAndReleaseTaskStatusesCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2368,9 +2441,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobPreparationAndReleaseTaskStatusesCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2433,6 +2508,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2462,9 +2538,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2544,6 +2622,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT : Pageable<BatchJobPreparationAndReleaseTaskStatus>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2573,9 +2652,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2600,7 +2681,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobPreparationAndReleaseTaskStatusListResult result = (BatchJobPreparationAndReleaseTaskStatusListResult)response;
+                    BatchJobPreparationAndReleaseTaskStatusListResult result = BatchJobPreparationAndReleaseTaskStatusListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJobPreparationAndReleaseTaskStatus>.FromValues((IReadOnlyList<BatchJobPreparationAndReleaseTaskStatus>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2633,6 +2714,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT : AsyncPageable<BatchJobPreparationAndReleaseTaskStatus>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -2662,9 +2744,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -2697,7 +2781,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobPreparationAndReleaseTaskStatusListResult result = (BatchJobPreparationAndReleaseTaskStatusListResult)response;
+                    BatchJobPreparationAndReleaseTaskStatusListResult result = BatchJobPreparationAndReleaseTaskStatusListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJobPreparationAndReleaseTaskStatus>.FromValues((IReadOnlyList<BatchJobPreparationAndReleaseTaskStatus>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -2739,6 +2823,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobSchedulesCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -2768,9 +2853,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobSchedulesCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -2833,6 +2920,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobSchedulesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -2862,9 +2950,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobSchedulesAsyncCollectionResult(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -2944,6 +3034,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobSchedulesCollectionResultOfT : Pageable<BatchJobSchedule>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -2973,9 +3064,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobSchedulesCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -3000,7 +3093,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobScheduleListResult result = (BatchJobScheduleListResult)response;
+                    BatchJobScheduleListResult result = BatchJobScheduleListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJobSchedule>.FromValues((IReadOnlyList<BatchJobSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3033,6 +3126,7 @@ namespace Azure.Compute.Batch
         internal partial class GetJobSchedulesAsyncCollectionResultOfT : AsyncPageable<BatchJobSchedule>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
             private readonly int? _maxResults;
@@ -3062,9 +3156,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobSchedulesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobSchedulesAsyncCollectionResultOfT(BatchClient client, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _timeout = timeout;
                 _requestOn = requestOn;
                 _maxResults = maxResults;
@@ -3097,7 +3193,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchJobScheduleListResult result = (BatchJobScheduleListResult)response;
+                    BatchJobScheduleListResult result = BatchJobScheduleListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchJobSchedule>.FromValues((IReadOnlyList<BatchJobSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3139,6 +3235,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTasksCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -3170,9 +3267,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTasksCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -3236,6 +3335,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTasksAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -3267,9 +3367,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTasksAsyncCollectionResult(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -3350,6 +3452,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTasksCollectionResultOfT : Pageable<BatchTask>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -3381,9 +3484,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTasksCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -3409,7 +3514,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchTaskListResult result = (BatchTaskListResult)response;
+                    BatchTaskListResult result = BatchTaskListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchTask>.FromValues((IReadOnlyList<BatchTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3442,6 +3547,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTasksAsyncCollectionResultOfT : AsyncPageable<BatchTask>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -3473,9 +3579,11 @@ namespace Azure.Compute.Batch
             /// <param name="expand"> An OData $expand clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTasksAsyncCollectionResultOfT(BatchClient client, string jobId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -3509,7 +3617,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchTaskListResult result = (BatchTaskListResult)response;
+                    BatchTaskListResult result = BatchTaskListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchTask>.FromValues((IReadOnlyList<BatchTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3551,6 +3659,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSubTasksCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -3572,9 +3681,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSubTasksCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -3636,6 +3747,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSubTasksAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -3657,9 +3769,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSubTasksAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -3738,6 +3852,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSubTasksCollectionResultOfT : Pageable<BatchSubtask>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -3759,9 +3874,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSubTasksCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -3785,7 +3902,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchTaskListSubtasksResult result = (BatchTaskListSubtasksResult)response;
+                    BatchTaskListSubtasksResult result = BatchTaskListSubtasksResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchSubtask>.FromValues((IReadOnlyList<BatchSubtask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3818,6 +3935,7 @@ namespace Azure.Compute.Batch
         internal partial class GetSubTasksAsyncCollectionResultOfT : AsyncPageable<BatchSubtask>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -3839,9 +3957,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSubTasksAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetSubTasksAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -3873,7 +3993,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchTaskListSubtasksResult result = (BatchTaskListSubtasksResult)response;
+                    BatchTaskListSubtasksResult result = BatchTaskListSubtasksResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchSubtask>.FromValues((IReadOnlyList<BatchSubtask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -3915,6 +4035,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTaskFilesCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -3949,9 +4070,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTaskFilesCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -4015,6 +4138,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTaskFilesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -4049,9 +4173,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTaskFilesAsyncCollectionResult(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -4132,6 +4258,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTaskFilesCollectionResultOfT : Pageable<BatchNodeFile>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -4166,9 +4293,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTaskFilesCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -4194,7 +4323,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = BatchNodeFileListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -4227,6 +4356,7 @@ namespace Azure.Compute.Batch
         internal partial class GetTaskFilesAsyncCollectionResultOfT : AsyncPageable<BatchNodeFile>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobId;
             private readonly string _taskId;
             private readonly TimeSpan? _timeout;
@@ -4261,9 +4391,11 @@ namespace Azure.Compute.Batch
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTaskFilesAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTaskFilesAsyncCollectionResultOfT(BatchClient client, string jobId, string taskId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobId = jobId;
                 _taskId = taskId;
                 _timeout = timeout;
@@ -4297,7 +4429,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = BatchNodeFileListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -4339,6 +4471,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodesCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -4368,9 +4501,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodesCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -4433,6 +4568,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -4462,9 +4598,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesAsyncCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodesAsyncCollectionResult(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -4544,6 +4682,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodesCollectionResultOfT : Pageable<BatchNode>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -4573,9 +4712,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodesCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -4600,7 +4741,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeListResult result = (BatchNodeListResult)response;
+                    BatchNodeListResult result = BatchNodeListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNode>.FromValues((IReadOnlyList<BatchNode>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -4633,6 +4774,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodesAsyncCollectionResultOfT : AsyncPageable<BatchNode>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly TimeSpan? _timeout;
             private readonly DateTimeOffset? _requestOn;
@@ -4662,9 +4804,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodesAsyncCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodesAsyncCollectionResultOfT(BatchClient client, string poolId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _timeout = timeout;
                 _requestOn = requestOn;
@@ -4697,7 +4841,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeListResult result = (BatchNodeListResult)response;
+                    BatchNodeListResult result = BatchNodeListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNode>.FromValues((IReadOnlyList<BatchNode>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -4739,6 +4883,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeExtensionsCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -4765,9 +4910,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeExtensionsCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -4830,6 +4977,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeExtensionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -4856,9 +5004,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeExtensionsAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -4938,6 +5088,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeExtensionsCollectionResultOfT : Pageable<BatchNodeVMExtension>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -4964,9 +5115,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeExtensionsCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -4991,7 +5144,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVMExtensionListResult result = BatchNodeVMExtensionListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeVMExtension>.FromValues((IReadOnlyList<BatchNodeVMExtension>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -5024,6 +5177,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeExtensionsAsyncCollectionResultOfT : AsyncPageable<BatchNodeVMExtension>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -5050,9 +5204,11 @@ namespace Azure.Compute.Batch
             /// <param name="select"> An OData $select clause. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeExtensionsAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeExtensionsAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, IEnumerable<string> @select, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -5085,7 +5241,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVMExtensionListResult result = BatchNodeVMExtensionListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeVMExtension>.FromValues((IReadOnlyList<BatchNodeVMExtension>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -5127,6 +5283,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeFilesCollectionResult : Pageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -5158,9 +5315,11 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeFilesCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -5224,6 +5383,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeFilesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -5255,9 +5415,11 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeFilesAsyncCollectionResult(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -5338,6 +5500,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeFilesCollectionResultOfT : Pageable<BatchNodeFile>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -5369,9 +5532,11 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeFilesCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -5397,7 +5562,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = BatchNodeFileListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -5430,6 +5595,7 @@ namespace Azure.Compute.Batch
         internal partial class GetNodeFilesAsyncCollectionResultOfT : AsyncPageable<BatchNodeFile>
         {
             private readonly BatchClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _poolId;
             private readonly string _nodeId;
             private readonly TimeSpan? _timeout;
@@ -5461,9 +5627,11 @@ namespace Azure.Compute.Batch
             /// <param name="recursive"> Whether to list children of a directory. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNodeFilesAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNodeFilesAsyncCollectionResultOfT(BatchClient client, string poolId, string nodeId, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, string filter, bool? recursive, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _poolId = poolId;
                 _nodeId = nodeId;
                 _timeout = timeout;
@@ -5497,7 +5665,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeFileListResult result = (BatchNodeFileListResult)response;
+                    BatchNodeFileListResult result = BatchNodeFileListResult.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeFile>.FromValues((IReadOnlyList<BatchNodeFile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

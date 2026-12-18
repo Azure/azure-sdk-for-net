@@ -137,7 +137,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                 }
                 if (prop.NameEquals("message"u8))
                 {
-                    message = KnowledgeBaseMessage.DeserializeKnowledgeBaseMessage(prop.Value, options);
+                    message = options.ShouldReadThroughProxy<KnowledgeBaseMessage>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseMessage>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseMessage.DeserializeKnowledgeBaseMessage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

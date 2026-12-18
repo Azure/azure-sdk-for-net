@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializePagedDocumentModelDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDocumentModelDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDocumentModelDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDocumentModelDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDocumentModelDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDocumentModelDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDocumentModelDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentModelDetails> array = new List<DocumentModelDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentModelDetails.DeserializeDocumentModelDetails(item, options));
+                        DocumentModelDetails documentModelDetails = options.ShouldReadThroughProxy<DocumentModelDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentModelDetails>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentModelDetails.DeserializeDocumentModelDetails(item, options);
+                        array.Add(documentModelDetails);
                     }
                     value = array;
                     continue;

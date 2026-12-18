@@ -176,7 +176,8 @@ namespace Azure.AI.Language.Text
                     List<AnalyzeTextError> array = new List<AnalyzeTextError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeAnalyzeTextError(item, options));
+                        AnalyzeTextError analyzeTextError = options.ShouldReadThroughProxy<AnalyzeTextError>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<AnalyzeTextError>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DeserializeAnalyzeTextError(item, options);
+                        array.Add(analyzeTextError);
                     }
                     details = array;
                     continue;
@@ -187,7 +188,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    innererror = InnerErrorModel.DeserializeInnerErrorModel(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerErrorModel>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<InnerErrorModel>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : InnerErrorModel.DeserializeInnerErrorModel(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

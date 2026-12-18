@@ -151,7 +151,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    buttonReply = AcsMessageInteractiveButtonReplyContent.DeserializeAcsMessageInteractiveButtonReplyContent(prop.Value, options);
+                    buttonReply = options.ShouldReadThroughProxy<AcsMessageInteractiveButtonReplyContent>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageInteractiveButtonReplyContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageInteractiveButtonReplyContent.DeserializeAcsMessageInteractiveButtonReplyContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("listReply"u8))
@@ -160,7 +160,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    listReply = AcsMessageInteractiveListReplyContent.DeserializeAcsMessageInteractiveListReplyContent(prop.Value, options);
+                    listReply = options.ShouldReadThroughProxy<AcsMessageInteractiveListReplyContent>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageInteractiveListReplyContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageInteractiveListReplyContent.DeserializeAcsMessageInteractiveListReplyContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

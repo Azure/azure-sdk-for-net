@@ -153,7 +153,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    stateDetails = StateDetails.DeserializeStateDetails(prop.Value, options);
+                    stateDetails = options.ShouldReadThroughProxy<StateDetails>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<StateDetails>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : StateDetails.DeserializeStateDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDateTime"u8))

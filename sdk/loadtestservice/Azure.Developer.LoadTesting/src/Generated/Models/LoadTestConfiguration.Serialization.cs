@@ -186,7 +186,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    optionalLoadTestConfiguration = OptionalLoadTestConfiguration.DeserializeOptionalLoadTestConfiguration(prop.Value, options);
+                    optionalLoadTestConfiguration = options.ShouldReadThroughProxy<OptionalLoadTestConfiguration>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<OptionalLoadTestConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : OptionalLoadTestConfiguration.DeserializeOptionalLoadTestConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("regionalLoadTestConfig"u8))
@@ -198,7 +198,8 @@ namespace Azure.Developer.LoadTesting
                     List<RegionalConfiguration> array = new List<RegionalConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RegionalConfiguration.DeserializeRegionalConfiguration(item, options));
+                        RegionalConfiguration regionalConfiguration = options.ShouldReadThroughProxy<RegionalConfiguration>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<RegionalConfiguration>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : RegionalConfiguration.DeserializeRegionalConfiguration(item, options);
+                        array.Add(regionalConfiguration);
                     }
                     regionalLoadTestConfiguration = array;
                     continue;

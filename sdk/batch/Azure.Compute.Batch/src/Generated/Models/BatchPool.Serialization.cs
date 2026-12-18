@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchPool(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchPool"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchPool FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchPool>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchPool>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchPool(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchPool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -430,7 +442,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    virtualMachineConfiguration = VirtualMachineConfiguration.DeserializeVirtualMachineConfiguration(prop.Value, options);
+                    virtualMachineConfiguration = options.ShouldReadThroughProxy<VirtualMachineConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VirtualMachineConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VirtualMachineConfiguration.DeserializeVirtualMachineConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vmSkuProfile"u8))
@@ -439,7 +451,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    vmSkuProfile = VirtualMachineSkuProfile.DeserializeVirtualMachineSkuProfile(prop.Value, options);
+                    vmSkuProfile = options.ShouldReadThroughProxy<VirtualMachineSkuProfile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VirtualMachineSkuProfile>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VirtualMachineSkuProfile.DeserializeVirtualMachineSkuProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resizeTimeout"u8))
@@ -460,7 +472,8 @@ namespace Azure.Compute.Batch
                     List<ResizeError> array = new List<ResizeError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResizeError.DeserializeResizeError(item, options));
+                        ResizeError resizeError = options.ShouldReadThroughProxy<ResizeError>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ResizeError>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ResizeError.DeserializeResizeError(item, options);
+                        array.Add(resizeError);
                     }
                     resizeErrors = array;
                     continue;
@@ -522,7 +535,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    autoScaleRun = AutoScaleRun.DeserializeAutoScaleRun(prop.Value, options);
+                    autoScaleRun = options.ShouldReadThroughProxy<AutoScaleRun>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<AutoScaleRun>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : AutoScaleRun.DeserializeAutoScaleRun(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("enableInterNodeCommunication"u8))
@@ -540,7 +553,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    networkConfiguration = NetworkConfiguration.DeserializeNetworkConfiguration(prop.Value, options);
+                    networkConfiguration = options.ShouldReadThroughProxy<NetworkConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<NetworkConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : NetworkConfiguration.DeserializeNetworkConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startTask"u8))
@@ -549,7 +562,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    startTask = BatchStartTask.DeserializeBatchStartTask(prop.Value, options);
+                    startTask = options.ShouldReadThroughProxy<BatchStartTask>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchStartTask>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchStartTask.DeserializeBatchStartTask(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("applicationPackageReferences"u8))
@@ -561,7 +574,8 @@ namespace Azure.Compute.Batch
                     List<BatchApplicationPackageReference> array = new List<BatchApplicationPackageReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchApplicationPackageReference.DeserializeBatchApplicationPackageReference(item, options));
+                        BatchApplicationPackageReference batchApplicationPackageReference = options.ShouldReadThroughProxy<BatchApplicationPackageReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchApplicationPackageReference>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchApplicationPackageReference.DeserializeBatchApplicationPackageReference(item, options);
+                        array.Add(batchApplicationPackageReference);
                     }
                     applicationPackageReferences = array;
                     continue;
@@ -581,7 +595,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    taskSchedulingPolicy = BatchTaskSchedulingPolicy.DeserializeBatchTaskSchedulingPolicy(prop.Value, options);
+                    taskSchedulingPolicy = options.ShouldReadThroughProxy<BatchTaskSchedulingPolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskSchedulingPolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskSchedulingPolicy.DeserializeBatchTaskSchedulingPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("userAccounts"u8))
@@ -593,7 +607,8 @@ namespace Azure.Compute.Batch
                     List<UserAccount> array = new List<UserAccount>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserAccount.DeserializeUserAccount(item, options));
+                        UserAccount userAccount = options.ShouldReadThroughProxy<UserAccount>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<UserAccount>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : UserAccount.DeserializeUserAccount(item, options);
+                        array.Add(userAccount);
                     }
                     userAccounts = array;
                     continue;
@@ -607,7 +622,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;
@@ -618,7 +634,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    poolStatistics = BatchPoolStatistics.DeserializeBatchPoolStatistics(prop.Value, options);
+                    poolStatistics = options.ShouldReadThroughProxy<BatchPoolStatistics>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolStatistics>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolStatistics.DeserializeBatchPoolStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mountConfiguration"u8))
@@ -630,7 +646,8 @@ namespace Azure.Compute.Batch
                     List<MountConfiguration> array = new List<MountConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Batch.MountConfiguration.DeserializeMountConfiguration(item, options));
+                        MountConfiguration mountConfiguration0 = options.ShouldReadThroughProxy<MountConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<MountConfiguration>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : Batch.MountConfiguration.DeserializeMountConfiguration(item, options);
+                        array.Add(mountConfiguration0);
                     }
                     mountConfiguration = array;
                     continue;
@@ -641,7 +658,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    identity = BatchPoolIdentity.DeserializeBatchPoolIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<BatchPoolIdentity>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolIdentity>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolIdentity.DeserializeBatchPoolIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("upgradePolicy"u8))
@@ -650,7 +667,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    upgradePolicy = UpgradePolicy.DeserializeUpgradePolicy(prop.Value, options);
+                    upgradePolicy = options.ShouldReadThroughProxy<UpgradePolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<UpgradePolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : UpgradePolicy.DeserializeUpgradePolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.Messaging.WebPubSub.Chat
             return DeserializePagedWebPubSubChatRoomMember(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWebPubSubChatRoomMember"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedWebPubSubChatRoomMember FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedWebPubSubChatRoomMember>(AzureMessagingWebPubSubChatContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedWebPubSubChatRoomMember>(response.Content, options, AzureMessagingWebPubSubChatContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedWebPubSubChatRoomMember(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedWebPubSubChatRoomMember>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Messaging.WebPubSub.Chat
                     List<WebPubSubChatRoomMember> array = new List<WebPubSubChatRoomMember>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebPubSubChatRoomMember.DeserializeWebPubSubChatRoomMember(item, options));
+                        WebPubSubChatRoomMember webPubSubChatRoomMember = options.ShouldReadThroughProxy<WebPubSubChatRoomMember>(AzureMessagingWebPubSubChatContext.Default) ? ModelReaderWriter.Read<WebPubSubChatRoomMember>(item.GetUtf8Bytes(), options, AzureMessagingWebPubSubChatContext.Default) : WebPubSubChatRoomMember.DeserializeWebPubSubChatRoomMember(item, options);
+                        array.Add(webPubSubChatRoomMember);
                     }
                     value = array;
                     continue;

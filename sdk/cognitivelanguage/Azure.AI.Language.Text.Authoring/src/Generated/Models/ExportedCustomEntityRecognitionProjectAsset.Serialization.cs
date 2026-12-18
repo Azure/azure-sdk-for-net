@@ -141,7 +141,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedEntity> array = new List<TextAuthoringExportedEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedEntity.DeserializeTextAuthoringExportedEntity(item, options));
+                        TextAuthoringExportedEntity textAuthoringExportedEntity = options.ShouldReadThroughProxy<TextAuthoringExportedEntity>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedEntity>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedEntity.DeserializeTextAuthoringExportedEntity(item, options);
+                        array.Add(textAuthoringExportedEntity);
                     }
                     entities = array;
                     continue;
@@ -155,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedCustomEntityRecognitionDocument> array = new List<ExportedCustomEntityRecognitionDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedCustomEntityRecognitionDocument.DeserializeExportedCustomEntityRecognitionDocument(item, options));
+                        ExportedCustomEntityRecognitionDocument exportedCustomEntityRecognitionDocument = options.ShouldReadThroughProxy<ExportedCustomEntityRecognitionDocument>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedCustomEntityRecognitionDocument>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedCustomEntityRecognitionDocument.DeserializeExportedCustomEntityRecognitionDocument(item, options);
+                        array.Add(exportedCustomEntityRecognitionDocument);
                     }
                     documents = array;
                     continue;

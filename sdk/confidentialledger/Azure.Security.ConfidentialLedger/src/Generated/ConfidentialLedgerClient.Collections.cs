@@ -24,6 +24,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetConsortiumMembersCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -31,9 +32,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConsortiumMembersCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConsortiumMembersCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -91,6 +94,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetConsortiumMembersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -98,9 +102,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConsortiumMembersAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConsortiumMembersAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -175,6 +181,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetConsortiumMembersCollectionResultOfT : Pageable<ConsortiumMember>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -182,9 +189,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConsortiumMembersCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConsortiumMembersCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -203,7 +212,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    Consortium result = (Consortium)response;
+                    Consortium result = Consortium.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<ConsortiumMember>.FromValues((IReadOnlyList<ConsortiumMember>)result.Members, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -237,6 +246,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetConsortiumMembersAsyncCollectionResultOfT : AsyncPageable<ConsortiumMember>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -244,9 +254,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConsortiumMembersAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConsortiumMembersAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -273,7 +285,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    Consortium result = (Consortium)response;
+                    Consortium result = Consortium.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<ConsortiumMember>.FromValues((IReadOnlyList<ConsortiumMember>)result.Members, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -316,6 +328,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetCollectionsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -323,9 +336,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCollectionsCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCollectionsCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -383,6 +398,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetCollectionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -390,9 +406,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCollectionsAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCollectionsAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -467,6 +485,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetCollectionsCollectionResultOfT : Pageable<LedgerCollectionInfo>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -474,9 +493,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCollectionsCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCollectionsCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -495,7 +516,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedCollections result = (PagedCollections)response;
+                    PagedCollections result = PagedCollections.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerCollectionInfo>.FromValues((IReadOnlyList<LedgerCollectionInfo>)result.Collections, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -529,6 +550,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetCollectionsAsyncCollectionResultOfT : AsyncPageable<LedgerCollectionInfo>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -536,9 +558,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCollectionsAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetCollectionsAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -565,7 +589,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedCollections result = (PagedCollections)response;
+                    PagedCollections result = PagedCollections.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerCollectionInfo>.FromValues((IReadOnlyList<LedgerCollectionInfo>)result.Collections, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -608,6 +632,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetTagsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -617,9 +642,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="collectionId"> The collection id. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTagsCollectionResult(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTagsCollectionResult(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -678,6 +705,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetTagsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -687,9 +715,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="collectionId"> The collection id. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTagsAsyncCollectionResult(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTagsAsyncCollectionResult(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -765,6 +795,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetTagsCollectionResultOfT : Pageable<string>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -774,9 +805,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="collectionId"> The collection id. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTagsCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTagsCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -796,7 +829,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedTags result = (PagedTags)response;
+                    PagedTags result = PagedTags.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Tags, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -830,6 +863,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetTagsAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -839,9 +873,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="collectionId"> The collection id. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTagsAsyncCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTagsAsyncCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -869,7 +905,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedTags result = (PagedTags)response;
+                    PagedTags result = PagedTags.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Tags, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -912,6 +948,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerEntriesCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
@@ -927,9 +964,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="tag"> Single tag. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerEntriesCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
@@ -991,6 +1030,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerEntriesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
@@ -1006,9 +1046,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="tag"> Single tag. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesAsyncCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerEntriesAsyncCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
@@ -1087,6 +1129,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerEntriesCollectionResultOfT : Pageable<LedgerEntry>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
@@ -1102,9 +1145,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="tag"> Single tag. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerEntriesCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
@@ -1127,7 +1172,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedLedgerEntries result = (PagedLedgerEntries)response;
+                    PagedLedgerEntries result = PagedLedgerEntries.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerEntry>.FromValues((IReadOnlyList<LedgerEntry>)result.Entries, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1161,6 +1206,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerEntriesAsyncCollectionResultOfT : AsyncPageable<LedgerEntry>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _collectionId;
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
@@ -1176,9 +1222,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="tag"> Single tag. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesAsyncCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerEntriesAsyncCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
@@ -1209,7 +1257,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedLedgerEntries result = (PagedLedgerEntries)response;
+                    PagedLedgerEntries result = PagedLedgerEntries.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerEntry>.FromValues((IReadOnlyList<LedgerEntry>)result.Entries, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1252,6 +1300,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUsersCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1259,9 +1308,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUsersCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1319,6 +1370,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUsersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1326,9 +1378,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUsersAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1403,6 +1457,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUsersCollectionResultOfT : Pageable<LedgerUser>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1410,9 +1465,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUsersCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1431,7 +1488,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedUsers result = (PagedUsers)response;
+                    PagedUsers result = PagedUsers.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerUser>.FromValues((IReadOnlyList<LedgerUser>)result.LedgerUsers, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1465,6 +1522,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUsersAsyncCollectionResultOfT : AsyncPageable<LedgerUser>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1472,9 +1530,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUsersAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUsersAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1501,7 +1561,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedUsers result = (PagedUsers)response;
+                    PagedUsers result = PagedUsers.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerUser>.FromValues((IReadOnlyList<LedgerUser>)result.LedgerUsers, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1544,6 +1604,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerUsersCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1551,9 +1612,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerUsersCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerUsersCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1611,6 +1674,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerUsersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1618,9 +1682,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerUsersAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerUsersAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1695,6 +1761,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerUsersCollectionResultOfT : Pageable<LedgerUserMultipleRoles>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1702,9 +1769,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerUsersCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerUsersCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1723,7 +1792,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedLedgerUsers result = (PagedLedgerUsers)response;
+                    PagedLedgerUsers result = PagedLedgerUsers.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerUserMultipleRoles>.FromValues((IReadOnlyList<LedgerUserMultipleRoles>)result.LedgerUsers, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1757,6 +1826,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetLedgerUsersAsyncCollectionResultOfT : AsyncPageable<LedgerUserMultipleRoles>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1764,9 +1834,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerUsersAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLedgerUsersAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1793,7 +1865,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedLedgerUsers result = (PagedLedgerUsers)response;
+                    PagedLedgerUsers result = PagedLedgerUsers.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<LedgerUserMultipleRoles>.FromValues((IReadOnlyList<LedgerUserMultipleRoles>)result.LedgerUsers, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1836,6 +1908,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUserDefinedFunctionsCollectionResult : Pageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1843,9 +1916,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUserDefinedFunctionsCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUserDefinedFunctionsCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1903,6 +1978,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUserDefinedFunctionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1910,9 +1986,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUserDefinedFunctionsAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUserDefinedFunctionsAsyncCollectionResult(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1987,6 +2065,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUserDefinedFunctionsCollectionResultOfT : Pageable<UserDefinedFunction>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1994,9 +2073,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUserDefinedFunctionsCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUserDefinedFunctionsCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2015,7 +2096,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedUserDefinedFunctions result = (PagedUserDefinedFunctions)response;
+                    PagedUserDefinedFunctions result = PagedUserDefinedFunctions.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<UserDefinedFunction>.FromValues((IReadOnlyList<UserDefinedFunction>)result.Functions, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -2049,6 +2130,7 @@ namespace Azure.Security.ConfidentialLedger
         internal partial class GetUserDefinedFunctionsAsyncCollectionResultOfT : AsyncPageable<UserDefinedFunction>
         {
             private readonly ConfidentialLedgerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -2056,9 +2138,11 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="client"> The ConfidentialLedgerClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUserDefinedFunctionsAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUserDefinedFunctionsAsyncCollectionResultOfT(ConfidentialLedgerClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -2085,7 +2169,7 @@ namespace Azure.Security.ConfidentialLedger
                     {
                         yield break;
                     }
-                    PagedUserDefinedFunctions result = (PagedUserDefinedFunctions)response;
+                    PagedUserDefinedFunctions result = PagedUserDefinedFunctions.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<UserDefinedFunction>.FromValues((IReadOnlyList<UserDefinedFunction>)result.Functions, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

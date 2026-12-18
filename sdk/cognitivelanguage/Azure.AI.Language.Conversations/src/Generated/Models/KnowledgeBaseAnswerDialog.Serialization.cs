@@ -154,7 +154,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<KnowledgeBaseAnswerPrompt> array = new List<KnowledgeBaseAnswerPrompt>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseAnswerPrompt.DeserializeKnowledgeBaseAnswerPrompt(item, options));
+                        KnowledgeBaseAnswerPrompt knowledgeBaseAnswerPrompt = options.ShouldReadThroughProxy<KnowledgeBaseAnswerPrompt>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswerPrompt>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : KnowledgeBaseAnswerPrompt.DeserializeKnowledgeBaseAnswerPrompt(item, options);
+                        array.Add(knowledgeBaseAnswerPrompt);
                     }
                     prompts = array;
                     continue;

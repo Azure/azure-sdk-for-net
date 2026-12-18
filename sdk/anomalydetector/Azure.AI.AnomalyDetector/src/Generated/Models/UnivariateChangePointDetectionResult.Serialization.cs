@@ -63,6 +63,18 @@ namespace Azure.AI.AnomalyDetector
             return DeserializeUnivariateChangePointDetectionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UnivariateChangePointDetectionResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UnivariateChangePointDetectionResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UnivariateChangePointDetectionResult>(AzureAIAnomalyDetectorContext.Default))
+            {
+                return ModelReaderWriter.Read<UnivariateChangePointDetectionResult>(response.Content, options, AzureAIAnomalyDetectorContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUnivariateChangePointDetectionResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UnivariateChangePointDetectionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

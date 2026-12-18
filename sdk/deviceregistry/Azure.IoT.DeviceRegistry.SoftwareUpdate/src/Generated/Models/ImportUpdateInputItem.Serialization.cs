@@ -145,7 +145,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 if (prop.NameEquals("importManifest"u8))
                 {
-                    importManifest = ImportManifestMetadata.DeserializeImportManifestMetadata(prop.Value, options);
+                    importManifest = options.ShouldReadThroughProxy<ImportManifestMetadata>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<ImportManifestMetadata>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : ImportManifestMetadata.DeserializeImportManifestMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("friendlyName"u8))
@@ -162,7 +162,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<FileImportMetadata> array = new List<FileImportMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FileImportMetadata.DeserializeFileImportMetadata(item, options));
+                        FileImportMetadata fileImportMetadata = options.ShouldReadThroughProxy<FileImportMetadata>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<FileImportMetadata>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : FileImportMetadata.DeserializeFileImportMetadata(item, options);
+                        array.Add(fileImportMetadata);
                     }
                     files = array;
                     continue;

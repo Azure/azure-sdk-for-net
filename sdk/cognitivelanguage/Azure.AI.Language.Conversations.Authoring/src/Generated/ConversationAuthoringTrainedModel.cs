@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public partial class ConversationAuthoringTrainedModel
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ConversationAuthoringTrainedModel for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ConversationAuthoringTrainedModel(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ConversationAuthoringTrainedModel(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -125,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
             Response result = GetTrainedModel(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectTrainedModel)result, result);
+            return Response.FromValue(ConversationAuthoringProjectTrainedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the details of a trained model. </summary>
@@ -141,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
             Response result = await GetTrainedModelAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectTrainedModel)result, result);
+            return Response.FromValue(ConversationAuthoringProjectTrainedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -314,7 +318,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(EvaluateModel(waitUntil, projectName, trainedModelLabel, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
+            return ProtocolOperationHelpers.Convert(EvaluateModel(waitUntil, projectName, trainedModelLabel, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
         }
 
         /// <summary> Triggers evaluation operation on a trained model. </summary>
@@ -331,7 +335,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(await EvaluateModelAsync(waitUntil, projectName, trainedModelLabel, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
+            return ProtocolOperationHelpers.Convert(await EvaluateModelAsync(waitUntil, projectName, trainedModelLabel, details.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringEvaluationJobResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ConversationAuthoringTrainedModel.EvaluateModel");
         }
 
         /// <summary> Restores the snapshot of this trained model to be the current working directory of the project. </summary>
@@ -505,7 +509,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetEvaluationStatus(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringEvaluationState)result, result);
+            return Response.FromValue(ConversationAuthoringEvaluationState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for an evaluation job. </summary>
@@ -523,7 +527,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetEvaluationStatusAsync(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringEvaluationState)result, result);
+            return Response.FromValue(ConversationAuthoringEvaluationState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -559,7 +563,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAuthoringTrainedModel.GetModelEvaluationResults");
+                "ConversationAuthoringTrainedModel.GetModelEvaluationResults",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -595,7 +600,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "ConversationAuthoringTrainedModel.GetModelEvaluationResults");
+                "ConversationAuthoringTrainedModel.GetModelEvaluationResults",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Gets the detailed results of the evaluation for a trained model. This includes the raw inference results for the data included in the evaluation process. </summary>
@@ -623,7 +629,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAuthoringTrainedModel.GetModelEvaluationResults");
+                "ConversationAuthoringTrainedModel.GetModelEvaluationResults",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Gets the detailed results of the evaluation for a trained model. This includes the raw inference results for the data included in the evaluation process. </summary>
@@ -651,7 +658,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "ConversationAuthoringTrainedModel.GetModelEvaluationResults");
+                "ConversationAuthoringTrainedModel.GetModelEvaluationResults",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -735,7 +743,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
             Response result = GetModelEvaluationSummary(projectName, trainedModelLabel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringEvalSummary)result, result);
+            return Response.FromValue(ConversationAuthoringEvalSummary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the evaluation summary of a trained model. The summary includes high level performance measurements of the model e.g., F1, Precision, Recall, etc. </summary>
@@ -751,7 +759,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(trainedModelLabel, nameof(trainedModelLabel));
 
             Response result = await GetModelEvaluationSummaryAsync(projectName, trainedModelLabel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringEvalSummary)result, result);
+            return Response.FromValue(ConversationAuthoringEvalSummary.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -841,7 +849,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetLoadSnapshotStatus(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringLoadSnapshotState)result, result);
+            return Response.FromValue(ConversationAuthoringLoadSnapshotState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for loading a snapshot. </summary>
@@ -859,7 +867,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetLoadSnapshotStatusAsync(projectName, trainedModelLabel, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringLoadSnapshotState)result, result);
+            return Response.FromValue(ConversationAuthoringLoadSnapshotState.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

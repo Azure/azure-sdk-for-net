@@ -129,7 +129,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("function"u8))
                 {
-                    internalDetails = InternalRunStepFunctionToolCallDetails.DeserializeInternalRunStepFunctionToolCallDetails(prop.Value, options);
+                    internalDetails = options.ShouldReadThroughProxy<InternalRunStepFunctionToolCallDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalRunStepFunctionToolCallDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalRunStepFunctionToolCallDetails.DeserializeInternalRunStepFunctionToolCallDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

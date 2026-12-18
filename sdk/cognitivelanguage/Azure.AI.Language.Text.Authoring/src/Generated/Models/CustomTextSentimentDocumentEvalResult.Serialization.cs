@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("customTextSentimentResult"u8))
                 {
-                    customTextSentimentResult = DocumentTextSentimentEvalResult.DeserializeDocumentTextSentimentEvalResult(prop.Value, options);
+                    customTextSentimentResult = options.ShouldReadThroughProxy<DocumentTextSentimentEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentTextSentimentEvalResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentTextSentimentEvalResult.DeserializeDocumentTextSentimentEvalResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

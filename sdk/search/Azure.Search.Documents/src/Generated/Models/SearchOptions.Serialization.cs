@@ -438,7 +438,7 @@ namespace Azure.Search.Documents
                     {
                         continue;
                     }
-                    agenticOptions = AgenticSearchOptions.DeserializeAgenticSearchOptions(prop.Value, options);
+                    agenticOptions = options.ShouldReadThroughProxy<AgenticSearchOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AgenticSearchOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AgenticSearchOptions.DeserializeAgenticSearchOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scoringStatistics"u8))
@@ -612,7 +612,8 @@ namespace Azure.Search.Documents
                     List<VectorQuery> array = new List<VectorQuery>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorQuery.DeserializeVectorQuery(item, options));
+                        VectorQuery vectorQuery = options.ShouldReadThroughProxy<VectorQuery>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQuery>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQuery.DeserializeVectorQuery(item, options);
+                        array.Add(vectorQuery);
                     }
                     vectorQueries = array;
                     continue;
@@ -632,7 +633,7 @@ namespace Azure.Search.Documents
                     {
                         continue;
                     }
-                    hybridSearch = HybridSearch.DeserializeHybridSearch(prop.Value, options);
+                    hybridSearch = options.ShouldReadThroughProxy<HybridSearch>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<HybridSearch>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : HybridSearch.DeserializeHybridSearch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

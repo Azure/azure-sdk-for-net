@@ -64,6 +64,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeTestProfileRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestProfileRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TestProfileRun FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TestProfileRun>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<TestProfileRun>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTestProfileRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TestProfileRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -280,7 +292,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    targetResourceConfigurations = TargetResourceConfigurations.DeserializeTargetResourceConfigurations(prop.Value, options);
+                    targetResourceConfigurations = options.ShouldReadThroughProxy<TargetResourceConfigurations>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TargetResourceConfigurations>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TargetResourceConfigurations.DeserializeTargetResourceConfigurations(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -301,7 +313,8 @@ namespace Azure.Developer.LoadTesting
                     List<ErrorDetails> array = new List<ErrorDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LoadTesting.ErrorDetails.DeserializeErrorDetails(item, options));
+                        ErrorDetails errorDetails0 = options.ShouldReadThroughProxy<ErrorDetails>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<ErrorDetails>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTesting.ErrorDetails.DeserializeErrorDetails(item, options);
+                        array.Add(errorDetails0);
                     }
                     errorDetails = array;
                     continue;
@@ -342,7 +355,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, TestRunDetail> dictionary = new Dictionary<string, TestRunDetail>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TestRunDetail.DeserializeTestRunDetail(prop0.Value, options));
+                        TestRunDetail testRunDetail = options.ShouldReadThroughProxy<TestRunDetail>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunDetail>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunDetail.DeserializeTestRunDetail(prop0.Value, options);
+                        dictionary.Add(prop0.Name, testRunDetail);
                     }
                     testRunDetails = dictionary;
                     continue;
@@ -356,7 +370,8 @@ namespace Azure.Developer.LoadTesting
                     List<TestProfileRunRecommendation> array = new List<TestProfileRunRecommendation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TestProfileRunRecommendation.DeserializeTestProfileRunRecommendation(item, options));
+                        TestProfileRunRecommendation testProfileRunRecommendation = options.ShouldReadThroughProxy<TestProfileRunRecommendation>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestProfileRunRecommendation>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestProfileRunRecommendation.DeserializeTestProfileRunRecommendation(item, options);
+                        array.Add(testProfileRunRecommendation);
                     }
                     recommendations = array;
                     continue;

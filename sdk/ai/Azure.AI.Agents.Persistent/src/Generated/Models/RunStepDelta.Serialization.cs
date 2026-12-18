@@ -130,7 +130,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    stepDetails = RunStepDeltaDetail.DeserializeRunStepDeltaDetail(prop.Value, options);
+                    stepDetails = options.ShouldReadThroughProxy<RunStepDeltaDetail>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaDetail>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaDetail.DeserializeRunStepDeltaDetail(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -131,7 +131,8 @@ namespace Azure.Compute.Batch
                     List<BatchInboundNatPool> array = new List<BatchInboundNatPool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchInboundNatPool.DeserializeBatchInboundNatPool(item, options));
+                        BatchInboundNatPool batchInboundNatPool = options.ShouldReadThroughProxy<BatchInboundNatPool>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchInboundNatPool>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchInboundNatPool.DeserializeBatchInboundNatPool(item, options);
+                        array.Add(batchInboundNatPool);
                     }
                     inboundNatPools = array;
                     continue;

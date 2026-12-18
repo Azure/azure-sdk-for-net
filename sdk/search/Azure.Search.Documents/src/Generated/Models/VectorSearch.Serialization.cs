@@ -183,7 +183,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<VectorSearchProfile> array = new List<VectorSearchProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorSearchProfile.DeserializeVectorSearchProfile(item, options));
+                        VectorSearchProfile vectorSearchProfile = options.ShouldReadThroughProxy<VectorSearchProfile>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorSearchProfile>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorSearchProfile.DeserializeVectorSearchProfile(item, options);
+                        array.Add(vectorSearchProfile);
                     }
                     profiles = array;
                     continue;
@@ -197,7 +198,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<VectorSearchAlgorithmConfiguration> array = new List<VectorSearchAlgorithmConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorSearchAlgorithmConfiguration.DeserializeVectorSearchAlgorithmConfiguration(item, options));
+                        VectorSearchAlgorithmConfiguration vectorSearchAlgorithmConfiguration = options.ShouldReadThroughProxy<VectorSearchAlgorithmConfiguration>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorSearchAlgorithmConfiguration>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorSearchAlgorithmConfiguration.DeserializeVectorSearchAlgorithmConfiguration(item, options);
+                        array.Add(vectorSearchAlgorithmConfiguration);
                     }
                     algorithms = array;
                     continue;
@@ -211,7 +213,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<VectorSearchVectorizer> array = new List<VectorSearchVectorizer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorSearchVectorizer.DeserializeVectorSearchVectorizer(item, options));
+                        VectorSearchVectorizer vectorSearchVectorizer = options.ShouldReadThroughProxy<VectorSearchVectorizer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorSearchVectorizer>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorSearchVectorizer.DeserializeVectorSearchVectorizer(item, options);
+                        array.Add(vectorSearchVectorizer);
                     }
                     vectorizers = array;
                     continue;
@@ -225,7 +228,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<VectorSearchCompression> array = new List<VectorSearchCompression>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorSearchCompression.DeserializeVectorSearchCompression(item, options));
+                        VectorSearchCompression vectorSearchCompression = options.ShouldReadThroughProxy<VectorSearchCompression>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorSearchCompression>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorSearchCompression.DeserializeVectorSearchCompression(item, options);
+                        array.Add(vectorSearchCompression);
                     }
                     compressions = array;
                     continue;
@@ -239,7 +243,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<VectorSearchTopicGraphProfile> array = new List<VectorSearchTopicGraphProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorSearchTopicGraphProfile.DeserializeVectorSearchTopicGraphProfile(item, options));
+                        VectorSearchTopicGraphProfile vectorSearchTopicGraphProfile = options.ShouldReadThroughProxy<VectorSearchTopicGraphProfile>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorSearchTopicGraphProfile>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorSearchTopicGraphProfile.DeserializeVectorSearchTopicGraphProfile(item, options);
+                        array.Add(vectorSearchTopicGraphProfile);
                     }
                     topicGraphProfiles = array;
                     continue;

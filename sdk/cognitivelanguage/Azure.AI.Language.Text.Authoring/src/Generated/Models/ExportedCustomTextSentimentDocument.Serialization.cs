@@ -156,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedDocumentSentimentLabel> array = new List<ExportedDocumentSentimentLabel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedDocumentSentimentLabel.DeserializeExportedDocumentSentimentLabel(item, options));
+                        ExportedDocumentSentimentLabel exportedDocumentSentimentLabel = options.ShouldReadThroughProxy<ExportedDocumentSentimentLabel>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedDocumentSentimentLabel>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedDocumentSentimentLabel.DeserializeExportedDocumentSentimentLabel(item, options);
+                        array.Add(exportedDocumentSentimentLabel);
                     }
                     sentimentSpans = array;
                     continue;

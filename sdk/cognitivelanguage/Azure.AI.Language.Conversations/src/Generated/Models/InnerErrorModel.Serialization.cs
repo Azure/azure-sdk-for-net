@@ -201,7 +201,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    innererror = DeserializeInnerErrorModel(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerErrorModel>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<InnerErrorModel>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : DeserializeInnerErrorModel(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

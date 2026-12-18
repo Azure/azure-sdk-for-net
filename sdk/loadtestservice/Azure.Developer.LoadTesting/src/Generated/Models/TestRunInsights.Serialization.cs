@@ -63,6 +63,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeTestRunInsights(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestRunInsights"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TestRunInsights FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TestRunInsights>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<TestRunInsights>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTestRunInsights(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TestRunInsights>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -186,7 +198,8 @@ namespace Azure.Developer.LoadTesting
                     List<TestRunInsightColumn> array = new List<TestRunInsightColumn>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TestRunInsightColumn.DeserializeTestRunInsightColumn(item, options));
+                        TestRunInsightColumn testRunInsightColumn = options.ShouldReadThroughProxy<TestRunInsightColumn>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunInsightColumn>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunInsightColumn.DeserializeTestRunInsightColumn(item, options);
+                        array.Add(testRunInsightColumn);
                     }
                     columns = array;
                     continue;

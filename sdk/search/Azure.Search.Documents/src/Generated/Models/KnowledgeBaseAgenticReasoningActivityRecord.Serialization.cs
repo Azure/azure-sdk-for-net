@@ -178,7 +178,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -201,7 +201,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    retrievalReasoningEffort = KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
+                    retrievalReasoningEffort = options.ShouldReadThroughProxy<KnowledgeRetrievalReasoningEffort>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalReasoningEffort>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("logicalReasoningEffort"u8))
@@ -210,7 +210,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    logicalReasoningEffort = KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
+                    logicalReasoningEffort = options.ShouldReadThroughProxy<KnowledgeRetrievalReasoningEffort>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalReasoningEffort>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

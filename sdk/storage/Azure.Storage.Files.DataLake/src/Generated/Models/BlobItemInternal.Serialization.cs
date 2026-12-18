@@ -184,7 +184,7 @@ namespace Azure.Storage.Files.DataLake.Models
                 }
                 if (localName == "Properties")
                 {
-                    properties = BlobPropertiesInternal.DeserializeBlobPropertiesInternal(child, options);
+                    properties = options.ShouldReadThroughProxy<BlobPropertiesInternal>(AzureStorageFilesDataLakeContext.Default) ? ModelReaderWriter.Read<BlobPropertiesInternal>(child.GetUtf8Bytes(), options, AzureStorageFilesDataLakeContext.Default) : BlobPropertiesInternal.DeserializeBlobPropertiesInternal(child, options);
                     continue;
                 }
                 if (localName == "DeletionId")

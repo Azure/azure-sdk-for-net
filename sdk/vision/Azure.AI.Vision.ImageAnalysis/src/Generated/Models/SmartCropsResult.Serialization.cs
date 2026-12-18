@@ -139,7 +139,8 @@ namespace Azure.AI.Vision.ImageAnalysis
                     List<CropRegion> array = new List<CropRegion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CropRegion.DeserializeCropRegion(item, options));
+                        CropRegion cropRegion = options.ShouldReadThroughProxy<CropRegion>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<CropRegion>(item.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : CropRegion.DeserializeCropRegion(item, options);
+                        array.Add(cropRegion);
                     }
                     values = array;
                     continue;

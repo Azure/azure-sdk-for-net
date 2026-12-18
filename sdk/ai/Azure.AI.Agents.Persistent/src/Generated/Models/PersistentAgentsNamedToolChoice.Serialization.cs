@@ -143,7 +143,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    function = PersistentAgentsFunctionName.DeserializePersistentAgentsFunctionName(prop.Value, options);
+                    function = options.ShouldReadThroughProxy<PersistentAgentsFunctionName>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<PersistentAgentsFunctionName>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : PersistentAgentsFunctionName.DeserializePersistentAgentsFunctionName(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

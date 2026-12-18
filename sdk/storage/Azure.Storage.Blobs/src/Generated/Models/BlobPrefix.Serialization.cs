@@ -126,7 +126,7 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Name")
                 {
-                    name = BlobName.DeserializeBlobName(child, options);
+                    name = options.ShouldReadThroughProxy<BlobName>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobName>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobName.DeserializeBlobName(child, options);
                     continue;
                 }
             }

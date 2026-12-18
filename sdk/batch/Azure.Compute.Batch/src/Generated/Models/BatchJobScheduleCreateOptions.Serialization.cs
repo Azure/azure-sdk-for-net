@@ -71,6 +71,13 @@ namespace Azure.Compute.Batch
             return RequestContent.Create(batchJobScheduleCreateOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchJobScheduleCreateOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -172,12 +179,12 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("schedule"u8))
                 {
-                    schedule = BatchJobScheduleConfiguration.DeserializeBatchJobScheduleConfiguration(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<BatchJobScheduleConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobScheduleConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobScheduleConfiguration.DeserializeBatchJobScheduleConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobSpecification"u8))
                 {
-                    jobSpecification = BatchJobSpecification.DeserializeBatchJobSpecification(prop.Value, options);
+                    jobSpecification = options.ShouldReadThroughProxy<BatchJobSpecification>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobSpecification>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobSpecification.DeserializeBatchJobSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))
@@ -189,7 +196,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;

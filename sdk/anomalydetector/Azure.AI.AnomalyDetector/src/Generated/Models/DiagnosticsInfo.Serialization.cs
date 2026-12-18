@@ -141,7 +141,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         continue;
                     }
-                    modelState = ModelState.DeserializeModelState(prop.Value, options);
+                    modelState = options.ShouldReadThroughProxy<ModelState>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<ModelState>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : ModelState.DeserializeModelState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("variableStates"u8))
@@ -153,7 +153,8 @@ namespace Azure.AI.AnomalyDetector
                     List<VariableState> array = new List<VariableState>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VariableState.DeserializeVariableState(item, options));
+                        VariableState variableState = options.ShouldReadThroughProxy<VariableState>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<VariableState>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : VariableState.DeserializeVariableState(item, options);
+                        array.Add(variableState);
                     }
                     variableStates = array;
                     continue;

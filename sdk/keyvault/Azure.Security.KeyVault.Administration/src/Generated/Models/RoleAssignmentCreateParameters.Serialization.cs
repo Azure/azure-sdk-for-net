@@ -71,6 +71,13 @@ namespace Azure.Security.KeyVault.Administration.Models
             return RequestContent.Create(roleAssignmentCreateParameters, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RoleAssignmentCreateParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -139,7 +146,7 @@ namespace Azure.Security.KeyVault.Administration.Models
             {
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = RoleAssignmentProperties.DeserializeRoleAssignmentProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<RoleAssignmentProperties>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<RoleAssignmentProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : RoleAssignmentProperties.DeserializeRoleAssignmentProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAtlasClassificationDef(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasClassificationDef"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasClassificationDef FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasClassificationDef>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasClassificationDef>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasClassificationDef(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AtlasClassificationDef>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -309,7 +321,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    dateFormatter = AtlasDateFormat.DeserializeAtlasDateFormat(prop.Value, options);
+                    dateFormatter = options.ShouldReadThroughProxy<AtlasDateFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasDateFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasDateFormat.DeserializeAtlasDateFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -395,7 +407,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasAttributeDef> array = new List<AtlasAttributeDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasAttributeDef.DeserializeAtlasAttributeDef(item, options));
+                        AtlasAttributeDef atlasAttributeDef = options.ShouldReadThroughProxy<AtlasAttributeDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasAttributeDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasAttributeDef.DeserializeAtlasAttributeDef(item, options);
+                        array.Add(atlasAttributeDef);
                     }
                     attributeDefs = array;
                     continue;

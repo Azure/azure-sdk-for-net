@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Communication.Messages
     public partial class ConversationThreadClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Authorization";
         private const string AuthorizationApiKeyPrefix = "Bearer";
         private static readonly string[] AuthorizationScopes = new string[] { "https://communication.azure.com/.default" };
@@ -51,6 +53,7 @@ namespace Azure.Communication.Messages
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -157,8 +160,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AddParticipants(conversationId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AddParticipantsResult)result, result);
+            Response result = AddParticipants(conversationId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AddParticipantsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Adds participants to a specific conversation. </summary>
@@ -173,8 +176,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AddParticipantsAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AddParticipantsResult)result, result);
+            Response result = await AddParticipantsAsync(conversationId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AddParticipantsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -257,8 +260,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = RemoveParticipants(conversationId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((RemoveParticipantsResult)result, result);
+            Response result = RemoveParticipants(conversationId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RemoveParticipantsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> remove a participant from a conversation. </summary>
@@ -273,8 +276,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await RemoveParticipantsAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RemoveParticipantsResult)result, result);
+            Response result = await RemoveParticipantsAsync(conversationId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RemoveParticipantsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -299,7 +302,8 @@ namespace Azure.Communication.Messages
                 participantId,
                 channelId,
                 context,
-                "ConversationThreadClient.GetConversations");
+                "ConversationThreadClient.GetConversations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -324,7 +328,8 @@ namespace Azure.Communication.Messages
                 participantId,
                 channelId,
                 context,
-                "ConversationThreadClient.GetConversations");
+                "ConversationThreadClient.GetConversations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves list of conversations. </summary>
@@ -341,7 +346,8 @@ namespace Azure.Communication.Messages
                 participantId,
                 channelId,
                 cancellationToken.ToRequestContext(),
-                "ConversationThreadClient.GetConversations");
+                "ConversationThreadClient.GetConversations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves list of conversations. </summary>
@@ -358,7 +364,8 @@ namespace Azure.Communication.Messages
                 participantId,
                 channelId,
                 cancellationToken.ToRequestContext(),
-                "ConversationThreadClient.GetConversations");
+                "ConversationThreadClient.GetConversations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -387,7 +394,8 @@ namespace Azure.Communication.Messages
                 maxPageSize,
                 participantId,
                 context,
-                "ConversationThreadClient.GetMessages");
+                "ConversationThreadClient.GetMessages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -416,7 +424,8 @@ namespace Azure.Communication.Messages
                 maxPageSize,
                 participantId,
                 context,
-                "ConversationThreadClient.GetMessages");
+                "ConversationThreadClient.GetMessages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves list of conversation messages. </summary>
@@ -437,7 +446,8 @@ namespace Azure.Communication.Messages
                 maxPageSize,
                 participantId,
                 cancellationToken.ToRequestContext(),
-                "ConversationThreadClient.GetMessages");
+                "ConversationThreadClient.GetMessages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves list of conversation messages. </summary>
@@ -458,7 +468,8 @@ namespace Azure.Communication.Messages
                 maxPageSize,
                 participantId,
                 cancellationToken.ToRequestContext(),
-                "ConversationThreadClient.GetMessages");
+                "ConversationThreadClient.GetMessages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -541,8 +552,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = SendMessage(conversationId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((SendConversationMessageResult)result, result);
+            Response result = SendMessage(conversationId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SendConversationMessageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Sends a conversation message from Business to User. </summary>
@@ -557,8 +568,8 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await SendMessageAsync(conversationId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SendConversationMessageResult)result, result);
+            Response result = await SendMessageAsync(conversationId, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SendConversationMessageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -636,7 +647,7 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             Response result = AnalyzeConversation(conversationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((GetConversationThreadAnalysisResult)result, result);
+            return Response.FromValue(GetConversationThreadAnalysisResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get AI Analysis of a conversation. </summary>
@@ -650,7 +661,7 @@ namespace Azure.Communication.Messages
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
             Response result = await AnalyzeConversationAsync(conversationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GetConversationThreadAnalysisResult)result, result);
+            return Response.FromValue(GetConversationThreadAnalysisResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

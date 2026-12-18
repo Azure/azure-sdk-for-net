@@ -141,7 +141,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedClass> array = new List<TextAuthoringExportedClass>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedClass.DeserializeTextAuthoringExportedClass(item, options));
+                        TextAuthoringExportedClass textAuthoringExportedClass = options.ShouldReadThroughProxy<TextAuthoringExportedClass>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedClass>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedClass.DeserializeTextAuthoringExportedClass(item, options);
+                        array.Add(textAuthoringExportedClass);
                     }
                     classes = array;
                     continue;
@@ -155,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedCustomMultiLabelClassificationDocument> array = new List<ExportedCustomMultiLabelClassificationDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedCustomMultiLabelClassificationDocument.DeserializeExportedCustomMultiLabelClassificationDocument(item, options));
+                        ExportedCustomMultiLabelClassificationDocument exportedCustomMultiLabelClassificationDocument = options.ShouldReadThroughProxy<ExportedCustomMultiLabelClassificationDocument>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedCustomMultiLabelClassificationDocument>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedCustomMultiLabelClassificationDocument.DeserializeExportedCustomMultiLabelClassificationDocument(item, options);
+                        array.Add(exportedCustomMultiLabelClassificationDocument);
                     }
                     documents = array;
                     continue;

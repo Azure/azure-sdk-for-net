@@ -136,7 +136,8 @@ namespace Azure.AI.Language.Conversations.Models
                     Dictionary<string, TargetIntentResult> dictionary = new Dictionary<string, TargetIntentResult>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TargetIntentResult.DeserializeTargetIntentResult(prop0.Value, options));
+                        TargetIntentResult targetIntentResult = options.ShouldReadThroughProxy<TargetIntentResult>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<TargetIntentResult>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : TargetIntentResult.DeserializeTargetIntentResult(prop0.Value, options);
+                        dictionary.Add(prop0.Name, targetIntentResult);
                     }
                     intents = dictionary;
                     continue;

@@ -23,6 +23,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetUpdatesCollectionResult : Pageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _search;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -34,9 +35,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUpdatesCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _search = search;
                 _filter = filter;
                 _context = context;
@@ -95,6 +98,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetUpdatesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _search;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -106,9 +110,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesAsyncCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUpdatesAsyncCollectionResult(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _search = search;
                 _filter = filter;
                 _context = context;
@@ -184,6 +190,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetUpdatesCollectionResultOfT : Pageable<UpdateContent>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _search;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -195,9 +202,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUpdatesCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _search = search;
                 _filter = filter;
                 _context = context;
@@ -218,7 +227,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    UpdateList result = (UpdateList)response;
+                    UpdateList result = UpdateList.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<UpdateContent>.FromValues((IReadOnlyList<UpdateContent>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -251,6 +260,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetUpdatesAsyncCollectionResultOfT : AsyncPageable<UpdateContent>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _search;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -262,9 +272,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetUpdatesAsyncCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetUpdatesAsyncCollectionResultOfT(SoftwareUpdate client, string search, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _search = search;
                 _filter = filter;
                 _context = context;
@@ -293,7 +305,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    UpdateList result = (UpdateList)response;
+                    UpdateList result = UpdateList.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<UpdateContent>.FromValues((IReadOnlyList<UpdateContent>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -335,6 +347,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetProvidersCollectionResult : Pageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -342,9 +355,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProvidersCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -402,6 +417,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetProvidersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -409,9 +425,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersAsyncCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProvidersAsyncCollectionResult(SoftwareUpdate client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -486,6 +504,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetProvidersCollectionResultOfT : Pageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -493,9 +512,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProvidersCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -514,7 +535,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -548,6 +569,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetProvidersAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -555,9 +577,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="client"> The SoftwareUpdate client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetProvidersAsyncCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetProvidersAsyncCollectionResultOfT(SoftwareUpdate client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -584,7 +608,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -627,6 +651,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetNamesCollectionResult : Pageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -636,9 +661,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNamesCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -697,6 +724,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetNamesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -706,9 +734,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesAsyncCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNamesAsyncCollectionResult(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -784,6 +814,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetNamesCollectionResultOfT : Pageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -793,9 +824,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNamesCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -815,7 +848,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -849,6 +882,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetNamesAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -858,9 +892,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="provider"> Update provider. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNamesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNamesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -888,7 +924,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -931,6 +967,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetVersionsCollectionResult : Pageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _filter;
@@ -944,9 +981,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _filter = filter;
@@ -1007,6 +1046,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetVersionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _filter;
@@ -1020,9 +1060,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _filter = filter;
@@ -1100,6 +1142,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetVersionsCollectionResultOfT : Pageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _filter;
@@ -1113,9 +1156,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _filter = filter;
@@ -1137,7 +1182,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1171,6 +1216,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetVersionsAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _filter;
@@ -1184,9 +1230,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="filter"> Optional to filter updates by isDeployable property. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVersionsAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _filter = filter;
@@ -1216,7 +1264,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1259,6 +1307,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetFilesCollectionResult : Pageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _version;
@@ -1272,9 +1321,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetFilesCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _version = version;
@@ -1335,6 +1386,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetFilesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _version;
@@ -1348,9 +1400,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetFilesAsyncCollectionResult(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _version = version;
@@ -1428,6 +1482,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetFilesCollectionResultOfT : Pageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _version;
@@ -1441,9 +1496,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetFilesCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _version = version;
@@ -1465,7 +1522,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1499,6 +1556,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetFilesAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _provider;
             private readonly string _name;
             private readonly string _version;
@@ -1512,9 +1570,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// <param name="version"> Update version. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetFilesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetFilesAsyncCollectionResultOfT(SoftwareUpdate client, string provider, string name, string version, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _provider = provider;
                 _name = name;
                 _version = version;
@@ -1544,7 +1604,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    StringsList result = (StringsList)response;
+                    StringsList result = StringsList.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -1587,6 +1647,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetOperationStatusesCollectionResult : Pageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -1605,9 +1666,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationStatusesCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -1666,6 +1729,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetOperationStatusesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -1684,9 +1748,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesAsyncCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationStatusesAsyncCollectionResult(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -1762,6 +1828,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetOperationStatusesCollectionResultOfT : Pageable<UpdateOperation>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -1780,9 +1847,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationStatusesCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -1803,7 +1872,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    UpdateOperationsList result = (UpdateOperationsList)response;
+                    UpdateOperationsList result = UpdateOperationsList.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<UpdateOperation>.FromValues((IReadOnlyList<UpdateOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1836,6 +1905,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         internal partial class GetOperationStatusesAsyncCollectionResultOfT : AsyncPageable<UpdateOperation>
         {
             private readonly SoftwareUpdate _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _maxPageSize;
             private readonly RequestContext _context;
@@ -1854,9 +1924,11 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesAsyncCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationStatusesAsyncCollectionResultOfT(SoftwareUpdate client, string filter, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _maxPageSize = maxPageSize;
                 _context = context;
@@ -1885,7 +1957,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         yield break;
                     }
-                    UpdateOperationsList result = (UpdateOperationsList)response;
+                    UpdateOperationsList result = UpdateOperationsList.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<UpdateOperation>.FromValues((IReadOnlyList<UpdateOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

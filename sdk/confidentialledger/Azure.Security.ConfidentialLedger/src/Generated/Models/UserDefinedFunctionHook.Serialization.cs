@@ -144,7 +144,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    properties = UserDefinedFunctionExecutionProperties.DeserializeUserDefinedFunctionExecutionProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<UserDefinedFunctionExecutionProperties>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<UserDefinedFunctionExecutionProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : UserDefinedFunctionExecutionProperties.DeserializeUserDefinedFunctionExecutionProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -178,7 +178,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -210,7 +210,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    model = KnowledgeBaseActivityRecordModel.DeserializeKnowledgeBaseActivityRecordModel(prop.Value, options);
+                    model = options.ShouldReadThroughProxy<KnowledgeBaseActivityRecordModel>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseActivityRecordModel>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseActivityRecordModel.DeserializeKnowledgeBaseActivityRecordModel(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

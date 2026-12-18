@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeviceClassSubgroupUpdatableDevicesList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceClassSubgroupUpdatableDevicesList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeviceClassSubgroupUpdatableDevicesList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeviceClassSubgroupUpdatableDevicesList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeviceClassSubgroupUpdatableDevicesList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeviceClassSubgroupUpdatableDevicesList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeviceClassSubgroupUpdatableDevicesList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<DeviceClassSubgroupUpdatableDevices> array = new List<DeviceClassSubgroupUpdatableDevices>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeviceClassSubgroupUpdatableDevices.DeserializeDeviceClassSubgroupUpdatableDevices(item, options));
+                        DeviceClassSubgroupUpdatableDevices deviceClassSubgroupUpdatableDevices = options.ShouldReadThroughProxy<DeviceClassSubgroupUpdatableDevices>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<DeviceClassSubgroupUpdatableDevices>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeviceClassSubgroupUpdatableDevices.DeserializeDeviceClassSubgroupUpdatableDevices(item, options);
+                        array.Add(deviceClassSubgroupUpdatableDevices);
                     }
                     value = array;
                     continue;

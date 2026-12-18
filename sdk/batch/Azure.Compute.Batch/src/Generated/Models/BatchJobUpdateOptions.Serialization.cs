@@ -204,7 +204,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    constraints = BatchJobConstraints.DeserializeBatchJobConstraints(prop.Value, options);
+                    constraints = options.ShouldReadThroughProxy<BatchJobConstraints>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobConstraints>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobConstraints.DeserializeBatchJobConstraints(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("poolInfo"u8))
@@ -213,7 +213,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    poolInfo = BatchPoolInfo.DeserializeBatchPoolInfo(prop.Value, options);
+                    poolInfo = options.ShouldReadThroughProxy<BatchPoolInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolInfo.DeserializeBatchPoolInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("onAllTasksComplete"u8))
@@ -234,7 +234,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;
@@ -245,7 +246,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    networkConfiguration = BatchJobNetworkConfiguration.DeserializeBatchJobNetworkConfiguration(prop.Value, options);
+                    networkConfiguration = options.ShouldReadThroughProxy<BatchJobNetworkConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobNetworkConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobNetworkConfiguration.DeserializeBatchJobNetworkConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

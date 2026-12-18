@@ -63,6 +63,18 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             return DeserializeAnswersFromTextResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnswersFromTextResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnswersFromTextResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnswersFromTextResult>(AzureAILanguageQuestionAnsweringInferenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnswersFromTextResult>(response.Content, options, AzureAILanguageQuestionAnsweringInferenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnswersFromTextResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnswersFromTextResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     List<TextAnswer> array = new List<TextAnswer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAnswer.DeserializeTextAnswer(item, options));
+                        TextAnswer textAnswer = options.ShouldReadThroughProxy<TextAnswer>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<TextAnswer>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : TextAnswer.DeserializeTextAnswer(item, options);
+                        array.Add(textAnswer);
                     }
                     answers = array;
                     continue;

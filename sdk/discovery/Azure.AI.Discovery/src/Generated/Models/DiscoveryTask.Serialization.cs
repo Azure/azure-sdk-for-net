@@ -67,11 +67,30 @@ namespace Azure.AI.Discovery
             return RequestContent.Create(discoveryTask, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryTask"/> from. </param>
         public static explicit operator DiscoveryTask(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeDiscoveryTask(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryTask"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryTask FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DiscoveryTask>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryTask>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDiscoveryTask(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -411,7 +430,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    assignedTo = TaskAssignee.DeserializeTaskAssignee(prop.Value, options);
+                    assignedTo = options.ShouldReadThroughProxy<TaskAssignee>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<TaskAssignee>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : TaskAssignee.DeserializeTaskAssignee(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("comments"u8))
@@ -423,7 +442,8 @@ namespace Azure.AI.Discovery
                     List<TaskComment> array = new List<TaskComment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TaskComment.DeserializeTaskComment(item, options));
+                        TaskComment taskComment = options.ShouldReadThroughProxy<TaskComment>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<TaskComment>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : TaskComment.DeserializeTaskComment(item, options);
+                        array.Add(taskComment);
                     }
                     comments = array;
                     continue;
@@ -492,7 +512,8 @@ namespace Azure.AI.Discovery
                     List<ExecutionHistoryEntry> array = new List<ExecutionHistoryEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExecutionHistoryEntry.DeserializeExecutionHistoryEntry(item, options));
+                        ExecutionHistoryEntry executionHistoryEntry = options.ShouldReadThroughProxy<ExecutionHistoryEntry>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<ExecutionHistoryEntry>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : ExecutionHistoryEntry.DeserializeExecutionHistoryEntry(item, options);
+                        array.Add(executionHistoryEntry);
                     }
                     executionHistory = array;
                     continue;
@@ -508,7 +529,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    taskResult = TaskResult.DeserializeTaskResult(prop.Value, options);
+                    taskResult = options.ShouldReadThroughProxy<TaskResult>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<TaskResult>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : TaskResult.DeserializeTaskResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageAssetIds"u8))

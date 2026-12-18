@@ -183,7 +183,8 @@ namespace Azure.Compute.Batch
                     List<ContainerRegistryReference> array = new List<ContainerRegistryReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContainerRegistryReference.DeserializeContainerRegistryReference(item, options));
+                        ContainerRegistryReference containerRegistryReference = options.ShouldReadThroughProxy<ContainerRegistryReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ContainerRegistryReference>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ContainerRegistryReference.DeserializeContainerRegistryReference(item, options);
+                        array.Add(containerRegistryReference);
                     }
                     containerRegistries = array;
                     continue;

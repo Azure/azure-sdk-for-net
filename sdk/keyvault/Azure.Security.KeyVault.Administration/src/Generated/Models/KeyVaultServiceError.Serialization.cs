@@ -162,7 +162,7 @@ namespace Azure.Security.KeyVault.Administration.Models
                         innerError = null;
                         continue;
                     }
-                    innerError = DeserializeKeyVaultServiceError(prop.Value, options);
+                    innerError = options.ShouldReadThroughProxy<KeyVaultServiceError>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<KeyVaultServiceError>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : DeserializeKeyVaultServiceError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

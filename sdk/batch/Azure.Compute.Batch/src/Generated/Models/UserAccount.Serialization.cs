@@ -175,7 +175,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    linuxUserConfiguration = LinuxUserConfiguration.DeserializeLinuxUserConfiguration(prop.Value, options);
+                    linuxUserConfiguration = options.ShouldReadThroughProxy<LinuxUserConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<LinuxUserConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : LinuxUserConfiguration.DeserializeLinuxUserConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("windowsUserConfiguration"u8))
@@ -184,7 +184,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    windowsUserConfiguration = WindowsUserConfiguration.DeserializeWindowsUserConfiguration(prop.Value, options);
+                    windowsUserConfiguration = options.ShouldReadThroughProxy<WindowsUserConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<WindowsUserConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : WindowsUserConfiguration.DeserializeWindowsUserConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

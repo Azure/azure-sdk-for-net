@@ -136,7 +136,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("connectionInfo"u8))
                 {
-                    connectionInfo = ManagedIdentityConnection.DeserializeManagedIdentityConnection(prop.Value, options);
+                    connectionInfo = options.ShouldReadThroughProxy<ManagedIdentityConnection>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<ManagedIdentityConnection>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : ManagedIdentityConnection.DeserializeManagedIdentityConnection(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

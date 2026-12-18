@@ -68,6 +68,18 @@ namespace Azure.AI.AnomalyDetector
             return DeserializeAnomalyDetectionModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnomalyDetectionModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnomalyDetectionModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnomalyDetectionModel>(AzureAIAnomalyDetectorContext.Default))
+            {
+                return ModelReaderWriter.Read<AnomalyDetectionModel>(response.Content, options, AzureAIAnomalyDetectorContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnomalyDetectionModel(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnomalyDetectionModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -167,7 +179,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         continue;
                     }
-                    modelInfo = ModelInfo.DeserializeModelInfo(prop.Value, options);
+                    modelInfo = options.ShouldReadThroughProxy<ModelInfo>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<ModelInfo>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : ModelInfo.DeserializeModelInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

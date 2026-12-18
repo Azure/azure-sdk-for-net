@@ -148,7 +148,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeBaseMessageContent> array = new List<KnowledgeBaseMessageContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseMessageContent.DeserializeKnowledgeBaseMessageContent(item, options));
+                        KnowledgeBaseMessageContent knowledgeBaseMessageContent = options.ShouldReadThroughProxy<KnowledgeBaseMessageContent>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseMessageContent>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseMessageContent.DeserializeKnowledgeBaseMessageContent(item, options);
+                        array.Add(knowledgeBaseMessageContent);
                     }
                     content = array;
                     continue;

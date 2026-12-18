@@ -259,7 +259,8 @@ namespace Azure.AI.Translation.Text
                     List<ReferenceTextPair> array = new List<ReferenceTextPair>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReferenceTextPair.DeserializeReferenceTextPair(item, options));
+                        ReferenceTextPair referenceTextPair = options.ShouldReadThroughProxy<ReferenceTextPair>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<ReferenceTextPair>(item.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : ReferenceTextPair.DeserializeReferenceTextPair(item, options);
+                        array.Add(referenceTextPair);
                     }
                     referenceTextPairs = array;
                     continue;

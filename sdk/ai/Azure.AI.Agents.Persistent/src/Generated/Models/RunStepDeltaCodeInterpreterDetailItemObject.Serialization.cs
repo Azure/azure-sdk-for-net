@@ -149,7 +149,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RunStepDeltaCodeInterpreterOutput> array = new List<RunStepDeltaCodeInterpreterOutput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepDeltaCodeInterpreterOutput.DeserializeRunStepDeltaCodeInterpreterOutput(item, options));
+                        RunStepDeltaCodeInterpreterOutput runStepDeltaCodeInterpreterOutput = options.ShouldReadThroughProxy<RunStepDeltaCodeInterpreterOutput>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaCodeInterpreterOutput>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaCodeInterpreterOutput.DeserializeRunStepDeltaCodeInterpreterOutput(item, options);
+                        array.Add(runStepDeltaCodeInterpreterOutput);
                     }
                     outputs = array;
                     continue;

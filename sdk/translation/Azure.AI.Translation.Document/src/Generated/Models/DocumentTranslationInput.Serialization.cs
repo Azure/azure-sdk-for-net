@@ -142,7 +142,7 @@ namespace Azure.AI.Translation.Document
             {
                 if (prop.NameEquals("source"u8))
                 {
-                    source = TranslationSource.DeserializeTranslationSource(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<TranslationSource>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<TranslationSource>(prop.Value.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : TranslationSource.DeserializeTranslationSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("targets"u8))
@@ -150,7 +150,8 @@ namespace Azure.AI.Translation.Document
                     List<TranslationTarget> array = new List<TranslationTarget>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslationTarget.DeserializeTranslationTarget(item, options));
+                        TranslationTarget translationTarget = options.ShouldReadThroughProxy<TranslationTarget>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<TranslationTarget>(item.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : TranslationTarget.DeserializeTranslationTarget(item, options);
+                        array.Add(translationTarget);
                     }
                     targets = array;
                     continue;

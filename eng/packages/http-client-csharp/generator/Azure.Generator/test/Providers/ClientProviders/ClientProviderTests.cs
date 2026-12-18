@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Core;
 using Azure.Generator.Tests.Common;
 using Azure.Generator.Tests.TestHelpers;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
@@ -186,6 +187,22 @@ namespace Azure.Generator.Tests.Providers.ClientProviders
             client.Update(methods: methods, constructors: [], properties: [], fields: [], nestedTypes: []);
             var file = new TypeProviderWriter(client).Write();
             Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
+        }
+
+        [Test]
+        public void ConstructorCreatesModelReaderWriterOptionsFromAzureClientOptions()
+        {
+            var clientProvider = new ClientProvider(_testClient);
+
+            // The field initializer keeps the shared wire options for the mocking constructor and custom constructors, and the
+            // constructor that builds the pipeline creates the options from the proxies added to the client options.
+            var file = new TypeProviderWriter(clientProvider).Write();
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
+
+            // ToWireOptions extends Azure.Core's ClientOptions, which provides TryCreateModelReaderWriterOptions.
+            var toWireOptions = new ModelSerializationExtensionsDefinition().Methods
+                .Single(m => m.Signature.Name == "ToWireOptions");
+            Assert.AreEqual(typeof(ClientOptions), toWireOptions.Signature.Parameters.Single().Type.FrameworkType);
         }
 
         private static (InputClient Client, InputModelType Item, InputModelType Page, InputPagingServiceMethod Method)

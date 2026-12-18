@@ -186,7 +186,8 @@ namespace Azure.AI.VoiceLive
                     List<LogProbProperties> array = new List<LogProbProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogProbProperties.DeserializeLogProbProperties(item, options));
+                        LogProbProperties logProbProperties = options.ShouldReadThroughProxy<LogProbProperties>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<LogProbProperties>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : LogProbProperties.DeserializeLogProbProperties(item, options);
+                        array.Add(logProbProperties);
                     }
                     logProbs = array;
                     continue;
@@ -200,7 +201,8 @@ namespace Azure.AI.VoiceLive
                     List<TranscriptionPhrase> array = new List<TranscriptionPhrase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranscriptionPhrase.DeserializeTranscriptionPhrase(item, options));
+                        TranscriptionPhrase transcriptionPhrase = options.ShouldReadThroughProxy<TranscriptionPhrase>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<TranscriptionPhrase>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : TranscriptionPhrase.DeserializeTranscriptionPhrase(item, options);
+                        array.Add(transcriptionPhrase);
                     }
                     phrases = array;
                     continue;

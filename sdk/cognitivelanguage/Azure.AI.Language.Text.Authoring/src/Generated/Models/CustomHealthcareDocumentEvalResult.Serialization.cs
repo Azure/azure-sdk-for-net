@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("customHealthcareResult"u8))
                 {
-                    customHealthcareResult = DocumentHealthcareEvalResult.DeserializeDocumentHealthcareEvalResult(prop.Value, options);
+                    customHealthcareResult = options.ShouldReadThroughProxy<DocumentHealthcareEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentHealthcareEvalResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentHealthcareEvalResult.DeserializeDocumentHealthcareEvalResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

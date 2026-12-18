@@ -69,6 +69,18 @@ namespace Azure.AI.Language.Conversations.Models
             return DeserializeAnalyzeConversationOperationState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeConversationOperationState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeConversationOperationState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeConversationOperationState>(AzureAILanguageConversationsContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeConversationOperationState>(response.Content, options, AzureAILanguageConversationsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeConversationOperationState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeConversationOperationState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -228,7 +240,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationError> array = new List<ConversationError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationError.DeserializeConversationError(item, options));
+                        ConversationError conversationError = options.ShouldReadThroughProxy<ConversationError>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationError>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationError.DeserializeConversationError(item, options);
+                        array.Add(conversationError);
                     }
                     errors = array;
                     continue;
@@ -240,7 +253,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("tasks"u8))
                 {
-                    actions = ConversationActions.DeserializeConversationActions(prop.Value, options);
+                    actions = options.ShouldReadThroughProxy<ConversationActions>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationActions>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationActions.DeserializeConversationActions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("statistics"u8))
@@ -249,7 +262,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    statistics = ConversationRequestStatistics.DeserializeConversationRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<ConversationRequestStatistics>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationRequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationRequestStatistics.DeserializeConversationRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

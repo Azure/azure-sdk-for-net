@@ -129,7 +129,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         rescoringOptions = null;
                         continue;
                     }
-                    rescoringOptions = RescoringOptions.DeserializeRescoringOptions(prop.Value, options);
+                    rescoringOptions = options.ShouldReadThroughProxy<RescoringOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<RescoringOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : RescoringOptions.DeserializeRescoringOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("truncationDimension"u8))

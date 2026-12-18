@@ -151,7 +151,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    imds = HostEndpointSettings.DeserializeHostEndpointSettings(prop.Value, options);
+                    imds = options.ShouldReadThroughProxy<HostEndpointSettings>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<HostEndpointSettings>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : HostEndpointSettings.DeserializeHostEndpointSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("wireServer"u8))
@@ -160,7 +160,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    wireServer = HostEndpointSettings.DeserializeHostEndpointSettings(prop.Value, options);
+                    wireServer = options.ShouldReadThroughProxy<HostEndpointSettings>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<HostEndpointSettings>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : HostEndpointSettings.DeserializeHostEndpointSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

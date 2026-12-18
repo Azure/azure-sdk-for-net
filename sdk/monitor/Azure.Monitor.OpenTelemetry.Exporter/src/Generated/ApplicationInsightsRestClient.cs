@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
     internal partial class ApplicationInsightsRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://monitor.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -59,6 +61,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -144,9 +147,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<TrackResult> Track(IEnumerable<TelemetryItem> body, CancellationToken cancellationToken = default)
         {
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = Track(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((TrackResult)result, result);
+            return Response.FromValue(TrackResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -158,9 +161,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<TrackResult>> TrackAsync(IEnumerable<TelemetryItem> body, CancellationToken cancellationToken = default)
         {
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = await TrackAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TrackResult)result, result);
+            return Response.FromValue(TrackResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

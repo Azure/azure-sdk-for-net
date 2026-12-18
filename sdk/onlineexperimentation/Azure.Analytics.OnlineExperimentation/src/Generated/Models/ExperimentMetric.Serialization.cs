@@ -67,11 +67,30 @@ namespace Azure.Analytics.OnlineExperimentation
             return RequestContent.Create(experimentMetric, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExperimentMetric"/> from. </param>
         public static explicit operator ExperimentMetric(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeExperimentMetric(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ExperimentMetric"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ExperimentMetric FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ExperimentMetric>(AzureAnalyticsOnlineExperimentationContext.Default))
+            {
+                return ModelReaderWriter.Read<ExperimentMetric>(response.Content, options, AzureAnalyticsOnlineExperimentationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeExperimentMetric(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -227,7 +246,7 @@ namespace Azure.Analytics.OnlineExperimentation
                 }
                 if (prop.NameEquals("definition"u8))
                 {
-                    definition = ExperimentMetricDefinition.DeserializeExperimentMetricDefinition(prop.Value, options);
+                    definition = options.ShouldReadThroughProxy<ExperimentMetricDefinition>(AzureAnalyticsOnlineExperimentationContext.Default) ? ModelReaderWriter.Read<ExperimentMetricDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsOnlineExperimentationContext.Default) : ExperimentMetricDefinition.DeserializeExperimentMetricDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("eTag"u8))

@@ -131,7 +131,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    osDisk = OSDisk.DeserializeOSDisk(prop.Value, options);
+                    osDisk = options.ShouldReadThroughProxy<OSDisk>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<OSDisk>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : OSDisk.DeserializeOSDisk(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

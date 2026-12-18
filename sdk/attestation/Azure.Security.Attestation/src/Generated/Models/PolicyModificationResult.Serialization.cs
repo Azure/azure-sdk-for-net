@@ -166,7 +166,7 @@ namespace Azure.Security.Attestation
                     {
                         continue;
                     }
-                    basePolicySigner = JsonWebKey.DeserializeJsonWebKey(prop.Value, options);
+                    basePolicySigner = options.ShouldReadThroughProxy<JsonWebKey>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<JsonWebKey>(prop.Value.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : JsonWebKey.DeserializeJsonWebKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("x-ms-policy"u8))

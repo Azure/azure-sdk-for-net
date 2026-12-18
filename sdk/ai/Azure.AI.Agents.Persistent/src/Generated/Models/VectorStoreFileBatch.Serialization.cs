@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeVectorStoreFileBatch(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="VectorStoreFileBatch"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static VectorStoreFileBatch FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<VectorStoreFileBatch>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<VectorStoreFileBatch>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeVectorStoreFileBatch(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<VectorStoreFileBatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -176,7 +188,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("file_counts"u8))
                 {
-                    fileCounts = VectorStoreFileCount.DeserializeVectorStoreFileCount(prop.Value, options);
+                    fileCounts = options.ShouldReadThroughProxy<VectorStoreFileCount>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreFileCount>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreFileCount.DeserializeVectorStoreFileCount(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

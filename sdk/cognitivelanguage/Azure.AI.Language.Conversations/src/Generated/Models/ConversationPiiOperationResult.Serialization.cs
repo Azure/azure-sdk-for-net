@@ -139,7 +139,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("results"u8))
                 {
-                    results = ConversationPiiResults.DeserializeConversationPiiResults(prop.Value, options);
+                    results = options.ShouldReadThroughProxy<ConversationPiiResults>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationPiiResults>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationPiiResults.DeserializeConversationPiiResults(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

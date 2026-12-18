@@ -150,7 +150,8 @@ namespace Azure.AI.Vision.ImageAnalysis
                     List<ImagePoint> array = new List<ImagePoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImagePoint.DeserializeImagePoint(item, options));
+                        ImagePoint imagePoint = options.ShouldReadThroughProxy<ImagePoint>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<ImagePoint>(item.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : ImagePoint.DeserializeImagePoint(item, options);
+                        array.Add(imagePoint);
                     }
                     boundingPolygon = array;
                     continue;

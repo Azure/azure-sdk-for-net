@@ -140,7 +140,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    callingOptions = LuisCallingConfig.DeserializeLuisCallingConfig(prop.Value, options);
+                    callingOptions = options.ShouldReadThroughProxy<LuisCallingConfig>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<LuisCallingConfig>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : LuisCallingConfig.DeserializeLuisCallingConfig(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

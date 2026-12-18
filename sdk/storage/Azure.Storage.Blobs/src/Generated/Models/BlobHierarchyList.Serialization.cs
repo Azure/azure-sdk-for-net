@@ -140,7 +140,8 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Blob")
                 {
-                    blobItems.Add(BlobItemInternal.DeserializeBlobItemInternal(child, options));
+                    BlobItemInternal blobItemInternal = options.ShouldReadThroughProxy<BlobItemInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobItemInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobItemInternal.DeserializeBlobItemInternal(child, options);
+                    blobItems.Add(blobItemInternal);
                     continue;
                 }
                 if (localName == "BlobPrefix")
@@ -149,7 +150,8 @@ namespace Azure.Storage.Blobs.Models
                     {
                         blobPrefixes = new List<BlobPrefix>();
                     }
-                    blobPrefixes.Add(BlobPrefix.DeserializeBlobPrefix(child, options));
+                    BlobPrefix blobPrefix = options.ShouldReadThroughProxy<BlobPrefix>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobPrefix>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobPrefix.DeserializeBlobPrefix(child, options);
+                    blobPrefixes.Add(blobPrefix);
                     continue;
                 }
             }

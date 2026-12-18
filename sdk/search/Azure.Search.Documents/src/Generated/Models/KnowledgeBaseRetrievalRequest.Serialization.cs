@@ -67,6 +67,13 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             return RequestContent.Create(knowledgeBaseRetrievalRequest, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KnowledgeBaseRetrievalRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -220,7 +227,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeBaseMessage> array = new List<KnowledgeBaseMessage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseMessage.DeserializeKnowledgeBaseMessage(item, options));
+                        KnowledgeBaseMessage knowledgeBaseMessage = options.ShouldReadThroughProxy<KnowledgeBaseMessage>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseMessage>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseMessage.DeserializeKnowledgeBaseMessage(item, options);
+                        array.Add(knowledgeBaseMessage);
                     }
                     messages = array;
                     continue;
@@ -234,7 +242,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeRetrievalIntent> array = new List<KnowledgeRetrievalIntent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeRetrievalIntent.DeserializeKnowledgeRetrievalIntent(item, options));
+                        KnowledgeRetrievalIntent knowledgeRetrievalIntent = options.ShouldReadThroughProxy<KnowledgeRetrievalIntent>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalIntent>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalIntent.DeserializeKnowledgeRetrievalIntent(item, options);
+                        array.Add(knowledgeRetrievalIntent);
                     }
                     intents = array;
                     continue;
@@ -281,7 +290,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    retrievalReasoningEffort = KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
+                    retrievalReasoningEffort = options.ShouldReadThroughProxy<KnowledgeRetrievalReasoningEffort>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalReasoningEffort>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("includeActivity"u8))
@@ -311,7 +320,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeSourceParams> array = new List<KnowledgeSourceParams>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.KnowledgeSourceParams.DeserializeKnowledgeSourceParams(item, options));
+                        KnowledgeSourceParams knowledgeSourceParams0 = options.ShouldReadThroughProxy<KnowledgeSourceParams>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceParams>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : Models.KnowledgeSourceParams.DeserializeKnowledgeSourceParams(item, options);
+                        array.Add(knowledgeSourceParams0);
                     }
                     knowledgeSourceParams = array;
                     continue;

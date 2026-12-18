@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeRunStep(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RunStep"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RunStep FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RunStep>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<RunStep>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRunStep(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RunStep>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -280,7 +292,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("step_details"u8))
                 {
-                    stepDetails = RunStepDetails.DeserializeRunStepDetails(prop.Value, options);
+                    stepDetails = options.ShouldReadThroughProxy<RunStepDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDetails.DeserializeRunStepDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("last_error"u8))
@@ -290,7 +302,7 @@ namespace Azure.AI.Agents.Persistent
                         lastError = null;
                         continue;
                     }
-                    lastError = RunStepError.DeserializeRunStepError(prop.Value, options);
+                    lastError = options.ShouldReadThroughProxy<RunStepError>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepError>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepError.DeserializeRunStepError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("created_at"u8))
@@ -326,7 +338,7 @@ namespace Azure.AI.Agents.Persistent
                         usage = null;
                         continue;
                     }
-                    usage = RunStepCompletionUsage.DeserializeRunStepCompletionUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<RunStepCompletionUsage>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepCompletionUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepCompletionUsage.DeserializeRunStepCompletionUsage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

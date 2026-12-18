@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeMetricNamespaces(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MetricNamespaces"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static MetricNamespaces FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<MetricNamespaces>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<MetricNamespaces>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMetricNamespaces(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<MetricNamespaces>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.Developer.LoadTesting
                     List<MetricNamespace> array = new List<MetricNamespace>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricNamespace.DeserializeMetricNamespace(item, options));
+                        MetricNamespace metricNamespace = options.ShouldReadThroughProxy<MetricNamespace>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<MetricNamespace>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : MetricNamespace.DeserializeMetricNamespace(item, options);
+                        array.Add(metricNamespace);
                     }
                     value = array;
                     continue;

@@ -73,11 +73,30 @@ namespace Azure.Security.ConfidentialLedger.Models
             return RequestContent.Create(ledgerBundle, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerBundle"/> from. </param>
         public static explicit operator LedgerBundle(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeLedgerBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LedgerBundle"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LedgerBundle FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LedgerBundle>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<LedgerBundle>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLedgerBundle(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -156,7 +175,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             {
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = LedgerEndpointMetadata.DeserializeLedgerEndpointMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<LedgerEndpointMetadata>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<LedgerEndpointMetadata>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : LedgerEndpointMetadata.DeserializeLedgerEndpointMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modules"u8))
@@ -164,7 +183,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<ModuleDef> array = new List<ModuleDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ModuleDef.DeserializeModuleDef(item, options));
+                        ModuleDef moduleDef = options.ShouldReadThroughProxy<ModuleDef>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ModuleDef>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ModuleDef.DeserializeModuleDef(item, options);
+                        array.Add(moduleDef);
                     }
                     modules = array;
                     continue;

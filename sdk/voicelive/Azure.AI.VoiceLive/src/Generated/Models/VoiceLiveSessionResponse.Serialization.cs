@@ -344,7 +344,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    animation = AnimationOptions.DeserializeAnimationOptions(prop.Value, options);
+                    animation = options.ShouldReadThroughProxy<AnimationOptions>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<AnimationOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : AnimationOptions.DeserializeAnimationOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("voice"u8))
@@ -394,7 +394,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    inputAudioNoiseReduction = AudioNoiseReduction.DeserializeAudioNoiseReduction(prop.Value, options);
+                    inputAudioNoiseReduction = options.ShouldReadThroughProxy<AudioNoiseReduction>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<AudioNoiseReduction>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : AudioNoiseReduction.DeserializeAudioNoiseReduction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("input_audio_echo_cancellation"u8))
@@ -403,7 +403,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    inputAudioEchoCancellation = AudioEchoCancellation.DeserializeAudioEchoCancellation(prop.Value, options);
+                    inputAudioEchoCancellation = options.ShouldReadThroughProxy<AudioEchoCancellation>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<AudioEchoCancellation>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : AudioEchoCancellation.DeserializeAudioEchoCancellation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("avatar"u8))
@@ -412,7 +412,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    avatar = AvatarConfiguration.DeserializeAvatarConfiguration(prop.Value, options);
+                    avatar = options.ShouldReadThroughProxy<AvatarConfiguration>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<AvatarConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : AvatarConfiguration.DeserializeAvatarConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("input_audio_transcription"u8))
@@ -421,7 +421,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    inputAudioTranscription = AudioInputTranscriptionOptions.DeserializeAudioInputTranscriptionOptions(prop.Value, options);
+                    inputAudioTranscription = options.ShouldReadThroughProxy<AudioInputTranscriptionOptions>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<AudioInputTranscriptionOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : AudioInputTranscriptionOptions.DeserializeAudioInputTranscriptionOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_audio_timestamp_types"u8))
@@ -447,7 +447,8 @@ namespace Azure.AI.VoiceLive
                     List<VoiceLiveToolDefinition> array = new List<VoiceLiveToolDefinition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceLiveToolDefinition.DeserializeVoiceLiveToolDefinition(item, options));
+                        VoiceLiveToolDefinition voiceLiveToolDefinition = options.ShouldReadThroughProxy<VoiceLiveToolDefinition>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveToolDefinition>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveToolDefinition.DeserializeVoiceLiveToolDefinition(item, options);
+                        array.Add(voiceLiveToolDefinition);
                     }
                     tools = array;
                     continue;
@@ -547,7 +548,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    agent = RespondingAgentOptions.DeserializeRespondingAgentOptions(prop.Value, options);
+                    agent = options.ShouldReadThroughProxy<RespondingAgentOptions>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<RespondingAgentOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : RespondingAgentOptions.DeserializeRespondingAgentOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("id"u8))

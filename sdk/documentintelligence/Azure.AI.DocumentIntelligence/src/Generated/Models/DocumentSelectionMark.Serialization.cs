@@ -167,7 +167,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 if (prop.NameEquals("span"u8))
                 {
-                    span = DocumentSpan.DeserializeDocumentSpan(prop.Value, options);
+                    span = options.ShouldReadThroughProxy<DocumentSpan>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSpan>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSpan.DeserializeDocumentSpan(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("confidence"u8))

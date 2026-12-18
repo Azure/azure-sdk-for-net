@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return DeserializeUpdateContent(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateContent"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateContent FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateContent>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateContent>(response.Content, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateContent(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -212,7 +224,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 if (prop.NameEquals("updateId"u8))
                 {
-                    updateId = UpdateId.DeserializeUpdateId(prop.Value, options);
+                    updateId = options.ShouldReadThroughProxy<UpdateId>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateId>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : UpdateId.DeserializeUpdateId(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -249,7 +261,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<SoftwareUpdateCompatibility> array = new List<SoftwareUpdateCompatibility>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SoftwareUpdateCompatibility.DeserializeSoftwareUpdateCompatibility(item, options));
+                        SoftwareUpdateCompatibility softwareUpdateCompatibility = options.ShouldReadThroughProxy<SoftwareUpdateCompatibility>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<SoftwareUpdateCompatibility>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : SoftwareUpdateCompatibility.DeserializeSoftwareUpdateCompatibility(item, options);
+                        array.Add(softwareUpdateCompatibility);
                     }
                     compatibility = array;
                     continue;
@@ -260,7 +273,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         continue;
                     }
-                    instructions = SoftwareUpdateInstructions.DeserializeSoftwareUpdateInstructions(prop.Value, options);
+                    instructions = options.ShouldReadThroughProxy<SoftwareUpdateInstructions>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<SoftwareUpdateInstructions>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : SoftwareUpdateInstructions.DeserializeSoftwareUpdateInstructions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("referencedBy"u8))
@@ -272,7 +285,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<UpdateId> array = new List<UpdateId>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpdateId.DeserializeUpdateId(item, options));
+                        UpdateId updateId0 = options.ShouldReadThroughProxy<UpdateId>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateId>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : UpdateId.DeserializeUpdateId(item, options);
+                        array.Add(updateId0);
                     }
                     referencedBy = array;
                     continue;

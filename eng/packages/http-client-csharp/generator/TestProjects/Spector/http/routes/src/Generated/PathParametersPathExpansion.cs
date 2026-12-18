@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using Azure.Core.Pipeline;
 using Routes._PathParameters.PathExpansion.Explode;
 using Routes._PathParameters.PathExpansion.Standard;
@@ -16,7 +17,7 @@ namespace Routes._PathParameters.PathExpansion
     {
         protected PathParametersPathExpansion() => throw null;
 
-        internal PathParametersPathExpansion(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal PathParametersPathExpansion(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

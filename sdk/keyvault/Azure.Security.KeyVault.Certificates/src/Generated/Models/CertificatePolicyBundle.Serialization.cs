@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return DeserializeCertificatePolicyBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CertificatePolicyBundle"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CertificatePolicyBundle FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CertificatePolicyBundle>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<CertificatePolicyBundle>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCertificatePolicyBundle(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CertificatePolicyBundle>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -190,7 +202,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    keyProperties = KeyProperties.DeserializeKeyProperties(prop.Value, options);
+                    keyProperties = options.ShouldReadThroughProxy<KeyProperties>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<KeyProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : KeyProperties.DeserializeKeyProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("secret_props"u8))
@@ -199,7 +211,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    secretProperties = SecretProperties.DeserializeSecretProperties(prop.Value, options);
+                    secretProperties = options.ShouldReadThroughProxy<SecretProperties>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<SecretProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : SecretProperties.DeserializeSecretProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("x509_props"u8))
@@ -208,7 +220,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    x509CertificateProperties = X509CertificateProperties.DeserializeX509CertificateProperties(prop.Value, options);
+                    x509CertificateProperties = options.ShouldReadThroughProxy<X509CertificateProperties>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<X509CertificateProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : X509CertificateProperties.DeserializeX509CertificateProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("lifetime_actions"u8))
@@ -220,7 +232,8 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     List<LifetimeActionBundle> array = new List<LifetimeActionBundle>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LifetimeActionBundle.DeserializeLifetimeActionBundle(item, options));
+                        LifetimeActionBundle lifetimeActionBundle = options.ShouldReadThroughProxy<LifetimeActionBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<LifetimeActionBundle>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : LifetimeActionBundle.DeserializeLifetimeActionBundle(item, options);
+                        array.Add(lifetimeActionBundle);
                     }
                     lifetimeActions = array;
                     continue;
@@ -231,7 +244,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    issuerParameters = IssuerParametersBundle.DeserializeIssuerParametersBundle(prop.Value, options);
+                    issuerParameters = options.ShouldReadThroughProxy<IssuerParametersBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<IssuerParametersBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : IssuerParametersBundle.DeserializeIssuerParametersBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("attributes"u8))
@@ -240,7 +253,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    attributes = CertificateAttributesBundle.DeserializeCertificateAttributesBundle(prop.Value, options);
+                    attributes = options.ShouldReadThroughProxy<CertificateAttributesBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<CertificateAttributesBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : CertificateAttributesBundle.DeserializeCertificateAttributesBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("platformManaged"u8))
@@ -249,7 +262,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    platformManaged = PlatformManaged.DeserializePlatformManaged(prop.Value, options);
+                    platformManaged = options.ShouldReadThroughProxy<PlatformManaged>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<PlatformManaged>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : PlatformManaged.DeserializePlatformManaged(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

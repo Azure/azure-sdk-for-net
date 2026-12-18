@@ -153,27 +153,27 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("policyRunSummary"u8))
                 {
-                    policyRunSummary = StorageLifecyclePolicyRunSummary.DeserializeStorageLifecyclePolicyRunSummary(prop.Value, options);
+                    policyRunSummary = options.ShouldReadThroughProxy<StorageLifecyclePolicyRunSummary>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<StorageLifecyclePolicyRunSummary>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : StorageLifecyclePolicyRunSummary.DeserializeStorageLifecyclePolicyRunSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deleteSummary"u8))
                 {
-                    deleteSummary = StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
+                    deleteSummary = options.ShouldReadThroughProxy<StorageLifecyclePolicyActionSummaryDetail>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<StorageLifecyclePolicyActionSummaryDetail>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tierToCoolSummary"u8))
                 {
-                    tierToCoolSummary = StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
+                    tierToCoolSummary = options.ShouldReadThroughProxy<StorageLifecyclePolicyActionSummaryDetail>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<StorageLifecyclePolicyActionSummaryDetail>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tierToArchiveSummary"u8))
                 {
-                    tierToArchiveSummary = StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
+                    tierToArchiveSummary = options.ShouldReadThroughProxy<StorageLifecyclePolicyActionSummaryDetail>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<StorageLifecyclePolicyActionSummaryDetail>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tierToColdSummary"u8))
                 {
-                    tierToColdSummary = StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
+                    tierToColdSummary = options.ShouldReadThroughProxy<StorageLifecyclePolicyActionSummaryDetail>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<StorageLifecyclePolicyActionSummaryDetail>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : StorageLifecyclePolicyActionSummaryDetail.DeserializeStorageLifecyclePolicyActionSummaryDetail(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

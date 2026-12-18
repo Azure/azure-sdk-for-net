@@ -61,6 +61,18 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalyzeBatchResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeBatchResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeBatchResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeBatchResult>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeBatchResult>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeBatchResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeBatchResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -168,7 +180,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<AnalyzeBatchResultDetails> array = new List<AnalyzeBatchResultDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeBatchResultDetails.DeserializeAnalyzeBatchResultDetails(item, options));
+                        AnalyzeBatchResultDetails analyzeBatchResultDetails = options.ShouldReadThroughProxy<AnalyzeBatchResultDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<AnalyzeBatchResultDetails>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : AnalyzeBatchResultDetails.DeserializeAnalyzeBatchResultDetails(item, options);
+                        array.Add(analyzeBatchResultDetails);
                     }
                     details = array;
                     continue;
@@ -183,10 +196,16 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a response to a AnalyzeBatchResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static AnalyzeBatchResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeBatchResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAnalyzeBatchResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<AnalyzeBatchResult>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeBatchResult>(element.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            return DeserializeAnalyzeBatchResult(element, options);
         }
     }
 }

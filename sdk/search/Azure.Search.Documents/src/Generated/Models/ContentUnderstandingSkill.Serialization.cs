@@ -185,7 +185,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<InputFieldMappingEntry> array = new List<InputFieldMappingEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InputFieldMappingEntry.DeserializeInputFieldMappingEntry(item, options));
+                        InputFieldMappingEntry inputFieldMappingEntry = options.ShouldReadThroughProxy<InputFieldMappingEntry>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<InputFieldMappingEntry>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : InputFieldMappingEntry.DeserializeInputFieldMappingEntry(item, options);
+                        array.Add(inputFieldMappingEntry);
                     }
                     inputs = array;
                     continue;
@@ -195,7 +196,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<OutputFieldMappingEntry> array = new List<OutputFieldMappingEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OutputFieldMappingEntry.DeserializeOutputFieldMappingEntry(item, options));
+                        OutputFieldMappingEntry outputFieldMappingEntry = options.ShouldReadThroughProxy<OutputFieldMappingEntry>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<OutputFieldMappingEntry>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : OutputFieldMappingEntry.DeserializeOutputFieldMappingEntry(item, options);
+                        array.Add(outputFieldMappingEntry);
                     }
                     outputs = array;
                     continue;
@@ -223,7 +225,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         chunkingProperties = null;
                         continue;
                     }
-                    chunkingProperties = ContentUnderstandingSkillChunkingProperties.DeserializeContentUnderstandingSkillChunkingProperties(prop.Value, options);
+                    chunkingProperties = options.ShouldReadThroughProxy<ContentUnderstandingSkillChunkingProperties>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ContentUnderstandingSkillChunkingProperties>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ContentUnderstandingSkillChunkingProperties.DeserializeContentUnderstandingSkillChunkingProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelName"u8))

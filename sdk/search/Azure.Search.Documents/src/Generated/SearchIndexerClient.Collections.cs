@@ -25,6 +25,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllDataSourceConnectionsCollectionResult : Pageable<BinaryData>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -40,9 +41,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDataSourceConnectionsCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllDataSourceConnectionsCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -105,6 +108,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllDataSourceConnectionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -120,9 +124,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDataSourceConnectionsAsyncCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllDataSourceConnectionsAsyncCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -202,6 +208,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllDataSourceConnectionsCollectionResultOfT : Pageable<SearchIndexerDataSourceConnection>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -217,9 +224,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDataSourceConnectionsCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllDataSourceConnectionsCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -242,7 +251,7 @@ namespace Azure.Search.Documents.Indexes
                     {
                         yield break;
                     }
-                    ListDataSourcesResult result = (ListDataSourcesResult)response;
+                    ListDataSourcesResult result = ListDataSourcesResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SearchIndexerDataSourceConnection>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -277,6 +286,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllDataSourceConnectionsAsyncCollectionResultOfT : AsyncPageable<SearchIndexerDataSourceConnection>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -292,9 +302,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllDataSourceConnectionsAsyncCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllDataSourceConnectionsAsyncCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -325,7 +337,7 @@ namespace Azure.Search.Documents.Indexes
                     {
                         yield break;
                     }
-                    ListDataSourcesResult result = (ListDataSourcesResult)response;
+                    ListDataSourcesResult result = ListDataSourcesResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SearchIndexerDataSourceConnection>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -369,6 +381,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllIndexersCollectionResult : Pageable<BinaryData>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -384,9 +397,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexersCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllIndexersCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -449,6 +464,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllIndexersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -464,9 +480,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexersAsyncCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllIndexersAsyncCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -546,6 +564,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllIndexersCollectionResultOfT : Pageable<SearchIndexer>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -561,9 +580,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexersCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllIndexersCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -586,7 +607,7 @@ namespace Azure.Search.Documents.Indexes
                     {
                         yield break;
                     }
-                    ListIndexersResult result = (ListIndexersResult)response;
+                    ListIndexersResult result = ListIndexersResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SearchIndexer>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -621,6 +642,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllIndexersAsyncCollectionResultOfT : AsyncPageable<SearchIndexer>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -636,9 +658,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllIndexersAsyncCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllIndexersAsyncCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -669,7 +693,7 @@ namespace Azure.Search.Documents.Indexes
                     {
                         yield break;
                     }
-                    ListIndexersResult result = (ListIndexersResult)response;
+                    ListIndexersResult result = ListIndexersResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SearchIndexer>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -713,6 +737,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllSkillsetsCollectionResult : Pageable<BinaryData>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -728,9 +753,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSkillsetsCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllSkillsetsCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -793,6 +820,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllSkillsetsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -808,9 +836,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSkillsetsAsyncCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllSkillsetsAsyncCollectionResult(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -890,6 +920,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllSkillsetsCollectionResultOfT : Pageable<SearchIndexerSkillset>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -905,9 +936,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSkillsetsCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllSkillsetsCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -930,7 +963,7 @@ namespace Azure.Search.Documents.Indexes
                     {
                         yield break;
                     }
-                    ListSkillsetsResult result = (ListSkillsetsResult)response;
+                    ListSkillsetsResult result = ListSkillsetsResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SearchIndexerSkillset>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -965,6 +998,7 @@ namespace Azure.Search.Documents.Indexes
         internal partial class GetAllSkillsetsAsyncCollectionResultOfT : AsyncPageable<SearchIndexerSkillset>
         {
             private readonly SearchIndexerClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly IEnumerable<string> _select;
             private readonly string _search;
             private readonly int? _pageSize;
@@ -980,9 +1014,11 @@ namespace Azure.Search.Documents.Indexes
             /// <param name="searchType"> Specifies how the search parameter is interpreted. Currently only 'prefix' is supported. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllSkillsetsAsyncCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllSkillsetsAsyncCollectionResultOfT(SearchIndexerClient client, IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _select = @select;
                 _search = search;
                 _pageSize = pageSize;
@@ -1013,7 +1049,7 @@ namespace Azure.Search.Documents.Indexes
                     {
                         yield break;
                     }
-                    ListSkillsetsResult result = (ListSkillsetsResult)response;
+                    ListSkillsetsResult result = ListSkillsetsResult.FromResponse(response, _modelReaderWriterOptions);
                     string nextPageString = result.OdataNextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     yield return Page<SearchIndexerSkillset>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);

@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeTilerInfoGeoJsonFeature(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TilerInfoGeoJsonFeature"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TilerInfoGeoJsonFeature FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TilerInfoGeoJsonFeature>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<TilerInfoGeoJsonFeature>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTilerInfoGeoJsonFeature(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TilerInfoGeoJsonFeature>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -170,7 +182,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("geometry"u8))
                 {
-                    geometry = GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
+                    geometry = options.ShouldReadThroughProxy<GeoJsonGeometry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<GeoJsonGeometry>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -178,7 +190,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     Dictionary<string, TilerInfo> dictionary = new Dictionary<string, TilerInfo>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TilerInfo.DeserializeTilerInfo(prop0.Value, options));
+                        TilerInfo tilerInfo = options.ShouldReadThroughProxy<TilerInfo>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TilerInfo>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TilerInfo.DeserializeTilerInfo(prop0.Value, options);
+                        dictionary.Add(prop0.Name, tilerInfo);
                     }
                     properties = dictionary;
                     continue;

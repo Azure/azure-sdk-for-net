@@ -174,7 +174,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     Dictionary<string, StacAsset> dictionary = new Dictionary<string, StacAsset>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, StacAsset.DeserializeStacAsset(prop0.Value, options));
+                        StacAsset stacAsset = options.ShouldReadThroughProxy<StacAsset>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacAsset>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacAsset.DeserializeStacAsset(prop0.Value, options);
+                        dictionary.Add(prop0.Name, stacAsset);
                     }
                     assets = dictionary;
                     continue;

@@ -69,6 +69,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListKnowledgeSourceFilesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListKnowledgeSourceFilesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListKnowledgeSourceFilesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListKnowledgeSourceFilesResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListKnowledgeSourceFilesResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListKnowledgeSourceFilesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListKnowledgeSourceFilesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeSourceFile> array = new List<KnowledgeSourceFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeSourceFile.DeserializeKnowledgeSourceFile(item, options));
+                        KnowledgeSourceFile knowledgeSourceFile = options.ShouldReadThroughProxy<KnowledgeSourceFile>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceFile>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceFile.DeserializeKnowledgeSourceFile(item, options);
+                        array.Add(knowledgeSourceFile);
                     }
                     value = array;
                     continue;

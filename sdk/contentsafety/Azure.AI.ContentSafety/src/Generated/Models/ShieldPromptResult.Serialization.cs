@@ -63,6 +63,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeShieldPromptResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ShieldPromptResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ShieldPromptResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ShieldPromptResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<ShieldPromptResult>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeShieldPromptResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ShieldPromptResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,7 +161,7 @@ namespace Azure.AI.ContentSafety
                     {
                         continue;
                     }
-                    userPromptAnalysis = UserPromptInjectionAnalysisResult.DeserializeUserPromptInjectionAnalysisResult(prop.Value, options);
+                    userPromptAnalysis = options.ShouldReadThroughProxy<UserPromptInjectionAnalysisResult>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<UserPromptInjectionAnalysisResult>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : UserPromptInjectionAnalysisResult.DeserializeUserPromptInjectionAnalysisResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("documentsAnalysis"u8))
@@ -161,7 +173,8 @@ namespace Azure.AI.ContentSafety
                     List<DocumentInjectionAnalysisResult> array = new List<DocumentInjectionAnalysisResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentInjectionAnalysisResult.DeserializeDocumentInjectionAnalysisResult(item, options));
+                        DocumentInjectionAnalysisResult documentInjectionAnalysisResult = options.ShouldReadThroughProxy<DocumentInjectionAnalysisResult>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<DocumentInjectionAnalysisResult>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : DocumentInjectionAnalysisResult.DeserializeDocumentInjectionAnalysisResult(item, options);
+                        array.Add(documentInjectionAnalysisResult);
                     }
                     documentsAnalysis = array;
                     continue;

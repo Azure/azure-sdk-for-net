@@ -1,0 +1,4 @@
+{
+  "package-name": "Azure.AI.Speech.Transcription",
+  "unreferenced-types-handling": "internalize"
+}

@@ -188,7 +188,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<VirtualMachineScaleSetLifecycleHookEventTargetResource> array = new List<VirtualMachineScaleSetLifecycleHookEventTargetResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VirtualMachineScaleSetLifecycleHookEventTargetResource.DeserializeVirtualMachineScaleSetLifecycleHookEventTargetResource(item, options));
+                        VirtualMachineScaleSetLifecycleHookEventTargetResource virtualMachineScaleSetLifecycleHookEventTargetResource = options.ShouldReadThroughProxy<VirtualMachineScaleSetLifecycleHookEventTargetResource>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<VirtualMachineScaleSetLifecycleHookEventTargetResource>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : VirtualMachineScaleSetLifecycleHookEventTargetResource.DeserializeVirtualMachineScaleSetLifecycleHookEventTargetResource(item, options);
+                        array.Add(virtualMachineScaleSetLifecycleHookEventTargetResource);
                     }
                     targetResources = array;
                     continue;
@@ -199,7 +200,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    additionalContext = VirtualMachineScaleSetLifecycleHookEventAdditionalContext.DeserializeVirtualMachineScaleSetLifecycleHookEventAdditionalContext(prop.Value, options);
+                    additionalContext = options.ShouldReadThroughProxy<VirtualMachineScaleSetLifecycleHookEventAdditionalContext>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<VirtualMachineScaleSetLifecycleHookEventAdditionalContext>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : VirtualMachineScaleSetLifecycleHookEventAdditionalContext.DeserializeVirtualMachineScaleSetLifecycleHookEventAdditionalContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("state"u8))

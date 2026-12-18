@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Analytics.PlanetaryComputer
     public partial class ManagedStorageSharedAccessSignatureClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of ManagedStorageSharedAccessSignatureClient for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ManagedStorageSharedAccessSignatureClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ManagedStorageSharedAccessSignatureClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -124,7 +128,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(href, nameof(href));
 
             Response result = GetUrl(href, durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((SharedAccessSignatureSignedLink)result, result);
+            return Response.FromValue(SharedAccessSignatureSignedLink.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -141,7 +145,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(href, nameof(href));
 
             Response result = await GetUrlAsync(href, durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SharedAccessSignatureSignedLink)result, result);
+            return Response.FromValue(SharedAccessSignatureSignedLink.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -230,7 +234,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetToken(collectionId, durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((SharedAccessSignatureToken)result, result);
+            return Response.FromValue(SharedAccessSignatureToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -249,7 +253,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetTokenAsync(collectionId, durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SharedAccessSignatureToken)result, result);
+            return Response.FromValue(SharedAccessSignatureToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

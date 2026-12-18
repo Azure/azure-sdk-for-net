@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializePagedDocumentClassifierDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDocumentClassifierDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDocumentClassifierDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDocumentClassifierDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDocumentClassifierDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDocumentClassifierDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDocumentClassifierDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentClassifierDetails> array = new List<DocumentClassifierDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentClassifierDetails.DeserializeDocumentClassifierDetails(item, options));
+                        DocumentClassifierDetails documentClassifierDetails = options.ShouldReadThroughProxy<DocumentClassifierDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentClassifierDetails>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentClassifierDetails.DeserializeDocumentClassifierDetails(item, options);
+                        array.Add(documentClassifierDetails);
                     }
                     value = array;
                     continue;

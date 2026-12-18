@@ -154,7 +154,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    outputParsing = McpServerOutputParsing.DeserializeMcpServerOutputParsing(prop.Value, options);
+                    outputParsing = options.ShouldReadThroughProxy<McpServerOutputParsing>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerOutputParsing>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerOutputParsing.DeserializeMcpServerOutputParsing(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resultsProcessing"u8))

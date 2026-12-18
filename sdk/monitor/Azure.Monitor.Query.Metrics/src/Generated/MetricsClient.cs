@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -21,6 +22,7 @@ namespace Azure.Monitor.Query.Metrics
     public partial class MetricsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://metrics.monitor.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -56,6 +58,7 @@ namespace Azure.Monitor.Query.Metrics
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -279,8 +282,8 @@ namespace Azure.Monitor.Query.Metrics
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<MetricsQueryResourcesResult> QueryResources(Guid subscriptionId, string metricNamespace, IEnumerable<string> metricNames, ResourceIdList batchRequest, string startTime = default, string endTime = default, string interval = default, string aggregation = default, int? top = default, string orderBy = default, string filter = default, string rollUpBy = default, CancellationToken cancellationToken = default)
         {
-            Response result = QueryResources(subscriptionId, metricNamespace, metricNames, batchRequest, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext());
-            return Response.FromValue((MetricsQueryResourcesResult)result, result);
+            Response result = QueryResources(subscriptionId, metricNamespace, metricNames, batchRequest.ToRequestContent(_modelReaderWriterOptions), startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext());
+            return Response.FromValue(MetricsQueryResourcesResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Lists the metric values for multiple resources. </summary>
@@ -334,8 +337,8 @@ namespace Azure.Monitor.Query.Metrics
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<MetricsQueryResourcesResult>> QueryResourcesAsync(Guid subscriptionId, string metricNamespace, IEnumerable<string> metricNames, ResourceIdList batchRequest, string startTime = default, string endTime = default, string interval = default, string aggregation = default, int? top = default, string orderBy = default, string filter = default, string rollUpBy = default, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryResourcesAsync(subscriptionId, metricNamespace, metricNames, batchRequest, startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MetricsQueryResourcesResult)result, result);
+            Response result = await QueryResourcesAsync(subscriptionId, metricNamespace, metricNames, batchRequest.ToRequestContent(_modelReaderWriterOptions), startTime, endTime, interval, aggregation, top, orderBy, filter, rollUpBy, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(MetricsQueryResourcesResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

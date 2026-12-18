@@ -144,7 +144,8 @@ namespace Azure.AI.Agents.Persistent
                     List<DeepResearchBingGroundingConnection> array = new List<DeepResearchBingGroundingConnection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeepResearchBingGroundingConnection.DeserializeDeepResearchBingGroundingConnection(item, options));
+                        DeepResearchBingGroundingConnection deepResearchBingGroundingConnection = options.ShouldReadThroughProxy<DeepResearchBingGroundingConnection>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<DeepResearchBingGroundingConnection>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : DeepResearchBingGroundingConnection.DeserializeDeepResearchBingGroundingConnection(item, options);
+                        array.Add(deepResearchBingGroundingConnection);
                     }
                     bingGroundingConnections = array;
                     continue;

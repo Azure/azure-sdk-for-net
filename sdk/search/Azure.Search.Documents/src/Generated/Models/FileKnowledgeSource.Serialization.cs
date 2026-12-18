@@ -168,12 +168,12 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fileParameters"u8))
                 {
-                    fileParameters = FileKnowledgeSourceParameters.DeserializeFileKnowledgeSourceParameters(prop.Value, options);
+                    fileParameters = options.ShouldReadThroughProxy<FileKnowledgeSourceParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FileKnowledgeSourceParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FileKnowledgeSourceParameters.DeserializeFileKnowledgeSourceParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("corsOptions"u8))
@@ -182,7 +182,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    corsOptions = CorsOptions.DeserializeCorsOptions(prop.Value, options);
+                    corsOptions = options.ShouldReadThroughProxy<CorsOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CorsOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CorsOptions.DeserializeCorsOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

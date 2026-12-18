@@ -67,6 +67,13 @@ namespace Azure.Search.Documents.Models
             return RequestContent.Create(searchPostContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SearchPostContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -459,7 +466,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    agenticOptions = AgenticSearchOptions.DeserializeAgenticSearchOptions(prop.Value, options);
+                    agenticOptions = options.ShouldReadThroughProxy<AgenticSearchOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AgenticSearchOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AgenticSearchOptions.DeserializeAgenticSearchOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scoringStatistics"u8))
@@ -655,7 +662,8 @@ namespace Azure.Search.Documents.Models
                     List<VectorQuery> array = new List<VectorQuery>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorQuery.DeserializeVectorQuery(item, options));
+                        VectorQuery vectorQuery = options.ShouldReadThroughProxy<VectorQuery>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQuery>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQuery.DeserializeVectorQuery(item, options);
+                        array.Add(vectorQuery);
                     }
                     vectorQueries = array;
                     continue;
@@ -675,7 +683,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    hybridSearch = HybridSearch.DeserializeHybridSearch(prop.Value, options);
+                    hybridSearch = options.ShouldReadThroughProxy<HybridSearch>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<HybridSearch>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : HybridSearch.DeserializeHybridSearch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -138,7 +138,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    ingestionParameters = KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
+                    ingestionParameters = options.ShouldReadThroughProxy<KnowledgeSourceIngestionParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceIngestionParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdResources"u8))
@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    createdResources = CreatedResources.DeserializeCreatedResources(prop.Value, options);
+                    createdResources = options.ShouldReadThroughProxy<CreatedResources>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CreatedResources>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CreatedResources.DeserializeCreatedResources(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

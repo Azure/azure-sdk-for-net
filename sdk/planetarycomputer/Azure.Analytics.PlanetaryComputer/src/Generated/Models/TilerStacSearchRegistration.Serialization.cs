@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeTilerStacSearchRegistration(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TilerStacSearchRegistration"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TilerStacSearchRegistration FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TilerStacSearchRegistration>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<TilerStacSearchRegistration>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTilerStacSearchRegistration(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TilerStacSearchRegistration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +159,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 if (prop.NameEquals("search"u8))
                 {
-                    search = TilerStacSearchDefinition.DeserializeTilerStacSearchDefinition(prop.Value, options);
+                    search = options.ShouldReadThroughProxy<TilerStacSearchDefinition>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TilerStacSearchDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TilerStacSearchDefinition.DeserializeTilerStacSearchDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("links"u8))
@@ -159,7 +171,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacLink> array = new List<StacLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacLink.DeserializeStacLink(item, options));
+                        StacLink stacLink = options.ShouldReadThroughProxy<StacLink>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacLink>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacLink.DeserializeStacLink(item, options);
+                        array.Add(stacLink);
                     }
                     links = array;
                     continue;

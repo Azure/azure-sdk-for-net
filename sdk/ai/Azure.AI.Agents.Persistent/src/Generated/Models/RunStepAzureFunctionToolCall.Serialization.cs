@@ -126,7 +126,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("azure_function"u8))
                 {
-                    azureFunction = AzureFunctionToolCallDetails.DeserializeAzureFunctionToolCallDetails(prop.Value, options);
+                    azureFunction = options.ShouldReadThroughProxy<AzureFunctionToolCallDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<AzureFunctionToolCallDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : AzureFunctionToolCallDetails.DeserializeAzureFunctionToolCallDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

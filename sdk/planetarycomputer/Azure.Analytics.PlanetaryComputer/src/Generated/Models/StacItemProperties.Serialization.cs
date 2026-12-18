@@ -253,7 +253,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacProvider> array = new List<StacProvider>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacProvider.DeserializeStacProvider(item, options));
+                        StacProvider stacProvider = options.ShouldReadThroughProxy<StacProvider>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacProvider>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacProvider.DeserializeStacProvider(item, options);
+                        array.Add(stacProvider);
                     }
                     providers = array;
                     continue;

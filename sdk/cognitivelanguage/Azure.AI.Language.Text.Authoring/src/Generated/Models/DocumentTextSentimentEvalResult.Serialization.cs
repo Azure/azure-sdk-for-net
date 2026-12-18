@@ -144,7 +144,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<DocumentSentimentLabelEvalResult> array = new List<DocumentSentimentLabelEvalResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSentimentLabelEvalResult.DeserializeDocumentSentimentLabelEvalResult(item, options));
+                        DocumentSentimentLabelEvalResult documentSentimentLabelEvalResult = options.ShouldReadThroughProxy<DocumentSentimentLabelEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentSentimentLabelEvalResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentSentimentLabelEvalResult.DeserializeDocumentSentimentLabelEvalResult(item, options);
+                        array.Add(documentSentimentLabelEvalResult);
                     }
                     expectedSentimentSpans = array;
                     continue;
@@ -154,7 +155,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<DocumentSentimentLabelEvalResult> array = new List<DocumentSentimentLabelEvalResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSentimentLabelEvalResult.DeserializeDocumentSentimentLabelEvalResult(item, options));
+                        DocumentSentimentLabelEvalResult documentSentimentLabelEvalResult = options.ShouldReadThroughProxy<DocumentSentimentLabelEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentSentimentLabelEvalResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentSentimentLabelEvalResult.DeserializeDocumentSentimentLabelEvalResult(item, options);
+                        array.Add(documentSentimentLabelEvalResult);
                     }
                     predictedSentimentSpans = array;
                     continue;

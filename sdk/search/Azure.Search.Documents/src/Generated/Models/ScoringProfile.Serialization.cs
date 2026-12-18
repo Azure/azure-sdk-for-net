@@ -171,7 +171,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         textWeights = null;
                         continue;
                     }
-                    textWeights = TextWeights.DeserializeTextWeights(prop.Value, options);
+                    textWeights = options.ShouldReadThroughProxy<TextWeights>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<TextWeights>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : TextWeights.DeserializeTextWeights(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("functions"u8))
@@ -183,7 +183,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<ScoringFunction> array = new List<ScoringFunction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ScoringFunction.DeserializeScoringFunction(item, options));
+                        ScoringFunction scoringFunction = options.ShouldReadThroughProxy<ScoringFunction>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ScoringFunction>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ScoringFunction.DeserializeScoringFunction(item, options);
+                        array.Add(scoringFunction);
                     }
                     functions = array;
                     continue;
