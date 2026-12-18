@@ -25,7 +25,7 @@ Use the client library for Azure Web PubSub Chat to:
 Install the client library with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
-dotnet add package Azure.Messaging.WebPubSub.Chat --prerelease
+dotnet add package Azure.Messaging.WebPubSub.Chat
 ```
 
 ### Prerequisites
