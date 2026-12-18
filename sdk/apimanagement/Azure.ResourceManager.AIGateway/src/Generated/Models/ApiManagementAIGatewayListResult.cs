@@ -13,23 +13,23 @@ using Azure.ResourceManager.AIGateway;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> The response of a AiGatewayResource list operation. </summary>
-    internal partial class AiGatewayResourceListResult
+    internal partial class ApiManagementAIGatewayListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayResourceListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayListResult"/>. </summary>
         /// <param name="value"> The AiGatewayResource items on this page. </param>
-        internal AiGatewayResourceListResult(IEnumerable<ApiManagementAIGatewayData> value)
+        internal ApiManagementAIGatewayListResult(IEnumerable<ApiManagementAIGatewayData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayResourceListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayListResult"/>. </summary>
         /// <param name="value"> The AiGatewayResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayResourceListResult(IList<ApiManagementAIGatewayData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiManagementAIGatewayListResult(IList<ApiManagementAIGatewayData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

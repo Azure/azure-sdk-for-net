@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.AIGateway
                     {
                         yield break;
                     }
-                    AiGatewayResourceListResult result = AiGatewayResourceListResult.FromResponse(response);
+                    ApiManagementAIGatewayListResult result = ApiManagementAIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiManagementAIGatewayData>.FromValues((IReadOnlyList<ApiManagementAIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.AIGateway
                     {
                         yield break;
                     }
-                    AiGatewayResourceListResult result = AiGatewayResourceListResult.FromResponse(response);
+                    ApiManagementAIGatewayListResult result = ApiManagementAIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiManagementAIGatewayData>.FromValues((IReadOnlyList<ApiManagementAIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.AIGateway
                     {
                         yield break;
                     }
-                    AiGatewayResourceListResult result = AiGatewayResourceListResult.FromResponse(response);
+                    ApiManagementAIGatewayListResult result = ApiManagementAIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiManagementAIGatewayData>.FromValues((IReadOnlyList<ApiManagementAIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.AIGateway
                     {
                         yield break;
                     }
-                    AiGatewayResourceListResult result = AiGatewayResourceListResult.FromResponse(response);
+                    ApiManagementAIGatewayListResult result = ApiManagementAIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiManagementAIGatewayData>.FromValues((IReadOnlyList<ApiManagementAIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
