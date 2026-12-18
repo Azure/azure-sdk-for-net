@@ -37,6 +37,12 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "v1"
+              ]
+            },
             "Audience": {
               "type": "string"
             }
