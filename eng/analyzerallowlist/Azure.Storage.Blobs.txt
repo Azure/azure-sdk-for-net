@@ -1,0 +1,10 @@
+# Azure.Storage.Blobs approved analyzer suppressions.
+# See eng/analyzerallowlist/README.md for the file format and review policy.
+
+# Azure.Storage.Blobs references Apache.Arrow 23.0.0, which publicly exports
+# System.Diagnostics.CodeAnalysis.ExperimentalAttribute. That collides with the polyfill compiled
+# in from Azure.Core's Shared/ExperimentalAttribute.cs, producing CS0436 on every [Experimental]
+# usage (including generated files). The source-defined attribute is the one the compiler picks, and
+# it is internal, so there is no cross-assembly impact. The collision can't be fixed without removing
+# the Apache.Arrow reference, so CS0436 is suppressed project-wide via <NoWarn> in the csproj.
+nowarn:CS0436
