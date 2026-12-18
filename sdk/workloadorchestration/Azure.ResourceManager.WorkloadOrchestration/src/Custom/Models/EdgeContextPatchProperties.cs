@@ -7,7 +7,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> The updatable properties of the Context. </summary>
     // TODO: Remove after preserving EdgeContextPatchProperties in azure-rest-api-specs and resolving https://github.com/microsoft/typespec/issues/12856.
-    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("EdgeContextUpdateProperties")]
+    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("ContextUpdateProperties")]
     public partial class EdgeContextPatchProperties
     {
     }
