@@ -1,14 +1,10 @@
 # Release History
 
-## 1.7.0-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 1.6.1 (2026-12-18)
 
 ### Bugs Fixed
 
-### Other Changes
+- Improved validation of upstream requests.
 
 ## 1.6.0 (2026-10-13)
 
