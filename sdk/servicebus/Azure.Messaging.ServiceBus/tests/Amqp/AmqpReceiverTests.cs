@@ -1657,5 +1657,77 @@ namespace Azure.Messaging.ServiceBus.Tests.Amqp
                 Times.Never(),
                 $"An exclusive session receiver should settle {operation} over its receive link.");
         }
+
+        [Test]
+        public void OnReceiverLinkClosedDoesNotWrapAsSessionLockLostForNonSessionReceiver()
+        {
+            var mockScope = AmqpConnectionScopeTests.CreateMockReceiverScope();
+            var retryPolicy = new BasicRetryPolicy(new ServiceBusRetryOptions { MaxRetries = 0, TryTimeout = TimeSpan.FromSeconds(5) });
+
+            var receiver = new AmqpReceiver(
+                "fake/path",
+                ServiceBusReceiveMode.PeekLock,
+                0,
+                mockScope.Object,
+                retryPolicy,
+                "someIdentifier",
+                sessionId: null,
+                isSessionReceiver: false,
+                isProcessor: false,
+                messageConverter: Mock.Of<AmqpMessageConverter>(),
+                cancellationToken: CancellationToken.None);
+
+            var receivingLink = CreateTestReceivingAmqpLink();
+            var onClosed = typeof(AmqpReceiver).GetMethod("OnReceiverLinkClosed", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            onClosed.Invoke(receiver, new object[] { receivingLink, EventArgs.Empty });
+
+            var linkException = typeof(AmqpReceiver)
+                .GetProperty("LinkException", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(receiver) as Exception;
+
+            Assert.That(linkException, Is.Null, "A non-session receiver must not have its LinkException wrapped as SessionLockLost.");
+        }
+
+        [Test]
+        public void OnReceiverLinkClosedWrapsAsSessionLockLostForSessionReceiver()
+        {
+            var mockScope = AmqpConnectionScopeTests.CreateMockReceiverScope();
+            var retryPolicy = new BasicRetryPolicy(new ServiceBusRetryOptions { MaxRetries = 0, TryTimeout = TimeSpan.FromSeconds(5) });
+
+            var receiver = new AmqpReceiver(
+                "fake/path",
+                ServiceBusReceiveMode.PeekLock,
+                0,
+                mockScope.Object,
+                retryPolicy,
+                "someIdentifier",
+                sessionId: "session-1",
+                isSessionReceiver: true,
+                isProcessor: false,
+                messageConverter: Mock.Of<AmqpMessageConverter>(),
+                cancellationToken: CancellationToken.None);
+
+            var receivingLink = CreateTestReceivingAmqpLink();
+            var onClosed = typeof(AmqpReceiver).GetMethod("OnReceiverLinkClosed", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            onClosed.Invoke(receiver, new object[] { receivingLink, EventArgs.Empty });
+
+            var linkException = typeof(AmqpReceiver)
+                .GetProperty("LinkException", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(receiver) as ServiceBusException;
+
+            Assert.That(linkException, Is.Not.Null);
+            Assert.That(linkException.Reason, Is.EqualTo(ServiceBusFailureReason.SessionLockLost));
+        }
+
+        private static ReceivingAmqpLink CreateTestReceivingAmqpLink()
+        {
+            var settings = new AmqpSettings();
+            var provider = new Microsoft.Azure.Amqp.Transport.AmqpTransportProvider();
+            provider.Versions.Add(new AmqpVersion(new Version(1, 0, 0, 0)));
+            settings.TransportProviders.Add(provider);
+            var connection = new AmqpConnection(new Mock<Microsoft.Azure.Amqp.Transport.TransportBase>("mock").Object, settings, new AmqpConnectionSettings());
+            var session = new AmqpSession(connection, new AmqpSessionSettings(), Mock.Of<ILinkFactory>());
+            return new ReceivingAmqpLink(session, new AmqpLinkSettings { LinkName = "test-link", Role = true });
+        }
     }
 }
