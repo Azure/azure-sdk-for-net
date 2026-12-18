@@ -34,9 +34,11 @@ The pipeline uses these variables from the group:
 
 The service connection identity needs **Read** access to the shared repository in
 its Azure DevOps organization. Set `fetchSharedResourcesOnly: true` to check
-access without provisioning. Each worker checks out only the resource-group and
-Standard Foundry templates and the common helper and cleanup scripts at the
-commit pinned by [Get-SharedSampleResources.ps1](./Get-SharedSampleResources.ps1).
+access without provisioning. On failure, the fetch task reports recognized Git
+and Azure Repos errors without logging raw Git output. Each worker checks out
+only the resource-group and Standard Foundry templates and the common helper
+and cleanup scripts at the commit pinned by
+[Get-SharedSampleResources.ps1](./Get-SharedSampleResources.ps1).
 
 Set `identityResourceGroup` to the permanent managed identity resource group
 used by the Python sample pipeline. The shared resolver verifies the existing

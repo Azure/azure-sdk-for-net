@@ -6,6 +6,7 @@
 param()
 
 $ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $false
 $commit = '83c9c9881d7f72dfd0b6b167c4d05fbb69e4abdf'
 $url = $null
 if (-not [uri]::TryCreate($env:FOUNDRY_SDK_TEST_RESOURCES_URL, [UriKind]::Absolute, [ref] $url) -or
@@ -37,11 +38,30 @@ try {
         $env:FOUNDRY_CI_GIT_HEADER = "Authorization: Bearer $token"
         $env:GIT_TERMINAL_PROMPT = '0'
         # Git uses the header for this process only. Do not follow redirects or fall back to another identity.
-        & git --no-pager -C $checkout.FullName -c http.followRedirects=false -c credential.helper= -c core.askPass= `
+        $fetchOutput = & git --no-pager -C $checkout.FullName -c http.followRedirects=false -c credential.helper= -c core.askPass= `
             -c http.extraHeader= --config-env=http.extraHeader=FOUNDRY_CI_GIT_HEADER `
-            fetch --no-tags --depth=1 -- $url.AbsoluteUri $commit *> $null
-        if ($LASTEXITCODE -ne 0) {
-            throw 'Could not fetch the pinned shared assets. Verify agent connectivity and Azure Repos Read permission for the service connection identity in the target organization.'
+            fetch --no-tags --depth=1 -- $url.AbsoluteUri $commit 2>&1
+        $fetchExitCode = $LASTEXITCODE
+        if ($fetchExitCode -ne 0) {
+            # Report only recognized diagnostics; Git output may include URLs or headers.
+            $diagnostic = $fetchOutput -join "`n"
+            $reason = switch -Regex ($diagnostic) {
+                '\bTF401019\b' { 'Azure Repos returned TF401019: the repository does not exist or the service connection identity cannot read it.'; break }
+                '\bTF401027\b' { 'Azure Repos returned TF401027: the service connection identity lacks a required Git permission.'; break }
+                '\bTF400813\b' { 'Azure DevOps returned TF400813: the identity is not authorized to access the target organization or resource.'; break }
+                'returned error:\s*401\b|Authentication failed|could not read Username' { 'Git authentication failed. Verify the service connection identity is recognized by the target Azure DevOps organization.'; break }
+                'returned error:\s*403\b' { 'Git received HTTP 403 (Forbidden). Check repository access and agent egress policy.'; break }
+                'returned error:\s*404\b|repository .+ not found' { 'Git could not find or access the repository. Check the URL and Azure Repos Read permission.'; break }
+                'returned error:\s*407\b|CONNECT tunnel failed' { 'Git could not connect through the agent proxy.'; break }
+                'returned error:\s*(301|302|303|307|308)\b|redirection|redirected to' { 'Git received a redirect, which this script does not follow. Check the configured URL and agent proxy.'; break }
+                'could not resolve (host|proxy)' { 'DNS resolution failed for the repository host or agent proxy.'; break }
+                'SSL|certificate verification|TLS' { 'Git reported a TLS or certificate error.'; break }
+                'timed out|failed to connect|connection refused|network is unreachable' { 'Git could not connect to the repository from the agent.'; break }
+                'not our ref|couldn.t find remote ref|unadvertised object' { 'The remote did not serve the pinned commit. Verify that it is still reachable in the configured repository.'; break }
+                'returned error:\s*(?<status>[45][0-9]{2})\b' { "Git received HTTP $($Matches.status)."; break }
+                default { 'Git did not return a recognized diagnostic.' }
+            }
+            throw "Could not fetch the pinned shared assets (Git exit code $fetchExitCode). $reason"
         }
     } finally {
         $env:FOUNDRY_CI_GIT_HEADER = $previousHeader
