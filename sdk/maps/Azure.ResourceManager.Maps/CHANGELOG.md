@@ -4,11 +4,16 @@
 
 ### Features Added
 
+- Upgraded API version to `2026-12-01`.
+- Added long-running operation overloads `MapsAccountResource.Update(WaitUntil, MapsAccountPatch, CancellationToken)` and `MapsAccountResource.UpdateAsync(WaitUntil, MapsAccountPatch, CancellationToken)`.
+
 ### Breaking Changes
 
-### Bugs Fixed
+- Removed preview-only properties `TotalStorageUnitSizeInBytes` and `ConsumedStorageUnitSizeInBytes` from `MapsCreatorProperties` and `MapsCreatorPatch` (and their corresponding `ArmMapsModelFactory` overloads) introduced in `1.2.0-beta.1`.
 
 ### Other Changes
+
+- Marked Azure Maps Creator types and operations (`MapsCreatorResource`, `MapsCreatorCollection`, `MapsCreatorData`, `MapsCreatorProperties`, `MapsCreatorPatch`, `MapsAccountResource.GetMapsCreators`, `MapsAccountResource.GetMapsCreator`, `MapsAccountResource.GetMapsCreatorAsync`, `MapsExtensions.GetMapsCreatorResource`, `MockableMapsArmClient.GetMapsCreatorResource`, and the corresponding `ArmMapsModelFactory` methods) as `[Obsolete]` following the retirement of Azure Maps Creator on September 30, 2025; invoking Creator operations now throws `NotSupportedException`.
 
 ## 1.2.0-beta.1 (2026-04-28)
 

@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Maps
         internal MapsAccountResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _accountsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Maps", ResourceType.Namespace, Diagnostics);
-            _accountsRestClient = new Accounts(_accountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Maps/accounts", out string accountsApiVersionOverride) ? accountsApiVersionOverride : "2025-10-01-preview");
+            _accountsRestClient = new Accounts(_accountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Maps/accounts", out string accountsApiVersionOverride) ? accountsApiVersionOverride : "2026-12-01");
             ValidateResourceId(id);
         }
 
@@ -106,7 +106,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -210,10 +210,11 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// </list>
         /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="patch"> The updated parameters for the Maps Account. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<MapsAccountResource>> UpdateAsync(MapsAccountPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<MapsAccountResource>> UpdateAsync(WaitUntil waitUntil, MapsAccountPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -226,13 +227,19 @@ namespace Azure.ResourceManager.Maps
                     CancellationToken = cancellationToken
                 };
                 HttpMessage message = _accountsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, MapsAccountPatch.ToRequestContent(patch), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<MapsAccountData> response = Response.FromValue(MapsAccountData.FromResponse(result), result);
-                if (response.Value == null)
+                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                MapsArmOperation<MapsAccountResource> operation = new MapsArmOperation<MapsAccountResource>(
+                    new MapsAccountResourceOperationSource(Client),
+                    _accountsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
                 {
-                    throw new RequestFailedException(response.GetRawResponse());
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
                 }
-                return Response.FromValue(new MapsAccountResource(Client, response.Value), response.GetRawResponse());
+                return operation;
             }
             catch (Exception e)
             {
@@ -254,7 +261,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -262,10 +269,11 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// </list>
         /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="patch"> The updated parameters for the Maps Account. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<MapsAccountResource> Update(MapsAccountPatch patch, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<MapsAccountResource> Update(WaitUntil waitUntil, MapsAccountPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -278,13 +286,19 @@ namespace Azure.ResourceManager.Maps
                     CancellationToken = cancellationToken
                 };
                 HttpMessage message = _accountsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, MapsAccountPatch.ToRequestContent(patch), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<MapsAccountData> response = Response.FromValue(MapsAccountData.FromResponse(result), result);
-                if (response.Value == null)
+                Response response = Pipeline.ProcessMessage(message, context);
+                MapsArmOperation<MapsAccountResource> operation = new MapsArmOperation<MapsAccountResource>(
+                    new MapsAccountResourceOperationSource(Client),
+                    _accountsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
                 {
-                    throw new RequestFailedException(response.GetRawResponse());
+                    operation.WaitForCompletion(cancellationToken);
                 }
-                return Response.FromValue(new MapsAccountResource(Client, response.Value), response.GetRawResponse());
+                return operation;
             }
             catch (Exception e)
             {
@@ -306,7 +320,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -328,9 +342,7 @@ namespace Azure.ResourceManager.Maps
                 };
                 HttpMessage message = _accountsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                RequestUriBuilder uri = message.Request.Uri;
-                RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
-                MapsArmOperation operation = new MapsArmOperation(response, rehydrationToken);
+                MapsArmOperation operation = new MapsArmOperation(_accountsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
@@ -357,7 +369,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -379,9 +391,7 @@ namespace Azure.ResourceManager.Maps
                 };
                 HttpMessage message = _accountsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                RequestUriBuilder uri = message.Request.Uri;
-                RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
-                MapsArmOperation operation = new MapsArmOperation(response, rehydrationToken);
+                MapsArmOperation operation = new MapsArmOperation(_accountsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletionResponse(cancellationToken);
@@ -408,7 +418,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -456,7 +466,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -506,7 +516,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -560,7 +570,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -612,7 +622,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -664,7 +674,7 @@ namespace Azure.ResourceManager.Maps
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01-preview. </description>
+        /// <description> 2026-12-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -740,7 +750,7 @@ namespace Azure.ResourceManager.Maps
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    Response<MapsAccountResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<MapsAccountResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -788,7 +798,7 @@ namespace Azure.ResourceManager.Maps
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    Response<MapsAccountResource> result = Update(patch, cancellationToken: cancellationToken);
+                    ArmOperation<MapsAccountResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -830,7 +840,7 @@ namespace Azure.ResourceManager.Maps
                     MapsAccountData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
                     MapsAccountPatch patch = new MapsAccountPatch();
                     patch.Tags.ReplaceWith(tags);
-                    Response<MapsAccountResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<MapsAccountResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -872,7 +882,7 @@ namespace Azure.ResourceManager.Maps
                     MapsAccountData current = Get(cancellationToken: cancellationToken).Value.Data;
                     MapsAccountPatch patch = new MapsAccountPatch();
                     patch.Tags.ReplaceWith(tags);
-                    Response<MapsAccountResource> result = Update(patch, cancellationToken: cancellationToken);
+                    ArmOperation<MapsAccountResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -918,7 +928,7 @@ namespace Azure.ResourceManager.Maps
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    Response<MapsAccountResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<MapsAccountResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -964,7 +974,7 @@ namespace Azure.ResourceManager.Maps
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    Response<MapsAccountResource> result = Update(patch, cancellationToken: cancellationToken);
+                    ArmOperation<MapsAccountResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -973,39 +983,6 @@ namespace Azure.ResourceManager.Maps
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Gets a collection of MapsCreators in the <see cref="MapsAccountResource"/>. </summary>
-        /// <returns> An object representing collection of MapsCreators and their operations over a MapsCreatorResource. </returns>
-        public virtual MapsCreatorCollection GetMapsCreators()
-        {
-            return GetCachedClient(client => new MapsCreatorCollection(client, Id));
-        }
-
-        /// <summary> Get a Maps Creator resource. </summary>
-        /// <param name="creatorName"> The name of the Maps Creator instance. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="creatorName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="creatorName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<MapsCreatorResource>> GetMapsCreatorAsync(string creatorName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(creatorName, nameof(creatorName));
-
-            return await GetMapsCreators().GetAsync(creatorName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary> Get a Maps Creator resource. </summary>
-        /// <param name="creatorName"> The name of the Maps Creator instance. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="creatorName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="creatorName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<MapsCreatorResource> GetMapsCreator(string creatorName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(creatorName, nameof(creatorName));
-
-            return GetMapsCreators().Get(creatorName, cancellationToken);
         }
 
         /// <summary> Gets a collection of MapsPrivateLinkResources in the <see cref="MapsAccountResource"/>. </summary>
