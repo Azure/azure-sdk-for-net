@@ -94,9 +94,14 @@ namespace Azure.ResourceManager.Resources
             Dictionary<string, string> resourceVersions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var type in results.Data.ResourceTypes)
             {
-                if (type.ApiVersions.Count == 0)
-                    continue;
-                resourceVersions[type.ResourceType] = type.ApiVersions[0];
+                string apiVersion = type.DefaultApiVersion;
+                if (string.IsNullOrEmpty(apiVersion))
+                {
+                    if (type.ApiVersions.Count == 0)
+                        continue;
+                    apiVersion = type.ApiVersions[0];
+                }
+                resourceVersions[type.ResourceType] = apiVersion;
             }
             return resourceVersions;
         }
