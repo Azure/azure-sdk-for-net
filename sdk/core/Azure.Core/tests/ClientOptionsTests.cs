@@ -95,18 +95,32 @@ namespace Azure.Core.Tests
         }
 
         [Test]
-        public void AddProxy_OnDefault_TakesPrecedenceForTheSameModel()
+        public void AddProxy_TakesPrecedenceOverDefaultForTheSameModel()
         {
             ClientOptions.Default.AddProxy(new LabelProxy("default"));
             var options = new TestClientOptions();
             options.AddProxy(new LabelProxy("options"));
 
-            // Proxies copied from ClientOptions.Default come first, so they handle the model before the options' own proxy.
+            // The options' own proxies come before the ones copied from ClientOptions.Default, so they handle the model first.
             ModelReaderWriterOptions modelOptions = CreateModelReaderWriterOptions(options);
             TestJsonModel read = ModelReaderWriter.Read<TestJsonModel>(BinaryData.FromString("{\"name\":\"payload\",\"value\":1}"), modelOptions)!;
 
-            Assert.AreEqual("default:a", WriteName("a", modelOptions));
-            Assert.AreEqual("default", read.Name);
+            Assert.AreEqual("options:a", WriteName("a", modelOptions));
+            Assert.AreEqual("options", read.Name);
+        }
+
+        [Test]
+        public void AddProxy_OnDefault_HandlesModelsTheOptionsProxiesDecline()
+        {
+            ClientOptions.Default.AddProxy(new LabelProxy("default"));
+            var options = new TestClientOptions();
+            options.AddProxy(new LabelProxy("options", handles: "a"));
+
+            // The options' proxy declines "b", so the catch-all proxy copied from ClientOptions.Default writes it.
+            ModelReaderWriterOptions modelOptions = CreateModelReaderWriterOptions(options);
+
+            Assert.AreEqual("options:a", WriteName("a", modelOptions));
+            Assert.AreEqual("default:b", WriteName("b", modelOptions));
         }
 
         [Test]
