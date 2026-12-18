@@ -1,6 +1,8 @@
-# Sample for use of an Agent with Computer Use tool in Azure.AI.Extensions.OpenAI.
+# Sample for use of an Agent with the preview Computer Use tool in Azure.AI.Extensions.OpenAI.
 
-To enable your Agent to Computer Use tool, you need to use `ComputerTool` while creating `DeclarativeAgentDefinition`.
+This sample uses the preview `computer_use_preview` tool and a `computer-use-preview` deployment, configured through `COMPUTER_USE_DEPLOYMENT_NAME`. For the GA `computer` tool, see the [separate GA sample](Sample45_ComputerUseGA.md).
+
+To enable your Agent to use the preview Computer Use tool, use `ResponseTool.CreateComputerTool` while creating `DeclarativeAgentDefinition`.
 1. First, we need to create clients and read the environment variables, which will be used in the next steps.
 
 ```C# Snippet:Sample_CreateAgentClient_ComputerUse
@@ -52,7 +54,7 @@ Dictionary<string, string> screenshots = new() {
 };
 ```
 
-4. Create a `DeclarativeAgentDefinition` with `ComputerTool`.
+4. Create a `DeclarativeAgentDefinition` with `ResponseTool.CreateComputerTool`.
 
 Synchronous sample:
 ```C# Snippet:Sample_CreateAgent_ComputerUse_Sync
@@ -94,7 +96,7 @@ ProjectsAgentVersion agentVersion = await projectClient.AgentAdministrationClien
 );
 ```
 
-4. Create a helper method to parse the ComputerTool outputs and to respond to Agents queries with new screenshots. Please note that throughout this sample we set the media type for image. Agents support `image/jpeg`, `image/png`, `image/gif` and `image/webp` media types.
+4. Create a helper method to process the preview tool's singular `Action` and respond to Agents queries with new screenshots. Agents support `image/jpeg`, `image/png`, `image/gif` and `image/webp` media types.
 
 ```C# Snippet:Sample_ProcessComputerUseCall_ComputerUse
 private static string ProcessComputerUseCall(ComputerCallResponseItem item, string oldScreenshot)
