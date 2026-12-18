@@ -30,7 +30,7 @@ This library allows you to specify Azure Maps infrastructure declaratively in .N
 Infrastructure infra = new();
 
 MapsAccount account =
-    new(nameof(account), MapsAccount.ResourceVersions.V2025_10_01_PREVIEW)
+    new(nameof(account), MapsAccount.ResourceVersions.V2026_12_01)
     {
         Tags = { ["environment"] = "test" },
         Properties = new MapsAccountProperties { DisableLocalAuth = true },
