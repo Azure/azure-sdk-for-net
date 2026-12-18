@@ -1,35 +1,27 @@
 # .NET Foundry live sample pipeline
 
-[tests.yml](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/tests.yml)
-provisions the full Python-equivalent resource bundle for each active sample
+[tests.yml](../../../tests.yml)
+provisions a Standard Foundry project for each active sample
 worker, runs the .NET live samples, and cleans up the worker's temporary resource
 group even when provisioning or tests fail. Queueing it authorizes billable
 resources. There is no automatic CI or PR trigger.
 
 ## Resources
 
-[main.bicep](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/tests/Samples/ci/shared/infra/main.bicep) uses the copied Standard shared-identity template
-and unconditional feature modules to create:
+[main.bicep](./shared/infra/main.bicep) uses templates checked into the .NET
+SDK to create:
 
 - A Foundry account and project.
 - Storage, Cosmos DB, Search, their project connections, and account/project
   capability hosts required by Standard agents.
 - The project identity's native Cosmos data role and one configurable model
   deployment.
-- An authenticated GitHub MCP project connection.
-- A Linux Elastic Premium Function App, its hosting plan and queues, with a
-  separately published Python queue handler.
-- An embedding deployment, document container, populated Search index,
-  skillset and indexers.
-- A keyless Playwright workspace and browser-automation project connection.
-- Bing Grounding and Bing Custom Search accounts and project connections,
-  including the custom search configuration.
-- An OpenAPI project connection using the supplied external service key.
 
-All modules run regardless of sample selection. This increases cost and
-prerequisites even for a small smoke selection. There are no new managed
-identities or Azure IAM role assignments, and no existing validation project
-is used as the sample target. The Python pytest adapters are not invoked.
+The Search service is required by Standard agents; the pipeline does not create
+a sample index, documents, or an embedding deployment. It also does not
+deploy a Function App, queues, Bing, Playwright, MCP, or OpenAPI integrations.
+There are no new managed identities or Azure IAM role assignments. Workers
+read their assets from the SDK checkout and do not fetch them from another repo.
 
 ## Prerequisites
 
@@ -43,35 +35,21 @@ variables in the Library group, not as duplicate pipeline-level entries:
 | --- | --- |
 | `AZURE_SUBSCRIPTION_ID` | Explicit target subscription GUID. |
 | `AZURE_TENANT_ID` | Explicit target tenant GUID. |
-| `LLM_VALIDATION_PROJECT_ENDPOINT` | Shared validation-project endpoint; not used as the provisioned sample target. |
 
-Also maintain **secret** Library variables `MCP_GITHUB_PAT` (the complete GitHub
-PAT, including its prefix) and `PROJ_CONN_OPEN_API_KEY` (the TripAdvisor/OpenAPI
-service key). Both are required for every run. They are passed only into the
-provisioning task and read by the secret-only Bicep parameter file, never
-published as test bindings or written into plans, state or artifacts.
-Do not pass them as run parameters or command-line arguments.
-Remove duplicate pipeline-level entries for these five variables so they do not
-override the shared Library values. Library authorization is per pipeline; do
-not enable access for all pipelines.
+The sample pipeline does not use a validation project or integration secrets.
+Library authorization is per pipeline; do not enable access for all pipelines.
 
 Supply `identityResourceGroup` when queueing: the same permanent identity RG
-used by the Python sample pipeline. The existing resolver verifies the four
-bootstrap-owned project/account/search/function identities, their tags, owner,
-tenant, principal IDs, and common region. The Function identity is attached to
-the new Function App, and the Search identity runs the indexing deployment script.
-The region comes from these identities, not from an arbitrary fallback.
+used by the Python sample pipeline. The resolver verifies the bootstrap-owned
+project, account, and Search identities, their tags, owner, tenant, principal IDs,
+and common region. The region comes from these identities. The Function identity,
+if present in the group, is ignored.
 
 The service connection must already be authorized for the target subscription,
 resource-group/deployment operations, attachment of the existing identities,
 and native Cosmos SQL role assignments. It also needs the preconfigured
 subscription-scoped Foundry User grant so it can access each fresh project.
-The project identity must already have the Standard setup's service grants,
-Storage Queue Data Contributor and Playwright Workspace Contributor.
-The Function identity needs Storage Blob Data Owner and Storage Queue Data
-Contributor. The Search identity needs Search Service Contributor, Search Index
-Data Contributor, Storage Blob Data Contributor and Cognitive Services OpenAI User.
-Copying Bicep files or selecting a service connection does not transfer grants.
+The project identity must already have the Standard setup's service grants.
 See the
 [Python shared-identity setup](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/tests/samples/ci/README.md)
 for the bootstrap requirements and role-scope warnings.
@@ -79,16 +57,11 @@ for the bootstrap requirements and role-scope warnings.
 Workers never create or repair Azure IAM grants. The account identity remains
 without grants. Missing permissions fail
 provisioning or live tests explicitly; an authorized administrator must resolve
-them. Providers must be registered and regional account, model, Search, Cosmos,
-and Storage eligibility/quota must be available, together with the embedding
-model (`text-embedding-3-small`, version `1`, GlobalStandard capacity `10`),
-Elastic Premium Functions, Playwright and Bing availability.
+them. Regional account, model, Search, Cosmos, and Storage eligibility and quota
+must be available.
 Registered providers must include Microsoft.CognitiveServices, Microsoft.Storage,
-Microsoft.DocumentDB, Microsoft.Search, Microsoft.ManagedIdentity, Microsoft.Web,
-Microsoft.LoadTestService, Microsoft.Bing and Microsoft.ContainerInstance
-(used by the Search deployment script).
-Preflight checks do not reserve capacity across parallel workers or prove every
-feature's quota; a later module failure still triggers ownership-checked cleanup.
+Microsoft.DocumentDB, Microsoft.Search, and Microsoft.ManagedIdentity.
+Preflight checks do not reserve capacity across parallel workers.
 
 ## Execution and results
 
@@ -129,8 +102,8 @@ feature's quota; a later module failure still triggers ownership-checked cleanup
 - Each worker uses PowerShell 7.2+ and Azure CLI under the service connection.
   [Invoke-BundleProvisioning.ps1](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/tests/Samples/ci/Invoke-BundleProvisioning.ps1) creates an
   offline plan, resolves identities, calls the language-neutral provisioner,
-  and publishes bindings only after the bundle is Ready and the Function
-  queue trigger has been indexed. Partial failures retain cleanup state.
+  and publishes bindings only after Standard Foundry and the model are ready.
+  Partial failures retain cleanup state.
 - Model name, version, SKU, and capacity remain run parameters. The default is
   `gpt-4.1` (`2025-04-14`) for both classic Agents and Responses samples.
   `MODEL_PUBLISHER` is set to `OpenAI`, matching the Bicep model format, for
@@ -164,49 +137,17 @@ feature's quota; a later module failure still triggers ownership-checked cleanup
   Plans and provisioning/cleanup state are published in each
   worker's `standard-foundry` artifact, including on failure.
 
-Discovery selects only the requested runnable sync samples: deploying more resources does
-not automatically select every sample or make samples requiring other services
-(for example SharePoint, Fabric or hosted agents) runnable.
+Discovery selects only the requested runnable sync samples. Choose samples that
+can run with Standard Foundry alone, or supply additional resources separately.
 
 ## .NET environment compatibility
 
-The canonical Bicep outputs are retained. The wrapper also publishes these
-aliases, consumed by the existing .NET test environments:
+The worker publishes `FOUNDRY_PROJECT_ENDPOINT`, `FOUNDRY_MODEL_NAME`,
+`FOUNDRY_AGENT_NAME`, `AZURE_SUBSCRIPTION_ID`, `AZURE_TENANT_ID`, and
+`AZURE_RESOURCE_GROUP` after provisioning succeeds. The test environments
+read process environment variables rather than bootstrapping resources or
+loading the legacy encrypted test-resource environment file.
 
-| .NET variable | Bundle binding |
-| --- | --- |
-| `MCP_PROJECT_CONNECTION_NAME` | `MCP_PROJECT_CONNECTION_ID` (passed directly to `ProjectConnectionId`) |
-| `AI_SEARCH_CONNECTION_NAME` | `AI_SEARCH_PROJECT_CONNECTION_ID` (the .NET tools expect an ARM ID despite the variable name) |
-| `BING_CONNECTION_ID` / `BING_CONNECTION_NAME` | `BING_PROJECT_CONNECTION_ID` / `BING_PROJECT_CONNECTION_NAME` |
-| `CUSTOM_BING_CONNECTION_ID` / `CUSTOM_BING_CONNECTION_NAME` | `BING_CUSTOM_SEARCH_PROJECT_CONNECTION_ID` / `BING_CUSTOM_SEARCH_PROJECT_CONNECTION_NAME` |
-| `PLAYWRIGHT_CONNECTION_ID` / `PLAYWRIGHT_CONNECTION_NAME` | `BROWSER_AUTOMATION_PROJECT_CONNECTION_ID` / `BROWSER_AUTOMATION_PROJECT_CONNECTION_NAME` |
-| `BROWSER_AUTOMATION_NAME` | `BROWSER_AUTOMATION_PROJECT_CONNECTION_NAME` |
-| `STORAGE_QUEUE_URI` | `STORAGE_QUEUE_SERVICE_ENDPOINT`, without a trailing slash |
-
-OpenAPI connection ID/name and the custom Bing instance name already match.
-The shared provisioning PowerShell and ten full-bundle Bicep modules are
-identical to the Python package's copies; the common PowerShell scripts and
-Search-indexing test are grouped under `ci/shared` in both packages. Embedded
-Search code and documents,
-the Function handler, and shared validation scripts are synchronized too.
-Search retains the `index-sample` default and SmartView Glasses documents;
-the Function handler uses the weather contract and `weather-input-queue` /
-`weather-output-queue`. These defaults are not customized for .NET samples.
-The six basic smoke samples do not depend on those Search or Function contracts.
-The Function host's only remote dependency is `azure-functions`; no dependency
-is added to the .NET SDK.
-
-[DotNetSampleCiHelpers.ps1](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/tests/Samples/ci/DotNetSampleCiHelpers.ps1) contains only .NET
-environment aliases. NUnit discovery and test execution remain language-specific.
-The shared planner accepts `EnvironmentTemplatePath` for an explicit alternate
-binding contract; its default still discovers the full bundle. Resource changes
-belong in the shared files and must be synchronized in both repositories.
-Data-source, skillset and indexer names replace index-name underscores with
-hyphens because Azure Search permits underscores only in the index name.
-Each worker creates a fresh Search service and waits for each indexer's
-automatic initial execution. It does not reset or manually rerun the indexer,
-which would race that execution. A successful run must process documents
-without failures or enrichment warnings, and the final index must be searchable.
 The optional `New-SampleDeploymentPlan.ps1` adapter accepts the .NET queue
 manifest emitted by `New-SampleTestPlan.ps1`; it does not scan Python samples.
 `Invoke-SampleProvisioning.ps1` validates .NET assignments and rejects duplicate
@@ -236,19 +177,10 @@ Use PowerShell 7.2+ with Pester 4.10.1 from this directory:
 
 ```powershell
 Import-Module Pester -RequiredVersion 4.10.1
-Invoke-Pester -Script ./shared/validation -EnableExit
-Invoke-Pester -Script ./BundleProvisioning.Tests.ps1 -EnableExit
-Invoke-Pester -Script ./SampleTestPlan.Tests.ps1 -EnableExit
+Invoke-Pester -Script @('./shared/validation', './BundleProvisioning.Tests.ps1', './SampleTestPlan.Tests.ps1')
 ./shared/validation/Test-BicepTemplates.ps1
-python -m pytest ./shared/test_search_indexing.py
-python -m unittest discover -s ./shared/validation -p test_bundle_assets.py
 ```
 
-The Bicep checker compiles the complete bundle and inspects nested resources,
-secret parameters, module dependencies and non-secret outputs. No deployment
-is performed. Permanent identity bootstrap validation is separate: supply
-`-IdentityInfrastructurePath C:\repo\foundry-sdk-test-resources\shared-identities\infra`
-to include grant checks from a separate reviewed common-resource checkout.
-Offline checks do not establish live RBAC, regional feature
-availability or that live samples pass. Queue the existing pipeline only after
-reviewing its new billable footprint and setting both secret variables.
+The Bicep checker compiles the templates and verifies the exact resource types,
+identity bindings, and non-secret outputs without deploying. Offline checks do
+not verify live RBAC, regional availability, or that the live samples pass.

@@ -34,34 +34,6 @@ function Invoke-SampleAzure {
     }
 }
 
-function Get-SampleStandardTemplate {
-    param([Parameter(Mandatory)] [string] $OutputDirectory)
-
-    $sourceLock = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'infra/standard-setup.lock.json') -Raw | ConvertFrom-Json -AsHashtable
-    if ($sourceLock.repository -cne 'microsoft-foundry/foundry-samples' -or $sourceLock.commit -notmatch '^[a-f0-9]{40}$') {
-        throw 'Invalid official Standard setup source pin.'
-    }
-    $baseUri = 'https://raw.githubusercontent.com/{0}/{1}/{2}/' -f $sourceLock.repository, $sourceLock.commit, $sourceLock.path
-    $client = [Net.Http.HttpClient]::new()
-    try {
-        foreach ($entry in $sourceLock.files.GetEnumerator()) {
-            if ($entry.Key -notmatch '^(main\.bicep|modules-standard/[a-z-]+\.bicep)$' -or $entry.Value -notmatch '^[a-f0-9]{64}$') {
-                throw 'Invalid Bicep source path or checksum in the source pin.'
-            }
-            $bytes = $client.GetByteArrayAsync($baseUri + $entry.Key).GetAwaiter().GetResult()
-            $checksum = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
-            if ($checksum -cne $entry.Value) { throw "Official Bicep source checksum mismatch: $($entry.Key)" }
-            $destination = Join-Path $OutputDirectory $entry.Key
-            $null = New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force
-            [IO.File]::WriteAllBytes($destination, $bytes)
-        }
-    } finally {
-        $client.Dispose()
-    }
-    Write-Host ('Verified {0} official Standard setup Bicep files at commit {1}.' -f $sourceLock.files.Count, $sourceLock.commit)
-    return (Join-Path $OutputDirectory 'main.bicep')
-}
-
 function Get-SampleBicepEnvironmentNames {
     param([Parameter(Mandatory)] [string] $BicepPath)
 
@@ -229,13 +201,6 @@ function Assert-SampleResourceGroupOwnership {
     }
 }
 
-function Assert-SampleMcpPat {
-    # No PAT command-line parameter, .env import, or secret-bearing return value.
-    if ([string] $env:MCP_GITHUB_PAT -notmatch '^(github_pat_[A-Za-z0-9_]+|ghp_[A-Za-z0-9]+)$') {
-        throw 'Set MCP_GITHUB_PAT as an ADO secret containing the complete GitHub PAT (github_pat_... or ghp_...).'
-    }
-}
-
 function Get-SampleIdentityResourceGroup {
     param([AllowNull()] [AllowEmptyString()] [string] $Name)
 
@@ -250,7 +215,7 @@ function Get-SampleIdentityPurposeFromName {
     param([AllowNull()] [string] $Name)
 
     # Identities created by Deploy-Identities.ps1 carry the purpose as a -{purpose}- name segment.
-    $found = @(@('project', 'account', 'search', 'function') | Where-Object { $Name -imatch ('-{0}-' -f $_) })
+    $found = @(@('project', 'account', 'search') | Where-Object { $Name -imatch ('-{0}-' -f $_) })
     if ($found.Count -eq 1) { return $found[0] }
     return $null
 }
@@ -260,11 +225,11 @@ function Assert-SampleResolvedIdentityBindings {
 
     if ($Plan['location'] -cnotmatch '\A[a-z][a-z0-9]{0,29}\z' -or
         $Plan['identityOwner'] -cnotmatch '\A[a-f0-9]{32}\z' -or
-        $Plan['sharedIdentities'] -isnot [System.Collections.IDictionary] -or $Plan.sharedIdentities.Count -ne 4 -or
-        $Plan['identityPrincipalIds'] -isnot [System.Collections.IDictionary] -or $Plan.identityPrincipalIds.Count -ne 4) {
-        throw 'The deployment plan must bind the four bootstrap-owned shared identities and verified region.'
+        $Plan['sharedIdentities'] -isnot [System.Collections.IDictionary] -or $Plan.sharedIdentities.Count -ne 3 -or
+        $Plan['identityPrincipalIds'] -isnot [System.Collections.IDictionary] -or $Plan.identityPrincipalIds.Count -ne 3) {
+        throw 'The deployment plan must bind the three Standard Foundry identities and verified region.'
     }
-    foreach ($purpose in @('project', 'account', 'search', 'function')) {
+    foreach ($purpose in @('project', 'account', 'search')) {
         $id = $Plan.sharedIdentities[$purpose]
         $binding = [regex]::Match([string]$id, '(?i)\A/subscriptions/(?<sub>[a-f0-9-]{36})/resourceGroups/(?<rg>[^/]+)/providers/Microsoft.ManagedIdentity/userAssignedIdentities/(?<name>[^/]+)\z')
         if (-not $binding.Success -or $binding.Groups['sub'].Value -ine $Plan.subscriptionId -or
@@ -306,7 +271,7 @@ function Resolve-SampleIdentitySelection {
         $all += @($page.value); $uri = [string] $page['nextLink']
     } while ($uri)
     $ids = @{}; $principals = @{}; $location = $null; $owner = $null
-    foreach ($purpose in @('project', 'account', 'search', 'function')) {
+    foreach ($purpose in @('project', 'account', 'search')) {
         $candidates = @($all | Where-Object { $_ -is [System.Collections.IDictionary] -and (Get-SampleIdentityPurposeFromName -Name ([string] $_['name'])) -ceq $purpose })
         if ($candidates.Count -ne 1) { throw "The identity resource group must contain exactly one managed identity with a -$purpose- name segment; missing or duplicate matches are not allowed." }
         $identity = $candidates[0]
@@ -335,12 +300,12 @@ function Get-SampleSharedIdentities {
 
     Assert-SampleRunPlan -Plan $Plan
     if ($Plan['identityResolution'] -cne 'Resolved') { throw 'Resolve the shared identities from the identity resource group before provisioning.' }
-    if ($Plan['sharedIdentities'] -isnot [System.Collections.IDictionary] -or $Plan.sharedIdentities.Count -ne 4) {
-        throw 'The deployment plan must bind the four bootstrap-owned shared identities.'
+    if ($Plan['sharedIdentities'] -isnot [System.Collections.IDictionary] -or $Plan.sharedIdentities.Count -ne 3) {
+        throw 'The deployment plan must bind the three Standard Foundry identities.'
     }
     $identities = @{}
     $identityOwner = $null
-    foreach ($purpose in @('project', 'account', 'search', 'function')) {
+    foreach ($purpose in @('project', 'account', 'search')) {
         $expected = $Plan.sharedIdentities[$purpose]
         $identity = Invoke-SampleAzure -Arguments @('rest', '--method', 'get', '--subscription', $Plan.subscriptionId, '--url',
             ('https://management.azure.com{0}?api-version=2023-01-31' -f $expected)) -Sensitive
@@ -357,7 +322,7 @@ function Get-SampleSharedIdentities {
             throw 'Cannot verify the bootstrap-owned shared identity; no resources were changed.'
         }
         if ($identityOwner -and $identityOwner -cne $identity.tags['sample-ci-owner']) {
-            throw 'The four shared identities do not belong to one bootstrap-owned set.'
+            throw 'The Standard Foundry identities do not belong to one bootstrap-owned set.'
         }
         $identityOwner = $identity.tags['sample-ci-owner']
         if ($Plan.identityOwner -cne $identityOwner -or
@@ -365,52 +330,6 @@ function Get-SampleSharedIdentities {
         $identities[$purpose] = @{ resourceId = $identity.id; principalId = $identity.properties.principalId }
     }
     return $identities
-}
-
-function Publish-SampleFunctionApp {
-    param([Parameter(Mandatory)] [hashtable] $Plan,
-        [Parameter(Mandatory)] [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]{0,58}[a-zA-Z0-9]$')] [string] $FunctionAppName,
-        [string] $SourceDirectory = (Join-Path $PSScriptRoot 'function_app'))
-
-    Assert-SampleRunPlan -Plan $Plan
-    $files = @('function_app.py', 'host.json', 'requirements.txt')
-    foreach ($file in $files) {
-        if (-not (Test-Path -LiteralPath (Join-Path $SourceDirectory $file) -PathType Leaf)) {
-            throw "Missing Function App source file '$file'; no code was published."
-        }
-    }
-    $zipPath = Join-Path ([IO.Path]::GetTempPath()) ('sample-function-' + [guid]::NewGuid().ToString('N') + '.zip')
-    try {
-        $archive = [IO.Compression.ZipFile]::Open($zipPath, [IO.Compression.ZipArchiveMode]::Create)
-        try {
-            foreach ($file in $files) {
-                $entry = $archive.CreateEntry($file)
-                $entry.LastWriteTime = [DateTimeOffset]::new(2000, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
-                $entryStream = $entry.Open()
-                try {
-                    $sourceStream = [IO.File]::OpenRead((Join-Path $SourceDirectory $file))
-                    try { $sourceStream.CopyTo($entryStream) } finally { $sourceStream.Dispose() }
-                } finally { $entryStream.Dispose() }
-            }
-        } finally { $archive.Dispose() }
-        $null = Invoke-SampleAzure -Arguments @('functionapp', 'deployment', 'source', 'config-zip',
-            '--name', $FunctionAppName, '--resource-group', $Plan.resourceGroup, '--subscription', $Plan.subscriptionId,
-            '--src', $zipPath, '--build-remote', 'true', '--timeout', '1200') -Sensitive
-        for ($attempt = 1; $attempt -le 30; $attempt++) {
-            $functions = @(Invoke-SampleAzure -Arguments @('functionapp', 'function', 'list', '--name', $FunctionAppName,
-                '--resource-group', $Plan.resourceGroup, '--subscription', $Plan.subscriptionId, '--query', '[].name') -Sensitive)
-            if (@($functions | Where-Object { ($_ -split '/')[-1] -ceq 'queue_trigger' }).Count -eq 1) {
-                return
-            }
-            if ($attempt -lt 30) {
-                Write-Host ('Waiting for queue_trigger indexing after publication (check {0}/30).' -f $attempt)
-                Start-Sleep -Seconds 10
-            }
-        }
-        throw 'The published Function App did not index queue_trigger after 30 checks; sample execution is disabled.'
-    } finally {
-        if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
-    }
 }
 
 function Assert-SampleBatchCapacity {
@@ -426,7 +345,7 @@ function Assert-SampleBatchCapacity {
         foreach ($key in @('subscriptionId', 'tenantId', 'definitionId', 'buildId', 'location', 'identityResourceGroup')) {
             if ($plan[$key] -cne $first[$key]) { throw 'Test queues must share one explicit target and pipeline run.' }
         }
-        foreach ($purpose in @('project', 'account', 'search', 'function')) {
+        foreach ($purpose in @('project', 'account', 'search')) {
             if ($plan['sharedIdentities'][$purpose] -cne $first['sharedIdentities'][$purpose]) {
                 throw 'All test queues must use the same shared identity set.'
             }

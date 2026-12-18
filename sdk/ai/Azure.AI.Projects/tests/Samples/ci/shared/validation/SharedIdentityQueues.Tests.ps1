@@ -75,7 +75,7 @@ function New-OfflineQueuePlan {
     $plan.identityOwner = '0123456789abcdef0123456789abcdef'
     $plan.identityPrincipalIds = @{
         project = '44444444-4444-4444-4444-444444444444'; account = '55555555-5555-5555-5555-555555555555'
-        search = '66666666-6666-6666-6666-666666666666'; function = '77777777-7777-7777-7777-777777777777'
+        search = '66666666-6666-6666-6666-666666666666'
     }
     $plan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'deployment-plan.json') -Encoding utf8
     return $plan
@@ -100,7 +100,6 @@ function Get-QueueTestIdentityIds {
         project = $root + "/mi-azsdk-sample-project-$NameSuffix"
         account = $root + "/mi-azsdk-sample-account-$NameSuffix"
         search = $root + "/mi-azsdk-sample-search-$NameSuffix"
-        function = $root + "/mi-azsdk-sample-function-$NameSuffix"
     }
 }
 
@@ -110,7 +109,7 @@ Describe 'Offline queue ownership and deployment plans' {
         Mock Invoke-RestMethod { throw 'Offline queue planning must not contact the network.' }
     }
 
-    It 'creates four unique run-owned groups while binding the same four static shared identities' {
+    It 'creates four unique run-owned groups while binding the same three Standard Foundry identities' {
         Invoke-QueueTestEnvironment {
             $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'plans'))
             $assignments = New-TestQueueAssignments
@@ -129,7 +128,7 @@ Describe 'Offline queue ownership and deployment plans' {
                 @($plan.selectedTests).Count | Should Be 1
                 $plan.selectedTests[0].fullName | Should BeExactly $assignments[$plan.queueName].selectedTests[0].fullName
                 $plan.filter | Should BeExactly $assignments[$plan.queueName].filter
-                $plan.sharedIdentities.Count | Should Be 4
+                $plan.sharedIdentities.Count | Should Be 3
                 foreach ($purpose in $expectedIdentities.Keys) {
                     $plan.sharedIdentities[$purpose] | Should Be $expectedIdentities[$purpose]
                 }
@@ -246,7 +245,6 @@ Describe 'Bootstrap-owned shared identity bindings' {
                 project = '44444444-4444-4444-4444-444444444444'
                 account = '55555555-5555-5555-5555-555555555555'
                 search = '66666666-6666-6666-6666-666666666666'
-                function = '77777777-7777-7777-7777-777777777777'
             }
             tagChanges = @{}
         }
@@ -282,16 +280,16 @@ Describe 'Bootstrap-owned shared identity bindings' {
         }
     }
 
-    It 'verifies exactly the four permanent identities at their pinned resource IDs' {
+    It 'verifies exactly the three Standard Foundry identities at their pinned resource IDs' {
         Invoke-QueueTestEnvironment {
             $plan = New-OfflineQueuePlan -OutputDirectory (Join-Path $TestDrive 'shared-identities')
             $identities = Get-SampleSharedIdentities -Plan $plan
-            $identities.Count | Should Be 4
+            $identities.Count | Should Be 3
             foreach ($purpose in $script:sharedIdentityFixture.ids.Keys) {
                 $identities[$purpose].resourceId | Should Be $script:sharedIdentityFixture.ids[$purpose]
                 $identities[$purpose].principalId | Should Be $script:sharedIdentityFixture.principals[$purpose]
             }
-            Assert-MockCalled Invoke-SampleAzure -Times 4 -Exactly -Scope It
+            Assert-MockCalled Invoke-SampleAzure -Times 3 -Exactly -Scope It
             $script:queueAzureCalls.Count | Should Be 0
         }
     }
@@ -303,11 +301,11 @@ Describe 'Bootstrap-owned shared identity bindings' {
             $script:sharedIdentityFixture.ids = Get-QueueTestIdentityIds -ResourceGroup $group -NameSuffix 'uksouth-010126_000000'
             $script:sharedIdentityFixture.responseLocation = 'uksouth'
             $identities = Get-SampleSharedIdentities -Plan $plan
-            $identities.Count | Should Be 4
-            foreach ($purpose in @('project', 'account', 'search', 'function')) {
+            $identities.Count | Should Be 3
+            foreach ($purpose in @('project', 'account', 'search')) {
                 $identities[$purpose].resourceId | Should BeExactly $script:sharedIdentityFixture.ids[$purpose]
             }
-            Assert-MockCalled Invoke-SampleAzure -Times 4 -Exactly -Scope It
+            Assert-MockCalled Invoke-SampleAzure -Times 3 -Exactly -Scope It
             $script:queueAzureCalls.Count | Should Be 0
         }
     }
@@ -373,7 +371,7 @@ Describe 'Bootstrap-owned shared identity bindings' {
         param($Label, $Mode)
         Invoke-QueueTestEnvironment {
             $plan = New-OfflineQueuePlan -OutputDirectory (Join-Path $TestDrive 'invalid-bindings')
-            $purposes = @('project', 'account', 'search', 'function')
+            $purposes = @('project', 'account', 'search')
             for ($index = 0; $index -lt $purposes.Count; $index++) {
                 $purpose = $purposes[$index]
                 if ($Mode -eq 'case') {
@@ -391,7 +389,7 @@ Describe 'Bootstrap-owned shared identity bindings' {
         }
     }
 
-    It 'requires exactly four shared identity bindings: <Label>' -TestCases @(
+    It 'requires exactly three shared identity bindings: <Label>' -TestCases @(
         @{ Label = 'missing binding'; Extra = $false },
         @{ Label = 'extra binding'; Extra = $true }
     ) {
@@ -399,8 +397,8 @@ Describe 'Bootstrap-owned shared identity bindings' {
         Invoke-QueueTestEnvironment {
             $plan = New-OfflineQueuePlan -OutputDirectory (Join-Path $TestDrive 'binding-count')
             if ($Extra) { $plan.sharedIdentities['extra'] = $plan.sharedIdentities.project }
-            else { $plan.sharedIdentities.Remove('function') }
-            { Get-SampleSharedIdentities -Plan $plan } | Should Throw 'four bootstrap-owned shared identities'
+            else { $plan.sharedIdentities.Remove('search') }
+            { Get-SampleSharedIdentities -Plan $plan } | Should Throw 'three Standard Foundry identities'
             Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It
             $script:queueAzureCalls.Count | Should Be 0
         }
@@ -442,10 +440,10 @@ Describe 'Bootstrap-owned shared identity bindings' {
             foreach ($plan in $plans) {
                 $env:SAMPLE_QUEUE_NAME = $plan.queueName
                 $identities = Get-SampleSharedIdentities -Plan $plan
-                $identities.Count | Should Be 4
+                $identities.Count | Should Be 3
                 $identities.project.principalId | Should Be $script:sharedIdentityFixture.principals.project
             }
-            Assert-MockCalled Invoke-SampleAzure -Times 16 -Exactly -Scope It
+            Assert-MockCalled Invoke-SampleAzure -Times 12 -Exactly -Scope It
             Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It -ParameterFilter {
                 $Arguments -contains 'create' -or $Arguments -contains 'put' -or $Arguments -contains 'delete' -or
                 ($Arguments -join ' ') -match 'Microsoft.Authorization/roleAssignments'

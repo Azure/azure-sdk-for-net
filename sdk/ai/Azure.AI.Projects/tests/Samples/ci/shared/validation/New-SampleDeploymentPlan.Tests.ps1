@@ -4,7 +4,6 @@
 
 . (Join-Path $PSScriptRoot '..\..\SampleTestPlanHelpers.ps1')
 . (Join-Path $PSScriptRoot '..\SampleCiHelpers.ps1')
-. (Join-Path $PSScriptRoot '..\..\DotNetSampleCiHelpers.ps1')
 
 Describe 'Offline deployment-plan defaults' {
     BeforeEach {
@@ -72,7 +71,7 @@ Describe 'Offline deployment-plan defaults' {
         $plan.sampleModel.version | Should Be 'auto'
     }
 
-    It 'plans the registered Azure Function sample with all queue bindings without contacting Azure' {
+    It 'does not add Function resources to the plan when an Azure Function sample is selected' {
         $script:functionAssignment | ConvertTo-Json -Depth 5 |
             Set-Content -LiteralPath $script:planArguments.SelectionManifest -Encoding utf8
         & {
@@ -85,29 +84,11 @@ Describe 'Offline deployment-plan defaults' {
             $plan.selectedTests[0][$field] | Should BeExactly $script:functionAssignment.selectedTests[0][$field]
         }
         $plan.filter | Should BeExactly $script:functionAssignment.filter
-        foreach ($name in @('STORAGE_INPUT_QUEUE_NAME', 'STORAGE_OUTPUT_QUEUE_NAME', 'STORAGE_QUEUE_SERVICE_ENDPOINT')) {
-            $plan.environmentBindings -contains $name | Should Be $true
-        }
-        $environment = @{}
-        foreach ($name in $plan.environmentBindings) { $environment[$name] = 'test-value' }
-        $environment.STORAGE_QUEUE_SERVICE_ENDPOINT = 'https://storage.queue.core.windows.net/'
-        $bindings = Get-DotNetSampleEnvironment -Environment $environment
-        $bindings.STORAGE_QUEUE_URI | Should BeExactly 'https://storage.queue.core.windows.net'
-        $bindings.STORAGE_INPUT_QUEUE_NAME | Should BeExactly $environment.STORAGE_INPUT_QUEUE_NAME
-        $bindings.STORAGE_OUTPUT_QUEUE_NAME | Should BeExactly $environment.STORAGE_OUTPUT_QUEUE_NAME
+        ($plan.environmentBindings -join ',') | Should BeExactly (
+            'AZURE_RESOURCE_GROUP,AZURE_SUBSCRIPTION_ID,AZURE_TENANT_ID,FOUNDRY_AGENT_NAME,FOUNDRY_MODEL_NAME,FOUNDRY_PROJECT_ENDPOINT')
     }
 
-    It 'includes all Function bindings even for the AgentsBasics selection' {
-        & $script:planScript @script:planArguments
-        $plan = Get-Content -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-        $functionBindings = @('FUNCTION_APP_NAME', 'FUNCTION_APP_URL', 'STORAGE_INPUT_QUEUE_NAME',
-            'STORAGE_OUTPUT_QUEUE_NAME', 'STORAGE_QUEUE_SERVICE_ENDPOINT')
-        foreach ($name in $functionBindings) {
-            $plan.environmentBindings -contains $name | Should Be $true
-        }
-    }
-
-    It 'deploys and publishes the Function App outside sample-selection conditions' {
+    It 'deploys Standard Foundry outside sample-selection conditions' {
         $tokens = $null
         $parseErrors = $null
         $path = (Resolve-Path (Join-Path $PSScriptRoot '../Invoke-ResourceProvisioning.ps1')).Path
@@ -116,12 +97,11 @@ Describe 'Offline deployment-plan defaults' {
         $commands = @($ast.FindAll({
             param($node)
             $node -is [System.Management.Automation.Language.CommandAst] -and (
-                $node.GetCommandName() -eq 'Publish-SampleFunctionApp' -or
-                ($node.GetCommandName() -eq 'Invoke-SampleAzure' -and
-                    $node.Extent.Text.Contains('-Arguments $bundleArguments'))
+                $node.GetCommandName() -eq 'Invoke-SampleAzure' -and
+                    $node.Extent.Text.Contains('-Arguments $bundleArguments')
             )
         }, $true))
-        $commands.Count | Should Be 2
+        $commands.Count | Should Be 1
         foreach ($command in $commands) {
             for ($parent = $command.Parent; $null -ne $parent; $parent = $parent.Parent) {
                 ($parent -is [System.Management.Automation.Language.IfStatementAst]) | Should Be $false
@@ -197,7 +177,7 @@ Describe 'Offline deployment-plan defaults' {
     It 'derives the saved bindings from the Bicep output and excludes the validation endpoint' {
         & $script:planScript @script:planArguments
         $plan = Get-Content -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-        foreach ($name in @('FOUNDRY_PROJECT_ENDPOINT', 'FOUNDRY_MODEL_NAME', 'FOUNDRY_AGENT_NAME', 'MCP_PROJECT_CONNECTION_ID',
+        foreach ($name in @('FOUNDRY_PROJECT_ENDPOINT', 'FOUNDRY_MODEL_NAME', 'FOUNDRY_AGENT_NAME',
                 'AZURE_SUBSCRIPTION_ID', 'AZURE_TENANT_ID', 'AZURE_RESOURCE_GROUP')) {
             @($plan.environmentBindings) -contains $name | Should Be $true
         }

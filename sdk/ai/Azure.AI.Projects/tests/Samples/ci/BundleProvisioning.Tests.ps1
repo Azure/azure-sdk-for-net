@@ -3,89 +3,35 @@
 #Requires -Version 7.2
 
 . (Join-Path $PSScriptRoot 'shared/SampleCiHelpers.ps1')
-. (Join-Path $PSScriptRoot 'DotNetSampleCiHelpers.ps1')
 
-Describe 'Full bundle .NET bindings' {
-    It 'imports the shared Library group without overriding its environment or secrets' {
+Describe 'Standard Foundry pipeline bindings' {
+    It 'uses checked-in provisioning, with no external fetch or integration secrets' {
         $pipeline = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../../../tests.yml') -Raw
-        $variables = [regex]::Match($pipeline, '(?ms)^variables:\r?\n(?<body>.*?)^extends:').Groups['body'].Value
-        $variables.Trim() | Should BeExactly '- group: Foundry SDK Env Vars and Secrets'
-        $variables | Should Not Match 'AZURE_SUBSCRIPTION_ID|AZURE_TENANT_ID|LLM_VALIDATION_PROJECT_ENDPOINT|MCP_GITHUB_PAT|PROJ_CONN_OPEN_API_KEY'
-    }
-
-    BeforeEach {
-        $script:environment = @{}
-        foreach ($name in @(Get-SampleEnvironmentNames)) { $script:environment[$name] = "https://example.invalid/$name" }
-        $script:environment.MCP_PROJECT_CONNECTION_ID = '/subscriptions/unit/projects/project/connections/mcp'
-        $script:environment.STORAGE_QUEUE_SERVICE_ENDPOINT = 'https://storage.queue.core.windows.net/'
-    }
-
-    It 'maps names and IDs without altering the canonical environment' {
-        $bindings = Get-DotNetSampleEnvironment -Environment $script:environment
-        $bindings.MCP_PROJECT_CONNECTION_NAME | Should BeExactly $script:environment.MCP_PROJECT_CONNECTION_ID
-        $bindings.AI_SEARCH_CONNECTION_NAME | Should BeExactly $script:environment.AI_SEARCH_PROJECT_CONNECTION_ID
-        $bindings.BING_CONNECTION_ID | Should BeExactly $script:environment.BING_PROJECT_CONNECTION_ID
-        $bindings.BING_CONNECTION_NAME | Should BeExactly $script:environment.BING_PROJECT_CONNECTION_NAME
-        $bindings.CUSTOM_BING_CONNECTION_ID | Should BeExactly $script:environment.BING_CUSTOM_SEARCH_PROJECT_CONNECTION_ID
-        $bindings.CUSTOM_BING_CONNECTION_NAME | Should BeExactly $script:environment.BING_CUSTOM_SEARCH_PROJECT_CONNECTION_NAME
-        $bindings.PLAYWRIGHT_CONNECTION_ID | Should BeExactly $script:environment.BROWSER_AUTOMATION_PROJECT_CONNECTION_ID
-        $bindings.PLAYWRIGHT_CONNECTION_NAME | Should BeExactly $script:environment.BROWSER_AUTOMATION_PROJECT_CONNECTION_NAME
-        $bindings.BROWSER_AUTOMATION_NAME | Should BeExactly $script:environment.BROWSER_AUTOMATION_PROJECT_CONNECTION_NAME
-        $bindings.STORAGE_QUEUE_URI | Should BeExactly 'https://storage.queue.core.windows.net'
-        $bindings.OPENAPI_PROJECT_CONNECTION_ID | Should BeExactly $script:environment.OPENAPI_PROJECT_CONNECTION_ID
-        $bindings.BING_CUSTOM_SEARCH_INSTANCE_NAME | Should BeExactly $script:environment.BING_CUSTOM_SEARCH_INSTANCE_NAME
-        $script:environment.ContainsKey('STORAGE_QUEUE_URI') | Should Be $false
-        foreach ($name in $script:environment.Keys) {
-            $bindings[$name] | Should BeExactly $script:environment[$name]
-        }
-    }
-
-    It 'rejects incomplete or secret-bearing environments before publishing' {
-        $script:environment.Remove('OPENAPI_PROJECT_CONNECTION_ID')
-        { Get-DotNetSampleEnvironment -Environment $script:environment } | Should Throw 'non-secret environment'
-        $script:environment.OPENAPI_PROJECT_CONNECTION_ID = 'connection'
-        $script:environment.ACCESS_TOKEN = 'unit-test-placeholder'
-        { Get-DotNetSampleEnvironment -Environment $script:environment } | Should Throw 'non-secret environment'
-    }
-
-    It 'publishes the deployed model publisher required by the deployment sample' {
-        $pipeline = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../../../tests.yml') -Raw
-        $testEnvironment = [regex]::Match($pipeline, '(?ms)^    EnvVars:\r?\n(?<body>.*?)^    PreSteps:').Groups['body'].Value
-        $testEnvironment | Should Match '(?m)^      MODEL_PUBLISHER: OpenAI\r?$'
-        foreach ($template in @('sample-resources.bicep')) {
-            $model = Get-Content -LiteralPath (Join-Path $PSScriptRoot "shared/infra/$template") -Raw
-            $model | Should Match "(?m)^      format: 'OpenAI'\r?$"
-        }
-    }
-
-    It 'publishes aliases as pipeline variables, keeps only fixed test settings in EnvVars, and confines secrets to provisioning' {
-        $pipeline = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../../../tests.yml') -Raw
-        $provisioningScript = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Invoke-BundleProvisioning.ps1') -Raw
-        $pipeline | Should Match 'Invoke-BundleProvisioning.ps1'
-        $pipeline | Should Not Match 'Invoke-StandardProvisioning.ps1'
-        $pipeline | Should Match 'MCP_GITHUB_PAT: \$\(MCP_GITHUB_PAT\)'
-        $pipeline | Should Match 'PROJ_CONN_OPEN_API_KEY: \$\(PROJ_CONN_OPEN_API_KEY\)'
-        $testEnvironment = [regex]::Match($pipeline, '(?ms)^    EnvVars:\r?\n(?<body>.*?)^    PreSteps:').Groups['body'].Value
-        $testEnvironment | Should Not Match 'MCP_GITHUB_PAT|PROJ_CONN_OPEN_API_KEY'
-        @([regex]::Matches($testEnvironment, '(?m)^      [A-Z][A-Z0-9_]*:')).Count | Should Be 4
-        $testEnvironment | Should Match '(?m)^      CLIENTMODEL_TEST_MODE: Live\r?$'
-        $testEnvironment | Should Match '(?m)^      MODEL_PUBLISHER: OpenAI\r?$'
-        $testEnvironment | Should Match '(?m)^      AZURE_SUBSCRIPTION_ID: \$\(AZURE_SUBSCRIPTION_ID\)\r?$'
-        $testEnvironment | Should Match '(?m)^      AZURE_TENANT_ID: \$\(AZURE_TENANT_ID\)\r?$'
-        $bindings = Get-DotNetSampleEnvironment -Environment $script:environment
-        foreach ($name in @('MCP_PROJECT_CONNECTION_NAME', 'AI_SEARCH_CONNECTION_NAME',
-            'BING_CONNECTION_ID', 'BING_CONNECTION_NAME', 'CUSTOM_BING_CONNECTION_ID', 'CUSTOM_BING_CONNECTION_NAME',
-            'PLAYWRIGHT_CONNECTION_ID', 'PLAYWRIGHT_CONNECTION_NAME', 'BROWSER_AUTOMATION_NAME',
-            'OPENAPI_PROJECT_CONNECTION_ID', 'OPENAPI_PROJECT_CONNECTION_NAME', 'STORAGE_QUEUE_URI')) {
-            $bindings.ContainsKey($name) | Should Be $true
-            $provisioningScript | Should Match '##vso\[task\.setvariable variable=\$name\]'
-        }
+        $pipeline | Should Match 'group: Foundry SDK Env Vars and Secrets'
+        $pipeline | Should Match 'Invoke-BundleProvisioning\.ps1'
+        $pipeline | Should Not Match 'Get-SharedSampleResources|FOUNDRY_SDK_TEST_RESOURCES_URL|MCP_GITHUB_PAT|PROJ_CONN_OPEN_API_KEY'
+        $pipeline | Should Match '(?m)^      MODEL_PUBLISHER: OpenAI\r?$'
         $pipeline | Should Match 'condition: always\(\)'
-        $pipeline | Should Match 'Remove-SampleResources.ps1'
+        $pipeline | Should Match 'Remove-SampleResources\.ps1'
+    }
+
+    It 'accepts only the six Standard Foundry environment bindings' {
+        $expected = 'AZURE_RESOURCE_GROUP', 'AZURE_SUBSCRIPTION_ID', 'AZURE_TENANT_ID',
+            'FOUNDRY_AGENT_NAME', 'FOUNDRY_MODEL_NAME', 'FOUNDRY_PROJECT_ENDPOINT'
+        $names = @(Get-SampleEnvironmentNames)
+        ($names -join ',') | Should BeExactly ($expected -join ',')
+        $environment = @{}
+        foreach ($name in $expected) { $environment[$name] = 'test-value' }
+        Assert-SampleEnvironment -Environment $environment -Names $names
+        $environment.Remove('FOUNDRY_MODEL_NAME')
+        { Assert-SampleEnvironment -Environment $environment -Names $names } | Should Throw 'non-secret environment'
+        $environment.FOUNDRY_MODEL_NAME = 'gpt-4.1'
+        $environment.ACCESS_TOKEN = 'unit-test-placeholder'
+        { Assert-SampleEnvironment -Environment $environment -Names $names } | Should Throw 'non-secret environment'
     }
 }
 
-Describe 'Full bundle worker orchestration' {
+Describe 'Standard Foundry worker orchestration' {
     BeforeEach {
         $script:outputDirectory = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
         $script:arguments = @{
@@ -128,8 +74,6 @@ function Assert-SampleEnvironment { param($Environment, $Names)
     if ($Environment.Count -ne 1 -or -not $Environment.Contains('FOUNDRY_PROJECT_ENDPOINT')) { throw 'Unexpected environment.' }
 }
 '@ | Set-Content -LiteralPath (Join-Path $shared 'SampleCiHelpers.ps1')
-        'function Get-DotNetSampleEnvironment { param($Environment) $Environment }' |
-            Set-Content -LiteralPath (Join-Path $fixture 'DotNetSampleCiHelpers.ps1')
         @'
 param($OutputDirectory, $IdentityResourceGroup, $QueueName, $ModelName, $ModelVersion, $ModelSku, $ModelCapacity)
 $null = New-Item -ItemType Directory -Path $OutputDirectory

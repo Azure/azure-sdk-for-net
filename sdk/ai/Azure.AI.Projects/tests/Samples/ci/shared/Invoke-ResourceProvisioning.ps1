@@ -9,9 +9,9 @@ Validates infrastructure plans and provisions Azure resources for any SDK langua
 .DESCRIPTION
 Admission mode resolves shared identities and checks batch capacity
 before provisioning workers start. Provision mode requires -ConfirmProvisioning, creates
-a fresh run-owned resource group, and deploys the complete resource bundle: Foundry,
-Storage, Cosmos DB, Search, model and MCP resources, and a Function App with its published
-queue handler. The sample query selects tests, not resources or prerequisites.
+a fresh run-owned resource group, and deploys Standard Foundry with its required
+Storage, Cosmos DB, and Search services and one model. Sample selection does not
+change the deployment.
 
 Uses existing shared identities without changing their bootstrap grants. Saves deployment
 status, non-secret environment bindings, and resource inventories for subsequent test and
@@ -68,11 +68,6 @@ Assert-SampleRunPlan -Plan $plan -QueueName $QueueName
 if ($plan.ContainsKey('identityResolution') -and $plan.identityResolution -cne 'Resolved') { throw 'Only an admitted, resolved identity plan may provision resources.' }
 # A retry must get fresh ownership and state; adopting an earlier attempt could make cleanup target its resources.
 if (Test-Path -LiteralPath $StatePath) { throw 'Deployment state already exists. Do not adopt or overwrite a previous attempt.' }
-Assert-SampleMcpPat
-if ([string]::IsNullOrWhiteSpace($env:PROJ_CONN_OPEN_API_KEY) -or $env:PROJ_CONN_OPEN_API_KEY -match '^\$\(.+\)$') {
-    throw 'Set PROJ_CONN_OPEN_API_KEY as an ADO secret containing the OpenAPI service key; no resources were changed.'
-}
-
 $runnerIdentity = Set-SampleSubscriptionContext -Plan $plan
 $subscription = Get-SampleSubscriptionId
 $exists = Invoke-SampleAzure -Arguments @('group', 'exists', '--name', $plan.resourceGroup, '--subscription', $subscription)
@@ -123,36 +118,29 @@ try {
     Assert-SampleResourceGroupOwnership -Plan $plan -ResourceGroup $group -SubscriptionId $subscription
 
     # Bicep owns resource ordering and module wiring; new resources belong in the root template, not this script.
-    $state['provisioningStep'] = 'ResourceBundle'
-    Write-Host 'Deploying the complete shared-identity resource bundle (capability hosts can take 10-20 minutes).'
+    $state['provisioningStep'] = 'StandardFoundry'
+    Write-Host 'Deploying Standard Foundry (capability hosts can take 10-20 minutes).'
     $modelParameters = @{ name = $sampleModel.name; version = $sampleModel.version; sku = $sampleModel.sku; capacity = $sampleModel.capacity }
-    $bundleArguments = @('deployment', 'group', 'create', '--name', 'resource-bundle',
+    $bundleArguments = @('deployment', 'group', 'create', '--name', 'standard-foundry',
         '--resource-group', $plan.resourceGroup, '--subscription', $subscription,
         '--template-file', $bundleTemplatePath,
-        '--parameters', (Join-Path $PSScriptRoot 'infra/sample-resources.bicepparam'),
+        '--parameters',
         "location=$($plan.location)", "accountPrefix=$($plan.accountPrefix)",
-        "deploymentTimestamp=$($plan.deploymentTimestamp)", "ownerToken=$($plan.ownerToken)",
+        "deploymentTimestamp=$($plan.deploymentTimestamp)",
         "agentName=$($plan.agentName)", ('sampleModel=' + ($modelParameters | ConvertTo-Json -Compress)),
         "sharedProjectIdentityResourceId=$($identities.project.resourceId)",
         "sharedAccountIdentityResourceId=$($identities.account.resourceId)",
         "sharedSearchIdentityResourceId=$($identities.search.resourceId)",
-        "sharedFunctionIdentityResourceId=$($identities.function.resourceId)",
         "sharedProjectPrincipalId=$($identities.project.principalId)")
     $bundle = Invoke-SampleAzure -Arguments $bundleArguments -Sensitive
-    if ($bundle.properties.provisioningState -ne 'Succeeded') { throw 'Resource bundle Bicep deployment did not succeed.' }
+    if ($bundle.properties.provisioningState -ne 'Succeeded') { throw 'Standard Foundry Bicep deployment did not succeed.' }
     $state['environment'] = $bundle.properties.outputs.environment.value
     Assert-SampleEnvironment -Environment $state.environment -Names @(Get-SampleBicepEnvironmentNames -BicepPath $bundleTemplatePath)
 
-    # Publishing code is an imperative action, separate from adding declarative infrastructure.
-    # It remains unconditional and uses the same Function host for all SDK languages.
-    $state['provisioningStep'] = 'FunctionCode'
-    Publish-SampleFunctionApp -Plan $plan -FunctionAppName ([string] $state.environment.FUNCTION_APP_NAME)
-    Write-Host 'Function code published and queue_trigger indexed successfully.'
     $state.environment['AZURE_SUBSCRIPTION_ID'] = $subscription
     $state.environment['AZURE_TENANT_ID'] = $runnerIdentity.tenantId
     $state.environment['AZURE_RESOURCE_GROUP'] = $plan.resourceGroup
     Assert-SampleEnvironment -Environment $state.environment -Names @($plan.environmentBindings)
-    # Do not expose a Ready state until publication and trigger indexing have both succeeded.
     $state['status'] = 'Ready'
     $state['provisioningStep'] = 'Complete'
 } catch {

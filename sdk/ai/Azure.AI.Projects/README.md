@@ -2156,11 +2156,9 @@ Beyond the introductory scenarios discussed, the AI Projects client library offe
 
 See the [Azure SDK CONTRIBUTING.md][aiprojects_contrib] for details on building, testing, and contributing to this library.
 
-The shared runtime and provisioning files under `tests/samples/ci/shared/` are
-maintained identically in this repository, the Python SDK repository, and
-`foundry-sdk-test-resources/ci/shared/`. Update those shared files in all three
-repositories together. .NET-specific selectors, runners, and supplemental
-validation tests remain in this SDK.
+The .NET live sample pipeline uses the Standard Foundry Bicep and provisioning
+scripts checked into this SDK. See the [live-test CI setup](./tests/Samples/ci/README.md)
+for prerequisites, sample selection, and validation.
 
 This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit [cla.microsoft.com][cla].
 

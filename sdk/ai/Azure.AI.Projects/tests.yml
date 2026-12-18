@@ -62,7 +62,7 @@ extends:
       AZURE_TENANT_ID: $(AZURE_TENANT_ID)
     PreSteps:
       - task: AzureCLI@2
-        displayName: 'Provision full Foundry sample resource bundle with shared identities'
+        displayName: 'Provision Standard Foundry with shared identities'
         inputs:
           azureSubscription: azure-sdk-tests
           scriptType: pscore
@@ -77,8 +77,6 @@ extends:
           STANDARD_FOUNDRY_DIRECTORY: $(Build.ArtifactStagingDirectory)/standard-foundry
           AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
           AZURE_TENANT_ID: $(AZURE_TENANT_ID)
-          MCP_GITHUB_PAT: $(MCP_GITHUB_PAT)
-          PROJ_CONN_OPEN_API_KEY: $(PROJ_CONN_OPEN_API_KEY)
           SAMPLE_QUEUE_NAME: $(SampleQueueName)
           SAMPLE_IDENTITY_RESOURCE_GROUP: ${{ parameters.identityResourceGroup }}
           SAMPLE_MODEL_NAME: ${{ parameters.modelName }}
@@ -87,7 +85,7 @@ extends:
           SAMPLE_MODEL_CAPACITY: ${{ parameters.modelCapacity }}
     PostSteps:
       - task: AzureCLI@2
-        displayName: 'Clean up this worker full sample resource bundle'
+        displayName: 'Clean up this worker Standard Foundry resource group'
         condition: always()
         inputs:
           azureSubscription: azure-sdk-tests

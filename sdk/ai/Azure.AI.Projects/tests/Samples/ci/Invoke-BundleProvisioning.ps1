@@ -16,8 +16,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'shared/SampleCiHelpers.ps1')
-. (Join-Path $PSScriptRoot 'DotNetSampleCiHelpers.ps1')
-if (-not $ConfirmProvisioning) { throw 'Supply -ConfirmProvisioning to create the billable full sample resource bundle.' }
+if (-not $ConfirmProvisioning) { throw 'Supply -ConfirmProvisioning to create billable Standard Foundry resources.' }
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Provisioning output already exists; refusing to adopt an earlier attempt.' }
 
 & (Join-Path $PSScriptRoot 'shared/New-ResourceDeploymentPlan.ps1') -OutputDirectory $OutputDirectory `
@@ -33,12 +32,12 @@ $plan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planPath -Encoding 
 & (Join-Path $PSScriptRoot 'shared/Invoke-ResourceProvisioning.ps1') `
     -PlanPath $planPath -StatePath $statePath -QueueName $QueueName -ConfirmProvisioning
 $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json -AsHashtable
-if ($state.status -cne 'Ready') { throw 'The resource bundle is not ready; no test bindings were published.' }
+if ($state.status -cne 'Ready') { throw 'Standard Foundry is not ready; no test bindings were published.' }
 Assert-SampleEnvironment -Environment $state.environment -Names @(Get-SampleEnvironmentNames)
 
-$environment = Get-DotNetSampleEnvironment -Environment $state.environment
+$environment = $state.environment
 foreach ($name in $environment.Keys) {
     $value = $environment[$name].Replace('%', '%AZP25').Replace("`r", '%0D').Replace("`n", '%0A')
     Write-Host "##vso[task.setvariable variable=$name]$value"
 }
-Write-Host 'The full resource bundle and .NET sample bindings are ready.'
+Write-Host 'Standard Foundry and the .NET sample bindings are ready.'

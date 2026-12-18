@@ -51,7 +51,7 @@ Describe 'Language-neutral infrastructure contract' {
         }
     }
 
-    It 'plans bindings from an explicit resource template without changing the full-bundle default' {
+    It 'plans bindings from an explicit resource template without changing the Standard default' {
         $previousSubscription = $env:AZURE_SUBSCRIPTION_ID
         $previousTenant = $env:AZURE_TENANT_ID
         try {

@@ -4,23 +4,12 @@
 
 . (Join-Path $PSScriptRoot '..\..\SampleTestPlanHelpers.ps1')
 
-Describe 'Provisioning rejects missing secrets and ineligible regions before mutation' {
-    It 'creates neither deployment state nor resources: <Label>' -TestCases @(
-        @{ Label = 'missing OpenAPI key'; OpenApiKey = $null },
-        @{ Label = 'empty OpenAPI key'; OpenApiKey = '' },
-        @{ Label = 'whitespace OpenAPI key'; OpenApiKey = '   ' },
-        @{ Label = 'unexpanded OpenAPI secret'; OpenApiKey = '$(PROJ_CONN_OPEN_API_KEY)' },
-        @{ Label = 'Search S1 unavailable'; OpenApiKey = 'unit-test-openapi-key' }
-    ) {
-        param($Label, $OpenApiKey)
+Describe 'Provisioning rejects ineligible regions before mutation' {
+    It 'creates neither deployment state nor resources when the required Search S1 is unavailable' {
         $previousSubscription = $env:AZURE_SUBSCRIPTION_ID
         $previousTenant = $env:AZURE_TENANT_ID
         $previousQueue = $env:SAMPLE_QUEUE_NAME
-        $previousPat = $env:MCP_GITHUB_PAT
-        $previousOpenApiKey = $env:PROJ_CONN_OPEN_API_KEY
         try {
-            $env:MCP_GITHUB_PAT = 'github_pat_' + 'unit_test_placeholder'
-            $env:PROJ_CONN_OPEN_API_KEY = $OpenApiKey
             $env:AZURE_SUBSCRIPTION_ID = '11111111-1111-1111-1111-111111111111'
             $env:AZURE_TENANT_ID = '22222222-2222-2222-2222-222222222222'
             $env:SAMPLE_QUEUE_NAME = 'q1'
@@ -70,12 +59,7 @@ Describe 'Provisioning rejects missing secrets and ineligible regions before mut
                     & $provisioningScript -PlanPath $planPath -StatePath $statePath -QueueName q1 -ConfirmProvisioning
                 } catch { $_.Exception.Message }
             }
-            if ($Label -eq 'Search S1 unavailable') {
-                $failure | Should Match 'AI Search S1 is not offered'
-            } else {
-                $failure | Should Match 'Set PROJ_CONN_OPEN_API_KEY as an ADO secret'
-                $calls.Count | Should Be 0
-            }
+            $failure | Should Match 'AI Search S1 is not offered'
             Test-Path -LiteralPath $statePath | Should Be $false
             @($calls | Where-Object { $_ -match '\b(create|delete|set|register)\b' }).Count | Should Be 0
             @($calls | Where-Object { $_ -match '^provider |Microsoft.Authorization/roleAssignments' }).Count | Should Be 0
@@ -83,8 +67,6 @@ Describe 'Provisioning rejects missing secrets and ineligible regions before mut
             $env:AZURE_SUBSCRIPTION_ID = $previousSubscription
             $env:AZURE_TENANT_ID = $previousTenant
             $env:SAMPLE_QUEUE_NAME = $previousQueue
-            $env:MCP_GITHUB_PAT = $previousPat
-            $env:PROJ_CONN_OPEN_API_KEY = $previousOpenApiKey
         }
     }
 }

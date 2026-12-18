@@ -4,9 +4,8 @@
 // Reviewed local variant of microsoft-foundry/foundry-samples at
 // fbbe89b701c758e871922adaceea0ac0e4dae40f:
 // infrastructure/infrastructure-setup-bicep/43-standard-agent-setup-with-customization.
-// Keep the 14 hash-pinned official sources unchanged and compile them separately.
-// This MCP-only variant creates fresh dependencies, attaches pre-existing shared
-// identities, and relies on the six project service roles pregranted by bootstrap.
+// This Standard setup creates fresh dependencies and attaches pre-existing
+// shared identities whose service roles were granted by bootstrap.
 // The pipeline's Foundry User grant is also bootstrap-owned. No ARM IAM writes,
 // new identities, Application Insights, Function integration, or models belong here.
 

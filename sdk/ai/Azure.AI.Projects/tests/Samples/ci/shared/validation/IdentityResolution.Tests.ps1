@@ -15,7 +15,7 @@ Describe 'Shared identity resolution from a resource group before mutation' {
             identityResolution = 'Pending'; sharedIdentities = @{}; location = ''
         }
         $script:resolutionPlan.resourceGroup = 'azsdk-samples-{0}-{1}-q1-1-01234567' -f $script:resolutionPlan.definitionId,$script:resolutionPlan.buildId
-        $script:metadataIdentities = @(foreach ($purpose in @('project','account','search','function')) {
+        $script:metadataIdentities = @(foreach ($purpose in @('project','account','search')) {
             @{
                 id = "/subscriptions/$($script:resolutionPlan.subscriptionId)/resourcegroups/$($script:identityGroup)/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mi-azsdk-sample-${purpose}-westus3-102826_164519"
                 name = "mi-azsdk-sample-${purpose}-westus3-102826_164519"; type = 'Microsoft.ManagedIdentity/userAssignedIdentities'; location = 'westus3'
@@ -39,7 +39,7 @@ Describe 'Shared identity resolution from a resource group before mutation' {
         $resolved = Resolve-SampleIdentitySelection -Plan $script:resolutionPlan
         $resolved.identityResolution | Should BeExactly 'Resolved'
         $resolved.location | Should BeExactly 'westus3'
-        $resolved.sharedIdentities.Count | Should Be 4
+        $resolved.sharedIdentities.Count | Should Be 3
         foreach ($identity in $script:metadataIdentities) {
             $purpose = $identity.tags['sample-ci-identity']
             $resolved.sharedIdentities[$purpose] | Should BeExactly $identity.id
@@ -57,7 +57,7 @@ Describe 'Shared identity resolution from a resource group before mutation' {
     ) {
         param($Fault)
         switch ($Fault) {
-            'missing' { $script:metadataIdentities = @($script:metadataIdentities[0..2]) }
+            'missing' { $script:metadataIdentities = @($script:metadataIdentities[0..1]) }
             'duplicate' { $script:metadataIdentities += $script:metadataIdentities[0] }
             'different group' { $script:metadataIdentities[1].id = $script:metadataIdentities[1].id.Replace("/$($script:identityGroup)/",'/other-rg/') }
             'different subscription' { $script:metadataIdentities[1].id = $script:metadataIdentities[1].id.Replace($script:resolutionPlan.subscriptionId,'99999999-9999-9999-9999-999999999999') }
@@ -80,10 +80,10 @@ Describe 'Shared identity resolution from a resource group before mutation' {
     }
 
     It 'ignores unrelated identities in the group but not an ambiguous second match' {
-        $other = @{ id = $script:metadataIdentities[0].id.Replace('-project-', '-unrelated-'); name = 'mi-azsdk-sample-unrelated-westus3-102826_164519' }
+        $other = @{ id = $script:metadataIdentities[0].id.Replace('-project-', '-function-'); name = 'mi-azsdk-sample-function-westus3-102826_164519' }
         $script:metadataIdentities += $other
         $resolved = Resolve-SampleIdentitySelection -Plan $script:resolutionPlan
-        $resolved.sharedIdentities.Count | Should Be 4
+        $resolved.sharedIdentities.Count | Should Be 3
         $script:metadataIdentities += @{ id = $script:metadataIdentities[0].id.Replace('-project-', '-project-2-'); name = 'mi-azsdk-sample-project-2-westus3-102826_164519' }
         { Resolve-SampleIdentitySelection -Plan $script:resolutionPlan } | Should Throw 'exactly one managed identity'
     }
