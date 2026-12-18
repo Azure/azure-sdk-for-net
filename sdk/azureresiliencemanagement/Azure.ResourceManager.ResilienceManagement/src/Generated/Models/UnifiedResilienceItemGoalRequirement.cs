@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
     internal partial class UnifiedResilienceItemGoalRequirement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

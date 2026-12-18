@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added support for API version `2026-11-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
+
 ### Breaking Changes
 
 ### Bugs Fixed
