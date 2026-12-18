@@ -71,6 +71,13 @@ namespace Azure.AI.Translation.Text
             return RequestContent.Create(translateBody, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TranslateBody>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +154,8 @@ namespace Azure.AI.Translation.Text
                     List<TranslateInputItem> array = new List<TranslateInputItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslateInputItem.DeserializeTranslateInputItem(item, options));
+                        TranslateInputItem translateInputItem = options.ShouldReadThroughProxy<TranslateInputItem>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<TranslateInputItem>(item.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : TranslateInputItem.DeserializeTranslateInputItem(item, options);
+                        array.Add(translateInputItem);
                     }
                     inputs = array;
                     continue;

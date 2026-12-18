@@ -192,7 +192,8 @@ namespace Azure.AI.VoiceLive
                     List<FileSearchResult> array = new List<FileSearchResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FileSearchResult.DeserializeFileSearchResult(item, options));
+                        FileSearchResult fileSearchResult = options.ShouldReadThroughProxy<FileSearchResult>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<FileSearchResult>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : FileSearchResult.DeserializeFileSearchResult(item, options);
+                        array.Add(fileSearchResult);
                     }
                     results = array;
                     continue;

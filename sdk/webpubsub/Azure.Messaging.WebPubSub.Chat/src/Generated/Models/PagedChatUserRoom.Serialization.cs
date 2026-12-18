@@ -68,6 +68,18 @@ namespace Azure.Messaging.WebPubSub.Chat
             return DeserializePagedChatUserRoom(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedChatUserRoom"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedChatUserRoom FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedChatUserRoom>(AzureMessagingWebPubSubChatContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedChatUserRoom>(response.Content, options, AzureMessagingWebPubSubChatContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedChatUserRoom(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedChatUserRoom>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Messaging.WebPubSub.Chat
                     List<WebPubSubChatRoom> array = new List<WebPubSubChatRoom>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebPubSubChatRoom.DeserializeWebPubSubChatRoom(item, options));
+                        WebPubSubChatRoom webPubSubChatRoom = options.ShouldReadThroughProxy<WebPubSubChatRoom>(AzureMessagingWebPubSubChatContext.Default) ? ModelReaderWriter.Read<WebPubSubChatRoom>(item.GetUtf8Bytes(), options, AzureMessagingWebPubSubChatContext.Default) : WebPubSubChatRoom.DeserializeWebPubSubChatRoom(item, options);
+                        array.Add(webPubSubChatRoom);
                     }
                     value = array;
                     continue;

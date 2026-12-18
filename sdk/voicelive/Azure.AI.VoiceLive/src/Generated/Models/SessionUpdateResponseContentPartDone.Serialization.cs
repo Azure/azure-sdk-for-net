@@ -161,7 +161,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("part"u8))
                 {
-                    part = VoiceLiveContentPart.DeserializeVoiceLiveContentPart(prop.Value, options);
+                    part = options.ShouldReadThroughProxy<VoiceLiveContentPart>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveContentPart>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveContentPart.DeserializeVoiceLiveContentPart(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

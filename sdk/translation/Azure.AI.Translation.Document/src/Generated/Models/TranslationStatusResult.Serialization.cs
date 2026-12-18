@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Document
             return DeserializeTranslationStatusResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TranslationStatusResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TranslationStatusResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TranslationStatusResult>(AzureAITranslationDocumentContext.Default))
+            {
+                return ModelReaderWriter.Read<TranslationStatusResult>(response.Content, options, AzureAITranslationDocumentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTranslationStatusResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TranslationStatusResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -174,7 +186,7 @@ namespace Azure.AI.Translation.Document
                 }
                 if (prop.NameEquals("summary"u8))
                 {
-                    summary = TranslationStatusSummary.DeserializeTranslationStatusSummary(prop.Value, options);
+                    summary = options.ShouldReadThroughProxy<TranslationStatusSummary>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<TranslationStatusSummary>(prop.Value.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : TranslationStatusSummary.DeserializeTranslationStatusSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))

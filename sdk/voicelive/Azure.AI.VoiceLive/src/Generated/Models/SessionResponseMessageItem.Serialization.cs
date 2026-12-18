@@ -151,7 +151,8 @@ namespace Azure.AI.VoiceLive
                     List<VoiceLiveContentPart> array = new List<VoiceLiveContentPart>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceLiveContentPart.DeserializeVoiceLiveContentPart(item, options));
+                        VoiceLiveContentPart voiceLiveContentPart = options.ShouldReadThroughProxy<VoiceLiveContentPart>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveContentPart>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveContentPart.DeserializeVoiceLiveContentPart(item, options);
+                        array.Add(voiceLiveContentPart);
                     }
                     content = array;
                     continue;

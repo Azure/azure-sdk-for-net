@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Text
             return DeserializeTranslationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TranslationResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TranslationResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TranslationResult>(AzureAITranslationTextContext.Default))
+            {
+                return ModelReaderWriter.Read<TranslationResult>(response.Content, options, AzureAITranslationTextContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTranslationResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TranslationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Translation.Text
                     List<TranslatedTextItem> array = new List<TranslatedTextItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslatedTextItem.DeserializeTranslatedTextItem(item, options));
+                        TranslatedTextItem translatedTextItem = options.ShouldReadThroughProxy<TranslatedTextItem>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<TranslatedTextItem>(item.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : TranslatedTextItem.DeserializeTranslatedTextItem(item, options);
+                        array.Add(translatedTextItem);
                     }
                     value = array;
                     continue;

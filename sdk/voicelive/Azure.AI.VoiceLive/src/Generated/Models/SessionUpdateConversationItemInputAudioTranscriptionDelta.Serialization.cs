@@ -175,7 +175,8 @@ namespace Azure.AI.VoiceLive
                     List<LogProbProperties> array = new List<LogProbProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogProbProperties.DeserializeLogProbProperties(item, options));
+                        LogProbProperties logProbProperties = options.ShouldReadThroughProxy<LogProbProperties>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<LogProbProperties>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : LogProbProperties.DeserializeLogProbProperties(item, options);
+                        array.Add(logProbProperties);
                     }
                     logprobs = array;
                     continue;

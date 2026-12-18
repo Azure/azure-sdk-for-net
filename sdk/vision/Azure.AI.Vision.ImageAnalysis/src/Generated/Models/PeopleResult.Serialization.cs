@@ -136,7 +136,8 @@ namespace Azure.AI.Vision.ImageAnalysis
                     List<DetectedPerson> array = new List<DetectedPerson>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DetectedPerson.DeserializeDetectedPerson(item, options));
+                        DetectedPerson detectedPerson = options.ShouldReadThroughProxy<DetectedPerson>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<DetectedPerson>(item.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : DetectedPerson.DeserializeDetectedPerson(item, options);
+                        array.Add(detectedPerson);
                     }
                     values = array;
                     continue;

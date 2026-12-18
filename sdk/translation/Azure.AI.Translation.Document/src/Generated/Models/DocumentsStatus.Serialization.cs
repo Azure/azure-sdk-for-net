@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Document
             return DeserializeDocumentsStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentsStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentsStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DocumentsStatus>(AzureAITranslationDocumentContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentsStatus>(response.Content, options, AzureAITranslationDocumentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDocumentsStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DocumentsStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Translation.Document
                     List<DocumentStatusResult> array = new List<DocumentStatusResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentStatusResult.DeserializeDocumentStatusResult(item, options));
+                        DocumentStatusResult documentStatusResult = options.ShouldReadThroughProxy<DocumentStatusResult>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<DocumentStatusResult>(item.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : DocumentStatusResult.DeserializeDocumentStatusResult(item, options);
+                        array.Add(documentStatusResult);
                     }
                     value = array;
                     continue;

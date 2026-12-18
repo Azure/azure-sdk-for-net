@@ -143,7 +143,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    item = ConversationRequestItem.DeserializeConversationRequestItem(prop.Value, options);
+                    item = options.ShouldReadThroughProxy<ConversationRequestItem>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ConversationRequestItem>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ConversationRequestItem.DeserializeConversationRequestItem(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

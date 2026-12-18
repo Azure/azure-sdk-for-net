@@ -136,7 +136,7 @@ namespace Azure.AI.Vision.ImageAnalysis
             {
                 if (prop.NameEquals("boundingBox"u8))
                 {
-                    boundingBox = ImageBoundingBox.DeserializeImageBoundingBox(prop.Value, options);
+                    boundingBox = options.ShouldReadThroughProxy<ImageBoundingBox>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<ImageBoundingBox>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : ImageBoundingBox.DeserializeImageBoundingBox(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -144,7 +144,8 @@ namespace Azure.AI.Vision.ImageAnalysis
                     List<DetectedTag> array = new List<DetectedTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DetectedTag.DeserializeDetectedTag(item, options));
+                        DetectedTag detectedTag = options.ShouldReadThroughProxy<DetectedTag>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<DetectedTag>(item.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : DetectedTag.DeserializeDetectedTag(item, options);
+                        array.Add(detectedTag);
                     }
                     tags = array;
                     continue;

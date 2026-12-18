@@ -146,7 +146,8 @@ namespace Azure.AI.Translation.Text
                     List<LanguageScript> array = new List<LanguageScript>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeLanguageScript(item, options));
+                        LanguageScript languageScript = options.ShouldReadThroughProxy<LanguageScript>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<LanguageScript>(item.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : DeserializeLanguageScript(item, options);
+                        array.Add(languageScript);
                     }
                     toScripts = array;
                     continue;
