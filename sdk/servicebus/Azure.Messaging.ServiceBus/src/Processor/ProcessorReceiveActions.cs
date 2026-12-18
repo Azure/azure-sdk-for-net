@@ -149,18 +149,23 @@ namespace Azure.Messaging.ServiceBus
 
         internal async Task CancelMessageLockRenewalAsync()
         {
+            if (_lockRenewalCancellationSource == null)
+            {
+                return;
+            }
+
             try
             {
-                if (_lockRenewalCancellationSource != null)
-                {
-                    _lockRenewalCancellationSource.Cancel();
-                    _lockRenewalCancellationSource.Dispose();
-                    await Task.WhenAll(_renewalTasks.Keys).ConfigureAwait(false);
-                }
+                _lockRenewalCancellationSource.Cancel();
+                await Task.WhenAll(_renewalTasks.Keys).ConfigureAwait(false);
             }
             catch (Exception ex) when (ex is TaskCanceledException)
             {
                 // Nothing to do here.  These exceptions are expected.
+            }
+            finally
+            {
+                _lockRenewalCancellationSource.Dispose();
             }
         }
 

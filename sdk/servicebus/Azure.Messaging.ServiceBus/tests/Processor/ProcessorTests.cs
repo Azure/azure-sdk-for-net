@@ -596,6 +596,42 @@ namespace Azure.Messaging.ServiceBus.Tests.Processor
                 await processor.DisposeAsync();
             }
         }
+
+        [Test]
+        public async Task CancelMessageLockRenewalDisposesCancellationSourceAfterAwaitingRenewalTasks()
+        {
+            var receiver = new Mock<ServiceBusReceiver>();
+            var args = new ProcessMessageEventArgs(
+                ServiceBusModelFactory.ServiceBusReceivedMessage(),
+                receiver.Object,
+                CancellationToken.None);
+            var actions = new ProcessorReceiveActions(args, manager: null, autoRenewMessageLocks: false);
+            var ctsField = typeof(ProcessorReceiveActions).GetField(
+                "_lockRenewalCancellationSource",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var tasksField = typeof(ProcessorReceiveActions).GetField(
+                "_renewalTasks",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+            var cts = new CancellationTokenSource();
+            ctsField.SetValue(actions, cts);
+
+            var renewalTasks = (System.Collections.Concurrent.ConcurrentDictionary<Task, byte>)tasksField.GetValue(actions);
+            var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var renewalTask = Task.Run(async () =>
+            {
+                await gate.Task.ConfigureAwait(false);
+                // Accessing Token while the renewal task is still winding down must not throw ObjectDisposedException.
+                _ = cts.Token;
+            });
+            renewalTasks.TryAdd(renewalTask, 0);
+
+            var cancelTask = actions.CancelMessageLockRenewalAsync();
+            await Task.Delay(25);
+            gate.TrySetResult(true);
+
+            await cancelTask;
+        }
     }
 
 #pragma warning disable SA1402 // File may only contain a single type
